@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a menu whose origin is stated with nothing cited, with an entry inferred with no why and an entry decided in a decision that is not there"
+when: "validate is run"
+then: "it reports origin_citation at the menu, origin_reason and origin_decision at the entries, and exits 1"
+verifies: [SA-18]

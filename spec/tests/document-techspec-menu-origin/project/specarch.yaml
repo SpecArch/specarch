@@ -1,0 +1,51 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0, tracksOrigin: true }
+sources:
+  desk-notes: { kind: interview, title: Notes from the desk, date: "2026-01-12" }
+stakeholders:
+  owner: { description: The library's owner., origin: stated, cites: [{ source: desk-notes, says: The owner decides. }] }
+stakeholdersComplete: { by: owner, date: "2026-01-12" }
+decisions:
+  ADR-001:
+    title: The opening hours are in the menu
+    status: accepted
+    date: "2026-01-13"
+    context: Visitors ask for the hours.
+    decision: The menu opens the hours.
+    consequences: One more entry.
+    origin: stated
+    cites: [{ source: desk-notes, says: Put the hours in the menu. }]
+permissions:
+  public: { description: Open to everyone., origin: inferred, why: The pages are open to all. }
+roles:
+  visitor: { description: Anyone who opens the site., permissions: [public], origin: inferred, why: The pages are open to all. }
+pages:
+  home:
+    kind: content
+    title: Welcome
+    route: /
+    permission: public
+    blocks: [{ text: The library. }]
+    origin: inferred
+    why: The menu opens it.
+  hours:
+    kind: content
+    title: Opening hours
+    route: /hours
+    permission: public
+    blocks: [{ text: Nine to five. }]
+    origin: inferred
+    why: The menu opens it.
+menus:
+  library:
+    title: Library
+    items:
+      home: { title: Welcome, page: home, origin: inferred, why: The site starts there. }
+      hours: { title: Hours, page: hours, origin: decided, decidedIn: ADR-001 }
+    origin: stated
+    cites: [{ source: desk-notes, clause: menu, says: The site has one menu named Library. }]
+tests:
+  home-succeeds: { page: home, level: system, scenario: golden, given: "any caller", when: "the page home is opened", then: "it shows the page", origin: inferred, why: The menu opens it. }
+  home-refused: { page: home, level: system, scenario: red, given: "the site is closed", when: "the page home is opened", then: "it is refused", origin: inferred, why: The menu opens it. }
+  hours-succeeds: { page: hours, level: system, scenario: golden, given: "any caller", when: "the page hours is opened", then: "it shows the page", origin: inferred, why: The menu opens it. }
+  hours-refused: { page: hours, level: system, scenario: red, given: "the site is closed", when: "the page hours is opened", then: "it is refused", origin: inferred, why: The menu opens it. }

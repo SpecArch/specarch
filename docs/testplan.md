@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.3-dev of the specification: 1127 design tests, 583 golden and 544 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.3-dev of the specification: 1131 design tests, 586 golden and 545 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.8.3-dev of the specification: 1127 design tests, 583 golden and 544 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1123 |
+| system | 1127 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1622,6 +1622,14 @@ Scenario: red; level: system; verifies SA-51.
 - Given: the project of document-handover-links-without-infrastructure, whose implementation file's deployment of an environment the customer runs has no infrastructure, a handover error in the implementation file
 - When: document techspec is run
 - Then: it prints the error and writes techspec.md with the error marked by a Problem paragraph on production in the implementation's deployments, and counted in the notice under the summary as concerning the document; it exits 1
+
+#### document-techspec-menu-origin
+
+Scenario: golden; level: system; verifies SA-18.
+
+- Given: a menu whose origin is stated and cited, with one entry inferred and one decided
+- When: document techspec is run
+- Then: after the menu it writes the origin, the insight and the note of the menu and of each entry, each labelled with the titles on the way to it, lists the cited source under Sources, and exits 0
 
 #### document-techspec-middlewares
 
@@ -7383,6 +7391,30 @@ Scenario: red; level: system; covers exit 1; verifies SA-18.
 - When: validate is run
 - Then: it reports each wrong one with origin_citation, origin_reason or origin_decision and exits 1
 
+#### validate-origin-menus
+
+Scenario: golden; level: system; verifies SA-18.
+
+- Given: a specification that tracks origin, with a menu whose origin is stated and cited, whose entries are inferred and decided, and a second menu that carries no origin
+- When: validate is run
+- Then: it gives no schema error for the keys of the menu and its entries, warns origin_missing for the second menu alone, and exits 0
+
+#### validate-origin-menus-earlier-meta-model
+
+Scenario: golden; level: system; verifies SA-18.
+
+- Given: a specification on meta-model 0.3, whose menu cannot carry an origin, that tracks origin and has a menu
+- When: validate is run
+- Then: it gives no origin_missing for the menu, since the file could not hold the key the warning asks for, and exits 0
+
+#### validate-origin-menus-refused
+
+Scenario: red; level: system; verifies SA-18.
+
+- Given: a menu whose origin is stated with nothing cited, with an entry inferred with no why and an entry decided in a decision that is not there
+- When: validate is run
+- Then: it reports origin_citation at the menu, origin_reason and origin_decision at the entries, and exits 1
+
 #### validate-origin-tracked
 
 Scenario: golden; level: system; verifies SA-18.
@@ -9131,7 +9163,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-681 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+682 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -9652,6 +9684,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-17 | acceptance 5 | golden | SA-17 names no harm |
 | requirement SA-18 | acceptance 1 | golden | SA-18 names no harm |
 | requirement SA-18 | acceptance 2 | golden | SA-18 names no harm |
+| requirement SA-18 | acceptance 3 | golden | SA-18 names no harm |
 | requirement SA-19 | acceptance 1 | golden | SA-19 names no harm |
 | requirement SA-19 | acceptance 2 | golden | SA-19 names no harm |
 | requirement SA-19 | acceptance 3 | golden | SA-19 names no harm |

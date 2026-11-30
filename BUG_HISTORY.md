@@ -1090,3 +1090,17 @@ Expected: the test passes whatever build folders the checkout holds, as it does 
 To repeat: build the Next.js examples (`node_modules` present), then `go test -count=1 ./cmd/specarch -run TestReadmeExamples`.
 
 Fix: both of the ways the report named. The test copies only the files of `examples/` that `git ls-files` lists, with their permission bits, so a checkout where the examples were built gives it the same tree as a clean one. Where no git repository is around the source (a runner, which gets the tracked files alone) it copies the folder as before. The git commands that set up its own repository run with `gc.auto` 0, so no `git gc --auto` is left writing `.git` when the folder is removed (`GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`, `GIT_CONFIG_VALUE_0`). The owner chose this fix on 2026-11-25, when the bug blocked the finish of the 1.8.2 release on a Mac whose runner was refusing new jobs.
+
+## BUG-077 — origin_missing asks a menu for an origin its schema refuses
+
+- Reported: 2026-11-30 by a project that uses SpecArch, against 1.8.2
+- Closed: 2026-11-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-077`
+
+In a specification with `info.tracksOrigin: true`, `validate` and `gaps` warn `origin_missing` at every menu under `menus` and ask for `origin`. The design schema's `menuItem` had only `title`, `page` and `items`, so adding `origin` or `cites` gave `schema: origin is not a key this object can have`, and `x-origin` left the warning as it was.
+
+Expected: a menu can say where it comes from, and the warning can be followed.
+
+To repeat: on 1.8.2, validate a specification that tracks origin with a menu carrying `origin: stated` and `cites`.
+
+Fix: `menuItem` in the 1.0 design schema takes `why`, `cites`, `origin` and `decidedIn`, at every depth, checked as on any element, and the techspec writes them after the menu. The 0.3 schema stays as it is, so a file on an earlier meta-model is not warned of its menus. The cases are `validate-origin-menus`, `validate-origin-menus-refused`, `validate-origin-menus-earlier-meta-model` and `document-techspec-menu-origin`.

@@ -1,0 +1,6 @@
+arguments: [validate, .]
+exitStatus: 1
+standardOutput: |
+  specarch.yaml:43:51: error: /menus/library/items/home/origin: origin_reason: origin is inferred but why is missing; say from what evidence this was concluded [origin_reason@specarch.yaml#/menus/library/items/home/origin]
+  specarch.yaml:44:71: error: /menus/library/items/hours/decidedIn: origin_decision: ADR-009 is not a decision of the specification; did you mean ADR-001? [origin_decision@specarch.yaml#/menus/library/items/hours/decidedIn]
+  specarch.yaml:45:13: error: /menus/library/origin: origin_citation: origin is stated but nothing is cited; add cites with the source and where in it this is stated [origin_citation@specarch.yaml#/menus/library/origin]

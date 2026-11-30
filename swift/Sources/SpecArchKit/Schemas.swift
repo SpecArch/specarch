@@ -8626,6 +8626,18 @@ let designSchemaJSON = #"""
             "$ref": "#/$defs/menuItem"
           },
           "minProperties": 1
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        },
+        "cites": {
+          "$ref": "#/$defs/citations"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "decidedIn": {
+          "$ref": "#/$defs/decidedIn"
         }
       },
       "required": [

@@ -2018,7 +2018,14 @@ retries do not keep an item apart, is an error (`job`).
 
 `menus` is the navigation, a tree of entries, each a `title` with a `page`
 or with `items` of its own. Every page an entry opens must exist (`menu`).
-An entry is shown to who may open its page.
+An entry is shown to who may open its page. A menu, and an entry at any
+depth, may carry `why`, `cites`, `origin` and `decidedIn`, so it says where
+the navigation comes from. In a specification that tracks origin the
+warning `origin_missing` is given for each menu under `menus` without an
+`origin`, not for the entries inside it. A file on an earlier meta-model,
+whose menu has no such key, is not given it for its menus. The techspec
+writes them after the menu, each labelled with the titles on the way to
+the entry, as in **Origin on Members › All members:**.
 
 A role names its `home`, the page a holder is shown after signing in and
 when opening the application (ADR-197):

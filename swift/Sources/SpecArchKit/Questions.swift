@@ -182,6 +182,8 @@ extension Checker {
                 for o in d.opList where o.node.child("origin") == nil {
                     warn(o.pathItem.key(o.method), o.pointer(), .originMissing, "operation \(o.id) carries no origin, and the specification tracks origin; add origin: stated, inferred or decided")
                 }
+            case "menus" where MetaModelFormat.design.isEarlier(d.metaModelVersion):
+                break // a menu of an earlier meta-model has no origin key to add
             default:
                 for e in pairs(p.value) where e.value.kind == .mapping && e.value.child("origin") == nil {
                     warn(e.key, pointer(name, e.key.value), .originMissing, "\(e.key.value) carries no origin, and the specification tracks origin; add origin: stated, inferred or decided")

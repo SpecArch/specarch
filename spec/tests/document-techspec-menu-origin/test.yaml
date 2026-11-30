@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a menu whose origin is stated and cited, with one entry inferred and one decided"
+when: "document techspec is run"
+then: "after the menu it writes the origin, the insight and the note of the menu and of each entry, each labelled with the titles on the way to it, lists the cited source under Sources, and exits 0"
+verifies: [SA-18]

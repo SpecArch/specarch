@@ -1075,6 +1075,7 @@ func crossCutting(d *doc, root *yaml.Node, state *State) {
 			d.para(tr("The menu, each entry shown to who may open its page:"))
 			menuList(d, root, menus, "")
 			d.blank()
+			d.explainRows(menuRows(menus, ""))
 		}
 		d.line(tr("| Page | Kind | Route | Entity | Permission | Shows |"))
 		d.line("|---|---|---|---|---|---|")
@@ -1638,6 +1639,24 @@ func menuList(d *doc, root *yaml.Node, items []source.Pair, indent string) {
 		d.line("%s- %s", indent, str(m.Value, "title"))
 		menuList(d, root, pairs(m.Value, "items"), indent+"  ")
 	}
+}
+
+// menuRows makes the rows of the menu's entries at every depth, each
+// labelled with the titles on the way to it, as "Members › All members".
+func menuRows(items []source.Pair, above string) []row {
+	var out []row
+	for _, m := range items {
+		label := str(m.Value, "title")
+		if label == "" {
+			label = m.Key.Value
+		}
+		if above != "" {
+			label = above + " › " + label
+		}
+		out = append(out, row{label, m.Value})
+		out = append(out, menuRows(pairs(m.Value, "items"), label)...)
+	}
+	return out
 }
 
 // viewRowsTarget is the entity whose records a view's rows are, or the

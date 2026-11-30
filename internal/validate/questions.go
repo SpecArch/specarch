@@ -236,6 +236,9 @@ func (c *checker) checkOriginTracked(d *design) {
 				}
 			}
 		default:
+			if name == "menus" && metamodel.Design.IsEarlier(d.metaModelVersion()) {
+				continue // a menu of an earlier meta-model has no origin key to add
+			}
 			for _, e := range source.Pairs(p.Value) {
 				if source.Deref(e.Value).Kind == yaml.MappingNode && source.Child(e.Value, "origin") == nil {
 					c.warn(e.Key, source.Pointer(name, e.Key.Value), RuleOriginMissing, "%s carries no origin, and the specification tracks origin; add origin: stated, inferred or decided", e.Key.Value)

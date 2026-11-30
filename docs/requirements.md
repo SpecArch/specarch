@@ -1958,6 +1958,7 @@ Acceptance criteria:
 
 - An element with origin stated and no citation, one with origin inferred and no why, and one with origin decided naming no decision or a proposed one, are each reported.
 - When the root file says the specification tracks origin, every element of a section without one is reported as a warning.
+- A menu, and an entry inside it, may carry why, cites, origin and decidedIn, which the techspec writes after the menu; a menu with an origin is not reported, and neither is one in a file on an earlier meta-model, whose menu cannot carry it.
 
 ### SA-19
 

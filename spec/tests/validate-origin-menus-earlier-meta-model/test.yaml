@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a specification on meta-model 0.3, whose menu cannot carry an origin, that tracks origin and has a menu"
+when: "validate is run"
+then: "it gives no origin_missing for the menu, since the file could not hold the key the warning asks for, and exits 0"
+verifies: [SA-18]

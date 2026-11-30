@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a specification that tracks origin, with a menu whose origin is stated and cited, whose entries are inferred and decided, and a second menu that carries no origin"
+when: "validate is run"
+then: "it gives no schema error for the keys of the menu and its entries, warns origin_missing for the second menu alone, and exits 0"
+verifies: [SA-18]

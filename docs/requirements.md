@@ -1958,6 +1958,7 @@ Acceptance criteria:
 
 - An element with origin stated and no citation, one with origin inferred and no why, and one with origin decided naming no decision or a proposed one, are each reported.
 - When the root file says the specification tracks origin, every element of a section without one is reported as a warning.
+- A section that is one element (problem, caller, tenant, securityEvents, session, signIn, release, rollback, handover, signoff, backup and restore) without an origin is reported once, at the section, and nothing inside it is; theme and accessibility, whose schema has no origin, are not reported. The counts gaps prints and the comparison count the same sections as one element, and leave out theme and accessibility.
 - A menu, and an entry inside it, may carry why, cites, origin and decidedIn, which the techspec writes after the menu; a menu with an origin is not reported, and neither is one in a file on an earlier meta-model, whose menu cannot carry it.
 
 ### SA-19

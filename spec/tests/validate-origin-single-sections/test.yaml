@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a specification that tracks origin, with a caller whose origin is stated and cited and whose properties carry none, a session whose origin is inferred, and an accessibility and a theme, whose schema has no origin"
+when: "validate is run"
+then: "it gives no origin_missing for the caller's properties, the accessibility, the theme or its tokens, and exits 0"
+verifies: [SA-18]

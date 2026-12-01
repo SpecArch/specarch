@@ -212,7 +212,8 @@ func (c *checker) checkOrigin(root *yaml.Node, decisions map[string]*yaml.Node, 
 }
 
 // checkOriginTracked reports, when the root file says the specification
-// tracks origin, every element of a section that carries none.
+// tracks origin, every element of a section that carries none. A section
+// that is one element is reported once, at the section.
 func (c *checker) checkOriginTracked(d *design) {
 	if source.Str(source.Child(source.Child(d.root, "info"), "tracksOrigin")) != "true" {
 		return
@@ -222,14 +223,14 @@ func (c *checker) checkOriginTracked(d *design) {
 		if _, isSection := spec.Sections[name]; !isSection {
 			continue
 		}
-		switch name {
-		case "stakeholdersComplete":
-			// The confirmation is the refinement's own record, not an element with an origin.
-		case "problem", "release", "rollback", "handover", "signoff", "backup", "restore":
+		switch {
+		case spec.HasNoOrigin(name):
+			// The schema has no origin key to add.
+		case spec.IsOriginSection(name):
 			if source.Child(p.Value, "origin") == nil {
 				c.warn(p.Key, source.Pointer(name), RuleOriginMissing, "%s carries no origin, and the specification tracks origin; add origin: stated, inferred or decided", name)
 			}
-		case "paths":
+		case name == "paths":
 			for _, o := range d.opList {
 				if source.Child(o.node, "origin") == nil {
 					c.warn(source.Key(o.pathItem, o.method), o.pointer(), RuleOriginMissing, "operation %s carries no origin, and the specification tracks origin; add origin: stated, inferred or decided", o.id)

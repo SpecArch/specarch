@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.4-dev of the specification: 1131 design tests, 586 golden and 545 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.4-dev of the specification: 1135 design tests, 590 golden and 545 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.8.4-dev of the specification: 1131 design tests, 586 golden and 545 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1127 |
+| system | 1131 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1014,6 +1014,14 @@ Scenario: golden; level: system; verifies SA-117.
 - Given: a specification whose entity Loan is internal and whose records hold a communication with a person label and one that touches #/entities/Loan
 - When: document communications is run with --audience external
 - Then: it writes communications.md for everyone, without the person label and without the link to the internal entity, saying so in its summary, and exits 0
+
+#### document-comparison-origin-single-sections
+
+Scenario: golden; level: system; verifies SA-18, SA-86.
+
+- Given: a specification that tracks origin, with a stated stakeholder, an inferred permission and role, a stated caller whose properties carry no origin, a session without an origin, an accessibility and a theme
+- When: document comparison is run
+- Then: it writes comparison.md with the caller among the kept elements and the session alone without an origin, and exits 0
 
 #### document-deployment-marks-implementation-problem
 
@@ -3308,6 +3316,14 @@ Scenario: golden; level: system; verifies SA-19.
 - Given: a specification without open questions and without an approval
 - When: gaps is run
 - Then: it prints that there is no open question, that every document is ready and that code generation waits on the approval, and exits 0
+
+#### gaps-origin-single-sections
+
+Scenario: golden; level: system; verifies SA-18, SA-19.
+
+- Given: a specification that tracks origin, with a stated stakeholder, an inferred permission and role, a stated caller whose properties carry no origin, a session without an origin, an accessibility and a theme
+- When: gaps is run
+- Then: it counts the caller as one stated element and the session as one without an origin, counts nothing for the caller's properties, the accessibility and the theme, and exits 0
 
 #### gaps-outline-not-read
 
@@ -7415,6 +7431,22 @@ Scenario: red; level: system; verifies SA-18.
 - When: validate is run
 - Then: it reports origin_citation at the menu, origin_reason and origin_decision at the entries, and exits 1
 
+#### validate-origin-single-sections
+
+Scenario: golden; level: system; verifies SA-18.
+
+- Given: a specification that tracks origin, with a caller whose origin is stated and cited and whose properties carry none, a session whose origin is inferred, and an accessibility and a theme, whose schema has no origin
+- When: validate is run
+- Then: it gives no origin_missing for the caller's properties, the accessibility, the theme or its tokens, and exits 0
+
+#### validate-origin-single-sections-missing
+
+Scenario: golden; level: system; verifies SA-18.
+
+- Given: a specification that tracks origin, with a caller that has properties, a session, an accessibility and a theme, none of which carries an origin
+- When: validate is run
+- Then: it warns origin_missing once for the caller and once for the session, each at the section and nothing inside it, gives none for the accessibility and the theme, and exits 0
+
 #### validate-origin-tracked
 
 Scenario: golden; level: system; verifies SA-18.
@@ -9163,7 +9195,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-682 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+683 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -9685,6 +9717,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-18 | acceptance 1 | golden | SA-18 names no harm |
 | requirement SA-18 | acceptance 2 | golden | SA-18 names no harm |
 | requirement SA-18 | acceptance 3 | golden | SA-18 names no harm |
+| requirement SA-18 | acceptance 4 | golden | SA-18 names no harm |
 | requirement SA-19 | acceptance 1 | golden | SA-19 names no harm |
 | requirement SA-19 | acceptance 2 | golden | SA-19 names no harm |
 | requirement SA-19 | acceptance 3 | golden | SA-19 names no harm |

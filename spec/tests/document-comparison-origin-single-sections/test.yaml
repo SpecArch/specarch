@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification that tracks origin, with a stated stakeholder, an inferred permission and role, a stated caller whose properties carry no origin, a session without an origin, an accessibility and a theme"
+when: "document comparison is run"
+then: "it writes comparison.md with the caller among the kept elements and the session alone without an origin, and exits 0"
+verifies: [SA-18, SA-86]

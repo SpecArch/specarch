@@ -699,7 +699,9 @@ func joinAnd(items []string) string {
 	return strings.Join(items[:len(items)-1], ", ") + tr(" and ") + items[len(items)-1]
 }
 
-// originCounts counts the named elements of every section by origin.
+// originCounts counts the elements of every section by origin: the entries
+// of a section of named elements, each operation of paths, and a section
+// that is one element.
 func originCounts(root *yaml.Node) (stated, inferred, decided, none int) {
 	count := func(n *yaml.Node) {
 		switch str(n, "origin") {
@@ -718,10 +720,11 @@ func originCounts(root *yaml.Node) (stated, inferred, decided, none int) {
 		if _, isSection := spec.Sections[name]; !isSection {
 			continue
 		}
-		switch name {
-		case "release", "rollback", "signoff":
+		switch {
+		case spec.HasNoOrigin(name):
+		case spec.IsOriginSection(name):
 			count(p.Value)
-		case "paths":
+		case name == "paths":
 			for _, o := range operations(root) {
 				count(o.node)
 			}

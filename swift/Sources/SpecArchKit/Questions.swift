@@ -165,16 +165,17 @@ extension Checker {
     }
 
     /// Reports, when the root file says the specification tracks origin,
-    /// every element of a section that carries none.
+    /// every element of a section that carries none. A section that is one
+    /// element is reported once, at the section.
     func checkOriginTracked(_ d: Design) {
         guard str(child(d.root.child("info"), "tracksOrigin")) == "true" else { return }
         for p in d.root.pairs {
             let name = p.key.value
             guard sections[name] != nil else { continue }
             switch name {
-            case "stakeholdersComplete":
-                break // the confirmation is the refinement's own record, not an element with an origin
-            case "problem", "release", "rollback", "handover", "signoff", "backup", "restore":
+            case _ where sectionsWithoutOrigin.contains(name):
+                break // the schema has no origin key to add
+            case _ where originSections.contains(name):
                 if p.value.child("origin") == nil {
                     warn(p.key, pointer(name), .originMissing, "\(name) carries no origin, and the specification tracks origin; add origin: stated, inferred or decided")
                 }

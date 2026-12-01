@@ -1104,3 +1104,22 @@ Expected: a menu can say where it comes from, and the warning can be followed.
 To repeat: on 1.8.2, validate a specification that tracks origin with a menu carrying `origin: stated` and `cites`.
 
 Fix: `menuItem` in the 1.0 design schema takes `why`, `cites`, `origin` and `decidedIn`, at every depth, checked as on any element, and the techspec writes them after the menu. The 0.3 schema stays as it is, so a file on an earlier meta-model is not warned of its menus. The cases are `validate-origin-menus`, `validate-origin-menus-refused`, `validate-origin-menus-earlier-meta-model` and `document-techspec-menu-origin`.
+
+## BUG-078 — origin_missing reads a section that is one object as a map of elements
+
+- Reported: 2026-11-30, found while fixing BUG-077, against 1.8.2; reported again on 2026-12-02 by a project that uses SpecArch, against 1.8.3
+- Closed: 2026-12-02, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-078`
+
+In a specification with `info.tracksOrigin: true`, `checkOriginTracked` (`internal/validate/questions.go`, `swift/Sources/SpecArchKit/Questions.swift`) took only `problem`, `release`, `rollback`, `handover`, `signoff`, `backup` and `restore` as one object. `caller`, `tenant`, `session`, `signIn`, `securityEvents`, `theme` and `accessibility` are one object too, and were read as maps of named elements:
+
+- a mapping inside one was warned of, though its schema has no `origin`: `/theme/tokens: origin_missing: tokens carries no origin`, and `/caller/properties: origin_missing: properties carries no origin` even when `caller` itself had one. An `origin` under `properties` is read as a property of that name, and one on a property is refused, so nothing cleared the warning;
+- a section whose values are all plain, such as `session` with its two timeouts, was never warned of, though its schema has `origin`.
+
+`originCounts` (`internal/generate/questions.go`) and `namedElements` (`internal/generate/comparison.go`) had other lists, so the counts `gaps` prints and the comparison differed from the warnings.
+
+Expected: each section that is one object is warned of once, at the section, where its schema has `origin`; nothing inside it is; the counts follow the same list.
+
+To repeat: on 1.8.3, validate a specification on 1.0.0 with `tracksOrigin: true`, a `caller` with `properties` and an `origin`, a `theme` with `tokens`, and a `session` with no `origin`: it warns at `/caller/properties` and `/theme/tokens`, and not at `/session`.
+
+Fix: each build has one list of the sections that are one element and whose schema has `origin` (`originSections`: `problem`, `caller`, `tenant`, `securityEvents`, `session`, `signIn`, `release`, `rollback`, `handover`, `signoff`, `backup` and `restore`), warned of once, at the section. `theme` and `accessibility` carry neither `why` nor `cites`, so by ADR-018 they have no origin and are not warned of. In the Go build the counts and the comparison read the same list. The cases are `validate-origin-single-sections`, `validate-origin-single-sections-missing`, `gaps-origin-single-sections` and `document-comparison-origin-single-sections`.

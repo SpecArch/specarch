@@ -1,0 +1,26 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0, tracksOrigin: true }
+sources:
+  desk-notes: { kind: interview, title: Notes from the desk, date: "2026-01-12" }
+stakeholders:
+  owner: { description: The library's owner., origin: stated, cites: [{ source: desk-notes, says: The owner decides. }] }
+stakeholdersComplete: { by: owner, date: "2026-01-12" }
+permissions:
+  public: { description: Open to everyone., origin: inferred, why: The pages are open to all. }
+roles:
+  visitor: { description: Anyone who opens the site., permissions: [public], origin: inferred, why: The pages are open to all. }
+caller:
+  description: Who is making the call.
+  properties:
+    memberId: { type: [string, "null"], maxLength: 40, description: The member signed in; null before signing in. }
+  origin: stated
+  cites: [{ source: desk-notes, says: A member signs in with a card. }]
+session:
+  idleTimeout: PT30M
+  absoluteTimeout: PT12H
+accessibility: { standard: WCAG 2.2, level: AA }
+theme:
+  tokens:
+    color:
+      $type: color
+      text: { $value: { colorSpace: srgb, components: [0, 0, 0] } }

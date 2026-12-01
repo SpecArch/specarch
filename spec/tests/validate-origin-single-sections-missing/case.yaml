@@ -1,0 +1,5 @@
+arguments: [validate, .]
+exitStatus: 0
+standardOutput: |
+  specarch.yaml:13:3: warning: /caller: origin_missing: caller carries no origin, and the specification tracks origin; add origin: stated, inferred or decided [origin_missing@specarch.yaml#/caller]
+  specarch.yaml:17:3: warning: /session: origin_missing: session carries no origin, and the specification tracks origin; add origin: stated, inferred or decided [origin_missing@specarch.yaml#/session]

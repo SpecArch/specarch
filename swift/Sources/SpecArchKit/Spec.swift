@@ -49,6 +49,15 @@ let sectionOrder = [
 /// cannot be split across files.
 let singleSections: Set<String> = ["problem", "stakeholdersComplete", "release", "rollback", "handover", "signoff", "backup", "restore", "accessibility", "theme"]
 
+/// Sections that are one element, whose schema has origin: the origin is
+/// the section's own, and what is inside it inherits it.
+let originSections: Set<String> = ["problem", "caller", "tenant", "securityEvents", "session", "signIn", "release", "rollback", "handover", "signoff", "backup", "restore"]
+
+/// Sections that are one object whose schema has no origin, at the section
+/// or inside it: the stakeholder list's confirmation, the refinement's own
+/// record, and the two that carry neither why nor cites (ADR-018).
+let sectionsWithoutOrigin: Set<String> = ["stakeholdersComplete", "accessibility", "theme"]
+
 /// The keys that live only in the root file.
 let rootOnly: Set<String> = ["specarch", "info", "trustDomain", "timeZone", "stages", "sources"]
 

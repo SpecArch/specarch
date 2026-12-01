@@ -78,6 +78,25 @@ var singleSections = map[string]bool{"problem": true, "stakeholdersComplete": tr
 // a map of named objects.
 func IsSingleSection(section string) bool { return singleSections[section] }
 
+// originSections are the sections that are one element, whose schema has
+// origin: the origin is the section's own, and what is inside it inherits
+// it.
+var originSections = map[string]bool{"problem": true, "caller": true, "tenant": true, "securityEvents": true, "session": true, "signIn": true, "release": true, "rollback": true, "handover": true, "signoff": true, "backup": true, "restore": true}
+
+// IsOriginSection reports whether a section is one element that carries
+// its origin itself.
+func IsOriginSection(section string) bool { return originSections[section] }
+
+// withoutOrigin are the sections that are one object whose schema has no
+// origin, at the section or inside it: the stakeholder list's
+// confirmation, the refinement's own record, and the two that carry
+// neither why nor cites (ADR-018).
+var withoutOrigin = map[string]bool{"stakeholdersComplete": true, "accessibility": true, "theme": true}
+
+// HasNoOrigin reports whether neither a section nor anything in it can
+// carry an origin.
+func HasNoOrigin(section string) bool { return withoutOrigin[section] }
+
 // rootOnly are the keys that live only in the root file.
 var rootOnly = map[string]bool{"specarch": true, "info": true, "trustDomain": true, "timeZone": true, "stages": true, "sources": true}
 

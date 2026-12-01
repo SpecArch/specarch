@@ -1,0 +1,29 @@
+arguments: [gaps, project]
+exitStatus: 0
+standardOutput: |+
+  # Case: open questions
+
+  Version 1.0.0 of the specification has no open question: nothing it says waits on a decision or on material from a stakeholder.
+
+  Elements by origin: 2 stated, 2 inferred, 0 decided, 1 without origin.
+
+  ## 1. Outputs
+
+  What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.
+
+  | Output | State | Waits on |
+  |---|---|---|
+  | intent document | ready | |
+  | techspec document | ready | |
+  | requirements document | ready | |
+  | testplan document | ready | |
+  | traceability document | ready | |
+  | deployment document | ready | |
+  | commissioning document | ready | |
+  | html document | ready | |
+  | manual document | ready | |
+  | operations document | ready | |
+  | brd document | ready | |
+  | books document | ready | |
+  | code generation | waits | not approved: there is no records/approvals/1.0.0.yaml beside the specification |
+

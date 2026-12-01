@@ -264,13 +264,13 @@ func namedElements(root *yaml.Node) []element {
 	ptrs := pointers(root)
 	for _, p := range source.Pairs(root) {
 		name := p.Key.Value
-		if _, isSection := spec.Sections[name]; !isSection || name == "decisions" || name == "questions" || name == "stakeholdersComplete" {
-			continue // the decisions, the questions and the stakeholder list's confirmation are the refinement's own record, not elements of the system
+		if _, isSection := spec.Sections[name]; !isSection || name == "decisions" || name == "questions" || spec.HasNoOrigin(name) {
+			continue // the decisions, the questions and the stakeholder list's confirmation are the refinement's own record, not elements of the system; the theme and the accessibility have no origin
 		}
-		switch name {
-		case "release", "rollback", "signoff", "handover", "backup", "restore":
+		switch {
+		case spec.IsOriginSection(name):
 			out = append(out, element{"#" + ptrs[source.Deref(p.Value)], p.Value})
-		case "paths":
+		case name == "paths":
 			for _, o := range operations(root) {
 				out = append(out, element{"#" + ptrs[source.Deref(o.node)], o.node})
 			}

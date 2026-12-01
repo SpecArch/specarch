@@ -183,8 +183,11 @@ element of a section that has no `origin` is reported, as a warning
 thing came from. The trigger is declared, not inferred from the presence of
 one `origin` somewhere, so that one marked element never turns a quiet
 specification into three hundred warnings. The warning covers the named
-objects of the sections; a field, a parameter or a step inherits the origin
-of the element that holds it unless it says otherwise.
+objects of the sections, and a section that is one element, such as
+`caller` or `session`, as that element; a field, a parameter or a step
+inherits the origin of the element that holds it unless it says otherwise.
+`theme` and `accessibility`, which carry neither `why` nor `cites`, have no
+origin and are not covered.
 
 In the documents, an element's origin is one line before its Insight and
 Notes: `Origin: stated in <source>, clause <x>`, `Origin: inferred`

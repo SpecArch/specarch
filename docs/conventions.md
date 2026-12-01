@@ -553,7 +553,13 @@ everywhere:
   names the accepted decision (`origin_decision`). An element without
   `origin` was written spec-first. A specification built from sources says
   `tracksOrigin: true` in `info`; the validator then warns for every element
-  of a section without an origin (`origin_missing`). A document renders the
+  of a section without an origin (`origin_missing`). A section that is one
+  element (`problem`, `caller`, `tenant`, `securityEvents`, `session`,
+  `signIn`, `release`, `rollback`, `handover`, `signoff`, `backup` and
+  `restore`) is warned of once, at the section; what is inside it, such as
+  the properties of `caller`, inherits its origin. `theme` and
+  `accessibility` have no `why`, `cites` or `origin`, so they are not
+  warned of. A document renders the
   origin as one line, **Origin:**, before the Insight. `docs/refinement.md`
   is the design.
 

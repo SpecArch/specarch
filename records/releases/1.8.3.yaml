@@ -6,3 +6,4 @@ date: "2026-12-01"
 specificationVersion: 1.8.3
 implementations: { go: 0.1.0, swift: 0.1.0 }
 includes: [CR-61]
+commit: 3e35bf09998e9c5a99d93b11482e82b7439bdcc7

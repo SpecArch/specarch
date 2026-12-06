@@ -262,10 +262,14 @@ old `info.version`.
 
 What is compared is one element at a time: each named object of a section
 (`#/entities/Loan`, `#/requirements/LIB-5`, `#/tests/borrow-limit`), each
-operation (`#/paths/~1loans/post`), each source, and the sections that
-are one object (`#/release`, `#/rollback`, `#/signoff`). `info`, `stages`
-and `specarch` are not compared: the version always changes, and the
-stages are layout.
+operation (`#/paths/~1loans/post`), each source, and each section that
+is one object (`#/caller`, `#/session`, `#/release`). A section is one
+object when the meta-model's schema defines it with properties of its own
+rather than as a map of named elements, so a change inside it is listed
+once, at the section, never by the key that changed. `info`, `stages`,
+`specarch` and `stakeholdersComplete` are not compared: the version
+always changes, the stages are layout, and the confirmation of the
+stakeholder list is the list's own record.
 
 The public interface of the table above is, element by element: every
 operation, command, channel and setting; the `route` of every page; and

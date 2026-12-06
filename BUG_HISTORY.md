@@ -1123,3 +1123,17 @@ Expected: each section that is one object is warned of once, at the section, whe
 To repeat: on 1.8.3, validate a specification on 1.0.0 with `tracksOrigin: true`, a `caller` with `properties` and an `origin`, a `theme` with `tokens`, and a `session` with no `origin`: it warns at `/caller/properties` and `/theme/tokens`, and not at `/session`.
 
 Fix: each build has one list of the sections that are one element and whose schema has `origin` (`originSections`: `problem`, `caller`, `tenant`, `securityEvents`, `session`, `signIn`, `release`, `rollback`, `handover`, `signoff`, `backup` and `restore`), warned of once, at the section. `theme` and `accessibility` carry neither `why` nor `cites`, so by ADR-018 they have no origin and are not warned of. In the Go build the counts and the comparison read the same list. The cases are `validate-origin-single-sections`, `validate-origin-single-sections-missing`, `gaps-origin-single-sections` and `document-comparison-origin-single-sections`.
+
+## BUG-079 — diff reads a section that is one object as a map of elements
+
+- Reported: 2026-12-02, found while fixing BUG-078, against 1.8.3
+- Closed: 2026-12-06, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-079`
+
+`singleSections` in `internal/diff/diff.go` takes only `session`, `release`, `rollback`, `handover`, `signoff`, `backup` and `restore` as one object. `problem`, `caller`, `tenant`, `securityEvents`, `signIn`, `accessibility` and `theme` are one object too, and `specarch diff` lists each of their keys as an element: a changed description of the caller is `patch changed #/caller/description`, where a changed timeout of the session is `patch changed #/session`. A change record then has to name the key, not the section.
+
+Expected: each section that is one object is one element in `diff`, listed at the section.
+
+To repeat: run `specarch diff` on two copies of a specification that differ only in the description of `caller`.
+
+Fix: `diff` takes the sections that are one object from the meta-model's schema, the one place that defines them, through `spec.IsOneObject` (`internal/spec/oneobject.go`). A section is one object when its definition names properties of its own; a section of named elements takes each entry through `additionalProperties`. A section added to the schema as one object is one in `diff` with no list to update, and a test fails when the lists the loader and the origin rules keep by name no longer match the schema. The cases are `diff-one-object-problem`, `diff-one-object-caller`, `diff-one-object-tenant`, `diff-one-object-security-events`, `diff-one-object-sign-in`, `diff-one-object-accessibility` and `diff-one-object-theme`.

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.4-dev of the specification: 1135 design tests, 590 golden and 545 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.4-dev of the specification: 1142 design tests, 597 golden and 545 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.8.4-dev of the specification: 1135 design tests, 590 golden and 545 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1131 |
+| system | 1138 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -812,6 +812,62 @@ Scenario: red; level: system; covers exit 1; verifies SA-25.
 - Given: a release whose only change names the entity, while the requirement changed too
 - When: diff is run
 - Then: it reports covered for the requirement and exits 1
+
+#### diff-one-object-accessibility
+
+Scenario: golden; level: system; verifies SA-25.
+
+- Given: two versions of a specification that differ only in the level of accessibility, AA to AAA, a section that is one object, and a planned release 1.0.1 whose change names #/accessibility
+- When: diff is run
+- Then: it lists #/accessibility once as one element changed at the patch step, not each key inside it, finds the change covered, and exits 0
+
+#### diff-one-object-caller
+
+Scenario: golden; level: system; verifies SA-25.
+
+- Given: two versions of a specification that differ only in the description of the caller, a section that is one object, and a planned release 1.0.1 whose change names #/caller
+- When: diff is run
+- Then: it lists #/caller once as one element changed at the patch step, not each key inside it, finds the change covered, and exits 0
+
+#### diff-one-object-problem
+
+Scenario: golden; level: system; verifies SA-25.
+
+- Given: two versions of a specification that differ only in the statement of the problem, a section that is one object, and a planned release 1.0.1 whose change names #/problem
+- When: diff is run
+- Then: it lists #/problem once as one element changed at the patch step, not each key inside it, finds the change covered, and exits 0
+
+#### diff-one-object-security-events
+
+Scenario: golden; level: system; verifies SA-25.
+
+- Given: two versions of a specification that differ only in the description of the security events, a section that is one object, and a planned release 1.0.1 whose change names #/securityEvents
+- When: diff is run
+- Then: it lists #/securityEvents once as one element changed at the patch step, not each key inside it, finds the change covered, and exits 0
+
+#### diff-one-object-sign-in
+
+Scenario: golden; level: system; verifies SA-25.
+
+- Given: two versions of a specification that differ only in the description of the sign-in, a section that is one object, and a planned release 1.0.1 whose change names #/signIn
+- When: diff is run
+- Then: it lists #/signIn once as one element changed at the patch step, not each key inside it, finds the change covered, and exits 0
+
+#### diff-one-object-tenant
+
+Scenario: golden; level: system; verifies SA-25.
+
+- Given: two versions of a specification that differ only in the description of the tenant, a section that is one object, and a planned release 1.0.1 whose change names #/tenant
+- When: diff is run
+- Then: it lists #/tenant once as one element changed at the patch step, not each key inside it, finds the change covered, and exits 0
+
+#### diff-one-object-theme
+
+Scenario: golden; level: system; verifies SA-25.
+
+- Given: two versions of a specification that differ only in one colour token of the theme, a section that is one object, and a planned release 1.0.1 whose change names #/theme
+- When: diff is run
+- Then: it lists #/theme once as one element changed at the patch step, not each key inside it, finds the change covered, and exits 0
 
 #### diff-same-version
 
@@ -9195,7 +9251,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-683 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+684 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -9658,6 +9714,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-25 | acceptance 1 | golden | SA-25 names no harm |
 | requirement SA-25 | acceptance 2 | golden | SA-25 names no harm |
 | requirement SA-25 | acceptance 3 | golden | SA-25 names no harm |
+| requirement SA-25 | acceptance 4 | golden | SA-25 names no harm |
 | requirement SA-13 | acceptance 1 | golden | SA-13 names no harm |
 | requirement SA-73 | acceptance 1 | golden | SA-73 names no harm |
 | requirement SA-73 | acceptance 2 | golden | SA-73 names no harm |

@@ -15,6 +15,7 @@ import (
 
 	"github.com/SpecArch/specarch/internal/semver"
 	"github.com/SpecArch/specarch/internal/source"
+	"github.com/SpecArch/specarch/internal/spec"
 )
 
 // Change is one element that differs between the two versions.
@@ -37,9 +38,6 @@ func (c Change) String() string {
 // notCompared are the root keys that are not elements: the version always
 // changes, and the stages are layout.
 var notCompared = map[string]bool{"specarch": true, "info": true, "stages": true, "stakeholdersComplete": true}
-
-// singleSections are the sections that are one object.
-var singleSections = map[string]bool{"session": true, "release": true, "rollback": true, "handover": true, "signoff": true, "backup": true, "restore": true}
 
 var methods = []string{"get", "post", "put", "patch", "delete"}
 
@@ -76,7 +74,7 @@ func elements(root *yaml.Node) map[string]*yaml.Node {
 					out[source.Pointer("paths", p.Key.Value)] = rest
 				}
 			}
-		case singleSections[key] || source.Deref(sec.Value).Kind != yaml.MappingNode:
+		case spec.IsOneObject(key) || source.Deref(sec.Value).Kind != yaml.MappingNode:
 			out[source.Pointer(key)] = sec.Value
 		default:
 			for _, e := range source.Pairs(sec.Value) {

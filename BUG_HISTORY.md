@@ -1137,3 +1137,21 @@ Expected: each section that is one object is one element in `diff`, listed at th
 To repeat: run `specarch diff` on two copies of a specification that differ only in the description of `caller`.
 
 Fix: `diff` takes the sections that are one object from the meta-model's schema, the one place that defines them, through `spec.IsOneObject` (`internal/spec/oneobject.go`). A section is one object when its definition names properties of its own; a section of named elements takes each entry through `additionalProperties`. A section added to the schema as one object is one in `diff` with no list to update, and a test fails when the lists the loader and the origin rules keep by name no longer match the schema. The cases are `diff-one-object-problem`, `diff-one-object-caller`, `diff-one-object-tenant`, `diff-one-object-security-events`, `diff-one-object-sign-in`, `diff-one-object-accessibility` and `diff-one-object-theme`.
+
+## BUG-080 — Open Dependabot alerts for next in the library lending web example and two extract pages fixtures
+
+- Reported: 2026-12-07 by the owner, from the repository's security tab, against 1.8.3
+- Closed: 2026-12-07, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-080`
+
+GitHub showed 31 open Dependabot alerts (all medium) for `next`, from seven advisories (GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-mfr8-8qww-v76h, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vc7v-qv4w-wrv8, GHSA-vvgp-ww4w-46vf), in five manifests:
+
+- `examples/library-lending/web-nextjs/pnpm-lock.yaml` (alerts 125 to 131), `acme/package.json` (102, 105, 108, 111, 113, 115, 117) and `carbon/package.json` (101, 104, 107, 110, 112, 114, 116): `next` 16.4.1, inside `>= 16.0.0, <= 16.4.4`. The example is installed, type-checked, linted, tested and built by the `web-nextjs` job of `.github/workflows/ci.yml`; nothing deploys or serves it.
+- `spec/tests/extract-pages-next-api-facts/repo/web/package.json` (alerts 103, 106, 109, 120 to 123): `next` 16.4.4. A fixture that `specarch extract pages` reads as text; it has no lock and nothing installs or runs it.
+- `spec/tests/extract-pages-next-pages-router/site/package.json` (alerts 118, 119, 132): `next` 15.5.28, inside `<= 15.5.28`. A fixture of the same kind.
+
+Expected: no open alert for `next`.
+
+To repeat: `gh api 'repos/SpecArch/specarch/dependabot/alerts?state=open&per_page=100'`.
+
+Fix: each place takes the first fixed version, the smallest step out of every range: `next` 16.4.5 in the example (with `eslint-config-next` 16.4.5 beside it, as the two move together) and in the api-facts fixture, and `next` 15.5.29 in the pages-router fixture. The example's lock changed only in `next`, `@next/*` and `eslint-config-next`. The version is named again in both TypeScript implementation files, the ui-components idiom (with the Swift build's embedded copy) and `docs/ui-nextjs-carbon.md`, and the example's generated files carry the new digest of its specification. The two fixture cases were recorded again: only the fixture commit they name changed, and the `facts.json` of `extract-pages-next-api-facts` names the new commit. The cases test the router, which is read from the dependency's name, never its version. Dependabot closes the alerts by itself once `main` holds the new versions. Alert 124 is for `minimatch` and stays open under BUG-072.

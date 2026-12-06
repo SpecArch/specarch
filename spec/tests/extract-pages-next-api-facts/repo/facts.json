@@ -3,7 +3,7 @@
     "language": "javascript",
     "parser": {"name": "TypeScript", "version": "7.0.2"},
     "path": "web",
-    "commit": "6dd2f56bb8eb7df0a03cb81784bbacc70eb09b3d",
+    "commit": "9c0b42bac621701ce75e42d7bc221f4020568fa2",
     "files": [
         {"file": "web/pages/api/members/[memberId].js", "syntaxErrors": 0},
         {"file": "web/pages/api/members/index.js", "syntaxErrors": 0},

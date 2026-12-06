@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: diff
+level: system
+scenario: golden
+given: "two versions of a specification that differ only in the statement of the problem, a section that is one object, and a planned release 1.0.1 whose change names #/problem"
+when: "diff is run"
+then: "it lists #/problem once as one element changed at the patch step, not each key inside it, finds the change covered, and exits 0"
+verifies: [SA-25]

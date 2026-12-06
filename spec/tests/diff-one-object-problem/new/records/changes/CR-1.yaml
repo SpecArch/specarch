@@ -1,0 +1,14 @@
+specarchRecord: "0.1"
+kind: change
+id: CR-1
+title: Reword the statement of the problem
+raisedBy: owner
+raised: "2026-12-06"
+phase: production
+type: perfective
+urgency: normal
+reason: The words read more plainly.
+affects: { changes: ["#/problem"] }
+impact: patch
+decision: { by: owner, date: "2026-12-06", outcome: approved, why: It changes no behaviour. }
+status: approved

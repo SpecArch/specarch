@@ -1,0 +1,4 @@
+arguments: [diff, old/spec, new/spec]
+exitStatus: 0
+standardOutput: |
+  patch changed #/signIn

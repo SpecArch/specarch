@@ -1,0 +1,6 @@
+specarchRecord: "1.0.0"
+kind: cycle
+id: CY-2
+title: Fines on the loan page
+status: planned
+workPackages: [WP-4]

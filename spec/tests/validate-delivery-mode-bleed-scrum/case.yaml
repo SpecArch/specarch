@@ -1,0 +1,6 @@
+arguments: [validate, project]
+exitStatus: 0
+standardOutput: |
+  records/changes/CR-1.yaml:11:11: warning: /waitsFor: mode_bleed: waitsFor of CR-1 belongs to the waterfall mode, and the specification's delivery mode is scrum; a product build does not carry a client's gate ceremony: take the record out, or change info.deliveryMode when the project is a client project [mode_bleed@../records/changes/CR-1.yaml#/waitsFor]
+  records/changes/CR-1.yaml:12:14: warning: /lockedFiles: mode_bleed: lockedFiles of CR-1 belongs to the waterfall mode, and the specification's delivery mode is scrum; a product build does not carry a client's gate ceremony: take the record out, or change info.deliveryMode when the project is a client project [mode_bleed@../records/changes/CR-1.yaml#/lockedFiles]
+  records/gate-signoffs/GS-1.yaml:2:7: warning: /kind: mode_bleed: a record of kind gate-signoff belongs to the waterfall mode, and the specification's delivery mode is scrum; a product build does not carry a client's gate ceremony: take the record out, or change info.deliveryMode when the project is a client project [mode_bleed@../records/gate-signoffs/GS-1.yaml#/kind]

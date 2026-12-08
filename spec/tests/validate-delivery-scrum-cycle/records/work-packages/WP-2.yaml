@@ -1,0 +1,9 @@
+specarchRecord: "1.0.0"
+kind: work-package
+id: WP-2
+title: Move the due date
+requirements: [CASE-2]
+status: done
+boundary: [design/operations/renew-loan.yaml]
+dataImpacts: [Loan.dueDate]
+invariants: []

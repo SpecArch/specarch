@@ -1,0 +1,8 @@
+arguments: [validate, project]
+exitStatus: 0
+standardOutput: |
+  records/cycles/CY-1.yaml:8:28: warning: /workPackages/2: cycle_check: CY-1 is closed and WP-3 is in-progress; a closed cycle holds only done or withdrawn packages, so finish it, move it to the next cycle or withdraw it [cycle_check.16130f8d@../records/cycles/CY-1.yaml#/workPackages/2]
+  records/cycles/CY-1.yaml:8:28: warning: /workPackages/2: cycle_check: WP-3 states no invariants; an item of a cycle states each, and an empty list says none on purpose [cycle_check.57d60a3e@../records/cycles/CY-1.yaml#/workPackages/2]
+  records/cycles/CY-1.yaml:14:11: warning: /rulesCodified/1/from: cycle_check: WP-9 is not in the queue of CY-1; a codified rule comes from an item of the cycle [cycle_check@../records/cycles/CY-1.yaml#/rulesCodified/1/from]
+  records/cycles/CY-2.yaml:6:15: warning: /workPackages: cycle_check: the queue of CY-2 holds 1 work package, and a cycle's queue holds 3 to 7 work packages; split the cycle, or add the packages it needs [cycle_check@../records/cycles/CY-2.yaml#/workPackages]
+  records/cycles/CY-2.yaml:6:16: warning: /workPackages/0: cycle_check: WP-4 is not a work package: there is no records/work-packages/WP-4.yaml; an item of the queue is a work-package record [cycle_check@../records/cycles/CY-2.yaml#/workPackages/0]

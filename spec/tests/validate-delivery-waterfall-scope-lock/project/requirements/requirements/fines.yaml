@@ -1,0 +1,7 @@
+requirements:
+  CASE-3:
+    statement: The desk shall charge a fine for each late day.
+    kind: functional
+    priority: should
+    status: proposed
+    acceptance: [A loan three days late carries three days of fine.]

@@ -1,0 +1,6 @@
+specarchRecord: "1.0.0"
+kind: cycle
+id: CY-1
+title: Renewals
+status: open
+workPackages: [WP-1, WP-2, WP-3]

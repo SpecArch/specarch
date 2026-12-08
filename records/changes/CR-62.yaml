@@ -1,0 +1,31 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-62
+title: Carry the two delivery modes, simplified scrum and simplified waterfall, in the tool
+raisedBy: specification-author
+raised: "2026-12-08"
+phase: development
+type: additive
+urgency: normal
+reason: The owner uses simplified scrum for products the team owns and simplified waterfall for client projects. The note docs/implementation-notes/delivery-modes.md describes the two modes, but the tool did not carry them. A specification could not name its mode, record a cycle or a gate sign-off, or find a change to a locked file.
+cause: changed
+affects:
+  adds:
+    - "#/requirements/SA-154"
+    - "#/requirements/SA-155"
+    - "#/requirements/SA-156"
+    - "#/tests/validate-delivery-mode-missing"
+    - "#/tests/validate-delivery-mode-bleed"
+    - "#/tests/validate-delivery-mode-bleed-scrum"
+    - "#/tests/validate-delivery-scrum-cycle"
+    - "#/tests/validate-delivery-waterfall-scope-lock"
+    - "#/tests/log-signoff-writes-record"
+    - "#/tests/log-signoff-asks-missing"
+    - "#/tests/log-signoff-usage-error"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-09"
+  outcome: approved
+  why: ADR-259 and ADR-260. The new keys and record kinds are optional in the 1.0 schemas, so a specification that validated on 1.8.4 still validates. Every new check is a warning at its entry, so no build stops on a mode record.
+status: implemented

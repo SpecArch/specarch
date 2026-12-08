@@ -1,0 +1,5 @@
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-2
+gate: build-and-quality
+signoff: { by: client-pm, date: "2026-11-20" }

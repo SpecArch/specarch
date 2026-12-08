@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a scrum product with a closed cycle of three work packages, where one package is still in progress and states no invariants and a codified rule names a package outside the queue, and a planned cycle whose queue holds one package that has no record"
+when: validate is run
+then: "it warns cycle_check at the package in progress, at the missing invariants, at the codified rule from outside the queue, at the short queue and at the package with no record, gives no mode_bleed and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-155]

@@ -1,6 +1,7 @@
 arguments: [validate, project]
 exitStatus: 1
 standardOutput: |
+  project/specarch.yaml:2:7: warning: /info: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md) [delivery_mode_missing@specarch.yaml#/info]
   project/specarch.yaml:6:3: warning: /stakeholders: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]
   project/specarch.yaml:8:3: warning: /requirements: problem_missing: the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why [problem_missing@specarch.yaml#/requirements]
   records/ideas/IDEA-1.yaml:6:11: error: /raisedBy: record_ref: libarian is not a stakeholder of the specification; did you mean librarian? [record_ref@../records/ideas/IDEA-1.yaml#/raisedBy]

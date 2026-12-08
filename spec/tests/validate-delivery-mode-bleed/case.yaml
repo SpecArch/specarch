@@ -1,0 +1,4 @@
+arguments: [validate, project]
+exitStatus: 0
+standardOutput: |
+  records/cycles/CY-1.yaml:2:7: warning: /kind: mode_bleed: a record of kind cycle belongs to the scrum mode, and the specification's delivery mode is waterfall; a client project with locked scope is not run as a backlog: take the work into a change request, or change info.deliveryMode when the project is a product [mode_bleed@../records/cycles/CY-1.yaml#/kind]

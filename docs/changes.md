@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: change and defect register
 
-Version 1.8.4-dev of the specification: 61 change requests and 0 defects are recorded beside it, 0 items open. Open items come first, then the ones carried out, then the ones closed without a change. The register is made from the records in `records/changes/` and `records/defects/`: they say what was asked and decided, and the specification says what is true now. Under each open change request stands what it reaches in the specification as it is now, before anything changes.
+Version 1.8.4-dev of the specification: 62 change requests and 0 defects are recorded beside it, 0 items open. Open items come first, then the ones carried out, then the ones closed without a change. The register is made from the records in `records/changes/` and `records/defects/`: they say what was asked and decided, and the specification says what is true now. Under each open change request stands what it reaches in the specification as it is now, before anything changes.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -71,6 +71,7 @@ Version 1.8.4-dev of the specification: 61 change requests and 0 defects are rec
 | CR-59 | Describe scenarios, one case as ordered steps across the design, checked by validate and shown in the documents | released | development | additive | normal | patch | omitted | 1.8.2 |
 | CR-60 | Explain every option of a question and what follows from it before the question is asked | released | development | additive | normal | patch | omitted | 1.8.2 |
 | CR-61 | Let a menu and each entry inside it say where it comes from | released | development | perfective | normal | patch | wrong | 1.8.3 |
+| CR-62 | Carry the two delivery modes, simplified scrum and simplified waterfall, in the tool | implemented | development | additive | normal | minor | changed |   |
 
 ### CR-1: Make meta-model 1.0.0 the first stable version of every SpecArch format
 
@@ -925,6 +926,18 @@ Affects: adds `#/tests/document-techspec-menu-origin`, `#/tests/validate-origin-
 Decision: approved by specification-author on 2026-11-30. A menu and its entries take why, cites, origin and decidedIn, as ADR-018 says of every element; the keys are optional in the 1.0 design schema, so a specification that validated on 1.8.2 still validates, and a file on an earlier meta-model is no longer warned of its menus (BUG-077).
 
 Released in 1.8.3.
+
+### CR-62: Carry the two delivery modes, simplified scrum and simplified waterfall, in the tool
+
+Raised by specification-author on 2026-12-08, in development. Additive, normal urgency; impact minor. Status: implemented.
+
+The owner uses simplified scrum for products the team owns and simplified waterfall for client projects. The note docs/implementation-notes/delivery-modes.md describes the two modes, but the tool did not carry them. A specification could not name its mode, record a cycle or a gate sign-off, or find a change to a locked file.
+
+Cause: changed (the need changed after it was written).
+
+Affects: adds `#/requirements/SA-154`, `#/requirements/SA-155`, `#/requirements/SA-156`, `#/tests/validate-delivery-mode-missing`, `#/tests/validate-delivery-mode-bleed`, `#/tests/validate-delivery-mode-bleed-scrum`, `#/tests/validate-delivery-scrum-cycle`, `#/tests/validate-delivery-waterfall-scope-lock`, `#/tests/log-signoff-writes-record`, `#/tests/log-signoff-asks-missing`, `#/tests/log-signoff-usage-error`.
+
+Decision: approved by specification-author on 2026-12-09. ADR-259 and ADR-260. The new keys and record kinds are optional in the 1.0 schemas, so a specification that validated on 1.8.4 still validates. Every new check is a warning at its entry, so no build stops on a mode record.
 
 ## 2. Defects
 

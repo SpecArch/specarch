@@ -6,6 +6,7 @@ info:
   title: Reading Room
   name: reading-room
   version: 0.1.0
+  deliveryMode: scrum
   description: |
     The library's reading room, where a reader asks for a book to read
     there, the fourth module of the estate in examples/estate. The desk

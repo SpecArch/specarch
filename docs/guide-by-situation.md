@@ -919,8 +919,15 @@ change carries its reason; the specification carries no change log inside
 a file: a decision says why an element is as it is, and the records and
 git say what changed when.
 
+In a waterfall project (`info.deliveryMode: waterfall`), a change to a
+file that a gate sign-off locks names the file under `lockedFiles`, and
+the gate it waits for under `waitsFor`. `specarch log signoff` records the
+sign-off of a gate with the digest of each locked file. The `scope_lock`
+warning finds a locked file that changed with no approved change request.
+
 **Deeper.** `docs/maintenance.md` (Change requests, Releases and versions,
-The diff verb), `docs/changes.md` (SpecArch's own register, generated).
+The diff verb), `docs/changes.md` (SpecArch's own register, generated),
+`docs/delivery-modes.md` (the two delivery modes).
 
 <!-- situation: large-change-late -->
 ## A large change late in the life cycle

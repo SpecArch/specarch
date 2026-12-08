@@ -665,6 +665,19 @@ decision record under `decisions` (Why, citations and origin), resting on
 the decisions it builds on under `restsOn`, and the change record's `why`
 names it by ID instead of repeating it, so a reason has one home.
 
+## Delivery modes
+
+A specification names its delivery mode in `info.deliveryMode`: `scrum`
+for a product the team owns, or `waterfall` for a client project. The key
+has no default, and a specification without it gets the warning
+`delivery_mode_missing`. Both modes use the same specification files and
+the same trace. Only the process records are different: a scrum project
+keeps cycle records in `records/cycles/`, and a waterfall project keeps
+gate sign-off records in `records/gate-signoffs/` and change requests
+with `waitsFor` and `lockedFiles`. Every check of a mode is a warning.
+`docs/delivery-modes.md` gives the design (ADR-259, ADR-260), and
+`docs/implementation-notes/delivery-modes.md` gives the method.
+
 ## Open questions
 
 What the sources do not say is not invented and not left blank: it is an

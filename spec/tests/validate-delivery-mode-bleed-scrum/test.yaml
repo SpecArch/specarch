@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a scrum product that carries a gate sign-off and a change request with waitsFor and lockedFiles, as a client's gate ceremony would"
+when: validate is run
+then: "it warns mode_bleed at the sign-off's kind and at waitsFor and lockedFiles of the change request, and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-154]

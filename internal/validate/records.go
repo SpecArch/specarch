@@ -21,7 +21,7 @@ var recordFolders = map[string]string{
 	"incident": "incidents", "commissioning": "commissioning", "approval": "approvals",
 	"idea": "ideas", "communication": "communications", "session": "sessions",
 	"test-session": "test-sessions", "deploy": "deploys", "test-run": "test-runs",
-	"work-package": "work-packages",
+	"work-package": "work-packages", "cycle": "cycles", "gate-signoff": "gate-signoffs",
 }
 
 // record is one record file, read and checked against its schema.
@@ -38,7 +38,7 @@ type record struct {
 // environment of a commissioning run; "" when the fields are missing.
 func (r *record) key() string {
 	switch r.kind {
-	case "change", "defect", "incident", "idea", "communication", "session", "test-session", "deploy", "test-run", "work-package":
+	case "change", "defect", "incident", "idea", "communication", "session", "test-session", "deploy", "test-run", "work-package", "cycle", "gate-signoff":
 		return r.str("id")
 	case "release", "approval":
 		return r.str("version")
@@ -63,7 +63,7 @@ func (rs recordSet) has(kind, key string) bool { return rs[kind][key] != nil }
 // record schema, then against the specification and the other records.
 func checkRecords(s *spec.Spec, d *design) []Diagnostic {
 	recs, set := readRecords(s)
-	rc := &recordChecks{d: d, set: set, dir: s.RecordsDir}
+	rc := &recordChecks{d: d, set: set, dir: s.RecordsDir, specDir: s.Dir}
 	for _, r := range recs {
 		if r.kind != "" {
 			rc.check(r)
@@ -76,6 +76,7 @@ func checkRecords(s *spec.Spec, d *design) []Diagnostic {
 	rc.checkChangeAnswered(rootChecker)
 	rc.checkUnheard(rootChecker)
 	rc.checkWorkPackages(recs)
+	rc.checkDelivery(recs)
 	out := rootChecker.diags
 	for _, r := range recs {
 		out = append(out, withoutEchoes(withoutHeld(r.c.diags, r.held))...)
@@ -125,7 +126,8 @@ func readRecords(s *spec.Spec) ([]*record, recordSet) {
 type recordChecks struct {
 	d   *design
 	set recordSet
-	dir string // the records/ folder, which evidence paths are under
+	dir     string // the records/ folder, which evidence paths are under
+	specDir string // the specification's folder, which locked paths are under
 }
 
 func (rc *recordChecks) check(r *record) {
@@ -284,7 +286,7 @@ func (rc *recordChecks) checkName(r *record) {
 		return
 	}
 	switch r.kind {
-	case "change", "defect", "incident", "idea", "communication", "session", "test-session", "deploy", "test-run", "work-package":
+	case "change", "defect", "incident", "idea", "communication", "session", "test-session", "deploy", "test-run", "work-package", "cycle", "gate-signoff":
 		r.c.add(source.Child(r.root, "id"), "/id", RuleRecordName, "the file is named %s but the record's id is %s; name the file %s.yaml", name, key, key)
 	case "release", "approval":
 		r.c.add(source.Child(r.root, "version"), "/version", RuleRecordName, "the file is named %s but the record's version is %s; name the file %s.yaml", name, key, key)

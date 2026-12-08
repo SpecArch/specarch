@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: log signoff
+level: system
+scenario: golden
+given: "a waterfall client project with the stages requirements and design, where a requirements file carries a problem mark"
+when: "log signoff is run for the gate specification-and-scope with the role client-sponsor and a date"
+then: "it writes records/gate-signoffs/GS-1.yaml with the gate, the signer and the date, the stage requirements, and each YAML file of that stage with the SHA-256 of the file without its problem marks, leaves out the design files, prints the record's path and exits 0"
+verifies: [SA-156]

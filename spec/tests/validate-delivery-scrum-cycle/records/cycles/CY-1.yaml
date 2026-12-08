@@ -1,0 +1,17 @@
+specarchRecord: "1.0.0"
+kind: cycle
+id: CY-1
+title: A member renews a loan once
+start: "2026-12-01"
+end: "2026-12-05"
+status: closed
+workPackages: [WP-1, WP-2, WP-3]
+rulesCodified:
+  - from: WP-2
+    finding: The draft test wrote the due date without its offset.
+    rule: Every instant in a test fixture carries its offset.
+    where: tests/renew-loan/test.yaml
+  - from: WP-9
+    finding: The page showed a renewal twice.
+    rule: A list of renewals is keyed on the loan and the date.
+    where: design/pages/member-loans.yaml

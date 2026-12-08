@@ -6,7 +6,7 @@ let recordFolders: [String: String] = [
     "incident": "incidents", "commissioning": "commissioning", "approval": "approvals",
     "idea": "ideas", "communication": "communications", "session": "sessions",
     "test-session": "test-sessions", "deploy": "deploys", "test-run": "test-runs",
-    "work-package": "work-packages",
+    "work-package": "work-packages", "cycle": "cycles", "gate-signoff": "gate-signoffs",
 ]
 
 /// One record file, read and checked against its schema.
@@ -30,7 +30,7 @@ final class Record {
     /// environment of a commissioning run; "" when the fields are missing.
     var key: String {
         switch kind {
-        case "change", "defect", "incident", "idea", "communication", "session", "test-session", "deploy", "test-run", "work-package": return str("id")
+        case "change", "defect", "incident", "idea", "communication", "session", "test-session", "deploy", "test-run", "work-package", "cycle", "gate-signoff": return str("id")
         case "release", "approval": return str("version")
         case "commissioning":
             let date = str("date"), env = str("environment")
@@ -67,7 +67,7 @@ func checkRecords(_ s: Spec, _ d: Design) -> [Diagnostic] {
             }
         }
     }
-    let rc = RecordChecks(d: d, set: set, dir: s.recordsDir)
+    let rc = RecordChecks(d: d, set: set, dir: s.recordsDir, specDir: s.dir)
     for r in recs where !r.kind.isEmpty {
         rc.check(r)
     }
@@ -78,6 +78,7 @@ func checkRecords(_ s: Spec, _ d: Design) -> [Diagnostic] {
     rc.checkChangeAnswered(rootChecker)
     rc.checkUnheard(rootChecker)
     rc.checkWorkPackages(recs)
+    rc.checkDelivery(recs)
     var out = rootChecker.diags
     for r in recs {
         out += withoutEchoes(withoutHeld(r.c.diags, r.held))
@@ -106,6 +107,7 @@ struct RecordChecks {
     let d: Design
     let set: [String: [String: Record]]
     let dir: String // the records/ folder, which evidence paths are under
+    let specDir: String // the specification's folder, which locked paths are under
 
     func has(_ kind: String, _ key: String) -> Bool { set[kind]?[key] != nil }
 
@@ -273,7 +275,7 @@ struct RecordChecks {
         if name.hasSuffix(".yaml") { name = String(name.dropLast(5)) }
         if key.isEmpty || name == key { return }
         switch r.kind {
-        case "change", "defect", "incident", "idea", "communication", "session", "test-session", "deploy", "test-run", "work-package":
+        case "change", "defect", "incident", "idea", "communication", "session", "test-session", "deploy", "test-run", "work-package", "cycle", "gate-signoff":
             r.c.add(root.child("id"), "/id", .recordName, "the file is named \(name) but the record's id is \(key); name the file \(key).yaml")
         case "release", "approval":
             r.c.add(root.child("version"), "/version", .recordName, "the file is named \(name) but the record's version is \(key); name the file \(key).yaml")

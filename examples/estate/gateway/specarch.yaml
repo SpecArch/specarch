@@ -5,6 +5,7 @@ info:
   title: Library Gateway
   name: library-gateway
   version: 0.1.0
+  deliveryMode: scrum
   description: |
     The gateway in front of the library's services, the third module of
     the estate in examples/estate. It answers its own health and nothing

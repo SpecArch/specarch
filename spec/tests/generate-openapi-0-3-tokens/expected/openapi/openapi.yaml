@@ -61,6 +61,10 @@ components:
       name: Txn-Token
       description: What a hop presents when it calls the next on a person's behalf, inside the trust domain.
 x-specarch-marks:
+  - id: delivery_mode_missing@specarch.yaml#/info
+    severity: warning
+    rule: delivery_mode_missing
+    message: 'the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md)'
   - id: generator@specarch.yaml#/tokens
     severity: warning
     rule: generator

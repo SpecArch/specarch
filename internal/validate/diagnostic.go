@@ -210,6 +210,11 @@ const (
 	RuleScenarioUncovered       Rule = "scenario_uncovered"
 	RuleQuestionConsequences    Rule = "question_consequences"
 	RuleWritingStandard         Rule = "writing_standard"
+	RuleDeliveryModeMissing     Rule = "delivery_mode_missing"
+	RuleModeBleed               Rule = "mode_bleed"
+	RuleCycleCheck              Rule = "cycle_check"
+	RuleGateSignoff             Rule = "gate_signoff"
+	RuleScopeLock               Rule = "scope_lock"
 )
 
 // Rules lists every rule, in the order of the design's Rule enum.
@@ -410,6 +415,11 @@ var Rules = []Rule{
 	RuleScenarioUncovered,
 	RuleQuestionConsequences,
 	RuleWritingStandard,
+	RuleDeliveryModeMissing,
+	RuleModeBleed,
+	RuleCycleCheck,
+	RuleGateSignoff,
+	RuleScopeLock,
 }
 
 // Severity says whether a diagnostic makes the file invalid.

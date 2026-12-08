@@ -1,6 +1,7 @@
 arguments: [validate, .]
 exitStatus: 1
 standardOutput: |
+  specarch.yaml:2:7: warning: /info: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md) [delivery_mode_missing@specarch.yaml#/info]
   specarch.yaml:4:3: warning: /stakeholders: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]
   specarch.yaml:10:7: error: /paths/~1health/get: test_golden_missing: operation probe has no golden scenario; add one under tests, for example operation-probe-succeeds: { operation: probe, scenario: golden, given: "any caller", when: "probe is called", then: "it answers 200: Healthy." } [test_golden_missing@specarch.yaml#/paths/~1health/get]
   specarch.yaml:10:7: warning: /paths/~1health/get: test_red_missing: operation probe has no red scenario; add one under tests, for example operation-probe-refused: { operation: probe, scenario: red, given: "...", when: "...", then: "it is refused" } [test_red_missing@specarch.yaml#/paths/~1health/get]

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-requirements-1.0.schema.json
+requirements:
+  SA-154:
+    statement: A specification shall name its delivery mode, scrum or waterfall, in info.deliveryMode. The validator shall warn at a missing mode and at a record of the other mode.
+    kind: functional
+    priority: should
+    status: accepted
+    acceptance:
+      - A specification on meta-model 1.0.0 with no info.deliveryMode gets one delivery_mode_missing warning at /info. The warning names the key and both values.
+      - A value that is not a mode gets the same warning at the value. The specification is then read as one with no mode.
+      - In a waterfall specification, a cycle record gets a mode_bleed warning at its kind.
+      - In a scrum specification, a gate-signoff record gets a mode_bleed warning, and so do waitsFor and lockedFiles on a change record.
+      - The warnings do not change the exit status, and both validator builds print the same lines.
+    verification: test
+    needs: [NEED-1]
+    why: A product and a client project need different process records. The tool does not guess the mode, and it shows a record that does not fit the mode (ADR-259).
+  SA-155:
+    statement: A scrum specification shall keep each cycle as a record in records/cycles/. The validator shall check the queue of each cycle and the checks before it closes.
+    kind: functional
+    priority: should
+    status: accepted
+    acceptance:
+      - A cycle with fewer than 3 or more than 7 work packages gets a cycle_check warning at its queue.
+      - An item of the queue that is not a work-package record gets a cycle_check warning. So does an item with no boundary, dataImpacts or invariants.
+      - A requirement of an item with no acceptance criteria gets a cycle_check warning at the item.
+      - A closed cycle gets a cycle_check warning for an open item, for no rulesCodified and for a done item whose tests have no passed result.
+      - A codified rule whose from is not in the queue gets a cycle_check warning at from.
+      - Every warning keeps the record readable, and both validator builds print the same lines.
+    verification: test
+    needs: [NEED-1]
+    why: A short queue with stated limits and a close check keeps a product cycle small and its result tested. The codified rules keep the lessons of each cycle (ADR-259).
+  SA-156:
+    statement: A waterfall specification shall keep each gate sign-off in records/gate-signoffs/, with the digest of each locked file. The validator shall warn at a locked file that changed without approval.
+    kind: functional
+    priority: should
+    status: accepted
+    acceptance:
+      - specarch log signoff writes a gate-signoff record. It holds the gate, the signer role, the date and the digest of each YAML file of the gate's stages.
+      - When an option is missing, specarch log signoff prints one line for each missing option with the choices, writes nothing and exits 1.
+      - A sign-off gets a gate_signoff warning for a missing or wrong gate and for a signer that is not a stakeholder. It also gets one when the gate in front has no sign-off.
+      - A locked file that changed, was removed or was added after the latest sign-off of its gate gets a scope_lock warning at the sign-off.
+      - A change record that is approved and names the file in lockedFiles removes the warning. A change record that waits for a gate with no sign-off does not.
+      - Every warning keeps the record readable, and both validator builds print the same lines.
+    verification: test
+    needs: [NEED-1]
+    why: A client signs off the scope at each gate. A digest shows a later change to a locked file at once, and the change request makes the change visible to the client (ADR-260).

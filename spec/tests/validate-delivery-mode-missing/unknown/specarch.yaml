@@ -1,0 +1,16 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0, deliveryMode: agile }
+timeZone: Asia/Jakarta
+problem:
+  statement: Members cannot renew a loan, so they come back to the desk.
+stakeholders:
+  owner: { description: The product owner. }
+  client-sponsor: { description: The client's named person who signs the gates off. }
+stakeholdersComplete: { by: owner, date: "2026-12-01" }
+requirements:
+  CASE-1:
+    statement: A member shall renew a loan once.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [A second renewal is refused.]

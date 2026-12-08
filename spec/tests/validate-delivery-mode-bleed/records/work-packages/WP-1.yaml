@@ -1,0 +1,9 @@
+specarchRecord: "1.0.0"
+kind: work-package
+id: WP-1
+title: Part 1 of the renewal
+requirements: [CASE-1]
+status: planned
+boundary: []
+dataImpacts: []
+invariants: []

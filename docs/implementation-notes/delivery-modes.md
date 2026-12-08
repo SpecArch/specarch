@@ -21,6 +21,12 @@ this person. The two modes give two different risk profiles:
 flow. A product runs it in short cycles. A client project runs it as phases
 with gates.
 
+[`../delivery-modes.md`](../delivery-modes.md) gives how the tool carries
+each mode. A specification names its mode in `info.deliveryMode`. Scrum
+records each cycle in `records/cycles/`. Waterfall records each gate
+sign-off in `records/gate-signoffs/`, with the digests of the locked
+files.
+
 ## The two modes at a glance
 
 | Dimension | Simplified scrum (product) | Simplified waterfall (client project) |

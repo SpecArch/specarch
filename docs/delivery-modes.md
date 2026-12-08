@@ -1,0 +1,240 @@
+# The two delivery modes in the tool
+
+SpecArch carries two delivery modes: simplified scrum for a product, and
+simplified waterfall for a client project.
+[`implementation-notes/delivery-modes.md`](implementation-notes/delivery-modes.md)
+gives the method of each mode. This page gives the design of the mode in
+the tool: the setting, the records, the checks and what is built. The
+decisions are ADR-259 (the mode and its records) and ADR-260 (the scope
+lock).
+
+In short:
+
+- A specification names its mode in `info.deliveryMode`: `scrum` or
+  `waterfall`. There is no default. A specification with no mode gets the
+  warning `delivery_mode_missing`, which names the key.
+- Both modes use the same specification files and the same trace: need,
+  requirement, design, code, test, deployment. Only the process records
+  are different.
+- Scrum adds one record kind, the cycle. Waterfall adds one record kind,
+  the gate sign-off. Both extend records that exist: the work package
+  and the change request.
+- Every check of a mode is a warning at the record and in the problems
+  file. A record of the other mode is a warning too (`mode_bleed`). No
+  check of a mode refuses a record or stops a build.
+
+## What exists and what is new
+
+The table shows which feature carries each part of a mode.
+
+| Part of a mode | Carried by | New or existing |
+|---|---|---|
+| The mode of a project | `info.deliveryMode` in `specarch.yaml` | New key |
+| Inputs and outputs of an item | The design elements that satisfy the item's requirements (operations, pages, entities) | Existing |
+| Acceptance criteria of an item | `acceptance` of the item's requirements | Existing |
+| An item of the cycle queue | The work-package record (ADR-245) | Existing record |
+| Data impacts, invariants and the file boundary of an item | `dataImpacts`, `invariants` and `boundary` on the work package | New keys |
+| The cycle queue, its close check and the rules it codified | The cycle record, `records/cycles/` | New record kind |
+| The tests that must pass before an item is done | `work_package_unverified` and the test-run records | Existing |
+| A phase gate and its sign-off | The gate sign-off record, `records/gate-signoffs/` | New record kind |
+| The scope lock | The digest of each locked file in the gate sign-off | New |
+| A change request with its effort and decision | The change record and its `effort` and `decision` | Existing |
+| The risk, schedule impact and gate of a change request | `risk`, `scheduleImpactDays`, `waitsFor` and `lockedFiles` on the change record | New keys |
+| The signer of a gate | `signoff.by`, a stakeholder role, the same shape as a commissioning run's sign-off | Existing shape |
+| The approval of the design for code | `specarch approve` and the approval record | Existing |
+| Commissioning and handover in the environment | The commissioning stage and its records | Existing |
+| The text standard | `info.writingStandard`: `ste` by default, `bits` for Indonesian text | Existing |
+
+## The mode setting
+
+`info.deliveryMode` takes one of two values:
+
+- `scrum`: the project is a product that the team owns. The scope changes
+  between cycles.
+- `waterfall`: the project is a client project. The scope is locked at
+  each gate, and a change goes through a change request.
+
+The key has no default. The tool does not choose a mode for a project.
+A specification on meta-model 1.0.0 or later without the key gets one
+warning, `delivery_mode_missing`, at `/info`. A file on an earlier
+meta-model gets no warning, because its schema has no key to set.
+
+The mode tells the validator which records belong to the project. It
+does not change how the specification is read.
+
+## The plain data of the modes
+
+The two modes are one table of data, and one piece of code reads it. The
+table is in `spec/design/enums/delivery.yaml`, and the Go and Swift
+builds hold the same table. A test checks that the Go table and the
+design agree.
+
+| Mode | Its record kinds | Its keys on a change request |
+|---|---|---|
+| `scrum` | `cycle` | none |
+| `waterfall` | `gate-signoff` | `waitsFor`, `lockedFiles` |
+
+The four gates of the waterfall, in their order:
+
+| Gate | The phase it ends | The stages it locks |
+|---|---|---|
+| `specification-and-scope` | 1. Specification and scope lock | `requirements` |
+| `design-and-contract` | 2. Design and contract | `design`, `tests` |
+| `build-and-quality` | 3. Build and gate QA | `implementation` |
+| `acceptance-and-handover` | 4. UAT and handover | `deployment`, `commissioning`, `operation` |
+
+A stage is a folder of the specification. A gate locks the YAML files in
+the folders of its stages.
+
+## Simplified scrum: the cycle
+
+A cycle is one record, `records/cycles/<id>.yaml`:
+
+```yaml
+specarchRecord: "1.0.0"
+kind: cycle
+id: CY-1
+title: A member renews a loan once
+start: "2026-12-01"
+end: "2026-12-05"
+status: closed
+workPackages: [WP-1, WP-2, WP-3]
+rulesCodified:
+  - from: WP-2
+    finding: The draft test wrote the due date without its offset.
+    rule: Every instant in a test fixture carries its offset.
+    where: tests/renew-loan/test.yaml
+```
+
+- `workPackages` is the cycle's specification queue. Each item is a
+  work-package record.
+- A work package of a cycle states its `boundary` (the files, folders or
+  modules that the work stays inside), its `dataImpacts` (the data it
+  changes) and its `invariants` (the rules that must still hold). An
+  empty list says "none" on purpose.
+- `rulesCodified` lists each repeated mistake and each gap in a
+  specification that the cycle turned into a rule or a check. An empty
+  list says that the cycle codified nothing.
+- `status` is `planned`, `open` or `closed`.
+
+The rule `cycle_check` gives a warning at the cycle when:
+
+1. The queue holds fewer than 3 or more than 7 items.
+2. An item is not a work-package record.
+3. An item states no `boundary`, `dataImpacts` or `invariants`, or one of
+   its requirements has no acceptance criteria.
+4. `rulesCodified` names a work package that is not in the queue.
+5. The cycle is `closed` and an item is not `done` or `withdrawn`, a done
+   item has a test with no passed result, or the cycle has no
+   `rulesCodified` key. These are the checks that run before a cycle
+   closes.
+
+## Simplified waterfall: gates, the scope lock and change requests
+
+A gate sign-off is one record, `records/gate-signoffs/<id>.yaml`. Write
+it with `specarch log signoff`, so that no person types a digest:
+
+    specarch log signoff spec --gate specification-and-scope --by client-sponsor --date 2026-11-02
+
+The command writes:
+
+```yaml
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-1
+gate: specification-and-scope
+signoff:
+  by: client-sponsor
+  date: "2026-11-02"
+locked:
+  stages: [requirements]
+  files:
+    - path: requirements/requirements/loans.yaml
+      digest: sha256:...
+```
+
+- `signoff.by` is a stakeholder role: the owner, or the client's named
+  person as a role. The tool never holds a person's name.
+- `locked.files` holds one digest for each file. The digest is the
+  SHA-256 of the file without its problem marks, as the approval digest
+  is. The path is relative to the specification's folder.
+
+The rule `gate_signoff` gives a warning when a gate is signed off before
+the gate in front of it, or when `signoff.by` is not a stakeholder.
+
+The rule `scope_lock` compares the latest sign-off of each gate with the
+files on disk. It gives a warning at the sign-off for each locked file
+that is changed, removed or added after the sign-off, unless an approved
+change request covers it. A change request covers a file when:
+
+1. its `lockedFiles` names the file, and
+2. its `decision.outcome` is `approved`, and
+3. the gate that its `waitsFor` names, when it names one, is signed off.
+
+A path outside the specification's folder also gets the warning, because
+a lock holds only the specification's own files.
+
+A change request in a waterfall project states its impact:
+
+```yaml
+kind: change
+id: CR-4
+title: Show the fine on the loan page
+effort: { estimatedHours: 6 }
+risk: low
+scheduleImpactDays: 1
+waitsFor: design-and-contract
+lockedFiles: [requirements/requirements/loans.yaml]
+decision: { by: client-sponsor, date: "2026-11-09", outcome: approved, why: The fine is part of the contract. }
+```
+
+## The mode check (mode bleed)
+
+The rule `mode_bleed` gives a warning when a record does not belong to
+the mode:
+
+- A `waterfall` project has a cycle record. A locked client contract is
+  run as a backlog.
+- A `scrum` project has a gate sign-off, or a change request with
+  `waitsFor` or `lockedFiles`. A product build carries a client's gate
+  ceremony.
+
+A specification with no mode gets no `mode_bleed` warning. Its
+`delivery_mode_missing` warning comes first.
+
+## The slices
+
+The first slice is built: the mode setting, the cycle and its close
+check, the gate sign-off with the scope lock, the change request keys,
+`specarch log signoff` and the mode check. The slices that follow:
+
+1. The mode in an estate file, which each module takes when it names no
+   mode of its own.
+2. `specarch document uat`: a checklist of the acceptance criteria of
+   the requirements that the latest `specification-and-scope` sign-off
+   locks.
+3. `specarch document handover` for waterfall: the list of deployment
+   artifacts, runbooks and gate sign-off records.
+4. The cycles in the progress document, and the new change request keys
+   in the change register.
+
+## A worked example of each mode
+
+The cases in `spec/tests/` run each mode with made-up data:
+
+- `validate-delivery-scrum-cycle` is a product with a closed cycle of
+  three work packages. One package is still in progress, so the close
+  check warns.
+- `validate-delivery-waterfall-scope-lock` is a client project with a
+  signed `specification-and-scope` gate. One locked file changed after
+  the sign-off, and an approved change request covers it. A second
+  locked file changed with no change request, so the scope lock warns.
+- `validate-delivery-mode-bleed` is a waterfall project with a cycle
+  record.
+- `validate-delivery-mode-missing` is a specification with no mode.
+- `log-signoff-writes-record` writes a sign-off with the digests.
+
+`examples/fines-contract/` is the waterfall mode as a project. The client
+sponsor signed off its first gate with `specarch log signoff`, and a
+change request to the locked fines file waits for the next gate.
+SpecArch's own specification and the other examples use the scrum mode.

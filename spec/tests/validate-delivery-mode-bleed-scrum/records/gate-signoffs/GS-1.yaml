@@ -1,0 +1,6 @@
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-1
+gate: specification-and-scope
+signoff: { by: client-sponsor, date: "2026-12-02" }
+locked: { stages: [requirements], files: [] }

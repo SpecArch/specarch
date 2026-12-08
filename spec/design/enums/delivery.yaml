@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+enums:
+  DeliveryMode:
+    type: string
+    description: |
+      The delivery mode of a project, in info.deliveryMode. The mode names
+      the process records that belong to the project. Both modes use the
+      same specification files and the same trace. The Go and Swift builds
+      hold the same table, and a test checks it against this enum. The
+      gates of the waterfall are record values in kebab case, as the
+      record kinds are. So the waterfall's description lists them, and
+      they are not an enum of their own.
+    enum: [scrum, waterfall]
+    valueDescriptions:
+      scrum: "simplified scrum, for a product the team owns; its record kind is cycle; no key of a change request belongs to it only"
+      waterfall: "simplified waterfall, for a client project; its record kind is gate-signoff; the keys waitsFor and lockedFiles of a change request belong to it; its gates, in order: specification-and-scope locks requirements; design-and-contract locks design, tests; build-and-quality locks implementation; acceptance-and-handover locks deployment, commissioning, operation"
+    satisfies: [SA-154, SA-156]

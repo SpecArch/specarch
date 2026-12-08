@@ -1,0 +1,9 @@
+specarchRecord: "1.0.0"
+kind: work-package
+id: WP-1
+title: Renew a loan once
+requirements: [CASE-1]
+status: done
+boundary: [design/operations/renew-loan.yaml]
+dataImpacts: [Loan.renewals]
+invariants: [A loan has at most one renewal.]

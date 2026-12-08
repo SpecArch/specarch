@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a waterfall client project that carries a cycle record of three work packages, as a backlog would"
+when: validate is run
+then: "it warns mode_bleed at the cycle's kind, still runs the cycle's own checks, and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-154]

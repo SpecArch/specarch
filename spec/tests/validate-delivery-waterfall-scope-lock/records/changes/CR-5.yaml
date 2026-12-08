@@ -1,0 +1,20 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-5
+title: Keep the phone number of a member
+raisedBy: owner
+raised: "2026-11-06"
+phase: development
+type: additive
+urgency: normal
+reason: The desk calls a member when a book is late.
+cause: changed
+affects: { changes: [CASE-2] }
+impact: minor
+effort: { estimatedHours: 3 }
+risk: medium
+scheduleImpactDays: 2
+waitsFor: design-and-contract
+lockedFiles: [requirements/requirements/members.yaml]
+decision: { by: client-sponsor, date: "2026-11-10", outcome: approved, why: The call saves a letter. }
+status: approved

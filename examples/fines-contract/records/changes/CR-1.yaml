@@ -1,0 +1,21 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-1
+title: Cap the fine of one loan at the price of the book
+raisedBy: client-sponsor
+raised: "2026-11-05"
+phase: development
+type: perfective
+urgency: normal
+reason: A loan that is months late gets a fine larger than the price of the book, and the desk cannot collect it.
+cause: changed
+affects:
+  changes: [FC-2]
+impact: minor
+effort:
+  estimatedHours: 4
+risk: low
+scheduleImpactDays: 1
+waitsFor: design-and-contract
+lockedFiles: [requirements/requirements/fines.yaml]
+status: analysed

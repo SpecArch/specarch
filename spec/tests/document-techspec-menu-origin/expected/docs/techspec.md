@@ -4,6 +4,10 @@
 
 Version 1.0.0 of the specification: 2 pages, 4 tests and 1 decision. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
+**Problems:** 1 warning concerns this document; it is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+
+**Problem:** warning: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md) [delivery_mode_missing@specarch.yaml#/info]
+
 ## 1. Introduction and goals
 
 ### Stakeholders

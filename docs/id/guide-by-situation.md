@@ -968,9 +968,16 @@ membawa log perubahan di dalam berkas: keputusan mengatakan mengapa sebuah
 elemen seperti adanya, dan catatan serta git mengatakan apa yang berubah
 kapan.
 
+Di proyek waterfall (`info.deliveryMode: waterfall`), perubahan pada
+berkas yang dikunci oleh sign-off sebuah gate menyebut berkas itu di
+`lockedFiles`, dan gate yang ditunggunya di `waitsFor`.
+`specarch log signoff` mencatat sign-off sebuah gate beserta digest setiap
+berkas yang dikunci. Warning `scope_lock` menandai berkas terkunci yang berubah tanpa
+change request yang sudah disetujui.
+
 **Lebih dalam.** `docs/maintenance.md` (Change requests, Releases and
 versions, The diff verb), `docs/changes.md` (register SpecArch sendiri,
-dibangkitkan).
+dibangkitkan), `docs/delivery-modes.md` (dua delivery mode).
 
 <!-- situation: large-change-late -->
 ## Perubahan besar di akhir siklus hidup

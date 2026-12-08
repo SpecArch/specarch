@@ -5,6 +5,7 @@ info:
   title: Catalogue Service
   name: catalogue-service
   version: 0.1.0
+  deliveryMode: scrum
   description: |
     The book records of a small library, which the catalogue team keeps
     and the lending desk reads. It is the second module of the estate in

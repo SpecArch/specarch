@@ -11,6 +11,7 @@
 //	specarch merge [--vocabulary <file>]... [--dry-run] --out <folder> <tree>...
 //	specarch log [options] <folder>
 //	specarch log test-run --results <file> [options] <folder>
+//	specarch log signoff --gate <gate> --by <role> --date <date> [--note <text>] [--dry-run] <folder>
 //	specarch diff <old> <new>
 //	specarch check [--allowlist <file>] [--since <revision>] <specification> <dump>...
 //	specarch derive [--fill] [--dry-run] <folder>...
@@ -60,6 +61,9 @@ const usage = `usage:
   specarch log test-run --results <file> --environment <environment> --at <instant> --by <role> [--version <version>] [--build <build>] [--digest <digest>] [--open-defect <test>]... [--severity <severity>] [--phase <phase>] [--dry-run] <folder>
                                             record a run of the tests from a JUnit XML file under records/, each
                                             test case mapped to its test; one that maps to none is kept and printed
+  specarch log signoff --gate <gate> --by <role> --date <date> [--note <text>] [--dry-run] <folder>
+                                            record the sign-off of a waterfall gate with the digest of each file
+                                            it locks, so that the scope lock finds a later change
   specarch approve --by <stakeholder> [--session <session>] [--date <date>] [--dry-run] <folder>...
                                             record that the documents were read and the specification is approved
   specarch generate <target> [--out <folder>] [--check | --dry-run] [--unapproved] [--as-is] [--estate <file>] [--environment <environment>] <folder>...

@@ -59,6 +59,17 @@ Sederhana where `info.writingStandard` names `bits` (ADR-258), at the
 text's line, and `info.writingStandard: none` turns it off. "The writing standard" in
 `docs/conventions.md` lists what it finds and what a person judges.
 
+The checks of the delivery modes (ADR-259, ADR-260) are warnings too, so
+a missing or wrong process record never stops a build:
+`delivery_mode_missing` (no `info.deliveryMode`, or a value that is not a
+mode), `mode_bleed` (a record of the other mode), `cycle_check` (a cycle
+queue outside 3 to 7 items, a work package without its boundary, data
+impacts, invariants or acceptance criteria, or a closed cycle with open
+work), `gate_signoff` (a sign-off with no gate, signer or locked files, or a
+gate signed before the gate it follows) and
+`scope_lock` (a locked file changed after its sign-off with no approved
+change request that names it). `docs/delivery-modes.md` gives each one.
+
 ### 2.2 Place: file, line, column, pointer
 
 - The file is the fragment the author edits, named relative to the folder

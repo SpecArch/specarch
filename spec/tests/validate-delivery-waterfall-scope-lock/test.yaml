@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a waterfall client project with a specification-and-scope sign-off written by specarch log signoff; after it, one locked file changed under an approved change request, one changed under an approved change request that waits for a gate not signed off yet, and one file was added; a second sign-off skips the gate in front of it, names a signer that is no stakeholder and holds no locked files"
+when: validate is run
+then: "it warns scope_lock at the changed file whose change request waits for an unsigned gate and at the added file, and not at the file the change request covers; it warns gate_signoff at the skipped gate, the unknown signer and the missing locked files; it gives no mode_bleed and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-156]

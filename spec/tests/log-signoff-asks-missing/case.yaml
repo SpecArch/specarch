@@ -1,0 +1,8 @@
+arguments: [log, signoff, project]
+exitStatus: 1
+standardOutput: |
+  missing --gate: ask which gate is signed off; one of specification-and-scope, design-and-contract, build-and-quality, acceptance-and-handover
+  missing --by: ask who signed the gate off, by role: the owner, or the client's named person as a role; one of client-sponsor, owner
+  missing --date: ask the date of the sign-off, written as 2026-11-02
+standardError: |
+  specarch log signoff: 3 options not given; ask what each line above asks, and run it again with every option; nothing written

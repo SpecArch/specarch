@@ -5,6 +5,7 @@ info:
   title: Lending Desk
   name: lending-desk
   version: 0.1.0
+  deliveryMode: scrum
   tracksOrigin: true
   wireNames: snake_case
   description: |

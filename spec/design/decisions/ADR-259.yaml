@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-259:
+    title: A specification names its delivery mode, scrum or waterfall, and each mode adds one record kind
+    status: accepted
+    date: "2026-12-09"
+    context: |
+      The owner decided on 2026-12-08 that SpecArch is used in two
+      delivery modes. A product the team owns uses simplified scrum. A
+      client project uses simplified waterfall. The owner keeps the same
+      authority over invariants, security boundaries, architecture and
+      final QA in both modes. docs/implementation-notes/delivery-modes.md
+      gives the method of each mode. The tool did not carry the modes.
+
+      Most parts of a mode exist already. The work package holds an item
+      of the delivery (ADR-245). The change record holds effort and a
+      decision. The commissioning stage holds the handover in the
+      environment. Only the process records of a mode are new.
+    decision: |
+      1. info.deliveryMode in specarch.yaml takes scrum or waterfall. The
+         key has no default. A specification on meta-model 1.0.0 or later
+         without it gets the warning delivery_mode_missing at /info. A
+         value that is not a mode gets the same warning at the value.
+      2. The modes are plain data: spec/design/enums/delivery.yaml, and
+         the same table in the Go and the Swift builds. A Go test checks
+         that the table and the design agree. Each mode names its record
+         kinds and its keys on a change request. The waterfall names its
+         four gates in their order, each with the stages it locks.
+      3. Scrum adds the record kind cycle in records/cycles/. A cycle
+         holds a queue of 3 to 7 work packages, a status and the rules it
+         codified. The work package gets boundary, dataImpacts and
+         invariants. The rule cycle_check warns at a queue that is too
+         short or too long and at an item that states too little. It
+         also warns at a closed cycle with an open item, with no
+         rulesCodified, or with an item whose tests have not passed.
+      4. Waterfall adds the record kind gate-signoff in
+         records/gate-signoffs/ (ADR-260). The change record gets risk,
+         scheduleImpactDays, waitsFor and lockedFiles.
+      5. The rule mode_bleed warns at a record of the other mode, and at
+         waitsFor and lockedFiles on a change record in a scrum
+         specification.
+      6. Every rule of a mode is a warning at the entry and in the
+         problems file. The envelope of a record and the type of each
+         key stay in the record schema, as for every other record.
+    why: |
+      A warning that names the key makes the choice a human decision. A
+      default would choose the mode for the owner without a word. One
+      table and one piece of code keep the two modes the same in shape,
+      and a third mode would add only data. Each mode reuses the records
+      that exist, so the two modes share the trace from need to
+      deployment.
+    alternatives:
+      - option: A default mode of scrum
+        why: |
+          A client project with no mode would run without its gates and
+          nobody would see it. The request says that no default picks a
+          mode silently.
+      - option: A separate specification format for each mode
+        why: |
+          The specification files and the trace are the same in both
+          modes. Two formats would split the validator and the
+          documents for no gain.
+      - option: Errors for a record of the other mode
+        why: |
+          A compiler for specifications reads what it is given. A
+          project that changes its mode keeps its old records, and an
+          error would stop its build.
+    consequences: |
+      Every specification on meta-model 1.0.0 gets one warning until it
+      names its mode. The estate-level mode, the UAT checklist, the
+      handover list and the records in the documents are later slices.
+    weighs: [QG-1, QG-2]
+    satisfies: [SA-154, SA-155]
+    restsOn: [ADR-245]

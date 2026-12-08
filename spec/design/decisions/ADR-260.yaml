@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-260:
+    title: A gate sign-off holds the digest of each file it locks, and a later change needs an approved change request
+    status: accepted
+    date: "2026-12-09"
+    context: |
+      In a client project, the client signs off the scope at each gate.
+      After the sign-off, a change to the locked scope goes through a
+      change request with its effort, risk and schedule impact. Without
+      a record of what was signed, nobody can see that a locked file
+      changed.
+    decision: |
+      1. The waterfall has four gates, in this order:
+         specification-and-scope, design-and-contract, build-and-quality
+         and acceptance-and-handover. Each gate locks the YAML files in
+         the folders of its stages.
+      2. specarch log signoff writes a gate-signoff record. The record
+         holds the gate, signoff.by, signoff.date, the stages and one
+         digest for each locked file. The digest is the SHA-256 of the
+         file without its problem marks, as the approval digest is. The
+         path is relative to the specification's folder.
+      3. signoff.by is a stakeholder role. The tool never holds a
+         person's name.
+      4. The rule gate_signoff warns at a sign-off with no gate or a
+         wrong gate, and at a signer that is not a stakeholder. It also
+         warns when the gate in front has no sign-off on or before the
+         date.
+      5. The rule scope_lock compares the latest sign-off of each gate
+         with the files on disk. It warns at the sign-off for each
+         locked file that changed, was removed or was added after it.
+         An approved change request covers a file that its lockedFiles
+         names. It does not cover the file when its waitsFor names a gate
+         with no sign-off.
+         A locked path outside the specification's folder also gets the
+         warning.
+    why: |
+      A digest finds a change at once and needs no history. The tool
+      writes the digests, so no person types one. Marks are left out of
+      the digest, so a run of the validator does not break a lock. A
+      warning keeps the build going and still shows the change to the
+      owner and the client.
+    alternatives:
+      - option: Read the lock from git history at the sign-off commit
+        why: |
+          A specification can live outside git, or in a repository whose
+          history is rewritten. The record alone is enough to check the
+          lock.
+      - option: One digest over all locked files
+        why: |
+          It shows that something changed but not which file. A change
+          request names files, so the lock compares file by file.
+      - option: The signer's name in the record
+        why: |
+          The repository can be public, and a name is personal data. A
+          stakeholder role names the authority, which is what the gate
+          needs.
+    consequences: |
+      A project that edits a locked file sees a warning until a change
+      request covers it or the gate is signed off again. A new sign-off
+      of the same gate replaces the old lock.
+    weighs: [QG-1, QG-2]
+    satisfies: [SA-156]
+    restsOn: [ADR-259]

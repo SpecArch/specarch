@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.8.4-dev of the specification: 150 requirements, 5 entities, 31 commands, 7 algorithms, 1149 tests, 241 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 commands, 7 algorithms, 1157 tests, 243 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -93,11 +93,11 @@ The qualities that matter most, in rank order: when two pull apart, the higher r
 | ci-job | The continuous-integration job that checks every change of a project that uses SpecArch. | Every check runs with one command and answers with an exit status |
 | owner | The person who owns SpecArch, decides its design where a question is put to them, and approves its releases. | A design choice put to them is explained in plain words with an example, so it can be settled in one reading; What was decided, by whom and on what date is written in the specification, not in a conversation |
 
-**Problem on specification-author:** warning: unheard: specification-author was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-134, requirement SA-14, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-150, requirement SA-151, requirement SA-152, requirement SA-153, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-21, requirement SA-22, requirement SA-26, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-30, requirement SA-31, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-4, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-6, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91, requirement SA-95 and requirement SA-96 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/specification-author]
+**Problem on specification-author:** warning: unheard: specification-author was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-134, requirement SA-14, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-150, requirement SA-151, requirement SA-152, requirement SA-153, requirement SA-154, requirement SA-155, requirement SA-156, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-21, requirement SA-22, requirement SA-26, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-30, requirement SA-31, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-4, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-6, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91, requirement SA-95 and requirement SA-96 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/specification-author]
 
 **Note on specification-author:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.2: Stakeholders are identified at the start, and their needs are the input to every requirement. <https://www.iso.org/standard/72089.html>
 
-**Problem on implementer:** warning: unheard: implementer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-10, requirement SA-146, requirement SA-147, requirement SA-150, requirement SA-152, requirement SA-153, requirement SA-2, requirement SA-21, requirement SA-22, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-31, requirement SA-32, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-37, requirement SA-38, requirement SA-39, requirement SA-4, requirement SA-40, requirement SA-41, requirement SA-42, requirement SA-43, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-49, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-52, requirement SA-53, requirement SA-54, requirement SA-55, requirement SA-56, requirement SA-6, requirement SA-61, requirement SA-62, requirement SA-63, requirement SA-65, requirement SA-66, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-77, requirement SA-78, requirement SA-80, requirement SA-81, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-87, requirement SA-88, requirement SA-89, requirement SA-9, requirement SA-91, requirement SA-92, requirement SA-93, requirement SA-94, requirement SA-95 and requirement SA-98 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/implementer]
+**Problem on implementer:** warning: unheard: implementer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-10, requirement SA-146, requirement SA-147, requirement SA-150, requirement SA-152, requirement SA-153, requirement SA-154, requirement SA-155, requirement SA-156, requirement SA-2, requirement SA-21, requirement SA-22, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-31, requirement SA-32, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-37, requirement SA-38, requirement SA-39, requirement SA-4, requirement SA-40, requirement SA-41, requirement SA-42, requirement SA-43, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-49, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-52, requirement SA-53, requirement SA-54, requirement SA-55, requirement SA-56, requirement SA-6, requirement SA-61, requirement SA-62, requirement SA-63, requirement SA-65, requirement SA-66, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-77, requirement SA-78, requirement SA-80, requirement SA-81, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-87, requirement SA-88, requirement SA-89, requirement SA-9, requirement SA-91, requirement SA-92, requirement SA-93, requirement SA-94, requirement SA-95 and requirement SA-98 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/implementer]
 
 **Problem on reviewer:** warning: unheard: reviewer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-12, requirement SA-13, requirement SA-134, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-15, requirement SA-150, requirement SA-151, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-22, requirement SA-23, requirement SA-24, requirement SA-25, requirement SA-26, requirement SA-30, requirement SA-35, requirement SA-36, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-68, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-73, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91 and requirement SA-97 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/reviewer]
 
@@ -158,6 +158,7 @@ The interfaces the system offers, as its clients see them.
 | init | Write the smallest specification that validates into a new folder | public | 0: the specification was written, or with --dry-run would be; 2: usage error, a folder that already holds specarch.yaml, or a path that could not be written |
 | log | Record one communication with a stakeholder, from what the analyst reports in chat, as a record beside the specification | public | 0: the record is written; 1: nothing written, since a required option is missing or a value names what the specification does not have; or written, while the specification has errors; 2: usage error, or a file that could not be read or written |
 | log test-run | Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification, each result mapped to its test | public | 0: the record is written; a testcase that maps to no test is printed and kept, and does not change the status; 1: nothing written, since a required option is missing or a value names what the specification and its records do not have, or the results file is refused; or written, while the specification has errors; 2: usage error, or a file that could not be read or written |
+| log signoff | Record the sign-off of one gate of the simplified waterfall as a gate-signoff record, with the digest of each locked file | public | 0: the record is written; 1: nothing written, since a required option is missing or a value is refused; or written, while the specification has errors; 2: usage error, or a file that could not be read or written |
 | mcp | Serve every command as a tool of the Model Context Protocol, over standard input and output | public | 0: standard input ended; 2: usage error, --json given, or standard input or output that could not be read or written |
 | merge | Merge the partial specifications the readers wrote into one | public | 0: the merged specification was written; 1: a tree could not be merged: it does not track origin, validate reports an error in it, it holds implementation files or records or a test that is not the draft derive writes for it, or it declares a source another tree declares differently, or whose paths changed after the commit a tree read them at; or a vocabulary that is not one this build reads; 2: usage error, fewer than two trees, two vocabularies of one language, or a folder or file that could not be read or written |
 | model | Print the specifications as one JSON document, for a program | public | 0: printed; 2: usage error, a path could not be read, or a folder holds no specification, no implementation file and no estate |
@@ -338,6 +339,8 @@ Primary key: path.
 
 | Enum | Value | Meaning |
 |---|---|---|
+| DeliveryMode | scrum | simplified scrum, for a product the team owns; its record kind is cycle; no key of a change request belongs to it only |
+| DeliveryMode | waterfall | simplified waterfall, for a client project; its record kind is gate-signoff; the keys waitsFor and lockedFiles of a change request belong to it; its gates, in order: specification-and-scope locks requirements; design-and-contract locks design, tests; build-and-quality locks implementation; acceptance-and-handover locks deployment, commissioning, operation |
 | DocumentKind | specification | a specification, the tree rooted at `specarch.yaml`; its design side is the SpecArch Definition (SDF) |
 | DocumentKind | implementation | a SpecArch Implementation File (SIF), `<name>.<stack>.specarch-implementation.yaml`, one stack's implementation of a specification |
 | DocumentFormat | md | <target>.md, the Markdown document: the source form every other is rendered from |
@@ -569,6 +572,11 @@ Primary key: path.
 | Rule | scenario_uncovered | as a warning, at a requirement of priority must, neither rejected nor retired nor held elsewhere, that no step of any scenario names, once the specification has a scenario; as an error when info.scenarioCoverage is error, scenarios or none (ADR-251) |
 | Rule | question_consequences | as a warning, at an option of a must or should decision question that its consequences do not explain; as an error, at an entry of a question's consequences that names none of its options (ADR-255) |
 | Rule | writing_standard | as a warning, once at each text that breaks a measurable rule of its writing standard: for ste, a long sentence, a passive with by, or an idiom from the list; for bits, a long sentence, a passive with oleh, a phrase from the lists of aturan.json, more than two yang or a long chain of nouns, in Indonesian; with a list of ste and bits, each text by the standard of its language; off when info.writingStandard is none (ADR-256, ADR-258) |
+| Rule | delivery_mode_missing | as a warning, at /info of a specification on meta-model 1.0.0 or later: it names no info.deliveryMode, or a value that is not scrum or waterfall; the tool does not pick a mode, and it reads the specification the same way (ADR-259) |
+| Rule | mode_bleed | as a warning, at a record that belongs to the other delivery mode: a cycle in a waterfall project, or a gate sign-off or a change request's waitsFor or lockedFiles in a scrum project; not given while the specification names no mode (ADR-259) |
+| Rule | cycle_check | as a warning, at a cycle record: a queue of fewer than 3 or more than 7 work packages, an item that is not a work package, an item with no boundary, dataImpacts or invariants, a requirement of an item with no acceptance criteria, a codified rule from a package outside the queue, a status that is not planned, open or closed, and, once the cycle is closed, an item not done or withdrawn, a done item with a test that has no passed result, or no rulesCodified (ADR-259) |
+| Rule | gate_signoff | as a warning, at a gate sign-off record: no gate or a name that is not a gate, no signoff with by and date, a signer that is not a stakeholder, no sign-off of the gate in front of it on or before its date, or no locked files (ADR-259) |
+| Rule | scope_lock | as a warning, at the latest sign-off of each gate: a locked file whose digest changed, a locked file removed, or a file added to a locked stage after the sign-off, with no approved change request that names it in lockedFiles and whose waitsFor gate is signed off; a locked path outside the specification's folder (ADR-260) |
 | Severity | error | the file is invalid |
 | Severity | warning | printed, but the file stays valid; missing test scenarios, change-log phrases, traceability gaps and elements without origin |
 
@@ -5001,6 +5009,66 @@ sequenceDiagram
   P->>F: read records/<results path>
   P->>F: write records/test-runs/TR-<n>.yaml
   P->>F: write records/defects/DEF-<n>.yaml
+  P-->>U: exit status 0, 1, 2
+```
+
+### Command log signoff
+
+Validates its input first and prints the errors of an invalid
+specification. Then it works on what it could read (ADR-065).
+
+Writes one gate-signoff record, `records/gate-signoffs/GS-<n>.yaml`.
+The number is the next after the largest that a gate-signoff record
+carries. The record holds the gate (`--gate`), the role that signed
+it (`--by`), the date (`--date`) and a note (`--note`), when given.
+
+The record also holds the stages of the gate and one entry for each
+YAML file in their folders. Each entry has the path, relative to the
+specification's folder, and a digest. The digest is the SHA-256 of
+the file without its problem marks, as the approval digest is. The
+validator compares the digests with the files later (scope_lock,
+ADR-260).
+
+The command guesses nothing. For each missing gate, role or date,
+it prints one line on standard output with the question to ask and
+the choices. It then writes nothing and exits 1. With `--json`, the
+lines are under `log.missing` (ADR-220).
+
+It refuses a wrong gate, a role that is not a stakeholder and a date
+not written as 2026-11-02. It then writes nothing and exits 1.
+
+When the mode of the specification is not waterfall, it writes the
+record. It also prints a warning on standard error. The validator then warns
+mode_bleed or delivery_mode_missing. With `--dry-run` it prints the
+record and writes nothing.
+
+**Insight:** A client signs off the scope at each gate. The tool takes the digests, so no person types one, and the record shows later which locked file changed.
+
+| Argument or option | Type | Required | Description |
+|---|---|---|---|
+| `<folder>` | string | yes | The folder holding the specification; the record goes into records/gate-signoffs/ beside it. |
+| `--gate` | string |   | The gate that is signed off: specification-and-scope, design-and-contract, build-and-quality or acceptance-and-handover. |
+| `--by` | string |   | The role that signed the gate off, a stakeholder of the specification. It is the owner, or the client's named person as a role, never a person's name. |
+| `--date` | date |   | The date of the sign-off, such as 2026-11-02. |
+| `--note` | string |   | A short note on the sign-off, such as the meeting where the client signed it. |
+| `--dry-run` | bool |   | Check everything and write nothing; print the record it would write. |
+
+Reads `{folder}`: The specification, its stakeholders and its mode, the YAML files of the gate's stages, and the gate-signoff records for the next ID.
+
+Writes `records/gate-signoffs/GS-<n>.yaml`: The gate-signoff record, under the next number; refused when a file of that name exists.
+
+Standard output: The errors of an invalid specification; then, when something is missing, one line per missing option with the question to ask; or the path of the record written.
+
+Standard error: A usage message on a usage error, the reason for a refusal, one line that names the record written with its count of files, and a warning when the mode is not waterfall.
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant P as SpecArch toolchain
+  participant F as Files
+  U->>P: log signoff <folder>
+  P->>F: read {folder}
+  P->>F: write records/gate-signoffs/GS-<n>.yaml
   P-->>U: exit status 0, 1, 2
 ```
 
@@ -22856,6 +22924,117 @@ aturan.json in swift/embed-schemas.sh.
 
 **Insight:** An Indonesian writer reads advice in Indonesian faster. The frame stays English, like every SpecArch diagnostic, so a tool that reads the problems file needs no change. One data file for both builds keeps the two builds the same. A list for two languages lets one project keep its English and its Indonesian text checked, each by its own rules. Marker words decide a text's language without a dictionary and give the same result in both builds. A folder with no link to SpecArch code moves later without any edit.
 
+### ADR-259: A specification names its delivery mode, scrum or waterfall, and each mode adds one record kind
+
+Status: accepted, 2026-12-09.
+
+Rests on: [ADR-245](#adr-245-intent-phase-2-builds-the-work-package-record-kind-work-package-in-recordswork-packages-its-effort-in-the-change-records-shape-assignedto-a-free-name-its-references-under-record_ref-work_package_cycle-as-an-error-at-each-link-on-the-cycle-six-warnings-held-to-live-packages-only-and-read-from-the-designs-reference-graph-the-test-run-records-and-the-deployments-and-the-work-packages-section-of-document-progress-and-the-tests-by-work-package-section-of-the-test-plan-both-only-once-a-package-is-recorded).
+
+Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-2 (rank 2, interaction-capability).
+
+Alternatives not taken: A default mode of scrum: A client project with no mode would run without its gates and
+nobody would see it. The request says that no default picks a
+mode silently. A separate specification format for each mode: The specification files and the trace are the same in both
+modes. Two formats would split the validator and the
+documents for no gain. Errors for a record of the other mode: A compiler for specifications reads what it is given. A
+project that changes its mode keeps its old records, and an
+error would stop its build.
+
+Context: The owner decided on 2026-12-08 that SpecArch is used in two
+delivery modes. A product the team owns uses simplified scrum. A
+client project uses simplified waterfall. The owner keeps the same
+authority over invariants, security boundaries, architecture and
+final QA in both modes. docs/implementation-notes/delivery-modes.md
+gives the method of each mode. The tool did not carry the modes.
+
+Most parts of a mode exist already. The work package holds an item
+of the delivery (ADR-245). The change record holds effort and a
+decision. The commissioning stage holds the handover in the
+environment. Only the process records of a mode are new.
+
+Decision: 1. info.deliveryMode in specarch.yaml takes scrum or waterfall. The
+   key has no default. A specification on meta-model 1.0.0 or later
+   without it gets the warning delivery_mode_missing at /info. A
+   value that is not a mode gets the same warning at the value.
+2. The modes are plain data: spec/design/enums/delivery.yaml, and
+   the same table in the Go and the Swift builds. A Go test checks
+   that the table and the design agree. Each mode names its record
+   kinds and its keys on a change request. The waterfall names its
+   four gates in their order, each with the stages it locks.
+3. Scrum adds the record kind cycle in records/cycles/. A cycle
+   holds a queue of 3 to 7 work packages, a status and the rules it
+   codified. The work package gets boundary, dataImpacts and
+   invariants. The rule cycle_check warns at a queue that is too
+   short or too long and at an item that states too little. It
+   also warns at a closed cycle with an open item, with no
+   rulesCodified, or with an item whose tests have not passed.
+4. Waterfall adds the record kind gate-signoff in
+   records/gate-signoffs/ (ADR-260). The change record gets risk,
+   scheduleImpactDays, waitsFor and lockedFiles.
+5. The rule mode_bleed warns at a record of the other mode, and at
+   waitsFor and lockedFiles on a change record in a scrum
+   specification.
+6. Every rule of a mode is a warning at the entry and in the
+   problems file. The envelope of a record and the type of each
+   key stay in the record schema, as for every other record.
+
+Consequences: Every specification on meta-model 1.0.0 gets one warning until it
+names its mode. The estate-level mode, the UAT checklist, the
+handover list and the records in the documents are later slices.
+
+**Insight:** A warning that names the key makes the choice a human decision. A default would choose the mode for the owner without a word. One table and one piece of code keep the two modes the same in shape, and a third mode would add only data. Each mode reuses the records that exist, so the two modes share the trace from need to deployment.
+
+### ADR-260: A gate sign-off holds the digest of each file it locks, and a later change needs an approved change request
+
+Status: accepted, 2026-12-09.
+
+Rests on: [ADR-259](#adr-259-a-specification-names-its-delivery-mode-scrum-or-waterfall-and-each-mode-adds-one-record-kind).
+
+Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-2 (rank 2, interaction-capability).
+
+Alternatives not taken: Read the lock from git history at the sign-off commit: A specification can live outside git, or in a repository whose
+history is rewritten. The record alone is enough to check the
+lock. One digest over all locked files: It shows that something changed but not which file. A change
+request names files, so the lock compares file by file. The signer's name in the record: The repository can be public, and a name is personal data. A
+stakeholder role names the authority, which is what the gate
+needs.
+
+Context: In a client project, the client signs off the scope at each gate.
+After the sign-off, a change to the locked scope goes through a
+change request with its effort, risk and schedule impact. Without
+a record of what was signed, nobody can see that a locked file
+changed.
+
+Decision: 1. The waterfall has four gates, in this order:
+   specification-and-scope, design-and-contract, build-and-quality
+   and acceptance-and-handover. Each gate locks the YAML files in
+   the folders of its stages.
+2. specarch log signoff writes a gate-signoff record. The record
+   holds the gate, signoff.by, signoff.date, the stages and one
+   digest for each locked file. The digest is the SHA-256 of the
+   file without its problem marks, as the approval digest is. The
+   path is relative to the specification's folder.
+3. signoff.by is a stakeholder role. The tool never holds a
+   person's name.
+4. The rule gate_signoff warns at a sign-off with no gate or a
+   wrong gate, and at a signer that is not a stakeholder. It also
+   warns when the gate in front has no sign-off on or before the
+   date.
+5. The rule scope_lock compares the latest sign-off of each gate
+   with the files on disk. It warns at the sign-off for each
+   locked file that changed, was removed or was added after it.
+   An approved change request covers a file that its lockedFiles
+   names. It does not cover the file when its waitsFor names a gate
+   with no sign-off.
+   A locked path outside the specification's folder also gets the
+   warning.
+
+Consequences: A project that edits a locked file sees a warning until a change
+request covers it or the gate is signed off again. A new sign-off
+of the same gate replaces the old lock.
+
+**Insight:** A digest finds a change at once and needs no history. The tool writes the digests, so no person types one. Marks are left out of the digest, so a run of the validator does not break a lock. A warning keeps the build going and still shows the change to the owner and the client.
+
 ## 10. Quality requirements
 
 The design tests: what must hold on every implementation. Golden scenarios succeed; red scenarios are refused.
@@ -23454,6 +23633,9 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | log-asks-missing-json | command log | system | red | a specification with the stakeholders owner and library-board and an open question Q-1 | log is run with --json and only --type answer | it prints one JSON object whose log.missing lists each missing option with the question to put and the choices, the question among them since an answer names one, writes nothing and exits 1 |
 | log-dry-run | command log | system | golden | a specification with an open question Q-1 and no communication record | log is run with every option of an answer and --dry-run | it prints the record it would write as would write, then the path and the decide line, writes nothing, and exits 0 |
 | log-evidence-outside | command log | system | red | a specification and a records/ folder beside it | log is run naming the specification's own root file as evidence, which is not under records/ | it refuses, naming the file and where evidence lives, writes nothing and exits 1 |
+| log-signoff-asks-missing | command log signoff | system | red | a waterfall client project | log signoff is run with no gate, no signer and no date | it prints one line per missing option with the question to ask and the gates or the stakeholders to choose from, writes nothing and exits 1 |
+| log-signoff-usage-error | command log signoff | system | red | a waterfall client project, and the role named with --from, the option of log that names who said something | log signoff is run with --from in place of --by | it prints that log signoff has no option --from, the options it has and how to use it, and exits 2 |
+| log-signoff-writes-record | command log signoff | system | golden | a waterfall client project with the stages requirements and design, where a requirements file carries a problem mark | log signoff is run for the gate specification-and-scope with the role client-sponsor and a date | it writes records/gate-signoffs/GS-1.yaml with the gate, the signer and the date, the stage requirements, and each YAML file of that stage with the SHA-256 of the file without its problem marks, leaves out the design files, prints the record's path and exits 0 |
 | log-test-run-asks-missing | command log test-run | system | red | a specification with the environment staging and the stakeholders owner and tester | log test-run is run with --open-defect alone | it prints one line per missing option, the results file, the environment with staging, the instant, the role with owner and tester, the severity and the phase with their values, writes nothing and exits 1 |
 | log-test-run-defect-not-failed | command log test-run | system | red | a JUnit XML file in which member-key passed | log test-run is run with --open-defect member-key | it refuses, saying no result of the run maps to member-key and failed or errored, writes neither the run nor a defect and exits 1 |
 | log-test-run-maps-derived-cases | command log test-run | system | golden | a specification of a kept note with the test keep-note-ok, and the JUnit XML a test package's run wrote under records/evidence/, whose testcases are keep-note-ok and two derived cases no test covers, create-note-missing-id and create-note-missing-text (failed), named as derive names them | log test-run is run on the file with the environment, the instant and the role | it writes records/test-runs/TR-1.yaml with keep-note-ok mapped to its test and each derived case naming the path of its operation, #/paths/~1notes, under element; prints no unmapped line, the record's path, 0 unmapped in its counts, and exits 0 |
@@ -23637,6 +23819,11 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | validate-decision-table-refused | command validate | system | red | a table under unique whose rules overlap and leave inputs unmatched, with examples the table gives another output for, matched by no rule and matched by two; a table under first with a rule never reached, a rule whose weight condition no weight above 0 meets, and inputs unmatched; a table whose conditions name a value not of the enum, an operator that is not one, a comparison of an enum, an input that is not the algorithm's, a comparison with no value, an instant, null for an input that does not allow it and an or, and whose output is not a bool; a table over an input whose minimum is above its maximum; a table over an enum input whose $ref does not resolve, which no rule names, leaving inputs unmatched, and one whose rule names such an input; a table under unique with an instant input no rule names, whose rules overlap and leave inputs unmatched, with an example the table gives another output for; and an algorithm with both a formula and a table | validate is run | it reports each as table_overlap, table_gap, example_mismatch, example_error, decision_table, ref_type or schema at the key, the unresolved enum as ref_type alone, the never-reached rule and the rule that matches nothing as warnings, the same in both builds, and exits 1 |
 | validate-defect-duplicate | command validate | system | red | a duplicate that names no defect, one that repeats a duplicate, and one that repeats a defect that does not exist | validate is run | it reports defect_duplicate for each and exits 1 |
 | validate-defect-test | command validate | system | red | a fixed defect that names no test, and a fixed defect that violates a permission and names a test about a command | validate is run | it reports defect_test for each and exits 1 |
+| validate-delivery-mode-bleed | command validate | system | golden | a waterfall client project that carries a cycle record of three work packages, as a backlog would | validate is run | it warns mode_bleed at the cycle's kind, still runs the cycle's own checks, and exits 0, in the Go build and the Swift build alike |
+| validate-delivery-mode-bleed-scrum | command validate | system | golden | a scrum product that carries a gate sign-off and a change request with waitsFor and lockedFiles, as a client's gate ceremony would | validate is run | it warns mode_bleed at the sign-off's kind and at waitsFor and lockedFiles of the change request, and exits 0, in the Go build and the Swift build alike |
+| validate-delivery-mode-missing | command validate | system | golden | two specifications on meta-model 1.0.0: one with no info.deliveryMode, and one whose deliveryMode is agile, which is not a mode | validate is run on both | it warns delivery_mode_missing at /info of the first and at /info/deliveryMode of the second, names scrum and waterfall, picks no mode, and exits 0, in the Go build and the Swift build alike |
+| validate-delivery-scrum-cycle | command validate | system | golden | a scrum product with a closed cycle of three work packages, where one package is still in progress and states no invariants and a codified rule names a package outside the queue, and a planned cycle whose queue holds one package that has no record | validate is run | it warns cycle_check at the package in progress, at the missing invariants, at the codified rule from outside the queue, at the short queue and at the package with no record, gives no mode_bleed and exits 0, in the Go build and the Swift build alike |
+| validate-delivery-waterfall-scope-lock | command validate | system | golden | a waterfall client project with a specification-and-scope sign-off written by specarch log signoff; after it, one locked file changed under an approved change request, one changed under an approved change request that waits for a gate not signed off yet, and one file was added; a second sign-off skips the gate in front of it, names a signer that is no stakeholder and holds no locked files | validate is run | it warns scope_lock at the changed file whose change request waits for an unsigned gate and at the added file, and not at the file the change request covers; it warns gate_signoff at the skipped gate, the unknown signer and the missing locked files; it gives no mode_bleed and exits 0, in the Go build and the Swift build alike |
 | validate-dependency | command validate | system | red | a dependency whose timeout is zero, and an operation that calls a dependency that is not declared | validate is run | it reports dependency for the timeout and for the call, naming the declared dependency it resembles, and exits 1 |
 | validate-deployment-environment-missing | command validate | system | red | an implementation deployment that names no environment while the specification declares them | validate is run | it reports environment at the deployment and exits 1 |
 | validate-deployment-valid | command validate | system | golden | a specification with environments, configuration, release, rollback, a migration, a check and a sign-off, and an implementation file whose deployment names its environment and gives the non-secret setting a value | validate is run | it prints nothing and exits 0 |
@@ -24054,6 +24241,9 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 
 | Requirement | Statement | Kind | Priority | Status | Verification | Acceptance | Needs |
 |---|---|---|---|---|---|---|---|
+| SA-154 | A specification shall name its delivery mode, scrum or waterfall, in info.deliveryMode. The validator shall warn at a missing mode and at a record of the other mode. | functional | should | accepted | test | A specification on meta-model 1.0.0 with no info.deliveryMode gets one delivery_mode_missing warning at /info. The warning names the key and both values. A value that is not a mode gets the same warning at the value. The specification is then read as one with no mode. In a waterfall specification, a cycle record gets a mode_bleed warning at its kind. In a scrum specification, a gate-signoff record gets a mode_bleed warning, and so do waitsFor and lockedFiles on a change record. The warnings do not change the exit status, and both validator builds print the same lines. | NEED-1 |
+| SA-155 | A scrum specification shall keep each cycle as a record in records/cycles/. The validator shall check the queue of each cycle and the checks before it closes. | functional | should | accepted | test | A cycle with fewer than 3 or more than 7 work packages gets a cycle_check warning at its queue. An item of the queue that is not a work-package record gets a cycle_check warning. So does an item with no boundary, dataImpacts or invariants. A requirement of an item with no acceptance criteria gets a cycle_check warning at the item. A closed cycle gets a cycle_check warning for an open item, for no rulesCodified and for a done item whose tests have no passed result. A codified rule whose from is not in the queue gets a cycle_check warning at from. Every warning keeps the record readable, and both validator builds print the same lines. | NEED-1 |
+| SA-156 | A waterfall specification shall keep each gate sign-off in records/gate-signoffs/, with the digest of each locked file. The validator shall warn at a locked file that changed without approval. | functional | should | accepted | test | specarch log signoff writes a gate-signoff record. It holds the gate, the signer role, the date and the digest of each YAML file of the gate's stages. When an option is missing, specarch log signoff prints one line for each missing option with the choices, writes nothing and exits 1. A sign-off gets a gate_signoff warning for a missing or wrong gate and for a signer that is not a stakeholder. It also gets one when the gate in front has no sign-off. A locked file that changed, was removed or was added after the latest sign-off of its gate gets a scope_lock warning at the sign-off. A change record that is approved and names the file in lockedFiles removes the warning. A change record that waits for a gate with no sign-off does not. Every warning keeps the record readable, and both validator builds print the same lines. | NEED-1 |
 | SA-31 | specarch generate tests shall write, through the plug-in for an implementation file's stack, one test per design test and one per worked example, in Go, in Swift with Swift Testing, or in Dart with package:test or flutter_test, setting up the fixture, making the call and checking the expected outcome through a harness the project writes, so that the generated tests are the same on every project of that language. | functional | should | accepted | test | generate looks up specarch-gen-<target>-<stack> for an implementation file in Go before specarch-gen-<target>, and falls back to the second when the first is not on PATH. The tests generated from the library lending example compile beside a harness that does nothing and an empty body for each test the design gives no call for, in Go, in Swift and in Dart for both frameworks, and a worked example's expected decimal is compared as a decimal. The Go, Swift and Dart tests generated from one specification hold the same tests, calls and checks. A Swift or Dart implementation file whose testing framework is not one the plug-in writes for is refused by name, and nothing is written. | NEED-9 |
 | SA-120 | specarch generate tests, given a module and the estate it belongs to, shall write one integration test per call the module makes into another module of the estate, pinning both modules by name and version, with the golden path and the red paths the called operation's contract implies, in the test language of the calling module's implementation file, the tests of the calls into one module in one file of their own. | functional | should | proposed | test | generate tests --estate <estate> <module> writes one test per operation of another module the module calls through a calls entry, a list page or a picker, naming every place that calls it, the calling and the called module with their versions, the dependency, the method and path and the caller's time limit. Each test runs the golden path with the operation's permission and the called module's golden input, the harness filling every required value that input does not give, checking the success status and every field the answer requires, and the red paths the called operation implies, each with the status it declares or else a refusal - denied without the permission, each required query, header or body field left out, each other answer it declares, the called module failing and the called module not answering within the time limit. A change in one called module's contract changes only the file of the calls into that module. A call into a module the run does not give is named in the generated design tests' file with its place and module, and the rest is written. The Go, Swift and Dart integration tests of one module hold the same tests and checks. | NEED-9 |
 | SA-29 | A specification shall be able to declare the dependencies an operation calls with a time limit per call, an idempotency key on an operation, the validity of an entity's records, how a session ends, and a guard on a data change, and specarch validate shall check each against the design and derive the red cases each implies. | functional | must | accepted | test | A calls entry naming no declared dependency, an idempotency key naming no header parameter or sitting on a GET, a validity naming a field that is not a date, a timeout of zero, and a guard naming no entity are each reported under their rule. A guard's writes on a PUT of its entity by its key or on a DELETE by its key, a delete beside a transition the entry triggers, a set of a field the entity lacks, of its key or of its state field, and a value that is neither given nor a literal of the field's type are each reported under guard. An operation that calls a dependency gets the cases dependency fails and dependency times out, one with an idempotency key the repeated and reused cases, one taking a record of an entity with validity the expired case, one with a guard the concurrent write case, and every non-public subject the expired session case once a session is declared. | NEED-9 |
@@ -24204,6 +24394,12 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | SA-143 | specarch plan shall propose work packages for the accepted requirements of a planned release (or of the release --release names, with the accepted requirements that name no release) that no package not withdrawn holds, grouping requirements met by a common design element, merging groups that need each other and ordering the rest by the reference graph so a package comes after the packages that build what its elements need, and write each as a work-package record with status proposed under the next free ID; and specarch plan --next shall print the first package by ID that is planned or ready, whose after packages are done or withdrawn and that neither work_package_not_ready nor work_package_order would warn of, or each candidate with what it waits on when none can start. | functional | must | proposed | test | plan on a specification whose planned release has accepted requirements no package holds writes one proposed record per group, a package after the package that builds the entity its path names, and the records it writes validate with no work-package warning but work_package_unconfigured. Two groups whose elements name each other are proposed as one package, and no proposal names a release other than its requirements'. A requirement that is proposed, rejected or held by a package not withdrawn is not planned, and the ones left out are named. plan --next prints the first planned or ready package that can start with its brief command, and, when none can, each candidate with what it waits on, and exits 1. With --dry-run nothing is written and each record is listed as would write. | NEED-5, NEED-10 |
 | SA-144 | specarch plan --brief shall print one page for a work package that a programmer or an agent can work from alone - whether it can start and why not, its requirements with their acceptance criteria, the design elements that meet them, the tests that verify them, the goals its requirements' needs serve, the out-of-scope entries that rule out one of those needs and the others by ID, the quality goals in rank order, and for DevOps the settings, migrations, jobs, processes and monitors it adds or reaches. | functional | must | proposed | test | plan --brief on a package prints each section, naming the elements, tests, goals, out-of-scope entries, quality goals and operation changes the specification links to its requirements, and exits 0. plan --brief on an ID with no work-package record names the packages there are and exits 1. | NEED-5, NEED-10 |
 | SA-145 | specarch plan --export shall write every work package for a tracker as CSV (quoted as RFC 4180 quotes, with LF line breaks, a list of IDs in one cell separated by commas) or JSON on standard output, and specarch plan --import shall read such a file back and write into each record only what the tracker owns - status, assignedTo and effort - warning, with both values, at a field the specification owns (title, release, after, requirements) that the file changes, at a status or hours that are not valid, at a row naming no package, and at a column it does not read. | functional | must | proposed | test | plan --export csv and --export json write one row or object per package with the columns id, title, release, status, assignedTo, estimatedHours, spentHours, after and requirements. plan --import of a file changing a package's status, assignee and hours writes them into the record, its other keys and comments kept (a line comment on a changed value too), and a file changing its release or after is warned with both values and leaves them as they were. A row naming no package, a status not of a work package and hours that are not a positive finite number (NaN and infinity included) are warned and nothing of them is written. | NEED-5, NEED-10 |
+
+**Insight on SA-154:** A product and a client project need different process records. The tool does not guess the mode, and it shows a record that does not fit the mode (ADR-259).
+
+**Insight on SA-155:** A short queue with stated limits and a close check keeps a product cycle small and its result tested. The codified rules keep the lessons of each cycle (ADR-259).
+
+**Insight on SA-156:** A client signs off the scope at each gate. A digest shows a later change to a locked file at once, and the change request makes the change visible to the client (ADR-260).
 
 **Problem on SA-31:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/statement]
 
@@ -26251,6 +26447,9 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-151 | enums Rule; commands gaps; commands merge; decisions ADR-255 | tests gaps-next-consequences; tests gaps-next-consequences-json; tests validate-question-consequences |
 | SA-152 | enums Rule; decisions ADR-256 | tests validate-writing-standard; tests validate-writing-standard-estate; tests validate-writing-standard-estate-none; tests validate-writing-standard-none; tests validate-writing-standard-places |
 | SA-153 | enums Rule; decisions ADR-258 | tests validate-writing-standard-bits; tests validate-writing-standard-two-languages |
+| SA-154 | enums DeliveryMode; enums Rule; decisions ADR-259 | tests validate-delivery-mode-bleed; tests validate-delivery-mode-bleed-scrum; tests validate-delivery-mode-missing |
+| SA-155 | enums Rule; decisions ADR-259 | tests validate-delivery-scrum-cycle |
+| SA-156 | enums DeliveryMode; enums Rule; commands log signoff; decisions ADR-260 | tests log-signoff-asks-missing; tests log-signoff-usage-error; tests log-signoff-writes-record; tests validate-delivery-waterfall-scope-lock |
 
 ## Sources
 

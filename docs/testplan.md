@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.4-dev of the specification: 1149 design tests, 598 golden and 551 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.4-dev of the specification: 1157 design tests, 604 golden and 553 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -1557,7 +1557,7 @@ Version 1.8.4-dev of the specification: 1149 design tests, 598 golden and 551 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1145 |
+| system | 1153 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -6393,6 +6393,32 @@ Scenario: golden; level: system; verifies SA-118.
 - When: log is run with every option of an answer: the direction, the roles, a person label, the instant with its offset, the channel, the type, the words and their form, the recorder, the transcript as evidence, Q-1 and CASE-1
 - Then: it writes records/communications/COM-1.yaml with every value as given, the evidence with its media type and SHA-256 and the links, prints the record's path and the decide line with --record COM-1, and exits 0
 
+### Command log signoff
+
+#### log-signoff-asks-missing
+
+Scenario: red; level: system; covers exit 1; verifies SA-156.
+
+- Given: a waterfall client project
+- When: log signoff is run with no gate, no signer and no date
+- Then: it prints one line per missing option with the question to ask and the gates or the stakeholders to choose from, writes nothing and exits 1
+
+#### log-signoff-usage-error
+
+Scenario: red; level: system; covers usage error, exit 2; verifies SA-156.
+
+- Given: a waterfall client project, and the role named with --from, the option of log that names who said something
+- When: log signoff is run with --from in place of --by
+- Then: it prints that log signoff has no option --from, the options it has and how to use it, and exits 2
+
+#### log-signoff-writes-record
+
+Scenario: golden; level: system; verifies SA-156.
+
+- Given: a waterfall client project with the stages requirements and design, where a requirements file carries a problem mark
+- When: log signoff is run for the gate specification-and-scope with the role client-sponsor and a date
+- Then: it writes records/gate-signoffs/GS-1.yaml with the gate, the signer and the date, the stage requirements, and each YAML file of that stage with the SHA-256 of the file without its problem marks, leaves out the design files, prints the record's path and exits 0
+
 ### Command log test-run
 
 #### log-test-run-asks-missing
@@ -7852,6 +7878,46 @@ Scenario: red; level: system; covers exit 1; verifies SA-23.
 - Given: a fixed defect that names no test, and a fixed defect that violates a permission and names a test about a command
 - When: validate is run
 - Then: it reports defect_test for each and exits 1
+
+#### validate-delivery-mode-bleed
+
+Scenario: golden; level: system; verifies SA-154.
+
+- Given: a waterfall client project that carries a cycle record of three work packages, as a backlog would
+- When: validate is run
+- Then: it warns mode_bleed at the cycle's kind, still runs the cycle's own checks, and exits 0, in the Go build and the Swift build alike
+
+#### validate-delivery-mode-bleed-scrum
+
+Scenario: golden; level: system; verifies SA-154.
+
+- Given: a scrum product that carries a gate sign-off and a change request with waitsFor and lockedFiles, as a client's gate ceremony would
+- When: validate is run
+- Then: it warns mode_bleed at the sign-off's kind and at waitsFor and lockedFiles of the change request, and exits 0, in the Go build and the Swift build alike
+
+#### validate-delivery-mode-missing
+
+Scenario: golden; level: system; verifies SA-154.
+
+- Given: two specifications on meta-model 1.0.0: one with no info.deliveryMode, and one whose deliveryMode is agile, which is not a mode
+- When: validate is run on both
+- Then: it warns delivery_mode_missing at /info of the first and at /info/deliveryMode of the second, names scrum and waterfall, picks no mode, and exits 0, in the Go build and the Swift build alike
+
+#### validate-delivery-scrum-cycle
+
+Scenario: golden; level: system; verifies SA-155.
+
+- Given: a scrum product with a closed cycle of three work packages, where one package is still in progress and states no invariants and a codified rule names a package outside the queue, and a planned cycle whose queue holds one package that has no record
+- When: validate is run
+- Then: it warns cycle_check at the package in progress, at the missing invariants, at the codified rule from outside the queue, at the short queue and at the package with no record, gives no mode_bleed and exits 0, in the Go build and the Swift build alike
+
+#### validate-delivery-waterfall-scope-lock
+
+Scenario: golden; level: system; verifies SA-156.
+
+- Given: a waterfall client project with a specification-and-scope sign-off written by specarch log signoff; after it, one locked file changed under an approved change request, one changed under an approved change request that waits for a gate not signed off yet, and one file was added; a second sign-off skips the gate in front of it, names a signer that is no stakeholder and holds no locked files
+- When: validate is run
+- Then: it warns scope_lock at the changed file whose change request waits for an unsigned gate and at the added file, and not at the file the change request covers; it warns gate_signoff at the skipped gate, the unknown signer and the missing locked files; it gives no mode_bleed and exits 0, in the Go build and the Swift build alike
 
 #### validate-dependency
 
@@ -10849,10 +10915,27 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-696 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+713 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
+| requirement SA-154 | acceptance 1 | golden | SA-154 names no harm |
+| requirement SA-154 | acceptance 2 | golden | SA-154 names no harm |
+| requirement SA-154 | acceptance 3 | golden | SA-154 names no harm |
+| requirement SA-154 | acceptance 4 | golden | SA-154 names no harm |
+| requirement SA-154 | acceptance 5 | golden | SA-154 names no harm |
+| requirement SA-155 | acceptance 1 | golden | SA-155 names no harm |
+| requirement SA-155 | acceptance 2 | golden | SA-155 names no harm |
+| requirement SA-155 | acceptance 3 | golden | SA-155 names no harm |
+| requirement SA-155 | acceptance 4 | golden | SA-155 names no harm |
+| requirement SA-155 | acceptance 5 | golden | SA-155 names no harm |
+| requirement SA-155 | acceptance 6 | golden | SA-155 names no harm |
+| requirement SA-156 | acceptance 1 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 2 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 3 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 4 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 5 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 6 | golden | SA-156 names no harm |
 | requirement SA-31 | acceptance 1 | golden | SA-31 names no harm |
 | requirement SA-31 | acceptance 2 | golden | SA-31 names no harm |
 | requirement SA-31 | acceptance 3 | golden | SA-31 names no harm |

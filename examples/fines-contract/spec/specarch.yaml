@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-design-1.0.schema.json
+specarch: "1.0.0"
+info:
+  title: Fines Contract
+  version: 0.1.0
+  description: A made-up client project run in the simplified waterfall mode. The client's sponsor signs off each gate, and a change to a locked file needs an approved change request.
+  deliveryMode: waterfall
+timeZone: Asia/Jakarta
+stages: [requirements]

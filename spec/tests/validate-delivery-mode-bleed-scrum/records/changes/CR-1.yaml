@@ -1,0 +1,13 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-1
+title: Renew twice
+raisedBy: owner
+raised: "2026-12-03"
+phase: development
+type: perfective
+urgency: normal
+reason: Members ask for a second renewal.
+waitsFor: specification-and-scope
+lockedFiles: [specarch.yaml]
+status: proposed

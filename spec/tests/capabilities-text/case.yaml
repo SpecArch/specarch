@@ -84,6 +84,10 @@ standardOutput: |
       [--dry-run]
         Record one communication with a stakeholder, from what the analyst
         reports in chat, as a record beside the specification.
+    specarch log signoff <folder> [--gate <gate>] [--by <by>] [--date <date>]
+      [--note <note>] [--dry-run]
+        Record the sign-off of one gate of the simplified waterfall as a
+        gate-signoff record, with the digest of each locked file.
     specarch log test-run <folder> [--results <results>]
       [--environment <environment>] [--version <version>] [--build <build>]
       [--digest <digest>] [--at <at>] [--by <by>]

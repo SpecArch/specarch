@@ -72,6 +72,9 @@ func logInto(args []string, stdout, stderr io.Writer, kept **logResult) int {
 	if len(args) > 0 && args[0] == "test-run" {
 		return logTestRun(args[1:], stdout, stderr, kept)
 	}
+	if len(args) > 0 && args[0] == "signoff" {
+		return logSignoff(args[1:], stdout, stderr, kept)
+	}
 	values := map[string]string{}
 	lists := map[string][]string{}
 	w := disk.Real

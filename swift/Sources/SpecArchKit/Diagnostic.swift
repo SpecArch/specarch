@@ -199,6 +199,11 @@ public enum Rule: String, CaseIterable, Sendable {
     case scenarioUncovered = "scenario_uncovered"
     case questionConsequences = "question_consequences"
     case writingStandard = "writing_standard"
+    case deliveryModeMissing = "delivery_mode_missing"
+    case modeBleed = "mode_bleed"
+    case cycleCheck = "cycle_check"
+    case gateSignoff = "gate_signoff"
+    case scopeLock = "scope_lock"
 }
 
 /// Whether a diagnostic makes the file invalid.

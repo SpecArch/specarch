@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "two specifications on meta-model 1.0.0: one with no info.deliveryMode, and one whose deliveryMode is agile, which is not a mode"
+when: validate is run on both
+then: "it warns delivery_mode_missing at /info of the first and at /info/deliveryMode of the second, names scrum and waterfall, picks no mode, and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-154]

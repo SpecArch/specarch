@@ -68,7 +68,7 @@ impacts, invariants or acceptance criteria, or a closed cycle with open
 work), `gate_signoff` (a sign-off with no gate, signer or locked files, or a
 gate signed before the gate it follows) and
 `scope_lock` (a locked file changed after its sign-off with no approved
-change request that names it). `docs/delivery-modes.md` gives each one.
+change request that names it and was decided on or after the sign-off). `docs/delivery-modes.md` gives each one.
 
 ### 2.2 Place: file, line, column, pointer
 

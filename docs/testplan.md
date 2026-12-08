@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.4-dev of the specification: 1157 design tests, 604 golden and 553 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.4-dev of the specification: 1164 design tests, 607 golden and 557 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -1557,7 +1557,7 @@ Version 1.8.4-dev of the specification: 1157 design tests, 604 golden and 553 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1153 |
+| system | 1160 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -6403,6 +6403,30 @@ Scenario: red; level: system; covers exit 1; verifies SA-156.
 - When: log signoff is run with no gate, no signer and no date
 - Then: it prints one line per missing option with the question to ask and the gates or the stakeholders to choose from, writes nothing and exits 1
 
+#### log-signoff-refuses-by
+
+Scenario: red; level: system; verifies SA-156.
+
+- Given: a waterfall client project whose stakeholders are client-sponsor and owner
+- When: log signoff is run with --by client-pm, which is not a stakeholder
+- Then: it prints that client-pm is not a stakeholder, names the stakeholders and that nothing is written, writes no record and exits 1
+
+#### log-signoff-refuses-date
+
+Scenario: red; level: system; verifies SA-156.
+
+- Given: a waterfall client project
+- When: log signoff is run with --date 02-11-2026, which is not written as year, month and day
+- Then: it prints that 02-11-2026 is not a date, shows how to write one and that nothing is written, writes no record and exits 1
+
+#### log-signoff-refuses-gate
+
+Scenario: red; level: system; verifies SA-156.
+
+- Given: a waterfall client project
+- When: log signoff is run with --gate design, which is a stage and not a gate
+- Then: it prints that design is not a gate, names the four gates and that nothing is written, writes no record and exits 1
+
 #### log-signoff-usage-error
 
 Scenario: red; level: system; covers usage error, exit 2; verifies SA-156.
@@ -6410,6 +6434,30 @@ Scenario: red; level: system; covers usage error, exit 2; verifies SA-156.
 - Given: a waterfall client project, and the role named with --from, the option of log that names who said something
 - When: log signoff is run with --from in place of --by
 - Then: it prints that log signoff has no option --from, the options it has and how to use it, and exits 2
+
+#### log-signoff-warns-no-mode
+
+Scenario: golden; level: system; verifies SA-154, SA-156.
+
+- Given: a project with no info.deliveryMode
+- When: log signoff is run for the gate specification-and-scope with the role client-sponsor and a date
+- Then: it writes the sign-off record, prints its path, warns on standard error that the specification names no delivery mode (delivery_mode_missing) and exits 0
+
+#### log-signoff-warns-scrum
+
+Scenario: golden; level: system; verifies SA-156.
+
+- Given: a project whose info.deliveryMode is scrum
+- When: log signoff is run for the gate specification-and-scope with the role client-sponsor and a date
+- Then: it writes the sign-off record, prints its path, warns on standard error that a gate sign-off belongs to the waterfall mode (mode_bleed) and exits 0
+
+#### log-signoff-warns-unknown-mode
+
+Scenario: golden; level: system; verifies SA-154, SA-156.
+
+- Given: a project whose info.deliveryMode is agile, which is not a mode
+- When: log signoff is run for the gate specification-and-scope with the role client-sponsor and a date
+- Then: it writes the sign-off record, prints its path, warns on standard error that agile is not a mode (delivery_mode_missing) and exits 0
 
 #### log-signoff-writes-record
 
@@ -7903,13 +7951,21 @@ Scenario: golden; level: system; verifies SA-154.
 - When: validate is run on both
 - Then: it warns delivery_mode_missing at /info of the first and at /info/deliveryMode of the second, names scrum and waterfall, picks no mode, and exits 0, in the Go build and the Swift build alike
 
+#### validate-delivery-scope-lock-errors
+
+Scenario: red; level: system; verifies SA-156.
+
+- Given: a waterfall client project whose specification-and-scope sign-off locks a file that is now removed, a path that is now a folder, a path outside the specification's folder, an unchanged file, and a file that changed under an approved change request decided before the sign-off; a second sign-off names a gate with a typing mistake, and a third names no gate
+- When: validate is run
+- Then: it warns scope_lock at the removed file, at the folder with the error text is a directory, at the path outside the folder, and at the changed file, because a change request decided before the sign-off does not cover a change after it; it warns gate_signoff at the wrong gate with the gate it is close to, and at the missing gate; it gives nothing for the unchanged file and exits 0, in the Go build and the Swift build alike
+
 #### validate-delivery-scrum-cycle
 
 Scenario: golden; level: system; verifies SA-155.
 
-- Given: a scrum product with a closed cycle of three work packages, where one package is still in progress and states no invariants and a codified rule names a package outside the queue, and a planned cycle whose queue holds one package that has no record
+- Given: a scrum product with a closed cycle of three work packages, where one package is still in progress and states no invariants and a codified rule names a package outside the queue; a planned cycle whose queue holds one package that has no record; a second closed cycle with no rulesCodified, whose done packages hold a requirement with no acceptance criteria and a requirement whose golden test has no passed result; and a cycle with a status that is not a status of a cycle
 - When: validate is run
-- Then: it warns cycle_check at the package in progress, at the missing invariants, at the codified rule from outside the queue, at the short queue and at the package with no record, gives no mode_bleed and exits 0, in the Go build and the Swift build alike
+- Then: it warns cycle_check at the package in progress, at the missing invariants, at the codified rule from outside the queue, at the short queue, at the package with no record, at the closed cycle with no rulesCodified, at the requirement with no acceptance criteria in each cycle that holds it, at the done package whose test has no passed result in each closed cycle, and at the wrong status, gives no mode_bleed and exits 0, in the Go build and the Swift build alike
 
 #### validate-delivery-waterfall-scope-lock
 

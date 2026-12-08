@@ -30,8 +30,11 @@ decisions:
          with the files on disk. It warns at the sign-off for each
          locked file that changed, was removed or was added after it.
          An approved change request covers a file that its lockedFiles
-         names. It does not cover the file when its waitsFor names a gate
-         with no sign-off.
+         names. The request must be decided on or after the date of the
+         sign-off that locks the file. It does not cover the file when its
+         waitsFor names a gate with no sign-off.
+         A locked file that cannot be read, or a stage folder that cannot
+         be read, gets the warning with the error text.
          A locked path outside the specification's folder also gets the
          warning.
     why: |

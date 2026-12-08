@@ -171,10 +171,16 @@ change request covers it. A change request covers a file when:
 
 1. its `lockedFiles` names the file, and
 2. its `decision.outcome` is `approved`, and
-3. the gate that its `waitsFor` names, when it names one, is signed off.
+3. the gate that its `waitsFor` names, when it names one, is signed off,
+   and
+4. its `decision.date` is on or after the date of the sign-off that locks
+   the file. A change request decided before the lock is not a request
+   for a change after it.
 
 A path outside the specification's folder also gets the warning, because
-a lock holds only the specification's own files.
+a lock holds only the specification's own files. The warning says
+"removed" only for a file that does not exist. A locked file or a stage
+folder that cannot be read gets the warning with the error text.
 
 A change request in a waterfall project states its impact:
 
@@ -226,15 +232,35 @@ The cases in `spec/tests/` run each mode with made-up data:
 
 - `validate-delivery-scrum-cycle` is a product with a closed cycle of
   three work packages. One package is still in progress, so the close
-  check warns.
+  check warns. Other cycles show a short queue, a closed cycle with no
+  codified rules, a requirement with no acceptance criteria, a test with
+  no passed result and a status that is not a cycle status.
 - `validate-delivery-waterfall-scope-lock` is a client project with a
-  signed `specification-and-scope` gate. One locked file changed after
-  the sign-off, and an approved change request covers it. A second
-  locked file changed with no change request, so the scope lock warns.
+  signed `specification-and-scope` gate. Three things happen after the
+  sign-off:
+  - `loans.yaml` changed, and an approved change request (CR-4) covers
+    it. The scope lock gives no warning.
+  - `members.yaml` changed, and an approved change request (CR-5) names
+    it. CR-5 waits for `design-and-contract`, which has no sign-off, so
+    the scope lock warns.
+  - `fines.yaml` was added to a locked stage, so the scope lock warns.
+  A second sign-off skips a gate and names a signer that is not a
+  stakeholder, so `gate_signoff` warns.
+- `validate-delivery-scope-lock-errors` is a client project whose lock
+  names a removed file, a path that is now a folder, a path outside the
+  specification's folder, and a file changed under a change request
+  decided before the sign-off. Each gets a `scope_lock` warning. A gate
+  with a typing mistake and a sign-off with no gate get `gate_signoff`.
 - `validate-delivery-mode-bleed` is a waterfall project with a cycle
-  record.
+  record. `validate-delivery-mode-bleed-scrum` is a scrum project with a
+  gate sign-off and a change request that waits for a gate.
 - `validate-delivery-mode-missing` is a specification with no mode.
 - `log-signoff-writes-record` writes a sign-off with the digests.
+  `log-signoff-refuses-gate`, `log-signoff-refuses-by` and
+  `log-signoff-refuses-date` refuse a wrong option.
+  `log-signoff-warns-scrum`, `log-signoff-warns-no-mode` and
+  `log-signoff-warns-unknown-mode` write the record and print a warning on
+  standard error.
 
 `examples/fines-contract/` is the waterfall mode as a project. The client
 sponsor signed off its first gate with `specarch log signoff`, and a

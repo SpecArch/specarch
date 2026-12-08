@@ -449,6 +449,13 @@ Error codes of --json:
   names what the specification does not have; or written, while the
   specification has errors
   exit 2: usage error, or a file that could not be read or written
+- `specarch log signoff <folder> [--gate <gate>] [--by <by>] [--date <date>] [--note <note>] [--dry-run]`
+  Record the sign-off of one gate of the simplified waterfall as a
+  gate-signoff record, with the digest of each locked file.
+  exit 0: the record is written
+  exit 1: nothing written, since a required option is missing or a value is
+  refused; or written, while the specification has errors
+  exit 2: usage error, or a file that could not be read or written
 - `specarch log test-run <folder> [--results <results>] [--environment <environment>] [--version <version>] [--build <build>] [--digest <digest>] [--at <at>] [--by <by>] [--open-defect <open-defect>]... [--severity <severity>] [--phase <phase>] [--dry-run]`
   Record one run of the tests, from a JUnit XML results file, as a test-run
   record beside the specification, each result mapped to its test.

@@ -125,6 +125,7 @@ var commandFiles = map[string][]string{
 	"gaps.go":        {"gaps"},
 	"log.go":         {"log"},
 	"testrun.go":     {"log test-run"},
+	"signoff.go":     {"log signoff"},
 	"testpackage.go": {"generate", "run"},
 	"generate.go":    {"generate"},
 	"idioms.go":      {"idioms", "idioms diff"},

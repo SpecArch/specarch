@@ -23,27 +23,29 @@ In short:
   file. A record of the other mode is a warning too (`mode_bleed`). No
   check of a mode refuses a record or stops a build.
 
-## What exists and what is new
+## Which feature carries each part
 
-The table shows which feature carries each part of a mode.
+The table shows which feature carries each part of a mode. A feature
+shared with the rest of SpecArch is marked shared; a feature that only
+the modes use is marked for the modes.
 
-| Part of a mode | Carried by | New or existing |
+| Part of a mode | Carried by | Scope |
 |---|---|---|
-| The mode of a project | `info.deliveryMode` in `specarch.yaml` | New key |
-| Inputs and outputs of an item | The design elements that satisfy the item's requirements (operations, pages, entities) | Existing |
-| Acceptance criteria of an item | `acceptance` of the item's requirements | Existing |
-| An item of the cycle queue | The work-package record (ADR-245) | Existing record |
-| Data impacts, invariants and the file boundary of an item | `dataImpacts`, `invariants` and `boundary` on the work package | New keys |
-| The cycle queue, its close check and the rules it codified | The cycle record, `records/cycles/` | New record kind |
-| The tests that must pass before an item is done | `work_package_unverified` and the test-run records | Existing |
-| A phase gate and its sign-off | The gate sign-off record, `records/gate-signoffs/` | New record kind |
-| The scope lock | The digest of each locked file in the gate sign-off | New |
-| A change request with its effort and decision | The change record and its `effort` and `decision` | Existing |
-| The risk, schedule impact and gate of a change request | `risk`, `scheduleImpactDays`, `waitsFor` and `lockedFiles` on the change record | New keys |
-| The signer of a gate | `signoff.by`, a stakeholder role, the same shape as a commissioning run's sign-off | Existing shape |
-| The approval of the design for code | `specarch approve` and the approval record | Existing |
-| Commissioning and handover in the environment | The commissioning stage and its records | Existing |
-| The text standard | `info.writingStandard`: `ste` by default, `bits` for Indonesian text | Existing |
+| The mode of a project | `info.deliveryMode` in `specarch.yaml` | Key for the modes |
+| Inputs and outputs of an item | The design elements that satisfy the item's requirements (operations, pages, entities) | Shared |
+| Acceptance criteria of an item | `acceptance` of the item's requirements | Shared |
+| An item of the cycle queue | The work-package record (ADR-245) | Shared record |
+| Data impacts, invariants and the file boundary of an item | `dataImpacts`, `invariants` and `boundary` on the work package | Keys for the modes |
+| The cycle queue, its close check and the rules it codified | The cycle record, `records/cycles/` | Record kind for the modes |
+| The tests that must pass before an item is done | `work_package_unverified` and the test-run records | Shared |
+| A phase gate and its sign-off | The gate sign-off record, `records/gate-signoffs/` | Record kind for the modes |
+| The scope lock | The digest of each locked file in the gate sign-off | For the modes |
+| A change request with its effort and decision | The change record and its `effort` and `decision` | Shared |
+| The risk, schedule impact and gate of a change request | `risk`, `scheduleImpactDays`, `waitsFor` and `lockedFiles` on the change record | Keys for the modes |
+| The signer of a gate | `signoff.by`, a stakeholder role, the same shape as a commissioning run's sign-off | Shared shape |
+| The approval of the design for code | `specarch approve` and the approval record | Shared |
+| Commissioning and handover in the environment | The commissioning stage and its records | Shared |
+| The text standard | `info.writingStandard`: `ste` by default, `bits` for Indonesian text | Shared |
 
 ## The mode setting
 
@@ -202,11 +204,11 @@ the mode:
 A specification with no mode gets no `mode_bleed` warning. Its
 `delivery_mode_missing` warning comes first.
 
-## The slices
+## What the tool carries, and what it does not carry
 
-The first slice is built: the mode setting, the cycle and its close
-check, the gate sign-off with the scope lock, the change request keys,
-`specarch log signoff` and the mode check. The slices that follow:
+The tool carries the mode setting, the cycle and its close check, the gate
+sign-off with the scope lock, the change request keys,
+`specarch log signoff` and the mode check. It does not carry these parts:
 
 1. The mode in an estate file, which each module takes when it names no
    mode of its own.

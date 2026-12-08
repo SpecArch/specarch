@@ -189,8 +189,8 @@ private func likelyNoun(_ core: String, _ first: Bool) -> Bool {
 }
 
 /// Each run of more than the limit of words that are likely nouns; see
-/// nounChains in the Go package. In an instruction the first word, the
-/// bare verb, starts no run.
+/// nounChains in the Go package. In an instruction the first plain word
+/// that is not a function word, the bare verb, starts no run.
 func bitsNounChains(_ s: String, instruction: Bool) -> [[String]] {
     var out: [[String]] = []
     var run: [String] = []
@@ -198,9 +198,16 @@ func bitsNounChains(_ s: String, instruction: Bool) -> [[String]] {
         if run.count > bitsRules.batasRangkaianKataBenda { out.append(run) }
         run = []
     }
+    var verbSeen = !instruction
     for (i, raw) in fields(s).enumerated() {
         let core = trimNotWordChar(raw)
-        if (i == 0 && instruction) || !likelyNoun(core, i == 0) {
+        if !verbSeen && plainWord(core) && !core.unicodeScalars.allSatisfy({ $0 == "-" })
+            && !bitsFunctionWords.contains(asciiLower(core)) {
+            verbSeen = true
+            closeRun()
+            continue
+        }
+        if !likelyNoun(core, i == 0) {
             closeRun()
             continue
         }

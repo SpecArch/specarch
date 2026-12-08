@@ -31,6 +31,9 @@ release:
     - name: keep
       action: Salin file konfigurasi server production.
       check: File-nya ada di folder backup.
+    - name: guard
+      action: Jangan salin file konfigurasi server production.
+      check: Folder bersama tidak punya file konfigurasi.
 rollback:
   steps:
     - name: start

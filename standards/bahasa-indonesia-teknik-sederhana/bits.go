@@ -296,8 +296,10 @@ func yangCount(lower string) int {
 // likely nouns: words of letters and hyphens that are not function words,
 // carry no verb affix (me-, ber-, di-, ter-, -kan) and have no capital
 // letter, which marks a name or an abbreviation, except the first word of
-// the sentence. In an instruction the first word is the bare verb that
-// BITS-3 asks for, so it starts no run. A mark before a word starts a new
+// the sentence. In an instruction the first plain word that is not a
+// function word is the bare verb that BITS-3 asks for, so it starts no run,
+// also behind a leading function word ("Jangan salin ...", "Lalu salin
+// ..."). A mark before a word starts a new
 // run; a mark after a word ends the run with it. The rule misses some
 // chains and finds few that are none: it is a hint for the reader, not a
 // parse.
@@ -310,9 +312,15 @@ func nounChains(s string, instruction bool) [][]string {
 		}
 		run = nil
 	}
+	verbSeen := !instruction
 	for i, raw := range strings.Fields(s) {
 		core := strings.TrimFunc(raw, notWordChar)
-		if i == 0 && instruction || !likelyNoun(core, i == 0) {
+		if !verbSeen && plainWord(core) && strings.Trim(core, "-") != "" && !functionWords[asciiLower(core)] {
+			verbSeen = true
+			closeRun()
+			continue
+		}
+		if !likelyNoun(core, i == 0) {
 			closeRun()
 			continue
 		}

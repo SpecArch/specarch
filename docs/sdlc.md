@@ -7,6 +7,10 @@ part of one specification. Each phase hands to the next phase what that
 phase reads. A sprint runs the flow over the part of the system that it
 changes. It does not write the whole specification again.
 
+A product runs the flow in short cycles (simplified scrum). A client
+project runs it as phases with gates (simplified waterfall).
+`docs/implementation-notes/delivery-modes.md` gives the two modes.
+
 This page gives the order of the flow. `docs/stages.md` gives what each
 stage holds and the standard it comes from. `docs/acceptance.md` gives the
 way back from a result to the specification.

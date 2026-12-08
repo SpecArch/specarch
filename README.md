@@ -379,6 +379,7 @@ a defect in the roadmap, not an accepted state.
 | `docs/conventions.md` | the tree layout, the writing standard of a specification's text (Simplified Technical English by default, Bahasa Indonesia Teknik Sederhana for Indonesian text), YAML layout, Markdown sections, generated and hand-drawn diagrams |
 | `docs/stages.md` | the seven life-cycle stages: what each holds, which standard says so, and why |
 | `docs/sdlc.md` | the delivery flow every sprint follows: business requirements, requirements, technical specification, code, tests and deployment, with the files, records and documents of each phase and what it hands to the next |
+| `docs/implementation-notes/` | notes and instructions for the people and agents who build with SpecArch; the README of the folder lists them, and `delivery-modes.md` gives the two delivery modes: simplified scrum for a product, simplified waterfall for a client project |
 | `docs/maintenance.md` | after commissioning: change requests, defects, releases, incidents and operation, and the records that hold them; the release rules, the diff verb and their documents as designed |
 | `docs/diagnostics.md` | the problems file, its SARIF form and the marks at each entry in every output, with the steps that build them |
 | `docs/refinement.md` | from an old document to code: partial specifications, open questions, asking a person one question at a time, origin, approval and the gate on generation |

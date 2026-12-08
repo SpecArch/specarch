@@ -99,7 +99,8 @@ phase 1, a wrong requirement at phase 2, a wrong design at phase 3.
 - Run `specarch validate` after each edit. An incomplete specification is
   still read: each gap is a problem or an open question, not a refusal.
 - Write the text in Simplified Technical English, the default writing
-  standard ("The writing standard" in `docs/conventions.md`).
+  standard, or Indonesian text in Bahasa Indonesia Teknik Sederhana
+  (`bits`) ("The writing standard" in `docs/conventions.md`).
 - Every element names what it rests on: a requirement its needs, a design
   element its requirements, a test its requirements, a decision the
   decisions it rests on.

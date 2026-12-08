@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: traceability matrix
 
-Version 1.8.4-dev of the specification: 10 needs, 149 requirements, and 1 gap. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.
+Version 1.8.4-dev of the specification: 10 needs, 150 requirements, and 1 gap. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -3606,7 +3606,7 @@ Version 1.8.4-dev of the specification: 10 needs, 149 requirements, and 1 gap. E
 
 | Need | Status | Refined by |
 |---|---|---|
-| NEED-1 | accepted | SA-33, SA-34, SA-35, SA-47, SA-48, SA-50, SA-75, SA-77, SA-82, SA-83, SA-84, SA-91, SA-102, SA-103, SA-130, SA-104, SA-105, SA-106, SA-109, SA-114, SA-150, SA-146, SA-147, SA-135, SA-136, SA-72, SA-129, SA-133, SA-1, SA-2, SA-3, SA-4, SA-5, SA-6, SA-51, SA-95, SA-100, SA-126, SA-152 |
+| NEED-1 | accepted | SA-33, SA-34, SA-35, SA-47, SA-48, SA-50, SA-75, SA-77, SA-82, SA-83, SA-84, SA-91, SA-102, SA-103, SA-130, SA-104, SA-105, SA-106, SA-109, SA-114, SA-150, SA-146, SA-147, SA-135, SA-136, SA-72, SA-129, SA-133, SA-1, SA-2, SA-3, SA-4, SA-5, SA-6, SA-51, SA-95, SA-100, SA-126, SA-152, SA-153 |
 | NEED-2 | accepted | SA-33, SA-34, SA-36, SA-37, SA-38, SA-39, SA-40, SA-41, SA-42, SA-43, SA-80, SA-81, SA-52, SA-53, SA-54, SA-55, SA-56, SA-49, SA-62, SA-63, SA-65, SA-66, SA-70, SA-77, SA-78, SA-82, SA-83, SA-84, SA-88, SA-89, SA-91, SA-92, SA-93, SA-94, SA-98, SA-99, SA-115, SA-46, SA-61, SA-71, SA-87, SA-116, SA-32, SA-127, SA-9, SA-10 |
 | NEED-3 | accepted | SA-22, SA-36, SA-67, SA-75, SA-77, SA-82, SA-83, SA-84, SA-88, SA-91, SA-134, SA-150, SA-7, SA-8, SA-26, SA-16, SA-58, SA-59, SA-60, SA-90, SA-121, SA-148, SA-149, SA-137, SA-19, SA-74 |
 | NEED-4 | accepted | SA-11, SA-2 |
@@ -3770,6 +3770,7 @@ Version 1.8.4-dev of the specification: 10 needs, 149 requirements, and 1 gap. E
 | SA-150 | GOAL-2, GOAL-3 | NEED-1, NEED-3 | enums Rule; commands document; decisions ADR-251; decisions ADR-252; decisions ADR-253; decisions ADR-254 | tests document-requirements-scenario-problems; tests document-requirements-scenarios; tests document-techspec-scenarios; tests document-traceability-scenarios; tests validate-scenario-coverage-error; tests validate-scenario-duplicate-id; tests validate-scenario-problems; tests validate-scenario-uncovered; tests validate-scenarios |
 | SA-151 | GOAL-4 | NEED-8 | enums Rule; commands gaps; commands merge; decisions ADR-255 | tests gaps-next-consequences; tests gaps-next-consequences-json; tests validate-question-consequences |
 | SA-152 | GOAL-2 | NEED-1 | enums Rule; decisions ADR-256 | tests validate-writing-standard; tests validate-writing-standard-estate; tests validate-writing-standard-estate-none; tests validate-writing-standard-none; tests validate-writing-standard-places |
+| SA-153 | GOAL-2 | NEED-1 | enums Rule; decisions ADR-258 | tests validate-writing-standard-bits; tests validate-writing-standard-two-languages |
 
 ## 3. Gaps
 

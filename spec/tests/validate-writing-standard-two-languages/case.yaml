@@ -1,0 +1,5 @@
+arguments: [validate, .]
+exitStatus: 0
+standardOutput: |
+  specarch.yaml:14:9: warning: /requirements/LEND-1/acceptance/0: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is read by"); put who acts first; sentence 1 has the idiom "on the fly"; say it in plain words; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/LEND-1/acceptance/0]
+  specarch.yaml:15:9: warning: /requirements/LEND-1/acceptance/1: writing_standard: the text breaks the writing standard bits: kalimat 1 pakai pasif dengan oleh ("dikirim oleh"); tulis pelakunya di depan, atau buang oleh kalau pelakunya tidak penting; tulis kalimat pendek, satu ide per kalimat, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/LEND-1/acceptance/1]

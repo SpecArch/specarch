@@ -3,6 +3,7 @@ package validate
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -10,23 +11,64 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/SpecArch/specarch/internal/source"
+	bits "github.com/SpecArch/specarch/standards/bahasa-indonesia-teknik-sederhana"
 )
 
 // The writing standard (ADR-256): the text of a specification follows
 // Simplified Technical English, in the style of ASD-STE100, unless
-// info.writingStandard is none. The check finds only what a rule can
+// info.writingStandard names bits, Bahasa Indonesia Teknik Sederhana, whose
+// check lives in standards/bahasa-indonesia-teknik-sederhana (ADR-258), a
+// list of ste and bits, or none. The check finds only what a rule can
 // measure: a sentence over the word limit, a passive that names its agent
 // with "by", and an idiom from a short closed list. The rest of the
 // standard (one idea in each sentence, one word for one thing, the articles
 // written) is a reader's judgement. Every finding is a warning, so a text
 // that breaks the standard is read whole and the specification compiles.
 
-// WritingStandardSTE and WritingStandardNone are the values of
-// info.writingStandard; left out, the standard is ste.
+// WritingStandardSTE, WritingStandardBITS and WritingStandardNone are the
+// values of info.writingStandard; left out, the standard is ste. A list of
+// ste and bits checks each text by the standard of its language.
 const (
 	WritingStandardSTE  = "ste"
+	WritingStandardBITS = "bits"
 	WritingStandardNone = "none"
 )
+
+// englishMarkers are the common English function words that mark a text
+// as English, counted against bits.Score when a specification names both
+// standards.
+var englishMarkers = map[string]bool{
+	"a": true, "an": true, "and": true, "are": true, "as": true, "at": true, "be": true, "by": true,
+	"each": true, "for": true, "from": true, "if": true, "in": true, "is": true, "it": true, "must": true,
+	"not": true, "of": true, "on": true, "or": true, "that": true, "the": true, "this": true, "to": true,
+	"when": true, "will": true, "with": true,
+}
+
+// englishScore counts the English marker words of a text, as bits.Score
+// counts the Indonesian ones: each word in lower case, with the marks at
+// its ends taken off.
+func englishScore(text string) int {
+	n := 0
+	for _, w := range strings.Fields(text) {
+		w = strings.TrimFunc(w, func(r rune) bool {
+			return !('a' <= r && r <= 'z' || 'A' <= r && r <= 'Z' || '0' <= r && r <= '9' || r == '-')
+		})
+		if englishMarkers[asciiLower(w)] {
+			n++
+		}
+	}
+	return n
+}
+
+func asciiLower(s string) string {
+	b := []byte(s)
+	for i, c := range b {
+		if 'A' <= c && c <= 'Z' {
+			b[i] = c + 'a' - 'A'
+		}
+	}
+	return string(b)
+}
 
 // The word limits of one sentence: an instruction tells someone to do
 // something, a description says what is.
@@ -125,19 +167,57 @@ func isStep(path []string) bool {
 // abbreviations end in a full stop that ends no sentence.
 var abbreviations = map[string]bool{"e.g.": true, "i.e.": true, "etc.": true, "cf.": true, "vs.": true}
 
-// writingStandard is the standard the text of the file follows: its
-// info.writingStandard, and ste when the file gives none.
-func (c *checker) writingStandard() string {
-	if v := source.Str(source.Child(source.Child(c.root, "info"), "writingStandard")); v != "" {
-		return v
+// writingStandards are the standards the text of the file follows, in the
+// order its info.writingStandard names them: ste when the file gives none,
+// and none when it says none. A value the check does not know is left out;
+// the schema reports it.
+func (c *checker) writingStandards() []string {
+	v := source.Deref(source.Child(source.Child(c.root, "info"), "writingStandard"))
+	if v == nil {
+		return []string{WritingStandardSTE}
 	}
-	return WritingStandardSTE
+	var names []string
+	if v.Kind == yaml.SequenceNode {
+		for _, item := range source.Items(v) {
+			names = append(names, source.Str(item))
+		}
+	} else {
+		names = []string{source.Str(v)}
+	}
+	var out []string
+	for _, n := range names {
+		if (n == WritingStandardSTE || n == WritingStandardBITS) && !slices.Contains(out, n) {
+			out = append(out, n)
+		}
+	}
+	if len(out) == 0 && len(names) == 1 && names[0] == "" {
+		return []string{WritingStandardSTE}
+	}
+	return out
+}
+
+// standardOf is the standard a text is checked by: the only one, or, when
+// the file names ste and bits, the one whose language has more marker
+// words in the text, and the first named on a tie.
+func standardOf(standards []string, text string) string {
+	if len(standards) == 1 {
+		return standards[0]
+	}
+	id, en := bits.Score(text), englishScore(text)
+	switch {
+	case id > en:
+		return WritingStandardBITS
+	case en > id:
+		return WritingStandardSTE
+	}
+	return standards[0]
 }
 
 // checkWritingStandard warns of each text that breaks a measurable rule of
 // the writing standard, once per text, naming every rule it breaks.
 func (c *checker) checkWritingStandard() {
-	if c.writingStandard() != WritingStandardSTE {
+	standards := c.writingStandards()
+	if len(standards) == 0 {
 		return
 	}
 	walkProse(c.root, nil, func(n *yaml.Node, path []string) {
@@ -150,11 +230,11 @@ func (c *checker) checkWritingStandard() {
 			at := append(append([]string{}, path...), p.Key.Value)
 			switch {
 			case source.IsScalar(v):
-				c.checkWriting(v, at, kind)
+				c.checkWriting(v, at, kind, standards)
 			case v != nil && v.Kind == yaml.SequenceNode:
 				for i, item := range source.Items(v) {
 					if source.IsScalar(item) {
-						c.checkWriting(item, append(append([]string{}, at...), fmt.Sprint(i)), kind)
+						c.checkWriting(item, append(append([]string{}, at...), fmt.Sprint(i)), kind, standards)
 					}
 				}
 			}
@@ -211,7 +291,15 @@ func dataValue(m *yaml.Node, key string, v *yaml.Node, path []string) bool {
 	return false
 }
 
-func (c *checker) checkWriting(n *yaml.Node, path []string, kind string) {
+func (c *checker) checkWriting(n *yaml.Node, path []string, kind string, standards []string) {
+	if standardOf(standards, n.Value) == WritingStandardBITS {
+		if findings := bits.Findings(n.Value, kind); len(findings) > 0 {
+			c.warn(n, source.Pointer(path...), RuleWritingStandard,
+				"the text breaks the writing standard bits: %s; %s, or set info.writingStandard to none",
+				strings.Join(findings, "; "), bits.Hint)
+		}
+		return
+	}
 	if findings := WritingFindings(n.Value, kind); len(findings) > 0 {
 		c.warn(n, source.Pointer(path...), RuleWritingStandard,
 			"the text breaks the writing standard ste: %s; write short active sentences, one idea each, or set info.writingStandard to none",

@@ -1,12 +1,13 @@
 #!/bin/sh
-# Writes Sources/SpecArchKit/Schemas.swift from ../schema and ../idioms, so
-# the binary carries the same schemas editors use and the idioms the Go
-# build ships. A test fails when they differ.
+# Writes Sources/SpecArchKit/Schemas.swift from ../schema, ../idioms and the
+# rules of Bahasa Indonesia Teknik Sederhana, so the binary carries the same
+# schemas editors use, the idioms the Go build ships and the word lists of
+# the bits check. A test fails when they differ.
 set -e
 cd "$(dirname "$0")"
 out=Sources/SpecArchKit/Schemas.swift
 {
-  echo '// Written by embed-schemas.sh from ../schema and ../idioms. Do not edit; run the script.'
+  echo '// Written by embed-schemas.sh from ../schema, ../idioms and ../standards. Do not edit; run the script.'
   echo
   echo 'let designSchemaJSON = #"""'
   cat ../schema/specarch-design-1.0.schema.json
@@ -46,6 +47,12 @@ out=Sources/SpecArchKit/Schemas.swift
   echo
   echo 'let earlierIdiomSchemaJSON = #"""'
   cat ../schema/specarch-idiom-0.1.schema.json
+  echo '"""#'
+  echo
+  echo '/// The rules of Bahasa Indonesia Teknik Sederhana, as the Go package in'
+  echo '/// standards/bahasa-indonesia-teknik-sederhana embeds them.'
+  echo 'let bitsRulesJSON = #"""'
+  cat ../standards/bahasa-indonesia-teknik-sederhana/aturan.json
   echo '"""#'
   echo
   echo '/// The shipped idioms, by their path under idioms/, as idioms/embed.go embeds them.'

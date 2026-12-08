@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.4-dev of the specification: 1147 design tests, 598 golden and 549 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.4-dev of the specification: 1149 design tests, 598 golden and 551 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -1557,7 +1557,7 @@ Version 1.8.4-dev of the specification: 1147 design tests, 598 golden and 549 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1143 |
+| system | 1145 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -10709,6 +10709,14 @@ Scenario: red; level: system; verifies SA-152.
 - When: validate is run
 - Then: it warns once at each text under writing_standard and names every rule it breaks; a line of 25 words, a passive without by and quoted words get no warning, and it exits 0
 
+#### validate-writing-standard-bits
+
+Scenario: red; level: system; verifies SA-153.
+
+- Given: a specification with info.writingStandard bits whose Indonesian texts break its measurable rules: a statement of 27 words, a passive with oleh, a filler phrase, three yang in one sentence, a chain of nouns, a step's action of 22 words and a stiff term
+- When: validate is run
+- Then: it warns once at each text under writing_standard and names every finding in Indonesian; a description of 25 words, a passive without oleh and quoted words get no warning, and it exits 0
+
 #### validate-writing-standard-estate
 
 Scenario: red; level: system; verifies SA-152.
@@ -10740,6 +10748,14 @@ Scenario: red; level: system; verifies SA-152.
 - Given: a specification with long texts under an enum's valueDescriptions named action and check, in a worked example's input named description and in a field default's description, a flow step's long action label, quoted text that holds full stops and a passive, and long actions in a migration's rollback and a monitor's response
 - When: validate is run
 - Then: it warns at the rollback's and the response's actions only; the valueDescriptions, the example's input, the field's default, the flow step's label and the quoted text get no writing_standard line, and the incomplete flow is still read
+
+#### validate-writing-standard-two-languages
+
+Scenario: red; level: system; verifies SA-153.
+
+- Given: a specification with info.writingStandard [ste, bits], with an English acceptance line that has a passive with by and an idiom, and an Indonesian one that has a passive with oleh
+- When: validate is run
+- Then: it warns at the English text with the findings of ste and at the Indonesian text with the findings of bits; the texts that break no rule of their own standard get no warning, and it exits 0
 
 #### validate-yaml-anchor-at-line-start-in-flow
 
@@ -10833,7 +10849,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-691 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+696 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11507,6 +11523,11 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-152 | acceptance 5 | golden | SA-152 names no harm |
 | requirement SA-152 | acceptance 6 | golden | SA-152 names no harm |
 | requirement SA-152 | acceptance 7 | golden | SA-152 names no harm |
+| requirement SA-153 | acceptance 1 | golden | SA-153 names no harm |
+| requirement SA-153 | acceptance 2 | golden | SA-153 names no harm |
+| requirement SA-153 | acceptance 3 | golden | SA-153 names no harm |
+| requirement SA-153 | acceptance 4 | golden | SA-153 names no harm |
+| requirement SA-153 | acceptance 5 | golden | SA-153 names no harm |
 | requirement SA-140 | acceptance 1 | golden | SA-140 names no harm |
 | requirement SA-140 | acceptance 2 | golden | SA-140 names no harm |
 | requirement SA-140 | acceptance 3 | golden | SA-140 names no harm |

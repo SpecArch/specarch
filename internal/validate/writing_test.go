@@ -68,3 +68,24 @@ func TestWritingFindings(t *testing.T) {
 		}
 	}
 }
+
+func TestStandardOf(t *testing.T) {
+	both := []string{WritingStandardSTE, WritingStandardBITS}
+	cases := []struct {
+		name      string
+		standards []string
+		text      string
+		want      string
+	}{
+		{"one standard reads every text", []string{WritingStandardBITS}, "The validator reads the file.", WritingStandardBITS},
+		{"an English text", both, "The validator reads the file and writes the report.", WritingStandardSTE},
+		{"an Indonesian text", both, "Validator membaca file yang dikirim dari server.", WritingStandardBITS},
+		{"a tie goes to the first named", both, "Deploy.", WritingStandardSTE},
+		{"a tie goes to the first named, bits first", []string{WritingStandardBITS, WritingStandardSTE}, "Deploy.", WritingStandardBITS},
+	}
+	for _, c := range cases {
+		if got := standardOf(c.standards, c.text); got != c.want {
+			t.Errorf("%s: standardOf(%q, %q) = %q, want %q", c.name, c.standards, c.text, got, c.want)
+		}
+	}
+}

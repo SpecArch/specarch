@@ -124,6 +124,12 @@ private func ownSpecification() throws -> YNode {
     }
 }
 
+/// The embedded rules of bits are the folder's aturan.json.
+@Test func embeddedBitsRulesAreCurrent() throws {
+    let text = try String(contentsOf: repository.appendingPathComponent("standards/bahasa-indonesia-teknik-sederhana/aturan.json"), encoding: .utf8)
+    #expect(bitsRulesJSON + "\n" == text, "run swift/embed-schemas.sh")
+}
+
 /// The embedded idioms are the files in idioms/, every one of them.
 @Test func embeddedIdiomsAreCurrent() throws {
     let folder = repository.appendingPathComponent("idioms")

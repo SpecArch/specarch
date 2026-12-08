@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-258:
+    title: Bahasa Indonesia Teknik Sederhana is the writing standard bits for Indonesian text, kept in a folder that can move to its own repository
+    status: accepted
+    date: "2026-12-09"
+    context: |
+      Some projects write their specification in Indonesian, and some write
+      it in English and Indonesian. Simplified Technical English (ADR-256)
+      fits only the English text. The owner decided on 2026-12-08 to have an
+      Indonesian standard in the same spirit: simple, clear and natural, as
+      Indonesian engineers speak. It starts as a folder in SpecArch and
+      moves to a repository of its own when it is mature.
+
+      Indonesian has its own habits. A passive with di- is normal and
+      often the polite way to state a fact without blame. Popular English
+      terms stay in the text, and a strict dictionary word sounds odd.
+    decision: |
+      1. The standard Bahasa Indonesia Teknik Sederhana, bits, lives in
+         standards/bahasa-indonesia-teknik-sederhana. The folder holds the
+         rules in Indonesian, a list of technical terms and the data file
+         aturan.json. It also holds a check in Go with its tests, a README,
+         a CHANGELOG, a VERSION and a licence. Its Go package uses the
+         standard library only, so the folder moves by git subtree split.
+      2. The check has the interface of the ste check. Findings takes a
+         text and its kind, instruction or description. It gives one line
+         for each finding. The check finds a sentence over 20 or 25 words
+         and a passive with di- or ter- that names its agent with oleh. It
+         finds an idiom, a filler phrase and a stiff term from closed
+         lists. It also finds more than two yang in one sentence and a
+         chain of more than four likely nouns.
+      3. info.writingStandard takes ste, bits or none, or a list of ste and
+         bits for a specification in two languages. With a list, each text
+         is checked against one standard. The rule counts the marker words
+         of each language in the text: Indonesian ones from aturan.json and
+         English ones in SpecArch. The language with more markers wins. On
+         a tie, the first standard in the list wins.
+      4. A finding of bits is in Indonesian. It stands inside the same
+         English warning frame as ste: the rule writing_standard, the
+         place, the standard's name and the way to turn it off.
+      5. The Swift build reads the same aturan.json, embedded by
+         embed-schemas.sh, and prints the same lines.
+    why: |
+      An Indonesian writer reads advice in Indonesian faster. The frame
+      stays English, like every SpecArch diagnostic, so a tool that reads
+      the problems file needs no change. One data file for both builds
+      keeps the two builds the same. A list for two languages lets one
+      project keep its English and its Indonesian text checked, each by
+      its own rules. Marker words decide a text's language without a
+      dictionary and give the same result in both builds. A folder with no
+      link to SpecArch code moves later without any edit.
+    alternatives:
+      - option: Flag every passive with di- or ter-
+        why: |
+          A passive without an agent is normal Indonesian and often the
+          softest way to describe a situation. A rule would warn at most
+          sentences and teach the writer to blame a person instead.
+      - option: The findings of bits in English
+        why: |
+          The writer of an Indonesian text would translate the advice back.
+          The folder also serves Indonesian writers outside SpecArch.
+      - option: A Go module of its own in the folder, with a replace line in SpecArch's go.mod
+        why: |
+          go install with a version refuses a module whose go.mod has a
+          replace line, and the README installs SpecArch that way. The
+          new repository adds its go.mod when the folder moves.
+      - option: The language of a text set by a key on each text
+        why: |
+          It adds a key to every text of a bilingual specification. Marker
+          words find the language well for prose, and a writer who needs
+          another result can set one standard for the file.
+      - option: Copy a dictionary of approved words
+        why: |
+          The ASD-STE100 dictionary has its own licence, and a strict
+          dictionary goes against how Indonesian engineers speak. The
+          term list names the form a colleague uses instead.
+    consequences: |
+      A specification with writingStandard bits gets warnings in Indonesian
+      at its long sentences, its passives with oleh and the phrases on the
+      lists. Nothing becomes invalid. A specification that writes ste or
+      leaves the key out sees no change. The folder gets its own version,
+      0.1.0, and its own changelog. A later move to its own repository
+      changes the import path in SpecArch only.
+    weighs: [QG-1, QG-2]
+    satisfies: [SA-153]
+    restsOn: [ADR-256]

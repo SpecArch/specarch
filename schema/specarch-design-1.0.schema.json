@@ -1005,11 +1005,28 @@
           ]
         },
         "writingStandard": {
-          "description": "SpecArch keyword. The writing standard the text of the specification follows: its statements, descriptions, acceptance criteria, decision text and steps. ste: Simplified Technical English, in the style of ASD-STE100; the validator warns once at each text that breaks a rule it can measure (writing_standard): a sentence of more than 25 words in a description or 20 in a step's action or check, a passive that names its agent with by, and an idiom from a short list. The warning never makes the specification invalid. none: no check. Left out, ste. See 'The writing standard' in docs/conventions.md (ADR-256).",
-          "type": "string",
-          "enum": [
-            "ste",
-            "none"
+          "description": "SpecArch keyword. The writing standard the text of the specification follows: its statements, descriptions, acceptance criteria, decision text and steps. ste: Simplified Technical English, in the style of ASD-STE100; the validator warns once at each text that breaks a rule it can measure (writing_standard): a sentence of more than 25 words in a description or 20 in a step's action or check, a passive that names its agent with by, and an idiom from a short list. bits: Bahasa Indonesia Teknik Sederhana, for Indonesian text, in standards/bahasa-indonesia-teknik-sederhana; the same word limits, a passive with oleh, the phrases of its lists, more than two yang in a sentence and a long chain of nouns, with the findings in Indonesian (ADR-258). A list of ste and bits, for a specification in two languages: each text is checked by the standard of its language, found by counting the marker words of each; on a tie, the first in the list. The warning never makes the specification invalid. none: no check. Left out, ste. See 'The writing standard' in docs/conventions.md (ADR-256).",
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ste",
+                "bits",
+                "none"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ste",
+                  "bits"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
           ]
         }
       },

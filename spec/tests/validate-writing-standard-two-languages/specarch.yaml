@@ -1,0 +1,21 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0, writingStandard: [ste, bits] }
+problem: { statement: Members cannot tell how long they may keep a book. }
+stakeholders:
+  desk-manager: { description: Runs the lending desk. }
+stakeholdersComplete: { by: desk-manager, date: "2026-12-09" }
+requirements:
+  LEND-1:
+    statement: The desk shall record each loan with the member and the book.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - The loan is read by the desk, and the due date is checked on the fly.
+      - Data pinjaman dikirim oleh sistem kasir ke meja peminjaman setiap malam.
+      - Data pinjaman disimpan lima tahun di server.
+      - The loan record is kept for five years.
+    verification: test
+    why: Meja peminjaman butuh satu catatan untuk setiap pinjaman.
+environments:
+  production: { description: The live desk. }

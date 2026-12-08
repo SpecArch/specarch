@@ -1,4 +1,4 @@
-// Written by embed-schemas.sh from ../schema and ../idioms. Do not edit; run the script.
+// Written by embed-schemas.sh from ../schema, ../idioms and ../standards. Do not edit; run the script.
 
 let designSchemaJSON = #"""
 {
@@ -1008,11 +1008,28 @@ let designSchemaJSON = #"""
           ]
         },
         "writingStandard": {
-          "description": "SpecArch keyword. The writing standard the text of the specification follows: its statements, descriptions, acceptance criteria, decision text and steps. ste: Simplified Technical English, in the style of ASD-STE100; the validator warns once at each text that breaks a rule it can measure (writing_standard): a sentence of more than 25 words in a description or 20 in a step's action or check, a passive that names its agent with by, and an idiom from a short list. The warning never makes the specification invalid. none: no check. Left out, ste. See 'The writing standard' in docs/conventions.md (ADR-256).",
-          "type": "string",
-          "enum": [
-            "ste",
-            "none"
+          "description": "SpecArch keyword. The writing standard the text of the specification follows: its statements, descriptions, acceptance criteria, decision text and steps. ste: Simplified Technical English, in the style of ASD-STE100; the validator warns once at each text that breaks a rule it can measure (writing_standard): a sentence of more than 25 words in a description or 20 in a step's action or check, a passive that names its agent with by, and an idiom from a short list. bits: Bahasa Indonesia Teknik Sederhana, for Indonesian text, in standards/bahasa-indonesia-teknik-sederhana; the same word limits, a passive with oleh, the phrases of its lists, more than two yang in a sentence and a long chain of nouns, with the findings in Indonesian (ADR-258). A list of ste and bits, for a specification in two languages: each text is checked by the standard of its language, found by counting the marker words of each; on a tie, the first in the list. The warning never makes the specification invalid. none: no check. Left out, ste. See 'The writing standard' in docs/conventions.md (ADR-256).",
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ste",
+                "bits",
+                "none"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ste",
+                  "bits"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
           ]
         }
       },
@@ -23144,11 +23161,28 @@ let estateSchemaJSON = #"""
           "$ref": "#/$defs/markdown"
         },
         "writingStandard": {
-          "description": "SpecArch keyword. The writing standard the text of this estate file follows: its description and the description of each module. ste: Simplified Technical English, checked as in a specification (writing_standard, a warning); none: no check. Left out, ste. A module's specification sets its own in its info.writingStandard; the estate's value is not passed down (ADR-256).",
-          "type": "string",
-          "enum": [
-            "ste",
-            "none"
+          "description": "SpecArch keyword. The writing standard the text of this estate file follows: its description and the description of each module. ste: Simplified Technical English; bits: Bahasa Indonesia Teknik Sederhana; a list of ste and bits: each text by the standard of its language; each checked as in a specification (writing_standard, a warning); none: no check. Left out, ste. A module's specification sets its own in its info.writingStandard; the estate's value is not passed down (ADR-256, ADR-258).",
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "ste",
+                "bits",
+                "none"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ste",
+                  "bits"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
           ]
         }
       },
@@ -24368,6 +24402,105 @@ let earlierIdiomSchemaJSON = #"""
       "additionalProperties": false
     }
   }
+}
+"""#
+
+/// The rules of Bahasa Indonesia Teknik Sederhana, as the Go package in
+/// standards/bahasa-indonesia-teknik-sederhana embeds them.
+let bitsRulesJSON = #"""
+{
+  "standard": "bits",
+  "name": "Bahasa Indonesia Teknik Sederhana",
+  "batasKataInstruksi": 20,
+  "batasKataDeskripsi": 25,
+  "batasYang": 2,
+  "batasRangkaianKataBenda": 4,
+  "singkatan": ["dll.", "dsb.", "dst.", "dkk.", "mis.", "yth.", "tsb.", "hlm.", "e.g.", "i.e.", "etc.", "cf.", "vs."],
+  "awalanPasif": ["di", "ter"],
+  "ungkapan": [
+    "air susu dibalas air tuba",
+    "angin segar",
+    "at the end of the day",
+    "bagai air di daun talas",
+    "benang merah",
+    "besar pasak daripada tiang",
+    "bola panas",
+    "buah simalakama",
+    "cuci tangan",
+    "di ujung tanduk",
+    "gali lubang tutup lubang",
+    "game changer",
+    "jalan di tempat",
+    "jam karet",
+    "kambing hitam",
+    "kejar tayang",
+    "lampu hijau",
+    "lempar batu sembunyi tangan",
+    "low-hanging fruit",
+    "makan gaji buta",
+    "naik daun",
+    "nasi sudah menjadi bubur",
+    "on the same page",
+    "out of the box",
+    "panjang tangan",
+    "pukul rata",
+    "sambil menyelam minum air",
+    "setali tiga uang",
+    "silver bullet",
+    "think outside the box",
+    "titik terang",
+    "tong kosong nyaring bunyinya",
+    "touch base"
+  ],
+  "kataPengisi": [
+    {"teks": "adalah merupakan", "ganti": "adalah"},
+    {"teks": "adapun", "ganti": ""},
+    {"teks": "agar supaya", "ganti": "agar"},
+    {"teks": "bahwasanya", "ganti": "bahwa"},
+    {"teks": "berkenaan dengan hal tersebut", "ganti": "karena itu"},
+    {"teks": "dalam rangka", "ganti": "untuk"},
+    {"teks": "demi untuk", "ganti": "untuk"},
+    {"teks": "pada dasarnya", "ganti": ""},
+    {"teks": "perlu diketahui bahwa", "ganti": ""},
+    {"teks": "perlu kami sampaikan bahwa", "ganti": ""},
+    {"teks": "sebagaimana mestinya", "ganti": "dengan benar"},
+    {"teks": "sehubungan dengan hal tersebut", "ganti": "karena itu"},
+    {"teks": "seperti yang kita ketahui", "ganti": ""},
+    {"teks": "yang mana", "ganti": "yang"}
+  ],
+  "istilahKaku": [
+    {"teks": "daring", "pakai": "online"},
+    {"teks": "gawai", "pakai": "device"},
+    {"teks": "kuki", "pakai": "cookie"},
+    {"teks": "luring", "pakai": "offline"},
+    {"teks": "pangkalan data", "pakai": "database"},
+    {"teks": "peladen", "pakai": "server"},
+    {"teks": "penggelaran", "pakai": "deploy"},
+    {"teks": "peramban", "pakai": "browser"},
+    {"teks": "perangkat tengah", "pakai": "middleware"},
+    {"teks": "pranala", "pakai": "link"},
+    {"teks": "salindia", "pakai": "slide"},
+    {"teks": "surel", "pakai": "email"},
+    {"teks": "tetikus", "pakai": "mouse"}
+  ],
+  "kataTugas": [
+    "ada", "adalah", "agar", "akan", "antara", "anda", "atas", "atau", "bagi", "bahwa", "bawah", "beberapa",
+    "belum", "bila", "bisa", "boleh", "bukan", "dalam", "dan", "dapat", "dari", "dengan", "di", "dia",
+    "hanya", "harus", "hingga", "ia", "ialah", "ini", "itu", "jangan", "jika", "juga", "kalau", "kami",
+    "karena", "ke", "kemudian", "kepada", "ketika", "kita", "kurang", "lalu", "lebih", "masih", "mereka",
+    "namun", "oleh", "pada", "para", "paling", "per", "perlu", "pun", "saat", "saja", "sampai", "sangat",
+    "satu", "saya", "sebagai", "sebelum", "sebuah", "sedang", "sehingga", "semua", "seorang", "setelah",
+    "setiap", "sudah", "supaya", "tapi", "tentang", "tersebut", "tetapi", "tiap", "tidak", "untuk", "yaitu",
+    "yang",
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "is", "of", "on", "or", "the",
+    "to", "with"
+  ],
+  "awalanKerja": ["me", "ber", "di", "ter"],
+  "penandaBahasa": [
+    "ada", "adalah", "agar", "akan", "atau", "belum", "bisa", "dalam", "dan", "dari", "dengan", "di",
+    "harus", "ini", "itu", "jika", "juga", "kalau", "karena", "ke", "oleh", "pada", "setiap", "sudah",
+    "tidak", "untuk", "yang"
+  ]
 }
 """#
 

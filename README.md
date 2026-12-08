@@ -365,6 +365,7 @@ a defect in the roadmap, not an accepted state.
 | `docs/progress.md` | the progress report: the size by stage, the open questions by priority and deciding role, the unheard roles, the stakeholder list's confirmation, the effort each change request records with the missing ones named, and a burn-up per release, generated from the specification and its records (`examples/library-lending/docs/`) |
 | `records/` | SpecArch's own records: its releases |
 | `swift/` | the Swift build of `specarch` |
+| `standards/bahasa-indonesia-teknik-sederhana/` | Bahasa Indonesia Teknik Sederhana, the writing standard `bits` for Indonesian text: its rules, its term list and its check, in a folder that can move to a repository of its own |
 | `third_party/typescript-go/` | the TypeScript compiler's Go source that `specarch facts javascript` reads with, copied at a pinned release by `tools/typescript-go/pull.sh`, with its own LICENSE and NOTICE.txt |
 | `readers/` | the Swift and Dart readers of `specarch facts`, with the lock files that pin them, embedded into the program |
 | `history/` | what changed and why, one file per day |
@@ -375,7 +376,7 @@ a defect in the roadmap, not an accepted state.
 | `docs/id/guide-by-situation.md` | the same guide in Indonesian, under the same situation ids, kept equal by the same test |
 | `BUG_OUTSTANDING.md`, `BUG_HISTORY.md` | the bugs, one BUG-NNN entry each: the open ones, and the fixed ones with the commit that fixed them; the repository has no GitHub issues (`CONTRIBUTING.md`, Bugs) |
 | `docs/principles.md` | the three principles, a compiler for specifications, the Low IQ Tax and a change that carries its reason, and how SpecArch applies them |
-| `docs/conventions.md` | the tree layout, the writing standard of a specification's text (Simplified Technical English by default), YAML layout, Markdown sections, generated and hand-drawn diagrams |
+| `docs/conventions.md` | the tree layout, the writing standard of a specification's text (Simplified Technical English by default, Bahasa Indonesia Teknik Sederhana for Indonesian text), YAML layout, Markdown sections, generated and hand-drawn diagrams |
 | `docs/stages.md` | the seven life-cycle stages: what each holds, which standard says so, and why |
 | `docs/sdlc.md` | the delivery flow every sprint follows: business requirements, requirements, technical specification, code, tests and deployment, with the files, records and documents of each phase and what it hands to the next |
 | `docs/maintenance.md` | after commissioning: change requests, defects, releases, incidents and operation, and the records that hold them; the release rules, the diff verb and their documents as designed |

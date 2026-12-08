@@ -212,3 +212,17 @@ requirements:
     verification: test
     needs: [NEED-1]
     why: Short active sentences with one word for one thing are faster to read and to review, also for readers in a second language. A rule finds the measurable part at the text, so the author fixes it early (ADR-256).
+  SA-153:
+    statement: The validator shall check the text of a specification against Bahasa Indonesia Teknik Sederhana when info.writingStandard names bits.
+    kind: functional
+    priority: should
+    status: accepted
+    acceptance:
+      - With writingStandard bits, a description with a sentence of 26 words gets one writing_standard warning in Indonesian.
+      - A sentence with "dikirim oleh" gets the warning for the passive. A sentence with "disimpan" and no "oleh" gets none.
+      - A sentence with a phrase from the lists of aturan.json, such as "dalam rangka", gets the warning.
+      - With writingStandard [ste, bits], an English text gets the findings of ste and an Indonesian text gets the findings of bits.
+      - The warnings do not change the exit status, and both validator builds print the same lines.
+    verification: test
+    needs: [NEED-1]
+    why: Writers of Indonesian specifications get the same early help as writers of English ones, in their own language (ADR-258).

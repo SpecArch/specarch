@@ -2,12 +2,41 @@ import Foundation
 
 // The writing standard (ADR-256): the text of a specification follows
 // Simplified Technical English, in the style of ASD-STE100, unless
-// info.writingStandard is none. The check finds only what a rule can
+// info.writingStandard names bits, Bahasa Indonesia Teknik Sederhana
+// (ADR-258, Bits.swift), a list of ste and bits, or none. The check finds
+// only what a rule can
 // measure: a sentence over the word limit, a passive that names its agent
 // with "by", and an idiom from a short closed list. Every finding is a
 // warning. The Go build's internal/validate/writing.go is the same check.
 
 let writingStandardSTE = "ste"
+let writingStandardBITS = "bits"
+
+/// The common English function words that mark a text as English, counted
+/// against bitsScore when a specification names both standards.
+let englishMarkers: Set<String> = [
+    "a", "an", "and", "are", "as", "at", "be", "by",
+    "each", "for", "from", "if", "in", "is", "it", "must",
+    "not", "of", "on", "or", "that", "the", "this", "to",
+    "when", "will", "with",
+]
+
+/// The count of the English marker words of a text, as bitsScore counts
+/// the Indonesian ones.
+func englishScore(_ text: String) -> Int {
+    fields(text).filter { englishMarkers.contains(asciiLower(trimNotWordChar($0))) }.count
+}
+
+/// The standard a text is checked by: the only one, or, when the file names
+/// ste and bits, the one whose language has more marker words in the text,
+/// and the first named on a tie.
+func standardOf(_ standards: [String], _ text: String) -> String {
+    if standards.count == 1 { return standards[0] }
+    let id = bitsScore(text), en = englishScore(text)
+    if id > en { return writingStandardBITS }
+    if en > id { return writingStandardSTE }
+    return standards[0]
+}
 
 let instructionWordLimit = 20
 let descriptionWordLimit = 25
@@ -125,17 +154,26 @@ let listMarker = try! NSRegularExpression(pattern: "^(?:[-*+]|[0-9]+[.)]) ")
 let codeSpan = try! NSRegularExpression(pattern: "`[^`]*`")
 
 extension Checker {
-    /// The standard the text of the file follows: its info.writingStandard,
-    /// and ste when it says none.
-    func writingStandard() -> String {
-        let v = str(child(child(root, "info"), "writingStandard"))
-        return v.isEmpty ? writingStandardSTE : v
+    /// The standards the text of the file follows, in the order its
+    /// info.writingStandard names them: ste when the file gives none, and
+    /// none when it says none. A value the check does not know is left out;
+    /// the schema reports it.
+    func writingStandards() -> [String] {
+        guard let v = child(child(root, "info"), "writingStandard") else { return [writingStandardSTE] }
+        let names = v.kind == .sequence ? v.items.map { str($0) } : [str(v)]
+        var out: [String] = []
+        for n in names where (n == writingStandardSTE || n == writingStandardBITS) && !out.contains(n) {
+            out.append(n)
+        }
+        if out.isEmpty && names.count == 1 && names[0].isEmpty { return [writingStandardSTE] }
+        return out
     }
 
     /// Warns of each text that breaks a measurable rule of the writing
     /// standard, once per text, naming every rule it breaks.
     func checkWritingStandard() {
-        guard writingStandard() == writingStandardSTE else { return }
+        let standards = writingStandards()
+        guard !standards.isEmpty else { return }
         walkProse(root, []) { n, path in
             for p in n.pairs {
                 guard let kind = writingKeys[p.key.value] else { continue }
@@ -143,10 +181,10 @@ extension Checker {
                 let at = path + [p.key.value]
                 switch p.value.kind {
                 case .scalar:
-                    self.checkWriting(p.value, at, kind)
+                    self.checkWriting(p.value, at, kind, standards)
                 case .sequence:
                     for (i, item) in p.value.items.enumerated() where item.kind == .scalar {
-                        self.checkWriting(item, at + ["\(i)"], kind)
+                        self.checkWriting(item, at + ["\(i)"], kind, standards)
                     }
                 case .mapping:
                     break
@@ -155,7 +193,15 @@ extension Checker {
         }
     }
 
-    func checkWriting(_ n: YNode, _ path: [String], _ kind: String) {
+    func checkWriting(_ n: YNode, _ path: [String], _ kind: String, _ standards: [String]) {
+        if standardOf(standards, n.value) == writingStandardBITS {
+            let findings = bitsFindings(n.value, kind)
+            if !findings.isEmpty {
+                warn(n, pointer(path), .writingStandard,
+                     "the text breaks the writing standard bits: \(findings.joined(separator: "; ")); \(bitsHint), or set info.writingStandard to none")
+            }
+            return
+        }
         let findings = writingFindings(n.value, kind)
         if !findings.isEmpty {
             warn(n, pointer(path), .writingStandard,
@@ -237,8 +283,10 @@ private func matchLength(_ re: NSRegularExpression, _ s: String) -> Int? {
     return m.range.length
 }
 
-/// The sentences the check counts; see Sentences in the Go build.
-func sentences(_ text: String) -> [String] {
+/// The sentences the check counts; see Sentences in the Go build. The
+/// abbreviations end in a full stop that ends no sentence; asciiOnly lowers
+/// only ASCII letters before it looks one up, as the bits check does.
+func sentences(_ text: String, abbreviations: Set<String> = sentenceAbbreviations, asciiOnly: Bool = false) -> [String] {
     var blocks: [String] = []
     var cur: [String] = []
     func flush() {
@@ -278,7 +326,7 @@ func sentences(_ text: String) -> [String] {
         var start = 0
         for (w, end) in fieldEnds(replaced) {
             words.append(w)
-            if endsSentence(w) && !quotes.contains(where: { $0.location < end && end < $0.location + $0.length }) {
+            if endsSentence(w, abbreviations: abbreviations, asciiOnly: asciiOnly) && !quotes.contains(where: { $0.location < end && end < $0.location + $0.length }) {
                 out.append(words[start...].joined(separator: " "))
                 start = words.count
             }
@@ -310,14 +358,15 @@ private func fieldEnds(_ s: String) -> [(String, Int)] {
 
 /// Whether a word ends its sentence. The opening and closing marks are
 /// brackets and quotes, straight or curly.
-func endsSentence(_ w: String) -> Bool {
+func endsSentence(_ w: String, abbreviations: Set<String> = sentenceAbbreviations, asciiOnly: Bool = false) -> Bool {
     let opening: Set<Unicode.Scalar> = ["(", "\"", "'", "[", "\u{201C}", "\u{2018}"]
     let closing: Set<Unicode.Scalar> = [")", "\"", "'", "*", "_", "]", "\u{201D}", "\u{2019}"]
     var head = Array(w.unicodeScalars)
     while let f = head.first, opening.contains(f) { head.removeFirst() }
     var v = String.UnicodeScalarView()
     v.append(contentsOf: head)
-    if sentenceAbbreviations.contains(String(v).lowercased()) { return false }
+    let opened = String(v)
+    if abbreviations.contains(asciiOnly ? asciiLower(opened) : opened.lowercased()) { return false }
     var core = Array(w.unicodeScalars)
     while let l = core.last, closing.contains(l) { core.removeLast() }
     guard let last = core.last else { return false }

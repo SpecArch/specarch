@@ -1,0 +1,35 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0, writingStandard: bits }
+problem: { statement: Anggota tidak tahu berapa lama mereka boleh meminjam buku. }
+stakeholders:
+  desk-manager: { description: Mengelola meja peminjaman. }
+stakeholdersComplete: { by: desk-manager, date: "2026-12-09" }
+requirements:
+  LEND-1:
+    statement: Meja peminjaman mencatat setiap pinjaman dengan nama anggota, judul buku, tanggal pinjam, tanggal kembali, nama petugas yang meminjamkan buku, dan catatan kondisi buku saat dipinjam dari rak.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - Setiap pinjaman dicatat dengan tanggal kembali, dan petugas meja peminjaman mengecek tanggal itu setiap pagi sebelum meja dibuka untuk anggota yang datang ke cabang ini.
+      - Data pinjaman dikirim oleh sistem kasir ke meja peminjaman dalam rangka rekonsiliasi harian.
+      - Data pinjaman disimpan lima tahun. Jangan tulis "dikirim oleh" atau "dalam rangka" di aturan.
+      - Buku yang dipinjam anggota yang baru dari rak yang lama dicatat terpisah.
+      - Laporan sistem informasi manajemen data pinjaman tersedia setiap pagi.
+    verification: test
+    why: Meja peminjaman butuh satu catatan untuk setiap pinjaman.
+environments:
+  production: { description: Meja peminjaman yang sedang dipakai. }
+release:
+  steps:
+    - name: copy
+      action: Salin build terbaru service meja peminjaman ke server, lalu jalankan lagi supaya anggota bisa langsung melihat aturan pinjam yang baru hari ini.
+      check: Service-nya menjawab.
+    - name: tell
+      action: Kirim surel ke anggota tentang aturan pinjam yang baru.
+      check: Tidak ada anggota yang bertanya lagi tentang aturan pinjam.
+rollback:
+  steps:
+    - name: start
+      action: Jalankan lagi build sebelumnya di server.
+      check: Service-nya menjawab.

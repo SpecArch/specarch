@@ -827,19 +827,46 @@ text's line. The message names each rule that the text breaks, sentence by
 sentence, for example `sentence 2 has 31 words, more than 25 for a
 description`.
 
-### Turning it off
+### Indonesian text: Bahasa Indonesia Teknik Sederhana
 
-`info.writingStandard` names the standard: `ste`, the default, or `none`,
-which stops the check. An estate file has its own `info.writingStandard`
-for its own description and the descriptions of its modules. A module's
-specification sets its own, because the validator also reads a module
-without its estate; the estate's value does not pass down.
+A specification written in Indonesian follows Bahasa Indonesia Teknik
+Sederhana, the standard `bits` (ADR-258). It is the Indonesian counterpart
+of Simplified Technical English, written for how Indonesian engineers
+speak: popular English terms such as deploy, requirement and review stay
+in the text. The standard lives in its own folder,
+`standards/bahasa-indonesia-teknik-sederhana`, with its rules in
+Indonesian (`ATURAN.md`), its term list (`ISTILAH.md`) and its check. The
+folder can move to a repository of its own.
+
+The validator finds a sentence over 20 or 25 words, a passive with di- or
+ter- that names its agent with "oleh", an idiom, a filler phrase or a stiff
+translation of a technical term from closed lists, more than two "yang" in
+one sentence and a long chain of nouns. A passive without "oleh" is normal
+Indonesian and is not flagged. It reads a text as the ste check does:
+the same keys, sentences, code spans and quotes. Each finding is in
+Indonesian, inside the same English warning:
+
+```text
+warning: writing_standard: the text breaks the writing standard bits: kalimat 1 pakai pasif dengan oleh ("dikirim oleh"); tulis pelakunya di depan, atau buang oleh kalau pelakunya tidak penting; tulis kalimat pendek, satu ide per kalimat, or set info.writingStandard to none
+```
+
+### Choosing the standard, or turning it off
+
+`info.writingStandard` names the standard: `ste`, the default, `bits` for
+Indonesian text, or `none`, which stops the check. A specification with
+text in both languages gives a list, `[ste, bits]`. The validator then
+checks each text by one standard: it counts the common words of each
+language in the text, and the language with more of them wins. On a tie,
+the first standard in the list wins. An estate file has its own
+`info.writingStandard` for its own description and the descriptions of its
+modules. A module's specification sets its own, because the validator also
+reads a module without its estate; the estate's value does not pass down.
 
 ```yaml
 info:
   title: Library lending desk
   version: 0.4.0
-  writingStandard: none
+  writingStandard: [ste, bits]
 ```
 
 ## YAML layout
@@ -1080,7 +1107,7 @@ redefined.
 | `onSubmitted`, `onSelect`, `then`, `navigate`, `with`, `message` | SpecArch, after the events and navigation flows of OMG IFML 1.0 | where an event of a page leads, and the status message it carries (WCAG 2.2, 4.1.3); `navigate: signIn` leaves for the identity provider's sign-in (ADR-182), and `navigate: callerHome` leads a task page's answer to the caller's home (ADR-206) |
 | `flows`, `actor`, `steps`, `event`, `action` | SpecArch, after IFML's navigation flows | a task a person does across pages, step by step |
 | `scenarios`, `topic`, `stakeholder`, `steps`, `actor`, `when`, `precondition`, `operation`, `requirements`, `entity`, `change`, `tests`, `result`, a test's `proves`, `info.scenarioCoverage` | SpecArch, after the runtime scenarios of arc42 (section 6) and the scenarios of a use case | one case of the system as a sequence across operations, requirements, entity changes and tests, its branches steps under a condition in words (ADR-251) |
-| `info.writingStandard` | SpecArch, after the Simplified Technical English of ASD-STE100 | the writing standard of the specification's text, `ste` or `none`; see "The writing standard" (ADR-256) |
+| `info.writingStandard` | SpecArch, after the Simplified Technical English of ASD-STE100 | the writing standard of the specification's text, `ste`, `bits` or `none`, or a list of `ste` and `bits`; see "The writing standard" (ADR-256, ADR-258) |
 | `states`, `empty`, `filteredEmpty`, `failed`, `message`, `field` | SpecArch | what a page shows when it is empty or fails |
 | `sections`, `title`, `fields` | SpecArch | a form's or a view's fields in titled groups, in reading order |
 | `compactColumns` | SpecArch, after the compact size class of Apple's Human Interface Guidelines and Material Design 3 | the columns a list keeps on a compact screen |

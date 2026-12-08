@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a specification with info.writingStandard bits whose Indonesian texts break its measurable rules: a statement of 27 words, a passive with oleh, a filler phrase, three yang in one sentence, a chain of nouns, a step's action of 22 words and a stiff term"
+when: "validate is run"
+then: "it warns once at each text under writing_standard and names every finding in Indonesian; a description of 25 words, a passive without oleh and quoted words get no warning, and it exits 0"
+verifies: [SA-153]

@@ -95,8 +95,12 @@ situation.
    validate` warns once at each text under writing_standard: a long
    sentence, a passive with "by" and an idiom from its list; a person judges
    the rest. Text in double quotes is a mention and is not read for the
-   passive or an idiom. `info.writingStandard: none` turns the check off;
-   "The writing standard" in docs/conventions.md has the rules.
+   passive or an idiom. `info.writingStandard: bits` checks Indonesian text
+   by Bahasa Indonesia Teknik Sederhana instead
+   (standards/bahasa-indonesia-teknik-sederhana), and `[ste, bits]` checks
+   each text by the standard of its language. `info.writingStandard: none`
+   turns the check off; "The writing standard" in docs/conventions.md has
+   the rules.
 7. A sprint follows one flow: the business requirements (intent,
    stakeholders, needs), the requirements, the technical specification
    (design and decisions), the code (implementation files and generate), the

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a specification with info.writingStandard [ste, bits], with an English acceptance line that has a passive with by and an idiom, and an Indonesian one that has a passive with oleh"
+when: "validate is run"
+then: "it warns at the English text with the findings of ste and at the Indonesian text with the findings of bits; the texts that break no rule of their own standard get no warning, and it exits 0"
+verifies: [SA-153]

@@ -1,0 +1,5 @@
+arguments: [log, signoff, --gate, design, --by, client-sponsor, --date, "2026-11-02", project]
+exitStatus: 1
+standardOutput: ""
+standardError: |
+  specarch log signoff: --gate design is not a gate; use one of specification-and-scope, design-and-contract, build-and-quality, acceptance-and-handover; nothing written

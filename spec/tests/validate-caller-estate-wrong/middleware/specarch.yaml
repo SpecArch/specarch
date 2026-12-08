@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Middleware, version: 1.0.0, name: middleware }
+info: { title: Middleware, version: 1.0.0, name: middleware, deliveryMode: scrum }
 permissions:
   invoices.delete: { description: Delete invoices. }
 dependencies:

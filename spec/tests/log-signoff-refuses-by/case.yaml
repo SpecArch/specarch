@@ -1,0 +1,5 @@
+arguments: [log, signoff, --gate, specification-and-scope, --by, client-pm, --date, "2026-11-02", project]
+exitStatus: 1
+standardOutput: ""
+standardError: |
+  specarch log signoff: --by client-pm is not a stakeholder of project; use one of client-sponsor, owner; nothing written

@@ -3,6 +3,7 @@ info:
   title: Lockers
   version: 1.0.0
   description: A parcel-locker service, whose handlers were followed into the code.
+  deliveryMode: scrum
 sources:
   code: { kind: code, title: The code repository, edition: 1c42c4c517173d6d9f7741e3ce35bac6b1a39a7c, url: ../testdata/code, reading: parsed, clauses: [{ clause: lockers/handlers.go, title: Go source }, { clause: notify/notify.go, title: Go source }] }
 errors:

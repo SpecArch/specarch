@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../../../../schema/specarch-fragment-design-1.0.schema.json
+# yaml-language-server: $schema=../../../../../schema/specarch-fragment-requirements-1.0.schema.json
 requirements:
   FC-1:
     statement: A member shall borrow at most five books at once.

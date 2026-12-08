@@ -1,7 +1,6 @@
 arguments: [validate, .]
 exitStatus: 0
 standardOutput: |
-  specarch.yaml:2:7: warning: /info: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md) [delivery_mode_missing@specarch.yaml#/info]
   specarch.yaml:7:3: warning: /goals/GOAL-1: goal_unmeasured: goal GOAL-1 is accepted with no target, so it cannot be met or missed; add measure, what is counted, and target, the value wanted, each a plain sentence with a number and its unit [goal_unmeasured@specarch.yaml#/goals/GOAL-1]
   specarch.yaml:11:3: warning: /goals/GOAL-2: goal_unserved: no accepted need serves goal GOAL-2, so nothing the stakeholders asked for leads to it; add goals: [GOAL-2] to the need it answers, or set the goal's status to dropped [goal_unserved@specarch.yaml#/goals/GOAL-2]
   specarch.yaml:21:17: warning: /qualityGoals/QG-1/rank: quality_goal_rank: quality goals QG-1 and QG-2 share rank 1, so the order does not decide a trade-off between them; give each its own rank [quality_goal_rank@specarch.yaml#/qualityGoals/QG-1/rank]

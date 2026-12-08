@@ -1,0 +1,8 @@
+specarchRecord: "1.0.0"
+kind: cycle
+id: CY-3
+title: The renewal slip
+start: "2026-12-08"
+end: "2026-12-12"
+status: closed
+workPackages: [WP-1, WP-2, WP-5]

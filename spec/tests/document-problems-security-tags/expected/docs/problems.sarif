@@ -9,9 +9,6 @@
           "informationUri": "https://github.com/SpecArch/specarch",
           "rules": [
             {
-              "id": "delivery_mode_missing"
-            },
-            {
               "id": "object_unscoped",
               "properties": {
                 "tags": [
@@ -28,37 +25,6 @@
       "columnKind": "unicodeCodePoints",
       "results": [
         {
-          "ruleId": "delivery_mode_missing",
-          "kind": "fail",
-          "level": "warning",
-          "message": {
-            "text": "the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md)"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../project/specarch.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 3,
-                  "startColumn": 7
-                }
-              },
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "/info",
-                  "kind": "element"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "specarchId/v1": "delivery_mode_missing@specarch.yaml#/info"
-          }
-        },
-        {
           "ruleId": "stakeholders_unconfirmed",
           "kind": "fail",
           "level": "warning",
@@ -73,7 +39,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 6,
+                  "startLine": 5,
                   "startColumn": 3
                 }
               },
@@ -104,7 +70,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 24,
+                  "startLine": 23,
                   "startColumn": 19
                 }
               },
@@ -135,7 +101,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 39,
+                  "startLine": 38,
                   "startColumn": 19
                 }
               },

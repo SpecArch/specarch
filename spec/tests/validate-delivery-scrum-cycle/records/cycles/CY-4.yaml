@@ -1,0 +1,6 @@
+specarchRecord: "1.0.0"
+kind: cycle
+id: CY-4
+title: Renewals by phone
+status: running
+workPackages: [WP-1, WP-2, WP-5]

@@ -1,7 +1,6 @@
 arguments: [validate, .]
 exitStatus: 1
 standardOutput: |
-  specarch.yaml:2:7: warning: /info: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md) [delivery_mode_missing@specarch.yaml#/info]
   specarch.yaml:5:18: error: /problem/stakeholders/0: stakeholder: clark is not a stakeholder of the specification; did you mean clerk? [stakeholder@specarch.yaml#/problem/stakeholders/0]
   specarch.yaml:12:18: error: /goals/GOAL-1/measuredBy/0: monitor: wait-time is not a monitor of the specification; there are none in the specification [monitor@specarch.yaml#/goals/GOAL-1/measuredBy/0]
   specarch.yaml:13:9: error: /goals/GOAL-1/by: record_ref: 9.9.9 is not a release: there is no records/releases/9.9.9.yaml; add it with status planned, or name a release that exists [record_ref@specarch.yaml#/goals/GOAL-1/by]

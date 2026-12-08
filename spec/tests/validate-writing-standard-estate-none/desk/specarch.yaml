@@ -1,4 +1,4 @@
 specarch: "1.0.0"
-info: { name: desk, title: Desk, version: 1.0.0 }
+info: { name: desk, title: Desk, version: 1.0.0, deliveryMode: scrum }
 problem:
   statement: Members cannot tell when a book is due, because the due date of a loan is written by the clerk on a paper slip only.

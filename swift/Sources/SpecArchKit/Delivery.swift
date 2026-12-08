@@ -69,7 +69,7 @@ extension Checker {
         let n = info?.child("deliveryMode")
         let v = str(n)
         if n == nil {
-            warn(info ?? d.root, "/info", .deliveryModeMissing, "the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md)")
+            warn(info ?? d.root, "/info", .deliveryModeMissing, "the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests")
         } else if deliveryMode(v) == nil {
             warn(n, "/info/deliveryMode", .deliveryModeMissing, "\(v) is not a delivery mode, so the specification is read as one with no mode; write \(modeNames())")
         }
@@ -82,33 +82,73 @@ struct LockedFile {
     let digest: String
 }
 
+/// A file or folder of a locked stage that cannot be read: its path
+/// relative to the specification's folder, and the error text without the
+/// path, the same in both builds.
+struct LockReadError: Error, CustomStringConvertible {
+    let path: String
+    let text: String
+    var description: String { "\(path) cannot be read (\(text))" }
+}
+
 /// The YAML files of the stages a gate locks, each with its digest, the
 /// paths relative to the specification's folder, in byte order. A stage
-/// with no folder adds nothing.
+/// with no folder adds nothing. A file or folder that cannot be read
+/// throws a LockReadError.
 func lockedFiles(_ specDir: String, _ stages: [String]) throws -> [LockedFile] {
     var out: [LockedFile] = []
+    func visit(_ rel: String) throws {
+        let entries: [Entry]
+        do {
+            entries = try readDir(joinPath(specDir, rel))
+        } catch {
+            throw LockReadError(path: rel, text: plainIOError(error))
+        }
+        for e in entries {
+            let r = rel + "/" + e.name
+            if e.isDir {
+                if e.name.hasPrefix(".") { continue }
+                try visit(r)
+            } else if e.name.hasSuffix(".yaml") {
+                do {
+                    out.append(LockedFile(path: r, digest: try fileDigest(joinPath(specDir, r))))
+                } catch {
+                    throw LockReadError(path: r, text: plainIOError(error))
+                }
+            }
+        }
+    }
     for st in stages {
         let root = joinPath(specDir, st)
         var isDir: ObjCBool = false
-        guard FileManager.default.fileExists(atPath: root, isDirectory: &isDir), isDir.boolValue else { continue }
-        for rel in try walkFiles(root) where rel.hasSuffix(".yaml") {
-            let p = st + "/" + rel
-            guard let dg = fileDigest(joinPath(specDir, p)) else {
-                throw NSError(domain: NSPOSIXErrorDomain, code: Int(EIO))
-            }
-            out.append(LockedFile(path: p, digest: dg))
-        }
+        guard FileManager.default.fileExists(atPath: root, isDirectory: &isDir) else { continue }
+        guard isDir.boolValue else { throw LockReadError(path: st, text: "not a directory") }
+        try visit(st)
     }
     return out.sorted { byteLess($0.path, $1.path) }
 }
 
 /// sha256: and the SHA-256 of a file without its problem marks, as the
-/// approval digest takes each file; nil when the file cannot be read.
-func fileDigest(_ p: String) -> String? {
+/// approval digest takes each file. It throws the read error, which
+/// plainIOError turns into Go's text.
+func fileDigest(_ p: String) throws -> String {
     var isDir: ObjCBool = false
-    guard FileManager.default.fileExists(atPath: p, isDirectory: &isDir), !isDir.boolValue,
-          let data = FileManager.default.contents(atPath: p) else { return nil }
+    guard FileManager.default.fileExists(atPath: p, isDirectory: &isDir) else {
+        throw NSError(domain: NSPOSIXErrorDomain, code: Int(ENOENT), userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: Int(ENOENT))])
+    }
+    if isDir.boolValue {
+        throw NSError(domain: NSPOSIXErrorDomain, code: Int(EISDIR), userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: Int(EISDIR))])
+    }
+    let data = try Data(contentsOf: URL(fileURLWithPath: p))
     return "sha256:" + sha256Hex(stripMarks(data))
+}
+
+/// Whether an error from fileDigest says the file does not exist.
+private func isNotExist(_ error: Error) -> Bool {
+    let ns = error as NSError
+    if ns.domain == NSPOSIXErrorDomain && ns.code == Int(ENOENT) { return true }
+    if let posix = ns.userInfo[NSUnderlyingErrorKey] as? NSError, posix.domain == NSPOSIXErrorDomain, posix.code == Int(ENOENT) { return true }
+    return ns.domain == NSCocoaErrorDomain && (ns.code == NSFileReadNoSuchFileError || ns.code == NSFileNoSuchFileError)
 }
 
 private let markPrefix = Array("# specarch-problem:".utf8)
@@ -330,38 +370,56 @@ extension RecordChecks {
     /// Compares the latest sign-off of each gate with the files on disk,
     /// and warns at the sign-off of each locked file that changed, was
     /// removed or was added after it, unless an approved change request
-    /// covers it.
+    /// covers it. A change request covers a file of a gate when it names
+    /// the file in lockedFiles, is approved, waits for no gate that is not
+    /// signed off, and was decided on or after the date of that gate's
+    /// sign-off: a request decided before the lock is not a request for a
+    /// change after it.
     func checkScopeLock(_ recs: [Record]) {
         let latest = latestSignoffs(recs)
         if latest.isEmpty { return }
-        var covered = Set<String>()
-        var pending: [String: [String]] = [:] // path -> why each change request that names it does not cover it
-        for r in recs where r.kind == "change" {
-            var why = ""
-            let w = r.str("waitsFor")
-            if str(r.root?.child("decision")?.child("outcome")) != "approved" {
-                why = r.str("id") + " names it and is not approved"
-            } else if !w.isEmpty && latest[w] == nil {
-                why = r.str("id") + " names it and waits for " + w + ", which is not signed off"
-            }
-            for f in items(r.root?.child("lockedFiles")) {
-                if why.isEmpty {
-                    covered.insert(f.value)
-                } else {
-                    pending[f.value, default: []].append(why)
-                }
-            }
+        struct Request {
+            let id: String
+            var why: String
+            let date: String
+            let files: Set<String>
         }
-        func noRequest(_ p: String) -> String {
-            guard let why = pending[p], !why.isEmpty else {
-                return "with no approved change request that names it in lockedFiles"
+        var requests: [Request] = []
+        for r in recs where r.kind == "change" {
+            let id = r.str("id")
+            let decision = r.root?.child("decision")
+            let date = str(decision?.child("date"))
+            let w = r.str("waitsFor")
+            var why = ""
+            if str(decision?.child("outcome")) != "approved" {
+                why = id + " names it and is not approved"
+            } else if !w.isEmpty && latest[w] == nil {
+                why = id + " names it and waits for " + w + ", which is not signed off"
+            } else if date.isEmpty {
+                why = id + " names it and has no decision date, so it cannot be placed after the sign-off"
             }
-            return "and no change request covers it yet (" + why.joined(separator: "; ") + ")"
+            requests.append(Request(id: id, why: why, date: date, files: Set(items(r.root?.child("lockedFiles")).map(\.value))))
         }
         for g in deliveryGates {
             guard let r = latest[g.name] else { continue }
             let id = r.str("id")
             let date = signoffDate(r)
+            // "" when a change request covers the file, and otherwise the
+            // end of the warning: why no change request covers it.
+            func cover(_ p: String) -> String {
+                var pending: [String] = []
+                for q in requests where q.files.contains(p) {
+                    if !q.why.isEmpty {
+                        pending.append(q.why)
+                    } else if q.date < date {
+                        pending.append(q.id + " names it and was decided on " + q.date + ", before the sign-off")
+                    } else {
+                        return ""
+                    }
+                }
+                if pending.isEmpty { return "with no approved change request that names it in lockedFiles" }
+                return "and no change request covers it yet (" + pending.joined(separator: "; ") + ")"
+            }
             let files = r.root?.child("locked")?.child("files")
             var locked = Set<String>()
             for (i, item) in items(files).enumerated() {
@@ -374,18 +432,34 @@ extension RecordChecks {
                     r.c.warn(pathNode, ptr, .scopeLock, "\(p) is outside the specification's folder, and a lock holds only the specification's own files; write the path relative to the folder of specarch.yaml")
                     continue
                 }
-                if covered.contains(p) { continue }
-                if let got = fileDigest(joinPath(specDir, p)) {
+                let why = cover(p)
+                if why.isEmpty { continue }
+                do {
+                    let got = try fileDigest(joinPath(specDir, p))
                     if got != str(item.child("digest")) {
-                        r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(date)) and changed after the sign-off, \(noRequest(p)); undo the change, or raise a change request and name the file in its lockedFiles")
+                        r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(date)) and changed after the sign-off, \(why); undo the change, or raise a change request and name the file in its lockedFiles")
                     }
-                } else {
-                    r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(date)) and is removed, \(noRequest(p)); restore the file, or raise a change request")
+                } catch let e where isNotExist(e) {
+                    r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(date)) and is removed, \(why); restore the file, or raise a change request")
+                } catch {
+                    r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(date)) and cannot be read (\(plainIOError(error))), so the lock cannot compare it; make the file readable, then run validate again")
                 }
             }
-            guard let now = try? lockedFiles(specDir, g.stages) else { continue }
-            for f in now where !locked.contains(f.path) && !covered.contains(f.path) {
-                r.c.warn(r.root?.child("locked"), "/locked", .scopeLock, "\(f.path) is in a stage that \(id) (\(g.name), \(date)) locks and was added after the sign-off, \(noRequest(f.path)); take it out, or raise a change request")
+            let lockedAt = r.root?.child("locked") ?? r.root?.child("id")
+            let now: [LockedFile]
+            do {
+                now = try lockedFiles(specDir, g.stages)
+            } catch {
+                var bad = g.stages.joined(separator: ", "), text = "\(error)"
+                if let le = error as? LockReadError { bad = le.path; text = le.text }
+                r.c.warn(lockedAt, "/locked", .scopeLock, "\(bad) is in a stage that \(id) (\(g.name), \(date)) locks and cannot be read (\(text)), so a file added after the sign-off cannot be found; make it readable, then run validate again")
+                continue
+            }
+            for f in now where !locked.contains(f.path) {
+                let why = cover(f.path)
+                if !why.isEmpty {
+                    r.c.warn(lockedAt, "/locked", .scopeLock, "\(f.path) is in a stage that \(id) (\(g.name), \(date)) locks and was added after the sign-off, \(why); take it out, or raise a change request")
+                }
             }
         }
     }

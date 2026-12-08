@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.8.3/schema/specarch-design-1.0.schema.json
 specarch: "1.0.0"
-# specarch-problem: warning: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md) [delivery_mode_missing@specarch.yaml#/info]
+# specarch-problem: warning: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests [delivery_mode_missing@specarch.yaml#/info]
 info:
   title: Loan register rules
   version: 0.1.0

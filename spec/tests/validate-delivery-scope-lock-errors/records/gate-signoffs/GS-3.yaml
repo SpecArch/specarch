@@ -1,0 +1,5 @@
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-3
+signoff: { by: owner, date: "2026-11-13" }
+locked: { stages: [design, tests], files: [] }

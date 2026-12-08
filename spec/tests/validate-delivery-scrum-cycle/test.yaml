@@ -2,7 +2,7 @@
 command: validate
 level: system
 scenario: golden
-given: "a scrum product with a closed cycle of three work packages, where one package is still in progress and states no invariants and a codified rule names a package outside the queue, and a planned cycle whose queue holds one package that has no record"
+given: "a scrum product with a closed cycle of three work packages, where one package is still in progress and states no invariants and a codified rule names a package outside the queue; a planned cycle whose queue holds one package that has no record; a second closed cycle with no rulesCodified, whose done packages hold a requirement with no acceptance criteria and a requirement whose golden test has no passed result; and a cycle with a status that is not a status of a cycle"
 when: validate is run
-then: "it warns cycle_check at the package in progress, at the missing invariants, at the codified rule from outside the queue, at the short queue and at the package with no record, gives no mode_bleed and exits 0, in the Go build and the Swift build alike"
+then: "it warns cycle_check at the package in progress, at the missing invariants, at the codified rule from outside the queue, at the short queue, at the package with no record, at the closed cycle with no rulesCodified, at the requirement with no acceptance criteria in each cycle that holds it, at the done package whose test has no passed result in each closed cycle, and at the wrong status, gives no mode_bleed and exits 0, in the Go build and the Swift build alike"
 verifies: [SA-155]

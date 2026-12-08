@@ -3,6 +3,7 @@ info:
   title: Reading Room
   version: 1.0.0
   description: A reading room that keeps shelves of books.
+  deliveryMode: scrum
 stakeholders:
   owner: { description: Runs the reading room., concerns: [What a shelf holds.] }
 permissions:

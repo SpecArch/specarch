@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Case, version: 1.0.0 }
+info: { title: Case, version: 1.0.0, deliveryMode: scrum }
 dependencies:
   memberRegistry:
     description: The registry of members, whose numbers the loans keep.

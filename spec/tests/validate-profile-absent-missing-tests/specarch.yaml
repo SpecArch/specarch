@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Note keeper
   version: 0.1.0
+  deliveryMode: scrum
 
 permissions:
   notes.write:

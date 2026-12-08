@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: log signoff
+level: system
+scenario: golden
+given: "a project with no info.deliveryMode"
+when: "log signoff is run for the gate specification-and-scope with the role client-sponsor and a date"
+then: "it writes the sign-off record, prints its path, warns on standard error that the specification names no delivery mode (delivery_mode_missing) and exits 0"
+verifies: [SA-154, SA-156]

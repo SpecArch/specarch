@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Member desk, version: 1.0.0 }
+info: { title: Member desk, version: 1.0.0, deliveryMode: scrum }
 stakeholders:
   owner: { description: The product owner. }
   desk: { description: "Staff at the desk, who register members." }

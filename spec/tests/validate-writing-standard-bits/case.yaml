@@ -1,7 +1,6 @@
 arguments: [validate, .]
 exitStatus: 0
 standardOutput: |
-  specarch.yaml:2:7: warning: /info: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md) [delivery_mode_missing@specarch.yaml#/info]
   specarch.yaml:9:16: warning: /requirements/LEND-1/statement: writing_standard: the text breaks the writing standard bits: kalimat 1 punya 27 kata, lebih dari 25 untuk deskripsi; tulis kalimat pendek, satu ide per kalimat, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/LEND-1/statement]
   specarch.yaml:15:9: warning: /requirements/LEND-1/acceptance/1: writing_standard: the text breaks the writing standard bits: kalimat 1 pakai pasif dengan oleh ("dikirim oleh"); tulis pelakunya di depan, atau buang oleh kalau pelakunya tidak penting; kalimat 1 pakai kata pengisi "dalam rangka"; ganti dengan "untuk"; tulis kalimat pendek, satu ide per kalimat, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/LEND-1/acceptance/1]
   specarch.yaml:17:9: warning: /requirements/LEND-1/acceptance/3: writing_standard: the text breaks the writing standard bits: kalimat 1 punya 3 kata yang, lebih dari 2; pecah jadi dua kalimat; tulis kalimat pendek, satu ide per kalimat, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/LEND-1/acceptance/3]

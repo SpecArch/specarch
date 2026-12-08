@@ -3,6 +3,7 @@ info:
   title: Archive tool
   version: 1.0.0
   program: archive
+  deliveryMode: scrum
 permissions:
   public: { description: Anyone who has the program may run it. }
 commands:

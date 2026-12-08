@@ -1,0 +1,9 @@
+specarchRecord: "1.0.0"
+kind: work-package
+id: WP-5
+title: Print the renewal slip
+requirements: [CASE-4]
+status: done
+boundary: [design/pages/renewal-slip.yaml]
+dataImpacts: []
+invariants: []

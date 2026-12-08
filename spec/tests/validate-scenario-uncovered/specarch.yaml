@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Case, version: 1.0.0 }
+info: { title: Case, version: 1.0.0, deliveryMode: scrum }
 problem: { statement: Members cannot tell which loans they hold. }
 stakeholders:
   member: { description: A card holder. }

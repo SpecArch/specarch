@@ -4,6 +4,7 @@ info:
   version: 1.0.0
   description: A lending desk whose token carries its roles in capitals.
   roleNames: upper_snake
+  deliveryMode: scrum
 permissions:
   loans.read: { description: See the loans. }
   loans.writeoff: { description: Write off a loan. }

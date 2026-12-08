@@ -1,7 +1,6 @@
 arguments: [validate, .]
 exitStatus: 1
 standardOutput: |
-  specarch.yaml:2:7: warning: /info: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md) [delivery_mode_missing@specarch.yaml#/info]
   specarch.yaml:37:3: error: /flows/lend: test_golden_missing: flow lend has no golden scenario; add one under tests, for example lend-succeeds: { flow: lend, scenario: golden, given: "a desk-manager", when: "they go through loan-form", then: "each step leads to the next, and the last completes" } [test_golden_missing@specarch.yaml#/flows/lend]
   specarch.yaml:37:3: warning: /flows/lend: test_red_missing: flow lend has no red scenario; add one under tests, for example lend-refused: { flow: lend, scenario: red, given: "...", when: "...", then: "it is refused" } [test_red_missing@specarch.yaml#/flows/lend]
   specarch.yaml:39:12: error: /flows/lend/actor: flow: desk-manager is not a role of the specification; there are none in the specification [flow@specarch.yaml#/flows/lend/actor]

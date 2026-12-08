@@ -1,4 +1,4 @@
 specarch: "1.0.0"
-info: { name: catalogue, title: Catalogue, version: 1.0.0 }
+info: { name: catalogue, title: Catalogue, version: 1.0.0, deliveryMode: scrum }
 problem:
   statement: Members cannot find a book on the shelf.

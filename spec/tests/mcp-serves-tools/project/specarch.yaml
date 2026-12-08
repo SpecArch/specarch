@@ -4,3 +4,4 @@ specarch: "1.0.0"
 info:
   title: notes
   version: 0.1.0
+  deliveryMode: scrum

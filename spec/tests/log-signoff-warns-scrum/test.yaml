@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: log signoff
+level: system
+scenario: golden
+given: "a project whose info.deliveryMode is scrum"
+when: "log signoff is run for the gate specification-and-scope with the role client-sponsor and a date"
+then: "it writes the sign-off record, prints its path, warns on standard error that a gate sign-off belongs to the waterfall mode (mode_bleed) and exits 0"
+verifies: [SA-156]

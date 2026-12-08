@@ -1,0 +1,15 @@
+# Written by specarch log signoff. The digests are of the locked files at the sign-off; do not edit them.
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-1
+gate: specification-and-scope
+signoff:
+  by: client-sponsor
+  date: "2026-11-02"
+locked:
+  stages: [requirements]
+  files:
+    - path: requirements/requirements/loans.yaml
+      digest: sha256:12e044c7e0e873153b40270857810831447593c6c768f1c8251dc9b8858c78c1
+    - path: requirements/stakeholders.yaml
+      digest: sha256:6c3e42ec64f0332319639537e7df6ec0a073017b6bb2a642caba9395223874fa

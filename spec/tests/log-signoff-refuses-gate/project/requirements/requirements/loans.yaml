@@ -1,0 +1,8 @@
+requirements:
+  CASE-1:
+    statement: A member shall borrow at most five books at once.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [A sixth loan is refused.]
+# specarch-problem: warning: example: a mark left by a run is not part of the digest

@@ -25,3 +25,17 @@ requirements:
     priority: should
     status: accepted
     acceptance: [The list shows each renewal with its date.]
+  CASE-4:
+    statement: The desk shall print a renewal slip.
+    kind: functional
+    priority: could
+    status: accepted
+tests:
+  renew-once:
+    requirement: CASE-1
+    level: system
+    scenario: golden
+    given: a loan renewed once
+    when: the member renews it again
+    then: the renewal is refused
+    verifies: [CASE-1]

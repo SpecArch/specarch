@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Till, version: 1.0.0, owners: [clerk] }
+info: { title: Till, version: 1.0.0, owners: [clerk], deliveryMode: scrum }
 stakeholders:
   clerk: { description: Staff at the till. }
 stakeholdersComplete: { by: clerk, date: "2026-11-05" }

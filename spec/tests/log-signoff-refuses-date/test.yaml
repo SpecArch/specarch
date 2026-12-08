@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: log signoff
+level: system
+scenario: red
+given: "a waterfall client project"
+when: "log signoff is run with --date 02-11-2026, which is not written as year, month and day"
+then: "it prints that 02-11-2026 is not a date, shows how to write one and that nothing is written, writes no record and exits 1"
+verifies: [SA-156]

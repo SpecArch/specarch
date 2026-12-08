@@ -204,7 +204,11 @@ func logSignoff(args []string, stdout, stderr io.Writer, kept **logResult) int {
 	switch mode := validate.DeliveryModeOf(root); mode {
 	case "waterfall":
 	case "":
-		fmt.Fprintf(stderr, "specarch log signoff: warning: %s names no delivery mode (delivery_mode_missing); a gate sign-off belongs to info.deliveryMode: waterfall\n", l.spec.RootFile)
+		if raw := source.Str(source.Child(source.Child(root, "info"), "deliveryMode")); raw != "" {
+			fmt.Fprintf(stderr, "specarch log signoff: warning: the delivery mode of %s is %s, which is not a mode (delivery_mode_missing); a gate sign-off belongs to info.deliveryMode: waterfall\n", l.spec.RootFile, raw)
+		} else {
+			fmt.Fprintf(stderr, "specarch log signoff: warning: %s names no delivery mode (delivery_mode_missing); a gate sign-off belongs to info.deliveryMode: waterfall\n", l.spec.RootFile)
+		}
 	default:
 		fmt.Fprintf(stderr, "specarch log signoff: warning: the delivery mode of %s is %s, and a gate sign-off belongs to the waterfall mode (mode_bleed); validate warns at the record\n", l.spec.RootFile, mode)
 	}

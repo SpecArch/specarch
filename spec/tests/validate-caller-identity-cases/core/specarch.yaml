@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Core, version: 1.0.0, name: core }
+info: { title: Core, version: 1.0.0, name: core, deliveryMode: scrum }
 stages: [tests]
 stakeholders:
   finance: { description: "The finance office, which answers for every invoice." }

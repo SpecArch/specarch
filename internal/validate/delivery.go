@@ -3,6 +3,7 @@ package validate
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -15,6 +16,7 @@ import (
 
 	"github.com/SpecArch/specarch/internal/metamodel"
 	"github.com/SpecArch/specarch/internal/source"
+	"github.com/SpecArch/specarch/internal/spec"
 )
 
 // The delivery modes (ADR-259, ADR-260): simplified scrum for a product
@@ -122,7 +124,7 @@ func (c *checker) checkDeliveryMode(d *design) {
 		if at == nil {
 			at = d.root
 		}
-		c.warn(at, "/info", RuleDeliveryModeMissing, "the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests (see docs/delivery-modes.md)")
+		c.warn(at, "/info", RuleDeliveryModeMissing, "the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests")
 	case deliveryMode(v) == nil:
 		c.warn(n, "/info/deliveryMode", RuleDeliveryModeMissing, "%s is not a delivery mode, so the specification is read as one with no mode; write %s", v, modeNames())
 	}
@@ -134,19 +136,45 @@ type LockedFile struct {
 	Digest string `yaml:"digest"`
 }
 
+// LockReadError is a file or folder of a locked stage that cannot be
+// read: its path relative to the specification's folder, and the error
+// text without the path, the same in both builds.
+type LockReadError struct {
+	Path string
+	Text string
+}
+
+func (e *LockReadError) Error() string {
+	return e.Path + " cannot be read (" + e.Text + ")"
+}
+
 // LockedFiles lists the YAML files of the stages a gate locks, each with
 // its digest, the paths relative to the specification's folder, in byte
-// order. A stage with no folder adds nothing.
+// order. A stage with no folder adds nothing. A file or folder that
+// cannot be read is a *LockReadError.
 func LockedFiles(specDir string, stages []string) ([]LockedFile, error) {
 	var out []LockedFile
+	relOf := func(p string) string {
+		if rel, err := filepath.Rel(specDir, p); err == nil {
+			return filepath.ToSlash(rel)
+		}
+		return filepath.ToSlash(p)
+	}
 	for _, st := range stages {
 		root := filepath.Join(specDir, st)
-		if info, err := os.Stat(root); err != nil || !info.IsDir() {
+		info, err := os.Stat(root)
+		if errors.Is(err, fs.ErrNotExist) {
 			continue
 		}
-		err := filepath.WalkDir(root, func(p string, de fs.DirEntry, err error) error {
+		if err != nil {
+			return nil, &LockReadError{Path: relOf(root), Text: spec.PlainIOError(err)}
+		}
+		if !info.IsDir() {
+			return nil, &LockReadError{Path: relOf(root), Text: "not a directory"}
+		}
+		err = filepath.WalkDir(root, func(p string, de fs.DirEntry, err error) error {
 			if err != nil {
-				return err
+				return &LockReadError{Path: relOf(p), Text: spec.PlainIOError(err)}
 			}
 			if de.IsDir() {
 				if p != root && strings.HasPrefix(de.Name(), ".") {
@@ -157,15 +185,11 @@ func LockedFiles(specDir string, stages []string) ([]LockedFile, error) {
 			if !strings.HasSuffix(de.Name(), ".yaml") {
 				return nil
 			}
-			rel, err := filepath.Rel(specDir, p)
-			if err != nil {
-				return err
-			}
 			dg, err := FileDigest(p)
 			if err != nil {
-				return err
+				return &LockReadError{Path: relOf(p), Text: spec.PlainIOError(err)}
 			}
-			out = append(out, LockedFile{Path: filepath.ToSlash(rel), Digest: dg})
+			out = append(out, LockedFile{Path: relOf(p), Digest: dg})
 			return nil
 		})
 		if err != nil {
@@ -414,42 +438,39 @@ func latestSignoffs(recs []*record) map[string]*record {
 // checkScopeLock compares the latest sign-off of each gate with the files
 // on disk, and warns at the sign-off of each locked file that changed, was
 // removed or was added after it, unless an approved change request covers
-// it.
+// it. A change request covers a file of a gate when it names the file in
+// lockedFiles, is approved, waits for no gate that is not signed off, and
+// was decided on or after the date of that gate's sign-off: a request
+// decided before the lock is not a request for a change after it.
 func (rc *recordChecks) checkScopeLock(recs []*record) {
 	latest := latestSignoffs(recs)
 	if len(latest) == 0 {
 		return
 	}
-	signed := map[string]bool{}
-	for g := range latest {
-		signed[g] = true
+	type request struct {
+		id, why, date string
+		files         map[string]bool
 	}
-	covered := map[string]bool{}
-	pending := map[string][]string{} // path -> why each change request that names it does not cover it
+	var requests []request
 	for _, r := range recs {
 		if r.kind != "change" {
 			continue
 		}
-		why := ""
+		q := request{id: r.str("id"), files: map[string]bool{}}
+		decision := source.Child(r.root, "decision")
+		q.date = source.Str(source.Child(decision, "date"))
 		switch w := r.str("waitsFor"); {
-		case source.Str(source.Child(source.Child(r.root, "decision"), "outcome")) != "approved":
-			why = r.str("id") + " names it and is not approved"
-		case w != "" && !signed[w]:
-			why = r.str("id") + " names it and waits for " + w + ", which is not signed off"
+		case source.Str(source.Child(decision, "outcome")) != "approved":
+			q.why = q.id + " names it and is not approved"
+		case w != "" && latest[w] == nil:
+			q.why = q.id + " names it and waits for " + w + ", which is not signed off"
+		case q.date == "":
+			q.why = q.id + " names it and has no decision date, so it cannot be placed after the sign-off"
 		}
 		for _, f := range source.Items(source.Child(r.root, "lockedFiles")) {
-			if why == "" {
-				covered[f.Value] = true
-			} else {
-				pending[f.Value] = append(pending[f.Value], why)
-			}
+			q.files[f.Value] = true
 		}
-	}
-	noRequest := func(p string) string {
-		if len(pending[p]) == 0 {
-			return "with no approved change request that names it in lockedFiles"
-		}
-		return "and no change request covers it yet (" + strings.Join(pending[p], "; ") + ")"
+		requests = append(requests, q)
 	}
 	for _, g := range DeliveryGates {
 		r := latest[g.Name]
@@ -458,37 +479,74 @@ func (rc *recordChecks) checkScopeLock(recs []*record) {
 		}
 		id := r.str("id")
 		date := source.Str(source.Child(source.Child(r.root, "signoff"), "date"))
+		// cover is "" when a change request covers the file, and otherwise
+		// the end of the warning: why no change request covers it.
+		cover := func(p string) string {
+			var pending []string
+			for _, q := range requests {
+				switch {
+				case !q.files[p]:
+				case q.why != "":
+					pending = append(pending, q.why)
+				case q.date < date:
+					pending = append(pending, q.id+" names it and was decided on "+q.date+", before the sign-off")
+				default:
+					return ""
+				}
+			}
+			if len(pending) == 0 {
+				return "with no approved change request that names it in lockedFiles"
+			}
+			return "and no change request covers it yet (" + strings.Join(pending, "; ") + ")"
+		}
 		files := source.Child(source.Child(r.root, "locked"), "files")
 		locked := map[string]bool{}
 		for i, item := range source.Items(files) {
-			p := source.Str(source.Child(item, "path"))
+			pathNode := source.Child(item, "path")
+			p := source.Str(pathNode)
 			ptr := source.Pointer("locked", "files", fmt.Sprint(i), "path")
 			if p == "" {
 				continue
 			}
 			locked[p] = true
 			if !insideSpec(p) {
-				r.c.warn(source.Child(item, "path"), ptr, RuleScopeLock, "%s is outside the specification's folder, and a lock holds only the specification's own files; write the path relative to the folder of specarch.yaml", p)
+				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is outside the specification's folder, and a lock holds only the specification's own files; write the path relative to the folder of specarch.yaml", p)
 				continue
 			}
-			if covered[p] {
+			why := cover(p)
+			if why == "" {
 				continue
 			}
 			got, err := FileDigest(filepath.Join(rc.specDir, filepath.FromSlash(p)))
 			switch {
+			case errors.Is(err, fs.ErrNotExist):
+				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and is removed, %s; restore the file, or raise a change request", p, id, g.Name, date, why)
 			case err != nil:
-				r.c.warn(source.Child(item, "path"), ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and is removed, %s; restore the file, or raise a change request", p, id, g.Name, date, noRequest(p))
+				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and cannot be read (%s), so the lock cannot compare it; make the file readable, then run validate again", p, id, g.Name, date, spec.PlainIOError(err))
 			case got != source.Str(source.Child(item, "digest")):
-				r.c.warn(source.Child(item, "path"), ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and changed after the sign-off, %s; undo the change, or raise a change request and name the file in its lockedFiles", p, id, g.Name, date, noRequest(p))
+				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and changed after the sign-off, %s; undo the change, or raise a change request and name the file in its lockedFiles", p, id, g.Name, date, why)
 			}
+		}
+		lockedAt := source.Child(r.root, "locked")
+		if lockedAt == nil {
+			lockedAt = source.Child(r.root, "id")
 		}
 		now, err := LockedFiles(rc.specDir, g.Stages)
 		if err != nil {
+			bad, text := strings.Join(g.Stages, ", "), err.Error()
+			var le *LockReadError
+			if errors.As(err, &le) {
+				bad, text = le.Path, le.Text
+			}
+			r.c.warn(lockedAt, "/locked", RuleScopeLock, "%s is in a stage that %s (%s, %s) locks and cannot be read (%s), so a file added after the sign-off cannot be found; make it readable, then run validate again", bad, id, g.Name, date, text)
 			continue
 		}
 		for _, f := range now {
-			if !locked[f.Path] && !covered[f.Path] {
-				r.c.warn(source.Child(r.root, "locked"), "/locked", RuleScopeLock, "%s is in a stage that %s (%s, %s) locks and was added after the sign-off, %s; take it out, or raise a change request", f.Path, id, g.Name, date, noRequest(f.Path))
+			if locked[f.Path] {
+				continue
+			}
+			if why := cover(f.Path); why != "" {
+				r.c.warn(lockedAt, "/locked", RuleScopeLock, "%s is in a stage that %s (%s, %s) locks and was added after the sign-off, %s; take it out, or raise a change request", f.Path, id, g.Name, date, why)
 			}
 		}
 	}

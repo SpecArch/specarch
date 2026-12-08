@@ -124,8 +124,8 @@ func readRecords(s *spec.Spec) ([]*record, recordSet) {
 }
 
 type recordChecks struct {
-	d   *design
-	set recordSet
+	d       *design
+	set     recordSet
 	dir     string // the records/ folder, which evidence paths are under
 	specDir string // the specification's folder, which locked paths are under
 }

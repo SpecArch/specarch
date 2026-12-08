@@ -3,6 +3,7 @@ info:
   title: Desk
   version: 1.0.0
   description: A lending desk whose operations pass a session check and a staff check before their handlers.
+  deliveryMode: scrum
 errors:
   session-missing: { status: 401, title: No session, condition: The request carries no session. }
   not-staff: { status: 403, title: Not staff, condition: The caller is not on the desk's staff. }

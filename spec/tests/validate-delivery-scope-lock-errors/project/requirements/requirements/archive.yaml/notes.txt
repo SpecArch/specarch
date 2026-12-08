@@ -1,0 +1,1 @@
+Old loan rules, kept as a folder by mistake. The scope lock cannot take a digest of a folder.

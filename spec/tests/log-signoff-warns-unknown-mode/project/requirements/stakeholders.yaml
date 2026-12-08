@@ -1,0 +1,6 @@
+problem:
+  statement: The client's desk staff track loans on paper, so fines are missed.
+stakeholders:
+  owner: { description: The product owner. }
+  client-sponsor: { description: The client's named person who signs the gates off. }
+stakeholdersComplete: { by: owner, date: "2026-11-01" }

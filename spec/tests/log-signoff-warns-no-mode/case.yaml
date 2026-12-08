@@ -1,0 +1,7 @@
+arguments: [log, signoff, --gate, specification-and-scope, --by, client-sponsor, --date, "2026-11-02", project]
+exitStatus: 0
+standardOutput: |
+  records/gate-signoffs/GS-1.yaml
+standardError: |
+  specarch log signoff: GS-1 written to records/gate-signoffs/GS-1.yaml, gate specification-and-scope, 2 files locked in requirements
+  specarch log signoff: warning: project/specarch.yaml names no delivery mode (delivery_mode_missing); a gate sign-off belongs to info.deliveryMode: waterfall

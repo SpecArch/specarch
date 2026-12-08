@@ -1,0 +1,5 @@
+arguments: [log, signoff, --gate, specification-and-scope, --by, client-sponsor, --date, "02-11-2026", project]
+exitStatus: 1
+standardOutput: ""
+standardError: |
+  specarch log signoff: --date 02-11-2026 is not a date; write it as 2026-11-02; nothing written

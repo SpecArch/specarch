@@ -18,6 +18,7 @@ do it. This one validates:
     title: Note keeper
     version: 0.1.0
     profile: lean
+    deliveryMode: scrum
 
   permissions:
     notes.write:

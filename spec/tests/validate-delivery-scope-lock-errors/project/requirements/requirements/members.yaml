@@ -1,0 +1,7 @@
+requirements:
+  CASE-2:
+    statement: The desk shall register a member with a card number and a phone number.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [Two members never share a card number.]

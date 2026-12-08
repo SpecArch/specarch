@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a waterfall client project whose specification-and-scope sign-off locks a file that is now removed, a path that is now a folder, a path outside the specification's folder, an unchanged file, and a file that changed under an approved change request decided before the sign-off; a second sign-off names a gate with a typing mistake, and a third names no gate"
+when: validate is run
+then: "it warns scope_lock at the removed file, at the folder with the error text is a directory, at the path outside the folder, and at the changed file, because a change request decided before the sign-off does not cover a change after it; it warns gate_signoff at the wrong gate with the gate it is close to, and at the missing gate; it gives nothing for the unchanged file and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-156]

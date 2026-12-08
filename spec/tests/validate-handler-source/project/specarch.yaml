@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Lockers, version: 1.0.0 }
+info: { title: Lockers, version: 1.0.0, deliveryMode: scrum }
 sources:
   code: { kind: code, title: The code repository, edition: 9f0e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e, url: ../testdata/code, reading: parsed, clauses: [{ clause: api/handlers.go, title: Go source }] }
   manual: { kind: document, title: The lockers manual }

@@ -1,4 +1,4 @@
 specarch: "1.0.0"
-info: { name: desk, title: Desk, version: 1.0.0, writingStandard: none }
+info: { name: desk, title: Desk, version: 1.0.0, writingStandard: none, deliveryMode: scrum }
 problem:
   statement: Members cannot tell how long they may keep a book, and the desk cannot tell them because the due date of a loan is written nowhere at all.

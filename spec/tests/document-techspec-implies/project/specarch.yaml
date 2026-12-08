@@ -3,6 +3,7 @@ info:
   title: Desk
   version: 1.0.0
   description: A lending desk whose supervisor's permission covers every read.
+  deliveryMode: scrum
 permissions:
   v1.all: { description: Every call under /v1., implies: [v1.get, v1.loans.writeoff] }
   v1.get: { description: Every read under /v1., implies: [v1.reports.get] }

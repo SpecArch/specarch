@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Core, version: 1.0.0, name: core }
+info: { title: Core, version: 1.0.0, name: core, deliveryMode: scrum }
 stakeholders:
   owner: { description: Owns the system. }
 stakeholdersComplete: { by: owner, date: "2026-11-03" }

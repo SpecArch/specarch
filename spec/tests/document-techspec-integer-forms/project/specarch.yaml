@@ -1,5 +1,5 @@
 specarch: "1.0.0"
-info: { title: Lending, version: 1.0.0 }
+info: { title: Lending, version: 1.0.0, deliveryMode: scrum }
 entities:
   Member:
     type: object

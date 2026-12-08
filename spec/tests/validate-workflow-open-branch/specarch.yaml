@@ -6,6 +6,7 @@ info:
   description: |
     The workflows the BPMN 2.0 file workflows/loan.bpmn defines at commit 255374e63c2e56394e447b913f2a6fb85b5524f2, in the sequential subset the meta-model holds: approvals, operation steps and deadlines. Every workflow cites the file; what it does not say, or says outside the subset, is a question.
   tracksOrigin: true
+  deliveryMode: scrum
 stages: [requirements, design]
 sources:
   code:

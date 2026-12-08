@@ -10,8 +10,8 @@ Kolom:
 
 - **Istilah**: istilah asal, biasanya bahasa Inggris.
 - **Pakai**: bentuk yang ditulis.
-- **Hindari**: terjemahan yang terdengar kaku. Yang dicetak tebal ditandai
-  oleh check `bits` (lihat `aturan.json`, `istilahKaku`); yang lain dinilai
+- **Hindari**: terjemahan yang terdengar kaku. Check `bits` menandai yang
+  dicetak tebal (lihat `aturan.json`, `istilahKaku`). Yang lain dinilai
   orang, karena kata itu juga punya arti biasa.
 - **Catatan**: contoh pemakaian atau imbuhan.
 

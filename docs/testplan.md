@@ -10715,7 +10715,7 @@ Scenario: red; level: system; verifies SA-153.
 
 - Given: a specification with info.writingStandard bits whose Indonesian texts break its measurable rules: a statement of 27 words, a passive with oleh, a filler phrase, three yang in one sentence, a chain of nouns, a step's action of 22 words and a stiff term
 - When: validate is run
-- Then: it warns once at each text under writing_standard and names every finding in Indonesian; a description of 25 words, a passive without oleh and quoted words get no warning, and it exits 0
+- Then: it warns once at each text under writing_standard and names every finding in Indonesian; a description of 25 words, a passive without oleh, quoted words and a step's action whose bare verb stands before four nouns get no warning, and it exits 0
 
 #### validate-writing-standard-estate
 

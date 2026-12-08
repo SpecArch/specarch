@@ -160,8 +160,8 @@ terkait."
 **Alasan.** Terjemahan kaku membuat pembaca berhenti untuk menerjemahkan
 balik di kepala. Teks juga jadi terdengar seperti hasil mesin.
 
-**Dicek.** Sebagian. Mesin menandai istilah kaku dari kolom **Hindari** di
-`ISTILAH.md` yang tidak punya arti lain: `daring`, `gawai`, `kuki`,
+**Dicek.** Sebagian. Mesin menandai istilah kaku yang tidak punya arti
+lain. Daftarnya ada di kolom **Hindari** di `ISTILAH.md`: `daring`, `gawai`, `kuki`,
 `luring`, `pangkalan data`, `peladen`, `penggelaran`, `peramban`,
 `perangkat tengah`, `pranala`, `salindia`, `surel`, `tetikus`. Kata yang
 punya arti biasa juga, seperti "tertutup" ("rapat tertutup") atau "kalah",
@@ -181,18 +181,22 @@ memperbaiki jadwal."
 **Alasan.** Ungkapan butuh pengetahuan budaya untuk dipahami. Pembaca dari
 daerah lain, rekan asing, atau tool penerjemah bisa salah tangkap.
 
-**Dicek.** Sebagian. Mesin menandai ungkapan dari daftar tertutup ini:
-`air susu dibalas air tuba`, `angin segar`, `at the end of the day`,
-`bagai air di daun talas`, `benang merah`, `besar pasak daripada tiang`,
-`bola panas`, `buah simalakama`, `cuci tangan`, `di ujung tanduk`,
-`gali lubang tutup lubang`, `game changer`, `jalan di tempat`, `jam karet`,
-`kambing hitam`, `kejar tayang`, `lampu hijau`,
-`lempar batu sembunyi tangan`, `low-hanging fruit`, `makan gaji buta`,
-`naik daun`, `nasi sudah menjadi bubur`, `on the same page`,
-`out of the box`, `panjang tangan`, `pukul rata`,
-`sambil menyelam minum air`, `setali tiga uang`, `silver bullet`,
-`think outside the box`, `titik terang`, `tong kosong nyaring bunyinya`,
-`touch base`. Ungkapan lain dinilai orang.
+**Dicek.** Sebagian. Mesin menandai ungkapan dari daftar tertutup ini.
+
+- Peribahasa: `air susu dibalas air tuba`, `bagai air di daun talas`,
+  `besar pasak daripada tiang`, `gali lubang tutup lubang`,
+  `lempar batu sembunyi tangan`, `nasi sudah menjadi bubur`,
+  `sambil menyelam minum air`, `setali tiga uang`,
+  `tong kosong nyaring bunyinya`.
+- Kiasan: `angin segar`, `benang merah`, `bola panas`, `buah simalakama`,
+  `cuci tangan`, `di ujung tanduk`, `jalan di tempat`, `jam karet`,
+  `kambing hitam`, `kejar tayang`, `lampu hijau`, `makan gaji buta`,
+  `naik daun`, `panjang tangan`, `pukul rata`, `titik terang`.
+- Ungkapan Inggris: `at the end of the day`, `game changer`,
+  `low-hanging fruit`, `on the same page`, `out of the box`,
+  `silver bullet`, `think outside the box`, `touch base`.
+
+Ungkapan lain dinilai orang.
 
 ## BITS-9 Tanpa kata pengisi
 
@@ -256,9 +260,11 @@ live."
 **Alasan.** Rangkaian kata benda yang panjang bisa dibaca dengan beberapa
 cara. Pembaca harus menebak kata mana menjelaskan kata mana.
 
-**Dicek.** Sebagian. Mesin menghitung kata yang kemungkinan kata benda:
-bukan kata tugas, tanpa imbuhan kata kerja (me-, ber-, di-, ter-, -kan),
-dan tanpa huruf besar, kecuali kata pertama kalimat. Nama dan singkatan
+**Dicek.** Sebagian. Mesin menghitung kata yang kemungkinan kata benda.
+Kata seperti itu bukan kata tugas atau bilangan, dan tidak punya imbuhan
+kata kerja (me-, ber-, di-, ter-, -kan). Kata itu juga tidak pakai huruf
+besar, kecuali kata pertama kalimat. Di kalimat perintah, kata pertama
+tidak ikut dihitung, karena itu kata kerjanya. Nama dan singkatan
 seperti "Kantor Cabang Utama" atau "API" memutus rangkaian. Tanda baca
 juga memutus rangkaian. Aturan ini petunjuk, bukan analisis tata bahasa:
 mesin bisa melewatkan sebagian rangkaian.

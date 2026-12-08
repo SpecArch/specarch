@@ -21,7 +21,10 @@ decisions:
          rules in Indonesian, a list of technical terms and the data file
          aturan.json. It also holds a check in Go with its tests, a README,
          a CHANGELOG, a VERSION and a licence. Its Go package uses the
-         standard library only, so the folder moves by git subtree split.
+         standard library only, and it has no go.mod of its own. A nested
+         module needs a replace line, and go install with a version
+         refuses a module with a replace line. The folder moves by git
+         subtree split. The new repository then adds a go.mod.
       2. The check has the interface of the ste check. Findings takes a
          text and its kind, instruction or description. It gives one line
          for each finding. The check finds a sentence over 20 or 25 words
@@ -80,7 +83,9 @@ decisions:
       lists. Nothing becomes invalid. A specification that writes ste or
       leaves the key out sees no change. The folder gets its own version,
       0.1.0, and its own changelog. A later move to its own repository
-      changes the import path in SpecArch only.
+      adds a go.mod there with the new module path. SpecArch then changes
+      the import in internal/validate/writing.go and the path to
+      aturan.json in swift/embed-schemas.sh.
     weighs: [QG-1, QG-2]
     satisfies: [SA-153]
     restsOn: [ADR-256]

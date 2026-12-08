@@ -10,9 +10,9 @@ Status: versi 0.1.0, draft. Aturan dan daftarnya masih bisa berubah.
 
 *In English:* BITS is a writing standard for technical text in Indonesian,
 the Indonesian counterpart of Simplified Technical English. It holds the
-rules (in Indonesian), a list of technical terms as Indonesian engineers say
-them, and a check in Go that finds the rules a program can measure. Every
-finding is a warning, never an error.
+rules (in Indonesian) and a list of technical terms as Indonesian engineers
+say them. It also holds a check in Go that finds the rules a program can
+measure. Every finding is a warning, never an error.
 
 ## Isi folder
 
@@ -61,7 +61,7 @@ for _, f := range bits.Findings(text, bits.KindDescription) {
 
 Test-nya dijalankan dengan `go test .` di folder ini.
 
-## Dipakai oleh SpecArch
+## SpecArch memakai BITS
 
 SpecArch memakai BITS untuk teks spesifikasi yang ditulis dalam bahasa
 Indonesia. Di file spesifikasi, `info.writingStandard: bits` membuat
@@ -75,7 +75,12 @@ peringatan `writing_standard`, tidak pernah sebagai error.
 Folder ini ada di dalam repository SpecArch, yang publik. Semua isi folder
 ini publik selama masih di sana. Folder ini tidak bergantung pada kode
 SpecArch lain, supaya nanti bisa dipindah ke repository sendiri dengan
-`git subtree split` tanpa mengubah isinya.
+`git subtree split`. Folder ini sengaja belum punya `go.mod`: module di
+dalam module butuh baris `replace`, dan `go install` dengan versi menolak
+module yang punya baris itu. Saat pindah, repository baru menambah `go.mod`
+dengan module path barunya. SpecArch lalu mengganti import di
+`internal/validate/writing.go` dan path `aturan.json` di
+`swift/embed-schemas.sh`.
 
 ## Lisensi
 

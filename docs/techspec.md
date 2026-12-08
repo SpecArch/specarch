@@ -22822,7 +22822,10 @@ Decision: 1. The standard Bahasa Indonesia Teknik Sederhana, bits, lives in
    rules in Indonesian, a list of technical terms and the data file
    aturan.json. It also holds a check in Go with its tests, a README,
    a CHANGELOG, a VERSION and a licence. Its Go package uses the
-   standard library only, so the folder moves by git subtree split.
+   standard library only, and it has no go.mod of its own. A nested
+   module needs a replace line, and go install with a version
+   refuses a module with a replace line. The folder moves by git
+   subtree split. The new repository then adds a go.mod.
 2. The check has the interface of the ste check. Findings takes a
    text and its kind, instruction or description. It gives one line
    for each finding. The check finds a sentence over 20 or 25 words
@@ -22847,7 +22850,9 @@ at its long sentences, its passives with oleh and the phrases on the
 lists. Nothing becomes invalid. A specification that writes ste or
 leaves the key out sees no change. The folder gets its own version,
 0.1.0, and its own changelog. A later move to its own repository
-changes the import path in SpecArch only.
+adds a go.mod there with the new module path. SpecArch then changes
+the import in internal/validate/writing.go and the path to
+aturan.json in swift/embed-schemas.sh.
 
 **Insight:** An Indonesian writer reads advice in Indonesian faster. The frame stays English, like every SpecArch diagnostic, so a tool that reads the problems file needs no change. One data file for both builds keeps the two builds the same. A list for two languages lets one project keep its English and its Indonesian text checked, each by its own rules. Marker words decide a text's language without a dictionary and give the same result in both builds. A folder with no link to SpecArch code moves later without any edit.
 
@@ -23989,7 +23994,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | validate-workflow-undo-skipped-step | command validate | system | red | a workflow whose decision route goes on at hold for a large refund and otherwise at pay, skipping hold, where hold is undone by releaseFunds and pay ends the request failed when it fails | validate is run | it names the case of pay failing as ending failed, with releaseFunds undoing hold if hold ran, since compensation undoes only a step that ran; and exits 1 |
 | validate-workflow-valid | command validate | system | golden | a workflow of two approvals, the first escalating to the second after a day, and an operation step, with a test of the requester approving their own request | validate is run | it reports no error, counts the test as covering the four-eyes case, warns that no test covers the approved path, a refusal and the deadline at each approval and an approval without each permission, among the others, and exits 0 |
 | validate-writing-standard | command validate | system | red | a specification whose texts break the writing standard ste: a statement of 29 words, an acceptance line with a passive and an idiom, and a step's action of 21 words | validate is run | it warns once at each text under writing_standard and names every rule it breaks; a line of 25 words, a passive without by and quoted words get no warning, and it exits 0 |
-| validate-writing-standard-bits | command validate | system | red | a specification with info.writingStandard bits whose Indonesian texts break its measurable rules: a statement of 27 words, a passive with oleh, a filler phrase, three yang in one sentence, a chain of nouns, a step's action of 22 words and a stiff term | validate is run | it warns once at each text under writing_standard and names every finding in Indonesian; a description of 25 words, a passive without oleh and quoted words get no warning, and it exits 0 |
+| validate-writing-standard-bits | command validate | system | red | a specification with info.writingStandard bits whose Indonesian texts break its measurable rules: a statement of 27 words, a passive with oleh, a filler phrase, three yang in one sentence, a chain of nouns, a step's action of 22 words and a stiff term | validate is run | it warns once at each text under writing_standard and names every finding in Indonesian; a description of 25 words, a passive without oleh, quoted words and a step's action whose bare verb stands before four nouns get no warning, and it exits 0 |
 | validate-writing-standard-estate | command validate | system | red | an estate whose own description is long and a module description passive, a module with info.writingStandard none and a module that keeps the default | validate is run on the estate file | it warns at the estate's texts and at the text of the module with the default, gives the module with none no warning, and exits 0 |
 | validate-writing-standard-estate-none | command validate | system | red | an estate file with info.writingStandard none whose own description is long and a module description passive, and a module that keeps the default with a passive statement | validate is run on the estate file | the estate file gets no writing_standard warning, the module with the default still gets one, and it exits 0 |
 | validate-writing-standard-none | command validate | system | golden | the same specification with info.writingStandard none | validate is run | it gives no writing_standard warning, and exits 0 |

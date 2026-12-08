@@ -47,6 +47,7 @@ func TestFindings(t *testing.T) {
 		{"oleh karena bukan pelaku", "Job dihentikan oleh karena timeout.", KindDescription, nil},
 		{"di sebagai kata depan bukan pasif", "Log ada di server oleh admin.", KindDescription, nil},
 		{"koma menutup klausa", "File dihapus, oleh sebab itu backup perlu dicek.", KindDescription, nil},
+		{"oleh sebab bukan pelaku", "File dihapus oleh sebab itu backup perlu dicek.", KindDescription, nil},
 		{"ungkapan", "Jangan cari kambing hitam. Kita perlu on the same page dulu.", KindDescription, []string{
 			`kalimat 1 pakai ungkapan "kambing hitam"; tulis dengan kata biasa`,
 			`kalimat 2 pakai ungkapan "on the same page"; tulis dengan kata biasa`}},
@@ -62,6 +63,11 @@ func TestFindings(t *testing.T) {
 		{"empat kata benda dibiarkan", "Laporan transaksi harian cabang sudah siap.", KindDescription, nil},
 		{"nama dengan huruf besar memutus rangkaian", "Data nasabah Kantor Cabang Utama laporan bulanan dicek.", KindDescription, nil},
 		{"koma memutus rangkaian", "Siapkan server, database, cache, queue, storage dan log.", KindInstruction, nil},
+		{"kata kerja perintah di awal instruksi bukan kata benda", "Salin file konfigurasi server production.", KindInstruction, nil},
+		{"kata pertama deskripsi tetap dihitung", "Salin file konfigurasi server production.", KindDescription, []string{`kalimat 1 punya rangkaian 5 kata benda ("Salin file konfigurasi server production"); sambungkan dengan untuk, dari atau milik`}},
+		{"butir daftar instruksi dengan huruf kecil", "Langkah:\n- simpan backup database cabang tiga bulan\n- hapus cache browser user lama", KindInstruction, nil},
+		{"rangkaian sesudah kata kerja perintah tetap dihitung", "Cek sistem informasi manajemen data nasabah.", KindInstruction, []string{`kalimat 1 punya rangkaian 5 kata benda ("sistem informasi manajemen data nasabah"); sambungkan dengan untuk, dari atau milik`}},
+		{"kata tugas dan bilangan memutus rangkaian", "Kata benda maksimal empat kata. Tulis kalimat perintah tanpa sapaan biasanya.", KindDescription, nil},
 		{"kata kerja memutus rangkaian", "Tim support memeriksa data nasabah cabang harian.", KindDescription, nil},
 		{"kutipan adalah sebutan", `Jangan tulis "dalam rangka" atau "kambing hitam" di dokumen.`, KindInstruction, nil},
 		{"kata di kutipan tetap dihitung", `"` + kalimat(26) + `"`, KindDescription, []string{"kalimat 1 punya 26 kata, lebih dari 25 untuk deskripsi"}},
@@ -127,6 +133,26 @@ func TestListsInDocuments(t *testing.T) {
 	for _, p := range r.StiffTerms {
 		if !strings.Contains(string(istilah), "| "+p.Use+" |") || !strings.Contains(string(istilah), p.Text) {
 			t.Errorf("ISTILAH.md has no row for %q with the form %q", p.Text, p.Use)
+		}
+	}
+}
+
+// TestDocumentsFollowTheRules runs the check over the folder's own
+// documents. A sentence that starts with a quote is an example, and the
+// wrong examples of ATURAN.md break a rule on purpose, so it is left out.
+func TestDocumentsFollowTheRules(t *testing.T) {
+	for _, name := range []string{"README.md", "CHANGELOG.md", "ATURAN.md", "ISTILAH.md"} {
+		b, err := os.ReadFile(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, s := range Sentences(string(b)) {
+			if strings.HasPrefix(s, `"`) || strings.HasPrefix(s, "\u201C") {
+				continue
+			}
+			for _, f := range Findings(s, KindDescription) {
+				t.Errorf("%s: %s: %q", name, f, s)
+			}
 		}
 	}
 }

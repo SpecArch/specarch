@@ -76,7 +76,7 @@ func bitsFindings(_ text: String, _ kind: String) -> [String] {
         if yang > bitsRules.batasYang {
             out.append("kalimat \(n) punya \(yang) kata yang, lebih dari \(bitsRules.batasYang); pecah jadi dua kalimat")
         }
-        for chain in bitsNounChains(used) {
+        for chain in bitsNounChains(used, instruction: kind == "instruction") {
             out.append("kalimat \(n) punya rangkaian \(chain.count) kata benda (\(quote(chain.joined(separator: " ")))); sambungkan dengan untuk, dari atau milik")
         }
     }
@@ -141,14 +141,15 @@ private func passiveVerb(_ w: String) -> Bool {
 }
 
 /// The words from a di- or ter- verb to "oleh", at most one word between,
-/// and not "oleh karena"; see passiveWithAgent in the Go package.
+/// and not "oleh karena" or "oleh sebab"; see passiveWithAgent in the Go package.
 func bitsPassiveWithAgent(_ s: String) -> String {
+    let bitsNotAgent: Set<String> = ["karena", "sebab"]
     let words = fields(asciiLower(s))
     for (i, w) in words.enumerated() where passiveVerb(w) {
         var j = i + 1
         while j <= i + 2 && j < words.count {
             if words[j] == "oleh" {
-                if j + 1 < words.count && trimNotWordChar(words[j + 1]) == "karena" { break }
+                if j + 1 < words.count && bitsNotAgent.contains(trimNotWordChar(words[j + 1])) { break }
                 return words[i...j].joined(separator: " ")
             }
             if !plainWord(words[j]) { break }
@@ -188,8 +189,9 @@ private func likelyNoun(_ core: String, _ first: Bool) -> Bool {
 }
 
 /// Each run of more than the limit of words that are likely nouns; see
-/// nounChains in the Go package.
-func bitsNounChains(_ s: String) -> [[String]] {
+/// nounChains in the Go package. In an instruction the first word, the
+/// bare verb, starts no run.
+func bitsNounChains(_ s: String, instruction: Bool) -> [[String]] {
     var out: [[String]] = []
     var run: [String] = []
     func closeRun() {
@@ -198,7 +200,7 @@ func bitsNounChains(_ s: String) -> [[String]] {
     }
     for (i, raw) in fields(s).enumerated() {
         let core = trimNotWordChar(raw)
-        if !likelyNoun(core, i == 0) {
+        if (i == 0 && instruction) || !likelyNoun(core, i == 0) {
             closeRun()
             continue
         }

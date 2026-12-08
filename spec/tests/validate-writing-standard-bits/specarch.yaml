@@ -28,6 +28,9 @@ release:
     - name: tell
       action: Kirim surel ke anggota tentang aturan pinjam yang baru.
       check: Tidak ada anggota yang bertanya lagi tentang aturan pinjam.
+    - name: keep
+      action: Salin file konfigurasi server production.
+      check: File-nya ada di folder backup.
 rollback:
   steps:
     - name: start

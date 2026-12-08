@@ -1,10 +1,10 @@
 # Changelog
 
 Setiap versi BITS dicatat di sini, yang terbaru di atas. Nomor versinya
-mengikuti semantic versioning: versi major berubah kalau sebuah aturan
-dibuang atau diubah sehingga teks yang tadinya lolos jadi ditandai; versi
-minor berubah kalau ada aturan atau kata baru di daftar; versi patch
-berubah untuk perbaikan teks dan check yang tidak mengubah hasil.
+mengikuti semantic versioning. Versi major berubah kalau sebuah aturan
+dibuang atau diubah, sehingga teks yang tadinya lolos sekarang ditandai.
+Versi minor berubah kalau ada aturan baru atau kata baru di daftar. Versi
+patch berubah untuk perbaikan teks dan check yang tidak mengubah hasil.
 
 ## 0.1.0 (2026-12-09)
 

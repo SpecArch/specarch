@@ -130,7 +130,7 @@ func Findings(text, kind string) []string {
 		if y := yangCount(lower); y > rules.YangLimit {
 			out = append(out, fmt.Sprintf("kalimat %d punya %d kata yang, lebih dari %d; pecah jadi dua kalimat", n, y, rules.YangLimit))
 		}
-		for _, chain := range nounChains(used) {
+		for _, chain := range nounChains(used, kind == KindInstruction) {
 			out = append(out, fmt.Sprintf("kalimat %d punya rangkaian %d kata benda (%q); sambungkan dengan untuk, dari atau milik", n, len(chain), strings.Join(chain, " ")))
 		}
 	}
@@ -175,7 +175,7 @@ func notWordChar(r rune) bool { return !(isASCIILetter(r) || '0' <= r && r <= '9
 // passiveWithAgent finds a passive that names its agent: a word that starts
 // with a passive prefix (di- or ter-, with or without a hyphen) and at
 // least three letters after it, at most one word between, then "oleh",
-// and not "oleh karena", which means "because". It gives the words from
+// and not "oleh karena" or "oleh sebab", which mean "because". It gives the words from
 // the verb to "oleh" in lower case, or "" when there is none. A word with a
 // mark after it, such as a comma, ends the clause and is no verb here.
 func passiveWithAgent(s string) string {
@@ -186,7 +186,7 @@ func passiveWithAgent(s string) string {
 		}
 		for j := i + 1; j <= i+2 && j < len(words); j++ {
 			if words[j] == "oleh" {
-				if j+1 < len(words) && strings.TrimFunc(words[j+1], notWordChar) == "karena" {
+				if j+1 < len(words) && notAgent[strings.TrimFunc(words[j+1], notWordChar)] {
 					break
 				}
 				return strings.Join(words[i:j+1], " ")
@@ -198,6 +198,9 @@ func passiveWithAgent(s string) string {
 	}
 	return ""
 }
+
+// notAgent holds the words that make "oleh" mean "because", not "by".
+var notAgent = map[string]bool{"karena": true, "sebab": true}
 
 func passiveVerb(w string) bool {
 	if !plainWord(w) {
@@ -293,10 +296,12 @@ func yangCount(lower string) int {
 // likely nouns: words of letters and hyphens that are not function words,
 // carry no verb affix (me-, ber-, di-, ter-, -kan) and have no capital
 // letter, which marks a name or an abbreviation, except the first word of
-// the sentence. A mark before a word starts a new run; a mark after a word
-// ends the run with it. The rule misses some chains and finds few that are
-// none: it is a hint for the reader, not a parse.
-func nounChains(s string) [][]string {
+// the sentence. In an instruction the first word is the bare verb that
+// BITS-3 asks for, so it starts no run. A mark before a word starts a new
+// run; a mark after a word ends the run with it. The rule misses some
+// chains and finds few that are none: it is a hint for the reader, not a
+// parse.
+func nounChains(s string, instruction bool) [][]string {
 	var out [][]string
 	var run []string
 	closeRun := func() {
@@ -307,7 +312,7 @@ func nounChains(s string) [][]string {
 	}
 	for i, raw := range strings.Fields(s) {
 		core := strings.TrimFunc(raw, notWordChar)
-		if !likelyNoun(core, i == 0) {
+		if i == 0 && instruction || !likelyNoun(core, i == 0) {
 			closeRun()
 			continue
 		}

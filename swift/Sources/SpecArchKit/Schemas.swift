@@ -24492,6 +24492,11 @@ let bitsRulesJSON = #"""
     "satu", "saya", "sebagai", "sebelum", "sebuah", "sedang", "sehingga", "semua", "seorang", "setelah",
     "setiap", "sudah", "supaya", "tapi", "tentang", "tersebut", "tetapi", "tiap", "tidak", "untuk", "yaitu",
     "yang",
+    "agak", "apa", "apakah", "bahkan", "baru", "biasanya", "cukup", "jarang", "lagi", "lain", "maksimal",
+    "maupun", "minimal", "pernah", "sama", "secara", "sedangkan", "sejak", "sekitar", "selalu", "selama",
+    "sering", "seperti", "serta", "tanpa",
+    "nol", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas",
+    "belas", "puluh", "seratus", "ratus", "seribu", "ribu", "juta",
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "is", "of", "on", "or", "the",
     "to", "with"
   ],

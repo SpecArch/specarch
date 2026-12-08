@@ -70,6 +70,7 @@ questions:
     priority: should
     blocks: [dependencies]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: A dependency is named by the system it calls, and the URL does not name one; a path of this system's own is joined to its operation by method and path only once a question can carry them.
     cites:
       - {source: code, clause: 'app/src/views/ShelfView.vue:13', says: Calls GET /api/shelves.}

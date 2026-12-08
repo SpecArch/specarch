@@ -4,6 +4,7 @@ decisions:
     title: extract documents reads PDF, Word, PowerPoint, Excel and email messages with readers of its own, not through a conversion to Markdown, and every reader gives the Markdown reader's blocks, so a citation names the clause, page, slide, cell range or attachment of the file people hold
     status: proposed
     date: "2026-10-31"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/context]
     context: |
       extract documents read Markdown only (ADR-048), while most
       requirement documents are PDF or Word files, and a records
@@ -27,6 +28,7 @@ decisions:
       Loans, 2.1 Limits came out as Scope, Loans, Limits: every number
       was lost, so every citation would have named a title, and two
       sections of one title would have been one clause.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 40 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 6 has 63 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 10 has 48 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 14 has 31 words, more than 25 for a description; sentence 15 has 54 words, more than 25 for a description; sentence 16 has 65 words, more than 25 for a description; sentence 17 has 58 words, more than 25 for a description; sentence 18 has 49 words, more than 25 for a description; sentence 20 has 27 words, more than 25 for a description; sentence 22 has 42 words, more than 25 for a description; sentence 23 has 41 words, more than 25 for a description; sentence 24 has 31 words, more than 25 for a description; sentence 27 has 73 words, more than 25 for a description; sentence 28 has 41 words, more than 25 for a description; sentence 28 is in the passive voice ("is read by"); put who acts first; sentence 29 has 87 words, more than 25 for a description; sentence 29 is in the passive voice ("is read by"); put who acts first; sentence 30 has 55 words, more than 25 for a description; sentence 30 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/decision]
     decision: |
       extract documents chooses the reader by the file's extension:
       .md and .markdown, .pdf, .docx, .pptx, .xlsx and .eml. Any other
@@ -133,6 +135,7 @@ decisions:
       clauses; a message with no Date header is said to be sent with
       no date. Lines quoted from an earlier message and the
       signature after "-- " are not read.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/consequences]
     consequences: |
       A requirement read from any of these files cites a clause a
       person finds in the file: Word's own numbers, a page, a slide, a
@@ -156,6 +159,7 @@ decisions:
       saying so. The tabular data source reader can build on
       internal/xlsx without going through documents. The readers are in
       the Go build only, as every extract reader is.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 31 words, more than 25 for a description; sentence 11 has 44 words, more than 25 for a description; sentence 12 has 31 words, more than 25 for a description; sentence 15 has 60 words, more than 25 for a description; sentence 16 has 66 words, more than 25 for a description; sentence 19 has 65 words, more than 25 for a description; sentence 20 has 35 words, more than 25 for a description; sentence 21 has 38 words, more than 25 for a description; sentence 22 has 44 words, more than 25 for a description; sentence 23 has 54 words, more than 25 for a description; sentence 26 has 42 words, more than 25 for a description; sentence 27 has 56 words, more than 25 for a description; sentence 27 is in the passive voice ("is bounded by"); put who acts first; sentence 28 has 55 words, more than 25 for a description; sentence 29 has 31 words, more than 25 for a description; sentence 30 has 28 words, more than 25 for a description; sentence 31 has 38 words, more than 25 for a description; sentence 32 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/why]
     why: |
       Readers, not conversion. Conversion was rejected because it loses
       the citation in the format most requirement documents are in:

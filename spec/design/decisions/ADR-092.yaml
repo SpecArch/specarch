@@ -4,6 +4,7 @@ decisions:
     title: extract dart reads a code-facts dump the analyzer package's parseString wrote, resolving no package, and turns its facts into screens, models, routes, clients and settings in Go
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-092.yaml#/decisions/ADR-092/context]
     context: |
       Step 21 of docs/extraction.md reads Dart and Flutter, the last
       language of the plan. The analyzer package is the parser of the
@@ -15,6 +16,7 @@ decisions:
       code generator reads, clients through retrofit's annotations, dio
       and http, and servers through shelf_router and dart_frog's routes
       folder. In Dart 3 a switch case may be a pattern.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 83 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-092.yaml#/decisions/ADR-092/decision]
     decision: |
       readers/dart is a Dart package that pins analyzer 14.4.0 exactly
       with pubspec.lock committed, and writes the code-facts dump of
@@ -30,6 +32,7 @@ decisions:
       models, routes, clients and settings are read as extract.yaml
       lists; the implementation file's permissionChecks names a Dart check
       by the path of its file from the folder read, without .dart.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 4 is in the passive voice ("is named by"); put who acts first; sentence 5 has 27 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-092.yaml#/decisions/ADR-092/why]
     why: |
       parseString needs nothing but the file, so the dump is made from a
       commit with no pub get, and a package's types are known only by
@@ -56,6 +59,7 @@ decisions:
       Every surface is read from one dump with no build, no device and no
       emulator, so a result shows early, and every guess is a question at
       its line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-092.yaml#/decisions/ADR-092/consequences]
     consequences: |
       A Flutter app or a Dart server is read from a committed dump; making
       the dump needs the Dart SDK and fetches the analyzer once. An

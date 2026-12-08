@@ -4,6 +4,7 @@ decisions:
     title: The comparison of the old documents with the refined specification is derived from origin, citations and decisions, tells added from corrected by whether the element cites a source, and is a refinement document like the questions and the problems
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/context]
     context: |
       Before approving, a reviewer wants to see what the refinement
       changed against the old documents: what was kept, clarified, added
@@ -15,6 +16,7 @@ decisions:
       Three things had to be settled: how an added element is told from a
       corrected one, which elements the document compares, and whether
       it is a draft while questions are open.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 38 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 9 has 36 words, more than 25 for a description; sentence 10 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/decision]
     decision: |
       The document target comparison writes comparison.md with four
       numbered groups. Kept: every element with origin stated, under each
@@ -41,6 +43,7 @@ decisions:
       document and the problems files: it is read while questions are
       open, so it is never a draft, it is not a row of the outputs table,
       and it is not among the documents an approval is of.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/consequences]
     consequences: |
       A reviewer reads one document to see what changed and what was left
       behind, and a clause of the manual nobody read shows up before
@@ -53,6 +56,7 @@ decisions:
       that produced nothing, which is what a reviewer looks for.
 
       Shipped in 0.7.2.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/why]
     why: |
       Whether a decided element corrects the old document or adds to it
       cannot be read from the decision's prose without reading it, so

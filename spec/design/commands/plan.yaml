@@ -2,6 +2,7 @@
 commands:
   plan:
     summary: Propose, order and brief the work packages, and round-trip them with a tracker
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 43 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 11 has 90 words, more than 25 for a description; sentence 12 has 53 words, more than 25 for a description; sentence 13 has 28 words, more than 25 for a description; sentence 14 has 82 words, more than 25 for a description; sentence 15 has 75 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/plan.yaml#/commands/plan/description]
     description: |
       Validates its input first and prints the errors of an invalid
       specification, then works on what could be read (ADR-065), and exits
@@ -88,6 +89,7 @@ commands:
       - { path: "{folder}", description: "The specification and its implementation files, and the records beside it: work packages, releases and test runs." }
       - { path: "{import}", description: "The tracker file, for --import." }
     writes:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/plan.yaml#/commands/plan/writes/0/description]
       - { path: "records/work-packages/WP-<n>.yaml", description: "Each package proposed, under the next numbers, refused when a file of that name exists; with --import, each record whose status, assignee or effort the file changes." }
     standardOutput: The errors of an invalid specification; then the requirements left out and one line per package proposed, or the next package or what each waits on, or the brief, or the export, or one line per record the import writes and one per warning.
     standardError: A usage message on a usage error, the reason a refusal, and one line saying how many records were written.
@@ -99,6 +101,7 @@ commands:
       "1": "Read what standard output or standard error names: record the release, give the ID of a package it lists, settle what each package waits on, or run specarch validate and settle the errors."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-143, SA-144, SA-145]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/plan.yaml#/commands/plan/why]
     why: |
       The project manager plans with packages, the analyst answers
       questions, QA tests a package as it lands and DevOps reads what it

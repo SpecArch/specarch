@@ -1,0 +1,252 @@
+import Foundation
+
+// The writing standard (ADR-256): the text of a specification follows
+// Simplified Technical English, in the style of ASD-STE100, unless
+// info.writingStandard is none. The check finds only what a rule can
+// measure: a sentence over the word limit, a passive that names its agent
+// with "by", and an idiom from a short closed list. Every finding is a
+// warning. The Go build's internal/validate/writing.go is the same check.
+
+let writingStandardSTE = "ste"
+
+let instructionWordLimit = 20
+let descriptionWordLimit = 25
+
+/// The keys whose text the check reads, with the kind of text each holds.
+let writingKeys: [String: String] = [
+    "description": "description",
+    "summary": "description",
+    "statement": "description",
+    "definition": "description",
+    "acceptance": "description",
+    "context": "description",
+    "decision": "description",
+    "consequences": "description",
+    "why": "description",
+    "action": "instruction",
+    "check": "instruction",
+]
+
+/// A form of "be", at most one adverb in -ly, a past participle and "by".
+let passiveWithAgent = try! NSRegularExpression(pattern: "(?:^|[^A-Za-z0-9_])((?:is|are|was|were|be|been|being) (?:[A-Za-z]+ly )?(?:[A-Za-z]+ed|built|chosen|done|drawn|found|given|held|kept|known|left|made|meant|put|read|run|seen|sent|set|shown|taken|told|written) by)(?:$|[^A-Za-z0-9_])", options: [.caseInsensitive])
+
+/// SpecArch's own short closed list of idioms and figures of speech.
+let writingIdioms = [
+    "a piece of cake",
+    "at the end of the day",
+    "back to square one",
+    "ballpark figure",
+    "bells and whistles",
+    "bite the bullet",
+    "by and large",
+    "cut corners",
+    "drop the ball",
+    "game changer",
+    "heavy lifting",
+    "hit the ground running",
+    "in a nutshell",
+    "jump through hoops",
+    "keep an eye on",
+    "low-hanging fruit",
+    "move the needle",
+    "moving target",
+    "on the back burner",
+    "on the fly",
+    "on the same page",
+    "out of the box",
+    "rule of thumb",
+    "silver bullet",
+    "the bottom line",
+    "think outside the box",
+    "touch base",
+    "under the hood",
+    "up in the air",
+]
+
+let idiomPattern = try! NSRegularExpression(pattern: "(?:^|[^A-Za-z0-9_])(" + writingIdioms.joined(separator: "|") + ")(?:$|[^A-Za-z0-9_])", options: [.caseInsensitive])
+
+/// A span in double quotes, straight or curly: a phrase the text mentions.
+/// The passive and idiom rules do not read it; its words still count.
+let quotedText = try! NSRegularExpression(pattern: "\"[^\"]*\"|\u{201C}[^\u{201D}]*\u{201D}")
+
+let sentenceAbbreviations: Set<String> = ["e.g.", "i.e.", "etc.", "cf.", "vs."]
+
+let headingLine = try! NSRegularExpression(pattern: "^#{1,6} ")
+let listMarker = try! NSRegularExpression(pattern: "^(?:[-*+]|[0-9]+[.)]) ")
+let codeSpan = try! NSRegularExpression(pattern: "`[^`]*`")
+
+extension Checker {
+    /// The standard the text of the file follows: its info.writingStandard,
+    /// and ste when it says none.
+    func writingStandard() -> String {
+        let v = str(child(child(root, "info"), "writingStandard"))
+        return v.isEmpty ? writingStandardSTE : v
+    }
+
+    /// Warns of each text that breaks a measurable rule of the writing
+    /// standard, once per text, naming every rule it breaks.
+    func checkWritingStandard() {
+        guard writingStandard() == writingStandardSTE else { return }
+        walk(root, []) { n, path in
+            for p in n.pairs {
+                guard let kind = writingKeys[p.key.value] else { continue }
+                let at = path + [p.key.value]
+                switch p.value.kind {
+                case .scalar:
+                    self.checkWriting(p.value, at, kind)
+                case .sequence:
+                    for (i, item) in p.value.items.enumerated() where item.kind == .scalar {
+                        self.checkWriting(item, at + ["\(i)"], kind)
+                    }
+                case .mapping:
+                    break
+                }
+            }
+        }
+    }
+
+    func checkWriting(_ n: YNode, _ path: [String], _ kind: String) {
+        let findings = writingFindings(n.value, kind)
+        if !findings.isEmpty {
+            warn(n, pointer(path), .writingStandard,
+                 "the text breaks the writing standard ste: \(findings.joined(separator: "; ")); write short active sentences, one idea each, or set info.writingStandard to none")
+        }
+    }
+}
+
+/// What a text of the given kind, instruction or description, breaks of the
+/// measurable rules, sentence by sentence.
+func writingFindings(_ text: String, _ kind: String) -> [String] {
+    let (limit, name) = kind == "instruction" ? (instructionWordLimit, "an instruction") : (descriptionWordLimit, "a description")
+    var out: [String] = []
+    for (i, s) in sentences(text).enumerated() {
+        let w = wordCount(s)
+        if w > limit {
+            out.append("sentence \(i + 1) has \(w) words, more than \(limit) for \(name)")
+        }
+        let used = quotedText.stringByReplacingMatches(in: s, range: NSRange(location: 0, length: (s as NSString).length), withTemplate: "\"\"")
+        let ns = used as NSString
+        if let m = passiveWithAgent.firstMatch(in: used, range: NSRange(location: 0, length: ns.length)) {
+            out.append("sentence \(i + 1) is in the passive voice (\(quote(ns.substring(with: m.range(at: 1)).lowercased()))); put who acts first")
+        }
+        for m in idiomPattern.matches(in: used, range: NSRange(location: 0, length: ns.length)) {
+            out.append("sentence \(i + 1) has the idiom \(quote(ns.substring(with: m.range(at: 1)).lowercased())); say it in plain words")
+        }
+    }
+    return out
+}
+
+/// Whether a scalar is a space for the check: the White_Space characters,
+/// as Go's unicode.IsSpace has them.
+private func isSpace(_ c: Unicode.Scalar) -> Bool {
+    CharacterSet.whitespacesAndNewlines.contains(c)
+}
+
+/// The parts of a text between runs of spaces, as Go's strings.Fields.
+func fields(_ s: String) -> [String] {
+    var out: [String] = []
+    var cur = String.UnicodeScalarView()
+    for c in s.unicodeScalars {
+        if isSpace(c) {
+            if !cur.isEmpty { out.append(String(cur)); cur = String.UnicodeScalarView() }
+        } else {
+            cur.append(c)
+        }
+    }
+    if !cur.isEmpty { out.append(String(cur)) }
+    return out
+}
+
+private func trimSpace(_ s: String) -> String {
+    var scalars = Array(s.unicodeScalars)
+    while let f = scalars.first, isSpace(f) { scalars.removeFirst() }
+    while let l = scalars.last, isSpace(l) { scalars.removeLast() }
+    var v = String.UnicodeScalarView()
+    v.append(contentsOf: scalars)
+    return String(v)
+}
+
+/// The words of a sentence: the parts between spaces that hold a letter or
+/// a digit.
+func wordCount(_ s: String) -> Int {
+    fields(s).filter { w in
+        w.unicodeScalars.contains { c in
+            switch c.properties.generalCategory {
+            case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter, .decimalNumber:
+                return true
+            default:
+                return false
+            }
+        }
+    }.count
+}
+
+private func matchLength(_ re: NSRegularExpression, _ s: String) -> Int? {
+    let ns = s as NSString
+    guard let m = re.firstMatch(in: s, range: NSRange(location: 0, length: ns.length)) else { return nil }
+    return m.range.length
+}
+
+/// The sentences the check counts; see Sentences in the Go build.
+func sentences(_ text: String) -> [String] {
+    var blocks: [String] = []
+    var cur: [String] = []
+    func flush() {
+        if !cur.isEmpty {
+            blocks.append(cur.joined(separator: " "))
+            cur = []
+        }
+    }
+    var fenced = false
+    for line in text.components(separatedBy: "\n") {
+        let t = trimSpace(line)
+        if t.hasPrefix("```") || t.hasPrefix("~~~") {
+            fenced.toggle()
+            flush()
+        } else if fenced {
+            continue
+        } else if t.isEmpty || t.hasPrefix("|") {
+            flush()
+        } else if matchLength(headingLine, t) != nil {
+            flush()
+            cur.append(String(t.drop { $0 == "#" }))
+            flush()
+        } else if let n = matchLength(listMarker, t) {
+            flush()
+            cur.append((t as NSString).substring(from: n))
+        } else {
+            cur.append(t)
+        }
+    }
+    flush()
+    var out: [String] = []
+    for b in blocks {
+        let ns = b as NSString
+        let replaced = codeSpan.stringByReplacingMatches(in: b, range: NSRange(location: 0, length: ns.length), withTemplate: "code")
+        let words = fields(replaced)
+        var start = 0
+        for (i, w) in words.enumerated() where endsSentence(w) {
+            out.append(words[start...i].joined(separator: " "))
+            start = i + 1
+        }
+        if start < words.count {
+            out.append(words[start...].joined(separator: " "))
+        }
+    }
+    return out
+}
+
+/// Whether a word ends its sentence.
+func endsSentence(_ w: String) -> Bool {
+    let opening: Set<Unicode.Scalar> = ["(", "\"", "'", "["]
+    let closing: Set<Unicode.Scalar> = [")", "\"", "'", "*", "_", "]"]
+    var head = Array(w.unicodeScalars)
+    while let f = head.first, opening.contains(f) { head.removeFirst() }
+    var v = String.UnicodeScalarView()
+    v.append(contentsOf: head)
+    if sentenceAbbreviations.contains(String(v).lowercased()) { return false }
+    var core = Array(w.unicodeScalars)
+    while let l = core.last, closing.contains(l) { core.removeLast() }
+    guard let last = core.last else { return false }
+    return last == "." || last == "?" || last == "!"
+}

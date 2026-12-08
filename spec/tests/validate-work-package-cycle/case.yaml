@@ -1,6 +1,7 @@
 arguments: [validate, project]
 exitStatus: 1
 standardOutput: |
+  project/specarch.yaml:11:16: warning: /requirements/CASE-1/statement: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be known by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/CASE-1/statement]
   records/work-packages/WP-1.yaml:7:9: error: /after/0: work_package_cycle: WP-1 comes after WP-2, which comes after WP-1, so the chain comes back to WP-1; a package comes only after packages that can be done before it, so take one link out [work_package_cycle@../records/work-packages/WP-1.yaml#/after/0]
   records/work-packages/WP-2.yaml:7:9: error: /after/0: work_package_cycle: WP-2 comes after WP-1, which comes after WP-2, so the chain comes back to WP-2; a package comes only after packages that can be done before it, so take one link out [work_package_cycle@../records/work-packages/WP-2.yaml#/after/0]
   records/work-packages/WP-3.yaml:7:9: error: /after/0: work_package_cycle: WP-3 comes after itself; a package comes only after packages that can be done before it, so take one link out [work_package_cycle@../records/work-packages/WP-3.yaml#/after/0]

@@ -4,6 +4,7 @@ decisions:
     title: Workflow definitions in a format of a project's own are read through a workflow table the project's printer writes, read by extract workflows --table into the workflows the BPMN reader writes, with the same questions at the same keys
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-118.yaml#/decisions/ADR-118/context]
     context: |
       Point 8 of docs/estate.md, build item 9: an estate's workflow
       engine keeps its definitions in JSON of its own (a flow per action,
@@ -15,6 +16,7 @@ decisions:
       (decision 5 of docs/estate.md) that a standard workflow format gets
       a reader of its own, as BPMN 2.0 has (ADR-054), and a format of a
       project's own gets a table its printer writes.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 99 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 7 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-118.yaml#/decisions/ADR-118/decision]
     decision: |
       SpecArch defines the workflow table, as it does the route table
       (ADR-044) and the permission table (ADR-050): a JSON object with
@@ -50,6 +52,7 @@ decisions:
       messages of channels, which the table does not declare and the
       validator checks. The workflow cites its file, or the folder when
       the file is null, outside the folder or not in the repository.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 2 is in the passive voice ("is answered by"); put who acts first; sentence 3 has 59 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 57 words, more than 25 for a description; sentence 8 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-118.yaml#/decisions/ADR-118/why]
     why: |
       A table the project prints rather than a reader of the project's
       format, because the readers' test keeps extract's rules in one

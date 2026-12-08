@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Processes of units/stopper.service
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The processes the systemd units units/stopper.service define at commit b7145ab0255d6ff3f5ec3193ab98fef081dd24b1: how each runs, is restarted and given up, is stopped and reloaded, and the settings it reads. Every process cites its unit; what a unit leaves to the host's defaults or does not say is a question.
   tracksOrigin: true

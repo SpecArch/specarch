@@ -4,6 +4,7 @@ decisions:
     title: extract pages reads a file-system router's folders from git and a page's schema file in the subset of TypeScript that is also JSON5, and merge takes an element given only by name as not given
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 5 has 68 words, more than 25 for a description; sentence 5 is in the passive voice ("be answered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-057.yaml#/decisions/ADR-057/context]
     context: |
       Step 9 of docs/extraction.md, Building extract, reads a web
       application's pages from a file-system router tree such as a
@@ -22,6 +23,7 @@ decisions:
       question about a field's type cannot be answered by another tree
       under the rule of ADR-049, which counts only keys the asking tree
       leaves out.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 6 has 66 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 7 is in the passive voice ("is written by"); put who acts first; sentence 8 has 41 words, more than 25 for a description; sentence 10 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-057.yaml#/decisions/ADR-057/decision]
     decision: |
       extract pages reads one folder, the router's root, from the files
       git tracks under it, at the commit that last changed it. A folder
@@ -48,6 +50,7 @@ decisions:
       an entity it names is left out with a line. merge takes an element the asking
       tree writes only as an empty mapping as one it does not give, so a
       tree that gives it with content answers the question.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 76 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 6 has 36 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-057.yaml#/decisions/ADR-057/why]
     why: |
       The folders from git, not a printed table, because in a file-system
       router the tracked folders are the route table: nothing registers a
@@ -81,6 +84,7 @@ decisions:
       is what it means: the tree knew the name and nothing else, and
       the tree that gives the content, such as the database's types,
       answers what was asked.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-057.yaml#/decisions/ADR-057/consequences]
     consequences: |
       The lending desk gains a small app folder beside its code, with a
       route group, a dynamic segment and one page with a schema file, so

@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
 commands:
   derive:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/derive.yaml#/commands/derive/summary]
     summary: Write a draft test for every derived case no test covers, and with --fill add the fixture, input and expect the design fixes to each test that has none
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 95 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 62 words, more than 25 for a description; sentence 5 has 124 words, more than 25 for a description; sentence 6 has 65 words, more than 25 for a description; sentence 8 has 59 words, more than 25 for a description; sentence 10 has 93 words, more than 25 for a description; sentence 12 has 61 words, more than 25 for a description; sentence 13 has 30 words, more than 25 for a description; sentence 14 has 59 words, more than 25 for a description; sentence 15 has 28 words, more than 25 for a description; sentence 16 has 28 words, more than 25 for a description; sentence 17 has 48 words, more than 25 for a description; sentence 20 has 43 words, more than 25 for a description; sentence 22 has 48 words, more than 25 for a description; sentence 23 has 60 words, more than 25 for a description; sentence 25 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/derive.yaml#/commands/derive/description]
     description: |
       Validates its input first and writes nothing from an invalid
       specification. In a 0.2 file the errors for a test it would write
@@ -118,6 +120,7 @@ commands:
     reads:
       - { path: "{paths}", description: The specifications. }
     writes:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/derive.yaml#/commands/derive/writes/0/description]
       - { path: "tests/<name>/test.yaml under each specification's folder", description: "One draft test per derived case no test covers, each problem in it marked above its entry with a `# specarch-problem:` line (ADR-066); with --fill, the fixture, input and expect added at the end of each test that had none; no other file is touched." }
     standardOutput: The errors of an invalid specification, one line each; otherwise the path of each test written or filled, one per line.
     standardError: A usage message on a usage error, the reason on an unreadable path, each test left out, kept, not written or not filled with the reason, a question for each test whose name took a suffix, and the count written and filled.
@@ -129,6 +132,7 @@ commands:
       "1": "Run specarch validate and settle the errors it prints, or rename the draft it names, then run it again."
       "2": "Read the reason on standard error; move tests kept in the root file into the tests stage's folder, or correct the command line or the path it names, and run it again."
     satisfies: [SA-28, SA-111]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 65 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/derive.yaml#/commands/derive/why]
     why: |
       The validator already says which tests a specification implies and
       gives each one to copy; writing them out is the step that turns the

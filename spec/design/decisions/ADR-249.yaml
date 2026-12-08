@@ -4,6 +4,7 @@ decisions:
     title: specarch document --format md|docx|pdf|all writes every Markdown document as Markdown, Word or PDF, the Word and PDF forms rendered by SpecArch's own writers from the one model of the Markdown, the books target writes its four books as pdf or docx under names of their own, a targets entry may list its formats, and --check compares every format byte for byte
     status: accepted
     date: "2026-11-23"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/context]
     context: |
       The owner asks for every document in the form each reader uses:
       Markdown for the repository, Word for review and sign-off, PDF for
@@ -28,6 +29,7 @@ decisions:
       The pdf target's books are named brd.pdf and requirements.pdf, the
       names a PDF of the brd and requirements documents would take in the
       same folder, and a target named pdf that writes Word reads wrong.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 35 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 10 has 72 words, more than 25 for a description; sentence 11 has 60 words, more than 25 for a description; sentence 12 has 33 words, more than 25 for a description; sentence 13 has 30 words, more than 25 for a description; sentence 14 has 69 words, more than 25 for a description; sentence 15 has 27 words, more than 25 for a description; sentence 19 has 30 words, more than 25 for a description; sentence 21 has 58 words, more than 25 for a description; sentence 23 has 82 words, more than 25 for a description; sentence 24 has 36 words, more than 25 for a description; sentence 26 has 53 words, more than 25 for a description; sentence 29 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/decision]
     decision: |
       1. specarch document takes --format: md, docx or pdf, several
          separated by commas (--format md,pdf), or all, every format the
@@ -116,6 +118,7 @@ decisions:
          Markdown only and why, while each module's techspec is written in
          the formats asked. A targets entry's formats are a module's and
          never reach the estate, which has no implementation file.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 7 has 34 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/why]
     why: |
       One option on specarch document keeps one way to say one thing (the
       Low IQ Tax): the output folder, --check, --dry-run, --audience,
@@ -146,18 +149,21 @@ decisions:
       document requirements and approve cover it.
     alternatives:
       - option: A docx command or a target per format (requirements-docx, requirements-pdf)
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/alternatives/0/why]
         why: |
           Every document would get two more targets, or a command of its
           own with its own options, and approve would have to learn each;
           one option on the existing targets says the same with nothing
           new to learn.
       - option: Keep the target named pdf, writing Word books with --format docx
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/alternatives/1/why]
         why: |
           specarch document pdf --format docx reads as a contradiction,
           and its brd.pdf and requirements.pdf would be written over by
           document brd --format pdf and document requirements --format
           pdf in the same folder.
       - option: unioffice, or another Go library that writes Word files
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/alternatives/2/why]
         why: |
           unioffice needs a commercial licence key, which the umbrella's
           rules refuse; the MIT-licensed ones write the parts and the
@@ -169,16 +175,19 @@ decisions:
           They need a native tool on the machine, give different bytes per
           version, and know nothing of the ids, marks and problems list.
       - option: Write the page numbers into the table of contents
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/alternatives/4/why]
         why: |
           Only Word knows where a page breaks, which depends on its fonts
           and version; a number written in advance would be wrong on most
           readers' machines.
       - option: A structural comparison for --check of a docx
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/alternatives/5/why]
         why: |
           The writer gives the same bytes for the same input, so a byte
           comparison is exact and simpler; a structural comparison would
           only be needed for a writer that varies.
       - option: The estate's module map as a Word or PDF book too
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/alternatives/6/why]
         why: |
           A book's front matter is the specification's version, date,
           approval, owners and change history, and an estate has none of
@@ -188,10 +197,12 @@ decisions:
           it as Markdown and saying so keeps the map readable where its
           links work and leaves nothing out without a word.
       - option: md for the books, the documents of a book concatenated
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/alternatives/7/why]
         why: |
           The links between the documents of a book name their files
           (traceability.md#matrix), so a concatenated file breaks them, and
           each document already has its own Markdown.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-249.yaml#/decisions/ADR-249/consequences]
     consequences: |
       Every Markdown document can be filed as Word or PDF, with the same
       marks and gaps as the Markdown and one list of them. A project

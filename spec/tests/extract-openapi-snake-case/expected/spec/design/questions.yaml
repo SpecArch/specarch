@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.
   # specarch-problem: question: open_question: (must, decision) Which fields identify one Loan, its primary key? Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
   Q-2:
@@ -22,6 +23,6 @@ questions:
     priority: could
     blocks: ['#/entities/Loan']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /components/schemas/Loan, says: 'Not held: schema Loan, property line_2: read as line2, it goes on the wire as line2 under info.wireNames snake_case, which is not its name; left out.'}

@@ -4,6 +4,7 @@ decisions:
     title: A specification names how its properties go on the wire with one rule, info.wireNames snake_case, which the validator, extract openapi, merge and generate openapi all apply through one function
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-062.yaml#/decisions/ADR-062/context]
     context: |
       Step 9 of docs/meta-model-0.2.md. A property's name must be
       camelCase, and an API whose JSON names its properties in snake_case
@@ -14,6 +15,7 @@ decisions:
       info.wireNames: snake_case, and leaves open the mapping itself, which
       names it covers, how a reader tells a snake_case document, and what
       merge does with it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 7 has 47 words, more than 25 for a description; sentence 9 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-062.yaml#/decisions/ADR-062/decision]
     decision: |
       info.wireNames takes one value, snake_case; left out, every name goes
       on the wire as written. Under it every property of every entity,
@@ -43,6 +45,7 @@ decisions:
       a snake_case name is left out with a line that says so. merge writes
       the rule when a tree names it. generate openapi in the standard
       dialect writes every name it maps by the rule.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 44 words, more than 25 for a description; sentence 7 has 42 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 9 has 27 words, more than 25 for a description; sentence 10 has 43 words, more than 25 for a description; sentence 11 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-062.yaml#/decisions/ADR-062/why]
     why: |
       One rule rather than a name per property, because an API names its
       properties one way throughout, and a name per property would be a
@@ -79,6 +82,7 @@ decisions:
       JSON Schema and OpenAPI place no rule on a property's name, so none
       of their rules is relaxed here; the camelCase rule is SpecArch's own,
       for the names generators derive from a field, and it stays.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-062.yaml#/decisions/ADR-062/consequences]
     consequences: |
       The lending desk's OpenAPI document names its properties in
       snake_case, extracts with no line about a name, and its tree and the

@@ -499,6 +499,11 @@ paths:
       x-specarch-satisfies:
         - LIB-3
       x-specarch-element: '#/paths/~1loans/post'
+      x-specarch-marks:
+        - id: writing_standard@design/paths/paths.yaml#/paths/~1loans/post/description
+          severity: warning
+          rule: writing_standard
+          message: 'the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none'
   /loans/{loanId}/fee-waivers:
     parameters:
       - name: loanId
@@ -1081,6 +1086,11 @@ paths:
       x-specarch-satisfies:
         - LIB-3
       x-specarch-element: '#/paths/~1members~1{memberId}~1loans/post'
+      x-specarch-marks:
+        - id: writing_standard@design/paths/paths.yaml#/paths/~1members~1{memberId}~1loans/post/description
+          severity: warning
+          rule: writing_standard
+          message: 'the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none'
   /password-resets:
     post:
       operationId: resetPassword
@@ -1226,6 +1236,11 @@ paths:
       security: []
       x-specarch-permission: public
       x-specarch-element: '#/paths/~1sessions/post'
+      x-specarch-marks:
+        - id: writing_standard@design/paths/paths.yaml#/paths/~1sessions/post/responses/201/description
+          severity: warning
+          rule: writing_standard
+          message: 'the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none'
   /sessions/current:
     get:
       operationId: getSession
@@ -1271,6 +1286,11 @@ paths:
       security: []
       x-specarch-permission: public
       x-specarch-element: '#/paths/~1sessions~1current/get'
+      x-specarch-marks:
+        - id: writing_standard@design/paths/paths.yaml#/paths/~1sessions~1current/get/description
+          severity: warning
+          rule: writing_standard
+          message: 'the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none'
   /sessions/second-factor:
     post:
       operationId: confirmSecondFactor
@@ -1315,6 +1335,11 @@ paths:
       security: []
       x-specarch-permission: public
       x-specarch-element: '#/paths/~1sessions~1second-factor/post'
+      x-specarch-marks:
+        - id: writing_standard@design/paths/paths.yaml#/paths/~1sessions~1second-factor/post/description
+          severity: warning
+          rule: writing_standard
+          message: 'the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none'
 components:
   schemas:
     Book:

@@ -22,6 +22,7 @@ entities:
       notes: {title: Notes, type: string}
     required: [loanId, member, copies, dueDate, status]
     origin: stated
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 121 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/entities/Loans/why]
     why: 'The fields are the columns of the template loans-template.xlsx and the rules of the instructions at Instructions!A1:F7 of loans-template.xlsx; what they do not give is inferred from the values of loans-2026-q3.csv: loanId integer as the instructions say, 6 values, no blank, all distinct, column A; member text as the instructions say, 6 values, no blank, column B; copies integer as the instructions say, 6 values, no blank, column C; dueDate date as the instructions say, 5 values, 1 blank, all distinct, column D; status text as the instructions say, 6 values, no blank, column E; fee decimal of precision 3 and scale 2 as the instructions say, 6 values, no blank, column F; notes text, 1 value, 5 blanks, column G.'
     cites:
       - {source: loans-template, clause: 'Instructions!A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Due date, Status, Fee.'}

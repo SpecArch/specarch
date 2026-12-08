@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Workflows of engine/flows
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The workflows the engine loads from engine/flows, read from the workflow table engine/workflow-table.json, made at commit 6322453f60d2acc29ebab81f314ff8403d7a637a, in the sequential subset the meta-model holds: approvals, operation steps and deadlines. Every workflow cites its definition; what the table does not say, or says outside the subset, is a question.
   tracksOrigin: true

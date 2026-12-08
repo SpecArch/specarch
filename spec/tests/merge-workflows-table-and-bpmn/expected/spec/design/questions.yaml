@@ -15,6 +15,7 @@ questions:
     blocks: ['#/workflows/write-off/trigger']
     decidedBy: system-owner
     names: requestWriteOff
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: The file names the operation and not its method or path, so the workflow's trigger waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Which permission does step approve of workflow write-off check? It cannot be the permission of the operation that starts the workflow. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
@@ -32,6 +33,7 @@ questions:
     blocks: ['#/workflows/write-off/steps/1/operation']
     decidedBy: system-owner
     names: writeOffLoan
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Which permissions does role desk-supervisor grant? The BPMN file names it as a potential owner and says nothing of what it may do. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
   Q-5:
@@ -56,6 +58,7 @@ questions:
     priority: could
     blocks: ['#/workflows/write-off']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: flows/write-off.json, says: 'Not held: workflow write-off: its trigger''s form has the fields loanId (string) and reason (text), and a workflow''s form is the request body of its trigger''s operation, which the tree that declares the operation gives; left out.'}

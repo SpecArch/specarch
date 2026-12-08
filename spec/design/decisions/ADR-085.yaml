@@ -4,6 +4,7 @@ decisions:
     title: generate bpmn writes each workflow as a BPMN 2.0 process with its diagram and an SVG of it, in the subset extract workflows reads back, and every plug-in is told whether its output is a draft and where each problem is
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-085.yaml#/decisions/ADR-085/context]
     context: |
       extract workflows reads BPMN 2.0 into workflows (ADR-054), but no
       command wrote a workflow back out, so a workflow could be drawn only
@@ -13,6 +14,7 @@ decisions:
       was told nothing of the specification's problems or of a missing
       approval, so no generated file could mark a problem at its entry or
       say it is a draft.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 83 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-085.yaml#/decisions/ADR-085/decision]
     decision: |
       specarch-gen-bpmn writes, for each workflow, <workflow>.bpmn and
       <workflow>.svg in the target's folder. The process is the workflow
@@ -36,6 +38,7 @@ decisions:
       reads the schema's element form of operationRef and resourceRef
       beside the attribute form, and a gateway whose two flows both end
       the request by its default flow.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-085.yaml#/decisions/ADR-085/consequences]
     consequences: |
       A workflow opens in a BPMN modeller and an engine, and a change made
       there can be read back with extract workflows and merged. The
@@ -46,6 +49,7 @@ decisions:
       problems fields are there for every plug-in; the others do not
       read them yet. An owned workflow is left out, as every plug-in that
       builds data leaves out what another stakeholder owns.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 is in the passive voice ("is drawn by"); put who acts first; sentence 6 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-085.yaml#/decisions/ADR-085/why]
     why: |
       BPMN 2.0 is the standard the meta-model takes the workflow's
       meaning from, so the file is that meaning written in its own

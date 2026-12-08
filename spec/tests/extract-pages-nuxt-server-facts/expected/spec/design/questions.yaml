@@ -48,6 +48,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: A route file's place gives its path and not its methods; its code exports no handler named after a method, or its handler compares req.method with no literal, so the methods are not known by syntax.
     cites:
       - {source: code, clause: 'site/server/api/loans/[id].ts', says: 'The file api/loans/[id].ts is under site/server, so the server serves /api/loans/{id} from it.'}
@@ -74,6 +75,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1loans~1{id}/get/permission', paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: A check that runs before every route it covers is how a permission is usually given, so what the code does not say is asked, never assumed.
     cites:
       - {source: code, clause: site/server/middleware/log.ts, says: The router runs it before the routes its matcher selects.}

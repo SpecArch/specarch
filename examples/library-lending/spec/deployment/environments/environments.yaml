@@ -4,10 +4,12 @@ environments:
     description: A developer's machine, with a throwaway database.
     promotesTo: staging
   staging:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/staging/description]
     description: A copy of production the librarians try a release on before it goes live; its builds show the trace, so a remark at the acceptance test names the element it is about.
     promotesTo: production
     trace: true
   production:
     description: The live system at the desk, on the library's own hosts.
     runBy: customer
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/production/why]
     why: The library's board keeps member data on hosts it controls, so its IT staff build each release from the source and run production themselves; the vendor runs development and staging.

@@ -4,6 +4,7 @@ decisions:
     title: The SwiftUI generator writes the same pages as data, each a Swift literal typed by its component's schema type in a package the project writes, found by the target's framework, with the pages read through the one analysis the TypeScript generator reads them through
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 54 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-147.yaml#/decisions/ADR-147/context]
     context: |
       Roadmap target 4 names SwiftUI the default for the iPhone and had
       no generator for it. The Next.js and Carbon generator (ADR-067 to
@@ -19,6 +20,7 @@ decisions:
       find specarch-gen-ui-swift, and the TypeScript generator's analysis
       of the pages, three thousand lines of what a page holds and what is
       refused, was written into that generator.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 57 words, more than 25 for a description; sentence 4 has 156 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 5 is in the passive voice ("is kept by"); put who acts first; sentence 6 has 31 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 10 has 39 words, more than 25 for a description; sentence 10 is in the passive voice ("are written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-147.yaml#/decisions/ADR-147/decision]
     decision: |
       The analysis of the pages moves to internal/genscreens: the task,
       list, form and view pages as members keyed by the ui-components
@@ -66,6 +68,7 @@ decisions:
       hand in a Swift package first, committed alone, and the generator
       reproduces them but for the header; CI builds and tests the package
       on the macOS job, with no simulator.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-147.yaml#/decisions/ADR-147/consequences]
     consequences: |
       One specification drives three front ends, plain JavaScript,
       Next.js and SwiftUI, with the same pages read once; a rule the
@@ -77,6 +80,7 @@ decisions:
       around the generated package (the App, its navigation stack, its
       tint and where it sets the service's URL) stays the project's, as
       the Next.js layout does.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-147.yaml#/decisions/ADR-147/why]
     why: |
       The owner named the plug-in for the framework, and a framework is
       what decides the components (ADR-023, Q1 of docs/ui-nextjs-carbon.md);

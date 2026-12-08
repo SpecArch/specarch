@@ -4,6 +4,7 @@ decisions:
     title: A result is shown early and traced to its elements, and a remark from acceptance comes back as a change request that becomes a decision, a question or a rejection
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/context]
     context: |
       People never write a complete specification. Some of it is left
       out, some is wrong in a way nobody sees until the system is in
@@ -16,6 +17,7 @@ decisions:
       acceptance phase, no build, no observed and expected, and no way
       to say whether the specification was silent, wrong or right with
       the need changed.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/decision]
     decision: |
       The loop is designed in docs/acceptance.md and reuses what exists.
       A result is shown early: documents are written for an incomplete
@@ -36,6 +38,7 @@ decisions:
       against that commit shows the approver what changed and which
       record covers it, its version check skipped when both sides have
       the same version.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/consequences]
     consequences: |
       The record schema, both validator builds, the generators, the
       changes and releases documents and the deployment stage gain what
@@ -43,6 +46,7 @@ decisions:
       name a change request, a link from the specification to a record,
       beside a citation of a communication record. The marked draft of
       generate --unapproved is the build a tester runs before approval.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 2 is in the passive voice ("is applied by"); put who acts first; sentence 3 has 28 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/why]
     why: |
       A specification that compiles can still be the wrong one, and only
       the people who use the system find out, by looking at it. A remark

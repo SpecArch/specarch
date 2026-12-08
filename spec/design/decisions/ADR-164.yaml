@@ -4,6 +4,7 @@ decisions:
     title: The plain JavaScript screens call the service through one transport module, the TypeScript screens' transport in plain JavaScript, in either dialect, with the pre-key handshake and the streams
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-164.yaml#/decisions/ADR-164/context]
     context: |
       ADR-161 gave the TypeScript screens the dxlib dialect, dxlib's
       pre-key envelope and the streams, and left the plain JavaScript
@@ -15,6 +16,7 @@ decisions:
       template literal, so the call knew nothing of the dialect, and a
       service whose operations are encrypted had no plain web front end
       at all.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 72 words, more than 25 for a description; sentence 6 has 59 words, more than 25 for a description; sentence 7 has 68 words, more than 25 for a description; sentence 9 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-164.yaml#/decisions/ADR-164/decision]
     decision: |
       specarch-gen-ui writes transport.js beside the pages: the TypeScript
       screens' transport (ADR-161) in plain JavaScript, with the same
@@ -53,6 +55,7 @@ decisions:
       call in a handshake's envelope when no implementation file serves
       the dxlib dialect, or whose handshake's primitives are not dxlib's
       three, as for the TypeScript screens.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-164.yaml#/decisions/ADR-164/consequences]
     consequences: |
       A service in the dxlib dialect, its operations encrypted or not, gets
       plain web screens as it gets TypeScript ones, and the round trip in
@@ -64,6 +67,7 @@ decisions:
       transport is written twice, in TypeScript and in JavaScript; the
       round trip runs the same tests against both, so they cannot drift
       in what they send. The SwiftUI screens stay on the standard dialect.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-164.yaml#/decisions/ADR-164/why]
     why: |
       One module for every call, rather than the envelope inside each
       page's fetch, keeps the bytes of the envelope in one place a test

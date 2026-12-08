@@ -2,6 +2,7 @@
 commands:
   generate:
     summary: Write code or data from a specification
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 39 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 9 has 45 words, more than 25 for a description; sentence 9 is in the passive voice ("was built by"); put who acts first; sentence 10 has 44 words, more than 25 for a description; sentence 11 has 49 words, more than 25 for a description; sentence 13 is in the passive voice ("is produced by"); put who acts first; sentence 14 has 78 words, more than 25 for a description; sentence 16 has 50 words, more than 25 for a description; sentence 17 has 508 words, more than 25 for a description; sentence 17 is in the passive voice ("is paged by"); put who acts first; sentence 18 has 61 words, more than 25 for a description; sentence 19 has 55 words, more than 25 for a description; sentence 21 has 39 words, more than 25 for a description; sentence 22 has 42 words, more than 25 for a description; sentence 24 has 56 words, more than 25 for a description; sentence 25 has 75 words, more than 25 for a description; sentence 27 has 207 words, more than 25 for a description; sentence 27 is in the passive voice ("is typed by"); put who acts first; sentence 28 has 80 words, more than 25 for a description; sentence 29 has 62 words, more than 25 for a description; sentence 30 has 74 words, more than 25 for a description; sentence 31 has 105 words, more than 25 for a description; sentence 32 has 40 words, more than 25 for a description; sentence 33 has 27 words, more than 25 for a description; sentence 34 has 57 words, more than 25 for a description; sentence 34 is in the passive voice ("is owned by"); put who acts first; sentence 37 has 40 words, more than 25 for a description; sentence 38 has 78 words, more than 25 for a description; sentence 39 has 43 words, more than 25 for a description; sentence 40 has 122 words, more than 25 for a description; sentence 41 has 106 words, more than 25 for a description; sentence 43 has 42 words, more than 25 for a description; sentence 44 has 30 words, more than 25 for a description; sentence 46 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/description]
     description: |
       Validates its input first and writes nothing from an invalid
       specification. Without `--out`, passes over a specification whose
@@ -266,9 +267,11 @@ commands:
         description: Make the output in memory and fail when the files on disk differ. Writes nothing.
         schema: { type: boolean, default: false }
       estate:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/estate/description]
         description: An estate file whose modules the run reads beside the folders given, so a reference into one of them is written rather than refused; the modules are checked with the estate and none is generated unless a folder names it; repeated, one per estate.
         schema: { type: array, items: { type: string } }
       environment:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 68 words, more than 25 for a description; sentence 4 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/environment/description]
         description: >-
           The key of the environment the build is for. When that environment's
           entry says `trace: true`, the output shows the trace to its testers
@@ -286,15 +289,18 @@ commands:
           written into.
         schema: { type: string, pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }
       unapproved:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/unapproved/description]
         description: Write a draft from a specification that is not approved yet, because no approval record covers its files as they are or an open must or should question blocks what the target reads. The refusal is the default; with this, every file says it is a draft and why.
         schema: { type: boolean, default: false }
       dry-run:
         description: Run the plug-in and write nothing; print each file it would write, as would write <path>. Not with --check.
         schema: { type: boolean, default: false }
       as-is:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/as-is/description]
         description: Give the plug-in each workflow's as-is in the workflow's place, for a build of the process the business runs today while it moves to the to-be. Without it every plug-in gets each workflow's to-be, with no asIs; a workflow that keeps no as-is is the same either way (ADR-236).
         schema: { type: boolean, default: false }
       package:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/package/description]
         description: "With the tests target and --out: write a test package for this environment of the specification, every test and every derived case no test covers as a request to its servers, in place of a stack's tests (ADR-233). Not with --estate, --environment or --as-is."
         schema: { type: string, pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }
     reads:
@@ -323,6 +329,7 @@ commands:
       "2": "Put the plug-in specarch-gen-<target> on PATH, name an output folder for the target in an implementation file, give --out for a build that shows the trace, or correct the command line, and run it again."
     algorithm: checkStatus
     satisfies: [SA-7, SA-8, SA-14, SA-20, SA-31, SA-120, SA-46, SA-58, SA-59, SA-61, SA-65, SA-66, SA-102, SA-116, SA-57, SA-130, SA-128]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/why]
     why: |
       One program with verbs, and generators as plug-ins found on PATH, is
       the pattern of protoc, git and kubectl: one name to learn and install,

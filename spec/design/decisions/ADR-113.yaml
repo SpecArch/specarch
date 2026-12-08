@@ -4,6 +4,7 @@ decisions:
     title: An estate is the file specarch-estate.yaml that lists each module's specification by its info.name with its folder and the version held, brings every module into the run, and checks each against its entry as module
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/context]
     context: |
       Point 2 of docs/estate.md, build item 6: an estate of modules owned
       by different teams is specified one module at a time (ADR-112), and
@@ -13,6 +14,7 @@ decisions:
       named in one run; nothing listed which specifications make up the
       estate, pinned the version of each, or checked that the name a
       dependency gives is the module's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 5 has 85 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 6 is in the passive voice ("are printed by"); put who acts first; sentence 7 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/decision]
     decision: |
       An estate is a file of its own kind, specarch-estate.yaml, with
       specarchEstate 0.1, info (title, version, description) and modules:
@@ -41,6 +43,7 @@ decisions:
       problems, and each dependency that names a specification as an edge
       of a flowchart and a row of a table, a specification the estate does
       not list drawn apart.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 60 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/why]
     why: |
       A file of its own kind, rather than a specification with a modules
       section, because an estate has no stages, requirements or design of

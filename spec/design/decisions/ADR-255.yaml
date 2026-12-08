@@ -4,6 +4,7 @@ decisions:
     title: A question carries what follows from each of its options under consequences, keyed by the option's text; gaps --next prints why the question is asked and each option with its consequences, validate warns of an option of a must or should decision question left unexplained, and an agent explains every option and its consequences before it asks
     status: accepted
     date: "2026-11-25"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/context]
     context: |
       A person was asked to approve an option by its ID alone, such as
       "is A-1 ok?", without being told what A-1 is or what choosing it
@@ -23,6 +24,7 @@ decisions:
       (ADR-233, ADR-244, ADR-251), read by the 1.0.0 version line. A patch
       of the meta-model never changes what is valid, so an added key cannot
       be a patch of the format; it ships in the program's next patch.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; sentence 7 has 86 words, more than 25 for a description; sentence 11 has 29 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/decision]
     decision: |
       1. A question takes consequences, a mapping from an option's text,
          exactly as options gives it, to what follows when that option is
@@ -59,6 +61,7 @@ decisions:
          carries it from the start through specarch skill --out, which
          writes the skill with that text into the project's agent
          folder; specarch init writes only the specification.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/why]
     why: |
       The decision a person takes on a question is only as good as what
       they are told about each option; written beside the question, the
@@ -77,37 +80,44 @@ decisions:
       the skill is already the file a project installs for its agents.
     alternatives:
       - option: Options as objects, each with its text and its consequences
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/0/why]
         why: |
           options is a list of strings in every 1.0 file, and every reader
           (gaps, decide, the documents, the problems file, merge) and the
           --json output take it so; a second form would give one key two
           shapes and break the type agents read.
       - option: consequences as a list in the order of options
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/1/why]
         why: |
           Reordering or inserting an option would leave each explanation
           beside the wrong option with nothing to report it; a key that is
           the option's text turns that into a problem at the entry.
       - option: Consequences only in the agent's words, at the time of asking
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/2/why]
         why: |
           Nothing would check them, two agents would tell one person two
           different things, and the owner asked for the explanation to be
           written once beside the question.
       - option: Warn only once a specification writes its first consequences
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/3/why]
         why: |
           The owner asked for the warning on every must and should option;
           an option left unexplained is the gap the rule closes, and a
           silent default would leave every existing question as it was.
       - option: specarch init writes an AGENTS.md with the rule
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/4/why]
         why: |
           init writes the smallest specification and nothing else
           (ADR-210); a file of agent instructions is often written by hand,
           and the skill already carries the rule into the project.
       - option: Meta-model 1.0.1 for the new key
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/5/why]
         why: |
           A patch of the meta-model never changes what is valid, and an
           added key does; every addition since 1.0.0 is an optional key of
           the 1.0 schemas, and a 1.1 for one key stays the owner's call, as
           ADR-251 left it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/consequences]
     consequences: |
       An existing specification whose must or should decision questions
       have options sees one warning per option until consequences are

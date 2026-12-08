@@ -4,6 +4,7 @@ decisions:
     title: A gateway that forwards by a token claim is a design element of its own under gateways, after RFC 9110's gateway, with the token it verifies, the claim it reads, the dependency each value selects, its own refusals and no permission, and its forwards fix the token's audience
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 3 is in the passive voice ("was listed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-141.yaml#/decisions/ADR-141/context]
     context: |
       docs/gateway.md, ask 1. A service in front of an estate's services
       registers routes only for its health and its metrics, and forwards
@@ -15,6 +16,7 @@ decisions:
       the readers set a catch-all aside with a line, so the behaviour the
       service exists for was missing from its specification, and the
       table of services was listed by gaps as a surface not read.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 110 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 7 has 76 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 9 has 59 words, more than 25 for a description; sentence 10 has 57 words, more than 25 for a description; sentence 11 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-141.yaml#/decisions/ADR-141/decision]
     decision: |
       The design gains gateways, a section keyed by a camelCase name,
       each a description; token, the key under tokens of the token the
@@ -68,6 +70,7 @@ decisions:
       6 gains a section per gateway with a sequence diagram of one
       forwarded request, the test plan lists its cases, and generate
       openapi writes nothing for it and prints a line naming it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 58 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; sentence 7 has 63 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 9 has 58 words, more than 25 for a description; sentence 10 has 43 words, more than 25 for a description; sentence 11 has 45 words, more than 25 for a description; sentence 12 has 48 words, more than 25 for a description; sentence 14 has 27 words, more than 25 for a description; sentence 15 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-141.yaml#/decisions/ADR-141/why]
     why: |
       The word is RFC 9110's, section 3.7: a gateway, also a reverse
       proxy, is an intermediary that acts as an origin server for the
@@ -133,6 +136,7 @@ decisions:
       services' teams read, and a remark on it changes one row. The
       element stacks on 0.3's step 4 (tokens) and the diagram keywords'
       items 2 and 4, so its build item follows them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-141.yaml#/decisions/ADR-141/consequences]
     consequences: |
       The design schema, its fragment schema and the Swift embed gain
       gateways; the implementation schema's designRef admits gateways;

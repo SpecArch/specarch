@@ -4,6 +4,7 @@ decisions:
     title: problems.sarif is the agent queue's interface to the open questions, and its property keys are stable
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-156.yaml#/decisions/ADR-156/context]
     context: |
       The design of refinement has a dispatcher read the open questions of
       a specification, put each to the person who decides it, with the
@@ -16,6 +17,7 @@ decisions:
       decide needs. A dispatcher that parses a message, or opens the
       specification to find its folder, is one that reads the text, and
       one that reads a key a later release renames breaks without a word.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-156.yaml#/decisions/ADR-156/decision]
     decision: |
       A question's result carries, under properties, the question as one
       paragraph (question), its priority, kind (questionKind), certainty,
@@ -29,6 +31,7 @@ decisions:
       question is known again between runs. docs/refinement.md writes
       the interface down, with what the agent queue's side reads and
       runs.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-156.yaml#/decisions/ADR-156/consequences]
     consequences: |
       A dispatcher reads the log, takes every result of kind open, puts
       question and options to decidedBy, and runs specarch decide with
@@ -37,6 +40,7 @@ decisions:
       committed problems.sarif gains the new keys.
 
       Shipped in 0.7.2.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-156.yaml#/decisions/ADR-156/why]
     why: |
       SARIF's property bag is the standard's own place for what a tool
       knows beyond the result, so the fields go there rather than into a

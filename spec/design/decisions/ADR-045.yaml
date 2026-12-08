@@ -4,6 +4,7 @@ decisions:
     title: specarch merge joins the readers' trees element by element, asks wherever they disagree, and compares the documents with the code only where the code was read
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-045.yaml#/decisions/ADR-045/context]
     context: |
       ADR-042 has each reader write a tree of its own and a verb of its
       own merge them, by the table of docs/from-sources.md, section 3.2,
@@ -14,6 +15,7 @@ decisions:
       folder, and both declare the same code source. The table compares
       documents with code, while most trees merged are code of different
       surfaces, each holding what the others do not.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 2 is in the passive voice ("are matched by"); put who acts first; sentence 3 has 64 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 7 has 54 words, more than 25 for a description; sentence 9 has 56 words, more than 25 for a description; sentence 10 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-045.yaml#/decisions/ADR-045/decision]
     decision: |
       A tree is checked before it is merged: it tracks origin, validate
       reports no error in it, and it holds no tests, implementation files
@@ -46,6 +48,7 @@ decisions:
       tree's edition up to it; anything else is refused. The trees'
       questions are numbered again in the order the trees are given, and
       each element stays in the file its first tree wrote it in.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-045.yaml#/decisions/ADR-045/consequences]
     consequences: |
       The database and router trees of a repository merge with no
       question of their own, since neither speaks of the other's
@@ -56,6 +59,7 @@ decisions:
       manual merged with the routes alone does not claim every table is
       missing. The order of the trees changes the questions' numbers and
       which file holds an element, never what is merged.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-045.yaml#/decisions/ADR-045/why]
     why: |
       Comparing only where the other side was read, because a reader reads
       one surface, and an element missing from a tree that never looked

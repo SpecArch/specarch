@@ -15,6 +15,7 @@ questions:
     blocks: ['#/workflows/reinstate/trigger']
     decidedBy: system-owner
     names: requestReinstatement
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: The file names the operation and not its method or path, so the workflow's trigger waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Which permission does step confirmFound of workflow reinstate check? It cannot be the permission of the operation that starts the workflow. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
@@ -47,6 +48,6 @@ questions:
     priority: could
     blocks: [workflows]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'workflows/reinstate.bpmn:61', says: 'Not held: BPMNDiagram is not in BPMN''s semantic model (its namespace is http://www.omg.org/spec/BPMN/20100524/DI), such as diagram layout or a tool''s extension; left out.'}

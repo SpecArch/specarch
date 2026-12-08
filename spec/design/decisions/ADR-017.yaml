@@ -10,6 +10,7 @@ decisions:
       The Low IQ Tax principle forbids placeholders, and a missing required
       key is a schema error. The owner asked for a partial mode in which
       incomplete elements are allowed and reported instead of failing.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 2 has 67 words, more than 25 for a description; sentence 3 has 98 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-017.yaml#/decisions/ADR-017/decision]
     decision: |
       A section `questions`, which every stage folder may hold, names what
       is not known: the question, its kind (decision or material), its
@@ -43,6 +44,7 @@ decisions:
       or `implementation/`, whose other entries are folders. Seven rules
       join the Rule enum. The questions are reported on standard error by
       validate only as a count.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-017.yaml#/decisions/ADR-017/why]
     why: |
       A placeholder looks like data; a question says it is not data, and
       says who turns it into data and what waits. Covering only what a

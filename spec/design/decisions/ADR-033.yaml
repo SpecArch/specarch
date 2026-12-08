@@ -4,6 +4,7 @@ decisions:
     title: A view is an entity's row with fields read through its relations and counts added, and is never written
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-033.yaml#/decisions/ADR-033/context]
     context: |
       Every list page shows a row of one entity with names and counts
       joined onto it: a loan with its member's name and its book's title, a
@@ -15,6 +16,7 @@ decisions:
       allow to be written through one. dxlib reads a table's lists, reads by
       identifier, counts and its deleted filter all through the table's list
       view when one is set.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 7 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-033.yaml#/decisions/ADR-033/decision]
     decision: |
       views is a SpecArch keyword, after the SQL view. A view, named like
       an entity, reads from one entity (from) and holds one row per record
@@ -31,6 +33,7 @@ decisions:
       whose whitelists then name the view's fields, and it is refused under
       a request body. A view has no derived tests of its own; the list that
       reads it is the subject.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-033.yaml#/decisions/ADR-033/consequences]
     consequences: |
       A list over a view gives a client the joined names and counts as
       fields it may filter and sort by, and a generator writes the view
@@ -52,6 +55,7 @@ decisions:
       column, and a path may not end in a field that is only written. A
       view of many rows per record, or one joined over a to-many relation,
       cannot be said; it waits for a real specification that needs one.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-033.yaml#/decisions/ADR-033/why]
     why: |
       Paths only through relations that lead to one record keep one row per
       record, which is what a list pages through; a to-many hop would repeat

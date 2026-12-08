@@ -4,6 +4,7 @@ decisions:
     title: The user manual writes a section per command, from the commands the design already holds, info gains program, the name typed before a command's words, and a command gains remedies, what the person does after each status it fails with
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 51 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/context]
     context: |
       ADR-160 wrote the user manual from the flows, menus, pages, roles and
       problem types, and left a command-line tool's commands out of it.
@@ -15,6 +16,7 @@ decisions:
       program's name, so no command can be written as a person types it,
       and what a person does after a command exits with a status other
       than 0, the command's answer to a problem type's remedy.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 96 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/decision]
     decision: |
       info gains program, the name a person types to run the system's
       command-line interface; a command gains remedies, keyed by an exit
@@ -44,6 +46,7 @@ decisions:
       longer than any run of backticks in the path, as CommonMark reads a
       code span. The manual reads commands, so a question blocking
       them makes it a draft and their problems are marked in it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/consequences]
     consequences: |
       An existing specification reads as before: both keys are optional
       and no rule refuses their absence. Every manual gains the Commands
@@ -56,6 +59,7 @@ decisions:
       pages are each one sentence, since SpecArch has none. What is still
       not written: an example of a command line with what it answers, and
       a command's shorter option names.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/why]
     why: |
       program under info rather than on commands or in an implementation
       file, because the name a person types is part of the interface, the

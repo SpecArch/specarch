@@ -4,6 +4,7 @@ decisions:
     title: A client is keyed by its software_id with a kind, its client_id is a deployment value, and its version is checked once at the edge against a declared claim, after RFC 7591
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-106.yaml#/decisions/ADR-106/context]
     context: |
       docs/caller-context.md, the owner's decision 1. A role may hold a
       permission only through one application, and an estate wants to
@@ -14,6 +15,7 @@ decisions:
       and a software_statement, and a hop that refuses an old version
       needs a value to check and a place to check it, since no claim of a
       token names the version.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 1 is in the passive voice ("is keyed by"); put who acts first; sentence 2 has 29 words, more than 25 for a description; sentence 2 is in the passive voice ("is issued by"); put who acts first; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 10 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-106.yaml#/decisions/ADR-106/decision]
     decision: |
       clients is keyed by the software_id of RFC 7591: the name the
       publisher gives the software, the same across its versions, in
@@ -48,6 +50,7 @@ decisions:
       that changes. Derived red case at the edge, for every client with
       softwareVersion: refused with a version outside the admitted range,
       with the security event of ADR-109.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-106.yaml#/decisions/ADR-106/consequences]
     consequences: |
       A client's name in a specification is the one that survives a
       re-registration and an environment, and the per-environment
@@ -57,6 +60,7 @@ decisions:
       registers its applications with a software statement; one that
       does not is told, in the techspec, that the check is for
       compatibility.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 111 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-106.yaml#/decisions/ADR-106/why]
     why: |
       software_id rather than client_id as the key, because RFC 7591
       makes client_id the server's issue per registration, so a design

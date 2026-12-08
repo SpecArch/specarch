@@ -14,6 +14,7 @@ questions:
     priority: should
     blocks: [dependencies]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: A dependency is named by the system it calls, and the URL does not name one.
     cites:
       - {source: code, clause: 'desk/access.go:42', says: Calls GET /relative/path.}
@@ -24,6 +25,7 @@ questions:
     priority: should
     blocks: [dependencies]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: A URL computed at run time is not known by syntax, and a dependency is named by the system it calls.
     cites:
       - {source: code, clause: 'desk/server.go:93', says: Calls NewRequest with a URL that is not a literal.}
@@ -124,6 +126,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/post/requestBody/content/application~1json/schema/properties/notes/items/properties/staffId/format']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
     why: Every integer in a specification has a width, and a 64-bit one is held only within 2^53 or as text; which one the code needs is not in the source.
     cites:
       - {source: code, clause: 'desk/server.go:57', says: 'POST /loans, request body, property notes, property staffId: Go''s int64.'}
@@ -338,7 +341,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans/post/requestBody/content/application~1json/schema/properties/notes/items/properties/text']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'desk/server.go:56', says: 'Not held: POST /loans, request body, property notes, property text: the validate rule excludesall=<> has no keyword of the meta-model the reader writes it as; not written.'}
   # specarch-problem: question: open_question: (could, decision) Not held: desk/server.go:47: POST /loans, request body, property notes: the validate rule dive has no keyword of the meta-model the reader writes it as; not written. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-42 under answers. [Q-42]
@@ -348,7 +351,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans/post/requestBody/content/application~1json/schema/properties/notes']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'desk/server.go:47', says: 'Not held: POST /loans, request body, property notes: the validate rule dive has no keyword of the meta-model the reader writes it as; not written.'}
   # specarch-problem: question: open_question: (could, decision) Not held: desk/server.go:104: Member.FullName has no json tag, so encoding/json writes it as FullName, which is neither camelCase nor snake_case; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-43 under answers. [Q-43]
@@ -358,7 +361,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1members~1{cardNumber}/put/requestBody/content/application~1json/schema/properties']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'desk/server.go:104', says: 'Not held: Member.FullName has no json tag, so encoding/json writes it as FullName, which is neither camelCase nor snake_case; left out.'}
   # specarch-problem: question: open_question: (should, decision, suspected) desk/server.go:93: the result of http.NewRequest(http.MethodGet, os.Getenv("DESK_UPSTREAM")+"/health", nil) is dropped in desk.Server.status, so when the call fails the handler desk.Server.status of GET /status goes on as if it had succeeded. Is the error meant to be ignored? Decided by system-owner. Answer with a decision record that names Q-44 under answers. [Q-44]

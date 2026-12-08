@@ -84,6 +84,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1send/post/callers']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: Checks in sequence admit only the names every one lists; lists that disagree are as often a mistake as a narrowing, so the set the code admits is written and asked, never one list chosen.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:16', says: Calls RequireClients with "reporting" and "mailer".}
@@ -139,6 +140,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1send/post/callers']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
     why: Syntax does not say whether a check takes its names as one argument or as every argument from it on; the reader writes the named argument alone and asks about the rest, so neither a name is dropped nor a reason admitted as a caller.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:16', says: 'Calls RequireClient with "mailer", then "only the mailer sends invoices".'}
@@ -149,6 +151,7 @@ questions:
     priority: must
     blocks: [roles]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
     why: The application is a condition on a grant, written on the role keyed by the permission (ADR-106); the reader writes no role, and the code shows the check, not which grant it narrows.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:10', says: 'Calls RequireApplication, which the implementation file names as an application check.'}
@@ -159,6 +162,7 @@ questions:
     priority: must
     blocks: [tokens]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-18/why]
     why: A token accepted without a fixed audience is refused, since a token minted for one service could be replayed at the next (ADR-109); the reader writes no token, and an audience read from a setting is the deployment's value.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:7', says: 'Calls RequireAudience, which the implementation file names as an audience check.'}
@@ -169,6 +173,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}/delete/via']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
     why: The code names the services and not how each proves itself, which is the deployment's; via names the immediate callers one by one, each with a workload-identity proof, and needs the transaction token it is checked with (ADR-111).
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:10', says: 'Calls RequireCaller with "middleware", which the implementation file names as a caller check.'}
@@ -179,6 +184,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1void/post/via']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-20/why]
     why: Names read at run time are not known by syntax. via names the immediate callers one by one, each a service with a workload-identity proof, with no wildcard, since a hop added later would then be admitted without anyone writing it (ADR-111).
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:12', says: 'Calls RequireCaller, which the implementation file names as a caller check.'}

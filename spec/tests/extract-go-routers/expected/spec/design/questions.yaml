@@ -16,6 +16,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'chirouter/router.go:27', says: Registers a route behind a condition.}
@@ -26,6 +27,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'chirouter/router.go:29', says: Registers GET /assets/*.}
@@ -46,6 +48,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'ginrouter/router.go:14', says: Registers GET /static/*filepath.}
@@ -76,6 +79,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'stdmux/mux.go:12', says: 'Registers GET /files/{path...}.'}
@@ -96,6 +100,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'stdmux/mux.go:20', says: Registers a route in a loop.}
@@ -106,6 +111,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: A prefix computed at run time, or a router passed in from code the reader does not follow, is a guess for syntax; an operation's path is never written from a guess.
     cites:
       - {source: code, clause: 'chirouter/router.go:32', says: Registers GET /ping.}
@@ -116,6 +122,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
     why: A prefix computed at run time, or a router passed in from code the reader does not follow, is a guess for syntax; an operation's path is never written from a guess.
     cites:
       - {source: code, clause: 'unused/routes.go:12', says: Registers GET /orphans.}
@@ -782,7 +789,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'chirouter/router.go:22', says: 'Not held: the route /members/{cardNumber:[0-9]+}/address: the parameter cardNumber matches the pattern [0-9]+, which is not written as its schema, since the router''s pattern syntax is not JSON Schema''s.'}
   # specarch-problem: question: open_question: (could, decision) Not held: gorillarouter/router.go:14: the route /holds/{holdId:[0-9]+}: the parameter holdId matches the pattern [0-9]+, which is not written as its schema, since the router's pattern syntax is not JSON Schema's. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-91 under answers. [Q-91]
@@ -792,7 +799,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:14', says: 'Not held: the route /holds/{holdId:[0-9]+}: the parameter holdId matches the pattern [0-9]+, which is not written as its schema, since the router''s pattern syntax is not JSON Schema''s.'}
   # specarch-problem: question: open_question: (could, decision) Not held: gorillarouter/router.go:18: the route /holds/search matches by Queries as well as by method and path, which the meta-model does not hold; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-92 under answers. [Q-92]
@@ -802,7 +809,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:18', says: 'Not held: the route /holds/search matches by Queries as well as by method and path, which the meta-model does not hold; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: stdmux/mux.go:11: the pattern GET desk.example.com/status matches the host desk.example.com as well as the path, which the meta-model does not hold; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-93 under answers. [Q-93]
@@ -812,7 +819,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'stdmux/mux.go:11', says: 'Not held: the pattern GET desk.example.com/status matches the host desk.example.com as well as the path, which the meta-model does not hold; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: stdmux/mux.go:14: the route HEAD /loans: the method HEAD has no operation in the meta-model, which holds GET, POST, PUT, PATCH and DELETE; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-94 under answers. [Q-94]
@@ -822,7 +829,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'stdmux/mux.go:14', says: 'Not held: the route HEAD /loans: the method HEAD has no operation in the meta-model, which holds GET, POST, PUT, PATCH and DELETE; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: chirouter/router.go:17: the route GET /members/{cardNumber}: its handler showMember serves more than one route; the operation is named getMembersByCardNumber. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-95 under answers. [Q-95]
@@ -832,7 +839,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1members~1{cardNumber}/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'chirouter/router.go:17', says: 'Not held: the route GET /members/{cardNumber}: its handler showMember serves more than one route; the operation is named getMembersByCardNumber.'}
   # specarch-problem: question: open_question: (could, decision) Not held: chirouter/router.go:22: the route PUT /members/{cardNumber}/address: its handler showMember serves more than one route; the operation is named putMembersByCardNumberAddress. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-96 under answers. [Q-96]
@@ -842,7 +849,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1members~1{cardNumber}~1address/put']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'chirouter/router.go:22', says: 'Not held: the route PUT /members/{cardNumber}/address: its handler showMember serves more than one route; the operation is named putMembersByCardNumberAddress.'}
   # specarch-problem: question: open_question: (could, decision) Not held: echorouter/router.go:14: the route POST /fines/{fineId}/waivers: its handler waive serves more than one route; the operation is named postFinesByFineIdWaivers. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-97 under answers. [Q-97]
@@ -852,7 +859,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1fines~1{fineId}~1waivers/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'echorouter/router.go:14', says: 'Not held: the route POST /fines/{fineId}/waivers: its handler waive serves more than one route; the operation is named postFinesByFineIdWaivers.'}
   # specarch-problem: question: open_question: (could, decision) Not held: echorouter/router.go:15: the route PUT /fines/{fineId}: its handler waive serves more than one route; the operation is named putFinesByFineId. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-98 under answers. [Q-98]
@@ -862,7 +869,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1fines~1{fineId}/put']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'echorouter/router.go:15', says: 'Not held: the route PUT /fines/{fineId}: its handler waive serves more than one route; the operation is named putFinesByFineId.'}
   # specarch-problem: question: open_question: (could, decision) Not held: echorouter/router.go:15: the route PATCH /fines/{fineId}: its handler waive serves more than one route; the operation is named patchFinesByFineId. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-99 under answers. [Q-99]
@@ -872,7 +879,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1fines~1{fineId}/patch']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'echorouter/router.go:15', says: 'Not held: the route PATCH /fines/{fineId}: its handler waive serves more than one route; the operation is named patchFinesByFineId.'}
   # specarch-problem: question: open_question: (could, decision) Not held: ginrouter/router.go:11: the route POST /v1/books: its handler addBook serves more than one route; the operation is named postV1Books. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-100 under answers. [Q-100]
@@ -882,7 +889,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1v1~1books/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'ginrouter/router.go:11', says: 'Not held: the route POST /v1/books: its handler addBook serves more than one route; the operation is named postV1Books.'}
   # specarch-problem: question: open_question: (could, decision) Not held: ginrouter/router.go:13: the route PATCH /v1/books/{isbn}: its handler addBook serves more than one route; the operation is named patchV1BooksByIsbn. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-101 under answers. [Q-101]
@@ -892,7 +899,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1v1~1books~1{isbn}/patch']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'ginrouter/router.go:13', says: 'Not held: the route PATCH /v1/books/{isbn}: its handler addBook serves more than one route; the operation is named patchV1BooksByIsbn.'}
   # specarch-problem: question: open_question: (could, decision) Not held: gorillarouter/router.go:15: the route DELETE /api/holds/{holdId}: its handler cancelHold serves more than one route; the operation is named deleteApiHoldsByHoldId. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-102 under answers. [Q-102]
@@ -902,7 +909,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1api~1holds~1{holdId}/delete']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:15', says: 'Not held: the route DELETE /api/holds/{holdId}: its handler cancelHold serves more than one route; the operation is named deleteApiHoldsByHoldId.'}
   # specarch-problem: question: open_question: (could, decision) Not held: gorillarouter/router.go:15: the route POST /api/holds/{holdId}: its handler cancelHold serves more than one route; the operation is named postApiHoldsByHoldId. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-103 under answers. [Q-103]
@@ -912,7 +919,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1api~1holds~1{holdId}/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:15', says: 'Not held: the route POST /api/holds/{holdId}: its handler cancelHold serves more than one route; the operation is named postApiHoldsByHoldId.'}
   # specarch-problem: question: open_question: (should, decision, suspected) stdmux/mux.go:27: the handler stdmux.health of GET / does nothing: its body has no step. Is it a stub, with the operation not built yet? Decided by system-owner. Answer with a decision record that names Q-104 under answers. [Q-104]

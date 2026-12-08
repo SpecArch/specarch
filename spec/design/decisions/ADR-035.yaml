@@ -4,6 +4,7 @@ decisions:
     title: A page names what it shows when empty or failed, from a fixed set of states
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-035.yaml#/decisions/ADR-035/context]
     context: |
       A page that reads or submits something is loading, showing its
       content, empty, or failed, and what it says in each is decided by
@@ -15,6 +16,7 @@ decisions:
       in the catalogue under errors, named by the responses of the
       operations it calls. Statecharts would let each page declare its own
       machine, but a page's states are few and the same on every page.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 3 is in the passive voice ("are drawn by"); put who acts first; sentence 5 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-035.yaml#/decisions/ADR-035/decision]
     decision: |
       A page may declare states: empty for a list, filteredEmpty for a list
       with filters, and failed, keyed by each problem type the page's
@@ -29,6 +31,7 @@ decisions:
       no other problem type is named (state). Each state is a derived case
       of the page. This decision is D2 of docs/ui-design.md and the owner
       confirmed it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 is in the passive voice ("are offered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-035.yaml#/decisions/ADR-035/consequences]
     consequences: |
       An owner reads every message a person can meet, in the techspec,
       before a screen exists, and a new problem type on an operation is

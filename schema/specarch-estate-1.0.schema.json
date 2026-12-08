@@ -25,6 +25,14 @@
         },
         "description": {
           "$ref": "#/$defs/markdown"
+        },
+        "writingStandard": {
+          "description": "SpecArch keyword. The writing standard the text of this estate file follows: its description and the description of each module. ste: Simplified Technical English, checked as in a specification (writing_standard, a warning); none: no check. Left out, ste. A module's specification sets its own in its info.writingStandard; the estate's value is not passed down (ADR-256).",
+          "type": "string",
+          "enum": [
+            "ste",
+            "none"
+          ]
         }
       },
       "required": [

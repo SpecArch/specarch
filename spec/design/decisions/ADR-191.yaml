@@ -4,6 +4,7 @@ decisions:
     title: A state carries entry, exit, an invariant, child states with their initial, history and final; a stored machine's initial state is its field's default; parallel states are several machines of one entity, one field each, a machine within another's states when its life is scoped to them
     status: accepted
     date: "2026-10-26"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-191.yaml#/decisions/ADR-191/context]
     context: |
       A state is a bare enum value: nothing happens on entering or
       leaving it, nothing holds while in it, no state is inside another,
@@ -16,6 +17,7 @@ decisions:
       to the first child in document order, and final. A record of an
       entity holds one value per field, and a field with a default is
       created with it. ADR-035 keeps a page's states a fixed set.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 124 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 6 has 62 words, more than 25 for a description; sentence 8 has 172 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-191.yaml#/decisions/ADR-191/decision]
     decision: |
       A machine's states map, keyed by enum value, gives a state what its
       name does not: description; entry and exit, each a set of variable
@@ -62,6 +64,7 @@ decisions:
       There is no region inside a state, no do activity, no choice,
       junction, fork or join vertex, no deferred event and no submachine
       state.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 4 has 78 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 9 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-191.yaml#/decisions/ADR-191/why]
     why: |
       Entry and exit hold a set and an emits and nothing else because
       those are what a design can say of an action without a stack:
@@ -97,6 +100,7 @@ decisions:
       initial is state_initial at the key and the diagram still draws its
       children; acceptance test: a new sub-state is one child under one
       state, and the paths that pass through it are listed anew.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 78 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-191.yaml#/decisions/ADR-191/consequences]
     consequences: |
       states, final, within and initial are keys of the full form only; a
       short-form entity that needs them becomes a full-form machine, its

@@ -4,6 +4,7 @@ decisions:
     title: The Go reader reads what an endpoint declares where it is registered, and an operation whose body or success is not written is a warning
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/context]
     context: |
       A service on dxlib registers each endpoint with one call that is
       given, besides its method and URI, the list of parameters it takes
@@ -20,6 +21,7 @@ decisions:
       an object that names nothing. Either way an operation could end up
       with an empty body or no success response, and nothing in the
       questions or the validator said so.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 47 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 3 is in the passive voice ("is recognised by"); put who acts first; sentence 4 has 62 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 5 is in the passive voice ("is written by"); put who acts first; sentence 6 has 68 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; sentence 12 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/decision]
     decision: |
       extract go reads the parameter list, the content type and the
       response possibilities the registration call is given. Each is
@@ -66,6 +68,7 @@ decisions:
       responses that are refusals alone, with no 1xx, 2xx or 3xx response
       and no default. A must question that blocks the operation, its body
       or its responses holds the warning, as it holds every other.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 9 has 28 words, more than 25 for a description; sentence 10 has 42 words, more than 25 for a description; sentence 10 is in the passive voice ("is kept by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/why]
     why: |
       The registration is where a dxlib service says what an endpoint
       takes; a handler that reads its parameters through dxlib names none
@@ -105,6 +108,7 @@ decisions:
       missing success are problems at the operation. The acceptance test
       holds: the operation's fields are there to show early, and a remark
       on one changes one field.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/consequences]
     consequences: |
       The dxlib endpoint cases of extract go now write request bodies,
       query parameters and declared responses; their goldens change, and

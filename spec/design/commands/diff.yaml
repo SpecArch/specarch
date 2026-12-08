@@ -2,6 +2,7 @@
 commands:
   diff:
     summary: Compare two versions of a specification and check the release between them
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 56 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; sentence 6 has 44 words, more than 25 for a description; sentence 7 has 45 words, more than 25 for a description; sentence 8 has 48 words, more than 25 for a description; sentence 10 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/diff.yaml#/commands/diff/description]
     description: |
       Validates both specifications first and prints the errors of one
       that has them; a specification with errors is compared as far as it
@@ -46,6 +47,7 @@ commands:
     permission: public
     arguments:
       - name: old
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/diff.yaml#/commands/diff/arguments/0/description]
         description: The folder of the earlier specification, normally the previous release's tag checked out on its own, or the approval record's commit checked out on its own for a second approval.
         required: true
         schema: { type: string }
@@ -68,6 +70,7 @@ commands:
       "1": "Read the checks it prints as failing; write the release record for the new version or settle the change a check names, then run it again."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-25, SA-57, SA-130]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/diff.yaml#/commands/diff/why]
     why: |
       The validator sees one version at a time, so it can check what a
       release record says but not whether the specification changed the

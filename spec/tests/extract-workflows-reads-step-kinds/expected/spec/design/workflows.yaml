@@ -2,12 +2,12 @@ roles:
   clerk:
     origin: stated
     cites:
-      - {source: code, clause: workflows/refund.bpmn, says: 'Line 82: Role clerk is a potential owner of user task step-check.'}
+      - {source: code, clause: workflows/refund.bpmn, says: 'Line 83: Role clerk is a potential owner of user task step-check.'}
   manager:
     origin: stated
     cites:
-      - {source: code, clause: workflows/refund.bpmn, says: 'Line 71: Role manager is a potential owner of user task step-approve.'}
-      - {source: code, clause: workflows/refund.bpmn, says: 'Line 92: Role manager is a potential owner of user task step-recheck.'}
+      - {source: code, clause: workflows/refund.bpmn, says: 'Line 72: Role manager is a potential owner of user task step-approve.'}
+      - {source: code, clause: workflows/refund.bpmn, says: 'Line 93: Role manager is a potential owner of user task step-recheck.'}
 workflows:
   # specarch-problem: warning: test_case_missing: workflow refund has no red scenario for "deadline passes at check"; add under tests refund-deadline-passes-at-check: { workflow: refund, scenario: red, covers: [deadline passes at check], given: "a request waiting at check", when: "P1D passes with the task not done", then: "the request moves on to recheck" } [test_case_missing.35380430@design/workflows.yaml#/workflows/refund]
   # specarch-problem: warning: test_case_missing: workflow refund has no red scenario for "operation fails at close"; add under tests refund-operation-fails-at-close: { workflow: refund, scenario: red, covers: [operation fails at close], given: "a request reaching close", when: "the operation of close fails", then: "the request goes on at due2" } [test_case_missing.35a84e94@design/workflows.yaml#/workflows/refund]
@@ -24,6 +24,7 @@ workflows:
   # specarch-problem: warning: test_case_missing: workflow refund has no red scenario for "task without the permission of recheck"; add under tests refund-task-without-the-permission-of-recheck: { workflow: refund, scenario: red, covers: [task without the permission of recheck], given: "a caller without the permission of recheck", when: "they do the task of a request waiting at recheck", then: "it is refused as not allowed, and the request still waits" } [test_case_missing.e78b0ced@design/workflows.yaml#/workflows/refund]
   # specarch-problem: warning: test_golden_missing: workflow refund has no golden scenario; add one under tests, for example refund-succeeds: { workflow: refund, scenario: golden, given: "any caller", when: "a request is made through its trigger and is approved at approve", then: "it answers 202, then the operation of hold, the operation of pay and the operation of close is called, and the request ends approved" } [test_golden_missing@design/workflows.yaml#/workflows/refund]
   refund:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is routed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/workflows.yaml#/workflows/refund/description]
     description: A refund is routed by its amount, checked by a clerk, paid, and closed once the payment is confirmed.
     steps:
       - name: route
@@ -74,4 +75,4 @@ workflows:
         after: PT1H
     origin: stated
     cites:
-      - {source: code, clause: workflows/refund.bpmn, says: 'Line 31: Process refund defines the workflow, with the tasks step-route, step-approve, step-check, step-recheck, step-hold, step-pay, step-confirmed, step-cool, step-due, step-close and step-due2 in that order.'}
+      - {source: code, clause: workflows/refund.bpmn, says: 'Line 32: Process refund defines the workflow, with the tasks step-route, step-approve, step-check, step-recheck, step-hold, step-pay, step-confirmed, step-cool, step-due, step-close and step-due2 in that order.'}

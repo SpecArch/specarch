@@ -7,6 +7,7 @@ decisions:
     context: |
       SpecArch's own specification is a command-line tool, and the
       meta-model could describe HTTP and events but not a command line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-006.yaml#/decisions/ADR-006/decision]
     decision: |
       `commands` is added to 0.1 as an additive keyword: summary, permission,
       arguments, options, files read and written, standard output and error,

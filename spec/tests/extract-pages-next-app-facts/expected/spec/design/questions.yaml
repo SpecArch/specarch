@@ -17,6 +17,7 @@ questions:
     blocks: ['#/pages/loans/source']
     decidedBy: system-owner
     names: getApiLoans
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: The schema names the operation and not its method or path, so the page's source waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) For the page at /loans/{loanId}, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
@@ -145,6 +146,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1new/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-18/why]
     why: A server action is a function, and the router gives it no route; the path is where the page that calls it is served, which is what a client sees.
   # specarch-problem: question: open_question: (must, decision) Which methods does site/app/api/health/route.ts serve at /api/health, and for each, what does it do, what does it answer and which permission does it check? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-19 under answers. [Q-19]
   Q-19:
@@ -153,6 +155,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
     why: A route file's place gives its path and not its methods; its code exports no handler named after a method, or its handler compares req.method with no literal, so the methods are not known by syntax.
     cites:
       - {source: code, clause: site/app/api/health/route.ts, says: 'The folder api/health holds route.ts, so the router serves /api/health from it.'}
@@ -179,7 +182,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'site/app/api/loans/route.ts:19', says: 'Not held: site/app/api/loans/route.ts serves HEAD /api/loans, a method the meta-model holds no operation for, which holds GET, POST, PUT, PATCH and DELETE; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: site/app/loans/[loanId]/page.tsx:1: generateStaticParams gives loanId the values "l-1" and "l-2", and a page holds no values of its route's parameters. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
@@ -189,6 +192,6 @@ questions:
     priority: could
     blocks: ['#/pages/loans-by-loan-id/route']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'site/app/loans/[loanId]/page.tsx:1', says: 'Not held: generateStaticParams gives loanId the values "l-1" and "l-2", and a page holds no values of its route''s parameters.'}

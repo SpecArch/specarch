@@ -4,6 +4,7 @@ decisions:
     title: A handshake may be served in dxlib's persistent-session types V3 or V4, chosen in the implementation file, and specarch's hooks carry the pre-key envelope's bytes through them
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-163.yaml#/decisions/ADR-163/context]
     context: |
       dxlib has two more envelope types beside the pre-key one (ADR-145):
       an endpoint of type EndPointTypeHTTPEndToEndEncryptionV3 hands its
@@ -18,6 +19,7 @@ decisions:
       wire. extract go asked a must question at every such operation, and
       no generator served either type, so a service built on them could
       not be read back or regenerated.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 5 has 53 words, more than 25 for a description; sentence 6 has 62 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 11 has 29 words, more than 25 for a description; sentence 12 has 61 words, more than 25 for a description; sentence 13 has 88 words, more than 25 for a description; sentence 13 is in the passive voice ("is found by"); put who acts first; sentence 14 has 27 words, more than 25 for a description; sentence 15 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-163.yaml#/decisions/ADR-163/decision]
     decision: |
       The design does not change: a handshake declares its key agreement,
       signature, cipher, establishing operation, lifetime and uses, and an
@@ -71,6 +73,7 @@ decisions:
       that serves it. A module that sets no such hook, or one that does
       not open the datablock, keeps the must question, now saying which
       of the two the reader did not find.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-163.yaml#/decisions/ADR-163/consequences]
     consequences: |
       A service on dxlib's persistent-session types is read into a
       specification and regenerated to a service and a client that call
@@ -80,6 +83,7 @@ decisions:
       or V4 hooks make their own bytes, another cipher or a bootstrap
       through the hook is still read as a question, since the reader can
       say nothing of an envelope it does not recognise.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-163.yaml#/decisions/ADR-163/why]
     why: |
       ADR-145 puts the bytes on the wire in the stack, and the three types
       differ only there: a client of each runs the same exchange, seals

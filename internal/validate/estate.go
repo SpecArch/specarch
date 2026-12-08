@@ -92,6 +92,7 @@ func CheckEstate(e *Estate, specs map[string]*spec.Spec) []Diagnostic {
 	if e.Root != nil {
 		c.root = e.Root
 		c.checkSchema(KindEstate, e.doc.Value)
+		c.checkWritingStandard()
 		if e.Root.Kind == yaml.MappingNode {
 			c.checkModules(e, specs)
 		}

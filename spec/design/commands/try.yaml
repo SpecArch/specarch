@@ -2,6 +2,7 @@
 commands:
   try:
     summary: Evaluate an algorithm, or the mappings of an operation's calls, on their worked examples and print each step
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 8 has 85 words, more than 25 for a description; sentence 10 has 57 words, more than 25 for a description; sentence 11 has 53 words, more than 25 for a description; sentence 12 has 26 words, more than 25 for a description; sentence 13 has 28 words, more than 25 for a description; sentence 15 has 31 words, more than 25 for a description; sentence 16 has 35 words, more than 25 for a description; sentence 17 has 27 words, more than 25 for a description; sentence 18 has 56 words, more than 25 for a description; sentence 20 has 108 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/try.yaml#/commands/try/description]
     description: |
       Validates its input first and prints the errors of an invalid
       specification, then works on what could be read (ADR-065); the
@@ -86,6 +87,7 @@ commands:
     permission: public
     arguments:
       - name: name
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/try.yaml#/commands/try/arguments/0/description]
         description: The name of the algorithm, as the algorithms section has it, such as lateFee, or the operationId of an operation whose calls have mapping examples, such as returnLoan.
         required: true
         schema: { type: string, pattern: "^[a-z][A-Za-z0-9]*$" }
@@ -116,6 +118,7 @@ commands:
       "1": "Read the refusal on standard error or the failing evaluation's lines, and correct the formula, the example or the command line, or run specarch validate and settle the errors."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-100, SA-104, SA-106]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/try.yaml#/commands/try/why]
     why: |
       A person judges a rule by its result on a case they recognise, and
       validate says only when an example does not hold; printing the

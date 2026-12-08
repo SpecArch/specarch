@@ -8,7 +8,9 @@ Version 0.1.0 of the specification: 7 requirements, 3 entities, 1 schema, 5 HTTP
 
 **Draft:** 8 open questions concern this document (Q-1, Q-2, Q-3, Q-8, Q-4, Q-6, Q-7, Q-5); see the open questions document, or run specarch gaps.
 
-**Problems:** 7 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 11 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/design.yaml#/questions/Q-8/why]
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/requirements.yaml#/stakeholders]
 
@@ -45,6 +47,8 @@ not a real library's system.
 **Note on catalogue-team:** From Lending desk manual, 2025, clause 3.4: The catalogue team keeps the book records: it adds each copy with its barcode and title, and changes them. <../sources/manual.md>
 
 **Origin on desk-manager:** inferred.
+
+**Problem on desk-manager:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements.yaml#/stakeholders/desk-manager/why]
 
 **Insight on desk-manager:** Neither source names who decides; someone must settle where the manual and the code disagree, and the desk's own head is the nearest role to it.
 
@@ -489,6 +493,10 @@ and the desk's audience are one value, which the estate's run
 checks.
 
 **Origin:** stated in The library estate's gateway specification, clause gateways.api.
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/design.yaml#/decisions/ADR-001/context]
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/design.yaml#/decisions/ADR-001/decision]
 
 **Note:** From The library estate's gateway specification, 0.1.0, clause gateways.api: Forwards a request whose token's aud is https://loans.library.example to the lending desk. <../../estate/gateway/specarch.yaml>
 

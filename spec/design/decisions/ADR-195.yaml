@@ -4,6 +4,7 @@ decisions:
     title: specarch try prints each operation and call of a formula as it is computed, written in the subset's own form with the value as a worked example writes it; --file takes the place of the specification's algorithm key by key, and --inputs is written as an example's inputs are
     status: proposed
     date: "2026-10-27"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 57 words, more than 25 for a description; sentence 3 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/context]
     context: |
       validate evaluates each worked example of an algorithm and reports
       only an example that does not hold, with the value the formula gave.
@@ -19,6 +20,7 @@ decisions:
       there, only an ID and a position. The parser of the Go build is
       cel-go's, which gives a start position and no end, and the Swift
       build's parser is its own.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 110 words, more than 25 for a description; sentence 6 has 45 words, more than 25 for a description; sentence 7 is in the passive voice ("are printed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/decision]
     decision: |
       specarch try evaluates one algorithm with the validator's
       evaluator, on each worked example, on one by --example, or once on
@@ -46,6 +48,7 @@ decisions:
       specification is validated with it in place, its problems lines at
       the file. The text lines are printed by both builds; --json, in
       the Go build as for every command, adds the evaluations as data.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 9 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/why]
     why: |
       The steps in evaluation order because that is the order a person
       checks a computation by hand, each line using only what the lines
@@ -80,6 +83,7 @@ decisions:
       change an input's type or add an example. Validating with the
       proposal in place keeps one checker, so a proposal is held to the
       rules a written formula is.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 2 is in the passive voice ("are tried by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/consequences]
     consequences: |
       The evaluator of both builds takes an optional recorder and the
       type checker an optional table of each node's type; validate is

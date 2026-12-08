@@ -4,6 +4,7 @@ decisions:
     title: A request that finishes after people approve it is a workflow, its own object named workflows, with a sequential subset of BPMN 2.0 and a four-eyes rule on every approval
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-054.yaml#/decisions/ADR-054/context]
     context: |
       Administrative changes in a real system ran as approval workflows in
       an external engine: an approval assigned to a role, a deadline, then
@@ -12,6 +13,7 @@ decisions:
       flows already names a person's navigation across pages (ADR-034). A
       requirement such as "the approver of an access change is not the
       person who asked for it" could not be checked against anything.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-054.yaml#/decisions/ADR-054/decision]
     decision: |
       workflows holds named workflows, each with a trigger operation that
       answers 202, a subject entity that holds the request while it waits,
@@ -32,6 +34,7 @@ decisions:
       specification, and the workflows reader of specarch extract has an
       object to write. Parallel approvals, a number out of a pool and loops
       are written with a question until a real workflow asks for them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 72 words, more than 25 for a description; sentence 5 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-054.yaml#/decisions/ADR-054/why]
     why: |
       A name of its own, because renaming the built flows would break every
       file that uses them, and one word for two things is the ambiguity the

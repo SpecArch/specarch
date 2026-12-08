@@ -15,6 +15,7 @@ entities:
       renewed: {title: Renewed, type: boolean, description: Whether the loan was renewed.}
     required: [loanId, member, status, dueDate]
     origin: stated
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 100 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/entities/Loans/why]
     why: 'The fields are the rules of the instructions at A1:F7 of rules.csv; what they do not give is inferred from the values of loans.tsv: loanId integer as the instructions say, 4 values, no blank, all distinct, column A; member text as the instructions say, 4 values, no blank, all distinct, column B; copies integer as the instructions say, 3 values, 1 blank, column C; status text as the instructions say, 4 values, no blank, column D; dueDate date as the instructions say, 0 values, no blank, no column; renewed boolean as the instructions say, 0 values, no blank, no column.'
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
@@ -38,6 +39,7 @@ questions:
     priority: must
     blocks: ['#/entities/Loans/properties/dueDate']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/questions/Q-2/why]
     why: A column the template or the instructions name and the file lacks is either a missing column or a rule to take out, and the reader does not choose.
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
@@ -48,6 +50,7 @@ questions:
     priority: must
     blocks: ['#/entities/Loans/properties/renewed/enum']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/questions/Q-3/why]
     why: An allowed value is written as a value of the field's type, and one that does not read as it is either a wrong value or a wrong type, which the reader does not choose.
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
@@ -58,6 +61,7 @@ questions:
     priority: must
     blocks: ['#/entities/Loans/properties/renewed']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/questions/Q-4/why]
     why: A column the template or the instructions name and the file lacks is either a missing column or a rule to take out, and the reader does not choose.
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
@@ -78,6 +82,6 @@ questions:
     priority: could
     blocks: ['#/entities/Loans']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: rules, clause: 'D1:D7', says: 'Not held: the column D of the table of fields at A1:F7 of rules.csv is headed "Owner", which is none of Field, Type, Required, Sensitivity, Description and Values; it is not read.'}

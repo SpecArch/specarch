@@ -4,6 +4,7 @@ decisions:
     title: specarch extract tests reads Gherkin feature files and test sheets, complete or not, into tests inferred from them, with a must question for each test's subject and for each given, step or expected result the script leaves out; merge keeps such tests and the questions that block only them
     status: proposed
     date: "2026-11-04"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/context]
     context: |
       Teams that deliver to a customer already have test cases, written
       as Gherkin scenarios or as rows of a test sheet with a precondition,
@@ -17,6 +18,7 @@ decisions:
       design test has. merge took only the drafts derive writes from a
       reader's tree, since every reader before this one read design, not
       tests (ADR-055).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/decision]
     decision: |
       extract tests reads one or more feature files and CSV, TSV or Excel
       test sheets of one repository at a commit. Each Scenario or Example
@@ -41,6 +43,7 @@ decisions:
       tree has its name, and keeps a question that blocks only such tests
       with its pointers renamed. The test package holds a test back while
       those questions are open (ADR-233).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/consequences]
     consequences: |
       An incomplete test script becomes tests a person completes one
       question at a time, with specarch decide, and each joins the test
@@ -52,6 +55,7 @@ decisions:
       question about it is answered. Steps written in a step-definition
       language of a project's own (Cucumber expressions bound to code) are
       read as their text, not run.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 7 has 53 words, more than 25 for a description; sentence 7 is in the passive voice ("is read by"); put who acts first; sentence 8 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/why]
     why: |
       The subject question blocks the whole test rather than its
       operation key, because a test names its subject by one of eleven

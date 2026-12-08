@@ -4,7 +4,7 @@
 
 Version 1.0.0 of the specification: 1 requirement, 2 entities, 2 HTTP operations, 1 workflow and 1 test. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
-**Problems:** 14 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 15 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: meta_model_version: the specification is written against meta-model 0.1, an earlier version read beside 1.0.0 with this warning, and its missing tests are warnings; run specarch derive to write the tests 0.2 and later ask for, then run specarch upgrade --dry-run on the specification to see what moving it to 1.0.0 changes, and specarch upgrade to move it [meta_model_version@specarch.yaml#/specarch]
 
@@ -143,6 +143,8 @@ A waiver is approved by the desk lead, or by the manager once a day has passed, 
 **Problem:** warning: test_case_missing: workflow waiver has no red scenario for "refused at manager"; add under tests waiver-refused-at-manager: { workflow: waiver, scenario: red, covers: [refused at manager], given: "a request waiting at manager", when: "a caller with waivers.decide refuses it", then: "the request ends refused and grantWaiver is not called" } [test_case_missing.e4ac65f4@specarch.yaml#/workflows/waiver]
 
 **Problem:** warning: test_golden_missing: workflow waiver has no golden scenario; add one under tests, for example waiver-succeeds: { workflow: waiver, scenario: golden, given: "a caller with waivers.ask", when: "a request is made through askWaiver and is approved at lead and manager", then: "it answers 202, then grantWaiver is called, and the request ends approved" } [test_golden_missing@specarch.yaml#/workflows/waiver]
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is approved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/workflows/waiver/description]
 
 Starts when askWaiver accepts a request and answers 202; the request waits as a Waiver. It is approved at lead (waivers.approve, within P1D) and manager (waivers.decide, within P3D), in that order, and a refusal ends it. The person who made the request never approves it.
 

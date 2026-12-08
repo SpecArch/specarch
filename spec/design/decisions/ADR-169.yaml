@@ -4,6 +4,7 @@ decisions:
     title: extract swift, javascript and dart read the client, signature, application, caller and audience checks and the event writers the implementation file names, where each finds its permission checks, and write and ask about them in the words extract go uses
     status: accepted
     date: "2026-10-21"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/context]
     context: |
       Roadmap 5, caller context. ADR-154 and ADR-159 named the gates
       that read no permission under the http binding, clientChecks with
@@ -13,6 +14,7 @@ decisions:
       the same estate written in another language read its client,
       caller and audience checks as nothing and its operations as open
       to any caller.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 118 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/decision]
     decision: |
       The swift, javascript and dart readers read the six lists as extract
       go does and find a gate where each finds a permission check, matched
@@ -43,6 +45,7 @@ decisions:
       literals. The cases extract-swift-caller-checks,
       extract-javascript-caller-checks and extract-dart-caller-checks hold
       the readings.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/why]
     why: |
       One meaning per key: a check named under clientChecks admits only
       clients whatever the language it is written in, so each reader

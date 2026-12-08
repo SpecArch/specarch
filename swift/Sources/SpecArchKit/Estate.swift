@@ -56,6 +56,7 @@ func checkEstate(_ e: Estate, _ specs: [String: Spec]) -> [Diagnostic] {
     if let root = e.doc.root {
         c.root = root
         c.checkSchema(.estate, e.doc.value)
+        c.checkWritingStandard()
         if root.kind == .mapping {
             c.checkModules(e, specs)
         }

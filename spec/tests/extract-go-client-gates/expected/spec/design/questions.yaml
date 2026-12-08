@@ -94,6 +94,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1reconciliation~1loans/get/callers']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: Syntax shows that a check admits clients and not which ones, which a key or a token read at run time says. callers names who may call one by one, people and each client, with no word for every client, since a client added later would then be admitted without anyone writing it (ADR-110).
     cites:
       - {source: code, clause: 'desk/server.go:26', says: 'Calls Server.RequireClient, which the implementation file names as a client check.'}
@@ -130,7 +131,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'desk/server.go:25', says: 'Not held: the route GET /loans: its handler s.listLoans serves more than one route; the operation is named getLoans.'}
   # specarch-problem: question: open_question: (could, decision) Not held: desk/server.go:26: the route GET /reconciliation/loans: its handler s.listLoans serves more than one route; the operation is named getReconciliationLoans. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -140,7 +141,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1reconciliation~1loans/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'desk/server.go:26', says: 'Not held: the route GET /reconciliation/loans: its handler s.listLoans serves more than one route; the operation is named getReconciliationLoans.'}
   # specarch-problem: question: open_question: (should, decision, suspected) desk/server.go:81: the result of w.Write([]byte(signed)) is dropped in desk.Server.signIn, so when the call fails the handler desk.Server.signIn of POST /sessions goes on as if it had succeeded. Is the error meant to be ignored? Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
@@ -183,6 +184,7 @@ questions:
     priority: must
     blocks: [tokens]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-20/why]
     why: 'A token is design: its format, lifetime, signature algorithm, claims and checks are declared under tokens (ADR-097), and a call that mints one shows the claims it sets and none of the rest.'
     cites:
       - {source: code, clause: 'desk/server.go:75', says: 'Mints a token with the claims exp, role and sub.'}

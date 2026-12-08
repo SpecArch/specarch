@@ -4,6 +4,7 @@ decisions:
     title: specarch document brd writes the business requirements document in Markdown, and specarch document pdf writes four PDF books - brd, requirements, technical and qa - rendered by SpecArch's own PDF writer from the Markdown the document targets write, with front matter from the specification and its records, a table of contents, bookmarks, linked ids, the marks of every problem and gap with one list of them, tagged structure on A4 and the same bytes for the same input
     status: accepted
     date: "2026-11-22"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 3 is in the passive voice ("be read by"); put who acts first; sentence 5 has 54 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/context]
     context: |
       The owner asks for the formal documents of a project as PDF, built
       from the specification so they never drift from it: a business
@@ -26,6 +27,7 @@ decisions:
       are under the GPL or the AGPL, or need a commercial key. A document
       that is checked with --check and approved has to be the same bytes
       on every run, so nothing in it may come from the clock.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 86 words, more than 25 for a description; sentence 5 has 58 words, more than 25 for a description; sentence 6 has 67 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 9 has 43 words, more than 25 for a description; sentence 9 is in the passive voice ("is written by"); put who acts first; sentence 11 has 38 words, more than 25 for a description; sentence 12 has 26 words, more than 25 for a description; sentence 13 has 47 words, more than 25 for a description; sentence 14 has 34 words, more than 25 for a description; sentence 15 has 41 words, more than 25 for a description; sentence 16 has 55 words, more than 25 for a description; sentence 18 has 52 words, more than 25 for a description; sentence 19 has 34 words, more than 25 for a description; sentence 21 has 29 words, more than 25 for a description; sentence 22 has 32 words, more than 25 for a description; sentence 23 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/decision]
     decision: |
       1. The command stays specarch document: brd and pdf are two more
          values of DocumentTarget, written into the folder the target owns
@@ -112,6 +114,7 @@ decisions:
          whose output is the same for one Go release; a Go release that
          changes it changes the bytes once, which --check reports.
       10. One layout, the one above: no theme or template option.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 9 has 49 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/why]
     why: |
       A book is the same text as the Markdown documents in another form,
       so writing it from that Markdown keeps one place where each
@@ -147,33 +150,39 @@ decisions:
       the books are filed.
     alternatives:
       - option: A doc command of its own, specarch doc brd|requirements|technical|qa --out <file.pdf> and doc all --out <dir>
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/0/why]
         why: |
           It reads well, but it is a second way to write a document beside
           specarch document, with its own options for the output, the
           audience, the language and --check, and approve would not see
           its files.
       - option: Render the PDF from the specification directly, with a layout of its own per book
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/1/why]
         why: |
           It repeats what the Markdown documents decide (the order, the
           marks, the gaps, the translations) and drifts from them at the
           next change of a document.
       - option: gofpdf, its forks or gopdf
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/2/why]
         why: |
           MIT licensed and mature, but none writes a structure tree, so the
           books would not be tagged, which the request asks for; adding the
           structure tree from outside means writing most of what SpecArch's
           writer does anyway.
       - option: unipdf or seehuhn.de/go/pdf
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/3/why]
         why: |
           They write tagged PDF, but unipdf is AGPL or needs a commercial
           key, and seehuhn's library is GPL; the umbrella's rules allow
           neither without the owner's word, and a permissive path exists.
       - option: HTML to PDF through a browser or wkhtmltopdf
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/4/why]
         why: |
           It needs a browser or a native tool on the machine and gives
           different bytes per version of it, so --check could not compare
           the books.
       - option: The date of the run
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/5/why]
         why: |
           Every run would write different bytes, so --check and approve
           could never pass, and the date would say when the file was made,
@@ -183,6 +192,7 @@ decisions:
           Mermaid's layout lives in its JavaScript renderer; a second
           renderer in Go would draw differently from every other reader of
           the techspec. The source is the diagram's text and stays legible.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/consequences]
     consequences: |
       brd joins the documents an approval is of and the outputs table of
       the open questions document; pdf joins them too, so a must question

@@ -4,6 +4,7 @@ decisions:
     title: merge keeps a schema or a view named like an entity beside it and asks whether they are one element, and the validator holds the one-namespace error while that question is open
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-132.yaml#/decisions/ADR-132/context]
     context: |
       A service's OpenAPI document declares a component schema that no
       operation creates and no path with a parameter answers, so extract
@@ -21,6 +22,7 @@ decisions:
       from a service template that documents a schema which happens to
       share a name with one of the module's tables; whether the shape is
       the record is exactly what the merge cannot tell.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 119 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-132.yaml#/decisions/ADR-132/decision]
     decision: |
       A name one tree gives to a schema and another to an entity or a
       view, or one to a view and another to an entity, is kept in both
@@ -37,6 +39,7 @@ decisions:
       namespace when a must question blocks the schema or the view it is
       reported at; this extends the list of ADR-017, and a should
       question covers nothing, as before.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; sentence 8 has 67 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; sentence 10 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-132.yaml#/decisions/ADR-132/why]
     why: |
       Neither entry is left out, because what refers to the schema, a
       list that carries it or a response, would then point at nothing,
@@ -72,6 +75,7 @@ decisions:
       question beside them, and the owner's answer is one decision, after
       which the schema is removed or renamed, or made the entity, at the
       one entry the question names.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-132.yaml#/decisions/ADR-132/consequences]
     consequences: |
       merge-schema-named-as-entity covers the merge, and
       validate-question-covers-namespace both builds of the validator. A

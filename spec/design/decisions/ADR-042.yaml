@@ -4,6 +4,7 @@ decisions:
     title: extract is built one reader at a time, each writing a partial specification at a named commit, and the readers' trees are merged into one
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/context]
     context: |
       The first real project to need specarch extract has arrived: a
       production service with an HTTP router, a Postgres database under
@@ -11,6 +12,7 @@ decisions:
       of drifted design documents. docs/extraction.md asks for a reader
       per surface; docs/from-sources.md is the procedure the readers
       replace. The project asked for seven readers and a merge.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; sentence 7 is in the passive voice ("is recorded by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/decision]
     decision: |
       extract is built in the steps of docs/extraction.md, Building
       extract. Each reader reads one surface into a partial specification
@@ -37,6 +39,7 @@ decisions:
       merge is written once for all of them. A reader whose output the
       meta-model cannot hold yet, such as workflow definitions, waits for
       the meta-model rather than writing prose.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/why]
     why: |
       One tree per reader keeps each reader small and testable on its own
       sources, and keeps the comparison between sources in one place, the

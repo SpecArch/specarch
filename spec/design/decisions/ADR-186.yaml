@@ -4,6 +4,7 @@ decisions:
     title: Meta-model 1.0.0 is the first stable version of every SpecArch format, read beside every earlier version, with two keys renamed and deprecated, the schema's conditionals made to require the key they read, and specarch upgrade to move a file
     status: accepted
     date: "2026-10-25"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 102 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/context]
     context: |
       docs/meta-model-1.0.0.md planned the first stable meta-model and left
       five questions to the owner. ADR-055 and ADR-094 read 0.1 and 0.2
@@ -19,6 +20,7 @@ decisions:
       version stays read, none dropped; a missing reason stays a warning;
       both renames, the old keys deprecated and still read; the verb is
       upgrade.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 9 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/decision]
     decision: |
       A specification's root file says specarch: "1.0.0", in three parts;
       the validator reads a version by its major and minor, so any 1.0
@@ -47,6 +49,7 @@ decisions:
       0.1 is read with no warning; the document specarch model prints
       says specarchModel 1.0.0; and a version line of theirs the program
       does not read is an error at the line, the file read as 1.0.0.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/why]
     why: |
       A file's version line is its promise of which rules it is written
       against (ADR-055), so the program keeps every promise it made and

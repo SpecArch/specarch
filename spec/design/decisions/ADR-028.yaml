@@ -4,11 +4,13 @@ decisions:
     title: An idiom's statement says what checks it today, or that it is guidance
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/context]
     context: |
       The first set of idioms, written from dxlib, holds statements of three
       kinds: some a rule of the validator or a derived case already checks,
       some only a generator that does not exist yet can check, and some no
       tool can check from the design.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/decision]
     decision: |
       A statement is marked schema only when a validator rule checks it
       (sensitivity_exposed, secret_value, problem, idiom_contract), test
@@ -26,6 +28,7 @@ decisions:
       Dart renderings come with the first project on each stack.
       type-rendering moves to 1.1.0 for its Go money rendering, so an
       override copied from 1.0.0 is warned about.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/why]
     why: |
       A statement marked checked that nothing checks is the "written but not
       enforced" state the README refuses; marking it for what it is keeps

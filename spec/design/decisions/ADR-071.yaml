@@ -4,6 +4,7 @@ decisions:
     title: Child rows are sent in the body's array of the relation's name, loaded rows are read from a view's rows and never sent, and a view's operation actions share the list's confirmation
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-071.yaml#/decisions/ADR-071/context]
     context: |
       Step 5 of docs/ui-nextjs-carbon.md writes child rows, a confirmation
       that requires a reason, a request that waits for approval and an
@@ -14,6 +15,7 @@ decisions:
       row actions in step 3; a view refused actions that run an operation.
       A workflow's trigger answers 202, and its end is announced on a
       channel the browser has no transport for.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-071.yaml#/decisions/ADR-071/decision]
     decision: |
       A form's child rows are sent as the array property of its request
       body named for the relation, each row with the fields the array's
@@ -35,6 +37,7 @@ decisions:
       the page's pending state, and an inbox is drawn as a list, its row
       actions the approver's operations. The ui-components idiom is 1.4.0:
       form-page names rows, view-page names operations.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-071.yaml#/decisions/ADR-071/consequences]
     consequences: |
       The library lending example lends copies as rows under a member's
       loans, deactivates a member from the view with a reason, asks for a
@@ -44,6 +47,7 @@ decisions:
       left to the stack. The page that asked for an approval does not
       follow it to its end, since the end is a channel message no browser
       reads; the pending message says who answers and when.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-071.yaml#/decisions/ADR-071/why]
     why: |
       The array named for the relation is the one place the request can
       say rows without a mapping keyword, and the validator already ties

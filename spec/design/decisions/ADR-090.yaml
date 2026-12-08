@@ -4,6 +4,7 @@ decisions:
     title: extract pages reads the Next.js files' code through the JavaScript reader's code-facts dump, given with --facts, so the router's folders stay the routes and the code answers what the folders cannot
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-090.yaml#/decisions/ADR-090/context]
     context: |
       Step 19 of docs/extraction.md reads the content of the Next.js
       files the pages reader (ADR-084) reads by their place: a route
@@ -21,6 +22,7 @@ decisions:
       paths section. Next.js gives a server action no route of its own:
       it posts the action to the page that shows the form, naming the
       action in a header.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 102 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-090.yaml#/decisions/ADR-090/decision]
     decision: |
       extract pages takes --facts, a dump of a committed folder that
       holds the router's folder, and with it --implementation. The
@@ -35,6 +37,7 @@ decisions:
       the compiler reads it with its consts resolved. Without --facts the
       reader is what it was. The dump's reader and the pages reader ask
       their questions in one list under one numbering.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 1 is in the passive voice ("is answered by"); put who acts first; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 has 52 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-090.yaml#/decisions/ADR-090/why]
     why: |
       One tree keeps each question where its answer is: the route file's
       question on its methods is answered by the same reader that asked
@@ -62,6 +65,7 @@ decisions:
 
       The dump is read fast, with no build, so the operations, checks and
       bodies show early, and every guess is a question at its line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is read by"); put who acts first; sentence 3 is in the passive voice ("are read by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-090.yaml#/decisions/ADR-090/consequences]
     consequences: |
       A Next.js site is read by extract pages by its folders alone, as
       before, or with its dump for the content. Nuxt's

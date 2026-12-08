@@ -231,6 +231,7 @@ questions:
     consequences:
       "Through the catalogue service, with a time limit to name": "The desk reads each book through the catalogue service's operations, with a time limit per call still to name; the books table in the desk's database goes, and a lending waits on the catalogue answering, so its failure needs an answer at the desk."
       "From the books table, as today": "The desk keeps reading its own books table and nothing changes in the service; the catalogue team stays the keeper on paper only, and the desk's copy can drift from the catalogue's records."
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/design.yaml#/questions/Q-8/why]
     why: The manual names the catalogue team as the keeper of the book records and says nothing of how the desk reads them; the code reads a books table in the desk's own database.
     cites:
       - { source: desk-manual, clause: "3.4", says: "The catalogue team keeps the book records; the desk reads them and never edits them." }
@@ -241,12 +242,14 @@ decisions:
     title: The desk accepts an access token whose audience names it, the one the estate's gateway forwards to it
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/design.yaml#/decisions/ADR-001/context]
     context: |
       The estate in examples/estate puts a gateway in front of the desk
       and the catalogue service, which forwards a request to the desk when
       the access token's audience is https://loans.library.example. The
       desk's code reads the caller's role from the Desk-Role header its
       terminal sends and verifies no token.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/design.yaml#/decisions/ADR-001/decision]
     decision: |
       The desk accepts deskAccess, a JWT signed with RS256 by the
       identity provider, whose aud is https://loans.library.example, on

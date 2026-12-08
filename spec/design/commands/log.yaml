@@ -2,6 +2,7 @@
 commands:
   log:
     summary: Record one communication with a stakeholder, from what the analyst reports in chat, as a record beside the specification
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 76 words, more than 25 for a description; sentence 3 has 72 words, more than 25 for a description; sentence 4 has 87 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/description]
     description: |
       Validates its input first and prints the errors of an invalid
       specification, then works on what could be read (ADR-065). Writes
@@ -55,6 +56,7 @@ commands:
         description: Who it was said to, by role.
         schema: { type: string, pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }
       at:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/options/at/description]
         description: When it was said, an instant with its offset as RFC 3339 writes it, such as 2026-10-31T10:15:00+07:00; the date and the offset are asked for when the analyst gave a time alone.
         schema: { type: string, format: date-time }
       channel:
@@ -123,6 +125,7 @@ commands:
       "1": "Read the lines on standard output: ask the analyst each question they put, and run the command again with the option each names; a refusal on standard error names the value to correct."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-118]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/why]
     why: |
       What a stakeholder said is the source of most of a specification,
       and it reaches the analyst in a chat, a call or a meeting that
@@ -138,6 +141,7 @@ commands:
         says: "Each requirement is traceable to its source: the stakeholder need or the document it comes from."
   log test-run:
     summary: Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification, each result mapped to its test
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 123 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 70 words, more than 25 for a description; sentence 6 has 94 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 49 words, more than 25 for a description; sentence 9 has 118 words, more than 25 for a description; sentence 12 has 115 words, more than 25 for a description; sentence 13 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log test-run/description]
     description: |
       Validates its input first and prints the errors of an invalid
       specification, then works on what could be read (ADR-065). Reads
@@ -273,6 +277,7 @@ commands:
       "1": "Read the lines on standard output and the reason on standard error: give each missing option, move the results file under records/, or correct the value named, and run it again."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-125, SA-128]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log test-run/why]
     why: |
       A results file is written by a CI job and thrown away, and with it
       the answer to which requirement was shown met on which build. Kept

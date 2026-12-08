@@ -4,11 +4,13 @@ decisions:
     title: The next migration is an expand file, and a contract file only when allowed
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-030.yaml#/decisions/ADR-030/context]
     context: |
       Once a migration has run on a database it is history, and the schema
       keeps changing. The generator has to write each change as new files,
       keep what can lose data apart from what cannot, and know where its
       own judgement ends.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-030.yaml#/decisions/ADR-030/decision]
     decision: |
       specarch-gen-sql compares the snapshot of the last migration with the
       schema now. A new table, a new nullable column or one with a default,
@@ -28,6 +30,7 @@ decisions:
       for the one run that writes a contract file, then taken out, so the
       next change cannot drop data unasked. A rename reads as a drop and an
       add, so it is written as two releases, as docs/generators.md says.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-030.yaml#/decisions/ADR-030/why]
     why: |
       Splitting the files by whether they can lose data is the expand and
       contract pattern: the expand file can run while the old code still

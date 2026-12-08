@@ -4,6 +4,7 @@ decisions:
     title: An element another stakeholder owns is marked on its mapping with ownedBy; generators leave it out and everything that checks still reads it
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-046.yaml#/decisions/ADR-046/context]
     context: |
       A specification extracted from a running system describes all of it,
       and some of it is built by others: a table another team keeps in the
@@ -12,6 +13,7 @@ decisions:
       its own elements refer to it and its sources cite it, but must not
       generate it. One implementation file often maps elements of both
       kinds, so a mark per file or per stage is too coarse.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 84 words, more than 25 for a description; sentence 5 has 58 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-046.yaml#/decisions/ADR-046/decision]
     decision: |
       A mapping of the implementation file takes the optional key ownedBy,
       naming a stakeholder of the specification. The element at the
@@ -36,6 +38,7 @@ decisions:
       last described. Validate, diff, gaps and the generation gate do not
       look at the mark; the technical specification shows it beside the
       mapping, so a reader sees who owns the element.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-046.yaml#/decisions/ADR-046/consequences]
     consequences: |
       An OpenAPI document of a project that refers to an owned entity has a
       reference that resolves only once the owner's schema is joined to it;
@@ -46,6 +49,7 @@ decisions:
       not who owns what in them. A plug-in outside SpecArch reads the mark
       from the implementation file's content in its request and follows the
       same rule.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-046.yaml#/decisions/ADR-046/why]
     why: |
       The mapping, because ownership is a fact about how one project builds
       the design, not about the design: two projects implementing the same

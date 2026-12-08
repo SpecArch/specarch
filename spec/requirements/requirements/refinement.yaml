@@ -1,18 +1,22 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-requirements-1.0.schema.json
 requirements:
   SA-17:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-17/statement]
     statement: A specification shall be able to say what it does not yet know as an open question that names what is asked, who decides, what it blocks and how urgent it is; and the validator shall accept a required key missing exactly where a must question says it is unknown, and nowhere else.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-17/acceptance/0]
       - An entity written as an empty mapping and blocked by a must question validates with no error, and its missing keys are listed under the question by specarch gaps.
       - The same entity without the question is reported with the missing keys.
       - A question whose blocks names nothing in the specification, whose decider is not a stakeholder, or which sits in another stage's folder, is reported.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-17/acceptance/3]
       - A question may block a key inside an element's x- block or a root x- block, the block and the keys on the way present and at most the last one missing; a pointer into a root x- block the file lacks, or below a key the block lacks, is reported, and the question is about no stage.
       - An accepted decision that answers a question still present is reported.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-17/why]
     why: A placeholder looks like data and every tool downstream treats it as data; a question says in the specification itself that something is not known, so nothing can be built on it unseen.
     cites:
       - source: iso-29148
@@ -22,18 +26,23 @@ requirements:
         clause: "4.3.3"
         says: "A to-be-determined item is accompanied by why it is open, what must be done to close it, who is responsible and by when."
   SA-18:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-18/statement]
     statement: Every element of a specification may say how it is known, stated, inferred or decided, and the validator shall check that a stated element cites a source, an inferred one says why, and a decided one names an accepted decision.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-18/acceptance/0]
       - An element with origin stated and no citation, one with origin inferred and no why, and one with origin decided naming no decision or a proposed one, are each reported.
       - When the root file says the specification tracks origin, every element of a section without one is reported as a warning.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-18/acceptance/2]
       - A section that is one element (problem, caller, tenant, securityEvents, session, signIn, release, rollback, handover, signoff, backup and restore) without an origin is reported once, at the section, and nothing inside it is; theme and accessibility, whose schema has no origin, are not reported. The counts gaps prints and the comparison count the same sections as one element, and leave out theme and accessibility.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-18/acceptance/3]
       - A menu, and an entry inside it, may carry why, cites, origin and decidedIn, which the techspec writes after the menu; a menu with an origin is not reported, and neither is one in a file on an earlier meta-model, whose menu cannot carry it.
     verification: test
     needs: [NEED-8]
   SA-19:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-19/statement]
     statement: specarch gaps shall list the open questions by stage with what each blocks and who decides, and shall say for every document and code target whether it is ready, a draft or waiting; the same text shall be the document target questions, and every other document shall mark the open questions about its elements.
     kind: functional
     priority: must
@@ -45,39 +54,49 @@ requirements:
     verification: test
     needs: [NEED-8, NEED-3]
   SA-107:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 95 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-107/statement]
     statement: specarch gaps --next shall print, for each specification given, the one open question to put to a person next, ranked by what an answer unblocks, with who decides, what it blocks, the outputs it holds up, why it is asked, its options each with its consequences, and the decide command that records the answer, and with --json the same as data with a recommendation for the agent to fill; specarch help asking shall describe how to put questions to a person one at a time with a recommended answer, with no fixed number of questions.
     kind: functional
     priority: should
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-107/acceptance/0]
       - Of open questions of every priority, gaps --next prints a must question before a should and a should before a could; among questions of one priority, the one holding up more outputs, then the one blocking more entries, then the earlier stage, then the lower ID; and exits as gaps does.
       - A specification with no open question prints that it has none and exits 0.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-107/acceptance/2]
       - With --json the object holds next, one entry per specification, its question as fields, the outputs it holds up, the decide command as arguments and a recommendation of null.
       - gaps given an option other than --next is a usage error, exit 2.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 1 is in the passive voice ("are answered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-107/why]
     why: The questions gaps lists are answered by people, who answer better one question at a time with a choice and a recommended answer than a list at once; ranking by what an answer unblocks puts first the question whose answer moves the most work.
   SA-108:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-108/statement]
     statement: specarch init shall write the smallest specification that validates into a folder that holds none, and specarch help start shall show the path from it to a first entity and operation that validates; a specification shall be able to name the lean profile under info.profile, where a test specarch derive would write and nobody has is a warning, not an error, every other rule stays as on full, a permission on every operation and command included, and one warning at the key says so.
     kind: functional
     priority: should
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-108/acceptance/0]
       - specarch init on a new folder writes specarch.yaml with the meta-model version and the info the format requires, which validate passes with no error and no warning, and exits 0.
       - specarch init on a folder that already holds specarch.yaml writes nothing, names the file and exits 2.
       - With --profile lean the file names the lean profile, and validate prints the one profile warning.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-108/acceptance/3]
       - On the lean profile a missing golden or derived test is a warning and validate exits 0 when nothing else is wrong; the same specification on full, or with no profile, reports them as errors and exits 1.
       - On the lean profile an operation without a permission is still an error.
       - The example of specarch help start validates with no error.
     verification: test
     needs: [NEED-7, NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 1 is in the passive voice ("is tightened by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-108/why]
     why: A first draft of a small tool met a wall of errors before anything could be shown, most of them tests the program can write itself; the lean profile lets such a draft validate, keeps every demand visible as a warning, and is tightened by one word, while the smallest specification and its next step take the guessing out of the first minutes.
   SA-20:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-20/statement]
     statement: specarch generate shall refuse to run a target while a must or should question blocks a section it reads, and shall refuse without a record that a stakeholder read the current documents and approved the specification's files as they are, unless --unapproved is given; specarch approve shall write that record only when the documents on disk are current.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-20/acceptance/0]
       - generate on a specification with an approval record whose digest matches writes its files; after one byte of one file changes it refuses, and runs with --unapproved.
       - approve refuses while a configured document differs from what the specification generates, and writes records/approvals/<version>.yaml once the documents are current.
     verification: test
@@ -87,17 +106,21 @@ requirements:
         clause: "6.3.3.6"
         says: "Requirements validation is subject to approval by the project authority and the key stakeholders."
   SA-30:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-30/statement]
     statement: A specification built from existing documents and existing code shall cite each element to the document section or the code file and line it came from, mappings of an implementation file included, and specarch gaps shall show for every source that lists its outline which elements each section or file produced and which produced nothing.
     kind: functional
     priority: must
     status: accepted
     acceptance:
       - A mapping stated without a citation is reported as origin_citation, and one inferred without a reason as origin_reason, in both builds.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-30/acceptance/1]
       - gaps on a specification whose manual and code list their clauses prints, per source, the elements under each clause, the count of clauses that produced nothing, and every citation that names a clause outside the outline.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-30/why]
     why: The owner of an existing system reads a partial specification to find out what the documents and the code really say and where they part; a section of either that produced nothing is the first thing to look at, and it cannot be seen without the outline.
   SA-44:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/statement]
     statement: specarch extract shall read one surface of an existing system into a specification tree in which every element carries its origin and cites where it was read, name the commit it read, refuse a source no commit names, and give byte-identical output for the same sources at the same commit.
     kind: functional
     priority: must
@@ -105,245 +128,347 @@ requirements:
     acceptance:
       - extract database on a committed catalogue dump writes a tree that validate accepts with no errors, and a second run writes the same bytes.
       - A column type the meta-model cannot hold is printed as a line naming it, and is a could question in the tree citing its table.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/2]
       - extract database reads a partition as the table it is a partition of, with one entity for the table and none for a partition, one could question at the entity listing the partitions with their bounds, and one for each constraint, index or column setting a partition has of its own, citing the partition's entry.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/3]
       - A dump older than the last change to the path it was made from, a path with changes not committed and a shallow clone are each refused with status 1.
       - extract outline on a folder writes a source listing its files as clauses, and gaps on that tree lists each of them as producing nothing.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/5]
       - extract router on a committed route table writes one operation per method and path pair, with its path parameters and the permission it checks, that validate accepts with no errors, and a route that checks no permission is a must question.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/6]
       - extract openapi on a document in dxlib's dialect writes the one privilege an operation's x-dxlib-privileges names as its permission and declares it, maps a name in dxlib_module's capitals by the rule of ADR-076 and declares that permission inferred, and asks a must question for an operation that names none, more than one, public, two names that give one permission or a name the rule cannot map.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/7]
       - extract go on a committed Go module on dxlib writes each endpoint NewEndPoint registers with literal values as an operation citing its registration's and its handler's file and line, with the parameters the handler reads and the problems it answers, in a code source with reading parsed, and asks a must question for a registration in a loop, behind a condition or computed, and for a parameter read the endpoint does not declare.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/8]
       - extract go on a committed Go module on dxlib and dxlib_module also writes each table NewModelDBTable declares with literal names as the entity extract database writes for it, the roles its seeds grant with the permissions mapped by the rule of ADR-076, and each setting it reads or a dxlib configuration file holds under configuration, and asks a must question for each gate on a setting it finds in an endpoint's middleware, in the words extract permissions uses.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/9]
       - extract permissions maps a privilege in dxlib_module's capitals by the rule of ADR-076 and declares the permission inferred, and asks a must question on a grant of EVERYTHING, a name the rule cannot map and two names that give one permission.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/10]
       - extract workflows on a committed BPMN 2.0 file writes one workflow per process with its approvals, deadlines and operation steps, that validate accepts with no errors, prints a line with the file's line for each element outside the sequential subset and writes it as a could question citing that line, and asks for the operations the file names with a must question that names them.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/why]
     why: Reading a large system by hand misses the element nobody happened to look at, and a citation without the commit it was read at goes stale while still looking precise; extraction is rerun to see what changed, so any difference that is not a change in the sources hides the one that is.
   SA-45:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/statement]
     statement: specarch merge shall merge the partial specification trees the readers write into one specification that keeps the citations of every tree, turn every disagreement between the trees into a must question that cites both, and give byte-identical output for the same trees in the same order.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/0]
       - The database and router trees of one repository, read at different commits, merge into one specification with one code source at the newer commit, which validate accepts with no errors and gaps reads, and a second run writes the same bytes.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/1]
       - Two trees that give the same key of the same element different values merge into the element without that key and a must question citing both.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/2]
       - Two trees that grant one role different permissions, neither declaring a permission the other grants the role, merge into the role with every grant of both and both trees' citations and no question on the grants; a permission one tree grants that another declares and does not grant the role is left out with a must question naming it.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/3]
       - A request body one tree gives as a reference to a named schema and another as a shape written in place merges into the reference when the shapes agree in all both say, into the element without the schema and a must question naming the difference when a key both give differs, and into the reference with a should question when only the properties listed differ; the merged specification validates with no error in either order.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/4]
       - A schema one tree gives and an entity another gives under one name merge into both entries and a must question blocking the schema, citing both, that asks whether they are one element or two; the merged specification validates with no error.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/5]
       - An element only the code has, merged with a documents tree that speaks of its section, is written inferred, starting its why with "Undocumented, from code.", with a question that is must for an operation, a permission, a role, a personal or credential field, or a source given outside, and should otherwise.
       - A tree validate reports an error in, and a source two trees declare differently, are each refused with status 1.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/7]
       - A question that names the operation a workflow's trigger refers to is left out as joined, and the trigger written, when another tree declares that operation; a name no tree declares keeps its question.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/8]
       - A printed tree and a parsed tree of one repository merge into operations with both trees' citations; the parsed tree's question whether the running system registers an operation is left out where the printed tree has it, an operation only the parsed tree declares is a must question citing its line, and one only the printed tree has a could question.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/9]
       - The same rows compare entities with a catalogue tree and roles with a permission table tree; a role both give grants what the permission table grants, a grant only a seed makes is a must question and one only the table holds a could question, and a gate on one check that both trees ask is asked once with both citations.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/why]
     why: The comparison between surfaces, and between the documents and the code, is where a specification extracted from an existing system finds what is wrong with it; done by hand it is skipped where the two look alike, and a choice made quietly between two sources hides the disagreement the owner must settle.
   SA-57:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-57/statement]
     statement: Every output SpecArch generates shall name the element of the specification it came from, and a remark made at the user acceptance test shall be recorded as a change request or a defect that names the build it is about, where it was seen, what was observed and what was expected, and why the result was not what was wanted, and shall enter the specification as a decision, a question or a rejection, with what it reaches listed before anything changes.
     kind: functional
     priority: should
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-57/acceptance/0]
       - A web page generated from a page of the specification carries the page's pointer and the pointer of each field and action it draws, and a build for an environment that shows the trace shows the pointer, the version and the digest on screen.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-57/acceptance/1]
       - A change request in the acceptance phase without the build, what was observed or what was expected is reported, and so is one analysed without a cause.
       - A decision that answers a change request whose decision is not approved is reported.
       - The changes document lists, under each open change request, the tests, outputs, documents and approval its pointers reach.
     verification: test
     needs: [NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-57/why]
     why: People never write a complete specification, and the people who will use a system see it first at the user acceptance test; a remark that cannot name the element it is about, or that has no way back into the specification, is lost or applied by hand where the next generation overwrites it.
   SA-64:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/statement]
     statement: specarch extract documents shall read a document in any language whose words a vocabulary gives, the English or Indonesian one SpecArch ships or a project's file, write the language on the source, and give for it the elements it gives for the same document in English; specarch merge shall read a number of days in a requirement by the vocabulary of its source's language.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/0]
       - extract documents with --vocabulary on a document written in a second language gives the counts, the requirements' priorities, the entities' types, required fields and sensitivities, and the questions the same document in English gives, and writes language on the source.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/1]
       - extract documents with --language id and no vocabulary file reads a document written in Indonesian by the Indonesian vocabulary SpecArch ships, and gives the counts, priorities, fields, sensitivities and questions the same document gives in German with its vocabulary.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/2]
       - extract documents with no vocabulary named reads the document by the English vocabulary and writes the tree it wrote before vocabularies were data, byte for byte.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/3]
       - A vocabulary that lists one word in two lists of one group, such as two sensitivities, is refused with the file, the line and the two lists; a language tag SpecArch ships no vocabulary for, given with no file, is refused with the keys a vocabulary holds.
       - A leading table column headed with the vocabulary's row-number word is skipped in every table, and --given-outside writes givenOutside on the source.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/5]
       - merge reads a requirement's number of days in the units and number words of its source's language, from the shipped vocabulary or the one given with --vocabulary, and says once per source that its requirements are not compared when there is neither.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/why]
     why: A document in another language gave its outline and nothing else, every table a could line, since the commitment words, the headers and the units were English in the code; a wrong or missing word has to be one line in a data file that the project changes without a release.
   SA-110:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/statement]
     statement: specarch extract documents shall read a PDF, a Word document, a PowerPoint presentation, an Excel workbook and an email message as it reads a Markdown document, with no conversion, no other program and no network, and cite every requirement, entity and question at the clause, page, slide, cell or range, or attachment of the file read, naming what it does not read.
     kind: functional
     priority: should
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 71 words, more than 25 for a description; sentence 1 is in the passive voice ("are numbered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/0]
       - extract documents on a Word document whose headings and clauses are numbered by the document's numbering writes those numbers as the clauses, 2.1.1 and Annex A, and the Title style or the package's title as the source's title; a picture, tracked changes, a footnote and a text box each print a line naming the paragraph and are could questions, and the paragraph's own text around a text box is read once.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 147 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/1]
       - extract documents on a PDF reads the headings by their size, a paragraph that starts with a section number as its clause, the text before the first heading as the clause of its page, and a page with no text as a line and a could question, and gives the requirements and questions its Markdown twin gives, citing the same clauses; a PDF none of whose pages holds text is refused with status 1 as a scanned document with no text layer, saying to read a copy with one; a page the page tree counts but holds no page object for is a line naming it as not parsing, and a page tree that gives no page to read is a PDF that does not parse; a file that does not parse or is encrypted with a password is refused with status 1 and the reader's error.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/2]
       - extract documents on a PowerPoint presentation writes every slide as a clause, slide 1, titled by its title, and its speaker notes as slide 1 notes; a picture and a chart are lines and could questions.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/3]
       - extract documents on an Excel workbook writes every table of touching cells as the clause of its range and every cell of text a requirement cites as the clause of its cell, a table headed Field as an entity; a chart sheet is a line and a could question.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 113 words, more than 25 for a description; sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/4]
       - "extract documents on an email message writes its From, To, Date and Subject in the source's description and a line, its body as the clause body, and every attachment as a clause of its name; an attachment in a format it reads, by its name's extension or else its media type, is read with its clauses after its name, lending-rules.docx: 2.1.1, a forwarded message with no file name is named by its subject, message \"Loan limits\", a second attachment of the same name is numbered, message \"Loan limits\" 2, a message with no Date is sent with no date, and quoted lines, the signature and any other attachment are lines and could questions."
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/5]
       - extract documents on a Markdown document writes the tree it wrote before, byte for byte, and any other file is refused with status 1 naming the formats read.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/why]
     why: Most requirement documents are PDF or Word, and a records repository also holds decks, registers and correspondence; converting each to Markdown by hand is a step nobody reviews, and the converters drop Word's computed clause numbers, so the citation would no longer name the clause a reader of the file finds (ADR-212).
   SA-113:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 91 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/statement]
     statement: specarch extract tables shall read CSV, TSV and Excel registers into entities whose fields are the columns, with each type, whether it is required and its values inferred from every value of every file of the register and cited at the file, sheet and column, shall ask a typed question wherever the values do not settle a thing or the files disagree, shall read a register's template and instructions as the fields' statement and check a filled file against them, and specarch check shall compare a register file with its entity.
     kind: functional
     priority: should
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/0]
       - extract tables on a CSV register written with a byte order mark, CRLF line ends and semicolons names the dialect read and writes one entity whose fields have the types the values give (integer, email, date, enum of the few distinct values, decimal with precision and scale), every column with no blank required, a must question for the primary key naming the candidate columns and a should question asking whether the enum is closed, each citing the column.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/1]
       - extract tables on a workbook types a field by its date or boolean cells, keeps a column whose values read as two kinds as a string with a must question at its type citing the cells of the rarer kind, and writes a could question for the cells outside the sheet's table.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/2]
       - extract tables on two period files of one register, named with --entity, writes one entity citing both files, keeps a column only one file has under a must question, leaves a column one file leaves blank out of required under a should question, and keeps a value of the enum only one file holds under a should question.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/3]
       - extract tables on a filled file with --template, a workbook holding the header row and an instructions sheet, writes the fields the template and the instructions state, with their descriptions, sensitivities, required list and allowed values, and a must question citing the cells for each difference of the filled file, a column the template lacks, a blank in a required column, a value outside the allowed values and a value not of the stated type.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/4]
       - extract tables on a CSV file that is not UTF-8, with two delimiters that fit equally or with a quote not closed refuses it with status 1 and the reason, and writes nothing.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/5]
       - specarch check on a register file reports a column the entity does not have, a required field the file lacks, a blank in a required column, a value outside the field's enum and a value not of the field's type, each at the cell.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/why]
     why: Registers and spreadsheets are the data model of many real systems, kept in a records repository beside the controlled documents, and a reader that typed a column by its first value or dropped a column two files disagree on would write a guess into the design (ADR-215).
   SA-72:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/statement]
     statement: specarch check shall compare a specification with the route tables, permission tables and catalogue dumps of its code, read by the readers of specarch extract, print every difference as a problem at its entry, and exit 1 on a difference the allowlist does not name or a line of the allowlist that names none.
     kind: functional
     priority: should
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/0]
       - An operation the router does not serve, a route the specification does not name and a permission that differs between them are each an error, at the operation or at the route's line in the dump.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("are widened by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/1]
       - A grant only one of the specification and the permission table holds, after each side's grants are widened by the permissions they imply, is an error at the role or at the grant's line in the dump.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/2]
       - A table, a column, a type as PostgreSQL spells it, a nullability, a generated default, a primary key, a foreign key, a unique constraint, a check constraint's name or a listed plain index that differs between the tables generate sql writes and the catalogue is an error; the text of a check and an index the mapping does not list are reports that never fail.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/3]
       - A partition of the catalogue is never compared and never a table the specification does not hold; a partitioned table's index, which the catalogue prints with ON ONLY, is compared as any plain index.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/4]
       - Each problem ends with an id that names the rule and what the difference is about, the same wherever the entry is written; a difference whose id the allowlist holds is counted and not printed, and the run exits 0 when every difference is allowed or a report.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/5]
       - A line of the allowlist that no failing difference matches or that repeats one is an error at that line; with --since, so is a line the allowlist did not hold at that revision.
     verification: test
     needs: [NEED-1, NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/why]
     why: A specification nobody compares with its code drifts and is then read by nobody; a gate that fails on every old difference is switched off, and one whose allowlist may grow lets the drift back in.
   SA-76:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/statement]
     statement: specarch extract gateway shall read a gateway table the project's printer wrote from what the gateway loads into a gateway with its forwards, dependencies and settings, asking for what the table does not say; and specarch check shall compare a specification's gateways with it.
     kind: functional
     priority: should
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/acceptance/0]
       - extract gateway on a table with two rows writes the gateway with its claim and two forwards, two dependencies of kind system with their protocol from the addresses, two settings, and must questions for the gateway's description and token and for each dependency's description and timeout, byte-identical twice; a table with a repeated value or a key the format lacks is refused with the reason; with --implementation-out and an environment it writes that deployment's servers with name, url and dependency.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/acceptance/1]
       - check reports a forward only the specification holds as forward_not_served, one only the table holds as forward_not_specified, one the table sends to another dependency as forward_differs and a claim that differs as claim_differs, each an error the allowlist may name, forward_differs a report when the row names no service.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/acceptance/2]
       - merge leaves the fallback question of SA-79 out when a gateway table's tree answers it, one gateway to one question over the whole merge, every tree's fallback handler's question before any tree's catch-all route's, each pass over the trees in the order given, and keeps a question no gateway is left for open with a line.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/why]
     why: The table a gateway forwards by was readable by nothing, and a gateway no check compares with its table drifts as every other part of a specification nobody compares with its code does.
   SA-79:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-79/statement]
     statement: specarch extract go shall read a route whose path is a package-level constant of the module or whose method list is a package-level list no statement of the module changes as it reads a literal one, and shall ask a must question at every fallback handler and catch-all route, in place of silence or a line.
     kind: functional
     priority: should
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-79/acceptance/0]
       - extract go writes a route registered with Match on a package-level list of method constants and a path from a package-level constant, in the same package or another of the module, as it writes one with a literal list and path, and asks the must question naming the line for a list assigned, appended to or declared again in a second place, in its own package or in another package of the module through the import.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 118 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-79/acceptance/1]
       - extract go asks a must question at a NoRoute, NoMethod, NotFound or MethodNotAllowed registration, at a NotFoundHandler, MethodNotAllowedHandler or HTTPErrorHandler field set on a router a name holds or a struct of the module keeps in a field, at a ServeMux pattern of / with no method given a handler that is no router, at a route whose path ends in a catch-all, a gorilla/mux variable whose pattern can match a slash among them, and at gorilla/mux's PathPrefix given a handler that is no router, each counted as a registration and blocking the design stage until the gateways section exists and gateways after; a fallback in a loop or behind a condition asks the question every registration there asks.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-79/why]
     why: A route registered through the module's own constants was a question where the code was plain, and a handler that takes every unmatched request was dropped with no question, which is the one thing a reader may never do.
   SA-85:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 100 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/statement]
     statement: specarch decide shall answer an open question in one step, writing an accepted decision record under the next ID that names the question under answers and the stakeholder under decidedBy, taking the question out of its file with the author's other lines left as they were, and printing the entries the question blocked with the keys missing there; and problems.sarif shall carry for every open question, as properties of its result and of the run, what an agent queue needs to put the question to the person who decides and to feed the answer back without reading any other file.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/acceptance/0]
       - decide on a must question that blocks two keys of a requirement writes design/decisions/ADR-002.yaml beside ADR-001 with the question as title, the answer as decision, the question's ID under answers and the stakeholder under decidedBy, leaves the requirements file without the question and with every other line unchanged, prints the requirement's file and line with the pointer of each key, and exits 0.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/acceptance/1]
       - decide on a question that is the only one of its file removes the questions key with it, and removes the file when nothing but comments is left.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/acceptance/2]
       - decide is refused, with nothing written, for a question ID the specification does not hold, naming the open ones; for a stakeholder it does not declare; for a source the root file does not declare; and, when the specification tracks origin, without --source.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/acceptance/3]
       - A question's result in problems.sarif carries the question's text and its Insight beside its priority, kind, decider, options and blocked entries, and the run names the specification's folder relative to the log, so that a dispatcher runs specarch decide from the log alone.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/why]
     why: Writing the decision and removing the question by hand is two edits in two files under a number that must be the next one, which an agent got wrong often enough; and a dispatcher that must parse the question out of a message, or open the specification to find its folder, is one that reads the text instead.
     cites:
       - source: ieee-830
         clause: "4.3.3"
         says: "A to-be-determined item is accompanied by why it is open, what must be done to close it, who is responsible and by when."
   SA-86:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-86/statement]
     statement: specarch document comparison shall write the old documents against the refined specification, derived from the elements' origin, their citations and the decisions and from no other input - the stated elements kept from each source by clause, the inferred ones clarified with what they were concluded from, the decided ones added or corrected with their decision and its reason, and the clauses of each source's outline that no element cites - so that a reviewer sees what the refinement changed before approving.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 90 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-86/acceptance/0]
       - A specification whose manual lists five clauses, with two stated elements citing it, an inferred requirement, a decided requirement citing nothing, a decided entity citing the manual and a could question citing a clause gets a comparison with the stated elements under the manual by clause, the inferred requirement with its reason, the decided requirement as added and the decided entity as corrected with their decisions, the clause only the question cites as asked about, the clause nothing cites as dropped, and an element without origin listed with its warning.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-86/acceptance/1]
       - A decision's citation of a clause leaves the clause dropped when no element cites it, and a stated element whose citation names no source is listed under Kept with the validator's error at it.
       - The comparison is never a draft, is not a row of the outputs table and is not among the documents an approval is of.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-86/why]
     why: Before approving, the reviewer wants to see what the refinement changed against what the old documents said, and whether anything of them was left behind; read by hand from the citations that is slow and skipped where the two look alike.
     cites:
       - source: iso-29148
         clause: "6.3.3.6"
         says: "Requirements validation is subject to approval by the project authority and the key stakeholders."
   SA-97:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 97 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/statement]
     statement: A decision record shall name the earlier decisions it rests on under restsOn; the validator shall refuse a restsOn entry naming a decision that does not exist and a chain that comes back to its own decision, each at the entry, and shall warn at a decision that is not itself superseded resting on a superseded one, naming the successor; and specarch decision why shall print the chain a decision rests on, earliest first, and specarch decision rests the decisions that rest on it, nearest first, each with a summary line first and one decision per line.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 82 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/acceptance/0]
       - A decision whose restsOn names a decision the specification does not have is an error decision at that entry, naming the nearest ID; a decision whose restsOn chain comes back to it is an error decision_cycle at every restsOn entry on the cycle, each naming the chain from its decision; a decision that is not superseded resting on a superseded one is a warning decision_superseded at the entry, naming the successor; and a superseded decision resting on a superseded one warns nothing.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/acceptance/1]
       - decision why on the last of a chain of three prints that it rests on 2 decisions and the three lines earliest first, each with its ID, title, status, date and the decisions it rests on; decision rests on the first prints that 2 decisions rest on it, its own line and the two lines nearest first; and both exit 0.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/acceptance/2]
       - decision why and decision rests on an ID that is not a decision of the specification are refused, naming the decisions there are, and exit 1; without the ID or the folder they exit 2.
     verification: test
     needs: [NEED-6]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/why]
     why: A specification is layered decisions, and a reader who changes one wants to know what it rests on and what rests on it before the change; written as links the toolchain checks, the chain is read in one command rather than reconstructed from the records, which is the goal of docs/principles.md.
     cites:
       - source: adr-nygard
         says: "A decision record is never edited once accepted; a later decision supersedes it, and the record says which."
   SA-118:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 105 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/statement]
     statement: specarch log shall write one communication record from options alone, who said it to whom, when with its offset, by which channel, of which type, in which words and form, recorded by whom and touching what, guessing none of them - every missing one printed as a line saying what to ask the analyst and the option to give it with, and nothing written - and shall print, for an answer, the decide line that records it as the decision; and specarch decide shall take --record naming an answer record that links the question, writing the decision as stated and citing the record, in place of --source.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/acceptance/0]
       - log with every option of an answer writes records/communications/COM-<n>.yaml under the next number, with the words, the form, the evidence's path, media type and SHA-256 and the links as given, prints its path and the decide line with --record, and exits 0; --dry-run prints the record and writes nothing.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/acceptance/1]
       - log without the direction, the roles, the instant, the channel, the type, the words, the form or the recorder prints one line per missing option, saying what to ask and the values the specification offers, writes nothing and exits 1; with --json the same under log.missing; an answer naming no question is missing --question.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/acceptance/2]
       - log is refused, with nothing written, for a role that is not a stakeholder, an instant without its offset, a channel, type, form or direction outside their values, a question, decision, element, change, defect, idea, session or source the specification and its records do not have, a reply on a record that is not a question, and an evidence file that is not under records/.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/acceptance/3]
       - decide with --record on an answer record that links the question writes the decision stated, citing the record with the answer as what it says and no source, and exits 0; decide is refused for a record that is not a communication record, one that is not an answer, one that does not link the question, one said by another role than --by, and --source with --record together.
     verification: test
     needs: [NEED-5, NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/why]
     why: What a stakeholder said reaches the analyst in a chat or a call, and the agent that writes it down must not fill in who, when or what was answered, since a guessed fact reads as a fact; taking every field as an option and sending back the questions to ask keeps the record true to what the analyst reported, and the decision that follows cites the record rather than a source declared for every chat message (ADR-220).
     cites:
       - source: iso-29148
         clause: "6.4.3"
         says: "Each requirement is traceable to its source: the stakeholder need or the document it comes from."
   SA-129:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/statement]
     statement: A specification shall say whether its stakeholder list is confirmed complete, through the root key stakeholdersComplete that a stakeholder sets with the date and, when a declared source records it, the source of the confirmation, and until it is set specarch validate shall warn at the stakeholders, every generated document and the overview shall carry a banner, and specarch approve shall warn and go on; writing order stays free, so the rest of the specification is read and written before the list is confirmed.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/acceptance/0]
       - validate on a specification with stakeholders and no stakeholdersComplete warns stakeholders_unconfirmed at /stakeholders and exits 0; with stakeholdersComplete set by a declared stakeholder it prints nothing.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/acceptance/1]
       - stakeholdersComplete whose by is not a stakeholder is the error stakeholder at /stakeholdersComplete/by, and a source that is not declared is the error source at /stakeholdersComplete/source.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/acceptance/2]
       - Every document specarch document writes, and the overview of the HTML site, carries the Stakeholders unconfirmed banner while the key is not set, and none once it is.
       - approve on such a specification writes the approval record, prints the warning on standard error and exits 0.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/acceptance/4]
       - A must question that blocks the stakeholders holds the warning and the banner alike, a specification that lists no stakeholders is told to list them first, and a file on a meta-model before 1.0.0 is not warned, since its schema has no stakeholdersComplete.
     verification: test
     needs: [NEED-1, NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 1 is in the passive voice ("is confirmed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/why]
     why: A stakeholder nobody listed is the one who objects first at acceptance, and the list is confirmed by a person, not by a rule; a warning that stands in every output until a role confirms it keeps the gap visible without stopping the work, which a compiler for specifications never does.
     cites:
       - source: iso-29148
         clause: "5.2.2"
         says: "The stakeholders of the system are identified, so that every class of stakeholder with a legitimate interest in the system is represented."
   SA-133:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/statement]
     statement: specarch approve shall refuse a role that no record shows was ever heard, naming the rule unheard and how to record the session in which it read the documents, shall take --session to name the session, test session or communication record in which it read them and write it into the approval record, and shall warn and go on when no session is named; specarch validate shall check that the record an approval names exists and lists the approving role.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/acceptance/0]
       - approve by a stakeholder that no communication, session, test session, interview or decision names is refused with exit 1, and the reason names the rule unheard, the records that would show the role was heard and --session.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/acceptance/1]
       - approve with --session naming a session whose present lists the approving role writes session into the approval record, and validate on that record prints nothing about it.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/acceptance/2]
       - approve with --session naming a record that does not exist is refused as record_ref, and one whose present does not list the role, or a communication neither from nor to it, as approval_session; validate reports the same rules at the record's session.
       - approve by a heard role without --session prints a warning on standard error, writes the approval record and exits 0.
     verification: test
     needs: [NEED-1, NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/why]
     why: An approval says a role read the documents; a role nobody ever heard approving is the one most likely to object first at acceptance, and an approval that names where the documents were read can be traced back to the session and the people in it.
     cites:
       - source: iso-29148
         clause: "6.3.3.6"
         says: "Requirements validation is subject to approval by the project authority and the key stakeholders."
   SA-151:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 114 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/statement]
     statement: A question shall carry what follows from each of its options, keyed by the option's text; specarch validate shall warn of an option of a must or should decision question that says nothing of what choosing it leads to, and report an entry that names no option as an error; specarch gaps --next shall print why the question is asked and, per option, its consequences or what to explain when none is written; and the agent guide, AGENTS.md, the skill and specarch help asking shall state that an agent explains what the question is about, every option and its consequences, and its recommendation before it asks, and never asks by an option's ID alone.
     kind: functional
     priority: should
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/acceptance/0]
       - A question's consequences, keyed by its options' text, validates with no problem; an entry naming no option of the question, or given on a question with no options, is an error under question_consequences at the entry.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/acceptance/1]
       - An option of a must or should decision question with no entry is warned of under question_consequences at the option; a could question, a material question and a question with no options are not.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/acceptance/2]
       - gaps --next prints a line Why it is asked and a Consequences line under every option, the written text or what to explain; with --json the question holds consequences beside options.
       - specarch merge writes consequences for every question it asks with options.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/acceptance/4]
       - The Ask the owner list of the agent guide, AGENTS.md and the skill, and specarch help asking, give the rule with a bad and a good example.
       - Both validator builds print the same lines.
     verification: test
     needs: [NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/why]
     why: A person asked to approve an option by its ID alone cannot decide from the question; written once beside the question, what each option leads to is reviewed with the specification and told the same way by everyone who asks (ADR-255).

@@ -17,8 +17,10 @@ requirements:
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-2/acceptance/0]
       - A misspelt relation target, enum, operation, page, algorithm, decision, requirement, need, stakeholder, source or environment is reported with its own rule, naming the file and line of the reference.
       - A name defined in two files of the specification is reported with both files.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-2/acceptance/2]
       - An operation, command or page's enabledBy that is not a setting of configuration, or names one that is not boolean, is reported as setting; a valid one derives the case disabled by <setting>, the element refused with the setting off.
     verification: test
     needs: [NEED-1, NEED-4]
@@ -30,6 +32,7 @@ requirements:
     acceptance:
       - An expression outside the subset is refused with a message naming the construct.
       - An expression that mixes types without a written conversion is refused with the conversion to write.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-3/acceptance/2]
       - A unique constraint's where is an expression over the entity's fields that gives true or false, like a check; a where on a check constraint is refused.
     verification: test
     needs: [NEED-1]
@@ -43,6 +46,7 @@ requirements:
     verification: test
     needs: [NEED-1]
   SA-5:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is granted by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-5/statement]
     statement: Access shall be fail-closed; every permission used is declared, and every declared permission is granted by a role or is public.
     kind: functional
     priority: must
@@ -50,10 +54,12 @@ requirements:
     acceptance:
       - An operation, command or page without a permission is a schema error.
       - A permission no role grants is reported, also when it has no description; only a must question that blocks the permission itself covers it.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-5/acceptance/2]
       - A separation-of-duties set names two or more declared permissions, none of them public, and a cardinality from 2 to the number it names; a role that grants that many of the set is refused (separation_of_duties), and the techspec lists, for each set, the combinations of roles that together reach it, as roles never to be given to one person.
     verification: test
     needs: [NEED-1]
   SA-6:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-6/statement]
     statement: Every problem shall be reported, one line each, with file, line, YAML path and rule; the exit status is 0 when valid, 1 when invalid, 2 on a usage or read error.
     kind: interface
     priority: must
@@ -87,76 +93,122 @@ requirements:
     verification: test
     needs: [NEED-2]
   SA-51:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/statement]
     statement: specarch shall list every problem of a specification, valid or not, in one problems file and its SARIF 2.1.0 form, each error, warning and open question with a stable id, file, line and column, JSON pointer, rule, a message saying how to fix it, and notes at the sources it came from and the entries it blocks, and every file specarch writes shall mark the entry a problem touches.
     kind: interface
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/0]
       - "specarch document problems on a specification with an error, a warning and a must question writes problems.txt with one line each in the form file:line:column: severity: pointer: rule: message [id], sorted by file and line, the question followed by a note at each source it cites and each entry it blocks, and exits 1."
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/1]
       - The same run writes problems.sarif, a SARIF 2.1.0 log with the same results, the question as kind open and level none, and each id as a partial fingerprint; a second run writes the same bytes.
       - A specification with no problem gets a problems file that says so.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/3]
       - A fragment with one entry that does not parse reports one yaml_syntax error at that entry's line and pointer, keeps its other entries, and reports no reference to the broken entry's name; an implementation file with a broken entry still names the problems file's folder.
     verification: test
     needs: [NEED-1, NEED-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/why]
     why: People fix a specification the way they fix code, from a compiler's list of problems, one place at a time; a tool that refuses an invalid specification, or lists errors and questions in different places, hides what the author has to fix.
     cites:
       - source: sarif
         clause: result
         says: "A result names its rule, its kind and level, its locations, and partial fingerprints that recognise it in a later run."
   SA-74:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/statement]
     statement: specarch model shall print, in both builds, one JSON document in RFC 8785's canonical form that holds, for every specification of the folders given, the merged document, every node's file, line and column, every resolved reference with the keyword that made it, the layout problems, and each implementation file and estate, so that a program reads a specification as specarch does without a loader of its own.
     kind: interface
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/acceptance/0]
       - specarch model on a folder with a valid specification prints one JSON document whose positions name, for every entry the problems file could name, the file, line and column the problems file would report, and whose references list every satisfies, verifies, $ref, target, permission, emits, calls, decidedIn and implements link with its from, to and through; the Go build and the Swift build print the same bytes.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/acceptance/1]
       - A folder with a layout problem is printed with that problem in the problems file's form and exit status 0; a folder with no specification, or one that cannot be read, is exit status 2 and the reason on standard error.
       - The validator's errors, warnings and open questions are not in the document; the problems file is their one list.
     verification: test
     needs: [NEED-3, NEED-7]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/why]
     why: An editor or any other program that draws from a specification would otherwise load the files itself, a second loader in another language that drifts from the first; one command in both builds, printing one byte form, gives it what specarch reads and lets the conformance suite hold the two builds to the same document.
   SA-95:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 93 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/statement]
     statement: specarch shall read every file by the version its version line declares, 1.0.0 and any later 1.0 patch, and every earlier version beside it (0.3, 0.2 and 0.1 of the meta-model, 0.1 of the other formats), each earlier version with a warning naming specarch upgrade; a version line it does not read shall be an error at the line, the file read as 1.0.0 so that every other problem is still listed; and a key meta-model 1.0.0 renamed shall be read under its old spelling as its replacement, with a warning, until 2.0.0.
     kind: functional
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/0]
       - A specification that says specarch "1.0.0", or a later 1.0 patch such as "1.0.4", validates with the output the same file gives on "0.3" less the version warning, in both builds.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/1]
       - A specification that says "1.2.0", "1.0" or what is no version is reported with meta_model_version at the line, naming the versions read, the three-part spelling for a short one, and that a later specarch reads a later one, with every other problem of the file still listed.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/2]
       - A file on 1.0 that gives a role's rows or the handover's source is warned with meta_model_deprecated at the key, naming rowPolicies or sourceDelivery and specarch upgrade, and is read as the new key; one that gives both spellings in one object is an error at the old key.
       - A file on 0.3 or earlier is checked against the 0.3 schema and keeps its rules and its output, the rows rule named row_policies.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 85 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/4]
       - specarch upgrade, in both builds, moves a specification and every file it is read from to 1.0.0, editing only the version lines, the editor hints and the renamed keys and leaving every other byte as it was; with --dry-run it prints each change and writes nothing; it lists each step left to the author, an error the move brings, a key given under both spellings or a file the parser cannot read, as a problem line and exits 1, and a second run changes nothing.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/5]
       - An implementation file, a record, an idiom and an estate say their own format's version, 1.0.0 or a later 1.0 patch, or 0.1 beside it, each checked against its version's schema; a version line of theirs the program does not read is an error at the line, and the file is still read as 1.0.0; specarch version names every format's versions.
     verification: test
     needs: [NEED-1, NEED-7]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/why]
     why: A file's version line is its promise of which rules it is written against (ADR-055); reading every version side by side keeps every specification that exists valid while the format moves on, and an author learns from one warning what moves the file and with which command (ADR-186).
   SA-100:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/statement]
     statement: specarch try shall evaluate one algorithm's formula, in both builds, on each of its worked examples or on inputs given on the command line, with the specification's definition of the algorithm or a proposed one read from a file in its place, and print for each evaluation its inputs, every operation and call of the formula with the value it gave, in the order they were computed, the result and, for an example, the expected value and whether it holds.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/0]
       - specarch try on the library lending example's lateFee prints a summary line, then each of its four examples with its inputs, each sub-expression of the formula that was computed with its value, decimals at the scale the formula gives them, the result and the expected value, all four passing, and exits 0; the Go build and the Swift build print the same lines.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/1]
       - An example whose expected value the formula does not give is printed as failing with the result beside the expected value, and an example the formula cannot compute is printed with the steps computed before the failure and the reason; either exits 1.
       - "The operand of && or || that is not read and the branch of ?: that is not taken are not printed."
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/3]
       - --example prints one example by its name, and the validator's lines of the examples it does not evaluate are printed and exit 1; --inputs evaluates the inputs written as an example's inputs are and prints the result with no expected value; an input given there that does not fit its field is printed with the reason and exits 1.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/4]
       - --file reads the algorithm from a fragment file in place of the specification's, each key it gives taking the place of the specification's key and the others kept, so a proposed formula is tried on the examples the specification holds; the specification's files are not changed.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/5]
       - An algorithm the specification does not have is refused, naming the ones it has, and exits 1; a usage error, a folder or file that cannot be read, or --example with --inputs exits 2.
       - With --json the Go build prints the evaluations as data beside the lines.
     verification: test
     needs: [NEED-1, NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/why]
     why: A reader decides on a rule faster and more accurately from its result on a case they recognise than from its formula; validate says only that an example does not hold, so the result of a passing example, the steps that gave a wrong one and the effect of a proposed formula on the examples were worked out by hand, which is the cost the goal names (ADR-195).
   SA-126:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/statement]
     statement: The validator shall warn, in both builds, at a binding of an implementation file whose framework no element of the design needs, unless an idiom of the file's stacks approves the framework under technologies or the binding is decided in an accepted decision that satisfies a requirement and names under alternatives the simpler option it rejected; the warning shall name what would justify the binding.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/0]
       - A messaging binding on a Kafka client in an implementation file of a design with no channel and no dependency of kind messageBroker, with no decision and no idiom approving it, is warned about as technology_unjustified at the binding, the message saying what the design lacks and the three ways to justify it.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/1]
       - The same binding decided in an accepted decision that satisfies no requirement and names no alternative is warned about at decidedIn, naming the decision and both gaps.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/2]
       - The same binding decided in an accepted decision that satisfies a requirement and names under alternatives a simpler option with why it was not taken is not warned about.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/3]
       - The same binding with a project idiom of concern technologies in the file's idioms folder, for the file's stack, naming the client under technologies, is not warned about, whatever the design reads.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 1 is in the passive voice ("is reported by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/4]
       - A binding whose kind the design has elements of, or whose framework is the standard library, is never warned about; a decidedIn naming no decision is reported by origin_decision alone.
     verification: test
     needs: [NEED-1, NEED-6]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/why]
     why: A broker, a framework or a protocol that nothing in the design needs is the technology choice that costs a delivery most, and the one a reviewer sees last, when it is already built; a warning at the binding makes the decision to adopt it visible where it is written, and names what would make it traceable to a requirement, a rejected simpler option or the organisation's baseline (ADR-231).
+  SA-152:
+    statement: The validator shall warn once at each text of a specification that breaks a measurable rule of its writing standard, Simplified Technical English by default.
+    kind: functional
+    priority: should
+    status: accepted
+    acceptance:
+      - A description with a sentence of 26 words gets one writing_standard warning at the text. A sentence of 25 words gets none.
+      - A step's action with a sentence of 21 words gets the warning. The limit for an instruction is 20 words.
+      - A sentence with "is read by" gets the warning for the passive voice. A sentence with "is kept" and no "by" gets none.
+      - A sentence with an idiom from the list, such as "on the fly", gets the warning.
+      - A text that breaks several rules gets one warning, and the message names each rule it breaks.
+      - info.writingStandard none in a specification or in an estate file stops the check for that file.
+      - The warnings do not change the exit status, and both validator builds print the same lines.
+    verification: test
+    needs: [NEED-1]
+    why: Short active sentences with one word for one thing are faster to read and to review, also for readers in a second language. A rule finds the measurable part at the text, so the author fixes it early (ADR-256).

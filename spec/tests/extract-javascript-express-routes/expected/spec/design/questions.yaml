@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'server/src/app.ts:18', says: Registers a route in a loop.}
@@ -16,6 +17,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'server/src/app.ts:21', says: Registers a route behind a condition.}
@@ -214,6 +216,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1api~1tickets~1{ticketId}~1state/put/requestBody']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-24/why]
     why: A body is written by a named schema.
     cites:
       - {source: code, clause: 'server/src/routes/tickets.ts:19', says: Declares its body in place.}
@@ -276,7 +279,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/src/app.ts:12', says: 'Not held: the route GET /files/*: the segment * matches anything after it, and a path parameter holds one segment; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: server/src/app.ts:13: the route GET /users/:userId?: the parameter :userId? is optional, and a path parameter is always there; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-34 under answers. [Q-34]
@@ -286,7 +289,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/src/app.ts:13', says: 'Not held: the route GET /users/:userId?: the parameter :userId? is optional, and a path parameter is always there; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: server/src/app.ts:14: the route ALL /ping: the method ALL has no operation in the meta-model, which holds GET, POST, PUT, PATCH and DELETE; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-35 under answers. [Q-35]
@@ -296,6 +299,6 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/src/app.ts:14', says: 'Not held: the route ALL /ping: the method ALL has no operation in the meta-model, which holds GET, POST, PUT, PATCH and DELETE; left out.'}

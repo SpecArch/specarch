@@ -40,6 +40,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1send/post/token', '#/paths/~1invoices~1{invoiceId}~1send/post/via']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: The Txn-Token header carries a transaction token and nothing else (the Transaction Tokens draft, section 12); its claims and the immediate callers are the design's, and the code shows only that the header is read.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:20', says: Reads the header txn-token.}
@@ -84,6 +85,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1void/post/token', '#/paths/~1invoices~1{invoiceId}~1void/post/via']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: The Txn-Token header carries a transaction token and nothing else (the Transaction Tokens draft, section 12); its claims and the immediate callers are the design's, and the code shows only that the header is read.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:15', says: Reads the header Txn-Token.}

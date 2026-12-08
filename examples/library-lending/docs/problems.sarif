@@ -24,6 +24,9 @@
             },
             {
               "id": "work_package_unverified"
+            },
+            {
+              "id": "writing_standard"
             }
           ]
         }
@@ -124,6 +127,1057 @@
           }
         },
         {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/deployment/environments/environments.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/environments/staging/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@deployment/environments/environments.yaml#/environments/staging/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/deployment/environments/environments.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/environments/production/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@deployment/environments/environments.yaml#/environments/production/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/deployment/handover.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 16
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/handover/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@deployment/handover.yaml#/handover/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/caller.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/caller/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/caller.yaml#/caller/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/clients.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/clients/fee-ledger-batch/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/clients.yaml#/clients/fee-ledger-batch/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-001.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 19
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-001/consequences",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-001.yaml#/decisions/ADR-001/consequences"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-003.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-003/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-003.yaml#/decisions/ADR-003/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-004.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 14
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-004/context",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/context"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-004.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 15
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-004/decision",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/decision"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-004.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-004/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-005.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 14
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-005/context",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/context"
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-005.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 9
+                }
+              },
+              "message": {
+                "text": "source : On the loans list the actions stand in the order the desk uses them, Renew first, and the fee waiver last."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-005.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 15
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-005/decision",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/decision"
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-005.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 9
+                }
+              },
+              "message": {
+                "text": "source : On the loans list the actions stand in the order the desk uses them, Renew first, and the fee waiver last."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-005.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 19
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-005/consequences",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/consequences"
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-005.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 9
+                }
+              },
+              "message": {
+                "text": "source : On the loans list the actions stand in the order the desk uses them, Renew first, and the fee waiver last."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-005.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-005/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/why"
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-005.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 9
+                }
+              },
+              "message": {
+                "text": "source : On the loans list the actions stand in the order the desk uses them, Renew first, and the fee waiver last."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/dependencies/event-bus.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/dependencies/eventBus/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/dependencies/event-bus.yaml#/dependencies/eventBus/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/dependencies/fee-ledger.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/dependencies/feeLedger/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/dependencies/fee-ledger.yaml#/dependencies/feeLedger/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/jobs/mark-overdue.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 20
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/jobs/markOverdue/deadLetter/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/jobs/mark-overdue.yaml#/jobs/markOverdue/deadLetter/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 23 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/jobs/mark-overdue.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 39
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/jobs/markOverdue/deadLetter/steps/2/action",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/jobs/mark-overdue.yaml#/jobs/markOverdue/deadLetter/steps/2/action"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/pages/member-loans.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/pages/member-loans/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/pages/member-loans.yaml#/pages/member-loans/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/pages/member-view.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/pages/member-view/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/pages/member-view.yaml#/pages/member-view/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/pages/profile.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/pages/profile/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/pages/profile.yaml#/pages/profile/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/paths/paths.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 31
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1sessions/post/responses/201/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/paths/paths.yaml#/paths/~1sessions/post/responses/201/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/paths/paths.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 20
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1sessions~1current/get/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/paths/paths.yaml#/paths/~1sessions~1current/get/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/paths/paths.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 20
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1sessions~1second-factor/post/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/paths/paths.yaml#/paths/~1sessions~1second-factor/post/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/paths/paths.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 233,
+                  "startColumn": 20
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1members~1{memberId}~1loans/post/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/paths/paths.yaml#/paths/~1members~1{memberId}~1loans/post/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/paths/paths.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 332,
+                  "startColumn": 20
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/paths/~1loans/post/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/paths/paths.yaml#/paths/~1loans/post/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/roles/roles.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/roles/member/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/roles/roles.yaml#/roles/member/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/scenarios/returns.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/scenarios/SC-1/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/scenarios/returns.yaml#/scenarios/SC-1/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/session.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/session/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/session.yaml#/session/why"
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/session.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 7
+                }
+              },
+              "message": {
+                "text": "source data-protection-rules: Personal data is shown only to the person it is about and to the staff who need it."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/workflows/fee-waiver.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/workflows/fee-waiver/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/workflows/fee-waiver.yaml#/workflows/fee-waiver/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/workflows/fee-waiver.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/workflows/fee-waiver/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/workflows/fee-waiver.yaml#/workflows/fee-waiver/why"
+          }
+        },
+        {
           "ruleId": "problem_missing",
           "kind": "fail",
           "level": "warning",
@@ -193,7 +1247,56 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 16,
+                  "startLine": 17,
+                  "startColumn": 9
+                }
+              },
+              "message": {
+                "text": "source lending-policy, clause 1: Each member holds one card, and the card number identifies them at the desk."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 is in the passive voice (\"be identified by\"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/requirements/requirements/lending.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 16
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/requirements/LIB-1/statement",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-1/statement"
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/requirements/requirements/lending.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 17,
                   "startColumn": 9
                 }
               },
@@ -218,7 +1321,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 20,
+                  "startLine": 21,
                   "startColumn": 3
                 }
               },
@@ -235,6 +1338,55 @@
           }
         },
         {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice (\"be checked by\"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/requirements/requirements/lending.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/requirements/LIB-5/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-5/why"
+          },
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/requirements/requirements/lending.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 9
+                }
+              },
+              "message": {
+                "text": "source lending-policy, clause 4: The late fee is a daily rate set by the board, and never more than the cost of replacing the book."
+              }
+            }
+          ]
+        },
+        {
           "ruleId": "scenario_uncovered",
           "kind": "fail",
           "level": "warning",
@@ -249,7 +1401,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 90,
+                  "startLine": 92,
                   "startColumn": 3
                 }
               },
@@ -263,6 +1415,254 @@
           ],
           "partialFingerprints": {
             "specarchId/v1": "scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-8"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 is in the passive voice (\"is approved by\"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/requirements/requirements/lending.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/requirements/LIB-8/acceptance/0",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/acceptance/0"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/requirements/requirements/lending.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/requirements/LIB-8/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/specarch.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 16
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/info/description",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@specarch.yaml#/info/description"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/tests/create-loan-rate-exceeded/test.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/tests/create-loan-rate-exceeded/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@tests/create-loan-rate-exceeded/test.yaml#/tests/create-loan-rate-exceeded/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/tests/create-loan-request-larger-than-1024-bytes/test.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/tests/create-loan-request-larger-than-1024-bytes/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@tests/create-loan-request-larger-than-1024-bytes/test.yaml#/tests/create-loan-request-larger-than-1024-bytes/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/tests/fee-waiver-deadline-passes/test.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/tests/fee-waiver-deadline-passes/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@tests/fee-waiver-deadline-passes/test.yaml#/tests/fee-waiver-deadline-passes/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/tests/mark-overdue-runs-twice/test.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/tests/mark-overdue-runs-twice/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@tests/mark-overdue-runs-twice/test.yaml#/tests/mark-overdue-runs-twice/why"
+          }
+        },
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/tests/mark-overdue-succeeds/test.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/tests/mark-overdue-succeeds/why",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@tests/mark-overdue-succeeds/test.yaml#/tests/mark-overdue-succeeds/why"
           }
         }
       ],

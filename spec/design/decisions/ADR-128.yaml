@@ -4,6 +4,7 @@ decisions:
     title: extract database reads a partition as the table it is a partition of, and check compares that table alone
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-128.yaml#/decisions/ADR-128/context]
     context: |
       The catalogue query listed a partition among the tables with nothing
       to tell it from a table: a partition is a pg_class row of relkind r
@@ -16,6 +17,7 @@ decisions:
       the table was a could question once per partition, and check would
       have reported each partition as a table the specification does not
       hold (BUG-023).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 71 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 4 has 69 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; sentence 8 has 31 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; sentence 11 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-128.yaml#/decisions/ADR-128/decision]
     decision: |
       The catalogue query prints for each table partitionBy, the partition
       key of a partitioned table as pg_get_partkeydef prints it,
@@ -61,6 +63,7 @@ decisions:
 
       A dump made by the earlier catalogue query has none of the keys and
       reads as before, every table an entity.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 6 has 50 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; sentence 10 has 42 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; sentence 12 has 29 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; sentence 14 has 42 words, more than 25 for a description; sentence 15 has 35 words, more than 25 for a description; sentence 17 has 36 words, more than 25 for a description; sentence 18 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-128.yaml#/decisions/ADR-128/why]
     why: |
       ISO SQL has no partitioning. It is each database's way of storing a
       table's rows, physical design like an index (ADR-121), and PostgreSQL
@@ -121,6 +124,7 @@ decisions:
       test holds: the tree shows one entity for the table at once, and a
       constraint a reviewer wants for every row is one constraint to add to
       the entity.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-128.yaml#/decisions/ADR-128/consequences]
     consequences: |
       The catalogue query prints three more keys per table and inherited
       per constraint and index; a project whose database has partitions

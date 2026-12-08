@@ -182,7 +182,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1items/post/requestBody/content/application~1json/schema/properties']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'shelf/server.go:48', says: 'Not held: the field Count of the struct written in place has no json tag, so encoding/json writes it as Count, which is neither camelCase nor snake_case; left out.'}
   # specarch-problem: question: open_question: (should, decision, suspected) shelf/server.go:73: the handler shelf.Server.importItems of POST /imports returns at line 73 on a path that writes no response. What does a caller get on that path? Decided by system-owner. Answer with a decision record that names Q-22 under answers. [Q-22]

@@ -6,6 +6,7 @@ questions:
     priority: should
     blocks: ['#/entities/Members/properties/addressCity', '#/entities/Members/properties/addressPostcode', '#/entities/Members/properties/addressStreet']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: Columns that share a prefix are often fields of their own, and the catalogue cannot tell; these are every part of Address, and no tree gives Members a field address, so the merge asks rather than joins them (ADR-077).
     cites:
       - {source: code, clause: migrations public.members, says: Table public.members.}

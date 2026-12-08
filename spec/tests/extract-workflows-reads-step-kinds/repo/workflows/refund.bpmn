@@ -28,6 +28,7 @@
   <message id="event-refunds.RefundPaid" name="refunds/RefundPaid"/>
   <resource id="role-manager" name="manager"/>
   <resource id="role-clerk" name="clerk"/>
+  <!-- specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is routed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/workflows/refund/description] -->
   <process id="process" name="refund" isExecutable="false">
     <documentation>A refund is routed by its amount, checked by a clerk, paid, and closed once the payment is confirmed.</documentation>
     <laneSet id="lanes">

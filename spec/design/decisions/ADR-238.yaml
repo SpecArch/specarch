@@ -4,6 +4,7 @@ decisions:
     title: A specification written on parallel branches takes each sequential ID from a reservation made outside the branches when the entry is written, so two branches never land the same decision or requirement number; SpecArch keeps ADR- and three or more digits, and specarch decide takes a reserved ID
     status: proposed
     date: "2026-11-04"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 8 has 61 words, more than 25 for a description; sentence 9 has 36 words, more than 25 for a description; sentence 9 is in the passive voice ("be done by"); put who acts first; sentence 12 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/context]
     context: |
       A decision is ADR- and three or more digits, and specarch decide
       writes the next one as the largest number any decision carries plus
@@ -34,6 +35,7 @@ decisions:
       that is cited in a history entry or a commit message cannot be
       changed there once it is pushed without rewriting history; a
       renumbered decision leaves those citations naming another decision.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/decision]
     decision: |
       Proposed for the owner to choose; nothing is built until then.
 
@@ -56,6 +58,7 @@ decisions:
       team on one branch needs no counter. A number reserved by work that
       is dropped is never used, and the numbers have gaps; nothing reads
       the numbers as contiguous.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/why]
     why: |
       A number that is right from the start is the only kind a history
       entry and a commit message can cite truly, since both are written on
@@ -66,6 +69,7 @@ decisions:
       each ID, so no rule, schema pattern or conformance case changes in
       either validator build, and a specification written before reads the
       same.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 is in the passive voice ("is renumbered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/consequences]
     consequences: |
       Numbers are given in the order work is taken, not the order it lands:
       a decision may land before one with a lower number, and its date says
@@ -77,6 +81,7 @@ decisions:
       outside this specification.
     alternatives:
       - option: A provisional ID on the branch, a name rather than a number (ADR-new-<name>), that the step that lands the branch replaces with the next free number in every reference
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/0/why]
         why: |
           A name cannot clash, and a unique name is safe to replace by search,
           but it costs the most and still leaves references wrong. Every ID
@@ -92,6 +97,7 @@ decisions:
           today. Commit messages on the branch keep the name, which then names
           nothing.
       - option: A mechanical specarch renumber <old> <new> that rewrites a clashing ID in the key and every reference the specification holds, run when a rebase meets a clash
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/1/why]
         why: |
           It makes a clash cheaper but does not prevent one, and the hard
           part stays: text outside the specification, code comments, history
@@ -101,6 +107,7 @@ decisions:
           full run of both builds' checks. It is the fallback for a team with
           no counter, and can be built later on its own.
       - option: IDs that cannot clash, numbered by the work item or by date and name (ADR-<date>-<name>)
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/2/why]
         why: |
           It changes the convention every specification follows and every ID
           written so far, with longer keys a reader has to copy exactly, and

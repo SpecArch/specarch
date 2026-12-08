@@ -46,6 +46,7 @@ questions:
     priority: must
     blocks: ['#/pages/loans-new/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (must, decision) For the page at /, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
@@ -62,6 +63,7 @@ questions:
     priority: must
     blocks: ['#/pages/root/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (must, decision) What is the primary key of Loans, and what does each field the pages show hold: barcode, dueOn, loanedOn, returnedOn? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
   Q-9:

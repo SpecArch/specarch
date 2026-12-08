@@ -36,6 +36,7 @@ questions:
     priority: should
     blocks: [dependencies]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: A URL computed at run time is not known by syntax, and a dependency is named by the system it calls.
     cites:
       - {source: code, clause: 'app/Api.swift:50', says: Calls URLRequest with a URL that is not a literal.}
@@ -46,6 +47,7 @@ questions:
     priority: should
     blocks: [dependencies]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: A dependency is named by the system it calls, and the URL does not name one.
     cites:
       - {source: code, clause: 'app/Api.swift:56', says: Calls GET /ping.}

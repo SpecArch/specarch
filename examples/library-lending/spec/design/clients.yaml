@@ -8,4 +8,5 @@ clients:
       kind: signedRequest
       algorithm: hmac-sha256
       covers: ["@method", "@path", content-digest, date]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/clients.yaml#/clients/fee-ledger-batch/why]
     why: The batch is a program with a key of its own, not a person with a card, so it calls on its own account with a signed request and holds the one role that reads loans and nothing else.

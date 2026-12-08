@@ -4,6 +4,7 @@ decisions:
     title: Data passed around but not stored is a schema under schemas, after OpenAPI's components.schemas, with no key and no table, and an entity may not relate to one
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-060.yaml#/decisions/ADR-060/context]
     context: |
       Step 7 of docs/meta-model-0.2.md. A diagnostic, a request summary or
       a token's claims as a body is passed around and never stored, and
@@ -13,6 +14,7 @@ decisions:
       it a table nobody uses, and a reader could not tell it from a
       stored record. Inline objects carry it once, but not when two
       operations or a message share it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-060.yaml#/decisions/ADR-060/decision]
     decision: |
       schemas holds named object schemas keyed by PascalCase name, each
       with type object, properties and required, and the rationale keys
@@ -31,6 +33,7 @@ decisions:
       answers it, or a path with a parameter answers it as it is. Every
       other one is a schema, with no question about its key, and inside
       an entity a reference to one is written in place.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-060.yaml#/decisions/ADR-060/why]
     why: |
       The name schemas, and the shape of an object schema, are OpenAPI's:
       components.schemas is where an OpenAPI document keeps the named

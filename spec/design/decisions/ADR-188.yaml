@@ -4,6 +4,7 @@ decisions:
     title: A decision names the decisions it rests on under restsOn, in the decision record that exists; the validator checks the chain, and specarch decision why and rests print it
     status: accepted
     date: "2026-10-25"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 71 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-188.yaml#/decisions/ADR-188/context]
     context: |
       The goal (docs/principles.md) says a specification is layered human
       decisions, each resting on earlier ones, and that each must be cheap
@@ -22,6 +23,7 @@ decisions:
       say current and superseded, and the change record of
       docs/conventions.md is the form of a change's description for
       review, not a keyword: the two were kept apart on purpose.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 106 words, more than 25 for a description; sentence 6 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-188.yaml#/decisions/ADR-188/decision]
     decision: |
       A decision record gains one optional key, restsOn, a list of
       decision IDs, in the design schema and the implementation schema of
@@ -53,6 +55,7 @@ decisions:
       is no decision with exit 1 and taking --json as every command does.
       The technical specification and the site show restsOn and
       supersededBy as links to the records.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 78 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-188.yaml#/decisions/ADR-188/why]
     why: |
       One record with one vocabulary: the goal names the chain of
       decisions, and the record that already holds a decision is where

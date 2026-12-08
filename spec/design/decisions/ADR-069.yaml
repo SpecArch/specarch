@@ -4,6 +4,7 @@ decisions:
     title: Forms and views read the page elements as rules over the record, and a hook is wired by a client file the generator writes beside one it never writes
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-069.yaml#/decisions/ADR-069/context]
     context: |
       Step 4 of docs/ui-nextjs-carbon.md writes the forms and the views on
       Next.js and Carbon, with the pickers, field conditions, checks and
@@ -14,6 +15,7 @@ decisions:
       already. A hook is a function, and page.tsx is a server component,
       which cannot hand a function to the client component that draws the
       form.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 1 is in the passive voice ("is drawn by"); put who acts first; sentence 2 has 31 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 6 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-069.yaml#/decisions/ADR-069/decision]
     decision: |
       A form's field is drawn by the part of its property's type and
       format, or by the lookup part when the page picks it; its required
@@ -33,6 +35,7 @@ decisions:
       with child rows, or one whose submit starts an approval, is left out
       with a warning: both are step 5. A view's actions that run an
       operation are refused for now, as are rules that order a decimal.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-069.yaml#/decisions/ADR-069/consequences]
     consequences: |
       The schema stays one object literal of data, which step 7 compares as
       JSON5. The ui-components idiom is 1.3.0: the form and view parts name
@@ -43,6 +46,7 @@ decisions:
       lentOn with a hook, and picks the member and the book. Members are
       searchable by card number and name, so the member picker searches
       through the service.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-069.yaml#/decisions/ADR-069/why]
     why: |
       A rule written once in the design and read the same by the service
       and the browser cannot drift; typing the values as the service has

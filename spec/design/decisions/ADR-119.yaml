@@ -4,6 +4,7 @@ decisions:
     title: An element says it is internal with audience, document --audience external leaves it out and counts it, and a requirement another stakeholder's component fulfils carries ownedBy and fulfilledBy
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-119.yaml#/decisions/ADR-119/context]
     context: |
       Point 9 of docs/estate.md, build item 10. An estate's specification
       holds what its team writes for itself beside what it promises the
@@ -17,6 +18,7 @@ decisions:
       (decision 7 of docs/estate.md) that such a requirement carries
       ownedBy, the word SpecArch already has for what someone else builds
       (ADR-046), rather than a status value.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 5 has 86 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-119.yaml#/decisions/ADR-119/decision]
     decision: |
       audience, a SpecArch keyword with the one value internal, may be
       written on every element named by a key: an entry of a section of
@@ -51,6 +53,7 @@ decisions:
       requirement_unsatisfied nor requirement_unverified for it; it still
       warns acceptance_missing. The traceability document lists such a
       requirement under Requirements held elsewhere and out of its gaps.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 9 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-119.yaml#/decisions/ADR-119/why]
     why: |
       One key with one value, because left out already says everyone:
       a second value would be a second way to say it. The four places
@@ -80,6 +83,7 @@ decisions:
       from the same specification as the team's, with the internal part
       left out and counted, and a change a customer asks for in a promise
       another component keeps names the stakeholder who keeps it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-119.yaml#/decisions/ADR-119/consequences]
     consequences: |
       The schema gains audience on 36 element definitions and ownedBy and
       fulfilledBy on a requirement, with fulfilledBy requiring ownedBy;

@@ -4,6 +4,7 @@ decisions:
     title: A pdf draws every Mermaid diagram its Markdown carries, laid out by SpecArch's own renderer of the Mermaid the documents write, as a tagged figure with a description; the Markdown keeps the Mermaid source, the html draws the entity diagram and the workflows, and a docx prints the source
     status: accepted
     date: "2026-11-24"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/context]
     context: |
       The owner opened the generated documents and found the diagrams as
       source text in the pdf: a reader of the techspec's pdf, or of the
@@ -30,6 +31,7 @@ decisions:
       the entity diagram from the specification and the workflows through
       specarch-gen-bpmn, and the Markdown viewers that draw Mermaid
       (GitHub, an editor's preview) draw the Markdown's blocks.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; sentence 3 has 106 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 45 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 10 has 44 words, more than 25 for a description; sentence 12 has 35 words, more than 25 for a description; sentence 14 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/decision]
     decision: |
       1. The pdf of every document and book draws each Mermaid block as a
          picture. internal/diagram reads the part of Mermaid the document
@@ -78,6 +80,7 @@ decisions:
          html target keeps drawing the entity diagram and the workflows.
          A docx prints a Mermaid block as its labelled source, the label
          saying that the pdf of the document draws it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 69 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/why]
     why: |
       A diagram printed as source reads to most people as noise, and the
       pdf is the form a document is filed, signed and read in by those who
@@ -97,12 +100,14 @@ decisions:
       the reason is at the entry.
     alternatives:
       - option: mermaid-cli or a headless browser at document time
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/alternatives/0/why]
         why: |
           It needs Node.js and Chromium on every machine that writes a
           document, and its SVG changes with the version of Mermaid, the
           browser and the fonts, so --check and approve could never compare
           a pdf; SpecArch has no Node.js (ADR-249).
       - option: Draw from the specification, as the html does, instead of from the Mermaid
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/alternatives/1/why]
         why: |
           The pdf is rendered from the Markdown so that it says nothing the
           Markdown does not (ADR-248, ADR-249); a drawing made from the
@@ -112,16 +117,19 @@ decisions:
           their Mermaid draws them all, the sequence, context, deployment
           and network diagrams included.
       - option: Draw only the entity diagram and the workflows, and leave the rest as source
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/alternatives/2/why]
         why: |
           A reader would still find source text in the same book for the
           state, sequence, context, component and deployment diagrams;
           the four kinds of diagram cost little more than two.
       - option: Draw the diagrams in the docx too
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/alternatives/3/why]
         why: |
           Word draws neither SVG without a PNG beside it nor a picture
           SpecArch can write without a rasteriser or DrawingML shapes; the
           request was for the Markdown, the html and the pdf, and the docx
           says where the drawing is.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/consequences]
     consequences: |
       A pdf shows the entity diagram, the state diagrams, the workflows,
       the sequences of the operations and commands and the context,

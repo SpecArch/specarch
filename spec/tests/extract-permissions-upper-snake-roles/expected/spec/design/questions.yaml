@@ -22,7 +22,7 @@ questions:
     priority: could
     blocks: [roles]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: access role AUDITOR, says: 'Not held: grant of public to AUDITOR: public is open to everyone and granted by no role; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: grant of loans.read to "DESK__RUNNER": the role's name is read as desk-runner, which goes on the wire as DESK_RUNNER under info.roleNames upper_snake, not as DESK__RUNNER; left out. Does the specification need it, written another way or described by hand? It blocks roles. Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -32,7 +32,7 @@ questions:
     priority: could
     blocks: [roles]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: access role DESK__RUNNER, says: 'Not held: grant of loans.read to "DESK__RUNNER": the role''s name is read as desk-runner, which goes on the wire as DESK_RUNNER under info.roleNames upper_snake, not as DESK__RUNNER; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: grant of loans.write to "Branch_Manager": the role's name is not in upper snake case, the form every other role of the source takes, and not kebab-case, which a role name is; left out. Does the specification need it, written another way or described by hand? It blocks roles. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -42,6 +42,6 @@ questions:
     priority: could
     blocks: [roles]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: access role Branch_Manager, says: 'Not held: grant of loans.write to "Branch_Manager": the role''s name is not in upper snake case, the form every other role of the source takes, and not kebab-case, which a role name is; left out.'}

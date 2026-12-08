@@ -70,6 +70,7 @@ questions:
     priority: could
     blocks: ['#/permissions/loans.read']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'examples/lending-desk/sources/code GET /members/{cardNumber}/loans', says: 'Not held: route GET /members/{cardNumber}/loans: its handler MemberLoans serves more than one route; the operation is named getMembersByCardNumberLoans.'}
@@ -88,6 +89,7 @@ questions:
     priority: could
     blocks: ['#/roles/desk-staff']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: examples/lending-desk/sources/code role desk-staff, says: 'Not held: grant of "Loans:Read" to desk-staff: the permission''s name is not lower-case words joined by dots; left out.'}
@@ -98,6 +100,7 @@ questions:
     priority: could
     blocks: ['#/roles/desk-staff']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: examples/lending-desk/sources/code role desk-staff, says: 'Not held: grant of public to desk-staff: public is open to everyone and granted by no role; left out.'}
@@ -108,6 +111,7 @@ questions:
     priority: could
     blocks: ['#/permissions/loans.read']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: examples/lending-desk/sources/code role Desk_Clerk, says: 'Not held: grant of loans.read to "Desk_Clerk": the role''s name is not kebab-case, which a role name is; left out.'}

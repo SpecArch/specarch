@@ -4,6 +4,7 @@ decisions:
     title: Both builds read a plain float with underscores as yaml.v3 reads it
     status: accepted
     date: "2026-10-21"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 75 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/context]
     context: |
       The model both builds print must be the same bytes (ADR-138), and
       so must validate's output. YAML 1.2's core schema has no
@@ -15,6 +16,7 @@ decisions:
       `.5_0` is 0.5 and `._5` stays text. The Swift build matched its
       float pattern on the text as written, so each of these was a
       number from the Go build and text from the Swift build (BUG-054).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/decision]
     decision: |
       The Swift build reads a plain float as yaml.v3 does: a scalar that
       starts with a digit or a sign is a float when, with its underscores
@@ -27,6 +29,7 @@ decisions:
       any other start keeps them, so the scalar stays text. Both builds
       therefore print `0_8`, `1_0.5` and `.5_0` as 8, 10.5 and 0.5, and
       `._5`, `.5_` and `_1.5` as text, tagged `!!float` or not.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/why]
     why: |
       The core schema leaves underscores out of a float so that every
       parser reads the same text as the same number, with no rule on
@@ -36,6 +39,7 @@ decisions:
       Swift build is a few lines, as for integers (ADR-174). A value that
       must stay text, such as a version written with underscores, is
       quoted, as any value YAML could read another way.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/consequences]
     consequences: |
       The case model-float-underscores prints floats written with
       underscores in each place yaml.v3 takes one, and the forms it

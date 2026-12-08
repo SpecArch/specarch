@@ -4,6 +4,7 @@ decisions:
     title: A value of the wrong type is named by its type in JSON Schema's instance data model, so every number is a number
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-072.yaml#/decisions/ADR-072/context]
     context: |
       A schema message names the type of the value it found and the types
       the schema expects: "this is a number, but a string is expected
@@ -11,12 +12,14 @@ decisions:
       named a number with no fractional part, such as 1 or 1.0, an
       integer. The two builds must print the same output, so one of the
       names had to go.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-072.yaml#/decisions/ADR-072/decision]
     decision: |
       The value is named by its type in JSON Schema's instance data model:
       null, a boolean, an object, an array, a number or a string. Every
       number is a number, however it is written. The types expected are
       named as the schema names them, so a schema that asks for an integer
       still says an integer is expected.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-072.yaml#/decisions/ADR-072/why]
     why: |
       JSON Schema gives an instance one of six primitive types, and integer
       is not one of them; integer is a value of the type keyword that

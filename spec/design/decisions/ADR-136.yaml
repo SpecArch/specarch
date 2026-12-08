@@ -4,6 +4,7 @@ decisions:
     title: A server of a deployment has a name, a kind, what of the implementation it runs, or the dependency it is in that environment, and the deployment guide and technical specification draw the deployment diagram from them
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-136.yaml#/decisions/ADR-136/context]
     context: |
       docs/diagrams.md, gap E. An implementation file's deployments say
       where each environment runs as a list of servers, each a URL and a
@@ -12,6 +13,7 @@ decisions:
       target runs on which server, that a server is the database, or
       that a server is where a dependency is reached in this environment,
       and nothing can refer to a server, since it has no name.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-136.yaml#/decisions/ADR-136/decision]
     decision: |
       A server gains name, a kebab-case name unique within its
       deployment, optional, and what the other keys refer to; kind, with
@@ -39,6 +41,7 @@ decisions:
       the subgraph; with the network keys (ADR-137) the servers sit in
       their zones and the edges are the links, and without them the
       diagram has no edges and says so under it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 56 words, more than 25 for a description; sentence 9 has 27 words, more than 25 for a description; sentence 10 has 32 words, more than 25 for a description; sentence 11 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-136.yaml#/decisions/ADR-136/why]
     why: |
       The keys are in the implementation file because where one stack's
       build runs is that implementation's choice, beside build, method
@@ -78,6 +81,7 @@ decisions:
       holds: a deployment diagram is what an operator and a customer's
       engineer ask for first, and a remark on it changes one server's
       runs.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-136.yaml#/decisions/ADR-136/consequences]
     consequences: |
       The implementation schema's server object gains name, kind, runs
       and dependency, with the schema version unchanged since every key

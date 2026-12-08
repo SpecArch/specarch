@@ -14,6 +14,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /loans/{loanId} that the document does not declare take: loanId? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
@@ -30,6 +31,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1{loanId}/get/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.
   # specarch-problem: question: open_question: (must, decision) Which fields identify one Loan, its primary key? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
   Q-5:
@@ -54,7 +56,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /paths/~1loans/post, says: 'Not held: operation POST /loans: its operationId create-loan is not camelCase, which an operationId is; it is named postLoans.'}
   # specarch-problem: question: open_question: (could, decision) Not held: operation POST /loans: tags, which the meta-model does not hold here; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -64,7 +66,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /paths/~1loans/post, says: 'Not held: operation POST /loans: tags, which the meta-model does not hold here; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: operation HEAD /loans/{loanId}: the meta-model holds the methods get, post, put, patch and delete; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -74,7 +76,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1{loanId}']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: '/paths/~1loans~1{loanId}', says: 'Not held: operation HEAD /loans/{loanId}: the meta-model holds the methods get, post, put, patch and delete; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: operation GET /loans/{loanId}, parameter session: the meta-model holds a parameter in the path, the query or a header, not a cookie; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -84,7 +86,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1{loanId}/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: '/paths/~1loans~1{loanId}/get', says: 'Not held: operation GET /loans/{loanId}, parameter session: the meta-model holds a parameter in the path, the query or a header, not a cookie; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: operation GET /loans/{loanId}, response 4XX: the meta-model holds a response code or default, not a range; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
@@ -94,7 +96,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1{loanId}/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: '/paths/~1loans~1{loanId}/get', says: 'Not held: operation GET /loans/{loanId}, response 4XX: the meta-model holds a response code or default, not a range; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: operation GET /loans/{loanId}: the extension x-rate-group, whose meaning the document's own tools define; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -104,7 +106,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1{loanId}/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: '/paths/~1loans~1{loanId}/get', says: 'Not held: operation GET /loans/{loanId}: the extension x-rate-group, whose meaning the document''s own tools define; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: schema Loan, property due_on: its name is snake_case, and the document's other names are camelCase; a specification names its properties on the wire one way (info.wireNames); left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -114,7 +116,7 @@ questions:
     priority: could
     blocks: ['#/entities/Loan']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /components/schemas/Loan, says: 'Not held: schema Loan, property due_on: its name is snake_case, and the document''s other names are camelCase; a specification names its properties on the wire one way (info.wireNames); left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: schema Loan, property note: allOf combines schemas, which the field subset does not; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -124,7 +126,7 @@ questions:
     priority: could
     blocks: ['#/entities/Loan']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /components/schemas/Loan, says: 'Not held: schema Loan, property note: allOf combines schemas, which the field subset does not; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: schema Loan, property note: no type the meta-model holds is left; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -134,7 +136,7 @@ questions:
     priority: could
     blocks: ['#/entities/Loan']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /components/schemas/Loan, says: 'Not held: schema Loan, property note: no type the meta-model holds is left; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: schema loanList: its name is not PascalCase, which an entity's or an enum's is; written in place wherever it is referred to. Does the specification need it, written another way or described by hand? It blocks schemas. Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -144,7 +146,7 @@ questions:
     priority: could
     blocks: [schemas]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /components/schemas/loanList, says: 'Not held: schema loanList: its name is not PascalCase, which an entity''s or an enum''s is; written in place wherever it is referred to.'}
   # specarch-problem: question: open_question: (could, decision) Not held: the document's servers: the meta-model does not hold it; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
@@ -154,7 +156,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /servers, says: 'Not held: the document''s servers: the meta-model does not hold it; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: the document's tags: the meta-model does not hold it; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
@@ -164,7 +166,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /tags, says: 'Not held: the document''s tags: the meta-model does not hold it; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: components.securitySchemes: a security scheme is not a permission; named in each operation's permission question, and left out. Does the specification need it, written another way or described by hand? It blocks permissions. Decided by system-owner. Answer with a decision record that names Q-19 under answers. [Q-19]
@@ -174,6 +176,6 @@ questions:
     priority: could
     blocks: [permissions]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: openapi, clause: /components/securitySchemes, says: 'Not held: components.securitySchemes: a security scheme is not a permission; named in each operation''s permission question, and left out.'}

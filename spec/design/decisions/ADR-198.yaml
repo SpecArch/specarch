@@ -4,6 +4,7 @@ decisions:
     title: A workflow step may be a decision, a task or a wait, an operation step says what its failure does and which operation undoes it, and the steps still run forward only
     status: proposed
     date: "2026-10-27"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-198.yaml#/decisions/ADR-198/context]
     context: |
       ADR-054 took the sequential subset of BPMN 2.0: approvals and
       operation steps in order, a refusal ending the request. Workflows
@@ -14,6 +15,7 @@ decisions:
       failed, and an earlier call undone when the request does not end
       approved. Each was written as a question, so none was checked and
       none got a test.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 70 words, more than 25 for a description; sentence 11 has 70 words, more than 25 for a description; sentence 12 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-198.yaml#/decisions/ADR-198/decision]
     decision: |
       A step's kind may be decision, task or wait beside approval and
       operation.
@@ -70,6 +72,7 @@ decisions:
       schema's workflowStep has one conditional per kind. A list page is
       still the inbox of an approval step only; a task's inbox is a later
       addition.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-198.yaml#/decisions/ADR-198/why]
     why: |
       BPMN 2.0's meanings are taken again, so a modeller reads the file
       generate writes and extract reads one a modeller wrote. Forward-only

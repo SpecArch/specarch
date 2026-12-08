@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1attachments~1download/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:48', says: Registers POST /attachments/download with NewEndPoint.}
@@ -16,6 +17,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1attachments~1upload/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:43', says: Registers POST /attachments/upload with NewEndPoint.}
@@ -26,6 +28,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1forms~1upload/post/stream', '#/paths/~1forms~1upload/post/requestBody']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: An upload stream is the request body passed through as it arrives, and dxlib does that for one content type; with another the type and the content type disagree.
     cites:
       - {source: code, clause: 'api/endpoints.go:82', says: Registers POST /forms/upload as an upload stream with the content type application/json.}
@@ -36,6 +39,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1forms~1upload/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:82', says: Declares no parameter.}
@@ -46,6 +50,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1forms~1upload/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:82', says: Registers POST /forms/upload with NewEndPoint.}
@@ -56,6 +61,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1health/get/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:77 registers GET /health with the endpoint type sessionType, which is not one of dxlib's constants the reader knows. Does it carry a JSON body, travel in an envelope, or stream a file, and which way? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
@@ -74,6 +80,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1health/get']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:77', says: Registers GET /health with NewEndPoint.}
@@ -84,6 +91,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes~1add/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:32', says: Registers POST /notes/add with NewEndPoint.}
@@ -94,6 +102,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1ping/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) POST /ping declares no parameter where api/endpoints.go:72 registers it, and its handler reads none by name (api/handlers.go:54), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
   Q-11:
@@ -102,6 +111,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1ping/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:72', says: Declares no parameter.}
@@ -112,6 +122,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1ping/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:72', says: Registers POST /ping with NewEndPoint.}
@@ -122,6 +133,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1prekey/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
     why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /prekey? It is declared at api/endpoints.go:17, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
@@ -130,6 +142,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1prekey/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:17', says: Registers POST /prekey with NewEndPoint.}
@@ -140,6 +153,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1session~1open/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
     why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:67 registers POST /session/open with EndPointTypeHTTPEndToEndEncryptionV3, a persistent-session envelope whose key exchange, cipher and session store the service supplies through dxlib's OnE2EEV3Unpack and OnE2EEV3Pack hooks, and the reader knows the envelope only when they open and seal dxlib's datablock: the module sets no OnE2EEV3Unpack; the module sets no OnE2EEV3Pack. Which handshake does it travel in, with its key agreement, signature, cipher and the operation that establishes it? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
   Q-16:
@@ -158,6 +172,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1session~1open/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
     why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:67', says: Declares no parameter.}
@@ -168,6 +183,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1session~1open/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-18/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:67', says: Registers POST /session/open with NewEndPoint.}
@@ -178,6 +194,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1vault~1export/post/responses/200/content']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
     why: A download stream writes the file to the response as dxlib's sender does, with no JSON body, so a body declared for it is what the running system does not send.
     cites:
       - {source: code, clause: 'api/endpoints.go:57', says: Registers POST /vault/export as a download stream with a body on its 200 response.}
@@ -188,6 +205,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1vault~1export/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-20/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:57', says: Registers POST /vault/export with NewEndPoint.}
@@ -214,6 +232,7 @@ questions:
     priority: should
     blocks: ['#/handshakes/preKey/lifetime', '#/handshakes/preKey/uses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-23/why]
     why: dxlib's type fixes the exchange and the cipher, not how long a pre-key lives or how often it is used, and a client must know both.
     cites:
       - {source: code, clause: 'api/endpoints.go:32', says: Registers an endpoint with dxlib's pre-key envelope.}
@@ -232,7 +251,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1attachments~1download/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:48', says: 'Not held: the endpoint POST /attachments/download: dxlib names it attachments_download from its URI, which is not camelCase, as an operationId is; it is named postAttachmentsDownload.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:43: the endpoint POST /attachments/upload: dxlib names it attachments_upload from its URI, which is not camelCase, as an operationId is; it is named postAttachmentsUpload. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-26 under answers. [Q-26]
@@ -242,7 +261,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1attachments~1upload/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:43', says: 'Not held: the endpoint POST /attachments/upload: dxlib names it attachments_upload from its URI, which is not camelCase, as an operationId is; it is named postAttachmentsUpload.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:82: the endpoint POST /forms/upload: dxlib names it forms_upload from its URI, which is not camelCase, as an operationId is; it is named postFormsUpload. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -252,7 +271,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1forms~1upload/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:82', says: 'Not held: the endpoint POST /forms/upload: dxlib names it forms_upload from its URI, which is not camelCase, as an operationId is; it is named postFormsUpload.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:32: the endpoint POST /notes/add: dxlib names it notes_add from its URI, which is not camelCase, as an operationId is; it is named postNotesAdd. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-28 under answers. [Q-28]
@@ -262,7 +281,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1notes~1add/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:32', says: 'Not held: the endpoint POST /notes/add: dxlib names it notes_add from its URI, which is not camelCase, as an operationId is; it is named postNotesAdd.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:72: NewEndPoint registers POST /ping with EndPointTypeHTTPEndToEndEncryptionV1, which dxlib itself refuses with 422 as not implemented; written as a plain operation. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-29 under answers. [Q-29]
@@ -272,7 +291,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1ping/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:72', says: 'Not held: NewEndPoint registers POST /ping with EndPointTypeHTTPEndToEndEncryptionV1, which dxlib itself refuses with 422 as not implemented; written as a plain operation.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:67: the endpoint POST /session/open: dxlib names it session_open from its URI, which is not camelCase, as an operationId is; it is named postSessionOpen. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]
@@ -282,7 +301,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1session~1open/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:67', says: 'Not held: the endpoint POST /session/open: dxlib names it session_open from its URI, which is not camelCase, as an operationId is; it is named postSessionOpen.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:57: the endpoint POST /vault/export: dxlib names it vault_export from its URI, which is not camelCase, as an operationId is; it is named postVaultExport. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-31 under answers. [Q-31]
@@ -292,7 +311,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1vault~1export/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:57', says: 'Not held: the endpoint POST /vault/export: dxlib names it vault_export from its URI, which is not camelCase, as an operationId is; it is named postVaultExport.'}
   # specarch-problem: question: open_question: (should, decision, certain) api/handlers.go:28: the registration of POST /attachments/download at api/endpoints.go:48 declares the response 200, and the handler api.DownloadAttachment of POST /attachments/download answers it nowhere in its own body, which calls no function of the module, nor does a middleware of its chain. Does the operation answer 200, or is the declaration stale? Decided by system-owner. Answer with a decision record that names Q-32 under answers. [Q-32]

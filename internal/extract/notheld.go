@@ -28,7 +28,7 @@ type notHeld struct {
 
 // notHeldWhy is the why of every could question a reader asks for what it
 // could not hold.
-const notHeldWhy = "The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer."
+const notHeldWhy = "The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer."
 
 // questionsFor is the questions a reader writes a question into, by what
 // the question blocks: one mapping for most readers, one per stage for a

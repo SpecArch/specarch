@@ -4,6 +4,7 @@ decisions:
     title: A progress document counts the specification's size, the open work, the unheard roles, the stakeholder list's confirmation, the effort the change requests record and a burn-up per release, from the specification and its records alone; effort is an optional estimatedHours and spentHours on a change record, and missing effort is shown as missing
     status: proposed
     date: "2026-11-03"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/context]
     context: |
       A team that delivers from a specification is asked, every week, how
       big the specification is, what is still open and who must answer
@@ -16,6 +17,7 @@ decisions:
       then its figures drift from what the specification says; a figure
       filled in by a tool where nobody recorded one is a guess presented
       as a fact.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 7 has 81 words, more than 25 for a description; sentence 9 has 99 words, more than 25 for a description; sentence 11 has 65 words, more than 25 for a description; sentence 12 has 53 words, more than 25 for a description; sentence 13 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/decision]
     decision: |
       The document target progress writes progress.md from the
       specification and the records beside it, a document made from the
@@ -73,6 +75,7 @@ decisions:
       A change record takes an optional effort mapping with estimatedHours
       and spentHours, each a positive number of hours; an empty effort is
       an error.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 7 is in the passive voice ("be named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/why]
     why: |
       Every figure comes from a key a person wrote, so two readers who ask
       get the same answer and a figure can be traced to the record that
@@ -100,6 +103,7 @@ decisions:
       counting each spelling would pass the scope line it is drawn
       against. A request withdrawn or rejected after its approval carries
       nothing into the delivery, so it adds nothing.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/consequences]
     consequences: |
       A release with no recorded change request is a point that does not
       rise. A specification without records has a progress document with

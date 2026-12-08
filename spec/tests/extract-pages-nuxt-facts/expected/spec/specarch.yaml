@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Pages of site/pages
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The pages and operations the file-system router rooted at site/pages serves, read from the files git tracks there at commit b72b487724494f43cdb8e5ad3a7f83bc2e23fcb5, with the content of each page that has a schema file from that file. Every page and operation cites its file; what the files' places and the schemas do not say is a question, and so is what the meta-model cannot hold.
   tracksOrigin: true

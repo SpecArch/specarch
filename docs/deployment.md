@@ -6,6 +6,8 @@ Version 1.8.4-dev of the specification: 2 environments, 0 settings and 0 migrati
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
+**Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+
 ## 1. Environments
 
 A release goes to developer-machine, then ci-runner.
@@ -28,6 +30,8 @@ A release is a tagged commit of this repository; nothing is uploaded anywhere, s
 | 3. Tag the commit | Tag the commit with the program version, as the version command prints it. | The tag's name equals the output of specarch version. |
 | 4. Announce | Write the release in the history file of the day, with the tag. | The history file names the tag. |
 
+**Problem on step 2, Point the editor hints:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/release.yaml#/release/steps/1/action]
+
 ## 3. Rollback
 
 A user who hits a problem in a release installs the previous tag; the tags of every release stay.
@@ -44,6 +48,8 @@ What is watched on the live system, and the objective each must meet.
 | Monitor | Environment | Measures | Objective | Verifies |
 |---|---|---|---|---|
 | main-stays-green | ci-runner | The continuous-integration run on every change to main, both the Go and the Swift job. | Every run on main passes both jobs; a failed run is fixed or reverted before the next change lands. | SA-1, SA-7 |
+
+**Problem on main-stays-green:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@operation/monitors/monitors.yaml#/monitors/main-stays-green/why]
 
 **Insight on main-stays-green:** The documents and both builds are only trusted while CI keeps them current, so a red run on main is the one thing that must never stay.
 

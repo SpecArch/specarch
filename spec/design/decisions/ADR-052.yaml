@@ -4,6 +4,7 @@ decisions:
     title: Meta-model 0.2 is built in twelve steps of additions, and the version moves only with the last, which turns a missing test into an error
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-052.yaml#/decisions/ADR-052/context]
     context: |
       Extracting real systems and the first request for generated screens
       found what meta-model 0.1 cannot say: permissions one holder must
@@ -13,6 +14,7 @@ decisions:
       behind a setting, a requirement's target release, and wire names
       that are not camelCase. The roadmap also listed missing test
       scenarios as errors, and candidates whose need was not yet shown.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 5 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-052.yaml#/decisions/ADR-052/decision]
     decision: |
       docs/meta-model-0.2.md is the plan. Steps 1 to 10 add separation of
       duties, task pages, workflows, maker-checker on a page, the page
@@ -38,6 +40,7 @@ decisions:
       keyword has brought its derived cases. A UI generator step that
       needs a new page word waits for the 0.2 step that gives it, and is
       named against it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-052.yaml#/decisions/ADR-052/why]
     why: |
       A keyword added to the meta-model has never moved the version:
       views, jobs, guards and the UI keywords were additions no existing

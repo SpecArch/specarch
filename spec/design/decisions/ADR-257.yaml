@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-257:
+    title: Every sprint of a project follows one delivery flow in SpecArch, from the business requirements through the requirements, the technical specification, the code and the tests to the deployment
+    status: accepted
+    date: "2026-12-08"
+    context: |
+      The owner decided on 2026-12-08 that every sprint of a project
+      follows one flow. The flow is the business requirements, the
+      requirements, the technical specification, the code, the tests and
+      the deployment.
+      SpecArch already holds each of these as a stage of one specification.
+      docs/stages.md says what each stage holds and which standard it comes
+      from. No page gave the order of the phases, the files of each phase
+      and what each phase hands to the next one.
+    decision: |
+      1. docs/sdlc.md gives the flow in six phases. For each phase it names
+         the specification files and the records that hold it. It also
+         names the documents that people read and what the phase hands to
+         the next one.
+      2. The phases map onto the stages that exist. The business
+         requirements are the intent, the stakeholders and the needs. The
+         technical specification is the design with its decisions. The
+         deployment phase holds the deployment, commissioning and operation
+         stages.
+      3. A sprint runs the flow over the part of the system it changes. A
+         change request from the user acceptance test starts the next
+         sprint at the phase it concerns, as docs/acceptance.md describes.
+      4. The flow adds no key, no stage and no rule. It is a guide to the
+         stages that exist.
+    why: |
+      A team that knows the order of the phases knows what to write next
+      and what the next phase waits for. The stages already carry the
+      content and the trace links, so a new format would only repeat them.
+      One page with one table is fast to read before each sprint.
+    alternatives:
+      - option: A new stage or key for the phase of an element
+        why: |
+          The stage folder of an element already says its phase. A second
+          key would say the same thing twice and could disagree.
+      - option: A rule that a sprint finishes each phase before the next
+        why: |
+          A specification is never complete. A team shows a result early
+          and goes back to an earlier phase when a remark comes in. A rule
+          of order would refuse that way of working.
+    consequences: |
+      A team has one page to plan a sprint. The validator, the documents
+      and the generators do not change.
+    weighs: [QG-2]
+    satisfies: [SA-12]
+    restsOn: [ADR-083]

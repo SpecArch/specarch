@@ -3,6 +3,7 @@ requirements:
   # specarch-problem: warning: problem_missing: the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why [problem_missing@requirements/requirements/lending.yaml#/requirements]
   # specarch-problem: warning: scenario_uncovered: requirement LIB-1 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-1 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-1]
   LIB-1:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be identified by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-1/statement]
     statement: A member shall be identified by a unique card number and a unique email address.
     kind: functional
     priority: must
@@ -60,6 +61,7 @@ requirements:
       - Ninety days late at 0.50 a day on a 25.00 book charges 25.00.
     verification: test
     needs: [NEED-2]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("be checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-5/why]
     why: A flat rate can be checked by hand at the desk; the cap means a long-overdue book costs the same as a lost one, which is when the member should be told to treat it as lost.
     cites:
       - source: lending-policy
@@ -93,8 +95,10 @@ requirements:
     priority: must
     status: accepted
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is approved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/acceptance/0]
       - A waiver a librarian asks for is approved by a desk supervisor before the fee is waived.
       - A waiver nobody answers within three days is refused.
     verification: test
     needs: [NEED-2]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/why]
     why: A fee waived by the person who asked for it is money the library loses with nobody having looked; a second person is the control the board asks for.

@@ -4,6 +4,7 @@ decisions:
     title: A page's events say where each leads, after the navigation flows of IFML
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("are decided by"); put who acts first; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/context]
     context: |
       A page says what it shows and what a person can do on it, but only an
       action of kind navigate says where it leads. Where a form goes once it
@@ -17,6 +18,7 @@ decisions:
       generating web front ends from models (WebML) and keeps events and
       flows, not layout. WCAG 2.2, criterion 4.1.3, asks that a status
       message reach a person without moving focus.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 6 has 71 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/decision]
     decision: |
       A form's onSubmitted, a list's onSelect and an operation action's then
       are page events. Each may navigate to a page, giving under with
@@ -35,6 +37,7 @@ decisions:
       label) that leads to the next step's page; it is drawn as its steps
       and is a test subject. This decision is D3 of docs/ui-design.md and
       the owner confirmed it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/consequences]
     consequences: |
       A reviewer reads where each step leads from the page itself and sees
       it drawn, and a generator writes the navigation instead of guessing
@@ -43,6 +46,7 @@ decisions:
       the events, so a renamed action or a changed navigation that breaks a
       task is caught where the task is written down, and an acceptance test
       walks it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/why]
     why: |
       Writing an event on the page that raises it keeps one place for it,
       as an action already is. Taking the route parameters from the

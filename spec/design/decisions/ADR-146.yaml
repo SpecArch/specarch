@@ -4,6 +4,7 @@ decisions:
     title: An operation that carries a file says so with stream and its direction, the media type and the binary string stay where OpenAPI puts them, and the largest download is a limit
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-146.yaml#/decisions/ADR-146/context]
     context: |
       dxlib serves very large files: an upload endpoint hands the handler
       the request body as it arrives, from the first byte to the last, and
@@ -17,6 +18,7 @@ decisions:
       OpenAPI describes a binary body as a string of format binary under
       its media type and has no word for streaming, since to the document
       a body is a body however it is read.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 51 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 6 has 74 words, more than 25 for a description; sentence 7 has 63 words, more than 25 for a description; sentence 8 has 116 words, more than 25 for a description; sentence 9 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-146.yaml#/decisions/ADR-146/decision]
     decision: |
       stream is an operation keyword with one key, direction: upload says
       the request body is the file, download says the success response's
@@ -66,6 +68,7 @@ decisions:
       tests target leaves a stream's call to the harness, the
       ui targets report an error at a page that submits to or loads from
       a stream, and the plain openapi target writes x-specarch-stream.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-146.yaml#/decisions/ADR-146/consequences]
     consequences: |
       A reader of the specification tells a file endpoint from a JSON one
       without opening the code, a client knows which bodies to stream and
@@ -75,6 +78,7 @@ decisions:
       body of format binary without stream is still allowed: a small
       image read whole is one, and the two differ in how the body is
       handled, which is what stream says.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-146.yaml#/decisions/ADR-146/why]
     why: |
       OpenAPI's media type and binary string already say what the body
       is, so stream says only what they cannot: the direction and that

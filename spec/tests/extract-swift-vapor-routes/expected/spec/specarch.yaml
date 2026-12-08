@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Swift source of server
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The Swift source under server, read at commit 8e22702f6874a4885a570c3b8b42ebf06fc1b378 by SwiftSyntax 604.0.0 through the code-facts dump, by its syntax alone, with the property lists, build settings and Core Data models there read as data. Every element cites the line that declares it; what the source does not say as a literal, or through an idiom the reader knows, is a question, and so is what the meta-model cannot hold.
   tracksOrigin: true

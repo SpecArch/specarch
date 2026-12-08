@@ -7,4 +7,5 @@ when: "..."
 then: "A returned book is on the shelf."
 verifies: [AB-1_2]
 origin: inferred
+# specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/ab-1-2-2-acceptance-1/test.yaml#/tests/ab-1-2-2-acceptance-1/why]
 why: "Written by specarch derive: requirement AB-1_2 is at stake in a requirement that names a harm, so its cases are written; its test name is ab-1-2-2, not ab-1-2, which requirement AB-1.2 gives as well once both are valid names. A draft: complete the given, when and then, and remove what does not hold."

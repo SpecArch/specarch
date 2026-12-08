@@ -4,6 +4,7 @@ decisions:
     title: An upload's parameters travel beside the file as one JSON object in a header the stack names, declared under stream as parameters
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-162.yaml#/decisions/ADR-162/context]
     context: |
       An upload stream's body is the file (ADR-146), so the values that
       say what the file is, such as the record it belongs to, its name or
@@ -15,6 +16,7 @@ decisions:
       parameters out with a note, the dxlib dialect and the go-dxlib
       target refused an upload that declared any, and a client could not
       send them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 7 has 55 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 36 words, more than 25 for a description; sentence 12 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-162.yaml#/decisions/ADR-162/decision]
     decision: |
       stream takes a second key, parameters, beside direction upload only:
       a schema of type object with its properties, or a $ref to a schema
@@ -49,6 +51,7 @@ decisions:
       An endpoint that reads a raw body whole, not as a stream, with
       parameters in X-Var stays outside this word: extract go leaves its
       parameters out with the note it writes today.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-162.yaml#/decisions/ADR-162/consequences]
     consequences: |
       A file goes up with the values that describe it, typed as the
       design gives them, and a reader of the specification sees them
@@ -56,6 +59,7 @@ decisions:
       with parameters names its header in its own generator; until one
       does, the standard dialect's targets report such an upload rather
       than drop its parameters.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-162.yaml#/decisions/ADR-162/why]
     why: |
       OpenAPI 3 can describe a JSON object in one header: a parameter in
       header whose content holds an application/json schema. The design

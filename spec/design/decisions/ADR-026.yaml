@@ -4,11 +4,13 @@ decisions:
     title: Jobs are design and a subject of tests; menus are a tree of pages
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/context]
     context: |
       The dxlib study found background work that runs once or on a loop, a
       queue drained with retries and a dead-letter state, and menus that
       place pages in a tree. The design had no word for either, so a job's
       tests and a page's place were left to the code.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/decision]
     decision: |
       jobs is a design section. A job has a description, a trigger that is
       exactly one of schedule (five cron fields, in UTC), every (a duration)
@@ -20,6 +22,7 @@ decisions:
       fails and dependency times out for each dependency it calls, and an
       item fails every try when it retries. menus is a design section: a
       tree of entries, each a title with a page or with entries of its own.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/consequences]
     consequences: |
       A job's dependency cases reuse the calls and dependencies of item
       024, and runs twice is the job's side of what idempotencyKey is for
@@ -30,6 +33,7 @@ decisions:
       library in both builds. A menu entry is shown to who may open its
       page, which the techspec says and nothing needs to check. The
       meta-model stays at 0.1.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/why]
     why: |
       A trigger is one of three, because a job that both runs hourly and
       consumes a queue is two jobs. Runs twice is critical on its own as a

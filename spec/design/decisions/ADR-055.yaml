@@ -4,6 +4,7 @@ decisions:
     title: Meta-model 0.2 turns a derived case no test covers into an error, except where an open question holds up its subject, and reads 0.1 files with warnings until 1.0
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-055.yaml#/decisions/ADR-055/context]
     context: |
       In 0.1 the validator warns for every derived case no test covers,
       and specarch derive writes the missing tests as drafts, leaving out
@@ -12,6 +13,7 @@ decisions:
       the derivation is right. Trees written by specarch extract carry
       warnings of this kind, and a specification written outside this
       repository against 0.1 has hundreds of requirements.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-055.yaml#/decisions/ADR-055/decision]
     decision: |
       In a file that says specarch "0.2", a derived case no test covers is
       an error. A subject held up by an open must or should question keeps
@@ -25,6 +27,7 @@ decisions:
       accident; it writes the test or a question. Specifications written
       against 0.1 keep validating as they did and see the warning, until
       their owners migrate them by running derive and changing the line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-055.yaml#/decisions/ADR-055/why]
     why: |
       An error only where the file says 0.2, because the version line is
       the file's promise of which rules it is written against, and

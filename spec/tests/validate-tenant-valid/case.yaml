@@ -1,3 +1,4 @@
 arguments: [validate, project]
 exitStatus: 0
-standardOutput: ""
+standardOutput: |
+  project/specarch.yaml:33:16: warning: /tenant/description: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("are read by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/tenant/description]

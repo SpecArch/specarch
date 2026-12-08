@@ -4,6 +4,7 @@ decisions:
     title: A specification that names no output folder for a document has no such document, and is passed over with a warning
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-073.yaml#/decisions/ADR-073/context]
     context: |
       document takes several folders, and the checks run each document
       target over SpecArch's own specification and every example at once.
@@ -14,6 +15,7 @@ decisions:
       the target, so one such example ended the run for every other
       specification, and the loop that runs the targets in turn stopped
       there with them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-073.yaml#/decisions/ADR-073/decision]
     decision: |
       Without `--out`, a specification whose implementation files name no
       output folder for the target is passed over: document prints a
@@ -24,6 +26,7 @@ decisions:
       passed over, nothing was made and document exits 2 as before. Two
       implementation files of one specification that name different
       output folders still stop it with exit 2.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-073.yaml#/decisions/ADR-073/why]
     why: |
       The targets an implementation file names are how a specification
       says which documents it has, so one that names none for a target has

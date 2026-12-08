@@ -4,6 +4,7 @@ decisions:
     title: The plain JavaScript forms hold their fields as native controls in the HTML, checked by the browser, and one form.js adds what HTML cannot say
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/context]
     context: |
       Forms and task pages were reported and left out by specarch-gen-ui.
       The Next.js target draws its forms through a component library a
@@ -13,6 +14,7 @@ decisions:
       two entries, read a JSON Schema pattern as JSON Schema does (HTML
       anchors a pattern and reads it with the v flag), ask for a part of a
       value only once the value is given, or fill a list from the service.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/decision]
     decision: |
       A form's fields are native controls in its HTML, each with the
       attributes the browser checks from the property's keywords and the
@@ -45,6 +47,7 @@ decisions:
       picker reads one page of its list at the list's largest page size,
       and through the service's search when the list searches; otherwise
       it offers that page, with a warning at the picker.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 62 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/consequences]
     consequences: |
       The forms read and work without a script for what HTML checks, and
       the html document shows each form with all its fields. A message
@@ -67,6 +70,7 @@ decisions:
       page.
 
       Shipped in 0.7.2.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/why]
     why: |
       Native controls are what the stack's rule of no package asks for, and
       they carry the browser's own accessibility: the label, the focus

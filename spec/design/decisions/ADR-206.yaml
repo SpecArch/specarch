@@ -4,6 +4,7 @@ decisions:
     title: A task page's answer may lead to the caller's home, navigate callerHome, the home of the first of the session's roles that has one, or the application's start when none of them has one
     status: proposed
     date: "2026-10-28"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 54 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-206.yaml#/decisions/ADR-206/context]
     context: |
       A role names its home (ADR-197), and the screens open it at the
       application's start. A sign-in through a page of the
@@ -14,6 +15,7 @@ decisions:
       role a person signs in as is known only once the answer has come
       back, so no page written in the specification is right for all of
       them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 7 has 47 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 9 has 41 words, more than 25 for a description; sentence 10 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-206.yaml#/decisions/ADR-206/decision]
     decision: |
       navigate callerHome is a reserved word of the page event: the home
       of the first of the caller's roles, in the order the session
@@ -41,6 +43,7 @@ decisions:
       reads the session in the task page and opens the home's route, or
       /; specarch-gen-ui-swiftui reads it through the session store and
       puts the home alone on the navigation stack, or empties it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-206.yaml#/decisions/ADR-206/why]
     why: |
       A reserved word rather than a key beside navigate, because the
       event already says where it leads in one key, and signIn is said

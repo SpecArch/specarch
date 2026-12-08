@@ -4,6 +4,7 @@ decisions:
     title: The router reader reads a route table in a format SpecArch defines, printed by the project's own router, and asks for everything a route table does not say
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-044.yaml#/decisions/ADR-044/context]
     context: |
       The second reader of specarch extract reads the endpoints. The
       authoritative source is the router the running system builds, not
@@ -14,6 +15,7 @@ decisions:
       wrapper, a field of the route) and in whether they register HEAD and
       OPTIONS by themselves, so SpecArch cannot read them all, while every
       project can print its own.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 5 has 63 words, more than 25 for a description; sentence 7 has 34 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-044.yaml#/decisions/ADR-044/decision]
     decision: |
       SpecArch defines the route table, a JSON object holding the version
       of the format (routeTable: 1), the path of the folder the router is
@@ -43,6 +45,7 @@ decisions:
       meta-model cannot hold. HEAD, OPTIONS and any other method, and a
       path whose segment is neither a fixed word nor one whole parameter,
       such as a wildcard, are left out with a line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-044.yaml#/decisions/ADR-044/consequences]
     consequences: |
       A project adds a printer once, usually a flag of its server or a
       small program beside it that builds the router as the server does;
@@ -52,6 +55,7 @@ decisions:
       change anywhere in the router's folder makes the dump stale, so the
       printer is run again after each change, as the catalogue is after
       each migration.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-044.yaml#/decisions/ADR-044/why]
     why: |
       A table the router prints, because only routes actually registered
       appear in it (ADR-042), and a printer of the project's own, because

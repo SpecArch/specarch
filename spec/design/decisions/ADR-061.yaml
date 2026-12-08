@@ -4,6 +4,7 @@ decisions:
     title: A unique constraint may hold only where a condition does, an element may be switched on by a boolean setting, and a requirement may name its release
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-061.yaml#/decisions/ADR-061/context]
     context: |
       Step 8 of docs/meta-model-0.2.md takes three smaller keywords that
       extracted systems needed: a unique rule that applies only to some
@@ -13,6 +14,7 @@ decisions:
       later release is written in the requirements. The plan fixed the
       words; the SQL each engine can hold, what a switch may be, and how a
       release is checked were left to the step.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 1 is in the passive voice ("is refused by"); put who acts first; sentence 2 has 61 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-061.yaml#/decisions/ADR-061/decision]
     decision: |
       A unique constraint may carry where, an expression in the subset over
       the entity's fields giving true or false, checked as a check is
@@ -33,6 +35,7 @@ decisions:
       released; a missing or withdrawn one is refused (record_ref). The
       test plan then groups the requirements by release, oldest first, each
       with the tests that verify it, and the requirements with none last.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-061.yaml#/decisions/ADR-061/consequences]
     consequences: |
       A rule that applies to some records is written once and reaches the
       two engines that can hold it; a specification meant for Oracle or
@@ -40,6 +43,7 @@ decisions:
       element is tested off as well as on. A release's scope is listed in
       the test plan. No new rule name is added: each check reports under the
       rule of what it checks.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 2 is in the passive voice ("be refused by"); put who acts first; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 8 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-061.yaml#/decisions/ADR-061/why]
     why: |
       Neither ISO SQL nor JSON Schema names a conditional unique rule,
       because ISO SQL leaves indexes to the engines; PostgreSQL's partial

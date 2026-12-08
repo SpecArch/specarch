@@ -4,14 +4,14 @@ info:
   title: Workflows of workflows/waiver.bpmn
   version: 0.1.0
   description: |
-    The workflows the BPMN 2.0 file workflows/waiver.bpmn defines at commit 32442cd03a415fbc3754cd11c1fe376f98a29d2a, in the sequential subset the meta-model holds: approvals, operation steps and deadlines. Every workflow cites the file; what it does not say, or says outside the subset, is a question.
+    The workflows the BPMN 2.0 file workflows/waiver.bpmn defines at commit 0ad0ef55b3d94d1e7edc467014ef183d85692124, in the sequential subset the meta-model holds: approvals, operation steps and deadlines. Every workflow cites the file; what it does not say, or says outside the subset, is a question.
   tracksOrigin: true
 stages: [requirements, design]
 sources:
   code:
     kind: code
     title: The code repository
-    edition: 32442cd03a415fbc3754cd11c1fe376f98a29d2a
+    edition: 0ad0ef55b3d94d1e7edc467014ef183d85692124
     url: ../repo
     clauses:
       - {clause: workflows/waiver.bpmn, title: The BPMN 2.0 process definitions}

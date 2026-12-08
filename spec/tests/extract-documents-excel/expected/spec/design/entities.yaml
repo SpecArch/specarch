@@ -32,7 +32,7 @@ questions:
     priority: could
     blocks: [entities]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: lending-register, clause: 'Register!A1:D3', says: 'Not held: the table at Register!A1:D3, headed ID | Requirement | Owner | Due: only a table whose first column is Field, and whose others are Type, Required, Sensitivity, Description or Values, is read; a register, a table of records under a header row, is read by extract tables.'}
   # specarch-problem: question: open_question: (could, decision) Not held: field balance of AccountFields, at 'Account fields'!B2:D5, of type "money": the meta-model holds no type for it; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -42,6 +42,6 @@ questions:
     priority: could
     blocks: ['#/entities/AccountFields']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: lending-register, clause: '''Account fields''!B2:D5', says: 'Not held: field balance of AccountFields, at ''Account fields''!B2:D5, of type "money": the meta-model holds no type for it; left out.'}

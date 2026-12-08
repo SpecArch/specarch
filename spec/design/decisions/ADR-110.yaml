@@ -4,6 +4,7 @@ decisions:
     title: callers is an explicit subset, people is a reserved caller like nobody is a reserved permission, and a service listed with no granting role is an error
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-110.yaml#/decisions/ADR-110/context]
     context: |
       docs/caller-context.md, the owner's decision 5, and the estate's
       question 3. A route both people and a service call, the reporting
@@ -13,6 +14,7 @@ decisions:
       client with a granting role. ADR-096 has callers clients for a
       machine route and nothing for people, who are admitted when it is
       left out.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 57 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-110.yaml#/decisions/ADR-110/decision]
     decision: |
       callers is a list, the explicit subset of who may call: people,
       the reserved word for anyone signed in, and clients by name
@@ -28,12 +30,14 @@ decisions:
       its own account, and the derived cases of ADR-096 follow: refused
       for a signed-in person where people is absent, refused for every
       caller not listed.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-110.yaml#/decisions/ADR-110/consequences]
     consequences: |
       A route people and one service share is one operation that says
       so, and the OpenAPI document keeps one path. A client not listed
       is refused whatever its roles grant, and a client listed must hold
       a role that grants the permission, so the list and the matrix
       agree by construction. A route meant for machines names them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-110.yaml#/decisions/ADR-110/why]
     why: |
       A subset rather than all, because all would admit a client added
       later with a granting role without anyone writing it on the

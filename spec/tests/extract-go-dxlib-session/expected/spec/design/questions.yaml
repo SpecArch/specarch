@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1addEntry/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) api/handlers.go:21: operation POST /addEntry, response 200, property entryId is an expression, which is not a literal, nor a name the handler declares with its type. Which type does it take? Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
   Q-2:
@@ -24,6 +25,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1addEntry/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:30', says: Registers POST /addEntry with NewEndPoint.}
@@ -34,6 +36,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1startSession/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /startSession? It is declared at api/endpoints.go:15, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
   Q-5:
@@ -42,6 +45,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1startSession/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:15', says: Registers POST /startSession with NewEndPoint.}
@@ -52,6 +56,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1sync/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:40 registers POST /sync with EndPointTypeHTTPEndToEndEncryptionV3, a persistent-session envelope whose key exchange, cipher and session store the service supplies through dxlib's OnE2EEV3Unpack and OnE2EEV3Pack hooks, and the reader knows the envelope only when they open and seal dxlib's datablock: OnE2EEV3Unpack: api/hooks.go:25 sets it to passThrough, which does not call dxlib's datablock.UnpackLVPayload, followed through the functions it calls three deep; OnE2EEV3Pack: api/hooks.go:26 sets it to passBack, which does not call dxlib's datablock.PackLVPayload, followed through the functions it calls three deep. Which handshake does it travel in, with its key agreement, signature, cipher and the operation that establishes it? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
@@ -70,6 +75,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1sync/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:40', says: Registers POST /sync with NewEndPoint.}
@@ -80,6 +86,7 @@ questions:
     priority: should
     blocks: ['#/handshakes/session/lifetime', '#/handshakes/session/uses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: dxlib's type fixes the exchange and the cipher, not how long a pre-key lives or how often it is used, and a client must know both.
     cites:
       - {source: code, clause: 'api/endpoints.go:30', says: Registers an endpoint with dxlib's persistent-session envelope.}
@@ -90,7 +97,7 @@ questions:
     priority: could
     blocks: ['#/handshakes/session']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:30', says: 'Not held: the endpoints of handshake session are registered with EndPointTypeHTTPEndToEndEncryptionV4, dxlib''s persistent-session type, and which of dxlib''s types serves a handshake is the stack''s, not the design''s; the implementation file serves it with targets.openapi.settings.envelopes: {session: v4} (ADR-163).'}
   # specarch-problem: question: open_question: (should, decision, suspected) api/handlers.go:10: the handler api.StartSession of POST /startSession does nothing: its body has no step but a return. Is it a stub, with the operation not built yet? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]

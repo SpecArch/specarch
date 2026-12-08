@@ -2,6 +2,7 @@
 commands:
   check:
     summary: Compare a specification with the dumps of the running code, for a CI gate
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 3 is in the passive voice ("is told by"); put who acts first; sentence 4 is in the passive voice ("is compared by"); put who acts first; sentence 6 has 57 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; sentence 8 is in the passive voice ("is served by"); put who acts first; sentence 10 has 62 words, more than 25 for a description; sentence 11 has 34 words, more than 25 for a description; sentence 13 has 40 words, more than 25 for a description; sentence 14 has 119 words, more than 25 for a description; sentence 15 has 53 words, more than 25 for a description; sentence 16 has 50 words, more than 25 for a description; sentence 18 has 74 words, more than 25 for a description; sentence 19 has 48 words, more than 25 for a description; sentence 20 has 43 words, more than 25 for a description; sentence 22 has 149 words, more than 25 for a description; sentence 24 has 58 words, more than 25 for a description; sentence 26 has 37 words, more than 25 for a description; sentence 28 has 74 words, more than 25 for a description; sentence 29 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/check.yaml#/commands/check/description]
     description: |
       Reads one specification and the dumps of its code, each with the
       reader `specarch extract` reads it with, after the same checks of the
@@ -141,6 +142,7 @@ commands:
         required: true
         schema: { type: string }
       - name: dumps
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/check.yaml#/commands/check/arguments/1/description]
         description: The dumps to compare it with, each a route table, a permission table, a catalogue dump or a gateway table, committed beside the code they were made from, or a register file (CSV, TSV or Excel) compared with the entity of its name.
         required: true
         repeatable: true
@@ -172,4 +174,5 @@ commands:
       "1": "Change the specification or the code until the difference is gone, or name a difference that is meant in the allowlist, then run it again."
       "2": "Read the reason on standard error; remake a dump that cannot be read with specarch facts, or correct the command line or the path it names, and run it again."
     satisfies: [SA-72, SA-76]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/check.yaml#/commands/check/why]
     why: A specification that is not compared with its code drifts within months; the readers already read the running code and the merge already matches its elements, so the gate is the comparison with a status, and an allowlist that may only shrink lets a gate be turned on for a service that predates its specification without letting a new difference in.

@@ -1,0 +1,8 @@
+specarchEstate: "1.0.0"
+info:
+  title: Library estate
+  version: 1.0.0
+  description: The estate holds the desk that lends the books and the catalogue that lists them, each one kept in a folder of its own beside this file.
+modules:
+  desk: { description: Lends the books., location: desk, version: 1.0.0 }
+  catalogue: { description: "Lists the books, and its list is read by the desk.", location: catalogue, version: 1.0.0 }

@@ -4,6 +4,7 @@ decisions:
     title: A short on-ramp, specarch init and specarch help start, and a lean profile under info.profile that makes only the missing tests derive writes warnings
     status: proposed
     date: "2026-10-31"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 45 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/context]
     context: |
       The smallest specification, specarch and info with a title and a
       version, already validated, but nothing said so, and the step after
@@ -22,6 +23,7 @@ decisions:
       project in one command and asks nothing of a first draft; SpecArch
       checks far more, and that checking is why it is used, so the on-ramp
       lowers the first wall without hiding what is checked.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/decision]
     decision: |
       specarch init <folder> writes specarch.yaml: the $schema line pinned
       to the release, the meta-model version, and info with the title
@@ -42,6 +44,7 @@ decisions:
       permission rule, no correctness rule is relaxed. Writing full, or
       removing the key, tightens the specification; specarch derive writes
       the drafts either way.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/consequences]
     consequences: |
       A small tool's first draft validates, so its documents can be
       written and shown and its code generated as a draft, with every
@@ -54,6 +57,7 @@ decisions:
       full first; the program does not decide that. Both validators read
       the profile; derive, gaps and the documents read the diagnostics
       as they are.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 9 has 26 words, more than 25 for a description; sentence 10 has 33 words, more than 25 for a description; sentence 11 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/why]
     why: |
       The relaxed list is the one with a principle behind it: a test
       derive writes is a demand the program can meet itself, so leaving

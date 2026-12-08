@@ -4,16 +4,19 @@ decisions:
     title: A scenario's ID is SC- and a number, the one prefix every specification uses
     status: accepted
     date: "2026-11-25"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 2 is in the passive voice ("are keyed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-253.yaml#/decisions/ADR-253/context]
     context: |
       A test names the scenarios it proves, and a reader sees scenario IDs
       beside requirement IDs in the traceability matrix. The requirements
       take a project's own prefix, and the needs, goals and quality goals
       are keyed by an ID whose prefix the schema leaves open; the decisions
       are keyed ADR- and a number.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-253.yaml#/decisions/ADR-253/decision]
     decision: |
       A scenario is keyed SC- and a number (^SC-[0-9]+$), and a test's
       proves takes the same form; any other key is a schema error at the
       entry.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-253.yaml#/decisions/ADR-253/why]
     why: |
       One way to say one thing: a fixed prefix tells a scenario from a
       requirement at a glance in a table or a list of links, as ADR- tells a

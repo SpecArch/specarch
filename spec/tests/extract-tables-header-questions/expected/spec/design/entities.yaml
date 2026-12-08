@@ -18,6 +18,7 @@ questions:
     priority: must
     blocks: ['#/entities/Loans/properties']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/questions/Q-1/why]
     why: A field is named by its header, in camelCase, and a header with no letter in it names none.
     cites:
       - {source: loans, clause: 'B1:B4', says: 'Column B, with no header: 3 values and 0 blanks.'}

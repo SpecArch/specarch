@@ -4,6 +4,7 @@ decisions:
     title: A permission may imply others, every check of what a role grants counts the implications, and extract permissions reads a policy of path patterns into permissions named by a fixed rule
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-100.yaml#/decisions/ADR-100/context]
     context: |
       Point 5 of docs/estate.md, build item 3, and the owner's decision 1
       there. Some systems check a policy of rows, each a role, a path
@@ -15,6 +16,7 @@ decisions:
       design, so one operation would have several permissions, and a
       pattern would reach a route added later without anyone writing it,
       which is the fail-open that fail-closed access refuses.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 59 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 6 has 56 words, more than 25 for a description; sentence 7 has 51 words, more than 25 for a description; sentence 8 has 63 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; sentence 12 has 31 words, more than 25 for a description; sentence 13 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-100.yaml#/decisions/ADR-100/decision]
     decision: |
       A permission may list `implies`: the permissions a holder of it
       holds too, transitively. The validator refuses, as `implies` at the
@@ -62,6 +64,7 @@ decisions:
       matches, and so is a route no rule reaches, asking whether it is
       closed on purpose. A permission no route reaches prints a line and
       is a could question.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 59 words, more than 25 for a description; sentence 8 has 28 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 10 has 42 words, more than 25 for a description; sentence 11 has 43 words, more than 25 for a description; sentence 12 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-100.yaml#/decisions/ADR-100/why]
     why: |
       implies is design, not implementation, because the client depends on
       it: a holder of v1.all calls a read without being told of v1.get,
@@ -104,6 +107,7 @@ decisions:
       each a question, never dropped and never guessed. Acceptance test: a
       reviewer reads the matrix with the implications marked and sees in
       one table what each role reaches.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-100.yaml#/decisions/ADR-100/consequences]
     consequences: |
       A system that checks pattern rows is extracted with its roles,
       permissions and implications and each route's one permission, and

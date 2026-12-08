@@ -4,6 +4,7 @@ decisions:
     title: specarch compare writes one table of alternative implementation files from their test results, scans and measurements, each input paired with its implementation on the command line, every missing result a gap in its cell, and the comparison cited by a decision as a document source
     status: proposed
     date: "2026-11-04"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 60 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/context]
     context: |
       A specification may have several implementation files, one per
       stack or one per alternative of a stack, and a team often builds
@@ -19,6 +20,7 @@ decisions:
       objective is a sentence, and an implementation file's
       testing.performance is prose. A decision cites a source declared
       under sources, or a communication record (ADR-220, ADR-221).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 73 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/decision]
     decision: |
       specarch compare <folder> <implementation>... reads implementation
       files of the specification, each named by its file name without
@@ -43,6 +45,7 @@ decisions:
       writes comparison.md and comparison.json and prints the sources
       entry, kind document, with the SHA-256 of comparison.json as its
       edition, that a decision's cites names.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/consequences]
     consequences: |
       A choice between implementations rests on one table whose every
       cell names where it came from, and whose empty cells say what is
@@ -56,6 +59,7 @@ decisions:
       reads the two. A test-run record names no implementation, so the
       person running compare says which run belongs to which
       implementation each time.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 50 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 9 has 77 words, more than 25 for a description; sentence 10 has 62 words, more than 25 for a description; sentence 11 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/why]
     why: |
       The inputs are paired on the command line, by the implementation's
       name, rather than through a new key in the test-run record or a new

@@ -12,6 +12,7 @@ decisions:
       is error or warning; only errors make a file invalid. The rule is a value of
       the `Rule` enum. Status 0 means valid, 1 invalid, 2 a usage or read
       error.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/why]
     why: A reader fixes a file in one pass when every problem is on the screen at once, and a stable rule name is what a test and a reader look up.
     consequences: Editors and CI can parse the output. Tests assert the exact lines.
     satisfies: [SA-6]

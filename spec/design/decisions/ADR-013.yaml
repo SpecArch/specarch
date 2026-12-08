@@ -10,6 +10,7 @@ decisions:
       Separate programs (a spec2doc, a doc2spec, a spec2code) would each
       carry a parser, a diagnostic format and a version of their own, and
       drift apart.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 2 is in the passive voice ("is produced by"); put who acts first; sentence 3 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-013.yaml#/decisions/ADR-013/decision]
     decision: |
       One program, `specarch`, with verbs named by direction: `validate`
       checks; `document <target>` goes from the specification to a
@@ -24,6 +25,7 @@ decisions:
       JSON, and takes the files to write back on the plug-in's standard
       output; the program writes them, compares them with `--check`, and
       refuses a path outside the target's folder.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-013.yaml#/decisions/ADR-013/why]
     why: |
       One name to learn and install; `specarch help` lists everything;
       one parser, one validator, one diagnostic format and one version

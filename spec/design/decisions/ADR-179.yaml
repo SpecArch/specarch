@@ -4,6 +4,7 @@ decisions:
     title: A tenant scope is said once, as tenant with the caller's property, the key every tenant-owned entity carries and the entities every tenant reads whole; the rows rule of every role over every such entity is derived from it, and an entity left out of both is an error
     status: accepted
     date: "2026-10-24"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-179.yaml#/decisions/ADR-179/context]
     context: |
       In a multi-tenant system every record of an organisation is reached
       only by that organisation's callers. With a rows rule per role and
@@ -12,6 +13,7 @@ decisions:
       forgotten is reached whole by every tenant with no word from the
       validator: the one mistake the scope exists to prevent is the one the
       meta-model cannot see.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-179.yaml#/decisions/ADR-179/decision]
     decision: |
       - tenant is an object of the design stage with property, a property
         of the caller; key, the field every tenant-owned entity carries;
@@ -34,6 +36,7 @@ decisions:
         no role to derive a rule for, so no rule limits any entity.
       - A derived rule is checked once, at the entity, rather than once per
         role at a rule nobody wrote.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-179.yaml#/decisions/ADR-179/why]
     why: |
       Deny by default is a rule of the OWASP Authorization Cheat Sheet,
       and a scope written per entity is allow by default: the entity
@@ -49,6 +52,7 @@ decisions:
       reached through a rule of its own on each role. An entity both shared
       and carrying the key is refused because it says two things, reached
       whole and reached by tenant, and which one wins would be a guess.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-179.yaml#/decisions/ADR-179/consequences]
     consequences: |
       A tenant scope is three lines, and a new entity is either a tenant's
       or shared by a decision someone wrote. The derived cases (shows only

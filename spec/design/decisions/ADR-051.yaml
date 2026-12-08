@@ -4,6 +4,7 @@ decisions:
     title: A second web generator writes Next.js and Carbon screens from a TypeScript implementation file, drawing each page through a ui-components idiom a project overrides
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("are built by"); put who acts first; sentence 2 is in the passive voice ("are drawn by"); put who acts first; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-051.yaml#/decisions/ADR-051/context]
     context: |
       A project whose web screens are built by hand on the Next.js app
       router and IBM's Carbon design system asked SpecArch to generate
@@ -17,6 +18,7 @@ decisions:
       keywords the screens need (a page with no entity, a lookup, child
       rows, a rule across fields, an action offered by the row's state, a
       confirmation with a reason, an approval) are not in the design yet.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 1 is in the passive voice ("is built by"); put who acts first; sentence 2 has 39 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-051.yaml#/decisions/ADR-051/decision]
     decision: |
       The web front end on Next.js and Carbon is built by a plug-in of
       its own, specarch-gen-ui-typescript, for a ui target of platform
@@ -36,6 +38,7 @@ decisions:
       built in the steps of docs/ui-nextjs-carbon.md, each waiting for the
       0.2 step it needs. It writes no package.json, lock file or
       configuration, and its output is byte-identical for the same input.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 177 words, more than 25 for a description; sentence 4 is in the passive voice ("are built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-051.yaml#/decisions/ADR-051/consequences]
     consequences: |
       The example's web application builds with public packages only,
       and a second build through a stub of a fictional library shows the
@@ -63,6 +66,7 @@ decisions:
       data read at build time, the braces advisory GHSA-vfj7-8cjw-p6xm is
       accepted for the lint only until 2027-04-09, and install scripts
       stay off.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 is in the passive voice ("is checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-051.yaml#/decisions/ADR-051/why]
     why: |
       A plug-in of its own, because the two web stacks share only what the
       design says, and a second framework inside the plain JavaScript

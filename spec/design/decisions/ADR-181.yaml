@@ -4,6 +4,7 @@ decisions:
     title: A page of kind content shows ordered blocks of headings, paragraphs, images and links, loads and sends nothing, and every UI generator reads its blocks the one way
     status: accepted
     date: "2026-10-24"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; sentence 2 is in the passive voice ("was written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-181.yaml#/decisions/ADR-181/context]
     context: |
       A page was a list, a form or a view of an entity's records, or a
       task that submits to an operation. A website is mostly pages of
@@ -11,6 +12,7 @@ decisions:
       such a site was written by hand around the generated forms, and its
       copy had no place among the strings a translation covers. sections
       already means a form's or a view's fields in titled groups.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 8 has 60 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; sentence 13 has 31 words, more than 25 for a description; sentence 15 has 41 words, more than 25 for a description; sentence 16 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-181.yaml#/decisions/ADR-181/decision]
     decision: |
       - kind content, with blocks, an ordered list in which each block is
         exactly one of heading (level 1 to 6 and text), text (a
@@ -55,6 +57,7 @@ decisions:
         the browser; specarch-gen-ui-swiftui refuses it by name and
         writes nothing for it. ui-components 1.9.0 names the content-page
         part for nextjs-carbon.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 3 has 82 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-181.yaml#/decisions/ADR-181/why]
     why: |
       A kind of its own rather than optional parts on the other kinds,
       because the other kinds' rules (a required entity, a submit, fields
@@ -87,6 +90,7 @@ decisions:
       lacks the permission. The SwiftUI generator refuses rather than
       draws, because an app's copy screens are the app's own and no
       reference screen exists to check one against.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-181.yaml#/decisions/ADR-181/consequences]
     consequences: |
       A site of copy, images and links is written in the specification,
       and each web generator writes it beside the generated forms, its

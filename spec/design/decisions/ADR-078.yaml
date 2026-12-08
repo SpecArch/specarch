@@ -4,6 +4,7 @@ decisions:
     title: A required part of a value is a derived case, test values carry their parts, go-dxlib reads a value into a struct and stores it as its storage says, and a name over the dialect's limit is refused
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-078.yaml#/decisions/ADR-078/context]
     context: |
       An entity's field may hold a value object, kept in the columns of
       its parts or as JSON (ADR-063). A request body that holds one can
@@ -15,6 +16,7 @@ decisions:
       generate sql never writes. A column named after the path to a part,
       and a check named after its table and column, can be longer than an
       engine takes.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 7 has 52 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 9 has 52 words, more than 25 for a description; sentence 10 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-078.yaml#/decisions/ADR-078/decision]
     decision: |
       For every request body field that holds a schema, or a list of them,
       the validator derives a red case missing <field>.<part> for each
@@ -51,6 +53,7 @@ decisions:
       PostgreSQL, 64 characters on MariaDB, 128 characters on SQL Server
       and 128 bytes on Oracle, at the field a column comes from or at the
       entity.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 45 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 4 is in the passive voice ("are named by"); put who acts first; sentence 5 has 87 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-078.yaml#/decisions/ADR-078/why]
     why: |
       A missing part is the same mistake as a missing field one level
       down, and the service refuses it the same way, so it is derived and
@@ -76,6 +79,7 @@ decisions:
       before that. The other engines refuse the statement at run
       time, after the migration is written; refusing it at generation
       names the field instead.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-078.yaml#/decisions/ADR-078/consequences]
     consequences: |
       An operation whose body holds a value with required parts gets a
       case per part, so a design that covers its body fields covers its

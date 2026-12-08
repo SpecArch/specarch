@@ -5,6 +5,7 @@ decisions:
     title: Does approval stay whole, with the cost of approving again kept down by diff against the approval, or may part of a specification be approved?
     status: accepted
     date: "2026-10-31"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/context]
     context: |-
       Q-4 asked: Does approval stay whole, with the cost of approving again
       kept down by diff against the approval, or may part of a specification
@@ -13,6 +14,7 @@ decisions:
       changed; Part of a specification may be approved. It blocked
       #/decisions/ADR-083. ADR-019 approves exactly what was read; an approval
       of a part is an approval of a digest no document shows.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/decision]
     decision: |-
       Approval stays whole: the digest is over every file, because approval is
       of exactly what was read (ADR-019). The cost of approving again is kept
@@ -21,6 +23,7 @@ decisions:
       the working tree lists every changed element with the change request or
       defect that covers it, its version check skipped when both sides have
       the same info.version.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/consequences]
     consequences: |-
       This decision rests on ADR-083, which stays as it is written unless this
       decision supersedes it. The version check is skipped only inside one

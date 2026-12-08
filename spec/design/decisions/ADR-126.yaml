@@ -4,6 +4,7 @@ decisions:
     title: merge takes a typed map over one another tree writes open and asks about, with no dispute, and closes that tree's question
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-126.yaml#/decisions/ADR-126/context]
     context: |
       A reader that meets a map whose values the code does not type, such
       as Go's map[string]any or TypeScript's Record<string, unknown>,
@@ -15,6 +16,7 @@ decisions:
       reader's should question was carried as well. The merged map lost
       the type one tree did know, and the owner was asked twice about one
       thing a source already said.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-126.yaml#/decisions/ADR-126/decision]
     decision: |
       Where one tree writes a map open, additionalProperties: true, with
       a question of its own blocking that key, and another tree writes the
@@ -30,6 +32,7 @@ decisions:
       types that differ (the first tree's type kept so the field is read,
       ADR-122), true written by a tree that asks nothing about the values,
       and false against true or a type.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-126.yaml#/decisions/ADR-126/why]
     why: |
       A tree that writes true and asks what the values are is saying it
       does not know them; true is the place-holding value ADR-125 gives
@@ -58,6 +61,7 @@ decisions:
       the merged map has its value type at once, and a type that turns
       out wrong is one field to change, with diff saying whether the
       change breaks a client.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-126.yaml#/decisions/ADR-126/consequences]
     consequences: |
       Merging a code tree with an open map and a tree that types its
       values writes the map with that type and asks nothing about it, in

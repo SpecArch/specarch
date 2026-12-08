@@ -4,6 +4,7 @@ decisions:
     title: A field may say generatedDefault, an entity's mapping lists its table's plain indexes, the database reader writes them into an implementation fragment, and a list served two ways is two operations named after one handler
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-121.yaml#/decisions/ADR-121/context]
     context: |
       Point 10 of docs/estate.md, build item 12. Three things a database
       or a router of an estate says, and the specification could not, were
@@ -17,6 +18,7 @@ decisions:
       served two routes and the router reader named both by method and
       path with a could question each. The owner decided (decision 6 of
       docs/estate.md) that a reader may write an implementation fragment.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; sentence 10 has 36 words, more than 25 for a description; sentence 11 has 64 words, more than 25 for a description; sentence 12 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-121.yaml#/decisions/ADR-121/decision]
     decision: |
       A field gains generatedDefault, a SpecArch keyword with a closed set
       every stack shares: identifier, a new random UUID, on a field of
@@ -65,6 +67,7 @@ decisions:
       and the same paged answer, and refuses a twin the specification also
       declares. The dxlib dialect, which serves every operation as one
       POST, refuses listRoutes.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 8 has 32 words, more than 25 for a description; sentence 10 has 52 words, more than 25 for a description; sentence 13 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-121.yaml#/decisions/ADR-121/why]
     why: |
       A generated default is the database's and the stacks share the two
       that matter, so a closed set names them once and the idiom, which
@@ -103,6 +106,7 @@ decisions:
       a review is one line in the implementation file or one keyword on a
       field, and the questions an owner reads from an estate are fewer
       and each one real.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-121.yaml#/decisions/ADR-121/consequences]
     consequences: |
       The design schema gains generatedDefault, the implementation schema
       indexes on a mapping and listRoutes on a binding; the fragment

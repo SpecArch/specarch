@@ -4,6 +4,7 @@ decisions:
     title: A dxlib service's endpoints and privileges are read from the OpenAPI document dxlib emits, and the Go reader reads from its source only what dxlib cannot emit
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-076.yaml#/decisions/ADR-076/context]
     context: |
       Most of the owner's Go services are built on dxlib and dxlib_module
       (docs/dxlib-lessons.md). dxlib already writes, from what a service
@@ -23,6 +24,7 @@ decisions:
       which decides whether a caller must sign in at all, is code; the
       document names each operation's middlewares by their function names
       in x-dxlib-middlewares, and not what they check.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 75 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 6 has 62 words, more than 25 for a description; sentence 8 has 67 words, more than 25 for a description; sentence 9 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-076.yaml#/decisions/ADR-076/decision]
     decision: |
       For a dxlib service the emitted document is the printer of the
       endpoints: the project writes it with dxlib's own emitter after
@@ -67,6 +69,7 @@ decisions:
       answers, the list endpoints' search, filter and order whitelists,
       the tables and fields the handler touches, the role and privilege
       seeds, and the configuration keys read.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 5 is in the passive voice ("is decided by"); put who acts first; sentence 6 has 63 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 8 has 28 words, more than 25 for a description; sentence 9 has 47 words, more than 25 for a description; sentence 10 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-076.yaml#/decisions/ADR-076/why]
     why: |
       dxlib's emitter is a printer in the sense of ADR-044: it runs the
       service's own Define hooks, so an endpoint registered in a loop, by
@@ -100,6 +103,7 @@ decisions:
       documents-side reading would ask as not yet built. The rest
       is read from source because nothing at run time lists it: a handler
       body is code, and only a parser sees which getters it calls.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 1 is in the passive voice ("are mapped by"); put who acts first; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-076.yaml#/decisions/ADR-076/consequences]
     consequences: |
       On a service on dxlib_module most operations' privileges are mapped
       by the rule, each permission inferred and citing the operation that

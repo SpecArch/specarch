@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-requirements-1.0.schema.json
 problem:
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/problem/statement]
   statement: The specification of a system is scattered over documents that disagree with each other and drift from the code, so the people who build it guess at what was meant, a reviewer cannot see why a choice was made or what it rests on, and the people who use the system first see it at acceptance, where every change is the most expensive.
   stakeholders: [specification-author, implementer, reviewer]
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 1 is in the passive voice ("is judged by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/problem/why]
   why: Every part of SpecArch is judged by one question, whether it makes a human decision faster, more accurate or traceable (docs/principles.md, Goal); the problem is what that question answers.
 goals:
   GOAL-1:
@@ -30,10 +32,12 @@ goals:
     status: accepted
 outOfScope:
   OUT-1:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/outOfScope/OUT-1/statement]
     statement: SpecArch does not run, host or deploy the system it specifies; it writes the documents, the code and the checks, and the project's own pipeline runs them.
     why: Running the system would tie SpecArch to one host and one stack, against writing a design once and building it in more than one language.
   OUT-2:
     statement: SpecArch does not track who does what by when; that stays in the team's tracker, and the specification holds the scope and the order only.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/outOfScope/OUT-2/why]
     why: The delivery changes when a person is ill or an agent finishes early while the system does not (ADR-242), so the tracker keeps what changes with it.
   OUT-3:
     statement: SpecArch has no graphical editor; a specification is YAML text, reviewed in version control.

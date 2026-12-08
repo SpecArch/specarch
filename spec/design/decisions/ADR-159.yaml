@@ -4,6 +4,7 @@ decisions:
     title: extract go reads the checks of the clients, the application, the immediate caller and the audience, and the event writers, each named under the implementation file's http binding with the argument that carries the names; literal clients and services are written as callers and via, and everything else is asked; extract permissions reads a grant's client and through
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/context]
     context: |
       Item 5 of docs/caller-context.md, the readers. A service written the
       estate's way checks the application the person signed in through,
@@ -16,6 +17,7 @@ decisions:
       in the code cannot tell apart: whether that name is an application
       or a service is the client's kind, which the identity module holds
       and the code does not.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 5 has 58 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; sentence 7 has 33 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 11 has 125 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/decision]
     decision: |
       The http binding names applicationChecks, callerChecks and
       audienceChecks, each item a package, a function and the argument
@@ -57,6 +59,7 @@ decisions:
       application; two rows that disagree on the narrowing, a name used
       as subject and as through, what each client is and which token
       carries the application are must questions.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/consequences]
     consequences: |
       An implementation file without the new keys reads as before, and
       so does a client check without clientArgument. The swift,
@@ -66,6 +69,7 @@ decisions:
       the rows that carry it are named grants. The lending desk's sources
       are unchanged; the cases extract-go-caller-checks and
       extract-permissions-client-through hold the new readings.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/why]
     why: |
       applicationChecks beside clientChecks rather than one key, because
       one word must mean one thing and the two checks write different

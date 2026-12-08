@@ -4,6 +4,7 @@ decisions:
     title: specarch facts writes the code-facts dumps from the installed binary; the JavaScript reader is inside it on typescript-go copied into third_party at a pinned tag, with a Vue reader of its own, and the Swift and Dart readers are carried by it and built in a per-user cache
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 1 is in the passive voice ("were made by"); put who acts first; sentence 2 has 41 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/context]
     context: |
       Point 7 of docs/estate.md, second half of build item 8: the code-facts
       dumps of JavaScript, Swift and Dart were made by scripts of a SpecArch
@@ -20,6 +21,7 @@ decisions:
       the tsgo binary beside specarch, and to write a Go reader of the Vue
       parts the facts use, falling back to a Node helper for Vue only if
       it could not match the existing dumps.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 64 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 7 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/decision]
     decision: |
       specarch facts <language> <folder> <dump> writes the dump the
       scripts wrote, with the same checks of a committed folder, the same
@@ -44,6 +46,7 @@ decisions:
       into the user's cache ($XDG_CACHE_HOME, else the operating system's
       cache folder, under specarch/readers/<language>-<hash of the files>)
       and built there with swift build or dart pub get --enforce-lockfile.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 4 is in the passive voice ("are pinned by"); put who acts first; sentence 5 has 46 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/why]
     why: |
       The compiler's own Go source, because the reader's facts are the
       checker's answers, and only the checker gives them as TypeScript

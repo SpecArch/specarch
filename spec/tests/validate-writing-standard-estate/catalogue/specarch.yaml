@@ -1,0 +1,4 @@
+specarch: "1.0.0"
+info: { name: catalogue, title: Catalogue, version: 1.0.0 }
+problem:
+  statement: Members cannot find a book, because the shelf list of the library is kept on paper and is read by the clerks only.

@@ -4,6 +4,7 @@ decisions:
     title: extract documents reads a Markdown document's outline, its commitment sentences as requirements and its tables of fields, and merge joins a number of days to the one check that names it
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-048.yaml#/decisions/ADR-048/context]
     context: |
       Step 6 of docs/extraction.md, Building extract, reads the documents:
       the outline as clauses, a sentence that makes a commitment as an
@@ -14,6 +15,7 @@ decisions:
       requirement and the database's rule a check on an entity, and the
       merge matches elements by name within one section, so the two never
       met.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 60 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-048.yaml#/decisions/ADR-048/decision]
     decision: |
       extract documents reads one Markdown file into one document source,
       at the commit that last changed it. Its headings and numbered
@@ -33,6 +35,7 @@ decisions:
       has every word of the statement's subject in its name, the check
       satisfies the requirement; different numbers leave the statement
       out with one must question citing both.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 7 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-048.yaml#/decisions/ADR-048/why]
     why: |
       A Markdown reader needs no dependency: headings, paragraphs, lists,
       tables and fences are read line by line, while PDF and slide decks
@@ -57,6 +60,7 @@ decisions:
       check keeps its expression because it is what the system runs, and
       a question is about one stage, so it blocks the requirement's
       statement.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-048.yaml#/decisions/ADR-048/consequences]
     consequences: |
       The lending desk's manual merged with its database and router
       trees gives the loan period as one must question citing the

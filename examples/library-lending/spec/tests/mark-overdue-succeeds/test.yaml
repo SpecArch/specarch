@@ -7,4 +7,5 @@ when: the job markOverdue runs
 then: the loan due yesterday is overdue and LoanOverdue is published for it; the loan due today stays open
 verifies: [LIB-4]
 origin: inferred
+# specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/mark-overdue-succeeds/test.yaml#/tests/mark-overdue-succeeds/why]
 why: Drafted by specarch derive from the job's success path, then completed by hand from the acceptance criterion of LIB-4; the loan due today shows the job does not run a day early.

@@ -4,6 +4,7 @@ decisions:
     title: A question that blocks a decision is answered by a decision that rests on it; decide writes restsOn in the new record and leaves the blocked decision's origin as it is
     status: proposed
     date: "2026-10-30"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/context]
     context: |
       decide prints, for every entry a question blocked, that the entry is
       to carry origin decided and decidedIn the new record (ADR-155). A
@@ -13,6 +14,7 @@ decisions:
       another decision (origin_decision), so following decide's line
       made the specification invalid, and the record decide wrote said
       the same in its consequences.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/decision]
     decision: |
       For an entry of blocks that points into a decision the
       specification holds, decide writes restsOn with that decision in
@@ -31,11 +33,13 @@ decisions:
       blocked decision and that restsOn is added after specarch upgrade.
       A pointer into a decision the specification does not hold is
       printed as that: the new record rests on nothing.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/consequences]
     consequences: |
       What decide prints for a blocked decision is what validate
       accepts, and the link between the two decisions is written by the
       command, so specarch decision why and rests show it at once. The
       validator's rule that no decision is decided by another stays.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 1 is in the passive voice ("is superseded by"); put who acts first; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/why]
     why: |
       The validator's rule protects the record model decide follows: a
       decision is superseded by a later one or built on by one, never

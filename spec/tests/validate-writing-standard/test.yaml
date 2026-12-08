@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a specification whose texts break the writing standard ste: a statement of 29 words, an acceptance line with a passive and an idiom, and a step's action of 21 words"
+when: "validate is run"
+then: "it warns once at each text under writing_standard and names every rule it breaks; a line of 25 words, a passive without by and quoted words get no warning, and it exits 0"
+verifies: [SA-152]

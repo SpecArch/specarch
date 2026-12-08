@@ -4,6 +4,7 @@ decisions:
     title: specarch model prints the merged document with every node's file, line and column, the resolved references and the layout problems as one JSON document in RFC 8785's canonical form, in both builds
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 4 is in the passive voice ("are resolved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/context]
     context: |
       docs/diagrams.md, point G. An editor that shows a specification as
       SpecArch reads it needs the merged document, where every node came
@@ -13,6 +14,7 @@ decisions:
       the file of every node and the line and column of every value, the
       Swift build keeps the same for its validator, and the references
       are resolved by the validator's rules and kept by nothing.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 111 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/decision]
     decision: |
       specarch model <folder>... prints one JSON document on standard
       output, in both builds: specarchModel, the shape's version, and
@@ -30,6 +32,7 @@ decisions:
       An unreadable folder or one with no specification is exit status 2;
       a specification with layout problems is printed with them, status
       0.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/why]
     why: |
       One command in both builds, because the editor's Swift build reads
       the model through the Swift specarch and the conformance suite
@@ -54,6 +57,7 @@ decisions:
       acceptance test holds: an editor shows the specification the day
       the model exists, and what it shows is what validate checks, so a
       remark made in the editor lands on the entry validate would name.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/consequences]
     consequences: |
       A new command in both builds, with its design under
       spec/design/commands and the case model-writes-json; the readers

@@ -4,6 +4,7 @@ decisions:
     title: extract tables reads CSV, TSV and Excel registers into entities whose fields are inferred from every value of every file and stated by a template and its instructions, asks where the values do not settle a thing, and check and generate register close the loop on a filled file
     status: proposed
     date: "2026-11-01"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-215.yaml#/decisions/ADR-215/context]
     context: |
       Many systems keep their data model in registers, spreadsheets with
       a header row and a record per row, long before any database holds
@@ -20,6 +21,7 @@ decisions:
       between files of one register and between a filled file and its
       template, and a reader that chose one side by itself would write
       a guess into the design (docs/principles.md).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 3 is in the passive voice ("is named by"); put who acts first; sentence 4 has 96 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; sentence 7 has 66 words, more than 25 for a description; sentence 8 has 38 words, more than 25 for a description; sentence 9 has 27 words, more than 25 for a description; sentence 10 has 76 words, more than 25 for a description; sentence 11 has 59 words, more than 25 for a description; sentence 13 has 34 words, more than 25 for a description; sentence 14 has 83 words, more than 25 for a description; sentence 15 has 27 words, more than 25 for a description; sentence 16 is in the passive voice ("is read by"); put who acts first; sentence 17 has 63 words, more than 25 for a description; sentence 18 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-215.yaml#/decisions/ADR-215/decision]
     decision: |
       A new source of extract, tables, beside documents: one or more
       CSV, TSV or Excel files, each file a document source cited as a
@@ -103,6 +105,7 @@ decisions:
       warning. A plug-in answers a file that is not text with its bytes
       in base64 under encoding, which generate decodes and --check
       compares byte for byte.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-215.yaml#/decisions/ADR-215/consequences]
     consequences: |
       A register enters the specification as an entity a reviewer
       corrects rather than writes: the types, the required list and the
@@ -121,6 +124,7 @@ decisions:
       A register with a column of a type the rules do not name (a
       duration, a time of day) is read as text, with no question, since
       text holds it; naming more forms is a later change to the rules.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-215.yaml#/decisions/ADR-215/why]
     why: |
       Every value, not the first: a column typed by its first row is a
       guess the next row breaks, and a reader that reads them all can

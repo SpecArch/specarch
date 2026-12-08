@@ -4,6 +4,7 @@ decisions:
     title: approve refuses a role never heard, and the approval names the session, test session or communication record in which the documents were read
     status: proposed
     date: "2026-11-04"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-239.yaml#/decisions/ADR-239/context]
     context: |
       An approval record names the role that read the documents and the
       digest of what it read, but nothing in it shows that the role was
@@ -12,6 +13,7 @@ decisions:
       names, but only while something relies on it, and approve accepted
       any stakeholder, so a role nobody had talked to could approve, and
       be the first to object at acceptance.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-239.yaml#/decisions/ADR-239/decision]
     decision: |
       specarch approve refuses, with exit 1, a --by role that no
       communication record names as from or to, no session or test
@@ -30,12 +32,14 @@ decisions:
       Without --session approve prints a warning on standard error,
       writes the record and exits 0. validate checks the session of every
       approval record the same way, at its session key.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-239.yaml#/decisions/ADR-239/consequences]
     consequences: |
       A specification is approved only after at least one record shows
       the approving role was heard, so the first approval of a project
       starts by logging a session or a conversation. An approval record
       without session stays valid, and approve says each time that it
       names none.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-239.yaml#/decisions/ADR-239/why]
     why: |
       A refusal rather than a warning for an unheard role, because an
       approval is the one act the role does itself: a role that approves

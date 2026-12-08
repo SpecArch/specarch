@@ -16,6 +16,7 @@ entities:
       reviewer: {title: Reviewer, type: string, enum: [Kim, 'Lee, Pat']}
     required: [loanId, member, copies, status, fee]
     origin: inferred
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 89 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/entities/Loan/why]
     why: 'Inferred from the values of loans-2026-q1.csv (12 rows) and loans-2026-q2.csv (10 rows): loanId integer, 22 values, no blank, all distinct, column A; member email, 22 values, no blank, column B; copies integer, 22 values, no blank, column C; dueDate date, 20 values, 2 blanks, all distinct, column D; status one of "archived", "closed", "open" and "overdue", 22 values, no blank, column E; fee decimal of precision 3 and scale 2, 22 values, no blank, column F; reviewer one of "Kim" and "Lee, Pat", 5 values, 5 blanks, column G.'
     cites:
       - {source: loans-2026-q1, clause: 'A1:F13', says: 'A register of 12 rows with the columns Loan ID, Member, Copies, Due date, Status, Fee.'}

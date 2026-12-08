@@ -4,6 +4,7 @@ decisions:
     title: A file that does not parse keeps every entry that parses, holds a broken entry by its name, and reports nothing else of it
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/context]
     context: |
       A YAML parser stops at the first syntax error and returns nothing of
       the file. A fragment with one broken line lost every entry it held,
@@ -14,6 +15,7 @@ decisions:
       asked for --out exactly when the problems were needed. This goes
       against the first principle of docs/principles.md: a definition is
       never left unread because something in it is wrong.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 7 has 41 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 9 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/decision]
     decision: |
       When a file does not parse, every SpecArch file is read entry by
       entry by its indentation. An entry is parsed together with the keys
@@ -41,6 +43,7 @@ decisions:
       An implementation file is read the same way, so its targets name
       their output folders, and document problems writes the problems
       file without --out.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/why]
     why: |
       YAML lets a processor recover from a syntax error by ignoring part
       of the input as long as it reports the error (YAML 1.2.2, 3.3.1),
@@ -55,6 +58,7 @@ decisions:
       the entry out is what stops the cascade: a reference to a constraint
       or a field needs its name, and a check of its value is what the
       syntax error already reports.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/consequences]
     consequences: |
       One broken line costs one entry, not the file: the eleven errors of
       the broken constraint are two. What reads inside a held entry from

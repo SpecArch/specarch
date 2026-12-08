@@ -4,6 +4,7 @@ decisions:
     title: extract swift reads a code-facts dump that SwiftSyntax wrote, and turns its facts into screens, models, routes, clients and settings in Go
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 is in the passive voice ("is read by"); put who acts first; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 6 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-087.yaml#/decisions/ADR-087/context]
     context: |
       Step 17 of docs/extraction.md reads Swift, the first language
       read by a parser that does not run inside specarch (ADR-075). Swift
@@ -21,6 +22,7 @@ decisions:
       one sent as a JSON number is refused unless bounded or carried as
       a string, a menu entry carries no citation, and an entity never
       refers to a schema.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 66 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 8 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-087.yaml#/decisions/ADR-087/decision]
     decision: |
       The dump is a JSON object: codeFacts 1, the language, the parser's
       name and version, the folder's path from the repository's root,
@@ -58,6 +60,7 @@ decisions:
       itself, its build-setting values from the .xcconfig files. Every
       guess is a question at its file and line, as the reader table of
       extract.yaml lists.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 6 has 55 words, more than 25 for a description; sentence 8 is in the passive voice ("is written by"); put who acts first; sentence 9 has 28 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 14 has 43 words, more than 25 for a description; sentence 15 has 37 words, more than 25 for a description; sentence 16 has 43 words, more than 25 for a description; sentence 17 is in the passive voice ("is matched by"); put who acts first; sentence 18 has 43 words, more than 25 for a description; sentence 19 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-087.yaml#/decisions/ADR-087/why]
     why: |
       The dump keeps one place for the rules. Writing elements in Swift
       would split extract's rules across two languages and two
@@ -121,6 +124,7 @@ decisions:
       simulator, and since each guess is a question at its line, a
       change someone asks for on seeing them is an answer to that
       question.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-087.yaml#/decisions/ADR-087/consequences]
     consequences: |
       An iPhone or Mac app and a Vapor service are read from a committed
       dump; CI reads the dump and needs no Swift. Running the reader

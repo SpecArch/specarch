@@ -4,6 +4,7 @@ decisions:
     title: document --language writes every document target in English or Indonesian from a catalog of the texts the code writes, the technical terms kept in English
     status: accepted
     date: "2026-11-04"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/context]
     context: |
       The owner asked (2026-11-03) that every document target can be
       written in English or Indonesian, with the technical terms kept as
@@ -11,6 +12,7 @@ decisions:
       text is in the generators' code: about sixteen hundred headings,
       table headers, sentences and fragments, each written as a Go string
       and joined with the specification's names and values.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 67 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/decision]
     decision: |
       Every text a document writes goes through one lookup in the
       generators, keyed by the English text itself, a format with its
@@ -37,6 +39,7 @@ decisions:
       test case and the priority words must, should and could stay in
       English, and the rest is the Indonesian a colleague would say in a
       meeting.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 76 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/why]
     why: |
       A key that is the English text keeps the English output byte for
       byte the same, so every document check and approval stays as it
@@ -60,6 +63,7 @@ decisions:
       the language changes how a document is written, never what is
       read; an incomplete or wrong specification gives the same problems
       in every language, each marked at its entry.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/consequences]
     consequences: |
       A new language is one folder of catalog files and its tag in the
       option's enum; TestCatalogsComplete names every text it still

@@ -15,6 +15,7 @@ entities:
         scale: 2
     required: [loanId, member, copies, dueDate, status, fee]
     origin: inferred
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/entities/Loans2026Q1/why]
     why: 'Inferred from the values of loans-2026-q1.csv: loanId integer, 12 values, no blank, all distinct, column A; member email, 12 values, no blank, column B; copies integer, 12 values, no blank, column C; dueDate date, 12 values, no blank, all distinct, column D; status one of "closed", "open" and "overdue", 12 values, no blank, column E; fee decimal of precision 3 and scale 2, 12 values, no blank, column F.'
     cites:
       - {source: loans-2026-q1, clause: 'A1:F13', says: 'A register of 12 rows with the columns Loan ID, Member, Copies, Due date, Status, Fee.'}

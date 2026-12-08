@@ -24,31 +24,50 @@ standardOutput: |
      must requirement no scenario names, the requirements and techspec
      documents show the scenarios by topic with a sequence diagram, and a test
      names the scenarios it proves under proves.
-  6. Run `specarch gaps <folder>` for the open questions and what each holds
+  6. Write the text of a specification in Simplified Technical English, the
+     default writing standard: up to 20 words in a sentence of an instruction
+     (a step's action or check) and 25 in a description; one idea in each
+     sentence; the active voice and the simple present; the imperative for an
+     instruction; the articles written; one word for one thing, the same word
+     each time; no idioms or figures of speech; a list or a table for steps
+     and choices; technical names exactly as the code writes them. `specarch
+     validate` warns once at each text under writing_standard: a long
+     sentence, a passive with "by" and an idiom from its list; a person judges
+     the rest. Text in double quotes is a mention and is not read for the
+     passive or an idiom. `info.writingStandard: none` turns the check off;
+     "The writing standard" in docs/conventions.md has the rules.
+  7. A sprint follows one flow: the business requirements (intent,
+     stakeholders, needs), the requirements, the technical specification
+     (design and decisions), the code (implementation files and generate), the
+     tests, and the deployment (deployment, commissioning, operation); each
+     phase hands the next what it reads, and a change request from acceptance
+     starts the next sprint at the phase it concerns. docs/sdlc.md names the
+     files and commands of each phase.
+  8. Run `specarch gaps <folder>` for the open questions and what each holds
      up; then ask: `specarch gaps --next <folder>` gives the one question to
      put next, put it to the stakeholder it names with two to five options,
      each explained with its consequences, and one recommended, record the
      answer with `specarch decide`, and run `gaps --next` again; `specarch
      help asking` is the procedure.
-  7. What a stakeholder said in a meeting, a chat, an email or a call:
+  9. What a stakeholder said in a meeting, a chat, an email or a call:
      `specarch log <folder>` with who, when, how, what and the words as
      options writes the communication record beside the specification, prints
      a line per missing option saying what to ask the analyst, and guesses
      nothing; for an answer it prints the `specarch decide --record` line;
      `specarch help asking` has the procedure.
-  8. Write what people read with `specarch document <target> --out <folder>
-     <folder>` (techspec, requirements, problems, questions, manual and the
-     others); once the owner has read them, they record the approval with
-     `specarch approve`.
-  9. Write code with `specarch generate <target> <folder>`; it refuses an
-     unapproved specification unless `--unapproved` makes the output a draft.
-     `--dry-run` lists what it would write; `--check` fails when the files on
-     disk differ, so run it before each commit and in CI.
-  10. For a system that exists already: `specarch extract <source>` once per
+  10. Write what people read with `specarch document <target> --out <folder>
+      <folder>` (techspec, requirements, problems, questions, manual and the
+      others); once the owner has read them, they record the approval with
+      `specarch approve`.
+  11. Write code with `specarch generate <target> <folder>`; it refuses an
+      unapproved specification unless `--unapproved` makes the output a draft.
+      `--dry-run` lists what it would write; `--check` fails when the files on
+      disk differ, so run it before each commit and in CI.
+  12. For a system that exists already: `specarch extract <source>` once per
       surface (documents, database, router, code), `specarch merge` the trees,
       then validate and gaps; `specarch check` compares the specification with
       the code's own tables later.
-  11. When a release moves the formats: `specarch upgrade --dry-run <folder>`
+  13. When a release moves the formats: `specarch upgrade --dry-run <folder>`
       lists the changes and the steps left to the author, `specarch upgrade
       <folder>` makes them.
 

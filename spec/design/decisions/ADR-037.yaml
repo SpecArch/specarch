@@ -4,6 +4,7 @@ decisions:
     title: A specification names its accessibility target, WCAG 2.2 at a level, and the design is checked against it
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 2 is in the passive voice ("are decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-037.yaml#/decisions/ADR-037/context]
     context: |
       WCAG 2.2 (W3C Recommendation, October 2023) is the conformance
       target of nearly every accessibility law and procurement rule, as
@@ -14,6 +15,7 @@ decisions:
       identified in text (3.3.1), status messages are announced (4.1.3).
       A specification can check those before a screen exists. Without a
       label, a page can only show a field's name.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-037.yaml#/decisions/ADR-037/decision]
     decision: |
       accessibility names the target once, with its standard (WCAG 2.2)
       and its level (A, AA or AAA). With it, the validator checks that every
@@ -25,11 +27,13 @@ decisions:
       meets each; every other criterion of the level is a person's to check
       at commissioning. This decision is D6 of docs/ui-design.md and the
       owner confirmed it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-037.yaml#/decisions/ADR-037/consequences]
     consequences: |
       A specification that claims a level shows, criterion by criterion,
       what is settled in the design and what is left to the build and to a
       person at commissioning. Contrast and colour join the checked
       criteria once a theme declares its colours.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-037.yaml#/decisions/ADR-037/why]
     why: |
       Checking only when a target is named keeps specifications without a
       user interface, or written before this keyword, free of warnings

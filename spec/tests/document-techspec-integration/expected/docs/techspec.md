@@ -6,7 +6,7 @@ Version 1.0.0 of the specification: 1 requirement, 1 entity, 2 HTTP operations, 
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the specification lists no stakeholders, so no role has confirmed that the list is complete; list under stakeholders every role with an interest in the system, then add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]
 
@@ -153,6 +153,8 @@ sequenceDiagram
 ### Workflow waiver
 
 A fee waiver is approved by a supervisor, then the loan is returned and its fee posted.
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is approved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/workflows/waiver/description]
 
 Starts when requestWaiver accepts a request and answers 202; the request waits as a Loan. It is approved at approve (fees.approve, within P3D) and a refusal ends it. The person who made the request never approves it.
 

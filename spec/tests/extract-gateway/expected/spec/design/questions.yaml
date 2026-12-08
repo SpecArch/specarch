@@ -14,6 +14,7 @@ questions:
     priority: must
     blocks: ['#/gateways/api/token']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: The gateway table shows a lookup by a claim and not the verifier that checks the token first; a claim read before the signature is checked is no gateway the meta-model holds.
   # specarch-problem: question: open_question: (should, decision) What does gateway api answer itself, with which status and problem type, when the token is missing or wrong, when the aud names no service, and when the service fails or does not answer in time? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:

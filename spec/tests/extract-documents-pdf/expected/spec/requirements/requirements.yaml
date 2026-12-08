@@ -54,6 +54,6 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: lending-rules, clause: page 2, says: 'Not held: page 2 holds no text: a scanned page is a picture of text, which is not read; read the page''s text from a copy that holds it.'}

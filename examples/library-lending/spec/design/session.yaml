@@ -4,6 +4,7 @@ session:
   idleTimeout: PT30M
   absoluteTimeout: PT12H
   satisfies: [LIB-6]
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/session.yaml#/session/why]
   why: A desk terminal left unattended must not keep showing member records, so a session ends after half an hour without a request; a day's shift never needs more than twelve hours.
   cites:
     - source: data-protection-rules

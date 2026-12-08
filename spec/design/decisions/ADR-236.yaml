@@ -4,6 +4,7 @@ decisions:
     title: A workflow keeps the as-is under asIs beside the to-be while a business process changes, checked by the workflow's rules, listed as a transition by the changes document and specarch diff, and generated only with --as-is
     status: proposed
     date: "2026-11-04"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 3 is in the passive voice ("was found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/context]
     context: |
       A business process changes over weeks or months. While the team
       builds the new process (the to-be), people still work by the old
@@ -13,6 +14,7 @@ decisions:
       adds, changes and removes, the steps, the approvers, the operations,
       the pages and the tests it reaches, was found by reading two
       versions side by side, and often late, in acceptance.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 40 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 8 has 107 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/decision]
     decision: |
       A workflow may hold asIs: the workflow as the business runs it
       today, in the workflow's shape without asIs, so an as-is never
@@ -56,6 +58,7 @@ decisions:
       is still in the problems file. The
       documents describe the to-be, the technical specification saying
       that the as-is is kept.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/consequences]
     consequences: |
       A specification with no asIs reads, validates, documents, diffs and
       generates as before: the Transitions section and the transition
@@ -67,6 +70,7 @@ decisions:
       the transition list names it. Moving the requests already waiting
       in the as-is to the to-be is the engine's and the migration's work
       and is not specified here.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 87 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 has 49 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/why]
     why: |
       The to-be is the workflow's own keys and the as-is is nested, rather
       than two entries of one name each carrying variant: as-is or

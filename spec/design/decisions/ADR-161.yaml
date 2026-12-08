@@ -4,6 +4,7 @@ decisions:
     title: The TypeScript screens call a service in the dxlib dialect as it serves it and perform its pre-key handshake in the browser through the Web Crypto API
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-161.yaml#/decisions/ADR-161/context]
     context: |
       ADR-145 lets an operation travel in a handshake's envelope and fixes
       the bytes per stack; the one stack that makes them is dxlib, whose
@@ -17,6 +18,7 @@ decisions:
       tell the dialect, since specarch handed it only the implementation
       files that name the ui target, and the dialect is the service's
       file's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 4 has 71 words, more than 25 for a description; sentence 6 has 97 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 10 has 65 words, more than 25 for a description; sentence 11 has 41 words, more than 25 for a description; sentence 13 has 62 words, more than 25 for a description; sentence 14 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-161.yaml#/decisions/ADR-161/decision]
     decision: |
       specarch generate tells every plug-in the dialect the API is served
       in: apiDialect in its request is dxlib when an implementation
@@ -66,6 +68,7 @@ decisions:
       calls the standard dialect only, so a service in the dxlib dialect
       is an error at the root for it; the plain JavaScript screens call
       both (ADR-164).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-161.yaml#/decisions/ADR-161/consequences]
     consequences: |
       A dxlib service gets a web front end from the same specification as
       its server and its Go client, and the three agree on the envelope by
@@ -81,6 +84,7 @@ decisions:
       portable way streams a fetch to a file on disk, so it is held up to
       the operation's maxResponseBytes; the transport's download answers
       the bytes as a stream, for a page that writes them elsewhere.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-161.yaml#/decisions/ADR-161/why]
     why: |
       The dialect is a fact of the service, declared once on its openapi
       target; reading it from there through the request keeps one place to

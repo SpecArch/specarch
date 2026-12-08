@@ -2,6 +2,7 @@
 commands:
   facts:
     summary: Write the code-facts dump extract reads of a committed folder
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 44 words, more than 25 for a description; sentence 6 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/facts.yaml#/commands/facts/description]
     description: |
       Reads a committed folder of code with the reader of its language and
       writes the code-facts dump that specarch extract of that language
@@ -39,6 +40,7 @@ commands:
     permission: public
     options:
       dry-run:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/facts.yaml#/commands/facts/options/dry-run/description]
         description: Read the folder and write nothing; print the dump it would write, and for the Swift or the Dart reader the cache folder it would write the reader into when it is not there yet, as would write <path>, without building or running that reader.
         schema: { type: boolean, default: false }
     arguments:
@@ -68,4 +70,5 @@ commands:
       "1": "Commit the folder's changes and track its files, or install the toolchain of the reader named on standard error, then run it again."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-44]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/facts.yaml#/commands/facts/why]
     why: A team that installs the binary has no checkout of this repository, so the readers come with the binary; the JavaScript reader is the TypeScript compiler's own Go source inside it, and the Swift and Dart readers, which need their own toolchains, are built from the pinned files it carries.

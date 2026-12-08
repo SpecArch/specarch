@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Loans
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The registers in loans.csv, read at commit 3081c6a05174e9e01aadae1f04b0e4805c6d5d99: each file is a document source cited as a spreadsheet program shows it (C17, or Register!C17 in a workbook), each register an entity whose fields are its columns, their types inferred from every value of every file unless a template or the instructions state them, and what the values do not settle a question.
   tracksOrigin: true

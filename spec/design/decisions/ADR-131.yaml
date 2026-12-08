@@ -4,6 +4,7 @@ decisions:
     title: The steps a request passes before an operation's handler are declared once as middlewares, and each operation lists the ones it runs
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-131.yaml#/decisions/ADR-131/context]
     context: |
       A web framework runs a chain of functions before an endpoint's
       handler: a session check, a permission check, a tenant, a rate
@@ -17,6 +18,7 @@ decisions:
       technical specification and every other document said nothing of
       them, so a reader of the specification could not tell which
       operations need a session, and an owner could not review the chain.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 6 has 43 words, more than 25 for a description; sentence 9 has 71 words, more than 25 for a description; sentence 10 has 61 words, more than 25 for a description; sentence 12 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-131.yaml#/decisions/ADR-131/decision]
     decision: |
       The design gains middlewares, a section of named elements of the
       design stage, keyed by kebab-case name: each declares what the step
@@ -65,6 +67,7 @@ decisions:
       the cross-cutting concepts with what it does, its refusals and the
       operations that run it. The HTML page links each name to its
       element.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; sentence 7 has 40 words, more than 25 for a description; sentence 9 has 39 words, more than 25 for a description; sentence 9 is in the passive voice ("is named by"); put who acts first; sentence 10 has 41 words, more than 25 for a description; sentence 10 is in the passive voice ("is kept by"); put who acts first; sentence 11 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-131.yaml#/decisions/ADR-131/why]
     why: |
       The owner asked for the chain to be visible in the specification,
       per operation and in order, with what each step checks and refuses,
@@ -104,6 +107,7 @@ decisions:
       the element. The acceptance test holds: an owner sees each
       operation's chain early, in the technical specification, and a
       remark on it changes one list or one middleware.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-131.yaml#/decisions/ADR-131/consequences]
     consequences: |
       The design schema, its fragment schemas and the Swift embed gain
       middlewares, and the implementation schema gains

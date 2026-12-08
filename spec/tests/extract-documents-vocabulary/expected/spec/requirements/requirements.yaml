@@ -66,6 +66,6 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: handbuch, clause: "3", says: 'Not held: a code block at line 40: code in a document is not read as a commitment.'}

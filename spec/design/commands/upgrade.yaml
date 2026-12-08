@@ -2,6 +2,7 @@
 commands:
   upgrade:
     summary: Move a specification and its files to the newest version of each format, or list what moving them changes
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 91 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; sentence 6 has 141 words, more than 25 for a description; sentence 12 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/upgrade.yaml#/commands/upgrade/description]
     description: |
       Reads each specification given as validate does, with every file it
       is read from: the root file, the stage files and the tests, the
@@ -79,4 +80,5 @@ commands:
     remedies:
       "1": "Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again."
       "2": "Read the reason on standard error; correct the command line or the path it names, and run it again."
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/upgrade.yaml#/commands/upgrade/why]
     why: A specification that exists keeps validating on its own version, and one command moves it, so no author rewrites a version line, a hint or a renamed key by hand, and the dry run shows every edit before any is made.

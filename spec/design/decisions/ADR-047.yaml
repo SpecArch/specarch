@@ -4,6 +4,7 @@ decisions:
     title: A date moves by whole days written as an ISO 8601 duration, date + duration("P14D")
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-047.yaml#/decisions/ADR-047/context]
     context: |
       A due date fourteen days after the loan date is a common rule, and
       databases hold it as a check: PostgreSQL writes it due_on = loaned_on
@@ -12,6 +13,7 @@ decisions:
       it into a question. CEL adds a duration to a timestamp, but has no
       date type, and its duration() reads a protocol buffers duration, a
       fixed number of seconds written as "336h", with no unit for a day.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-047.yaml#/decisions/ADR-047/decision]
     decision: |
       duration(x) takes a quoted ISO 8601 duration in days, hours, minutes
       and seconds, the form every other duration in SpecArch is written
@@ -24,6 +26,7 @@ decisions:
       date + n on PostgreSQL and Oracle, DATEADD on SQL Server, + INTERVAL
       n DAY on MariaDB. The database reader translates PostgreSQL's date
       plus a whole number into this form.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-047.yaml#/decisions/ADR-047/why]
     why: |
       A bare number names no unit, and CEL refuses to mix types without a
       written conversion so that a reader never has to guess one; date +

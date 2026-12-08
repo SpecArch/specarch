@@ -4,12 +4,14 @@ decisions:
     title: Insights and Notes are labelled paragraphs, after the table for an element shown as a row
     status: accepted
     date: "2026-10-07"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-015.yaml#/decisions/ADR-015/context]
     context: |
       A document shows an element either under a heading of its own (an
       entity, an operation, a requirement in the requirements
       specification, a decision) or as one row of a table (a stakeholder,
       a need, a setting, a step). A table cell cannot hold a paragraph,
       and an Insight or a Note can be several sentences long.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-015.yaml#/decisions/ADR-015/decision]
     decision: |
       An Insight is one paragraph that starts with `Insight:` in bold; a
       Note is one paragraph that starts with `Note:` in bold and reads
@@ -21,6 +23,7 @@ decisions:
       a Sources table of exactly the sources its Notes name. The
       traceability matrix names elements by ID only and carries no
       Insights; they are in the documents that describe the elements.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-015.yaml#/decisions/ADR-015/why]
     why: |
       A bold label and no other mark is the least a reader has to learn:
       plain Markdown, readable as text, with no symbol to decode, and the

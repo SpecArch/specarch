@@ -6,6 +6,7 @@ questions:
     priority: should
     blocks: ['#/entities/DeskLoans/properties/notes']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: A JSON column holds any JSON value; the schema it holds is what the code that writes it or a document says, and an entity's field holding a schema says how it is kept (ADR-063).
     cites:
       - {source: code, clause: 'db/model.go:23', says: Declares the column notes as jsonb.}
@@ -56,6 +57,7 @@ questions:
     priority: must
     blocks: [entities]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: A table's schema and name are read where they are literals, or a NewModelDBSchema call with a literal name assigned once; an entity is never named from a guess.
     cites:
       - {source: code, clause: 'db/model.go:38', says: Calls NewModelDBTable with name tableName(...).}
@@ -66,6 +68,7 @@ questions:
     priority: must
     blocks: [entities]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: A table's schema and name are read where they are literals, or a NewModelDBSchema call with a literal name assigned once; an entity is never named from a guess.
     cites:
       - {source: code, clause: 'db/model.go:40', says: Calls NewModelDBTable with schema nil.}
@@ -136,6 +139,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1branches~1list/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
     why: A whitelist computed at run time is not known by syntax, and only the whitelist says which fields a caller may search, order and filter by.
     cites:
       - {source: code, clause: 'api/tables.go:13', says: 'NewDXTableSimple makes the table public.branches, with whitelists that are not literal lists of names.'}
@@ -166,6 +170,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1branches~1list/post/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-22/why]
     why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /branches/list? It is declared at api/endpoints.go:16, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
   Q-23:
@@ -174,6 +179,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1branches~1list/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-23/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:16', says: Registers POST /branches/list with NewEndPoint.}
@@ -184,6 +190,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/post/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-24/why]
     why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /loans/list? It is declared at api/endpoints.go:12, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]
   Q-25:
@@ -192,6 +199,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-25/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:12', says: Registers POST /loans/list with NewEndPoint.}
@@ -220,6 +228,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1open/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-28/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:19', says: Registers POST /loans/open with NewEndPoint.}
@@ -268,6 +277,7 @@ questions:
     priority: must
     blocks: ['#/roles/desk-staff']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-33/why]
     why: A seed that did not run, or whose rows something removed, is not a grant; the tables the check reads, printed as a permission table, say what is granted, and merging it answers this.
     cites:
       - {source: code, clause: 'seed/seed.go:16', says: Seeds role desk-staff.}
@@ -278,6 +288,7 @@ questions:
     priority: must
     blocks: ['#/roles/supervisor']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-34/why]
     why: A seed that did not run, or whose rows something removed, is not a grant; the tables the check reads, printed as a permission table, say what is granted, and merging it answers this.
     cites:
       - {source: code, clause: 'seed/seed.go:20', says: Seeds role supervisor.}
@@ -288,6 +299,7 @@ questions:
     priority: must
     blocks: ['#/permissions/branches.read/description', '#/permissions/loans.renew/description', '#/permissions/loans.write/description']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-35/why]
     why: The source names the privilege an endpoint checks or a seed grants, and a seed's description is read only as a literal of the privilege's insert.
   # specarch-problem: question: open_question: (must, decision) Which role grants each permission: loans.write? Decided by system-owner. Answer with a decision record that names Q-36 under answers. [Q-36]
   Q-36:
@@ -312,7 +324,7 @@ questions:
     priority: could
     blocks: ['#/entities/DeskLoans']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'db/model.go:24', says: 'Not held: column desk.loans.place, DataTypeGeometryPoint: the meta-model has no type for it; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: db/model.go:25: column desk.loans.shelf: its Type shelfType is not one of dxlib's data types by name; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-39 under answers. [Q-39]
@@ -322,7 +334,7 @@ questions:
     priority: could
     blocks: ['#/entities/DeskLoans']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'db/model.go:25', says: 'Not held: column desk.loans.shelf: its Type shelfType is not one of dxlib''s data types by name; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: db/model.go:26: column desk.loans.weight, real: a 32-bit float; written as a double, which holds every value of it. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-40 under answers. [Q-40]
@@ -332,7 +344,7 @@ questions:
     priority: could
     blocks: ['#/entities/DeskLoans']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'db/model.go:26', says: 'Not held: column desk.loans.weight, real: a 32-bit float; written as a double, which holds every value of it.'}
   # specarch-problem: question: open_question: (could, decision) Not held: db/model.go:17: table desk.loans: its fields' IsUnique and References say how the database keeps a column, which the catalogue dump reads; left to it. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-41 under answers. [Q-41]
@@ -342,7 +354,7 @@ questions:
     priority: could
     blocks: ['#/entities/DeskLoans']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'db/model.go:17', says: 'Not held: table desk.loans: its fields'' IsUnique and References say how the database keeps a column, which the catalogue dump reads; left to it.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/tables.go:5: the paging list of POST /loans/list searches, orders and filters by the fields its table's constructor lists, and the meta-model holds no such list on an operation; cited at the operation. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-42 under answers. [Q-42]
@@ -352,7 +364,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1list/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/tables.go:5', says: 'Not held: the paging list of POST /loans/list searches, orders and filters by the fields its table''s constructor lists, and the meta-model holds no such list on an operation; cited at the operation.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:16: the endpoint POST /branches/list: dxlib names it branches_list from its URI, which is not camelCase, as an operationId is; it is named postBranchesList. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-43 under answers. [Q-43]
@@ -362,7 +374,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1branches~1list/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:16', says: 'Not held: the endpoint POST /branches/list: dxlib names it branches_list from its URI, which is not camelCase, as an operationId is; it is named postBranchesList.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:12: the endpoint POST /loans/list: dxlib names it loans_list from its URI, which is not camelCase, as an operationId is; it is named postLoansList. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-44 under answers. [Q-44]
@@ -372,7 +384,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1list/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:12', says: 'Not held: the endpoint POST /loans/list: dxlib names it loans_list from its URI, which is not camelCase, as an operationId is; it is named postLoansList.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:12: the endpoint POST /loans/list declares no content type and the parameters search_text, row_per_page and page_index, which dxlib reads from the X-Var header as JSON; the meta-model holds no parameter carried in a header as JSON; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-45 under answers. [Q-45]
@@ -382,7 +394,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1list/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:12', says: 'Not held: the endpoint POST /loans/list declares no content type and the parameters search_text, row_per_page and page_index, which dxlib reads from the X-Var header as JSON; the meta-model holds no parameter carried in a header as JSON; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:19: the endpoint POST /loans/open: dxlib names it loans_open from its URI, which is not camelCase, as an operationId is; it is named postLoansOpen. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-46 under answers. [Q-46]
@@ -392,7 +404,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1open/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:19', says: 'Not held: the endpoint POST /loans/open: dxlib names it loans_open from its URI, which is not camelCase, as an operationId is; it is named postLoansOpen.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:19: the endpoint POST /loans/open declares no content type and the parameters branch_code and title, which dxlib reads from the X-Var header as JSON; the meta-model holds no parameter carried in a header as JSON; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-47 under answers. [Q-47]
@@ -402,7 +414,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1open/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:19', says: 'Not held: the endpoint POST /loans/open declares no content type and the parameters branch_code and title, which dxlib reads from the X-Var header as JSON; the meta-model holds no parameter carried in a header as JSON; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: seed/seed.go:25: grant of LOANS.READ to "Branch_Manager": the role's name is not kebab-case, which a role name is; left out. Does the specification need it, written another way or described by hand? It blocks roles. Decided by system-owner. Answer with a decision record that names Q-48 under answers. [Q-48]
@@ -412,7 +424,7 @@ questions:
     priority: could
     blocks: [roles]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'seed/seed.go:25', says: 'Not held: grant of LOANS.READ to "Branch_Manager": the role''s name is not kebab-case, which a role name is; left out.'}
   # specarch-problem: question: open_question: (should, decision, certain) api/endpoints.go:24: the registration of POST /loans/open at api/endpoints.go:19 declares the parameter title, and the handler api.OpenLoan of POST /loans/open reads it nowhere in its own body, which calls no function of the module. Are they needed, or does the handler miss reading them? Decided by system-owner. Answer with a decision record that names Q-49 under answers. [Q-49]

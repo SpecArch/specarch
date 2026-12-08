@@ -4,6 +4,7 @@ decisions:
     title: An algorithm may be a decision table, its rules checked for overlap and gaps by its hit policy, each rule a worked example
     status: proposed
     date: "2026-10-27"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-199.yaml#/decisions/ADR-199/context]
     context: |
       An algorithm is a formula in SpecArch's subset of CEL with worked
       examples (ADR-004). Many rules a business states are not
@@ -13,6 +14,7 @@ decisions:
       cases nobody thought of stay hidden: the formula gives some value
       for them, and no example asks which. Business people already keep
       these rules as tables, a row per case.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 7 is in the passive voice ("be matched by"); put who acts first; sentence 9 has 30 words, more than 25 for a description; sentence 13 has 34 words, more than 25 for a description; sentence 14 has 30 words, more than 25 for a description; sentence 16 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-199.yaml#/decisions/ADR-199/decision]
     decision: |
       An algorithm gives table in place of formula, after DMN 1.5's
       decision table: the inputs are its columns, and rules, in order,
@@ -59,6 +61,7 @@ decisions:
       example and on the algorithm's examples, which are checked against
       the table as a formula's are. examples is then optional; pseudocode
       is required as for a formula.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-199.yaml#/decisions/ADR-199/consequences]
     consequences: |
       An algorithm with a formula is unchanged. The technical
       specification draws a table as a table, a column per input and the
@@ -67,6 +70,7 @@ decisions:
       generators still write a test per worked example under examples;
       a test per rule is a later addition, since a plug-in reads the
       specification as data and the rule's example is the validator's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 71 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; sentence 9 has 45 words, more than 25 for a description; sentence 10 has 36 words, more than 25 for a description; sentence 11 has 43 words, more than 25 for a description; sentence 12 has 74 words, more than 25 for a description; sentence 13 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-199.yaml#/decisions/ADR-199/why]
     why: |
       DMN 1.5 is the standard business modellers read for decision
       tables, so its words are taken: rule, hit policy, unique and first,

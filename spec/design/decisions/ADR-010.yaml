@@ -4,12 +4,14 @@ decisions:
     title: A specification is a folder tree with one root file, specarch.yaml
     status: accepted
     date: "2026-10-07"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/context]
     context: |
       One file for a whole system grows past what a reader can navigate,
       and the stages of the life cycle (requirements, design, tests,
       deployment, commissioning) each have their own readers and their own
       pace of change. Tools need one fixed name to find a project's root,
       as `go.mod`, `Cargo.toml` and `package.json` give theirs.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 39 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 8 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/decision]
     decision: |
       A specification is one folder. Its root file is `specarch.yaml`,
       which names the system, its version, the stages it keeps as folders
@@ -30,6 +32,7 @@ decisions:
       `$ref: "#/entities/Loan"`, `satisfies: [SA-1]`. No reference names
       a file. A diagnostic names the file and line of the node, and the
       YAML path in the merged document.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/why]
     why: |
       The folder names say what is inside, so a reader walks to a thing
       instead of searching a file; the root file's `stages` list is the

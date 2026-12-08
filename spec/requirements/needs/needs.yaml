@@ -36,16 +36,19 @@ needs:
     status: accepted
     goals: [GOAL-4]
   NEED-8:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-8/statement]
     statement: I want to build a specification from the documents and code that exist, without inventing what they do not say, and to see at every step what is still missing and what can already be made.
     stakeholders: [specification-author, reviewer]
     status: accepted
     goals: [GOAL-4]
   NEED-9:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-9/statement]
     statement: I want the tests a specification implies, with the ones that matter most written first and the rest listed with the reason they were left out.
     stakeholders: [specification-author, implementer]
     status: accepted
     goals: [GOAL-2]
   NEED-10:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-10/statement]
     statement: I want to show what a specification builds long before it is finished, and to take a remark from someone looking at the result back into the specification, knowing what it reaches, and out again in the next build.
     stakeholders: [reviewer, specification-author]
     status: accepted

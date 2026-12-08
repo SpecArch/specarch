@@ -4,6 +4,7 @@ decisions:
     title: A test run is a record beside the specification, with each result mapped to a test of the specification; specarch log test-run imports a JUnit XML file under records/ as its evidence, keeps a result that maps to no test and reports it, and opens a defect for a failure only when asked; the testruns document writes the runs and the failures per element and per requirement, run by run
     status: proposed
     date: "2026-11-03"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-230.yaml#/decisions/ADR-230/context]
     context: |
       The tests of a specification say what is checked and which
       requirements each verifies; whether they pass is known only to the
@@ -19,6 +20,7 @@ decisions:
       testsuites holding testsuite elements holding testcase elements,
       each with a name and a classname and a failure, error or skipped
       child when it did not pass.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 124 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; sentence 4 has 104 words, more than 25 for a description; sentence 5 has 49 words, more than 25 for a description; sentence 5 is in the passive voice ("is warned by"); put who acts first; sentence 6 has 87 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; sentence 9 has 64 words, more than 25 for a description; sentence 10 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-230.yaml#/decisions/ADR-230/decision]
     decision: |
       A test run, records/test-runs/TR-<n>.yaml, is one execution of the
       tests on one build: the environment, the version (a release record)
@@ -80,6 +82,7 @@ decisions:
       without naming them, since nothing tells whether one runs an
       internal element (ADR-119). The timeline places each run at its
       instant.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-230.yaml#/decisions/ADR-230/consequences]
     consequences: |
       What a build showed is kept beside the specification and checked
       like the other records: a results file changed after the import
@@ -94,6 +97,7 @@ decisions:
       A defect is never opened by a failure alone: a test fails for a
       flaky host as well as for a fault, and the person who runs the
       import decides which failures are defects and how severe.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 49 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; sentence 11 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-230.yaml#/decisions/ADR-230/why]
     why: |
       The results file is the evidence of the run, under records/ with
       its SHA-256, rather than a path outside the records, because a run

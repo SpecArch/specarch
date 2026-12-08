@@ -4,6 +4,7 @@ decisions:
     title: A dependency says how it is reached and called, and a call says how it is made, mapped, retried and answered
     status: proposed
     date: "2026-10-28"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-200.yaml#/decisions/ADR-200/context]
     context: |
       A dependency is a name, a kind, a protocol and a time limit, and an
       operation lists the dependencies it calls (ADR-134). Everything
@@ -15,6 +16,7 @@ decisions:
       and what the caller is told when the other system refuses. These
       are the decisions that break an integration in production, and a
       reader of the specification could neither take nor review them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 6 has 66 words, more than 25 for a description; sentence 12 has 85 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; sentence 14 has 76 words, more than 25 for a description; sentence 16 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-200.yaml#/decisions/ADR-200/decision]
     decision: |
       A dependency may say auth, how this system proves itself to it:
       none, apiKey, basic (RFC 7617), bearer (RFC 6750),
@@ -64,6 +66,7 @@ decisions:
       made fire and forget is not waited for, so its cases, and those of
       a dependency called only fire and forget, end with the operation
       succeeding all the same.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-200.yaml#/decisions/ADR-200/consequences]
     consequences: |
       A plain calls entry is a sync call with nothing more said, and
       every reader of calls reads the name of an object entry from its
@@ -79,6 +82,7 @@ decisions:
       paths is read and not checked against that specification's fields;
       the path itself is checked as other references between
       specifications are.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-200.yaml#/decisions/ADR-200/why]
     why: |
       A call's contract is written on the call, not on the dependency,
       since the values mapped and the answer an error becomes are the

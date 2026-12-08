@@ -4,12 +4,14 @@ decisions:
     title: Tokens are declared formats with a lifetime, a signature algorithm, claims as properties under the one wire-name rule, and checks over the claims, after RFC 7519, RFC 7518 and RFC 8725, and a claim fills the caller property of its name
     status: accepted
     date: "2026-10-13"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-097.yaml#/decisions/ADR-097/context]
     context: |
       An identity service issues access, refresh, step-up, delegated and
       machine tokens, each with its own claims and lifetime, and the
       claims were only in prose, so a requirement such as the actor
       claim never equals the subject could not be checked against the
       binding. The caller's properties need a declared source.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 75 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-097.yaml#/decisions/ADR-097/decision]
     decision: |
       tokens is an object of the design stage keyed by camelCase name.
       Each has a format, jwt or opaque; a lifetime; for a JWT a
@@ -29,6 +31,7 @@ decisions:
       openapi writes the bearer scheme the default token gives. A
       specification with a session and no tokens writes none of this,
       and the session fills the caller's properties at sign-in.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-097.yaml#/decisions/ADR-097/consequences]
     consequences: |
       A claim's rule is checked where the token is accepted, and the
       caller's properties have a declared origin per token without a
@@ -37,6 +40,7 @@ decisions:
       operations that accept them; a token exchange is an operation
       whose response is the token. The signing key is a secret and is
       never in a specification.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-097.yaml#/decisions/ADR-097/why]
     why: |
       RFC 7519 defines the claims and their meanings, and its registered
       names are single lower-case words, so the one wire-name rule of

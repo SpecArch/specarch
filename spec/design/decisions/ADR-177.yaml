@@ -4,6 +4,7 @@ decisions:
     title: A YAML syntax error is reported in the validator's own words, the same in both builds, with the parser's message on standard error
     status: accepted
     date: "2026-10-22"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 3 has 70 words, more than 25 for a description; sentence 3 is in the passive voice ("were printed by"); put who acts first; sentence 4 has 43 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/context]
     context: |
       The Go build reads YAML with go.yaml.in/yaml/v3 and the Swift
       build with libyaml through Yams. Both come from libyaml and give
@@ -25,6 +26,7 @@ decisions:
       (BUG-056). Both builds must print the same bytes for a broken file
       as for a valid one (ADR-138), and the problems file is written from
       the same lines.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 53 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 9 has 31 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 12 is in the passive voice ("is found by"); put who acts first; sentence 13 has 45 words, more than 25 for a description; sentence 14 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/decision]
     decision: |
       - A parser's message picks a class, and the problem line says the
         class's sentence: what is wrong and what to do. One table, the
@@ -64,6 +66,7 @@ decisions:
       - An unclosed [ or { on the first line of a file is reported at
         line 1; yaml.v3 names no line for it, and 1 was added to the
         line 1 that stands for none.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/why]
     why: |
       The two parsers' messages are their own, and the wording of one
       changes with its version; a problem line that passes them through

@@ -14,6 +14,8 @@
   <message id="message-requestFeeWaiver" name="requestFeeWaiver request"/>
   <message id="message-waiveFee" name="waiveFee request"/>
   <resource id="role-desk-supervisor" name="desk-supervisor"/>
+  <!-- specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/workflows/fee-waiver.yaml#/workflows/fee-waiver/description] -->
+  <!-- specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/workflows/fee-waiver.yaml#/workflows/fee-waiver/why] -->
   <process id="process" name="fee-waiver" isExecutable="false">
     <documentation>A late fee above 2.00 is waived only after a desk supervisor, who is not the librarian who asked, approves it; a smaller one is waived at once.</documentation>
     <laneSet id="lanes">

@@ -10,6 +10,7 @@ decisions:
       entity. Most of that follows from the design and the dxlib document;
       the business logic of an operation does not. The schema itself is
       already written by specarch-gen-sql.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 62 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-032.yaml#/decisions/ADR-032/decision]
     decision: |
       The go-dxlib target writes one file, specarch_dxlib.go, in the package
       its settings name, for the database its settings name; a target

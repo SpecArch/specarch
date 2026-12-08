@@ -4,6 +4,7 @@ decisions:
     title: A form or a view groups its fields in titled sections, whose order is the focus order
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-039.yaml#/decisions/ADR-039/context]
     context: |
       A form or a view with more than a handful of fields groups them: a
       member's identity apart from their membership. Which fields belong
@@ -11,6 +12,7 @@ decisions:
       where the groups sit on a screen is the stack's. WCAG 2.2 asks that
       focus move in an order that keeps meaning (2.4.3) and that headings
       describe what they head (2.4.6).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-039.yaml#/decisions/ADR-039/decision]
     decision: |
       A form or a view gives its fields once: as fields, a flat list, or as
       sections, each a title and its fields, in reading order, which is the
@@ -23,6 +25,7 @@ decisions:
       the techspec, and a generator draws a heading per section. Every
       check that reads a page's fields reads them from either form, so a
       page can move from fields to sections without anything else changing.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-039.yaml#/decisions/ADR-039/why]
     why: |
       Keeping fields for a short page and sections for a grouped one, with
       exactly one allowed, keeps one way to say each thing on a page while

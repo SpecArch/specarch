@@ -4,6 +4,7 @@ decisions:
     title: specarch derive drafts the fixture, input and expect the design fixes, --fill adds them to tests that have none, and the test plan counts the tests generated with a body
     status: proposed
     date: "2026-11-01"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-213.yaml#/decisions/ADR-213/context]
     context: |
       The tests target writes a test's body only when the test gives
       `input` or `expect`; every other test is generated with its given,
@@ -29,6 +30,7 @@ decisions:
       test; it does not check a string's format, a pattern, a length or a
       limit, so a value of the wrong form for a `uuid` or `email` field
       and a value past a limit can be.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 98 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 7 has 54 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; sentence 11 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-213.yaml#/decisions/ADR-213/decision]
     decision: |
       derive drafts, for an operation's case, the call the design fixes,
       when the operation declares the status the case answers: the
@@ -71,6 +73,7 @@ decisions:
       plan says, after its summary, how many of the tests that apply that
       target writes with their bodies, and, in section 1,
       the count per kind of subject, generated and written by hand.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-213.yaml#/decisions/ADR-213/consequences]
     consequences: |
       In the library lending example, with 400, 401 and 403 declared on
       its operations, 68 of the 198 tests that apply are generated with a
@@ -92,6 +95,7 @@ decisions:
       the test's words, which the data cannot read, so the author reads
       the lines --fill adds; the drafts already ask the same of every
       draft.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-213.yaml#/decisions/ADR-213/why]
     why: |
       A test generated with its body runs the day it is generated, and a
       wrong expectation shows as a failing test instead of a body nobody

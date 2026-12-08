@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/roles/auditor/through']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: Two rows of the table disagree on whether the grant is narrowed, and the check reads one of them in an order the table does not show; through is never guessed.
     cites:
       - {source: code, clause: access role auditor, says: auditor reaches /v1/reports/* with GET through admin-web; auditor reaches /v1/reports/* with GET.}

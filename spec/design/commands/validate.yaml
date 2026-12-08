@@ -2,6 +2,7 @@
 commands:
   validate:
     summary: Check specifications and implementation files
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 7 has 58 words, more than 25 for a description; sentence 8 has 31 words, more than 25 for a description; sentence 9 has 50 words, more than 25 for a description; sentence 10 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/validate.yaml#/commands/validate/description]
     description: |
       Checks every specification found under the paths given: a folder that
       holds `specarch.yaml` is one specification, read as a whole, including

@@ -4,6 +4,7 @@ decisions:
     title: Idioms are shipped files, applied by default, overridden part by part with the reason
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-023.yaml#/decisions/ADR-023/context]
     context: |
       docs/idioms.md designs idioms, and the owner confirmed its decisions:
       an override may add contract statements but not weaken one; lists on
@@ -13,6 +14,7 @@ decisions:
       elsewhere; an enum column is text with a check constraint. Building
       it left seven points open that both validator builds must settle
       the same way.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-023.yaml#/decisions/ADR-023/decision]
     decision: |
       The shipped idioms are files under idioms/, embedded in both builds.
       An implementation file's stacks are its language, from its file name,
@@ -39,6 +41,7 @@ decisions:
       rows are checked for every entity field now; specarch-gen-sql renders
       through them when it is built. The cases an idiom's tests imply do
       not yet join the derived cases.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-023.yaml#/decisions/ADR-023/why]
     why: |
       Matching on the field's own keys, not on a type the validator infers,
       keeps the two builds equal without a shared library. A format that a

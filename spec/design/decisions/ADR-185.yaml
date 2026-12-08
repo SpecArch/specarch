@@ -4,6 +4,7 @@ decisions:
     title: A reference inside an element imported from another module resolves through that module's own dependencies, so a specification declares a module only where it names the module itself, and a module the run does not give is an error at the entry naming the chain
     status: accepted
     date: "2026-10-25"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-185.yaml#/decisions/ADR-185/context]
     context: |
       ADR-184 imports what an element of another module names in its own
       specification in turn, but the plug-in request carried only the
@@ -19,6 +20,7 @@ decisions:
       resolved into that module. An estate of many modules makes every
       chain of imports depend on each module repeating the names its
       dependencies chose.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 81 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-185.yaml#/decisions/ADR-185/decision]
     decision: |
       For openapi, sql, go-dxlib and ui, each dependency of the request
       carries its own dependencies that name a specification, by its key
@@ -39,6 +41,7 @@ decisions:
       specification to the missing module, the dependency that names it
       with its version, and that the run has to give it; the value is
       left untyped, as for the other import errors.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 is in the passive voice ("are tracked by"); put who acts first; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-185.yaml#/decisions/ADR-185/why]
     why: |
       The reference is the other module's text, written against its own
       dependency names, so it means what those names say there, and only
@@ -62,6 +65,7 @@ decisions:
       reference to nothing; acceptance test: a module adds a dependency
       of its own, and the modules that import its elements generate with
       no change to their specifications.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-185.yaml#/decisions/ADR-185/consequences]
     consequences: |
       A specification that imports an element of a module naming a third
       module generates given the estate without declaring the third

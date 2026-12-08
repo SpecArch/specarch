@@ -375,8 +375,9 @@ a defect in the roadmap, not an accepted state.
 | `docs/id/guide-by-situation.md` | the same guide in Indonesian, under the same situation ids, kept equal by the same test |
 | `BUG_OUTSTANDING.md`, `BUG_HISTORY.md` | the bugs, one BUG-NNN entry each: the open ones, and the fixed ones with the commit that fixed them; the repository has no GitHub issues (`CONTRIBUTING.md`, Bugs) |
 | `docs/principles.md` | the three principles, a compiler for specifications, the Low IQ Tax and a change that carries its reason, and how SpecArch applies them |
-| `docs/conventions.md` | the tree layout, YAML layout, Markdown sections, generated and hand-drawn diagrams |
+| `docs/conventions.md` | the tree layout, the writing standard of a specification's text (Simplified Technical English by default), YAML layout, Markdown sections, generated and hand-drawn diagrams |
 | `docs/stages.md` | the seven life-cycle stages: what each holds, which standard says so, and why |
+| `docs/sdlc.md` | the delivery flow every sprint follows: business requirements, requirements, technical specification, code, tests and deployment, with the files, records and documents of each phase and what it hands to the next |
 | `docs/maintenance.md` | after commissioning: change requests, defects, releases, incidents and operation, and the records that hold them; the release rules, the diff verb and their documents as designed |
 | `docs/diagnostics.md` | the problems file, its SARIF form and the marks at each entry in every output, with the steps that build them |
 | `docs/refinement.md` | from an old document to code: partial specifications, open questions, asking a person one question at a time, origin, approval and the gate on generation |

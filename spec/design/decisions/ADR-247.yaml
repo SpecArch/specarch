@@ -4,6 +4,7 @@ decisions:
     title: Seven design security rules warn, at the element to change and in the problems file, about weaknesses a specification shows before code exists - object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only - read from the design's structure and four keywords (a requirement's controls, an entity's appendOnly, atRest hashed and a secret setting's rotation), each tagged security in the SARIF log under a name that stays
     status: accepted
     date: "2026-11-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/context]
     context: |
       The owner asks that a specification be checked for design
       vulnerabilities before any code is written: an operation that reaches
@@ -19,6 +20,7 @@ decisions:
       requirement asks for a control without matching its words, where raw
       SQL shows in a design that names no stack, how a password is kept,
       how long a secret lives, and how SARIF marks a security rule.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; sentence 9 has 53 words, more than 25 for a description; sentence 14 has 36 words, more than 25 for a description; sentence 15 has 32 words, more than 25 for a description; sentence 16 has 68 words, more than 25 for a description; sentence 17 has 28 words, more than 25 for a description; sentence 18 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/decision]
     decision: |
       1. Each rule is a warning at the element to change, so a
          specification with a weakness still reads whole and is valid (the
@@ -77,6 +79,7 @@ decisions:
          rotation, a duration. A hashed field is never a key, unique,
          searched, filtered or sorted (at_rest and list_of), and the sql
          generator reports one rather than writing a plain column.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 2 is in the passive voice ("be matched by"); put who acts first; sentence 3 has 38 words, more than 25 for a description; sentence 3 is in the passive voice ("are held by"); put who acts first; sentence 4 has 37 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 9 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/why]
     why: |
       A warning keeps the promise that a specification is read whole and
       that a weakness is marked where it is, not a reason to stop reading;
@@ -107,21 +110,25 @@ decisions:
       result keys as they are).
     alternatives:
       - option: Errors, so a specification with a weakness is invalid
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/0/why]
         why: |
           It forces attention, but a weakness may be taken on purpose and
           an error blocks every generator over the whole specification for
           one entry, which the compiler rule rules out.
       - option: Read a requirement's statement for words such as audit or separation
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/1/why]
         why: |
           It needs no keyword, but it matches by words in one language,
           misses a statement worded otherwise and fires on one that only
           mentions the word; ambiguity is an error by the Low IQ Tax.
       - option: A keyword for raw SQL on a data access
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/2/why]
         why: |
           The design names no stack, and how a query is written is the
           implementation file's; a query the caller sends is what the
           design can see, so the rule reads parameters and body properties.
       - option: atRest encrypted for a password, as for any credential
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/3/why]
         why: |
           Encryption can be undone with the key, so whoever holds the key
           reads every password; a password is only compared, so a one-way
@@ -131,21 +138,25 @@ decisions:
           A reader would need to know it; properties.tags with security is
           what SARIF readers already group by.
       - option: duties_unseparated also at a workflow approver who holds the permission that starts the workflow
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/5/why]
         why: |
           A workflow already refuses a requester who approves their own
           request, a case derived for every approval step, so one person
           holding both permissions never approves their own request; the
           warning would ask for a set the design does not need.
       - option: refusal_reveals_record also at a keyed operation over a row-limited entity that declares no 404
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/6/why]
         why: |
           The derivation already answers a key outside the row policy as not
           found, listed 404 or not, so the design says nothing that reveals
           the record; the warning would ask for a line that changes nothing.
       - option: Warn about query parameters in a request body under every name
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/7/why]
         why: |
           A body's order, condition or fields is as often a value of the
           record (a purchase order, the condition of a copy) as part of a
           query, so it would warn about ordinary records.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/consequences]
     consequences: |
       A specification without controls, appendOnly, rotation or hashed
       reads as before, and warns only where its structure shows one of the

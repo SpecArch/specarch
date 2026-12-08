@@ -4,6 +4,7 @@ decisions:
     title: specarch check compares a specification with the dumps of its code by the merge's matching, the database through the tables generate sql writes, fails on a difference an allowlist does not name, and lets the allowlist only shrink
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 4 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-124.yaml#/decisions/ADR-124/context]
     context: |
       Point 12 of docs/estate.md, build item 14. docs/sync-gates.md
       designs three comparisons a CI job runs on every change: the spec
@@ -14,6 +15,7 @@ decisions:
       but nothing exits 1 on a difference, and a service that predates
       its specification cannot pass on the first day, so the gate needs
       an allowlist of the known differences that may only shrink.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 3 is in the passive voice ("is told by"); put who acts first; sentence 4 is in the passive voice ("is compared by"); put who acts first; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 60 words, more than 25 for a description; sentence 10 has 33 words, more than 25 for a description; sentence 14 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-124.yaml#/decisions/ADR-124/decision]
     decision: |
       A verb, specarch check <specification> <dump>..., with --allowlist
       <file> and --since <revision>. The specification must pass
@@ -50,6 +52,7 @@ decisions:
       revision did not hold is allowlist_added, and an allowlist the
       revision does not hold is the gate turned on. Status 1 on any
       error, 2 on what could not be read, 0 otherwise.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 6 is in the passive voice ("is matched by"); put who acts first; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 9 is in the passive voice ("is widened by"); put who acts first; sentence 11 has 27 words, more than 25 for a description; sentence 12 has 35 words, more than 25 for a description; sentence 13 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-124.yaml#/decisions/ADR-124/why]
     why: |
       The database is compared against gensql.Schema, because the
       database reader names an entity after its table (Members) and a
@@ -90,6 +93,7 @@ decisions:
       acceptance test holds: a change request taken into the
       specification shows in the next run as a difference at the entry
       changed until the code follows.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 83 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-124.yaml#/decisions/ADR-124/consequences]
     consequences: |
       docs/sync-gates.md names the verb for gates 1 and 2 and for the
       grants. The lending desk's CI runs specarch check on its route

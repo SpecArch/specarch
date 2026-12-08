@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/tests/keep-a-note']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/questions.yaml#/questions/Q-1/why]
     why: A test is about one subject of the specification, and a script names its own words for it, which only the specification the test is merged with can resolve.
     cites:
       - {source: notes, clause: line 7, says: 'Scenario: Keep a note When the writer sends POST /notes with a text Then it answers 201 with the note'}
@@ -16,6 +17,7 @@ questions:
     priority: must
     blocks: ['#/tests/keep-an-empty-note']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/questions.yaml#/questions/Q-2/why]
     why: A test is about one subject of the specification, and a script names its own words for it, which only the specification the test is merged with can resolve.
     cites:
       - {source: notes, clause: line 11, says: 'Scenario: Keep an empty note When the writer sends POST /notes with no text'}
@@ -36,6 +38,7 @@ questions:
     priority: must
     blocks: ['#/tests/read-a-note-1']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/questions.yaml#/questions/Q-4/why]
     why: A test is about one subject of the specification, and a script names its own words for it, which only the specification the test is merged with can resolve.
     cites:
       - {source: notes, clause: line 14, says: 'Scenario Outline: Read a note Given a note n1 When the writer reads it Then it answers 200'}
@@ -46,6 +49,7 @@ questions:
     priority: must
     blocks: ['#/tests/read-a-note-2']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/questions.yaml#/questions/Q-5/why]
     why: A test is about one subject of the specification, and a script names its own words for it, which only the specification the test is merged with can resolve.
     cites:
       - {source: notes, clause: line 14, says: 'Scenario Outline: Read a note Given a note n9 When the writer reads it Then it answers 404'}
@@ -56,6 +60,7 @@ questions:
     priority: must
     blocks: ['#/tests/tc-1-delete-a-note']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/questions.yaml#/questions/Q-6/why]
     why: A test is about one subject of the specification, and a script names its own words for it, which only the specification the test is merged with can resolve.
     cites:
       - {source: sheet, clause: 'A2:F2', says: 'Test ID: TC-1; Title: Delete a note; Precondition: a kept note; Steps: DELETE /notes/n1; Expected Result: it is refused'}
@@ -66,6 +71,7 @@ questions:
     priority: must
     blocks: ['#/tests/tc-2-list-notes']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/questions.yaml#/questions/Q-7/why]
     why: A test is about one subject of the specification, and a script names its own words for it, which only the specification the test is merged with can resolve.
     cites:
       - {source: sheet, clause: 'A3:F3', says: 'Test ID: TC-2; Title: List notes'}

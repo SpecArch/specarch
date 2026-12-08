@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Tests in notes.feature, sheet.csv
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The tests in notes.feature, sheet.csv, read at commit 7257318b85acbd4a9c6d525eb1df17f4da745faa: each scenario of a feature file and each row of a test sheet is a test, inferred from the script, its precondition and test data as given, its steps as when and its expected result as then; each part the script leaves out, and the subject each test exercises, is a question.
   tracksOrigin: true

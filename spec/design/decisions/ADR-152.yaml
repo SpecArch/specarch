@@ -4,6 +4,7 @@ decisions:
     title: The plain JavaScript screens address a page as its file with its route's parameters in the query, carry a message to the page they open for one load, and hold a view's sections in its HTML
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-152.yaml#/decisions/ADR-152/context]
     context: |
       specarch-gen-ui wrote list pages only (ADR-040): an action that
       opens a page, a selected row, a menu and a view were reported and
@@ -17,6 +18,7 @@ decisions:
       its scripts, to show at the user acceptance test what a page holds
       before any service answers. The browser's own confirm cannot take
       a reason.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 11 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-152.yaml#/decisions/ADR-152/decision]
     decision: |
       A page is the file name.html, and its route's parameters travel in
       the query by their names: /members/{memberId} is
@@ -46,6 +48,7 @@ decisions:
       cannot do, an expression they cannot evaluate, a parameter nothing
       gives, is an error at its entry, and the rest of the page is still
       written, marked.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 2 is in the passive voice ("is refused by"); put who acts first; sentence 3 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-152.yaml#/decisions/ADR-152/consequences]
     consequences: |
       A plain JavaScript project serves the folder as it is, with no
       rewrite rule, and a page's address is still one a person can
@@ -62,6 +65,7 @@ decisions:
       row.
 
       Shipped in 0.7.2.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-152.yaml#/decisions/ADR-152/why]
     why: |
       The query keeps the stack's rule of no server and no build step,
       and names each parameter as the route does, so a link reads as the

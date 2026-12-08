@@ -4,6 +4,7 @@ decisions:
     title: Both builds read a plain integer as yaml.v3 reads it, a bare leading 0 as octal and a decimal past 64 bits as a float
     status: accepted
     date: "2026-10-21"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/context]
     context: |
       The Go build reads YAML with yaml.v3, and the Swift build resolves
       each plain scalar itself. The model both print must be the same
@@ -15,6 +16,7 @@ decisions:
       octal 15, as YAML 1.1 did, and also takes capital prefixes, a sign
       before any prefix, underscores anywhere, and `0b`, which the core
       schema leaves out.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/decision]
     decision: |
       The Swift build reads a plain integer as yaml.v3 does: underscores
       are dropped, then an optional sign, then `0x` or `0X` hexadecimal,
@@ -23,6 +25,7 @@ decisions:
       unsigned 64-bit integer stays text when it has a prefix, and a
       decimal one is a float. Both builds therefore print `0x1F` and
       `017` as 31 and 15.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/why]
     why: |
       The core schema protects a reader from guessing a base from a
       leading zero, which YAML 1.1 did and which surprised people writing

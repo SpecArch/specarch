@@ -4,6 +4,7 @@ decisions:
     title: Questions are put to a person one at a time, the next one chosen by gaps --next from what its answer unblocks, with a recommended answer the agent gives and no fixed number of questions
     status: proposed
     date: "2026-10-31"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/context]
     context: |
       SpecArch records answers well: a question names what it blocks and
       who decides, decide writes the record and takes the question out,
@@ -15,6 +16,7 @@ decisions:
       each with two to five options and a recommended one the person
       can accept in a word, ranked by impact and uncertainty, and stops
       after five.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 95 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/decision]
     decision: |
       specarch help asking holds the procedure, and the agent guide's
       workflow and its list of what to ask the owner point to it: run
@@ -41,6 +43,7 @@ decisions:
       specification declares. --json gives the same under next, with a
       recommendation of null: the program does not recommend, the agent
       does, in the object it passes on to whoever puts the question.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/consequences]
     consequences: |
       An agent asks in the order that moves the most work, one question
       at a time, and every answer goes through decide, so it is recorded
@@ -49,6 +52,7 @@ decisions:
       and a person answers through the agent or runs decide. The
       exit status of gaps --next is that of gaps, so a script reads it
       the same way.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/why]
     why: |
       The order uses only what the specification holds. A must question
       leaves keys undefined and stops everything that reads them, so it

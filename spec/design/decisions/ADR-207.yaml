@@ -4,6 +4,7 @@ decisions:
     title: A call's mapping holds worked examples of what is sent and what is kept, checked by validate, evaluated by specarch try under the operation's name, and turned into tests through a harness of their own
     status: proposed
     date: "2026-10-28"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-207.yaml#/decisions/ADR-207/context]
     context: |
       A call's mapping says, as expressions, what of our values is sent
       in which of their fields and what of their answer is kept in which
@@ -15,6 +16,7 @@ decisions:
       person judges a case they recognise, the validator evaluates it and
       the test generators turn it into a test (ADR-004, ADR-195). ADR-200
       left examples of a mapping to a later item.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 9 is in the passive voice ("is headed by"); put who acts first; sentence 12 has 37 words, more than 25 for a description; sentence 13 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-207.yaml#/decisions/ADR-207/decision]
     decision: |
       A mapping may hold examples, each with name and note as an
       algorithm's worked example has them, and four records of values:
@@ -55,6 +57,7 @@ decisions:
       file asks for it only when the specification holds a mapping
       example, and a harness that lacks it fails those tests alone,
       naming what to add.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-207.yaml#/decisions/ADR-207/consequences]
     consequences: |
       A mapping's decisions, such as a constant sent or a field kept,
       are taken on cases a person reads, and each stays a test. The
@@ -63,6 +66,7 @@ decisions:
       not fit a transition, which has a state before and after and an
       event in place of a call and its answer. A proposed mapping is not
       yet tried from a file: --file reads an algorithm.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 6 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-207.yaml#/decisions/ADR-207/why]
     why: |
       An example belongs to the mapping it checks, so it sits under
       mapping beside send and receive, as an algorithm's examples sit

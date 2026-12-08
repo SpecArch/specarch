@@ -4,6 +4,7 @@ decisions:
     title: A scenario is a design element under scenarios that tells one case as ordered steps across the operations, requirements, entity changes and tests the design defines, its branches steps under a condition in words, checked by validate, warned of where a must requirement is in no scenario, and shown by topic with a sequence diagram in the requirements and technical specification documents and traced both ways in the traceability matrix; it is an optional key of the 1.0 schemas
     status: accepted
     date: "2026-11-25"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/context]
     context: |
       The needs say what the stakeholders want, the requirements what the
       system shall do with their acceptance, and the tests what must hold
@@ -24,6 +25,7 @@ decisions:
       Meta-model 1.0 promises that a 1.x only adds (ADR-186), and every
       key added since 1.0.0 went into the 1.0 schemas as an optional key
       (ADR-233, ADR-244), read by the 1.0.0 version line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 71 words, more than 25 for a description; sentence 10 has 30 words, more than 25 for a description; sentence 12 has 41 words, more than 25 for a description; sentence 15 has 28 words, more than 25 for a description; sentence 16 has 109 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/decision]
     decision: |
       1. scenarios is a section of the design stage, keyed SC-n (ADR-253).
          A scenario has title, topic and stakeholder (required), description
@@ -79,6 +81,7 @@ decisions:
          and lists the uncovered must requirements among its gaps.
       7. derive drafts no test from a scenario in this build; extract lifts
          no scenario from feature files (ADR-254).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/why]
     why: |
       The decision a reader takes on a case is whether the system does the
       right thing in the right order, which neither a requirement nor a
@@ -104,28 +107,33 @@ decisions:
           They repeat what a need says, name no element of the design, and
           so nothing could check them; the owner ruled them out.
       - option: Extend flows with operation steps
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/alternatives/1/why]
         why: |
           A flow is a test subject walked across pages by the screen tests
           (ADR-034), its steps a page and an event; mixing operations,
           entity changes and branches into it would give one keyword two
           meanings and change what a flow's golden test walks.
       - option: The condition of a branch as an expression in SpecArch's subset of CEL
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/alternatives/2/why]
         why: |
           A scenario has no subject whose fields the expression could read,
           and the analyst writes the case before those fields exist; an
           expression would be a check nobody can evaluate.
       - option: Count a requirement as covered when a step's operation satisfies it or a step's test verifies it
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("be covered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/alternatives/3/why]
         why: |
           The trace would then hold links the reader cannot see in the
           scenario, and a requirement satisfied by one operation would be
           covered by every scenario that calls it, whatever the case shows.
       - option: Meta-model 1.1.0 with a specarch-design-1.1 schema
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/alternatives/4/why]
         why: |
           The 1.x promise lets a minor add optional keys, and since 1.0.0
           every addition went into the 1.0 schemas; opening 1.1 for this
           one would make one keyword the reason every reader of the
           version line learns a second minor. It stays a separate decision
           for the owner.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/consequences]
     consequences: |
       A specification can show each case per topic with a diagram, and
       validate reports a scenario whose step names an operation, a

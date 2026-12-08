@@ -84,6 +84,7 @@ questions:
     consequences:
       'Yes: the documents are to describe it': operation health (GET /health) stays in the specification as the code has it, its origin becomes decided, and the documents written from it describe it; the code at router GET /health stays as it is.
       'No: the code is to change': operation health (GET /health) leaves the specification, and the code at router GET /health is to change to remove it, with whatever in the code reads it; the documents stay as they are.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: Only the code has it, and it concerns security, where an element nobody documented or built is how an open endpoint or an exposed field is found.
     cites:
       - {source: code, clause: router GET /health, says: GET /health checks loans.read.}

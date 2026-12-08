@@ -4,6 +4,7 @@ decisions:
     title: A dump committed outside the code's repository names the code's repository as a gitlink of its own, and is read at the commit that gitlink records
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-098.yaml#/decisions/ADR-098/context]
     context: |
       Every dump reader checks that the dump is committed in the code's
       repository, beside the path it was made from, so that its commit
@@ -12,6 +13,7 @@ decisions:
       the dumps it makes would live on a local branch, an edition that
       exists on one machine only. Point 1 of docs/estate.md asks for the
       dump to be committed in the team's own repository instead.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; sentence 10 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-098.yaml#/decisions/ADR-098/decision]
     decision: |
       Every dump format (catalogue, route table, permission table and
       the three code-facts dumps) takes an optional key, repository: the
@@ -36,6 +38,7 @@ decisions:
       script writes the key by itself when the dump file's repository is
       not the code's, and refuses a dump file in a repository that does
       not hold the code's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-098.yaml#/decisions/ADR-098/consequences]
     consequences: |
       An extracting team commits its dumps in its own repository, which
       holds each module as a submodule, and a change on the code side
@@ -46,6 +49,7 @@ decisions:
       of the same dump committed beside the code. A code checkout moved
       ahead without touching the path reads as before; one that changed
       the path is refused rather than read at the wrong commit.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-098.yaml#/decisions/ADR-098/why]
     why: |
       A gitlink is git's own record of which commit of another
       repository a repository uses, committed with the rest of it, so it

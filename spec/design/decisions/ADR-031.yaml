@@ -4,12 +4,14 @@ decisions:
     title: The dxlib dialect is a stack, and its document says only what dxlib enforces
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/context]
     context: |
       A service on dxlib binds its handlers to an OpenAPI document at start,
       and dxlib's reader refuses whatever its server would not enforce. Two
       things in a design do not fit as they are: dxlib routes by the URI
       alone, so a path holds one method, and its validator applies few of
       JSON Schema's bounds, so a maxLength or a pattern is refused.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 64 words, more than 25 for a description; sentence 6 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/decision]
     decision: |
       The openapi target takes dialect: dxlib, a value of the dialect key,
       and so a stack of the implementation file, which is how the idioms'
@@ -39,6 +41,7 @@ decisions:
       problem type, and a list takes the dxlib names and envelope of the
       paginated-list idiom. A response that is a bare list is refused, since
       dxlib answers an object.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/consequences]
     consequences: |
       The document dxlib binds is not the design's paths: the route-table
       gate compares dxlib's document with dxlib's registrations, which agree
@@ -50,6 +53,7 @@ decisions:
       different outputs are run as one group and refused; a second dialect
       for the same service needs a second specification folder or the
       grouping to change.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/why]
     why: |
       A uniform POST is dxlib's own convention, needs no path parameters
       read by a middleware, and avoids the boolean query parameter dxlib

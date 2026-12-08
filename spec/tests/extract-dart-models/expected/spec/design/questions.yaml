@@ -26,6 +26,7 @@ questions:
     priority: must
     blocks: ['#/schemas/Note/properties/pages/format', '#/schemas/Shelf/properties/capacity/format']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: A Dart int is 64 bits on the native platforms and a double on the web, and the meta-model needs a width; choosing one would be a guess.
   # specarch-problem: question: open_question: (could, decision) Not held: app/lib/note.dart:37: Author.email goes on the wire as mail_address, which info.wireNames cannot give; written by its Dart name. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
   Q-4:
@@ -34,7 +35,7 @@ questions:
     priority: could
     blocks: ['#/schemas/Author/properties/email']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/lib/note.dart:37', says: 'Not held: Author.email goes on the wire as mail_address, which info.wireNames cannot give; written by its Dart name.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/lib/note.dart:39: Author.rating goes on the wire as stars, which info.wireNames cannot give; written by its Dart name. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -44,7 +45,7 @@ questions:
     priority: could
     blocks: ['#/schemas/Author/properties/rating']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/lib/note.dart:39', says: 'Not held: Author.rating goes on the wire as stars, which info.wireNames cannot give; written by its Dart name.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/lib/note.dart:27: Note.dirty is left out of its JSON by its @JsonKey; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -54,7 +55,7 @@ questions:
     priority: could
     blocks: ['#/schemas/Note']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/lib/note.dart:27', says: 'Not held: Note.dirty is left out of its JSON by its @JsonKey; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/lib/note.dart:11: Mood.happy is "Very Happy" on the wire, and an enum's values are snake_case words; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -64,6 +65,6 @@ questions:
     priority: could
     blocks: ['#/enums/Mood']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/lib/note.dart:11', says: 'Not held: Mood.happy is "Very Happy" on the wire, and an enum''s values are snake_case words; left out.'}

@@ -198,6 +198,7 @@ public enum Rule: String, CaseIterable, Sendable {
     case scenario = "scenario"
     case scenarioUncovered = "scenario_uncovered"
     case questionConsequences = "question_consequences"
+    case writingStandard = "writing_standard"
 }
 
 /// Whether a diagnostic makes the file invalid.

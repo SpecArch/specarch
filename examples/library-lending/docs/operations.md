@@ -4,7 +4,7 @@
 
 Version 0.1.0 of the specification: 2 monitors, 1 job, 2 dependencies and 20 endpoints. For the people who run the live system: where it runs, what to look at each day, what to do when a monitor's objective is missed, what runs on its own, what it depends on, and how its data is saved and brought back.
 
-**Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 13 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 ## 1. Where it runs
 
@@ -13,6 +13,10 @@ Version 0.1.0 of the specification: 2 monitors, 1 job, 2 dependencies and 20 end
 | development | A developer's machine, with a throwaway database. | vendor | staging |
 | staging | A copy of production the librarians try a release on before it goes live; its builds show the trace, so a remark at the acceptance test names the element it is about. | vendor | production |
 | production | The live system at the desk, on the library's own hosts. | customer |   |
+
+**Problem on staging:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/staging/description]
+
+**Problem on production:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/production/why]
 
 **Insight on production:** The library's board keeps member data on hosts it controls, so its IT staff build each release from the source and run production themselves; the vendor runs development and staging.
 
@@ -94,6 +98,8 @@ What the system runs on its own. A job acts as its role and may do only what the
 |---|---|---|---|---|
 | markOverdue | on the schedule `0 2 * * *` (UTC) | scheduler | tried again up to 3 times, then kept apart for the librarian role | Every night, finds the open loans past their due date, marks each overdue, and publishes LoanOverdue for it, so the member is told. |
 
+**Problem on markOverdue:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/jobs/mark-overdue.yaml#/jobs/markOverdue/deadLetter/description]
+
 **Insight on markOverdue:** Overnight, when no one is at the desk, so a loan is overdue from the first morning after its due date.
 
 ### markOverdue: an item kept apart
@@ -107,6 +113,8 @@ Handled by the librarian role: a person who holds it looks at each kept item, th
 | 1. Look at it | Open the list of loans the job could not mark, and read the error of the loan's last try. | Why the loan was not marked is known. |
 | 2. Try it again | If the error is gone, such as the event bus answering again, try the loan again from the list. | The loan is marked overdue, its LoanOverdue is published, and it leaves the list. |
 | 3. Discard it | If the loan should not be overdue, such as one returned before its due date and recorded late, discard it from the list. | The list no longer holds it, and the loan is as it was. |
+
+**Problem on step 3, Discard it:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 23 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/jobs/mark-overdue.yaml#/jobs/markOverdue/deadLetter/steps/2/action]
 
 ## 5. Processes
 
@@ -133,7 +141,11 @@ What fails or waits when a dependency is down: every operation, job, gateway and
 | eventBus | messageBroker | amqp | PT1S | channel loan.lifecycle, channel loan.overdue | The library's message broker, run by the library's IT team, which carries the loan events to the notification service and the audit log. |
 | feeLedger | system | https | PT5S | operation returnLoan, operation reportLost | The finance system's ledger, where a late fee or a replacement charge is posted the moment it is charged. |
 
+**Problem on eventBus:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/dependencies/event-bus.yaml#/dependencies/eventBus/why]
+
 **Insight on eventBus:** A publish that the broker has not taken within a second is given up and retried, so a slow broker never holds a return at the desk.
+
+**Problem on feeLedger:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/dependencies/fee-ledger.yaml#/dependencies/feeLedger/why]
 
 **Insight on feeLedger:** The desk waits for the answer, so a call that takes longer than a few seconds is given up and the return is refused rather than left half done.
 
@@ -163,6 +175,16 @@ Every endpoint the system serves, with the permission a caller needs; public is 
 | POST | /fee-waivers/{waiverId}/waive | waiveFee | fees.approve | Waive the late fee an approved request names |
 | POST | /fee-waivers/{waiverId}/approve | approveFeeWaiver | fees.approve | Approve a request to waive a late fee, at its approve step |
 | POST | /fee-waivers/{waiverId}/refuse | refuseFeeWaiver | fees.approve | Refuse a request to waive a late fee, at its approve step, saying why |
+
+**Problem on signIn:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions/post/responses/201/description]
+
+**Problem on getSession:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions~1current/get/description]
+
+**Problem on confirmSecondFactor:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions~1second-factor/post/description]
+
+**Problem on lendCopies:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1members~1{memberId}~1loans/post/description]
+
+**Problem on createLoan:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1loans/post/description]
 
 ## 9. Settings
 

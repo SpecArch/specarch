@@ -4,6 +4,7 @@ decisions:
     title: Clients, roles and the trust domain live in an identity module the other modules reference, every hop's route has its own permission, and permissions, clients and roles are reference targets
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/context]
     context: |
       docs/caller-context.md, the owner's decision 2, with the estate's
       decision 2 (docs/estate.md). A role's grant through one application
@@ -15,6 +16,7 @@ decisions:
       2), so they needed a module of their own. The first design also
       checked the permission at the last hop only, with the earlier hops
       forwarding.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 6 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/decision]
     decision: |
       One module of the estate is the identity module: a specification
       like any other, holding trustDomain (the URI that names the trust
@@ -44,6 +46,7 @@ decisions:
       umbrella run. A route that forwarded a call without a permission of
       its own is now an error, which is the fail-closed rule applied at
       every hop.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/why]
     why: |
       A module rather than the umbrella, because the estate's decision 2
       made the umbrella a list of modules with their versions and nothing

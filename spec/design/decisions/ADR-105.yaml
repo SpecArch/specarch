@@ -4,6 +4,7 @@ decisions:
     title: The words a document is read by are a vocabulary, a data file per language, English shipped; a source names its language, and the small points of the documents reader go with it
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-105.yaml#/decisions/ADR-105/context]
     context: |
       Point 3 of docs/estate.md, build item 4, and the documents half of
       point 10. extract documents found a commitment by English modal
@@ -14,6 +15,7 @@ decisions:
       could line. Two small points went with it: a leading row-number
       column made a table unreadable, and a document given to the
       customer needed givenOutside written on its source by hand.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 81 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-105.yaml#/decisions/ADR-105/decision]
     decision: |
       A vocabulary is a YAML file, `<tag>.specarch-vocabulary.yaml`
       (docs/vocabularies.md), holding for one language: the commitment
@@ -51,6 +53,7 @@ decisions:
       whole days, so weeks count and hours do not. A language with no
       vocabulary is said once per source, and its requirements are not
       compared.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 7 has 40 words, more than 25 for a description; sentence 7 is in the passive voice ("is checked by"); put who acts first; sentence 8 has 29 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 10 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-105.yaml#/decisions/ADR-105/why]
     why: |
       The words are data because they are what a project changes: a
       wrong or missing word is one line in a file, changed without a
@@ -83,6 +86,7 @@ decisions:
       prints its could line and keeps the outline; the vocabulary widens
       what is read and refuses nothing of the document. Only the
       vocabulary, a tool input, is refused, at its file and line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-105.yaml#/decisions/ADR-105/consequences]
     consequences: |
       A document in another language is read as fully as one in English
       once its vocabulary exists, and the second-language conformance

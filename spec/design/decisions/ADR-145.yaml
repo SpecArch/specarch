@@ -4,6 +4,7 @@ decisions:
     title: A handshake is declared once with its key agreement, signature, cipher, establishing operation, lifetime and uses, and an operation names the one whose envelope its request and response travel in
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 88 words, more than 25 for a description; sentence 3 has 60 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-145.yaml#/decisions/ADR-145/context]
     context: |
       Services on dxlib register most endpoints with an end-to-end
       encryption type: a client first calls a pre-key operation with its
@@ -22,6 +23,7 @@ decisions:
       key mechanism aside as implementation. What a client must do to
       call an operation is the interface, which is design; which bytes
       the envelope is made of belongs to the stack.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 86 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; sentence 7 has 42 words, more than 25 for a description; sentence 10 has 52 words, more than 25 for a description; sentence 10 is in the passive voice ("are fixed by"); put who acts first; sentence 11 has 66 words, more than 25 for a description; sentence 13 has 57 words, more than 25 for a description; sentence 14 has 43 words, more than 25 for a description; sentence 15 has 75 words, more than 25 for a description; sentence 16 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-145.yaml#/decisions/ADR-145/decision]
     decision: |
       handshakes is a section of the design keyed by camelCase name. Each
       declares the key agreement both sides run (keyAgreement, x25519 or
@@ -85,6 +87,7 @@ decisions:
       TypeScript screens seal dxlib's envelope in the browser (ADR-161) and
       the other ui targets report an error at the page, and the plain
       openapi target writes x-specarch-handshake.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-145.yaml#/decisions/ADR-145/consequences]
     consequences: |
       A client built from the specification knows which operations it may
       call plain, which only through an envelope and which operation gives
@@ -97,6 +100,7 @@ decisions:
       perform dxlib's handshake in the browser (ADR-161); the plain
       JavaScript and SwiftUI screens do not, and a page of theirs that
       calls an encrypted operation is an error at the page.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 1 is in the passive voice ("are named by"); put who acts first; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-145.yaml#/decisions/ADR-145/why]
     why: |
       The primitives are named by the standards that define them, RFC 7748
       for the curves and RFC 8032 for the signatures, and by OpenSSL's

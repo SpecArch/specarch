@@ -4,6 +4,7 @@ decisions:
     title: The tests target writes one integration test per call into another module the run gives, with its golden and red paths, in one file per called module
     status: proposed
     date: "2026-11-03"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 1 is in the passive voice ("are owned by"); put who acts first; sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-226.yaml#/decisions/ADR-226/context]
     context: |
       An estate's modules are owned by different teams, and what breaks
       at the system integration test is most often a call between two of
@@ -17,6 +18,7 @@ decisions:
       design says the operation's request, its answers and its
       permission; the caller's says the time limit. The tests target
       writes the tests of one specification, and reads no other.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 104 words, more than 25 for a description; sentence 4 has 85 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-226.yaml#/decisions/ADR-226/decision]
     decision: |
       tests becomes a target that reads the specifications the run gives
       (ADR-184): with the module's folder and --estate <estate>, the
@@ -52,6 +54,7 @@ decisions:
       and the checks, into the file of the design tests. A call into a
       module the run does not give is not written, and the file of the
       design tests names it, the place and the module, in a comment.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-226.yaml#/decisions/ADR-226/consequences]
     consequences: |
       A contract change in one module changes only the file of the calls
       into it, in every module that calls it, and the file's header names
@@ -65,6 +68,7 @@ decisions:
       check through its derived dependency cases. A module whose
       implementation file has no tests target, or a stack with no tests
       plug-in, gets no integration tests, as it gets no design tests.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-226.yaml#/decisions/ADR-226/why]
     why: |
       The tests are generated from the caller's side because the caller
       knows what it calls and with which time limit, and the called

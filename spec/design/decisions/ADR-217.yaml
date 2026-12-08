@@ -4,6 +4,7 @@ decisions:
     title: A question may block a key inside an extension block, an element's own or a root x- block, and a root block is about no stage
     status: proposed
     date: "2026-11-01"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/context]
     context: |
       An extension key, x- and a name, is allowed in every object and
       SpecArch gives it no meaning (ADR-186). A project kept the values
@@ -16,6 +17,7 @@ decisions:
       and lets the last one be missing; the message said "at most one key
       after them", which the code never held to, and the schema's text
       said the same.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/decision]
     decision: |
       A blocks entry may point into a root extension block, #/x-<block>/
       <key>..., resolved as a pointer into a section is: the block and
@@ -33,6 +35,7 @@ decisions:
       Nothing else changes: no x- key gains a meaning, the schema still
       refuses an unknown key that does not start with x-, and a must
       question covers the keys missing under what it blocks as before.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/consequences]
     consequences: |
       A project that keeps data of its own in an x- block can say which
       of it is not yet known, at the key itself, and the questions
@@ -41,6 +44,7 @@ decisions:
       which folder it belongs in, and the document groups it apart,
       which is the truth about it. The checks for unknown keys are as
       they were.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/why]
     why: |
       The question is the one licence for an incomplete element (ADR-017);
       refusing it for a key the meta-model does not know left the project

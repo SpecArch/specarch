@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/roles/clerk/through']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: Two rows of the table disagree on whether the grant is narrowed, and the check reads one of them in an order the table does not show; through is never guessed.
     cites:
       - {source: code, clause: access role clerk, says: 'clerk grants invoices.read through mobile, and grants it with no client too.'}
@@ -32,6 +33,7 @@ questions:
     priority: must
     blocks: ['#/clients/admin-web']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: One name is used as a caller and as a condition; a client is an application or a service, and the reader writes it as the service its own grants make it.
   # specarch-problem: question: open_question: (must, decision) The table grants the client reporting permissions directly and names a role reporting too. Is the client meant to hold the role reporting, or only the grants the table gives the client, which the reader writes as the role reporting-client? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
   Q-5:
@@ -40,6 +42,7 @@ questions:
     priority: must
     blocks: ['#/roles/reporting-client', '#/clients/reporting/roles']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: A client and a role of one name are two subjects in the table; read as one, the client would hold every grant of the role. The reader keeps them apart, and the role reporting-client is named for this.
   # specarch-problem: question: open_question: (must, decision) The client admin-web calls on its own account with the grants the table gives it. How does it prove itself on each request: its proof? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
   Q-6:
@@ -48,6 +51,7 @@ questions:
     priority: must
     blocks: ['#/clients/admin-web/proof']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: A client that calls on its own account must prove itself on each request (RFC 6749, section 4.4), and the table names its grants, not its credential.
   # specarch-problem: question: open_question: (must, decision) The client reporting calls on its own account with the grants the table gives it. How does it prove itself on each request: its proof? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
@@ -56,6 +60,7 @@ questions:
     priority: must
     blocks: ['#/clients/reporting/proof']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: A client that calls on its own account must prove itself on each request (RFC 6749, section 4.4), and the table names its grants, not its credential.
   # specarch-problem: question: open_question: (could, decision) The roles admin-web and reporting-client are named after the clients the table grants permissions directly. Should any be renamed to say what it allows? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:

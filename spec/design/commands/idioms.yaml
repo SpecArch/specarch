@@ -2,6 +2,7 @@
 commands:
   idioms:
     summary: List the idioms each implementation file uses, and how
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms/description]
     description: |
       Validates its input first and prints nothing but the errors from a
       specification that has them. Then prints, for every implementation
@@ -28,9 +29,11 @@ commands:
     remedies:
       "2": "Run specarch validate and settle its errors, or correct the path it names, then run it again."
     satisfies: [SA-32]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms/why]
     why: The shipped idioms apply without a word in the implementation file, so a reader needs one place that says which ones do, and where the project deviates.
   idioms diff:
     summary: Print a shipped idiom's parts beside each override's
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms diff/description]
     description: |
       Validates its input first, as idioms does. Then, for every
       implementation file that overrides the named idiom, prints the
@@ -59,4 +62,5 @@ commands:
     remedies:
       "2": "Run specarch validate and settle its errors, or correct the idiom's name or the path it names, then run it again."
     satisfies: [SA-32]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms diff/why]
     why: An override records the version it was copied from, and the validator warns when a newer one ships; this is how the project sees what changed before it moves.

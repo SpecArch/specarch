@@ -75,7 +75,7 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: lending-rules, clause: "1", says: 'Not held: a footnote or an endnote at paragraph 3: notes are not read.'}
   # specarch-problem: question: open_question: (could, decision) Not held: a picture at paragraph 9: a picture is not read; what it shows becomes a requirement only once a sentence says it. Does the specification need it, written another way or described by hand? It blocks requirements. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -85,7 +85,7 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: lending-rules, clause: 2.1.2, says: 'Not held: a picture at paragraph 9: a picture is not read; what it shows becomes a requirement only once a sentence says it.'}
   # specarch-problem: question: open_question: (could, decision) Not held: paragraph 10 holds tracked changes not yet accepted: the inserted text is read and the deleted text is not; accept or reject them in the document to settle which is meant. Does the specification need it, written another way or described by hand? It blocks requirements. Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -95,7 +95,7 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: lending-rules, clause: 2.1.2, says: 'Not held: paragraph 10 holds tracked changes not yet accepted: the inserted text is read and the deleted text is not; accept or reject them in the document to settle which is meant.'}
   # specarch-problem: question: open_question: (could, decision) Not held: a text box at paragraph 30: the text inside a text box is not read, and the paragraph's own text around it is; what the box says becomes a requirement only once the body says it. Does the specification need it, written another way or described by hand? It blocks requirements. Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -105,6 +105,6 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: lending-rules, clause: Annex A, says: 'Not held: a text box at paragraph 30: the text inside a text box is not read, and the paragraph''s own text around it is; what the box says becomes a requirement only once the body says it.'}

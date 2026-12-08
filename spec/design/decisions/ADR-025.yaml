@@ -4,12 +4,14 @@ decisions:
     title: A list's whitelists, an operation's limits and the problem catalogue are design
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-025.yaml#/decisions/ADR-025/context]
     context: |
       The dxlib study found that every list in the services it serves has
       one shape, that its endpoints carry a request size ceiling and a rate
       limit, and that every refusal has one body; none of it could be said
       in a specification, so a client and a tester had to learn it from the
       code.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 is in the passive voice ("is filtered by"); put who acts first; sentence 5 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-025.yaml#/decisions/ADR-025/decision]
     decision: |
       An operation may carry listOf, naming the entity, the fields a search
       matches (searchable), the fields a filter may name (filterable) and the
@@ -23,6 +25,7 @@ decisions:
       is filtered by only through its hash. A list derives page beyond last,
       page size above the maximum, and a sort and a filter outside the
       lists; limits derive request too large and rate exceeded.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-025.yaml#/decisions/ADR-025/consequences]
     consequences: |
       The parameter names and the answer's envelope of a list are the
       paginated-list idiom, which now has its keyword; the OpenAPI target
@@ -31,6 +34,7 @@ decisions:
       side of limits is the rate-limit idiom. The problem catalogue is
       optional, so a specification without one is not refused; the meta-model
       stays at 0.1.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-025.yaml#/decisions/ADR-025/why]
     why: |
       A request outside the whitelists is refused rather than ignored, since
       an ignored filter answers rows the caller did not ask for. RFC 9457 is

@@ -36,6 +36,7 @@ questions:
     priority: could
     blocks: ['#/processes/releasePrune']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-prune.service:6', says: 'Not held: [Service] ExecStart= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
@@ -46,6 +47,7 @@ questions:
     priority: could
     blocks: ['#/processes/releasePrune']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-prune.timer:2', says: 'Not held: [Unit] Description= describes the timer, and the process takes its description from its service.'}
@@ -56,6 +58,7 @@ questions:
     priority: could
     blocks: ['#/processes/releasePrune']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-prune.timer:6', says: 'Not held: [Timer] Persistent= has no key in a process.'}
@@ -66,6 +69,7 @@ questions:
     priority: could
     blocks: ['#/processes/releasePrune']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-prune.timer:9', says: 'Not held: [Install] WantedBy= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
@@ -76,6 +80,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:3', says: 'Not held: [Unit] After= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
@@ -86,6 +91,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:4', says: 'Not held: [Unit] Wants= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
@@ -96,6 +102,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:10', says: 'Not held: [Service] ExecStart= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
@@ -106,6 +113,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:19', says: 'Not held: [Service] User= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
@@ -116,6 +124,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:22', says: 'Not held: [Install] WantedBy= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}

@@ -4,6 +4,7 @@ decisions:
     title: The OpenAPI document in the standard dialect, and idioms in the plug-in request
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/context]
     context: |
       Plain Go services get their server interface from a standard OpenAPI
       generator in strict mode, so the OpenAPI document is where the design
@@ -11,6 +12,7 @@ decisions:
       that SpecArch adds to OpenAPI, the refusals and the paging among
       them, and a plug-in must render through the idioms that apply without
       reading the project's files.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/decision]
     decision: |
       specarch-gen-openapi writes openapi.yaml, OpenAPI 3.1.0. Paths,
       parameters, bodies and responses are the design's as they are; an
@@ -43,6 +45,7 @@ decisions:
       against an OpenAPI validator yet, which would be a new dependency;
       the test parses it back and checks its parts. Server code is the
       standard generator's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/why]
     why: |
       A made-up URI for a problem type would be a placeholder, so a type
       without its own URI is named, not invented; RFC 9457 reserves only

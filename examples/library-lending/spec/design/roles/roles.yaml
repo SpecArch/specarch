@@ -15,6 +15,7 @@ roles:
     rowPolicies:
       Loan: memberId == caller.memberId
     satisfies: [LIB-6]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/roles/roles.yaml#/roles/member/why]
     why: A member reads only the loans whose memberId is their own; the rule is written here once and holds for every operation, page and job that reads a loan, and a caller with no member identifier reaches no loan through it.
   scheduler:
     description: The system itself, running the nightly jobs; no person signs in as it.

@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'chifallback/router.go:13', says: Registers every method /assets/*.}
@@ -16,6 +17,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
     cites:
       - {source: code, clause: 'chifallback/router.go:14', says: Registers proxy with NotFound.}
@@ -26,6 +28,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
     cites:
       - {source: code, clause: 'chifallback/router.go:15', says: Registers refuse with MethodNotAllowed.}
@@ -36,6 +39,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
     cites:
       - {source: code, clause: 'echofallback/router.go:9', says: Sets proxy with HTTPErrorHandler.}
@@ -56,6 +60,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'ginfallback/router.go:11', says: Registers every method /*path.}
@@ -66,6 +71,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'ginfallback/router.go:12', says: 'Registers GET, HEAD /static/*filepath.'}
@@ -76,6 +82,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
     cites:
       - {source: code, clause: 'ginfallback/router.go:13', says: Registers proxy with NoRoute.}
@@ -86,6 +93,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
     cites:
       - {source: code, clause: 'ginfallback/router.go:14', says: Registers refuse with NoMethod.}
@@ -96,6 +104,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:22', says: Registers every method under PathPrefix /files.}
@@ -106,6 +115,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:23', says: 'Registers GET /proxy/{rest:.*}.'}
@@ -116,6 +126,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:24', says: 'Registers GET /blobs/{key:[a-z/]+}.'}
@@ -126,6 +137,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:25', says: 'Registers GET /images/{file:.+\.png}.'}
@@ -136,6 +148,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:26', says: 'Registers GET /repos/{p:[a-z]+/raw}.'}
@@ -146,6 +159,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:27', says: 'Registers GET /tail/{rest:.{1,}}.'}
@@ -156,6 +170,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
     why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:33', says: Sets proxy with NotFoundHandler.}
@@ -166,6 +181,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
     why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:35', says: Registers a route behind a condition.}
@@ -176,6 +192,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-18/why]
     why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:10', says: 'Registers GET /files/{path...}.'}
@@ -186,6 +203,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
     why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:16', says: Registers proxy for the pattern /.}
@@ -464,7 +482,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:28', says: 'Not held: the route /codes/{id:[0-9]{3}}: the parameter id matches the pattern [0-9]{3}, which is not written as its schema, since the router''s pattern syntax is not JSON Schema''s.'}
   # specarch-problem: question: open_question: (could, decision) Not held: gorillafallback/router.go:31: the router mounted under PathPrefix /v2 matches by Methods as well as by path, which the meta-model does not hold; its routes are written without it. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-52 under answers. [Q-52]
@@ -474,7 +492,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:31', says: 'Not held: the router mounted under PathPrefix /v2 matches by Methods as well as by path, which the meta-model does not hold; its routes are written without it.'}
   # specarch-problem: question: open_question: (could, decision) Not held: chifallback/router.go:12: the route GET /ready: its handler health serves more than one route; the operation is named getReady. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-53 under answers. [Q-53]
@@ -484,7 +502,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1ready/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'chifallback/router.go:12', says: 'Not held: the route GET /ready: its handler health serves more than one route; the operation is named getReady.'}
   # specarch-problem: question: open_question: (could, decision) Not held: echofallback/router.go:8: the route GET /version: its handler health serves more than one route; the operation is named getVersion. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-54 under answers. [Q-54]
@@ -494,7 +512,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1version/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'echofallback/router.go:8', says: 'Not held: the route GET /version: its handler health serves more than one route; the operation is named getVersion.'}
   # specarch-problem: question: open_question: (could, decision) Not held: ginfallback/router.go:8: the route GET /health: its handler health serves more than one route; the operation is named getHealth. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-55 under answers. [Q-55]
@@ -504,7 +522,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1health/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'ginfallback/router.go:8', says: 'Not held: the route GET /health: its handler health serves more than one route; the operation is named getHealth.'}
   # specarch-problem: question: open_question: (could, decision) Not held: gorillafallback/router.go:18: the route GET /started: its handler health serves more than one route; the operation is named getStarted. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-56 under answers. [Q-56]
@@ -514,7 +532,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1started/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:18', says: 'Not held: the route GET /started: its handler health serves more than one route; the operation is named getStarted.'}
   # specarch-problem: question: open_question: (could, decision) Not held: muxfallback/mux.go:9: the route GET /metrics: its handler health serves more than one route; the operation is named getMetrics. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-57 under answers. [Q-57]
@@ -524,7 +542,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1metrics/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:9', says: 'Not held: the route GET /metrics: its handler health serves more than one route; the operation is named getMetrics.'}
   # specarch-problem: question: open_question: (could, decision) Not held: muxfallback/mux.go:15: the route GET /status: its handler health serves more than one route; the operation is named getStatus. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-58 under answers. [Q-58]
@@ -534,7 +552,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1status/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:15', says: 'Not held: the route GET /status: its handler health serves more than one route; the operation is named getStatus.'}
   # specarch-problem: question: open_question: (should, decision, suspected) gorillafallback/router.go:41: the handler gorillafallback.items of GET /api/items does nothing: its body has no step. Is it a stub, with the operation not built yet? Decided by system-owner. Answer with a decision record that names Q-59 under answers. [Q-59]

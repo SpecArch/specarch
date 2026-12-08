@@ -19,4 +19,5 @@ decisions:
       be today, computed on the spot and not stored.
     restsOn: [ADR-001, ADR-002]
     satisfies: [LIB-5]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-003.yaml#/decisions/ADR-003/why]
     why: One computation at one moment is one thing to test and one number to explain at the desk; a nightly job would be a second place the fee is computed and a second place it can be wrong.

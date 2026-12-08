@@ -4,6 +4,7 @@ decisions:
     title: Problem marks go into every fragment of a specification when document problems runs, and generated code may be written as a marked draft beside the approval gate
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-066.yaml#/decisions/ADR-066/context]
     context: |
       ADR-065 marks every entry a problem touches in every file SpecArch
       writes. Two kinds of file are not plainly outputs. The fragments an
@@ -13,6 +14,7 @@ decisions:
       should question blocks what they read, or while the version has no
       approval (ADR-017, ADR-019), so they have nothing to carry a mark
       while those problems stand.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 9 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-066.yaml#/decisions/ADR-066/decision]
     decision: |
       Fragments: specarch document problems writes the marks into every
       YAML file of the specification it read, hand-written or not, on
@@ -39,6 +41,7 @@ decisions:
       never taken for the approved output. An error in the specification
       still stops generation; ADR-086 says what a target does with an
       entry it cannot express.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-066.yaml#/decisions/ADR-066/consequences]
     consequences: |
       An author who runs document problems sees each problem above its
       entry in the file they edit, and the next run removes the marks of
@@ -49,6 +52,7 @@ decisions:
       specification; a draft shows the shape of the code and every gap in
       it while the questions are still being answered. The draft is built
       in step 7 of docs/diagnostics.md.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-066.yaml#/decisions/ADR-066/why]
     why: |
       The owner asked for the marks in the fragments themselves, and a
       comment line is the one change to a YAML file that leaves its

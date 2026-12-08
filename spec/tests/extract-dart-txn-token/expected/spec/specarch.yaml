@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Dart source of svc
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The Dart source under svc, read at commit 938d54ce634b6bb751816ef0f76dac7547eef59a by the analyzer 14.4.0 through the code-facts dump, by its syntax alone, resolving no package. Every element cites the line that declares it; what the source does not say as a literal, or through an idiom the reader knows, is a question, and so is what the meta-model cannot hold.
   tracksOrigin: true

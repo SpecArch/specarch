@@ -4,12 +4,14 @@ decisions:
     title: Separation of duties is a set of permissions with a cardinality, after the static separation of duty of ANSI RBAC, and the validator checks it against each role
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-053.yaml#/decisions/ADR-053/context]
     context: |
       A system that lets one person both start and approve a change, or
       lend and write off the same loss, has no control against fraud or
       error. Extraction found such rules written only in prose. A
       specification grants permissions through roles; which person holds
       which role is data the specification does not hold.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-053.yaml#/decisions/ADR-053/decision]
     decision: |
       separationOfDuties holds named sets, each with a description, two or
       more declared permissions, none of them public, and a cardinality, 2
@@ -20,12 +22,14 @@ decisions:
       it, as roles never to be given to one person. A workflow's approval
       uses the same sets: when the trigger's permission and the approval's
       are in one set, no role may grant both.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-053.yaml#/decisions/ADR-053/consequences]
     consequences: |
       A role that breaks a set is refused before anything is generated.
       One person holding two roles that each grant part of a set is not
       caught by the validator; the techspec's list is what a reviewer of
       role assignments checks it against, and a role-assignment check at
       run time is the system's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-053.yaml#/decisions/ADR-053/why]
     why: |
       ANSI INCITS 359, the RBAC standard, states static separation of duty
       as a set and a number n of at least 2: no user is assigned n or more

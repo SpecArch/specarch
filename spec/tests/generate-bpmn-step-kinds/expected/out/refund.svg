@@ -29,6 +29,7 @@
   <!-- Draft: the specification is not approved: there is no records/approvals/1.0.0.yaml beside the specification; this file is not the approved output. -->
   <text class="draft" x="16" y="20">Draft: not the approved output</text>
   <g transform="translate(0,24)">
+    <!-- specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is routed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/workflows/refund/description] -->
     <g id="lanes">
       <g id="lane">
         <rect class="lane" x="10" y="10" width="1946" height="448"/>

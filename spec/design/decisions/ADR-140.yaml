@@ -4,6 +4,7 @@ decisions:
     title: Where a dxlib registration declares nothing, the Go reader takes the body from the struct the handler decodes and the responses from the maps it answers
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 26 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-140.yaml#/decisions/ADR-140/context]
     context: |
       extract go reads the parameters and the responses a dxlib endpoint
       declares where NewEndPoint registers it (ADR-130). Many services on
@@ -15,6 +16,7 @@ decisions:
       any object with a must question, and every operation's responses as
       the refusals alone, so the specification held no request or
       response schema the code gives plainly.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 98 words, more than 25 for a description; sentence 3 has 75 words, more than 25 for a description; sentence 4 has 69 words, more than 25 for a description; sentence 6 has 56 words, more than 25 for a description; sentence 7 has 84 words, more than 25 for a description; sentence 9 has 27 words, more than 25 for a description; sentence 10 has 64 words, more than 25 for a description; sentence 13 has 75 words, more than 25 for a description; sentence 16 has 61 words, more than 25 for a description; sentence 19 has 38 words, more than 25 for a description; sentence 20 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-140.yaml#/decisions/ADR-140/decision]
     decision: |
       When the registration's parameter list is read and empty, the
       endpoint's body is JSON and the handler decodes the request's
@@ -92,6 +94,7 @@ decisions:
       beside the declared ones, as a refusal the handler answers is.
       Responses the registration declares in a form not read are asked
       about already, and the handler's answers are not added to them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 42 words, more than 25 for a description; sentence 8 has 59 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; sentence 11 has 32 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 12 is in the passive voice ("is kept by"); put who acts first; sentence 13 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-140.yaml#/decisions/ADR-140/why]
     why: |
       The registration is what dxlib reads and checks, so where it says
       something it is the stronger source; where it says nothing, the
@@ -137,6 +140,7 @@ decisions:
       acceptance test holds: a dxlib service shows its bodies and its
       success responses at the first extraction, and a remark on a field
       changes one field.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-140.yaml#/decisions/ADR-140/consequences]
     consequences: |
       extract-go-dxlib-handler-shapes covers the shapes. The body question
       of extract-go-dxlib-declared's POST /loans/import now says that its

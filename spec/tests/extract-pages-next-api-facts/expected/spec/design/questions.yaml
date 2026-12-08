@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: An API route's handler serves every method the request comes with; the reader reads the methods it names by a literal, and not what the rest of its code does with the others.
     cites:
       - {source: code, clause: 'web/pages/api/members/index.js:3', says: The handler of /api/members.}
@@ -16,6 +17,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: An API route's handler serves every method the request comes with; the reader reads the methods it names by a literal, and not what the rest of its code does with the others.
     cites:
       - {source: code, clause: 'web/pages/api/members/[memberId].js:10', says: 'The handler of /api/members/{memberId}.'}
@@ -66,6 +68,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: A route file's place gives its path and not its methods; its code exports no handler named after a method, or its handler compares req.method with no literal, so the methods are not known by syntax.
     cites:
       - {source: code, clause: web/pages/api/ping.js, says: 'The file api/ping.js is under web/pages/api, so the router serves the API route /api/ping from it.'}
@@ -92,6 +95,7 @@ questions:
     priority: must
     blocks: ['#/pages/root/permission', paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: A check that runs before every route it covers is how a permission is usually given, so what the code does not say is asked, never assumed.
     cites:
       - {source: code, clause: web/proxy.js, says: The router runs it before the routes its matcher selects.}

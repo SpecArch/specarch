@@ -4,12 +4,14 @@ decisions:
     title: The database reader names entities after their tables, carries a bigint as text, and asks for what a catalogue cannot hold
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/context]
     context: |
       The first reader of specarch extract reads a PostgreSQL catalogue
       dump into entities. A catalogue says less than a design does in some
       places (no message for a constraint, no reason for a table without a
       key) and more in others (indexes, CHAR padding, defaults that are
       expressions), and its names are the database's, not the design's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 76 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/decision]
     decision: |
       Each table becomes the entity of its own name in PascalCase (loans is
       Loans; a table outside the public schema gets its schema in front),
@@ -37,6 +39,7 @@ decisions:
       by asking, not by a rule that turns plurals into singulars. A tree
       from a large database carries one question per table with
       constraints, which is the record of what the catalogue does not say.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 4 is in the passive voice ("is checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/why]
     why: |
       A singular form is a guess, and it breaks on names English does not
       inflect by rule; the table's own name is what the catalogue states,

@@ -4,6 +4,7 @@ decisions:
     title: A specification declares its time zone once, timeZone at the root of the design, an IANA Time Zone Database name, and a date or a wall-clock reading becomes an instant only in it; at on a date is the first instant of that day, a validity bounded by a date expires at that day's end, date() of an instant is the date in that zone, and each place that needs the zone without it is time_zone
     status: proposed
     date: "2026-10-26"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-193.yaml#/decisions/ADR-193/context]
     context: |
       ADR-190 let an at over a date fire at the start of that day in the
       time zone the implementation runs in, and the build item was to
@@ -22,6 +23,7 @@ decisions:
       Internet; RFC 9557 names a zone by its IANA name because an offset
       does not identify a zone and a zone's rules change; RFC 6557 keeps
       that database.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 106 words, more than 25 for a description; sentence 4 has 65 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-193.yaml#/decisions/ADR-193/decision]
     decision: |
       The design has one optional root key, timeZone, an IANA Time Zone
       Database name such as Asia/Jakarta, in the form a field of format
@@ -46,6 +48,7 @@ decisions:
       written today changes its meaning, and the root's name written on
       the trigger when the hour is a business hour, not a reference to
       the root.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 74 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 73 words, more than 25 for a description; sentence 7 has 79 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-193.yaml#/decisions/ADR-193/why]
     why: |
       The zone is the specification's and not the host's because the
       owner's rule is that a specification leaves nothing to the
@@ -82,6 +85,7 @@ decisions:
       time_zone at the transition and
       the transition is drawn with the entry marked; acceptance test: the
       zone is one key at the root, and a change of it is one line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 1 is in the passive voice ("is bounded by"); put who acts first; sentence 4 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-193.yaml#/decisions/ADR-193/consequences]
     consequences: |
       The library lending example declares its timeZone in the build
       item, since its Loan's check reads date(loanedAt) and its Member's

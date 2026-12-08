@@ -4,6 +4,7 @@ decisions:
     title: A long-running process is a design element of its own under processes, with how it runs, the jobs it runs, the settings it reads, the signals and exit statuses it honours, how it is restarted and when it is given up, its health and the monitors that watch it, and no permission
     status: proposed
     date: "2026-10-31"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 93 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-211.yaml#/decisions/ADR-211/context]
     context: |
       A deployment daemon run by a service manager was captured from its
       code and unit file with SpecArch and with Spec Kit. Spec Kit's
@@ -20,6 +21,7 @@ decisions:
       and the exit statuses that tell the service manager not to try
       again. Those were written in prose or left out, and no test was
       derived for any of them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 40 words, more than 25 for a description; sentence 3 is in the passive voice ("is run by"); put who acts first; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 8 is in the passive voice ("is keyed by"); put who acts first; sentence 10 has 42 words, more than 25 for a description; sentence 13 has 34 words, more than 25 for a description; sentence 14 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-211.yaml#/decisions/ADR-211/decision]
     decision: |
       The design gains processes, a section keyed by camelCase name,
       each an operating-system process that a service manager starts and
@@ -60,6 +62,7 @@ decisions:
       The operations guide writes each process with its runs, restart
       and limit, signals, exit statuses, health and monitors. specarch
       extract systemd reads a systemd unit file into a process.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-211.yaml#/decisions/ADR-211/consequences]
     consequences: |
       A daemon, a scheduled loop or a system service is written as what
       it is, and its tests are the ones that fit it: no permission and
@@ -73,6 +76,7 @@ decisions:
       code and not a signal, is written with no signals and says in its
       description how it is stopped. A specification without processes
       reads, validates and renders as before.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-211.yaml#/decisions/ADR-211/why]
     why: |
       A separate element and not more keys on a job, because their cases
       differ: a job's are per item (runs twice, an item failing every

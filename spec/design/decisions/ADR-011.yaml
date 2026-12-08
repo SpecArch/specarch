@@ -11,6 +11,7 @@ decisions:
       acceptance on the real installation after its tests. Each of those
       has an established standard that says what to write down, and
       projects that skip them find out at handover.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 5 has 45 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-011.yaml#/decisions/ADR-011/decision]
     decision: |
       Six stages, in life-cycle order, each a folder and a set of
       sections. Requirements: `stakeholders`, `needs`, `requirements`
@@ -37,6 +38,7 @@ decisions:
       a later stage exists, the validator warns for every requirement
       nothing satisfies or verifies, every need nothing refines, and every
       requirement without acceptance criteria.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-011.yaml#/decisions/ADR-011/why]
     why: |
       The stages are those of ISO/IEC/IEEE 12207's technical processes,
       so a reader who knows the standard knows the folders, and each

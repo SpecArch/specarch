@@ -4,6 +4,7 @@ decisions:
     title: A specification names an element of another through a dependency as <dependency>#/<pointer>, resolved when that specification is given in the same run and counted as unresolved otherwise; and merge asks when two trees disagree on how roles go on the wire
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-112.yaml#/decisions/ADR-112/context]
     context: |
       Point 2 of docs/estate.md, build item 5, and the owner's decision 2
       there: a reference is <dependency>#/<pointer> through dependencies,
@@ -17,6 +18,7 @@ decisions:
       together without one. The dispatcher added the open point of
       ADR-099: merge took info.roleNames from whichever tree stated it and
       asked nothing when another tree read its roles as named.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 61 words, more than 25 for a description; sentence 6 has 89 words, more than 25 for a description; sentence 7 has 77 words, more than 25 for a description; sentence 10 has 43 words, more than 25 for a description; sentence 11 has 54 words, more than 25 for a description; sentence 13 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-112.yaml#/decisions/ADR-112/decision]
     decision: |
       info gains name, the specification's name in kebab case. A
       dependency gains specification, another specification's info.name,
@@ -61,6 +63,7 @@ decisions:
       roles when two trees whose roles grant permissions differ: one says
       upper_snake and another says nothing of it. info.wireNames is taken
       as before.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; sentence 2 has 60 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 3 is in the passive voice ("is named by"); put who acts first; sentence 4 has 41 words, more than 25 for a description; sentence 6 has 36 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 10 has 47 words, more than 25 for a description; sentence 11 has 31 words, more than 25 for a description; sentence 12 has 31 words, more than 25 for a description; sentence 12 is in the passive voice ("is checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-112.yaml#/decisions/ADR-112/why]
     why: |
       The name is on the specification, not only in the umbrella, because
       two modules given to one run have to find each other without an
@@ -102,6 +105,7 @@ decisions:
       Acceptance test: a module is shown on its own, with its references
       listed as gaps, and two modules' consistency is checked by giving
       both in one run, before the umbrella exists.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 27 words, more than 25 for a description; sentence 3 is in the passive voice ("are typed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-112.yaml#/decisions/ADR-112/consequences]
     consequences: |
       A module validates alone, with its references counted and listed,
       and is checked against another by naming both. A specification with

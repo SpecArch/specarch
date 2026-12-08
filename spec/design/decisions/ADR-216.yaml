@@ -4,6 +4,7 @@ decisions:
     title: The fixed routes a server answers beside its operations are a section of their own, routes, each serving the application's document, the files of a folder or the health of the service, with its path, permission, content security policy and caching, checked, tested and written by the go-dxlib target
     status: proposed
     date: "2026-11-01"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-216.yaml#/decisions/ADR-216/context]
     context: |
       A service that serves a browser application answers a few GETs
       that are no operation: the document the application loads, with a
@@ -23,6 +24,7 @@ decisions:
       keywords are SpecArch's, and the words inside them are the
       standards': CSP Level 3's directives and sources, RFC 9111's
       caching and RFC 8246's immutable.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 67 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 9 has 26 words, more than 25 for a description; sentence 10 has 106 words, more than 25 for a description; sentence 11 has 57 words, more than 25 for a description; sentence 12 has 53 words, more than 25 for a description; sentence 13 has 27 words, more than 25 for a description; sentence 14 has 66 words, more than 25 for a description; sentence 15 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-216.yaml#/decisions/ADR-216/decision]
     decision: |
       A design section routes, keyed by kebab-case name, after paths in
       the layout. A route has a path, what it serves, its permission and
@@ -83,6 +85,7 @@ decisions:
       signed in or the session expired, any other 403, and a route whose
       permission is signedIn answers 401 for every refusal, the statuses
       the validator gives the route.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-216.yaml#/decisions/ADR-216/consequences]
     consequences: |
       The GETs a browser application needs are in the design, with their
       permission and their tests, and the technical specification shows
@@ -96,6 +99,7 @@ decisions:
       A page whose route falls under no application route is an error
       only once an application route is declared, so a specification
       without routes reads as before.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-216.yaml#/decisions/ADR-216/why]
     why: |
       A section of its own, not a kind of operation under paths: every
       key of an operation, operationId, summary, responses, parameters,

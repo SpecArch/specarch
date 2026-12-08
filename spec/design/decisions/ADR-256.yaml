@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-256:
+    title: The text of a specification follows Simplified Technical English by default, and the validator warns once at each text that breaks a rule it can measure
+    status: accepted
+    date: "2026-12-08"
+    context: |
+      People who decide on a specification read it. Many of them read
+      English as a second language. Long sentences, passives and idioms make
+      a statement slow to read and easy to read wrongly. The owner decided on
+      2026-12-08 that the SpecArch standard writes its text in Simplified
+      Technical English, in the style of ASD-STE100, by default.
+
+      ASD-STE100 has a dictionary of approved words and its own licence.
+      SpecArch does not copy the text or the dictionary. It writes the rules
+      in its own words and checks only what a rule can measure.
+
+      SpecArch is a compiler for specifications. It reads every definition,
+      also a wrong one, and reports each problem at its entry. A writing
+      rule must not stop a build.
+    decision: |
+      1. info.writingStandard names the standard of a specification's text:
+         ste, Simplified Technical English, or none. Left out, it is ste.
+         The key is optional in the design and estate schemas of 1.0.
+      2. The new rule writing_standard reads the prose keys: description,
+         summary, statement, definition, acceptance, context, decision,
+         consequences and why hold a description. A step's action and
+         check hold an instruction.
+      3. The rule splits a text into sentences. It finds a sentence of more
+         than 25 words in a description or 20 in an instruction. It finds a
+         passive that names its agent with by. It finds an idiom from a short
+         closed list.
+      4. Text in double quotes is a mention, not a use. The passive and
+         idiom rules do not read it, but its words still count. Fenced code
+         and table rows are left out, and a code span counts as one word.
+      5. The rule gives one warning per text. The message names each rule
+         that the text breaks, sentence by sentence. A warning never changes
+         the exit status.
+      6. An estate file has its own info.writingStandard for its own text.
+         A module's specification sets its own. The estate's value does not
+         pass down to the modules.
+      7. A person judges the rules that a rule cannot measure. These are one
+         idea in each sentence, one word for one thing and the articles
+         written. They are also the imperative for an instruction and a list
+         or a table for steps. The conventions document lists them under The
+         writing standard.
+    why: |
+      A rule finds the measurable part of the standard at the text, early
+      and the same way for every author. The reader then spends review time
+      on the meaning. A warning keeps every specification readable and
+      every build running, as the compiler principle asks. One warning per
+      text keeps the problems file short; the message still names every
+      finding. The default is ste because the owner asked for it as the
+      default. A project that cannot follow it sets none in one line.
+    alternatives:
+      - option: An error for a text that breaks the standard
+        why: |
+          A specification is never complete, and a long sentence does not
+          make it wrong. An error would stop builds for a matter of style.
+      - option: Every passive, also without by
+        why: |
+          A passive without an agent, such as a record that is kept, is
+          often the plainest way to state a rule. A rule cannot tell that
+          case from a bad one, so it would give many false warnings.
+      - option: A dictionary of approved words
+        why: |
+          The ASD-STE100 dictionary has its own licence. A dictionary of our
+          own is a large separate work. The owner left it out of this step.
+      - option: The estate's value passes down to its modules
+        why: |
+          The validator also reads a module alone, without its estate. The
+          same module would then give two different results.
+      - option: One warning per sentence
+        why: |
+          A long text would give many lines for one entry, and the problems
+          file would grow without a gain for the reader.
+      - option: none as the default
+        why: |
+          The owner asked for ste as the default. With none, no existing
+          specification would see what to fix.
+    consequences: |
+      An existing specification gets warnings at its long sentences, its
+      passives with by and its idioms. Nothing becomes invalid. SpecArch's
+      own specification gets about 1,800 warnings, and a later item
+      rewrites the texts. Extract writes its most frequent why text, on what
+      the meta-model cannot hold, inside the limits. Its other texts still
+      give warnings until a later item shortens them.
+    weighs: [QG-1, QG-2]
+    satisfies: [SA-152]
+    restsOn: [ADR-080, ADR-186, ADR-255]

@@ -4,6 +4,7 @@ decisions:
     title: An idea is a record of its own beside change, defect and incident, with the change record's decision block, a status a person sets, and became naming what it turned into; only an open idea's about is checked
     status: proposed
     date: "2026-10-27"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-196.yaml#/decisions/ADR-196/context]
     context: |
       A specification is written from proposals given piece by piece: in a
       conversation, a row of a table, a worked example, a passage of a
@@ -16,6 +17,7 @@ decisions:
       for something not yet written does not have. An editor can keep the
       proposals in a file of its own, but then validate does not check
       them and no other reader of the specification sees them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-196.yaml#/decisions/ADR-196/decision]
     decision: |
       A record of kind idea, in records/ideas/, named by its ID, in the
       record format 1.0 (a 1.x minor only adds, and a new kind is an
@@ -44,6 +46,7 @@ decisions:
       specification never points at its records; decision why and
       decision rests read the ideas' became and print "from idea" with
       their IDs on the decision's line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 is in the passive voice ("is checked by"); put who acts first; sentence 3 has 100 words, more than 25 for a description; sentence 5 has 53 words, more than 25 for a description; sentence 7 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-196.yaml#/decisions/ADR-196/why]
     why: |
       A record of its own, not a change request, because a change request
       is a request against an approved specification and the one way to
@@ -75,6 +78,7 @@ decisions:
       element, so the idea's source is the step it was asked at; recorded
       as chat, that source reads as a free conversation and the reviewer
       cannot tell which step to go back to.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-196.yaml#/decisions/ADR-196/consequences]
     consequences: |
       An editor stores ideas as records and validate shows their problems
       with the others. The decision a proposal became leads back to it.

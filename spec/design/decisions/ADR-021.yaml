@@ -4,6 +4,7 @@ decisions:
     title: The waiting red paths get five concepts, each the smallest a test can be derived from
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-021.yaml#/decisions/ADR-021/context]
     context: |
       Five red paths every reviewer asks for could not be derived, because
       the meta-model had no word for what they rest on: a dependency that
@@ -30,6 +31,7 @@ decisions:
       for the emitted script. The meta-model stays at 0.1, as it did for
       harm, mistakes and the structured test data; the keywords are
       additions no existing file breaks on.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 6 has 50 words, more than 25 for a description; sentence 6 is in the passive voice ("is asserted by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-021.yaml#/decisions/ADR-021/why]
     why: |
       The limit sits on the dependency and not on the call site, so one
       system has one limit wherever it is called. The idempotency key is

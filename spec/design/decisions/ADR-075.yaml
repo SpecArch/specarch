@@ -4,6 +4,7 @@ decisions:
     title: Source code is read by a parser of its own language for what no running system prints, every guess is a question at its file and line, and a parsed tree merges with a printed one as a second citation
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-075.yaml#/decisions/ADR-075/context]
     context: |
       The readers of extract read what the running system produces or
       holds: a catalogue dump, a route table and a permission table its
@@ -25,6 +26,7 @@ decisions:
       loop, a check behind a helper and a type from a package not read
       are each a guess. docs/reading-code.md sets out, per language and
       surface, what is read from source and what stays with a printer.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 68 words, more than 25 for a description; sentence 4 is in the passive voice ("is read by"); put who acts first; sentence 5 has 57 words, more than 25 for a description; sentence 6 has 45 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 106 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; sentence 12 has 62 words, more than 25 for a description; sentence 13 has 32 words, more than 25 for a description; sentence 14 has 63 words, more than 25 for a description; sentence 17 has 37 words, more than 25 for a description; sentence 18 has 63 words, more than 25 for a description; sentence 18 is in the passive voice ("is asked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-075.yaml#/decisions/ADR-075/decision]
     decision: |
       A surface the running system can print stays with its printer: the
       routes it registers, the grants its check reads, the tables after
@@ -101,6 +103,7 @@ decisions:
       join these rows with their readers' steps. A source two trees read, one
       printed and one parsed, is merged with no reading, since it was
       read both ways.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 57 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 10 has 44 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; sentence 12 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-075.yaml#/decisions/ADR-075/why]
     why: |
       A printer stays first because ADR-044 and ADR-050 still hold: a
       parser sees one way of writing a registration and misses a loop, a
@@ -149,6 +152,7 @@ decisions:
       is either dead or switched by a setting, and a route only the
       printed tree has is one the parser missed, and the two call for
       different questions.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-075.yaml#/decisions/ADR-075/consequences]
     consequences: |
       Every language after Go adds a program under readers/ in its own
       language, with its own lockfile and scan, and a script under tools/

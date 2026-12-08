@@ -8,4 +8,5 @@ when: three days pass with no answer
 then: the request ends refused, waiveFee is not called, and the fee still stands
 verifies: [LIB-8]
 origin: inferred
+# specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/fee-waiver-deadline-passes/test.yaml#/tests/fee-waiver-deadline-passes/why]
 why: Drafted by specarch derive, since a deadline passing is a case nobody tries by hand, then completed by hand; a request must not wait for ever.

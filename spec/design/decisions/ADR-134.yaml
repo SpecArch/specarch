@@ -4,6 +4,7 @@ decisions:
     title: A dependency says what it is with kind and how it is reached with protocol, after AsyncAPI, a channel names the dependencies that carry it under carriedBy, and the technical specification draws the context diagram from them
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/context]
     context: |
       docs/diagrams.md, gap C. A dependency is declared once with a
       description, a time limit, and the name and version of its
@@ -12,6 +13,7 @@ decisions:
       that says what travels over it, and could not tell a database from
       a payment gateway or say where a channel's messages go. The
       convention kept the context picture hand-drawn for that reason.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 6 has 90 words, more than 25 for a description; sentence 6 is in the passive voice ("is carried by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/decision]
     decision: |
       A dependency gains kind, a SpecArch keyword with the values system,
       database, messageBroker, fileStore and identityProvider, system
@@ -41,6 +43,7 @@ decisions:
       way for every channel a job consumes from it. A channel carried by
       nothing is drawn at the system's boundary with no peer. The hand-drawn context picture of
       the convention becomes a generated one.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 57 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 10 has 40 words, more than 25 for a description; sentence 11 has 26 words, more than 25 for a description; sentence 12 has 75 words, more than 25 for a description; sentence 13 has 45 words, more than 25 for a description; sentence 14 has 40 words, more than 25 for a description; sentence 15 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/why]
     why: |
       The rule for new keywords puts AsyncAPI before a word of SpecArch's
       own, and AsyncAPI has a server's protocol, taken with its meaning.
@@ -97,6 +100,7 @@ decisions:
       diagram still draws the channel at the boundary. The acceptance
       test holds: the context diagram is the first picture a stakeholder
       sees, and a remark on it changes one key of one dependency.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/consequences]
     consequences: |
       The design schema, the fragment schemas and the Swift embed gain
       kind and protocol on a dependency and carriedBy on a channel; the

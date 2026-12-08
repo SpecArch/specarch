@@ -4,6 +4,7 @@ decisions:
     title: A token says its kind with tokenType, via on each operation names its immediate callers and is required wherever a Txn-Token or an act token is accepted, the validator derives the chain by induction, and every service in a chain proves a workload identity
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; sentence 3 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-111.yaml#/decisions/ADR-111/context]
     context: |
       docs/caller-context.md, the owner's decision 7. The design as
       first proposed put via on the token as the default, listing whole
@@ -15,6 +16,7 @@ decisions:
       lacks; and the services it named declared no proof, where the
       draft says a workload must not authenticate itself with a
       Txn-Token.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 6 has 82 words, more than 25 for a description; sentence 8 has 63 words, more than 25 for a description; sentence 9 has 36 words, more than 25 for a description; sentence 10 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-111.yaml#/decisions/ADR-111/decision]
     decision: |
       A token declares tokenType: access_token, the default when left
       out, or txn_token, the suffix of the OAuth token type identifier.
@@ -52,6 +54,7 @@ decisions:
       caller not listed in via, which the test gives as the edge calling
       the last hop directly; each refusal is the security event of
       ADR-109.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-111.yaml#/decisions/ADR-111/consequences]
     consequences: |
       Each hop's specification says who may call it and what the caller
       proves, and the estate's chain is checked once, in the umbrella
@@ -61,6 +64,7 @@ decisions:
       its kind, and the OpenAPI document shows it. The identity module's
       exchange operation issues a txn_token for a call inside the
       domain and an access token with act for one that leaves it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 61 words, more than 25 for a description; sentence 6 has 63 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 8 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-111.yaml#/decisions/ADR-111/why]
     why: |
       The immediate caller rather than a whole chain, because the draft
       keeps the call chain out of the token (only req_wl names a

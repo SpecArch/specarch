@@ -4,6 +4,7 @@ decisions:
     title: A specification states its intent in the requirements stage (a problem, measured goals, what is out of scope and quality goals in rank order), the work is split into work-package records beside the release records, each naming requirements only, and specarch plan proposes, orders and briefs the packages and round-trips them with a tracker; every new rule is a warning, never a refusal
     status: proposed
     date: "2026-11-04"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/context]
     context: |
       A team that writes a full specification before development, golden
       and red paths included, still writes a product requirements
@@ -25,6 +26,7 @@ decisions:
       (ADR-237). What is missing is a unit smaller than a release, its
       order, and a check that a unit is ready to start. The design is
       written out in docs/intent-and-work-packages-2026-11-04.md.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 50 words, more than 25 for a description; sentence 3 is in the passive voice ("is meant by"); put who acts first; sentence 5 has 39 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 11 has 80 words, more than 25 for a description; sentence 12 has 66 words, more than 25 for a description; sentence 14 has 43 words, more than 25 for a description; sentence 16 has 111 words, more than 25 for a description; sentence 18 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/decision]
     decision: |
       1. Intent, in the requirements stage beside the stakeholders, all
          keys optional in the 1.0 schemas:
@@ -93,6 +95,7 @@ decisions:
       7. The build comes in three phases, each its own decision and
          requirements in spec/ before the code: intent; the work-package
          records and their rules; specarch plan.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 5 is in the passive voice ("is answered by"); put who acts first; sentence 6 has 26 words, more than 25 for a description; sentence 7 has 46 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; sentence 12 has 40 words, more than 25 for a description; sentence 13 has 64 words, more than 25 for a description; sentence 14 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/why]
     why: |
       The four intent parts are the business requirements of ISO/IEC/IEEE
       29148 (9.3) and section 1 of arc42, which open a requirements set
@@ -140,23 +143,27 @@ decisions:
       scope is answered from the specification.
     alternatives:
       - option: A goal as a need with a level key, so the stakeholders section holds both
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/alternatives/0/why]
         why: |
           It adds no section, but a goal carries a measure, a baseline and
           a target that a need has no use for, and the need would stop
           being one stakeholder's wish in their own words; the analyst
           would have to learn when a need is a goal.
       - option: Work packages as a section of the specification
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/alternatives/1/why]
         why: |
           It keeps everything in one tree, but a package changes with the
           delivery while the system it builds does not, so each change of
           plan would touch the specification and its approvals; the release
           records already live apart for that reason.
       - option: problem_missing as a warning on every profile
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/alternatives/2/why]
         why: |
           It keeps the compiler rule without an exception, but on a small
           tool's lean specification it shows on every run, and a warning
           people learn to skip hides the ones that matter; the owner chose
           a gaps --next question there.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 4 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/consequences]
     consequences: |
       No key, rule or output exists until the phase that builds it; this
       decision is the design they follow, and each phase records its own

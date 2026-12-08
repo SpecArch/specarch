@@ -4,6 +4,7 @@ decisions:
     title: The theme is design tokens in the W3C Design Tokens format, and its pairs of colours are checked for contrast
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 55 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/context]
     context: |
       The visual design of an application is a set of named values,
       colours, spaces, fonts and durations, that a design tool and several
@@ -16,6 +17,7 @@ decisions:
       large text; 1.4.6 at AAA: 7:1 and 4.5:1) and of the parts of a
       control (1.4.11: 3:1), computed from the relative luminance of 8-bit
       sRGB values.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/decision]
     decision: |
       theme, one object in the design, holds tokens in the format, its $
       keys kept, $extensions and $deprecated among them, which SpecArch keeps
@@ -34,6 +36,7 @@ decisions:
       beneath (theme). The techspec lists the tokens per mode and each
       pair's contrast. This decision is D7 of docs/ui-design.md and the
       owner confirmed it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/consequences]
     consequences: |
       A contrast that fails is caught when the colour is chosen, in every
       mode, rather than by a person with a tool after the screens exist,
@@ -41,6 +44,7 @@ decisions:
       tool exports can be pasted in, as long as its colours are srgb.
       Typography, shadows, borders and gradients wait for a real
       specification that needs them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/why]
     why: |
       Taking the format as it is costs a designer nothing new, and keeps
       the theme readable by the tools that already build tokens into CSS,

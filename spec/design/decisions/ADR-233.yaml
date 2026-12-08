@@ -4,6 +4,7 @@ decisions:
     title: A test package is data that the specarch program makes with generate tests --package <environment> and runs with specarch run; it holds every test and every derived case no test covers as a request to the environment's servers, holds back a test an open question holds up, holds no credential, and its JUnit XML results map back through log test-run
     status: proposed
     date: "2026-11-04"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-233.yaml#/decisions/ADR-233/context]
     context: |
       The tests target writes a stack's tests, which run through a
       harness the project writes: they insert records, sign a caller in
@@ -18,6 +19,7 @@ decisions:
       case no test covers, the draft derive writes with the call the
       design fixes (ADR-213). A deployment of an implementation file
       names, per environment, the servers and their addresses (ADR-136).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 92 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 11 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-233.yaml#/decisions/ADR-233/decision]
     decision: |
       specarch generate tests --package <environment> --out <folder>
       writes one file, specarch-test-package.yaml, built into the program
@@ -49,6 +51,7 @@ decisions:
       JUnit XML, one testcase per case named as the case, with no time,
       and specarch log test-run maps a derived case's name to its
       subject's element.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-233.yaml#/decisions/ADR-233/consequences]
     consequences: |
       A customer's tester runs the specification's paths with one program
       and two files of their own: the callers file and, when a case needs
@@ -61,6 +64,7 @@ decisions:
       test under the same name, the same result maps to it. The package is
       as current as the specification it was made from, and generate
       --check compares it as every target's output.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; sentence 8 has 50 words, more than 25 for a description; sentence 9 has 42 words, more than 25 for a description; sentence 10 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-233.yaml#/decisions/ADR-233/why]
     why: |
       The package is data run by the specarch program rather than a
       script of its own, because a script needs an interpreter on the

@@ -4,6 +4,7 @@ decisions:
     title: A transition has one cause (trigger, after a duration, or at a moment), a condition when over the extended state and the event's data, otherwise for the one that fires when no condition holds, and set for what it updates; two transitions of one state on one cause are told apart or reported
     status: accepted
     date: "2026-10-26"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 65 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-190.yaml#/decisions/ADR-190/context]
     context: |
       A transition says from, to and a trigger naming an operation, a
       command, a channel message or an algorithm. Nothing can say the
@@ -20,6 +21,7 @@ decisions:
       (ADR-095); guard already names an operation's checked data change
       (ADR-158) and when the condition of a page action; writes.set is a
       map of field to value.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 122 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 8 has 109 words, more than 25 for a description; sentence 9 has 232 words, more than 25 for a description; sentence 10 has 106 words, more than 25 for a description; sentence 11 has 28 words, more than 25 for a description; sentence 12 has 144 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-190.yaml#/decisions/ADR-190/decision]
     decision: |
       A transition has at most one of trigger, as today, after, an ISO
       8601 duration of the meta-model since the from state was entered
@@ -103,6 +105,7 @@ decisions:
       operand of the other's by those two forms; any other pair is the
       warning transition_overlap at both, which names otherwise as the
       way to settle it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 80 words, more than 25 for a description; sentence 7 has 60 words, more than 25 for a description; sentence 8 has 45 words, more than 25 for a description; sentence 9 has 43 words, more than 25 for a description; sentence 10 has 87 words, more than 25 for a description; sentence 11 has 38 words, more than 25 for a description; sentence 12 has 35 words, more than 25 for a description; sentence 13 has 32 words, more than 25 for a description; sentence 14 has 57 words, more than 25 for a description; sentence 15 has 48 words, more than 25 for a description; sentence 16 has 72 words, more than 25 for a description; sentence 17 has 68 words, more than 25 for a description; sentence 18 has 35 words, more than 25 for a description; sentence 19 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-190.yaml#/decisions/ADR-190/why]
     why: |
       The word is when, not guard, because guard already means an
       operation's precondition, count and writes and a borrowed word is
@@ -185,6 +188,7 @@ decisions:
       is still drawn; acceptance test: a new condition on a move is one
       key on one entry, and the problems file lists the sibling it now
       overlaps.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-190.yaml#/decisions/ADR-190/consequences]
     consequences: |
       Five optional keys on a transition, in the short form and the full
       form alike. The guarded script of ADR-168 takes when into its

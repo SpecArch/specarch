@@ -4,6 +4,7 @@ decisions:
     title: Every check and document reads an integer of a design as the schema check does, and says it in decimal
     status: accepted
     date: "2026-10-22"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 65 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-178.yaml#/decisions/ADR-178/context]
     context: |
       The schema check reads a scalar by the tag YAML gives it (ADR-176),
       so `0x64`, `0o144`, `0b1100100`, `1_00` and `0144` are all the
@@ -17,6 +18,7 @@ decisions:
       and a maxLength of `2_00` named its cases "longer than 2_00
       characters", so tests that cover "longer than 200 characters" no
       longer matched (BUG-057, BUG-058).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-178.yaml#/decisions/ADR-178/decision]
     decision: |
       - One reader per build gives a design's integer: `source.Int` and
         `source.IntText` in Go, `intValue` and `intText` in Swift
@@ -35,6 +37,7 @@ decisions:
         and maximum, page size, request size, rate, child rows), and the
         technical specification, manual and site. A float keeps its
         written text.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-178.yaml#/decisions/ADR-178/why]
     why: |
       A value has one meaning, the one the schema check accepts it
       under; a check that reads it otherwise reports a problem that is
@@ -45,6 +48,7 @@ decisions:
       second set of patterns. Floats are left as written because their
       shortest form is not always the text a person wrote (`0.50`), and
       nothing in a check compares one.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 2 is in the passive voice ("is reported by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-178.yaml#/decisions/ADR-178/consequences]
     consequences: |
       The case `validate-integer-forms` writes the integers of a page
       size, a query length, a request size, a rate, a cardinality and

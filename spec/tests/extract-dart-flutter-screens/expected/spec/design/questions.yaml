@@ -166,7 +166,7 @@ questions:
     priority: could
     blocks: [pages]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/lib/router.dart:27', says: 'Not held: the route /files/*: the segment * is a pattern, which a path template cannot say; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/lib/screens/notes.dart:52: the field title must not be empty, as its validator checks; a page's field holds no rule, which its entity's field does. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-19 under answers. [Q-19]
@@ -176,6 +176,6 @@ questions:
     priority: could
     blocks: ['#/pages/note-form/fields']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/lib/screens/notes.dart:52', says: 'Not held: the field title must not be empty, as its validator checks; a page''s field holds no rule, which its entity''s field does.'}

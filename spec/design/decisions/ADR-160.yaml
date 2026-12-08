@@ -4,6 +4,7 @@ decisions:
     title: The user manual is written from the flows, menus, pages, roles and errors, and the operations guide from the endpoints, jobs, channels, dependencies, monitors, procedures and deployments; a problem type gains remedy and a monitor gains response
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 36 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/context]
     context: |
       ADR-016 left the manual and the operations guide unbuilt until the
       specification could say what they need. It can now say most of it.
@@ -19,6 +20,7 @@ decisions:
       files the hosts of each environment. Two sentences have no home:
       what a person does after the system refuses them, and what the
       operator does when a monitor's objective is missed.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 3 has 104 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 94 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/decision]
     decision: |
       A problem type gains remedy, what the person who meets the problem
       does next, in their words; a monitor gains response, the steps the
@@ -51,6 +53,7 @@ decisions:
       names an output folder for them, and a section the specification
       has nothing for is one sentence saying so, naming the key that
       fills it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 5 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/consequences]
     consequences: |
       An existing specification reads as before: the new keys are
       optional and no rule refuses their absence. Every document target
@@ -67,6 +70,7 @@ decisions:
       technical specification. The library
       lending example gains remedies, a monitor's response and both
       documents, kept current by CI.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/why]
     why: |
       remedy and response as plain text rather than a structure, because
       both are advice to a person and nothing checks or generates from

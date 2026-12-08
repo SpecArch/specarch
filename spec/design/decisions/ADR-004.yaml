@@ -4,12 +4,14 @@ decisions:
     title: Expressions are a small subset of CEL, with CEL's strict types
     status: accepted
     date: "2026-10-07"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/context]
     context: |
       A check or a formula kept as free text cannot be told apart from a
       typo. A grammar of SpecArch's own would be one more thing to learn.
       CEL keeps int, uint and double apart and never converts between them
       by itself; its authors did that because an implicit conversion is
       where precision is lost without anyone noticing.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/decision]
     decision: |
       Checks and formulas are written in a small subset of CEL with CEL's
       type rules: no implicit conversion, every conversion written, and a
@@ -18,6 +20,7 @@ decisions:
       decimal, and money needs one), date and enum values. It is stricter
       than CEL in one place: numbers of different types are not compared
       without a conversion, so every operator follows one rule.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/why]
     why: |
       CEL keeps int, uint and double apart and never converts between them
       by itself because an implicit conversion is where precision is lost

@@ -4,6 +4,7 @@ decisions:
     title: Machine callers are clients that hold roles with a proof per request after RFC 9421, an operation says callers clients, and nobody is a reserved permission for a route closed on purpose
     status: accepted
     date: "2026-10-13"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-096.yaml#/decisions/ADR-096/context]
     context: |
       An identity service serves routes open only to named machine
       clients by client identity, routes that also require a signed
@@ -12,6 +13,7 @@ decisions:
       default-deny caller list and the signature, and the closed route
       needed a placeholder role because a permission no role grants is a
       fail-closed error.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-096.yaml#/decisions/ADR-096/decision]
     decision: |
       clients is an object of the design stage keyed by kebab-case name:
       a program that calls the system, with the roles it holds and a
@@ -29,6 +31,7 @@ decisions:
       nobody with enabledBy is an error. Derived cases: refused for a
       signed-in person, refused with a bad signature, refused for every
       caller.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-096.yaml#/decisions/ADR-096/consequences]
     consequences: |
       A machine route's caller list is the clients whose roles grant its
       permission, read from the specification, and the signature it
@@ -37,6 +40,7 @@ decisions:
       fail-closed error keeps its meaning. A route both people and
       clients call is two operations with one handler. The key a client
       signs with is a secret and is never in a specification.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-096.yaml#/decisions/ADR-096/why]
     why: |
       A client holds roles rather than being named on the operation so
       that what may be done is said once, through permissions, and the

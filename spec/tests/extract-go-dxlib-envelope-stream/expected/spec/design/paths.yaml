@@ -11,12 +11,14 @@ permissions:
       - {source: code, clause: 'api/endpoints.go:43', says: 'POST /attachments/upload, POST /forms/upload and POST /notes/add check NOTES.WRITE in its privileges.'}
 handshakes:
   preKey:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths.yaml#/handshakes/preKey/description]
     description: 'dxlib''s pre-key exchange: the client sends its Ed25519 signing key and two X25519 agreement keys, receives the service''s three and the pre-key''s index, and both derive one shared key for requests and one for answers; every envelope after names the index.'
     keyAgreement: x25519
     signature: ed25519
     cipher: aes-256-cbc
     establishedBy: prekey
     origin: inferred
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths.yaml#/handshakes/preKey/why]
     why: The endpoint type EndPointTypeHTTPEndToEndEncryptionV2 is dxlib's pre-key envelope, packed by its datablock with X25519 shared keys, an Ed25519 signature and AES-256-CBC; the type fixes the primitives, and the registration that declares the exchange's parameters establishes it.
     cites:
       - {source: code, clause: 'api/endpoints.go:32', says: 'Registers an endpoint with dxlib''s pre-key envelope, EndPointTypeHTTPEndToEndEncryptionV2 or EndPointTypeHTTPDownloadStreamV2, whose type fixes X25519, Ed25519 and AES-256-CBC.'}

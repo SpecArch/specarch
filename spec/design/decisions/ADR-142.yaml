@@ -4,12 +4,14 @@ decisions:
     title: A gateway's table of services is printed by the project in SpecArch's gateway table format and read by extract gateway, as the route, permission and workflow tables are, never from the project's own file, and check compares it
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-142.yaml#/decisions/ADR-142/context]
     context: |
       docs/gateway.md, ask 2. The gateway loads its table, a value of the
       claim to the setting that holds the service's address, from a file
       of its own format, so extract outline is all that reads it and gaps
       lists it as a surface not read. A reader of the table was asked
       for, of the file directly or of a dump the project writes.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 84 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 70 words, more than 25 for a description; sentence 3 is in the passive voice ("is named by"); put who acts first; sentence 4 has 51 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 75 words, more than 25 for a description; sentence 7 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-142.yaml#/decisions/ADR-142/decision]
     decision: |
       SpecArch defines the gateway table, gatewayTable 1, wrapped by
       tools/gateways/dump-gateway.sh around the project's printer with the
@@ -54,6 +56,7 @@ decisions:
       the row names none, since a name made from the value is a guess),
       claim_differs at the gateway,
       each an error the allowlist may name.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 3 is in the passive voice ("is derived by"); put who acts first; sentence 4 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-142.yaml#/decisions/ADR-142/why]
     why: |
       A reader of the project's own file would put the rules of extract
       in a second place and read one project's format, which the readers'
@@ -81,6 +84,7 @@ decisions:
       with its must questions validates. The acceptance test holds: the
       owner sees the gateway's forwards the day the dump exists, and check
       says the day a row drifts.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-142.yaml#/decisions/ADR-142/consequences]
     consequences: |
       tools/gateways/dump-gateway.sh, the source gateway of specarch
       extract with --implementation-out, the reader's paragraph in

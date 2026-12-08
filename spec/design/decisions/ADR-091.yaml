@@ -4,6 +4,7 @@ decisions:
     title: Vue single-file components are split by @vue/compiler-sfc in the JavaScript reader, keeping each line where it is, and a project's UI library components are mapped under bindings.ui.components
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-091.yaml#/decisions/ADR-091/context]
     context: |
       Step 20 of docs/extraction.md reads Vue and Nuxt: vue-router's and
       Nuxt's pages, layouts, route middleware and definePageMeta, Nitro
@@ -17,6 +18,7 @@ decisions:
       what, and steps 18 and 19 left that key out. Nuxt makes
       definePageMeta, defineEventHandler, readBody and the like global,
       with no import.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 7 is in the passive voice ("are matched by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-091.yaml#/decisions/ADR-091/decision]
     decision: |
       readers/javascript pins @vue/compiler-sfc 3.5.43 exactly and splits
       each tracked .vue file with it. Its <script> and <script setup>
@@ -36,6 +38,7 @@ decisions:
       extract pages with --facts reads Nuxt's pages, route middleware and
       Nitro handlers as it reads Next.js's (ADR-090). Nuxt's globals are
       matched by their names.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 3 is in the passive voice ("are written by"); put who acts first; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 5 is in the passive voice ("is checked by"); put who acts first; sentence 6 has 35 words, more than 25 for a description; sentence 6 is in the passive voice ("is matched by"); put who acts first; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-091.yaml#/decisions/ADR-091/why]
     why: |
       @vue/compiler-sfc is the parser Vue's own tools split a component
       with, so it accepts what Vue accepts; its parts are MIT, BSD and
@@ -65,6 +68,7 @@ decisions:
       screen and route is read from one dump with no build and no
       browser, so a result shows early and each guess is a question at
       its line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-091.yaml#/decisions/ADR-091/consequences]
     consequences: |
       A Vue or Nuxt project is read from a committed dump; making the
       dump needs Node and installs the Vue compiler with npm ci, and a

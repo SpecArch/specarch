@@ -4,6 +4,7 @@ decisions:
     title: A form draws a field holding a value as a nested section of its parts and a list of values as a repeating group, and a view shows their parts
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-079.yaml#/decisions/ADR-079/context]
     context: |
       An entity's field may hold a schema, or a list of them (ADR-063),
       and a request body that takes it takes the value whole, a JSON
@@ -12,6 +13,7 @@ decisions:
       string, integer, number and boolean only, so a form could not show a
       member's address or their phone numbers, and a view showed such a
       value as text with no parts.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 1 is in the passive voice ("is drawn by"); put who acts first; sentence 2 has 56 words, more than 25 for a description; sentence 2 is in the passive voice ("is drawn by"); put who acts first; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 9 has 37 words, more than 25 for a description; sentence 10 has 68 words, more than 25 for a description; sentence 10 is in the passive voice ("is refused by"); put who acts first; sentence 11 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-079.yaml#/decisions/ADR-079/decision]
     decision: |
       On a form, a field holding a schema is drawn by the value-field
       part: a FormGroup under the field's title holding a field for each
@@ -52,6 +54,7 @@ decisions:
       field's label, and a list of values as a table of its items with a
       column per part, a value inside an item shown as its parts' values
       in order.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-079.yaml#/decisions/ADR-079/why]
     why: |
       A value object is one value with parts, so it is drawn as one
       group, as Carbon groups related controls in a FormGroup with a

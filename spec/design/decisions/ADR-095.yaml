@@ -4,6 +4,7 @@ decisions:
     title: The caller is a declared record, caller.<property> is the one field access an expression may use, and a role's rows rule limits an entity's rows after PostgreSQL's row security policies, with a record outside the rows not found
     status: accepted
     date: "2026-10-13"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-095.yaml#/decisions/ADR-095/context]
     context: |
       A member sees only their own loans, and a tenant's staff see only
       their organisation's records. The meta-model names the permission a
@@ -12,6 +13,7 @@ decisions:
       expression subset refuses field access with a dot, lists and
       macros, so that every name in a rule is a column of the one record
       the rule is about (docs/conventions.md, Expressions).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-095.yaml#/decisions/ADR-095/decision]
     decision: |
       caller is an object of the design stage with the properties of a
       value object. In an expression, caller.<property> names one of
@@ -36,6 +38,7 @@ decisions:
       organisation's key. How the caller's values reach the query is the
       implementation file's. A rule comparing a property the caller may
       lack needs no null test to be fail-closed.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 48 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-095.yaml#/decisions/ADR-095/why]
     why: |
       CEL has field access because its values are messages, and SpecArch
       refused it so that a generator renders every name without a join

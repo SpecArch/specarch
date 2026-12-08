@@ -12,6 +12,7 @@ entities:
       legacyNumber: {title: Legacy number, type: string, format: int64, description: The number of the member in the card index.}
     required: [memberId, email]
     origin: stated
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/entities/Member/why]
     why: 'The fields are the rules of the instructions at A1:F4 of Member-instructions.csv; what they do not give is inferred from the values of Member.csv: memberId uuid as the instructions say, 2 values, no blank, all distinct, column A; email email as the instructions say, 2 values, no blank, all distinct, column B; legacyNumber integer of 64 bits, carried as text as the instructions say, 2 values, no blank, all distinct, column C.'
     cites:
       - {source: member-instructions, clause: 'A1:F4', says: 'A table of the fields: Member ID, Email, Legacy number.'}

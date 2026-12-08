@@ -10,6 +10,7 @@ questions:
     consequences:
       'Built: the code is to add it': 'operation getHealth (GET /health) stays in the specification as the documents state it, and the code is to add it: work in the implementation stage, with its tests.'
       'Dropped: the documents are to change': operation getHealth (GET /health) leaves the specification, and the documents that have it are to change; nothing is built for it, and whoever expected it from the documents loses it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@implementation/questions.yaml#/questions/Q-16/why]
     why: Only the documents have it, and it concerns security, where an element nobody documented or built is how an open endpoint or an exposed field is found.
     cites:
       - {source: sample, clause: /paths/~1health/get, says: 'GET /health, with no summary.'}
@@ -25,6 +26,7 @@ questions:
     consequences:
       'Built: the code is to add it': 'operation sayHello (GET /hello) stays in the specification as the documents state it, and the code is to add it: work in the implementation stage, with its tests.'
       'Dropped: the documents are to change': operation sayHello (GET /hello) leaves the specification, and the documents that have it are to change; nothing is built for it, and whoever expected it from the documents loses it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@implementation/questions.yaml#/questions/Q-17/why]
     why: Only the documents have it, and it concerns security, where an element nobody documented or built is how an open endpoint or an exposed field is found.
     cites:
       - {source: sample, clause: /paths/~1hello/get, says: 'GET /hello: Say hello.'}

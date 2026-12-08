@@ -22,6 +22,6 @@ questions:
     priority: could
     blocks: [roles]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: access role DESK_SUPERVISOR, says: 'Not held: grant of loans.read to "DESK_SUPERVISOR": the role''s name is in upper snake case while other roles of the source are kebab-case, and info.roleNames maps every role or none; left out.'}

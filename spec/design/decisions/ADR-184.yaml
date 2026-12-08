@@ -4,6 +4,7 @@ decisions:
     title: generate reads the modules of the estate a specification's dependencies name, imports the schema, entity or enum a field is typed by under its own name, and writes a page or picker over another module's list at the address the UI target's settings give the dependency
     status: accepted
     date: "2026-10-24"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/context]
     context: |
       Gap G3.4 of docs/capability-check-2026-10-24.md, item 6 of
       docs/closing-the-gaps-2026-10-24.md: a screen across the modules of
@@ -16,6 +17,7 @@ decisions:
       entry. docs/estate.md named writing the referenced schema inline,
       marked x-specarch-ref, and a picker's remote list through the
       dependency's base URL as waiting for generation across the estate.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 5 has 65 words, more than 25 for a description; sentence 5 is in the passive voice ("is typed by"); put who acts first; sentence 6 has 75 words, more than 25 for a description; sentence 7 has 127 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 has 82 words, more than 25 for a description; sentence 10 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/decision]
     decision: |
       generate reads the specifications the run gives, as validate does:
       in the folders, through an estate named as a folder or a file, or
@@ -68,6 +70,7 @@ decisions:
       module's route, and on SwiftUI, whose app calls one service, any
       call to another module are errors at the page or picker naming the
       module and the pointer; the rest is written with them marked.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 60 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 5 has 59 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 33 words, more than 25 for a description; sentence 8 has 57 words, more than 25 for a description; sentence 10 has 26 words, more than 25 for a description; sentence 11 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/why]
     why: |
       Importing under the element's own name lets every generator write
       the element through the code it already has for its own schemas,
@@ -111,6 +114,7 @@ decisions:
       alone still validates; acceptance test: one run over the estate
       writes the screen across modules, and a change to the other module's
       list reaches the screen on the next run.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 1 is in the passive voice ("are typed by"); put who acts first; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/consequences]
     consequences: |
       A module whose fields are typed by another's elements, or whose pages
       read another's lists, is generated given the estate, and refused as

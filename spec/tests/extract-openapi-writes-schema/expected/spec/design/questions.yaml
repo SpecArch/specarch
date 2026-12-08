@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1holds/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.
   # specarch-problem: question: open_question: (must, decision) Which fields identify one Hold, its primary key? Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
   Q-2:

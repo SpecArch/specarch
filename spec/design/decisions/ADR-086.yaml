@@ -4,6 +4,7 @@ decisions:
     title: Generated code, SQL, OpenAPI, tests and UI carry every problem at its entry, a draft is written while questions are open or approval is missing, and an entry a target cannot express is marked while the rest is written
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-086.yaml#/decisions/ADR-086/context]
     context: |
       ADR-066 (option B) lets generate write a marked draft beside the
       approval gate, and ADR-065 marks every entry a problem touches in
@@ -17,6 +18,7 @@ decisions:
       hid the rest of the output. generate stopped with exit 2 at a
       specification that named no output folder for the target, while
       document passes it over with a warning (ADR-073).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 9 has 31 words, more than 25 for a description; sentence 10 has 50 words, more than 25 for a description; sentence 11 has 69 words, more than 25 for a description; sentence 12 has 30 words, more than 25 for a description; sentence 15 has 53 words, more than 25 for a description; sentence 17 has 33 words, more than 25 for a description; sentence 18 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-086.yaml#/decisions/ADR-086/decision]
     decision: |
       Draft: --unapproved lets a run through both gates, the open
       questions that block what the target reads and the missing
@@ -73,6 +75,7 @@ decisions:
       whose implementation files name no output folder for the target,
       with the output_folder warning document prints (ADR-073), and runs
       the others; when every specification is passed over it exits 2.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-086.yaml#/decisions/ADR-086/why]
     why: |
       A compiler shows every problem rather than the first
       (docs/principles.md): a draft lets the people who answer the
@@ -88,6 +91,7 @@ decisions:
       own diagnostics keeps the ids where they are made, in specarch. A
       specification that names no folder for a target has chosen not to
       have that output, as for a document.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-086.yaml#/decisions/ADR-086/consequences]
     consequences: |
       generate --unapproved on a specification with open questions writes
       a draft of every target, each file saying so; without the switch

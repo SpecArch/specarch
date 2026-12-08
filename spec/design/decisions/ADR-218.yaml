@@ -4,6 +4,7 @@ decisions:
     title: A fourth UI generator for the web with no build step, Vue's runtime-only build with htm, writing the menus, pages and actions as data files, one data file per page, the calls through one api.call, and a vendor manifest from the libraries' files
     status: proposed
     date: "2026-11-02"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 1 is in the passive voice ("is found by"); put who acts first; sentence 2 has 90 words, more than 25 for a description; sentence 3 is in the passive voice ("were written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/context]
     context: |
       Three generators write the screens of a specification: plain
       JavaScript, one HTML page and one module per page with no framework
@@ -23,6 +24,7 @@ decisions:
       files that its pages read. Its pages and those data files were
       written by hand and mirror the specification's operations, menus
       and pages, so each change was made twice.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 318 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 79 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/decision]
     decision: |
       specarch-gen-ui-vue-htm writes, for a ui target of platform web and
       framework vue-htm in an implementation file in JavaScript, into the
@@ -79,6 +81,7 @@ decisions:
       generator, is refused: these screens are files, and the service
       answers directly. The idiom gains the stack vue-htm, with the table
       contract written at the list-page part.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/consequences]
     consequences: |
       A project on this stack generates what it mirrored by hand: the
       data files, the pages and the manifest follow the specification,
@@ -91,6 +94,7 @@ decisions:
       component library takes one override and one module the project
       writes, not another generator. Nothing of the application the
       design was read from is in this repository.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("were chosen by"); put who acts first; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 59 words, more than 25 for a description; sentence 8 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/why]
     why: |
       The owner named the stack as a real project built it, and the
       plain JavaScript generator does not fit it: its pages are HTML files

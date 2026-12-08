@@ -228,7 +228,7 @@ questions:
     priority: could
     blocks: ['#/schemas/Search']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/src/schemas.ts:24', says: 'Not held: searchSchema.filter: zod''s union(), which a field does not hold; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/src/schemas.ts:31: searchSchema.byColour: zod's record() keyed by colourSchema, whose keys a map of the meta-model does not restrict; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -238,6 +238,6 @@ questions:
     priority: could
     blocks: ['#/schemas/Search']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/src/schemas.ts:31', says: 'Not held: searchSchema.byColour: zod''s record() keyed by colourSchema, whose keys a map of the meta-model does not restrict; left out.'}

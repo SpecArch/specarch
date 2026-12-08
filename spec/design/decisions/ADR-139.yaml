@@ -4,11 +4,13 @@ decisions:
     title: generate bpmn writes a lane set with the system's lane and one per approver role, and gives every shape of the SVG the id its BPMN element already has
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/context]
     context: |
       docs/diagrams.md, point H. generate bpmn lays a workflow's steps on
       one row and gives the SVG's shapes no identity (ADR-085), so a
       viewer cannot map a click to a step, and a reader cannot see which
       role approves which step without reading the labels.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/decision]
     decision: |
       The process gains a lane set: a first lane named after the system,
       holding the start event, the service tasks, the gateways and the
@@ -31,6 +33,7 @@ decisions:
       the lane set, lane for the system's lane and lane-<role> for a
       role's. extract workflows reads the lane set past, from the
       potential owners as today, so the round trip holds.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/why]
     why: |
       A lane is BPMN's own way to say who does a step, and the people who
       read a process diagram expect it. BPMN puts a flow node in exactly
@@ -53,6 +56,7 @@ decisions:
       every other mark is. The acceptance test holds: the picture shows
       who approves what the day it is drawn, and a viewer can open the
       step a click lands on.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/consequences]
     consequences: |
       specarch-gen-bpmn writes the lane set with its ids, the SVG the
       groups with the ids the XML already has; the goldens of generate-bpmn and

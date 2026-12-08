@@ -2,6 +2,7 @@
 commands:
   capabilities:
     summary: List what this program and the plug-ins on PATH can do; with --json as a tool listing a program reads
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 93 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/capabilities.yaml#/commands/capabilities/description]
     description: |
       Without --json it prints, for a person: the program version and
       the module and revision it was built from, the formats it writes
@@ -53,4 +54,5 @@ commands:
     remedies:
       "2": "Run specarch capabilities with no argument or with --json only."
     satisfies: [SA-96]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/capabilities.yaml#/commands/capabilities/why]
     why: A program or an agent that drives specarch learns what this install can do, with which inputs, and what each exit status means, from the install itself; a listing made from the command definitions cannot name a flag the program does not take.

@@ -4,6 +4,7 @@ decisions:
     title: Lists, the menu and the guard read one decision from the session an operation answers, and a second front end of one stack is an implementation file with its own output
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-068.yaml#/decisions/ADR-068/context]
     context: |
       Step 3 of docs/ui-nextjs-carbon.md writes the lists, the menu and
       the route guard on Next.js and Carbon, and builds the example's
@@ -15,6 +16,7 @@ decisions:
       generated, and specarch idioms read an override in the idioms
       folder as the own idiom of every file in that folder, even one that
       does not name it. A mapping could not point at a menu.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 5 is in the passive voice ("is read by"); put who acts first; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 54 words, more than 25 for a description; sentence 10 has 46 words, more than 25 for a description; sentence 11 has 40 words, more than 25 for a description; sentence 12 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-068.yaml#/decisions/ADR-068/decision]
     decision: |
       The ui target's settings name, under session, the operation that
       answers who is signed in, the boolean and the list of permissions in
@@ -45,6 +47,7 @@ decisions:
       stakeholder owns stays. An inbox is left out with a warning at the
       page, as the approver's inbox is step 5,
       and onSubmitted or pickers on a list with a warning at the keyword.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-068.yaml#/decisions/ADR-068/consequences]
     consequences: |
       The example's lists are written on plain Carbon in
       web-nextjs/carbon and through the stub of @acme/screens in
@@ -54,6 +57,7 @@ decisions:
       operation for a signed-out caller is read as one that cannot say,
       and the guard shows the failed state. The menu's groups and entries
       come in the order of their names, as a plug-in receives them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-068.yaml#/decisions/ADR-068/why]
     why: |
       A permission the client cannot read cannot be enforced before the
       page calls its operation, and asking the service is the only answer

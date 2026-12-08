@@ -31,6 +31,6 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: lending-register, clause: sheet Chart, says: 'Not held: the sheet Chart is a chart or a dialog sheet, which holds no cells; it is not read.'}

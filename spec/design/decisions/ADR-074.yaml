@@ -4,6 +4,7 @@ decisions:
     title: Server routes forward each called operation with the session's token, the strings hold every translation the settings name, and the theme reaches Carbon's tokens through the design-tokens idiom
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-074.yaml#/decisions/ADR-074/context]
     context: |
       Step 6 of docs/ui-nextjs-carbon.md puts the application's own server
       between the browser and the service, shows the screens in a second
@@ -16,6 +17,7 @@ decisions:
       that a route pages a list only when the ui target's settings name it.
       A plug-in reads no disk; it is handed the files already in its output
       folder.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-074.yaml#/decisions/ADR-074/decision]
     decision: |
       With settings.server, every path a page calls gets a route.ts under
       the path settings.server.routes names, such as /api, with a handler
@@ -47,6 +49,7 @@ decisions:
       settings.tokens maps to the theme's tokens, through the new
       design-tokens idiom, whose part names which Carbon token each part
       takes. ui-components is 1.5.0, with a language-choice part.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-074.yaml#/decisions/ADR-074/consequences]
     consequences: |
       The library lending example's Carbon application forwards to the
       service at SERVICE_URL through sixteen routes, shows every screen in
@@ -59,6 +62,7 @@ decisions:
       other than dark. A service whose cookie names a Domain other than the
       application's is not kept by the browser, so it sets its session
       cookie without one.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-074.yaml#/decisions/ADR-074/why]
     why: |
       A route per called operation is what the hand-built applications
       repeat file by file, and the operations are already in the pages, so

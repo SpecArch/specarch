@@ -4,6 +4,7 @@ decisions:
     title: A seed target of its own, specarch-gen-seed, writes one development seed file of made-up rows drawn from the entities with a fixed generator of its own, against the tables specarch-gen-sql writes, with a required encrypted field refused and the dialect's literals written by the plug-in
     status: proposed
     date: "2026-11-02"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/context]
     context: |
       A project specified in SpecArch, a Go service on a PostgreSQL
       database with a browser application, keeps the development seed of
@@ -20,6 +21,7 @@ decisions:
       enum, pattern and examples a made-up value must satisfy, and per
       entity the keys, unique and check constraints and relations the
       rows must satisfy together.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 71 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 184 words, more than 25 for a description; sentence 6 has 73 words, more than 25 for a description; sentence 8 has 102 words, more than 25 for a description; sentence 10 has 94 words, more than 25 for a description; sentence 11 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/decision]
     decision: |
       A target of its own, seed, with the plug-in specarch-gen-seed, run
       as specarch generate seed. It reads the tables through
@@ -77,6 +79,7 @@ decisions:
       written out so a child's key can name it. The target joins the
       ones that read the specifications an estate gives, so a field typed
       by another module's element is drawn as for the sql target.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/consequences]
     consequences: |
       A project's seed follows its specification: a field added, an enum
       value renamed or a relation moved changes seed.sql on the next run,
@@ -90,6 +93,7 @@ decisions:
       type-rendering idiom keeps its version and no snapshot of a
       migration changes. Nothing of the project the need was read from is
       in this repository.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 3 is in the passive voice ("is specified by"); put who acts first; sentence 4 has 79 words, more than 25 for a description; sentence 5 has 56 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 7 has 53 words, more than 25 for a description; sentence 7 is in the passive voice ("are written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/why]
     why: |
       A target of its own rather than a part of generate sql: the
       migrations are new files only, written once and never regenerated,

@@ -4,6 +4,7 @@ decisions:
     title: The Swift build reads every YAML scalar by yaml.v3's own resolve, and a table of scalar forms holds both builds to the same bytes
     status: accepted
     date: "2026-10-22"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-176.yaml#/decisions/ADR-176/context]
     context: |
       The model both builds print must be the same bytes (ADR-138), and
       so must validate's output. The Go build reads every document
@@ -18,6 +19,7 @@ decisions:
       with a YAML 1.1 spelling, `!!int _1`, `!!float 017`, `0b+1`, and
       timestamps such as `2001-12-14T21:59:43` with no zone or
       `2001-02-30` (BUG-055).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 90 words, more than 25 for a description; sentence 3 is in the passive voice ("is read by"); put who acts first; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-176.yaml#/decisions/ADR-176/decision]
     decision: |
       The Swift build reads a scalar as yaml.v3 does, in one place
       (`resolveScalar` in `Source.swift`), not by patterns of its own:
@@ -46,6 +48,7 @@ decisions:
       table of every scalar form yaml.v3 tells apart, plain, quoted and
       under each core tag, and the conformance suite runs it against
       both builds.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-176.yaml#/decisions/ADR-176/why]
     why: |
       YAML 1.2's core schema is the standard, and yaml.v3 departs from it
       in places: underscores, a bare leading 0 read as octal, a sign

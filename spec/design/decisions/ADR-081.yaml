@@ -4,6 +4,7 @@ decisions:
     title: Go on net/http and the common routers is read by following the routers a module makes, and a permission through the checks its implementation file names
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/context]
     context: |
       Step 15 of docs/extraction.md reads Go services that are not on
       dxlib: net/http's ServeMux and the routers most Go services use,
@@ -18,6 +19,7 @@ decisions:
       project that wants a route table hands its registration function a
       recorder of its own. The ADR-075 rules hold: a fact only from a
       literal or a known idiom, every guess a question at its line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 8 has 58 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/decision]
     decision: |
       The reader follows router values by syntax. A router is what a
       library's constructor makes, a parameter or a struct field of a
@@ -56,6 +58,7 @@ decisions:
       the meta-model has keywords for. A call of net/http's client with
       a literal method and absolute URL declares a dependency named
       after the host. A flag declared by a literal name is a setting.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/why]
     why: |
       Following router values, rather than matching a method name on any
       receiver, keeps a call such as a cache's Get from being read as a
@@ -87,6 +90,7 @@ decisions:
       validator rules whose meaning a keyword holds exactly are written:
       min and max count characters as minLength and maxLength do; dive,
       cross-field rules and the like have no keyword and print a line.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/consequences]
     consequences: |
       A ServeMux service that wants its routes merged keeps a recorder
       in its route printer, as the lending desk does; a chi, gin or echo

@@ -22,6 +22,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1close/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: api, clause: /paths/~1loans~1close/post, says: 'Not held: operation POST /loans/close: the extension x-dxlib-endpoint-type, whose meaning the document''s own tools define; left out.'}
@@ -32,6 +33,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1report/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: api, clause: /paths/~1loans~1report/post, says: 'Not held: operation POST /loans/report: the extension x-dxlib-endpoint-type, whose meaning the document''s own tools define; left out.'}
@@ -42,6 +44,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1purge/post/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: The source names the refusals a handler answers with a literal status, not its success response or what each response means; the document dxlib emits declares them.
   # specarch-problem: question: open_question: (could, decision) Not held: code/endpoints.go:7: the endpoint POST /loans/close: dxlib names it loans_close from its URI, which is not camelCase, as an operationId is; it is named postLoansClose. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
   Q-6:
@@ -50,6 +53,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1close/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'code/endpoints.go:7', says: 'Not held: the endpoint POST /loans/close: dxlib names it loans_close from its URI, which is not camelCase, as an operationId is; it is named postLoansClose.'}
@@ -60,6 +64,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1purge/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'code/endpoints.go:9', says: 'Not held: the endpoint POST /loans/purge: dxlib names it loans_purge from its URI, which is not camelCase, as an operationId is; it is named postLoansPurge.'}
@@ -101,6 +106,7 @@ questions:
     consequences:
       'Served: the printer is to list it': The operation stays in the specification as served, and the printer that lists the running system's operations is to list it, so the next reading sees it in both.
       'Not served: the code is to change, or the setting that switches it on is to be named': 'The operation is dead code or served only under a setting: the code is to remove it, or the specification names the setting that switches it on; either way the running system and the specification agree on what is served.'
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: Only the parsed source declares it, and what the running system lists is what it serves; an operation declared and not served is dead code or switched on by a setting, and an operation is where an open endpoint is found.
     cites:
       - {source: code, clause: 'code/endpoints.go:9', says: 'NewEndPoint registers POST /loans/purge; its handler is CloseLoan, it has no middleware, and it checks loans.write.'}

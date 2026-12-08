@@ -4,6 +4,7 @@ decisions:
     title: Every date-time of a specification is an instant written with its offset and kept in the stack's zone-aware type; a wall-clock date and time is format local-date-time, allowed only with why, shown in documents; a plain date stays a date and a time of day a clock reading; a time zone is format time-zone, an IANA name; a zoneless date-time without a reason is time_zone
     status: proposed
     date: "2026-10-26"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 58 words, more than 25 for a description; sentence 4 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/context]
     context: |
       A field of format date-time is an instant, RFC 3339, and the
       type-rendering idiom keeps it in TIMESTAMP WITH TIME ZONE,
@@ -23,6 +24,7 @@ decisions:
       not a zone; SQL has TIMESTAMP WITH TIME ZONE and TIMESTAMP without,
       and PostgreSQL's timestamp without time zone silently ignores a
       zone a literal carries.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 55 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/decision]
     decision: |
       A date-time is an instant: written with its offset, two writings of
       one instant one value, the offset not kept, rendered as the stack's
@@ -47,6 +49,7 @@ decisions:
       value, an error, since the format is new. The validator checks that why is present, not what
       it says. The schema takes local-date-time and time-zone into the
       format list, as it took uint64 and decimal, and why onto a field.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/why]
     why: |
       The instant is the default and keeps its format because it is what
       date-time has always meant in JSON Schema and OpenAPI, RFC 3339's
@@ -76,6 +79,7 @@ decisions:
       acceptance test: making a wall-clock field an instant is one format
       changed and one why removed, and the problems file lists where the
       value is compared.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/consequences]
     consequences: |
       Two formats and why on a field in the design and fragment design
       schemas; the rule time_zone in both builds; the type-rendering idiom

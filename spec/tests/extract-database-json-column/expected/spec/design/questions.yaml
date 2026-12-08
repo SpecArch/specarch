@@ -6,6 +6,7 @@ questions:
     priority: should
     blocks: ['#/entities/Members/properties/preferences']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: A JSON column holds any JSON value; the schema it holds is what the code that writes it or a document says, and an entity's field holding a schema says how it is kept (ADR-063).
   # specarch-problem: question: open_question: (should, decision) Which schema does the column public.members.history hold? It is json, and the catalogue does not say the shape of the JSON value in it. Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
   Q-2:
@@ -14,4 +15,5 @@ questions:
     priority: should
     blocks: ['#/entities/Members/properties/history']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: A JSON column holds any JSON value; the schema it holds is what the code that writes it or a document says, and an entity's field holding a schema says how it is kept (ADR-063).

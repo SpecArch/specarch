@@ -4,6 +4,7 @@ decisions:
     title: A module's derived cases read the identity module given in the same run, for the through of its roles and for the security events and trust domain it holds, and each event names its identifier under the trust domain
     status: accepted
     date: "2026-10-21"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/context]
     context: |
       Roadmap 5, caller context. ADR-107 keeps the roles, their through
       and the trust domain in the identity module, and ADR-109 has the
@@ -15,6 +16,7 @@ decisions:
       run. The event clause named the rule and the severity, and not the
       identifier <trustDomain>/events/<rule> that ADR-109 gives each
       event.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 4 has 55 words, more than 25 for a description; sentence 6 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/decision]
     decision: |
       The derived cases of a specification read the identity module when
       it is given in the same run: the dependency of kind
@@ -43,6 +45,7 @@ decisions:
       the version of one of its clients named in callers, or the confused
       deputy's case while only such a client could be the service, as
       waiting for that module, as a reference into it waits.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/consequences]
     consequences: |
       derive over an estate, or over the folders of a module and its
       identity module, writes the through cases of the identity module's
@@ -53,6 +56,7 @@ decisions:
       A test that covers a through case of a role of the identity module
       is checked against the derived cases when the identity module is
       given, and waits when it is not.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/why]
     why: |
       One meaning per key: a role's through narrows its grant wherever
       the role is written, so a refusal the validator derives from a

@@ -4,6 +4,7 @@ decisions:
     title: The stakeholder list is confirmed complete by a role, under stakeholdersComplete, and until then the validator warns, every document carries a banner and approve warns
     status: proposed
     date: "2026-11-03"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/context]
     context: |
       A stakeholder nobody listed objects first at the acceptance test,
       when the change is dearest. The validator checks that every role a
@@ -14,6 +15,7 @@ decisions:
       interview, not a rule a program can check. A specification is
       written in any order, and most start with the needs and the
       design long before every stakeholder is known.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/decision]
     decision: |
       The root holds stakeholdersComplete, a single section of the
       requirements stage beside the stakeholders, with by, the
@@ -36,6 +38,7 @@ decisions:
       warning already tells it to upgrade. The key is the refinement's own record, not an
       element of the system: diff and the comparison leave it out, and
       origin tracking does not ask it for an origin.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/consequences]
     consequences: |
       Every specification on meta-model 1.0 without the key warns once, in validate and
       in each document, until a role confirms the list; the examples of
@@ -43,6 +46,7 @@ decisions:
       their lists are confirmed. The confirmation is one small object
       written once, and a role that was forgotten after it is a change
       request, not a reason to unset it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/why]
     why: |
       A warning rather than an error, because the list's completeness
       is a decision only a person can take, and a compiler for

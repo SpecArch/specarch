@@ -13,6 +13,8 @@ the catalogue, which forwards each request to the one the access
 token's audience names. The lending desk's specification is the one
 in examples/lending-desk; nothing of it is copied here.
 
+**Problems:** 1 problem concerns the estate; each is shown below the modules, at its entry, and specarch validate prints them.
+
 ## Modules
 
 | Module | Held at | Specification | What it is |
@@ -21,6 +23,8 @@ in examples/lending-desk; nothing of it is copied here.
 | catalogue-service | 0.1.0 | [catalogue](../catalogue/specarch.yaml) | Catalogue Service. Keeps the book records. |
 | reading-room | 0.1.0 | [reading-room/spec](../reading-room/spec/specarch.yaml) | Reading Room. Lets a reader ask for a book to read in the room, picked from the catalogue's list. |
 | library-gateway | 0.1.0 | [gateway](../gateway/specarch.yaml) | Library Gateway. Forwards each request to the lending desk or the catalogue service by the access token's audience. |
+
+**Problem** at /info/description (../specarch-estate.yaml:7): the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none
 
 ## References between modules
 

@@ -49,7 +49,7 @@ questions:
     priority: could
     blocks: ['#/entities/Peminjaman']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: panduan, clause: "2.1", says: 'Not held: field Denda of Peminjaman, at line 21, of type "Uang": the meta-model holds no type for it; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: the table at line 36, headed Hari | Jam: only a table whose first column is Field, and whose others are Tipe, Wajib, Sensitivitas, Keterangan or Nilai, is read; a register, a table of records under a header row, is read by extract tables. Does the specification need it, written another way or described by hand? It blocks entities. Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -59,6 +59,6 @@ questions:
     priority: could
     blocks: [entities]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: panduan, clause: "3", says: 'Not held: the table at line 36, headed Hari | Jam: only a table whose first column is Field, and whose others are Tipe, Wajib, Sensitivitas, Keterangan or Nilai, is read; a register, a table of records under a header row, is read by extract tables.'}

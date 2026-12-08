@@ -4,6 +4,7 @@ decisions:
     title: Merge reads a value object back from the columns generate sql would write for it, or from a JSON column, only where a tree names the field, and asks where none does
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-077.yaml#/decisions/ADR-077/context]
     context: |
       An entity's field holding a schema is kept in columns named after
       the path to each part, or in one JSON column (ADR-063). A database
@@ -14,6 +15,7 @@ decisions:
       it names the field and its schema. The readers each read one
       surface, and the merge compares them (ADR-045), so the merge is
       where the columns meet the field.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 55 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 72 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 8 is in the passive voice ("is answered by"); put who acts first; sentence 9 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-077.yaml#/decisions/ADR-077/decision]
     decision: |
       extract database writes a json or jsonb column as a field of type
       object, which holds any JSON value, and asks a should question at
@@ -52,6 +54,7 @@ decisions:
       prefix, merge joins nothing and asks a should question at those
       fields: are they one value, a field named after the prefix holding
       the schema, or fields of their own.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 55 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-077.yaml#/decisions/ADR-077/why]
     why: |
       Reading back by writing out is how a compiler checks a round trip:
       the merge never has a second rule for naming a column or for the
@@ -71,6 +74,7 @@ decisions:
       one; ADR-063 lets it, and writing the reference keeps the one
       schema the interface names, which is what lets the merge find its
       columns.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-077.yaml#/decisions/ADR-077/consequences]
     consequences: |
       A database whose value is spread over columns that do not follow
       the naming generate sql uses, such as street and city with no

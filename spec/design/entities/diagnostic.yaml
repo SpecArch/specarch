@@ -9,10 +9,12 @@ entities:
       file: { type: string, description: The file's path as given. }
       severity: { $ref: "#/enums/Severity" }
       line: { type: integer, format: int32, minimum: 1, description: "Line of the YAML node the problem is at; for an expression, the line inside the expression." }
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/diagnostic.yaml#/entities/Diagnostic/properties/column/description]
       column: { type: integer, format: int32, minimum: 1, description: "From 1, in Unicode characters: for an expression, the column inside the expression; otherwise the column of the node the path names when the problem is on its line (its value, or else its key), and else of the first character on the line that is not a space." }
       path: { type: string, description: "JSON pointer to the node, such as `/entities/Loan/relations/member/target`; `/` for the whole file." }
       rule: { $ref: "#/enums/Rule" }
       message: { type: string, minLength: 1, description: "What is wrong and how to fix it, in one plain sentence." }
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/diagnostic.yaml#/entities/Diagnostic/properties/id/description]
       id: { type: string, minLength: 1, description: "`<rule>@<file>#<path>`, the file relative to the specification's folder, or to the file's own folder for a file checked on its own, with `.<tag>` after the rule, eight hex digits of the FNV-1a hash of the message, when one rule reports several diagnostics at one path of one file, and `-2`, `-3` and on after the tag when the message repeats as well. It names what is wrong, not where it is printed, so it stays while lines move (ADR-065)." }
     required: [file, line, column, severity, path, rule, message, id]
     primaryKey: [file, id]

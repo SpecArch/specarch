@@ -4,6 +4,7 @@ decisions:
     title: The first UI generator writes list pages for the web in plain JavaScript, and was accepted against a screen written by hand in the example
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/context]
     context: |
       The owner picked plain JavaScript for the web as the first UI
       generator (D9 of docs/ui-design.md). docs/generators.md accepts a
@@ -14,6 +15,7 @@ decisions:
       SpecArch serves. The roadmap sets the web's rules: native ES
       modules, no package install, no bundler, no build step, and one
       small event bus whose event names are declared once.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 2 is in the passive voice ("was written by"); put who acts first; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/decision]
     decision: |
       specarch-gen-ui writes, for a ui target of platform web in
       plain-javascript, each list page as an HTML page and an ES module,
@@ -34,6 +36,7 @@ decisions:
       directly; a token-rendering idiom arrives with a second stack that
       needs one. Forms, views, navigation and modes other than dark are
       reported and left out of this version.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/consequences]
     consequences: |
       The check shows the generator reproduces a screen; written by the
       same hand a commit before it, the screen does not show how a real
@@ -51,6 +54,7 @@ decisions:
       followed made the screen sturdier (stale answers, a page past the
       last, focus, names of row buttons), so the generated loans list
       has moved on from the reference since, as the history records.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/why]
     why: |
       Lists first, because they carry most of what the design keywords
       say: columns, compact columns, filters, every state, actions with

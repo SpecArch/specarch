@@ -4,6 +4,7 @@ decisions:
     title: extract pages reads the Pages Router of Next.js, Nuxt's pages and server, route files and middleware by their place, and asks for every method and check their content decides
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-084.yaml#/decisions/ADR-084/context]
     context: |
       Step 16 of docs/extraction.md extends the pages reader of ADR-057
       to the file-system routers that need no parser: Next.js's pages
@@ -16,6 +17,7 @@ decisions:
       both serve pages from a folder named pages, by different rules. In
       meta-model 0.1 an operation is a method and a path, and a path
       item must hold at least one operation.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 3 is in the passive voice ("are read by"); put who acts first; sentence 6 has 43 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 8 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-084.yaml#/decisions/ADR-084/decision]
     decision: |
       extract pages reads one folder, the router's root, and tells
       the router by the folder's name: server is Nuxt's server, pages is
@@ -42,6 +44,7 @@ decisions:
       only by configuration, HEAD and the other methods the meta-model
       lacks, a second file on one route, and a route handler on a page's
       route.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 7 has 34 words, more than 25 for a description; sentence 10 has 60 words, more than 25 for a description; sentence 11 has 35 words, more than 25 for a description; sentence 12 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-084.yaml#/decisions/ADR-084/why]
     why: |
       The compiler principle decides the shape. A route file whose
       methods are unknown cannot be a path item, which needs a method,
@@ -81,6 +84,7 @@ decisions:
       file name's last part. The registration question of ADR-075 is not
       asked: the folders are the router, as ADR-057 found, so no printer
       exists to compare with and the tree sets no reading.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-084.yaml#/decisions/ADR-084/consequences]
     consequences: |
       A front end on Next.js or Nuxt yields its pages and its server
       routes' paths with git alone, and every method, middleware and

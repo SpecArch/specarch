@@ -4,6 +4,7 @@ decisions:
     title: Intent phase 3 builds specarch plan - proposals for the accepted requirements of a planned release that no live package holds, grouped by a common built element and ordered by the reference graph with mutually needing groups merged; --next by the validator's own readiness and order checks; --brief and --export on standard output; --import by the file's ending, writing only status, assignedTo and effort and warning on the command's output, not in the problems file
     status: accepted
     date: "2026-11-05"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/context]
     context: |
       ADR-242 designs specarch plan (proposals, --next, --brief, --export
       and --import, the ownership split between the specification and the
@@ -13,6 +14,7 @@ decisions:
       need each other, which packages --next considers, where the brief and
       the export go, how a list sits in a CSV cell, how the import tells
       CSV from JSON, and where a field changed on the wrong side is warned.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; sentence 7 has 44 words, more than 25 for a description; sentence 8 has 38 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 10 has 55 words, more than 25 for a description; sentence 15 has 68 words, more than 25 for a description; sentence 17 has 34 words, more than 25 for a description; sentence 18 has 26 words, more than 25 for a description; sentence 20 has 37 words, more than 25 for a description; sentence 22 has 48 words, more than 25 for a description; sentence 23 has 71 words, more than 25 for a description; sentence 24 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/decision]
     decision: |
       1. plan proposes for the requirements document progress lists as
          unplanned: accepted, of a planned release, held by no package that
@@ -78,6 +80,7 @@ decisions:
          file and row they are at first, and exit 0: the validator reads no
          tracker file, so the problems file cannot hold them, and a plan is
          never refused (ADR-242).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 69 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/why]
     why: |
       One definition of an unplanned requirement (document progress,
       ADR-245) keeps the report and the proposal from disagreeing on what is
@@ -103,11 +106,13 @@ decisions:
       (docs/principles.md, the compiler).
     alternatives:
       - option: Propose for proposed requirements too
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/0/why]
         why: |
           It plans earlier, but a requirement not yet accepted may still
           change or be rejected, and a package built on it is the work the
           readiness check would stop anyway.
       - option: One package per element, or per requirement
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/1/why]
         why: |
           Per element splits one requirement across packages, which
           work_package_overlap warns; per requirement leaves two requirements
@@ -117,15 +122,18 @@ decisions:
           It saves a redirect, but adds a file layout and a --check to keep
           current for pages that are read once and handed over.
       - option: The import's warnings in the problems file, as rules
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/3/why]
         why: |
           The problems file is what validate finds in the specification and
           its records; the tracker file is not one of them, and a rule that
           only one command can raise would be a rule validate never shows.
       - option: Let the tracker add packages on import
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/4/why]
         why: |
           The specification owns the scope (ADR-242, decision 2); a package
           made in the tracker names no requirement the specification has
           checked, so it is warned and proposed or written as a record.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/consequences]
     consequences: |
       A specification with no work-package record proposes, exports an
       empty list and imports nothing. A project manager runs plan, accepts

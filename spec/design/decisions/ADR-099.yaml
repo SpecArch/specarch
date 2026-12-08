@@ -4,6 +4,7 @@ decisions:
     title: A specification names how its roles go on the wire with one rule, info.roleNames upper_snake, which the validator, the two readers of grants and the generators apply through one function
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/context]
     context: |
       Point 4 of docs/estate.md, build item 2. A role's name is kebab-case
       in a specification, and the token's roles claim and the permission
@@ -12,6 +13,7 @@ decisions:
       grant whose role is not kebab-case, so a module whose roles are all
       upper snake came out with no role at all. A property had the same
       split, settled by info.wireNames (ADR-062).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 is in the passive voice ("is written by"); put who acts first; sentence 7 has 36 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; sentence 10 has 30 words, more than 25 for a description; sentence 12 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/decision]
     decision: |
       info.roleNames takes one value, upper_snake; left out, every role
       goes on the wire as written. Under it every role goes on the wire as
@@ -41,6 +43,7 @@ decisions:
       wire name. The OpenAPI document and the UI's session carry no role:
       an operation names the permission it needs, and the session the
       permissions its holder has, so neither writes a role's wire form.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 53 words, more than 25 for a description; sentence 6 has 54 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; sentence 9 is in the passive voice ("is written by"); put who acts first; sentence 10 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/why]
     why: |
       One rule rather than a name per role, for the reason of ADR-062: a
       system names its roles one way throughout, and a wire name on every
@@ -77,6 +80,7 @@ decisions:
       Compiler test: a role the rule cannot map is still a line and a
       question, never dropped, and a collision is an error at the role.
       Acceptance test: one key in info answers it for a whole system.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/consequences]
     consequences: |
       A module whose permission table and seeds write DESK_SUPERVISOR is
       extracted with its roles, info.roleNames upper_snake, and no line for

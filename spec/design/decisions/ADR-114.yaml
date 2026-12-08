@@ -4,6 +4,7 @@ decisions:
     title: A check skipped for one kind of caller is a gate with bypassedFor client in the permission table and on a permission check's binding, asked as one must question blocking the permission of every operation the check guards, and joined by merge
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/context]
     context: |
       Point 6 of docs/estate.md, build item 7: an estate's role check
       skips a machine-to-machine token entirely, so any service token
@@ -19,6 +20,7 @@ decisions:
       of who may call an operation, people and clients by name, with no
       all; this build keeps decision 3's gate and leaves callers to the
       caller context's own items.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/decision]
     decision: |
       A gate of the permission table names, in place of setting,
       bypassedFor: the kind of caller the check lets through whatever its
@@ -47,6 +49,7 @@ decisions:
       citing the first call. merge asks the question once per check and
       kind, blocking every operation any tree says the check guards, with
       every tree's citation, and never leaves it out as answered.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 9 has 54 words, more than 25 for a description; sentence 11 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/why]
     why: |
       A gate of its own form, beside the setting gate, because it is the
       same fact of the same check, a condition under which the check
@@ -89,6 +92,7 @@ decisions:
       techspec made from the readers, so an owner looking at a route sees
       that every client reaches it, and the change asked for is one line,
       in the callers of that operation or in the check.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/consequences]
     consequences: |
       A permission table without bypassedFor reads as before, and so does
       an implementation file without it; the counting line of extract

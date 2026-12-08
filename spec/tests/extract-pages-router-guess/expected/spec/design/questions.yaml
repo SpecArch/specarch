@@ -14,6 +14,7 @@ questions:
     priority: must
     blocks: ['#/pages/root/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (must, decision) Which framework serves the folder pages, Next.js or Nuxt? The reader read it as the pages of Nuxt, since package.json names neither next nor nuxt among its dependencies; the folder holds .vue files, which only Nuxt serves. It blocks pages. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
@@ -22,6 +23,7 @@ questions:
     priority: must
     blocks: [pages]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: Next.js and Nuxt both serve pages from a folder named pages, by different rules, and the package that names the framework does not say which; the reader's choice is a guess, so it is asked.
     cites:
       - {source: code, clause: package.json, says: It does not name exactly one of next and nuxt among its dependencies.}

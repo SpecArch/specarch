@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=../../../../schema/specarch-fragment-deployment-1.0.schema.json
 handover:
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/handover.yaml#/handover/description]
   description: |
     Each release is handed to the library's IT staff as source: they build
     it, apply its migrations and install it on the library's hosts, and

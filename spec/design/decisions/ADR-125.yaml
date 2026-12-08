@@ -4,6 +4,7 @@ decisions:
     title: A map is JSON Schema's additionalProperties on an object, a field or a boolean, read from every reader's map shapes and written by every generator, with patternProperties and propertyNames left out
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-125.yaml#/decisions/ADR-125/context]
     context: |
       The field subset had no way to say a map. validate refused
       additionalProperties as a key the object cannot have, extract
@@ -15,6 +16,7 @@ decisions:
       generating it again must give the same interface, so the shape is
       needed before 0.7.0. A reported shape is a request property of
       map[string]any bound from JSON.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 31 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 10 has 54 words, more than 25 for a description; sentence 12 has 51 words, more than 25 for a description; sentence 17 has 80 words, more than 25 for a description; sentence 19 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-125.yaml#/decisions/ADR-125/decision]
     decision: |
       additionalProperties joins the field subset with its JSON Schema
       2020-12 and OpenAPI 3.1 meaning: on an object, the members the
@@ -70,6 +72,7 @@ decisions:
       allowing more members minor and allowing fewer, or changing the
       values' type, major, with additionalProperties left out read as
       true.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; sentence 10 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-125.yaml#/decisions/ADR-125/why]
     why: |
       JSON Schema and OpenAPI 3.1 say a map this way, and every stack's
       own map type (Go's map[string]T, TypeScript's Record<string, T>,
@@ -99,6 +102,7 @@ decisions:
       errors at their entry, the rest of the file read. The acceptance
       test holds: a map's value type is one field to change, and diff
       says whether the change breaks a client.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-125.yaml#/decisions/ADR-125/consequences]
     consequences: |
       A map of integers and a map of any value differ in every tree a
       reader writes, the OpenAPI document generated from it and the one

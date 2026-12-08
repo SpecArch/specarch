@@ -56,6 +56,7 @@ questions:
     priority: must
     blocks: ['#/pages/admin/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: A browser's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (should, decision) web/src/pages/NewVisitPage.tsx:20 registers a form field by a name that is not a literal: field. Which field is it? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
@@ -84,6 +85,7 @@ questions:
     priority: must
     blocks: ['#/pages/new-visit/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: A browser's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (should, decision) web/src/pages/VisitorPage.tsx:15 shows t(`visits.${"new"}`), a message whose key is not a literal. Which text does it show? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
   Q-10:
@@ -122,6 +124,7 @@ questions:
     priority: must
     blocks: ['#/pages/visitor/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
     why: A browser's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (should, decision) web/src/pages/VisitsPage.tsx:11 opens /help, which is not a route of the screens read. Which screen does it open? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
@@ -150,6 +153,7 @@ questions:
     priority: must
     blocks: ['#/pages/visits-root/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
     why: A browser's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (should, decision) web/src/pages/VisitsPage.tsx:11 opens /help, which is not a route of the screens read. Which screen does it open? Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
   Q-17:
@@ -178,6 +182,7 @@ questions:
     priority: must
     blocks: ['#/pages/visits-visits/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
     why: A browser's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (could, decision) Not held: web/src/locales/fr.json: the message catalogue web/src/locales/fr.json is of the locale fr, and the meta-model holds one language, en; left out. Does the specification need it, written another way or described by hand? It blocks pages. Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]
   Q-20:
@@ -186,7 +191,7 @@ questions:
     priority: could
     blocks: [pages]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: web/src/locales/fr.json, says: 'Not held: the message catalogue web/src/locales/fr.json is of the locale fr, and the meta-model holds one language, en; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: web/src/router.tsx:18: the route /files/*: the segment * matches anything after it, and a path parameter holds one segment; left out. Does the specification need it, written another way or described by hand? It blocks pages. Decided by system-owner. Answer with a decision record that names Q-21 under answers. [Q-21]
@@ -196,6 +201,6 @@ questions:
     priority: could
     blocks: [pages]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'web/src/router.tsx:18', says: 'Not held: the route /files/*: the segment * matches anything after it, and a path parameter holds one segment; left out.'}

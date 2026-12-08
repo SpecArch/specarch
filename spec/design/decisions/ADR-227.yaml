@@ -4,6 +4,7 @@ decisions:
     title: generate deploy writes each deployment as a Compose file, Kubernetes manifests or a cloud-init file per host, the procedures of the deployment stage as runbooks, and a fresh environment's script for a Compose deployment, with every secret referenced and never written
     status: proposed
     date: "2026-11-03"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/context]
     context: |
       A specification says where the system is installed (environments),
       what it reads at run time (configuration, with which settings are
@@ -19,6 +20,7 @@ decisions:
       fails on what that test wrote, and a secret ends up in a file
       because the quickest way to run a thing is to write its password
       next to it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 48 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 81 words, more than 25 for a description; sentence 4 is in the passive voice ("is written by"); put who acts first; sentence 5 has 52 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; sentence 8 has 73 words, more than 25 for a description; sentence 9 has 58 words, more than 25 for a description; sentence 11 has 84 words, more than 25 for a description; sentence 12 has 147 words, more than 25 for a description; sentence 15 has 42 words, more than 25 for a description; sentence 16 has 48 words, more than 25 for a description; sentence 17 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/decision]
     decision: |
       specarch generate deploy, through specarch-gen-deploy, writes the
       files that put the system into each deployment of an implementation
@@ -108,6 +110,7 @@ decisions:
       draft notice; each element the file shows carries its pointer as a
       comment (an environment, a setting, a step), and the problems are
       marked at them, so a remark from acceptance names the entry.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/consequences]
     consequences: |
       The implementation file is the one place a deployment is described,
       and generate --check reads a stale compose file or manifest as it
@@ -124,6 +127,7 @@ decisions:
       build the image and run Compose, and the secrets of the run in its
       environment; nothing of a run is kept, so a failure is read from the
       run's own output.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 75 words, more than 25 for a description; sentence 4 is in the passive voice ("is read by"); put who acts first; sentence 5 has 56 words, more than 25 for a description; sentence 5 is in the passive voice ("is named by"); put who acts first; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; sentence 8 has 63 words, more than 25 for a description; sentence 9 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/why]
     why: |
       The deployment is derived from the specification for the same
       reason the migrations and the OpenAPI document are: a copy by hand

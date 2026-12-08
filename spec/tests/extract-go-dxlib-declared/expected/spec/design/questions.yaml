@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1close/post/requestBody']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: The parameters an endpoint declares are what dxlib reads and checks before the handler runs, and syntax reads only a declaration it can follow to a literal.
     cites:
       - {source: code, clause: 'api/endpoints.go:70', says: Declares its parameters with builtParameters(...).}
@@ -26,6 +27,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1close/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:70', says: Registers POST /loans/close with NewEndPoint.}
@@ -36,6 +38,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1import/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: 'dxlib reads and checks only the parameters an endpoint declares, and the handler''s own decoding gives no fields the reader can write: it is a value of no declared type, a map that names no field, a body dxlib refuses or one the decode never sees.'
     cites:
       - {source: code, clause: 'api/handlers.go:34', says: Decodes the body into rows.}
@@ -46,6 +49,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1import/post/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /loans/import? It is declared at api/endpoints.go:74, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
   Q-6:
@@ -54,6 +58,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1import/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:74', says: Registers POST /loans/import with NewEndPoint.}
@@ -64,6 +69,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/get/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register GET /loans/list? It is declared at api/endpoints.go:60, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:
@@ -72,6 +78,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/get']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:60', says: Registers GET /loans/list with NewEndPoint.}
@@ -92,6 +99,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1open/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:37', says: Registers POST /loans/open with NewEndPoint.}
@@ -112,6 +120,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1rename/patch']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:81', says: Registers PATCH /loans/rename with NewEndPoint.}
@@ -122,6 +131,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1scan/put/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
     why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register PUT /loans/scan? It is declared at api/endpoints.go:77, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
@@ -130,6 +140,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1scan/put']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:77', says: Registers PUT /loans/scan with NewEndPoint.}
@@ -148,6 +159,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members~1show/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:64', says: Registers POST /members/show with NewEndPoint.}
@@ -190,7 +202,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1close/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:70', says: 'Not held: the endpoint POST /loans/close: dxlib names it loans_close from its URI, which is not camelCase, as an operationId is; it is named postLoansClose.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:74: the endpoint POST /loans/import: dxlib names it loans_import from its URI, which is not camelCase, as an operationId is; it is named postLoansImport. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-22 under answers. [Q-22]
@@ -200,7 +212,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1import/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:74', says: 'Not held: the endpoint POST /loans/import: dxlib names it loans_import from its URI, which is not camelCase, as an operationId is; it is named postLoansImport.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:60: the endpoint GET /loans/list: dxlib names it loans_list from its URI, which is not camelCase, as an operationId is; it is named getLoansList. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
@@ -210,7 +222,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1list/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:60', says: 'Not held: the endpoint GET /loans/list: dxlib names it loans_list from its URI, which is not camelCase, as an operationId is; it is named getLoansList.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:37: the endpoint POST /loans/open: dxlib names it loans_open from its URI, which is not camelCase, as an operationId is; it is named postLoansOpen. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]
@@ -220,7 +232,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1open/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:37', says: 'Not held: the endpoint POST /loans/open: dxlib names it loans_open from its URI, which is not camelCase, as an operationId is; it is named postLoansOpen.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:57: the response 409 of POST /loans/open declares the header Retry-After; the meta-model holds no header on a response; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]
@@ -230,7 +242,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1open/post/responses/409']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:57', says: 'Not held: the response 409 of POST /loans/open declares the header Retry-After; the meta-model holds no header on a response; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:81: the endpoint PATCH /loans/rename: dxlib names it loans_rename from its URI, which is not camelCase, as an operationId is; it is named patchLoansRename. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-26 under answers. [Q-26]
@@ -240,7 +252,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1rename/patch']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:81', says: 'Not held: the endpoint PATCH /loans/rename: dxlib names it loans_rename from its URI, which is not camelCase, as an operationId is; it is named patchLoansRename.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:77: the endpoint PUT /loans/scan: dxlib names it loans_scan from its URI, which is not camelCase, as an operationId is; it is named putLoansScan. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -250,7 +262,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1scan/put']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:77', says: 'Not held: the endpoint PUT /loans/scan: dxlib names it loans_scan from its URI, which is not camelCase, as an operationId is; it is named putLoansScan.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:77: the endpoint PUT /loans/scan declares the content type application/octet-stream and the parameter loan_id, which dxlib reads from the X-Var header as JSON; the meta-model holds no parameter carried in a header as JSON; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-28 under answers. [Q-28]
@@ -260,7 +272,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1scan/put']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:77', says: 'Not held: the endpoint PUT /loans/scan declares the content type application/octet-stream and the parameter loan_id, which dxlib reads from the X-Var header as JSON; the meta-model holds no parameter carried in a header as JSON; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:64: the endpoint POST /members/show: dxlib names it members_show from its URI, which is not camelCase, as an operationId is; it is named postMembersShow. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-29 under answers. [Q-29]
@@ -270,7 +282,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1members~1show/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:64', says: 'Not held: the endpoint POST /members/show: dxlib names it members_show from its URI, which is not camelCase, as an operationId is; it is named postMembersShow.'}
   # specarch-problem: question: open_question: (should, decision, suspected) api/handlers.go:26: the handler api.CloseLoan of POST /loans/close does nothing: its body has no step but a return. Is it a stub, with the operation not built yet? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]

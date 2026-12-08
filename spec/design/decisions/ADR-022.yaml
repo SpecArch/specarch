@@ -4,6 +4,7 @@ decisions:
     title: A specification built from documents and code cites both, by section and by file and line
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-022.yaml#/decisions/ADR-022/context]
     context: |
       An existing system usually has prose documents and code, and the two
       rarely agree everywhere. An agent writing its specification has to
@@ -13,6 +14,7 @@ decisions:
       no kind of source for code, no outline of a source to find what it
       left unread, and no origin on an implementation file's mappings,
       where the as-built facts of the code go.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-022.yaml#/decisions/ADR-022/decision]
     decision: |
       A source may be of kind `code`: the source code of a system, read at
       one commit, named as its `edition`; a citation of it names a file
@@ -28,6 +30,7 @@ decisions:
       with, followed by a dot, a colon, a slash or a space, so that
       `4.2` falls under `4` and `lending/routes.go:17` under
       `lending/routes.go` or `lending`.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 27 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-022.yaml#/decisions/ADR-022/consequences]
     consequences: |
       The four cases of two sources are said with what exists. Where
       both agree, one element cites both. Where they disagree, a question
@@ -39,6 +42,7 @@ decisions:
       `docs/from-sources.md` is the procedure. A citation outside the
       outline is a line in gaps and not yet a validator rule; the rule
       waits until a real project shows whether outlines stay complete.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-022.yaml#/decisions/ADR-022/why]
     why: |
       A source of kind `system` is a running system that was observed,
       which code is not: code is read, at a commit, and its citation is a

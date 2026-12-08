@@ -18,6 +18,7 @@ requirements:
   # specarch-problem: warning: acceptance_missing: requirement LOANBRIEFING-2 has no acceptance criteria, so no test can show it is met; add acceptance with one verifiable sentence per criterion [acceptance_missing@requirements/requirements.yaml#/requirements/LOANBRIEFING-2]
   # specarch-problem: warning: requirement_unsatisfied: no design element satisfies requirement LOANBRIEFING-2; add satisfies: [LOANBRIEFING-2] to the entity, operation, command, page, algorithm or decision that meets it [requirement_unsatisfied@requirements/requirements.yaml#/requirements/LOANBRIEFING-2]
   LOANBRIEFING-2:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be confirmed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements.yaml#/requirements/LOANBRIEFING-2/statement]
     statement: The renewal must be confirmed by email within 1 day.
     priority: must
     status: accepted
@@ -40,7 +41,7 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: loan-briefing, clause: slide 2, says: 'Not held: a picture on slide 2: it is not read.'}
   # specarch-problem: question: open_question: (could, decision) Not held: a chart, a diagram or an embedded object on slide 2: it is not read. Does the specification need it, written another way or described by hand? It blocks requirements. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -50,6 +51,6 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: loan-briefing, clause: slide 2, says: 'Not held: a chart, a diagram or an embedded object on slide 2: it is not read.'}

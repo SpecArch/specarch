@@ -4,6 +4,7 @@ decisions:
     title: The first documents are the ones the specification already holds
     status: accepted
     date: "2026-10-07"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/context]
     context: |
       DocumentTarget names eight documents. The specification holds the
       whole of what five of them need: the requirements stage, the tests,
@@ -11,6 +12,7 @@ decisions:
       implementation's installations, and the commissioning stage. The
       user manual and the operations guide need task-by-task instructions
       and operational procedures that no section holds yet.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/decision]
     decision: |
       techspec, requirements, testplan, traceability, deployment and
       commissioning are built; manual and operations wait until the
@@ -19,6 +21,7 @@ decisions:
       for it; SpecArch's own and the example's go into their docs/
       folder, beside the hand-written documents, whose names they do not
       share.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/why]
     why: |
       A document made from data the specification does not have would be
       a template with blanks, which is a document someone writes by hand

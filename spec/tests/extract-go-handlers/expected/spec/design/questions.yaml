@@ -120,6 +120,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1parcels/post/requestBody/content/application~1json/schema/properties/lockerId/format']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
     why: Every integer in a specification has a width, and a 64-bit one is held only within 2^53 or as text; which one the code needs is not in the source.
     cites:
       - {source: code, clause: 'lockers/handlers.go:14', says: 'POST /parcels, request body, property lockerId: Go''s int64.'}
@@ -130,6 +131,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1parcels/post/requestBody/content/application~1json/schema/properties/weightGrams/format']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
     why: Every integer in a specification has a width, and a 64-bit one is held only within 2^53 or as text; which one the code needs is not in the source.
     cites:
       - {source: code, clause: 'lockers/handlers.go:15', says: 'POST /parcels, request body, property weightGrams: Go''s int64.'}

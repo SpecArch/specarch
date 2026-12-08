@@ -4,6 +4,7 @@ decisions:
     title: Both validators check a machine's reachability, dead ends, unused states, causes, names and ambiguity with the same lines; the diagram draws causes, conditions and updates on the arrows, the variables as a note, nested states and parallel machines; the documents, the test plan and the guarded script follow; the step is minor, with no release assigned yet
     status: accepted
     date: "2026-10-26"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/context]
     context: |
       The validator checks a state field, a state value and a trigger
       and nothing else of a machine; the diagram draws the trigger on
@@ -22,6 +23,7 @@ decisions:
       draw; a description line replaces a state's name; there is no
       history pseudostate, and an arrow from outside into a state drawn
       inside a composite pulls the state out of it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 372 words, more than 25 for a description; sentence 2 has 117 words, more than 25 for a description; sentence 3 has 105 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/decision]
     decision: |
       The checks of docs/state-machines.md, section 4, in both builds:
       state_field, state_value and trigger as today, widened to the full
@@ -82,6 +84,7 @@ decisions:
       specification lists them. The step is minor, the rule names frozen at
       the release that carries it; the machines are designed and not yet
       built, and no release is assigned to them yet.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 140 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 6 has 69 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/why]
     why: |
       Every check that can fire on a file written today is a warning,
       because ADR-186 forbids a 1.x to make a valid file invalid, and

@@ -4,6 +4,7 @@ decisions:
     title: An environment says who runs it, and one the customer runs is handed over as source, with a handover section and a handover document
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/context]
     context: |
       The deployment stage said what each environment is for and which
       one a release goes to next, and the implementation file said where
@@ -19,6 +20,7 @@ decisions:
       materials), how a build is put on a host, and what the hosts must
       provide had no keys either, so the deployment guide could not say
       them for the vendor's own environments.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 is in the passive voice ("is run by"); put who acts first; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 7 has 74 words, more than 25 for a description; sentence 10 has 68 words, more than 25 for a description; sentence 10 is in the passive voice ("is run by"); put who acts first; sentence 13 has 42 words, more than 25 for a description; sentence 14 has 69 words, more than 25 for a description; sentence 15 has 34 words, more than 25 for a description; sentence 17 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/decision]
     decision: |
       An environment carries runBy, a SpecArch keyword with two values:
       vendor, the team that builds the system installs and runs it;
@@ -85,6 +87,7 @@ decisions:
       build, method and infrastructure, backup and restore after
       rollback, and the handover; a specification without the new keys
       gets the same documents as before.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 is in the passive voice ("is pinned by"); put who acts first; sentence 11 has 35 words, more than 25 for a description; sentence 12 has 30 words, more than 25 for a description; sentence 14 has 38 words, more than 25 for a description; sentence 15 has 34 words, more than 25 for a description; sentence 16 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/why]
     why: |
       ISO/IEC/IEEE 12207 names the two parties acquirer and supplier
       (6.1.1 and 6.1.2), and its transition process (6.4.10) installs the
@@ -138,6 +141,7 @@ decisions:
       The acceptance test holds: the customer's engineers see the
       handover document early, and a remark on it changes one key of the
       handover, one step of a procedure or one line of a deployment.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 2 is in the passive voice ("is run by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/consequences]
     consequences: |
       The design and implementation schemas change, and with them the
       fragment schemas and the Swift embed; every map of sections in both

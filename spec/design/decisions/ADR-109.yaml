@@ -4,6 +4,7 @@ decisions:
     title: The audience rule is per token kind, and every refusal of a caller derives a security event with a fixed name and severity, written to a declared append-only store with an alarm channel, after RFC 8417 and ASVS V16
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-109.yaml#/decisions/ADR-109/context]
     context: |
       docs/caller-context.md, the owner's decision 4. The design as first
       proposed required aud with const or enum on every accepted token
@@ -14,6 +15,7 @@ decisions:
       append-only store in a standard form, with severities and an alarm
       channel, and first asked that the validator refuse a refusal with
       no event declared.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-109.yaml#/decisions/ADR-109/decision]
     decision: |
       A token accepted without a fixed audience is an error
       (token_audience), and what fixed means is per token kind: an
@@ -49,6 +51,7 @@ decisions:
       are deployment values of the implementation file. The validator
       derives the event beside the red case; the techspec lists the
       events with their severities under a Security events heading.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-109.yaml#/decisions/ADR-109/consequences]
     consequences: |
       A Txn-Token domain validates, and the replay the audience check
       refuses for access tokens is refused for Txn-Tokens by the caller's
@@ -58,6 +61,7 @@ decisions:
       specification names, and a reviewer reads the list of events in
       the techspec without reading the code. A project logs the token
       itself nowhere.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 8 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-109.yaml#/decisions/ADR-109/why]
     why: |
       Per token kind rather than one rule, because the draft says a
       Txn-Token's aud "MUST identify the Trust Domain" and the first

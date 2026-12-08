@@ -4,6 +4,7 @@ decisions:
     title: The Swift and Dart test plug-ins write the Go plug-in's tests through a harness of the same shape, for Swift Testing and for package:test or flutter_test
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 is in the passive voice ("is served by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/context]
     context: |
       Step 7 of docs/test-generation.md: the tests target for Swift and
       for Flutter. The Go plug-in writes one file of tests through a
@@ -13,6 +14,7 @@ decisions:
       accepts a target against a real project's hand-written test, and
       no Swift or Flutter project among those SpecArch serves has one
       yet.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 6 is in the passive voice ("is refused by"); put who acts first; sentence 7 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/decision]
     decision: |
       Both plug-ins read the specification into the same model as the Go
       plug-in, so the three write the same tests, calls and checks, and
@@ -36,6 +38,7 @@ decisions:
       compared exactly, whatever their length, with the standard library
       only: the whole text must be a number, and both are brought to one
       form, digits and a power of ten, before they are compared.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/consequences]
     consequences: |
       A project on either stack gets the same tests as a Go project from
       one specification, and writes one harness. The generated Dart files
@@ -47,6 +50,7 @@ decisions:
       must match, the acceptance is the library lending example's tests
       built in Swift and analyzed in Dart beside a harness that does
       nothing, as for Go.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 48 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/why]
     why: |
       Swift Testing over XCTest: it is the framework Swift 6 ships on
       every platform it runs on, its #expect and Issue.record take the

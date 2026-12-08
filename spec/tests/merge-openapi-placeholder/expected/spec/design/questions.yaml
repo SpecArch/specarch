@@ -78,6 +78,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1health/get/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.
   # specarch-problem: question: open_question: (must, decision) Which permission does GET /hello check? The document gives it no security. Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
   Q-11:
@@ -86,6 +87,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1hello/get/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.
   # specarch-problem: question: open_question: (must, decision) Undocumented, from code: is operation lendBook (POST /loans) meant to be part of the system? The code has it at examples/lending-desk/sources/code POST /loans, and no document mentions it. Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
   Q-12:
@@ -98,6 +100,7 @@ questions:
     consequences:
       'Yes: the documents are to describe it': operation lendBook (POST /loans) stays in the specification as the code has it, its origin becomes decided, and the documents written from it describe it; the code at examples/lending-desk/sources/code POST /loans stays as it is.
       'No: the code is to change': operation lendBook (POST /loans) leaves the specification, and the code at examples/lending-desk/sources/code POST /loans is to change to remove it, with whatever in the code reads it; the documents stay as they are.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: Only the code has it, and it concerns security, where an element nobody documented or built is how an open endpoint or an exposed field is found.
     cites:
       - {source: code, clause: examples/lending-desk/sources/code POST /loans, says: POST /loans checks loans.write; its handler is LendBook.}
@@ -112,6 +115,7 @@ questions:
     consequences:
       'Yes: the documents are to describe it': operation returnBook (POST /loans/{loanId}/return) stays in the specification as the code has it, its origin becomes decided, and the documents written from it describe it; the code at examples/lending-desk/sources/code POST /loans/{loanId}/return stays as it is.
       'No: the code is to change': operation returnBook (POST /loans/{loanId}/return) leaves the specification, and the code at examples/lending-desk/sources/code POST /loans/{loanId}/return is to change to remove it, with whatever in the code reads it; the documents stay as they are.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
     why: Only the code has it, and it concerns security, where an element nobody documented or built is how an open endpoint or an exposed field is found.
     cites:
       - {source: code, clause: 'examples/lending-desk/sources/code POST /loans/{loanId}/return', says: 'POST /loans/{loanId}/return checks loans.write; its handler is ReturnBook.'}
@@ -126,6 +130,7 @@ questions:
     consequences:
       'Yes: the documents are to describe it': operation registerMember (POST /members) stays in the specification as the code has it, its origin becomes decided, and the documents written from it describe it; the code at examples/lending-desk/sources/code POST /members stays as it is.
       'No: the code is to change': operation registerMember (POST /members) leaves the specification, and the code at examples/lending-desk/sources/code POST /members is to change to remove it, with whatever in the code reads it; the documents stay as they are.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
     why: Only the code has it, and it concerns security, where an element nobody documented or built is how an open endpoint or an exposed field is found.
     cites:
       - {source: code, clause: examples/lending-desk/sources/code POST /members, says: POST /members checks members.write; its handler is RegisterMember.}
@@ -140,6 +145,7 @@ questions:
     consequences:
       'Yes: the documents are to describe it': operation listMemberLoans (GET /members/{cardNumber}/loans) stays in the specification as the code has it, its origin becomes decided, and the documents written from it describe it; the code at examples/lending-desk/sources/code GET /members/{cardNumber}/loans stays as it is.
       'No: the code is to change': operation listMemberLoans (GET /members/{cardNumber}/loans) leaves the specification, and the code at examples/lending-desk/sources/code GET /members/{cardNumber}/loans is to change to remove it, with whatever in the code reads it; the documents stay as they are.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
     why: Only the code has it, and it concerns security, where an element nobody documented or built is how an open endpoint or an exposed field is found.
     cites:
       - {source: code, clause: 'examples/lending-desk/sources/code GET /members/{cardNumber}/loans', says: 'GET /members/{cardNumber}/loans checks loans.read; its handler is ListMemberLoans.'}

@@ -5,6 +5,7 @@ info:
   title: Library Lending
   name: library-lending
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     A small public library lends books to its members. Members borrow a copy,
     keep it for a fixed loan period, and pay a late fee when they return it

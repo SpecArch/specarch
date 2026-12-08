@@ -135,6 +135,7 @@ questions:
     blocks: ['#/workflows/renewal-request-2/trigger']
     decidedBy: system-owner
     names: renewLoan
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
     why: The table names the operation and not its method or path, so the workflow's trigger waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Which roles may approve step approve of workflow renewal-request-2? The workflow table names no approver. Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
   Q-18:
@@ -191,7 +192,7 @@ questions:
     priority: could
     blocks: ['#/workflows/fine-waiver']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows/fines.json, says: 'Not held: workflow fine-waiver: approver "Branch Manager" of step manager check is written as the role branch-manager.'}
   # specarch-problem: question: open_question: (could, decision) Not held: engine/flows/fines.json: workflow fine-waiver: approver "!!" of step manager check is not a name a role can take; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]
@@ -201,7 +202,7 @@ questions:
     priority: could
     blocks: ['#/workflows/fine-waiver']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows/fines.json, says: 'Not held: workflow fine-waiver: approver "!!" of step manager check is not a name a role can take; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: engine/flows/fines.json: workflow fine-waiver: step supervisor check names manager check to escalate to and does not escalate on its deadline; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-26 under answers. [Q-26]
@@ -211,7 +212,7 @@ questions:
     priority: could
     blocks: ['#/workflows/fine-waiver']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows/fines.json, says: 'Not held: workflow fine-waiver: step supervisor check names manager check to escalate to and does not escalate on its deadline; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: engine/flows/fines.json: workflow fine-waiver: step Supervisor-Check: step supervisorCheck is taken by an earlier step; it is named supervisorCheck2. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -221,7 +222,7 @@ questions:
     priority: could
     blocks: ['#/workflows/fine-waiver']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows/fines.json, says: 'Not held: workflow fine-waiver: step Supervisor-Check: step supervisorCheck is taken by an earlier step; it is named supervisorCheck2.'}
   # specarch-problem: question: open_question: (could, decision) Not held: engine/flows/fines.json: workflow fine-waiver: it emits fines, which is not a channel and one of its messages written channel/Message; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-28 under answers. [Q-28]
@@ -231,7 +232,7 @@ questions:
     priority: could
     blocks: ['#/workflows/fine-waiver']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows/fines.json, says: 'Not held: workflow fine-waiver: it emits fines, which is not a channel and one of its messages written channel/Message; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: engine/flows/fines.json: workflow fine-waiver: it ends by publishing fines/FineWaived, and a workflow's emits name messages declared under channels, which the workflow table does not declare; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-29 under answers. [Q-29]
@@ -241,7 +242,7 @@ questions:
     priority: could
     blocks: ['#/workflows/fine-waiver']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows/fines.json, says: 'Not held: workflow fine-waiver: it ends by publishing fines/FineWaived, and a workflow''s emits name messages declared under channels, which the workflow table does not declare; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: engine/flows/renewals.json: workflow Renewal Request: its trigger's form has the fields loanId (string) and weeks (number), and a workflow's form is the request body of its trigger's operation, which the tree that declares the operation gives; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]
@@ -251,7 +252,7 @@ questions:
     priority: could
     blocks: ['#/workflows/renewal-request']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows/renewals.json, says: 'Not held: workflow Renewal Request: its trigger''s form has the fields loanId (string) and weeks (number), and a workflow''s form is the request body of its trigger''s operation, which the tree that declares the operation gives; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: engine/flows: workflow renewal_request: its file engine/seeds/renewals.json is not under engine/flows, the folder the table was printed from; the workflow cites the folder. Does the specification need it, written another way or described by hand? It blocks workflows. Decided by system-owner. Answer with a decision record that names Q-31 under answers. [Q-31]
@@ -261,7 +262,7 @@ questions:
     priority: could
     blocks: [workflows]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows, says: 'Not held: workflow renewal_request: its file engine/seeds/renewals.json is not under engine/flows, the folder the table was printed from; the workflow cites the folder.'}
   # specarch-problem: question: open_question: (could, decision) Not held: engine/flows: workflow renewal_request: workflow renewal-request is taken by another workflow of the table; it is named renewal-request-2. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-32 under answers. [Q-32]
@@ -271,6 +272,6 @@ questions:
     priority: could
     blocks: ['#/workflows/renewal-request-2']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: engine/flows, says: 'Not held: workflow renewal_request: workflow renewal-request is taken by another workflow of the table; it is named renewal-request-2.'}

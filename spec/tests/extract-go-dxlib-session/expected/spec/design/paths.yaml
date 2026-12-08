@@ -1,11 +1,13 @@
 handshakes:
   session:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths.yaml#/handshakes/session/description]
     description: 'The pre-key exchange''s envelope carried through dxlib''s persistent-session type: the client sends its Ed25519 signing key and two X25519 agreement keys, receives the service''s three and an index, and every envelope after names the index, sealed and opened by the service''s hooks with dxlib''s datablock.'
     keyAgreement: x25519
     signature: ed25519
     cipher: aes-256-cbc
     establishedBy: startSession
     origin: inferred
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths.yaml#/handshakes/session/why]
     why: The module sets dxlib's persistent-session hooks to functions that open and seal dxlib's datablock, which packs the pre-key envelope with X25519 shared keys, an Ed25519 signature and AES-256-CBC; the datablock fixes the primitives, and the registration that declares the exchange's parameters establishes it.
     cites:
       - {source: code, clause: 'api/endpoints.go:30', says: 'Registers an endpoint with EndPointTypeHTTPEndToEndEncryptionV4, whose body dxlib hands to the hooks the service sets.'}

@@ -4,6 +4,7 @@ decisions:
     title: One guide organised by situation, in English and Indonesian under the same situation ids, with a help topic as its index, and a test that every feature of the program appears in it
     status: proposed
     date: "2026-11-03"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 45 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/context]
     context: |
       What SpecArch can do is written in several places, each organised
       by command: the agent guide, the capabilities listing, the help
@@ -15,6 +16,7 @@ decisions:
       a flag the program lost or misses a target it gained within a
       release or two, and a translation drifts from its original the
       same way.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/decision]
     decision: |
       docs/guide-by-situation.md explains every feature by the situation
       it is for, one section per situation, each saying when it happens,
@@ -33,6 +35,7 @@ decisions:
       specification defines, a document target, an extract source, a
       plug-in in the repository, a help topic or a format the program
       reads is missing from either guide.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/consequences]
     consequences: |
       A feature added to the program has to be given a situation, in both
       languages, before the build passes; a situation added to one guide
@@ -42,6 +45,7 @@ decisions:
       name. The guide's output is taken from real runs and is not kept
       equal to the program by a test, since a recorded run changes with
       the examples; a stale line is corrected when the example changes.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 1 is in the passive voice ("is organised by"); put who acts first; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/why]
     why: |
       The guide is organised by situation, not by command, because the
       question a person has is "what do I do now", and a feature's name

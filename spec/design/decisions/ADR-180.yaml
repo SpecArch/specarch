@@ -4,6 +4,7 @@ decisions:
     title: The generated dxlib service applies the rows rules itself, as a condition over the caller's roles and properties that a Caller the service implements supplies, on the list, the read by key and the create, rather than through the database's row security
     status: accepted
     date: "2026-10-24"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-180.yaml#/decisions/ADR-180/context]
     context: |
       generate sql writes a row security policy per rows rule on
       PostgreSQL (ADR-095), reading the caller's properties from
@@ -14,6 +15,7 @@ decisions:
       tenant. Two ways close it: the handler filters by the rule, or each
       request runs in a transaction that sets SET LOCAL ROLE and SET LOCAL
       specarch.caller.<property> so that the policies apply.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 3 has 57 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 71 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-180.yaml#/decisions/ADR-180/decision]
     decision: |
       - The generated file declares Caller, an interface with
         HasRole(nameId string) bool, the role's name id as Roles names it,
@@ -46,6 +48,7 @@ decisions:
         and every job acting as a role on it keep the warning too; when
         the entity's rules are applied, the operation's warning names
         rows<Entity> for its body.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 56 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-180.yaml#/decisions/ADR-180/why]
     why: |
       The filter works on every engine dxlib serves, where the database's
       row security exists only on PostgreSQL and generate sql writes no
@@ -67,6 +70,7 @@ decisions:
       policies stay: a connection that takes the
       role and sets the properties, such as a reporting tool, is still
       bound by them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-180.yaml#/decisions/ADR-180/consequences]
     consequences: |
       A tenant-scoped specification generates a service that answers each
       caller only the rows of the roles they hold, on any engine, with the

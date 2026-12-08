@@ -4,6 +4,7 @@ decisions:
     title: Material questions form a group of their own in gaps and the questions document, a decision names under opens the questions it raised, and the outputs table counts the questions per stage
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 41 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-120.yaml#/decisions/ADR-120/context]
     context: |
       Point 9 of docs/estate.md, build item 11. An estate's specification
       read from its sources holds many open questions, and three things
@@ -21,6 +22,7 @@ decisions:
       clauses, shipped in 0.6.2 as source_clause (both builds, the case
       validate-source-clause), so it is not added again under another
       name.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-120.yaml#/decisions/ADR-120/decision]
     decision: |
       gaps and the questions document list the decision questions by
       stage as before and the questions of kind material after them, in
@@ -41,6 +43,7 @@ decisions:
       The outputs table gives the questions that hold each output up per
       stage, in the order of the stages: how many, and the first three by
       priority then ID, the rest counted as "and N more".
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 1 is in the passive voice ("is answered by"); put who acts first; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 11 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-120.yaml#/decisions/ADR-120/why]
     why: |
       A material question is answered by sending something, not by
       choosing, and the person who sends it is often not the one who
@@ -68,6 +71,7 @@ decisions:
       acceptance test holds: a change request arriving as a document is a
       material question its sender sees in a group addressed to them, and
       a reviewer's partial answer keeps its open half traced.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-120.yaml#/decisions/ADR-120/consequences]
     consequences: |
       The schema gains opens on a decision; the fragment schemas and the
       Swift build's embedded schemas follow, and the rule enum gains

@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
 algorithms:
   workedExampleHolds:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/worked-example-holds.yaml#/algorithms/workedExampleHolds/description]
     description: |
       A worked example holds when the formula, evaluated on the example's
       inputs with exact decimal arithmetic, gives the expected value. The

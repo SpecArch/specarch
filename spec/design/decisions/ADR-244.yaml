@@ -4,6 +4,7 @@ decisions:
     title: Intent phase 1 builds problem, goals, outOfScope and qualityGoals as optional requirements-stage keys of the 1.0 schemas, their references under the rule of each kind they name, the six warnings of ADR-242 gated as stakeholders_unconfirmed is, document intent, the intent parts at the head of the techspec's chapter 1 and the goal column only where intent is stated, gaps --next asking the intent first without changing its exit status, and init writing intent from flags or terminal prompts
     status: accepted
     date: "2026-11-05"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/context]
     context: |
       ADR-242 designs the intent of a specification and leaves to each
       phase the points its build settles. Phase 1 builds the four intent
@@ -15,6 +16,7 @@ decisions:
       quality, how gaps --next asks a gap that is no written question,
       how init asks for intent, and whether a specification without
       intent sees new chapters and columns.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 8 has 26 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 11 has 49 words, more than 25 for a description; sentence 13 has 39 words, more than 25 for a description; sentence 14 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/decision]
     decision: |
       1. The sections are problem (one object), goals (GOAL-n), outOfScope
          (OUT-n) and qualityGoals (QG-n), in the requirements stage before
@@ -64,6 +66,7 @@ decisions:
          of the requirements serving it that are met; the latest value a
          monitor read is printed as none recorded, since no record holds a
          monitor's reading yet.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/why]
     why: |
       One way to say one thing (docs/principles.md): a reference error
       already has a rule per kind it names, so a goal's monitor is the
@@ -86,17 +89,20 @@ decisions:
       itself is asked for by name, so it says what is missing.
     alternatives:
       - option: One rule, intent_reference, for every reference the intent sections make
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/alternatives/0/why]
         why: |
           It groups the new links, but a reader looking up a goal's monitor
           that does not exist would find it under a rule other than
           monitor, and one thing would be said two ways.
       - option: problem_missing anchored at line 1 of the root file
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/alternatives/1/why]
         why: |
           It names the root file where the problem may be written, but the
           requirements are what make the problem owed, and a mark beside
           them is where the analyst reads; a specification without
           requirements is not warned at all.
       - option: init writing three must questions answered with specarch decide
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/alternatives/2/why]
         why: |
           It uses the question machinery, but a question needs a decidedBy
           stakeholder init has none of, so init would write a stakeholder

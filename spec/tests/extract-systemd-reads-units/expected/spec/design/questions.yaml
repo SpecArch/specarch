@@ -36,7 +36,7 @@ questions:
     priority: could
     blocks: ['#/processes/releasePrune']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-prune.service:6', says: 'Not held: [Service] ExecStart= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
   # specarch-problem: question: open_question: (could, decision) Not held: units/release-prune.timer:2: [Unit] Description= describes the timer, and the process takes its description from its service. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -46,7 +46,7 @@ questions:
     priority: could
     blocks: ['#/processes/releasePrune']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-prune.timer:2', says: 'Not held: [Unit] Description= describes the timer, and the process takes its description from its service.'}
   # specarch-problem: question: open_question: (could, decision) Not held: units/release-prune.timer:6: [Timer] Persistent= has no key in a process. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -56,7 +56,7 @@ questions:
     priority: could
     blocks: ['#/processes/releasePrune']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-prune.timer:6', says: 'Not held: [Timer] Persistent= has no key in a process.'}
   # specarch-problem: question: open_question: (could, decision) Not held: units/release-prune.timer:9: [Install] WantedBy= says how this host runs the process, which an implementation file's deployment holds, not the design. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -66,7 +66,7 @@ questions:
     priority: could
     blocks: ['#/processes/releasePrune']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-prune.timer:9', says: 'Not held: [Install] WantedBy= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
   # specarch-problem: question: open_question: (could, decision) Not held: units/release-watcher.service:3: [Unit] After= says how this host runs the process, which an implementation file's deployment holds, not the design. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
@@ -76,7 +76,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:3', says: 'Not held: [Unit] After= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
   # specarch-problem: question: open_question: (could, decision) Not held: units/release-watcher.service:4: [Unit] Wants= says how this host runs the process, which an implementation file's deployment holds, not the design. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -86,7 +86,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:4', says: 'Not held: [Unit] Wants= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
   # specarch-problem: question: open_question: (could, decision) Not held: units/release-watcher.service:10: [Service] ExecStart= says how this host runs the process, which an implementation file's deployment holds, not the design. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -96,7 +96,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:10', says: 'Not held: [Service] ExecStart= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
   # specarch-problem: question: open_question: (could, decision) Not held: units/release-watcher.service:19: [Service] User= says how this host runs the process, which an implementation file's deployment holds, not the design. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -106,7 +106,7 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:19', says: 'Not held: [Service] User= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}
   # specarch-problem: question: open_question: (could, decision) Not held: units/release-watcher.service:22: [Install] WantedBy= says how this host runs the process, which an implementation file's deployment holds, not the design. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -116,6 +116,6 @@ questions:
     priority: could
     blocks: ['#/processes/releaseWatcher']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'units/release-watcher.service:22', says: 'Not held: [Install] WantedBy= says how this host runs the process, which an implementation file''s deployment holds, not the design.'}

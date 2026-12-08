@@ -2,6 +2,7 @@
 commands:
   help:
     summary: Explain an area of SpecArch or one command, from the text built into the program
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/help.yaml#/commands/help/description]
     description: |
       Without a topic it prints the usage and the list of topics. A topic
       is an area, with a short guide of its own (format, extract,
@@ -26,6 +27,7 @@ commands:
     permission: public
     arguments:
       - name: topic
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is printed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/help.yaml#/commands/help/arguments/0/description]
         description: An area or a command; the list is printed by help with no topic.
         required: false
         repeatable: true
@@ -40,4 +42,5 @@ commands:
     remedies:
       "2": "Run specarch help for the list of topics and give one of them."
     satisfies: [SA-96]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/help.yaml#/commands/help/why]
     why: An installed program is often all a person or an agent has; the guide to each area and each command's reference come with it, at its own version.

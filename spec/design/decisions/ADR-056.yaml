@@ -4,6 +4,7 @@ decisions:
     title: A page not about an entity is a task page that submits to an operation, and the elements of a back-office form are page keywords in the design
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-056.yaml#/decisions/ADR-056/context]
     context: |
       Sign-in, a second factor, a password reset and an e-mail
       confirmation show no record of an entity, and pages require one. A
@@ -12,6 +13,7 @@ decisions:
       depend on the row, a confirmation with a reason, fields read-only or
       hidden by mode, checks across fields, child rows, and a write that
       waits for approval.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 1 is in the passive voice ("is keyed by"); put who acts first; sentence 5 has 77 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-056.yaml#/decisions/ADR-056/decision]
     decision: |
       A page of kind task has no entity and no source; it submits to an
       operation, its fields are properties of that operation's request
@@ -36,6 +38,7 @@ decisions:
       specification, and each is tested from it. A UI generator renders
       them in its own components and waits for the 0.2 step that gives it
       the word it needs.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-056.yaml#/decisions/ADR-056/why]
     why: |
       A kind of its own rather than an optional entity on a form, because a
       form loads and writes a record of its entity and a task page does

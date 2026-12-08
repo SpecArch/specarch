@@ -4,6 +4,7 @@ decisions:
     title: specarch-gen-scripts writes one guarded psql script per guarded entry whose change the design says, checks the precondition and the exact count inside the change, rolls back unless told to apply, and leaves every other change to be written by hand
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 70 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/context]
     context: |
       Target 8 of the roadmap. A data change run by hand against a live
       system (a correction, a backfill, a record moved on by an operator)
@@ -15,6 +16,7 @@ decisions:
       must hold on each record at the moment of the change, and the exact
       number of records changed. It does not say what the change writes:
       that is said elsewhere in the design, or nowhere.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 is in the passive voice ("is derived by"); put who acts first; sentence 5 has 72 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; sentence 9 has 34 words, more than 25 for a description; sentence 10 has 59 words, more than 25 for a description; sentence 10 is in the passive voice ("be written by"); put who acts first; sentence 12 has 83 words, more than 25 for a description; sentence 12 is in the passive voice ("is refused by"); put who acts first; sentence 15 has 29 words, more than 25 for a description; sentence 16 has 29 words, more than 25 for a description; sentence 20 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/decision]
     decision: |
       The target is scripts, the plug-in specarch-gen-scripts. It writes
       one script per operation or command that has a guard, named after
@@ -78,6 +80,7 @@ decisions:
       A refusal raises an exception that names the entry, the entity, the
       condition and both counts; psql stops on it and the transaction
       is rolled back.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 is in the passive voice ("be edited by"); put who acts first; sentence 4 has 65 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 8 has 61 words, more than 25 for a description; sentence 8 is in the passive voice ("is refused by"); put who acts first; sentence 9 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/why]
     why: |
       Keywords only, as for the sqlc queries (ADR-123): a transition says
       which state a trigger moves a record to, a PUT with an entity body
@@ -110,6 +113,7 @@ decisions:
       the script runs before running it, and psql is what is at hand on a
       host that runs PostgreSQL. The variables are named after columns
       because the script is about the table, which the operator reads.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/consequences]
     consequences: |
       The scripts target in an implementation file takes the dialect
       setting as the sql target does. No example carries a guard yet, so

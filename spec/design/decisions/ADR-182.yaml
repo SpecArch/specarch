@@ -4,6 +4,7 @@ decisions:
     title: A person signs in at an identity provider through signIn, OpenID Connect's authorisation code flow with PKCE, whose callback is an operation of this system that derives a refusal per check; navigate signIn is the one page event that leaves the application, and the provider's issuer, keys and client_id are the deployment's
     status: accepted
     date: "2026-10-24"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/context]
     context: |
       An information system with single sign-on could say the tokens it
       accepts, its clients and its session, but not the sign-in itself:
@@ -15,6 +16,7 @@ decisions:
       untested by anything the specification produced. The owner chose
       OpenID Connect first, additive to meta-model 0.3, with SAML a later
       task, and that the issuer and the client_id are the deployment's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 8 has 50 words, more than 25 for a description; sentence 10 has 26 words, more than 25 for a description; sentence 11 has 26 words, more than 25 for a description; sentence 12 has 87 words, more than 25 for a description; sentence 13 has 33 words, more than 25 for a description; sentence 14 has 34 words, more than 25 for a description; sentence 15 has 48 words, more than 25 for a description; sentence 16 has 34 words, more than 25 for a description; sentence 19 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/decision]
     decision: |
       - signIn, one object of the design: kind oidc; provider, a
         dependency of kind identityProvider; client, the client of kind
@@ -83,6 +85,7 @@ decisions:
         are the service's. The technical specification shows the flow as a
         sequence diagram, the checks with the clause that asks for each,
         and the six events among the security events.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 6 has 44 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; sentence 9 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/why]
     why: |
       The authorisation code flow keeps the tokens off the browser's
       address bar and history, and PKCE binds the code to the browser
@@ -119,6 +122,7 @@ decisions:
       the host and the path /, sent on the provider's top-level redirect
       by SameSite=Lax, and short-lived; how the session cookie is set
       stays the stack's (G2.4).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/consequences]
     consequences: |
       The job with single sign-on is written in the specification: the
       sign-in page leaves for the provider, the callback's refusals are

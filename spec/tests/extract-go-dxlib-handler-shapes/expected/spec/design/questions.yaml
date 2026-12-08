@@ -26,6 +26,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1archive/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:29', says: Registers POST /tasks/archive with NewEndPoint.}
@@ -36,6 +37,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1assign/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
     cites:
       - {source: code, clause: 'api/handlers.go:130', says: 'Refuses the request when len(req.Email) > 254, under req.Email != "".'}
@@ -46,6 +48,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1assign/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
     cites:
       - {source: code, clause: 'api/handlers.go:135', says: 'Refuses the request when perr != nil, under req.DueAt != "".'}
@@ -56,6 +59,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1assign/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
     cites:
       - {source: code, clause: 'api/handlers.go:140', says: 'Refuses the request when req.Email == "", under req.Count > 10.'}
@@ -82,6 +86,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1assign/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:39', says: Registers POST /tasks/assign with NewEndPoint.}
@@ -108,6 +113,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1create/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:14', says: Registers POST /tasks/create with NewEndPoint.}
@@ -118,6 +124,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1import/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
     why: 'dxlib reads and checks only the parameters an endpoint declares, and the handler''s own decoding gives no fields the reader can write: it is a value of no declared type, a map that names no field, a body dxlib refuses or one the decode never sees.'
     cites:
       - {source: code, clause: 'api/handlers.go:104', says: Decodes the body into rows.}
@@ -128,6 +135,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1import/post/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
     why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /tasks/import? It is declared at api/endpoints.go:26, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
   Q-15:
@@ -136,6 +144,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1import/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:26', says: Registers POST /tasks/import with NewEndPoint.}
@@ -146,6 +155,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1label/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
     why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
     cites:
       - {source: code, clause: 'api/handlers.go:164', says: 'Refuses the request when l == "", inside the statement at api/handlers.go:163, in a loop over req.Labels.'}
@@ -172,6 +182,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1label/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:42', says: Registers POST /tasks/label with NewEndPoint.}
@@ -200,6 +211,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1list/get']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-22/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:17', says: Registers GET /tasks/list with NewEndPoint.}
@@ -210,6 +222,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1restore/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-23/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:45', says: Registers POST /tasks/restore with NewEndPoint.}
@@ -220,6 +233,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1tag/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-24/why]
     why: 'dxlib reads and checks only the parameters an endpoint declares, and the handler''s own decoding gives no fields the reader can write: it is a value of no declared type, a map that names no field, a body dxlib refuses or one the decode never sees.'
     cites:
       - {source: code, clause: 'api/handlers.go:89', says: Decodes the body into req.}
@@ -258,6 +272,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1tag/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-28/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:23', says: Registers POST /tasks/tag with NewEndPoint.}
@@ -268,6 +283,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1update/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-29/why]
     why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
     cites:
       - {source: code, clause: 'api/handlers.go:70', says: Refuses the request when req.Done && req.Later.}
@@ -278,6 +294,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1update/post/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is keyed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-30/why]
     why: A status held in a variable or computed is not known by syntax, and a response is keyed by its status.
     cites:
       - {source: code, clause: 'api/handlers.go:79', says: Answers with WriteResponseAsJSON and the status status.}
@@ -314,6 +331,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1update/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-34/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:20', says: Registers POST /tasks/update with NewEndPoint.}
@@ -348,7 +366,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1archive/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:29', says: 'Not held: the endpoint POST /tasks/archive: dxlib names it tasks_archive from its URI, which is not camelCase, as an operationId is; it is named postTasksArchive.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:39: the endpoint POST /tasks/assign: dxlib names it tasks_assign from its URI, which is not camelCase, as an operationId is; it is named postTasksAssign. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-39 under answers. [Q-39]
@@ -358,7 +376,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1assign/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:39', says: 'Not held: the endpoint POST /tasks/assign: dxlib names it tasks_assign from its URI, which is not camelCase, as an operationId is; it is named postTasksAssign.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/handlers.go:144: operation POST /tasks/assign, response 200: the keys status and reason, which WriteResponseAsJSON writes itself as dxlib's envelope, not as a field of the answer; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-40 under answers. [Q-40]
@@ -368,7 +386,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1assign/post/responses/200']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/handlers.go:144', says: 'Not held: operation POST /tasks/assign, response 200: the keys status and reason, which WriteResponseAsJSON writes itself as dxlib''s envelope, not as a field of the answer; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:14: the endpoint POST /tasks/create: dxlib names it tasks_create from its URI, which is not camelCase, as an operationId is; it is named postTasksCreate. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-41 under answers. [Q-41]
@@ -378,7 +396,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1create/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:14', says: 'Not held: the endpoint POST /tasks/create: dxlib names it tasks_create from its URI, which is not camelCase, as an operationId is; it is named postTasksCreate.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/handlers.go:37: the handler of POST /tasks/create answers 201 with the header Location; the meta-model holds no header on a response; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-42 under answers. [Q-42]
@@ -388,7 +406,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1create/post/responses/201']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/handlers.go:37', says: 'Not held: the handler of POST /tasks/create answers 201 with the header Location; the meta-model holds no header on a response; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:26: the endpoint POST /tasks/import: dxlib names it tasks_import from its URI, which is not camelCase, as an operationId is; it is named postTasksImport. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-43 under answers. [Q-43]
@@ -398,7 +416,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1import/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:26', says: 'Not held: the endpoint POST /tasks/import: dxlib names it tasks_import from its URI, which is not camelCase, as an operationId is; it is named postTasksImport.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:42: the endpoint POST /tasks/label: dxlib names it tasks_label from its URI, which is not camelCase, as an operationId is; it is named postTasksLabel. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-44 under answers. [Q-44]
@@ -408,7 +426,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1label/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:42', says: 'Not held: the endpoint POST /tasks/label: dxlib names it tasks_label from its URI, which is not camelCase, as an operationId is; it is named postTasksLabel.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/handlers.go:168: operation POST /tasks/label, response 200: the key status, which WriteResponseAsJSON writes itself as dxlib's envelope, not as a field of the answer; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-45 under answers. [Q-45]
@@ -418,7 +436,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1label/post/responses/200']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/handlers.go:168', says: 'Not held: operation POST /tasks/label, response 200: the key status, which WriteResponseAsJSON writes itself as dxlib''s envelope, not as a field of the answer; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:17: the endpoint GET /tasks/list: dxlib names it tasks_list from its URI, which is not camelCase, as an operationId is; it is named getTasksList. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-46 under answers. [Q-46]
@@ -428,7 +446,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1list/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:17', says: 'Not held: the endpoint GET /tasks/list: dxlib names it tasks_list from its URI, which is not camelCase, as an operationId is; it is named getTasksList.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:45: the endpoint POST /tasks/restore: dxlib names it tasks_restore from its URI, which is not camelCase, as an operationId is; it is named postTasksRestore. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-47 under answers. [Q-47]
@@ -438,7 +456,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1restore/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:45', says: 'Not held: the endpoint POST /tasks/restore: dxlib names it tasks_restore from its URI, which is not camelCase, as an operationId is; it is named postTasksRestore.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:23: the endpoint POST /tasks/tag: dxlib names it tasks_tag from its URI, which is not camelCase, as an operationId is; it is named postTasksTag. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-48 under answers. [Q-48]
@@ -448,7 +466,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1tag/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:23', says: 'Not held: the endpoint POST /tasks/tag: dxlib names it tasks_tag from its URI, which is not camelCase, as an operationId is; it is named postTasksTag.'}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:20: the endpoint POST /tasks/update: dxlib names it tasks_update from its URI, which is not camelCase, as an operationId is; it is named postTasksUpdate. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-49 under answers. [Q-49]
@@ -458,7 +476,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1tasks~1update/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:20', says: 'Not held: the endpoint POST /tasks/update: dxlib names it tasks_update from its URI, which is not camelCase, as an operationId is; it is named postTasksUpdate.'}
   # specarch-problem: question: open_question: (should, decision, suspected) api/handlers.go:113: the handler api.ArchiveTask of POST /tasks/archive answers 200 with JSON with fixed values, and api.ArchiveTask reads no input, no table and no other system. Is the answer mock data? Decided by system-owner. Answer with a decision record that names Q-50 under answers. [Q-50]

@@ -26,6 +26,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:23', says: Registers a route behind a condition.}
@@ -378,7 +379,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:19', says: 'Not held: the route GET /api/v1/files/**: it ends in the catch-all **, which matches any number of segments, and a path parameter holds one; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: server/Sources/App/routes.swift:20: the route GET /api/v1/any/*: the segment * matches any one segment and names no parameter, which a path template cannot say; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-47 under answers. [Q-47]
@@ -388,7 +389,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:20', says: 'Not held: the route GET /api/v1/any/*: the segment * matches any one segment and names no parameter, which a path template cannot say; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: server/Sources/App/routes.swift:6: the route OPTIONS /status: the method OPTIONS has no operation in the meta-model, which holds GET, POST, PUT, PATCH and DELETE; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-48 under answers. [Q-48]
@@ -398,7 +399,7 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:6', says: 'Not held: the route OPTIONS /status: the method OPTIONS has no operation in the meta-model, which holds GET, POST, PUT, PATCH and DELETE; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: server/Sources/App/Items.swift:27: the route POST /items: its handler create serves more than one route; the operation is named postItems. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-49 under answers. [Q-49]
@@ -408,7 +409,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1items/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/Sources/App/Items.swift:27', says: 'Not held: the route POST /items: its handler create serves more than one route; the operation is named postItems.'}
   # specarch-problem: question: open_question: (could, decision) Not held: server/Sources/App/Items.swift:27: the route POST /api/v1/items: its handler create serves more than one route; the operation is named postApiV1Items. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-50 under answers. [Q-50]
@@ -418,7 +419,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1api~1v1~1items/post']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/Sources/App/Items.swift:27', says: 'Not held: the route POST /api/v1/items: its handler create serves more than one route; the operation is named postApiV1Items.'}
   # specarch-problem: question: open_question: (could, decision) Not held: server/Sources/App/Items.swift:29: the route GET /items/{itemId}: its handler show serves more than one route; the operation is named getItemsByItemId. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-51 under answers. [Q-51]
@@ -428,7 +429,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1items~1{itemId}/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/Sources/App/Items.swift:29', says: 'Not held: the route GET /items/{itemId}: its handler show serves more than one route; the operation is named getItemsByItemId.'}
   # specarch-problem: question: open_question: (could, decision) Not held: server/Sources/App/Items.swift:29: the route GET /api/v1/items/{itemId}: its handler show serves more than one route; the operation is named getApiV1ItemsByItemId. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-52 under answers. [Q-52]
@@ -438,6 +439,6 @@ questions:
     priority: could
     blocks: ['#/paths/~1api~1v1~1items~1{itemId}/get']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'server/Sources/App/Items.swift:29', says: 'Not held: the route GET /api/v1/items/{itemId}: its handler show serves more than one route; the operation is named getApiV1ItemsByItemId.'}

@@ -4,6 +4,7 @@ decisions:
     title: A list says which columns a compact screen keeps, and the stack says what compact is
     status: accepted
     date: "2026-10-08"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-036.yaml#/decisions/ADR-036/context]
     context: |
       A list of loans with six columns fits a desktop window and not a
       phone. Which columns to keep is a design decision, since it says
@@ -13,6 +14,7 @@ decisions:
       regular; Material Design 3 names window size classes compact, medium
       and expanded, at 600 and 840 density independent pixels. Both agree
       on compact.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-036.yaml#/decisions/ADR-036/decision]
     decision: |
       A list may name compactColumns, the columns a compact screen keeps,
       in order; each must be one of the list's columns, and only a list
@@ -25,6 +27,7 @@ decisions:
       and a reviewer sees it beside the full columns in the techspec. A
       form or a view, whose fields are read in order anyway, needs no
       compact variant.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-036.yaml#/decisions/ADR-036/why]
     why: |
       Naming one class keeps the design from negotiating with each
       platform's breakpoints, which differ and change; compact is the one

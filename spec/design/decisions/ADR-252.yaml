@@ -4,6 +4,7 @@ decisions:
     title: A scenario is for one stakeholder, and a step names another stakeholder that takes part as its actor
     status: accepted
     date: "2026-11-25"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-252.yaml#/decisions/ADR-252/context]
     context: |
       A case often has more than one party: a member brings a book back and
       a librarian records the return. The scenario has to say whose case it
@@ -16,6 +17,7 @@ decisions:
       scenario's stakeholder does it. Both name a key of stakeholders, and
       a name that is none is an error under stakeholder. The sequence
       diagram draws each actor once, the scenario's stakeholder first.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-252.yaml#/decisions/ADR-252/why]
     why: |
       One stakeholder per scenario keeps the question "whose case is it"
       with one answer, so a scenario stands in one place in a reader's
@@ -29,6 +31,7 @@ decisions:
           It would say twice who takes part, once on the scenario and once
           in the steps, and leave open whose case it is.
       - option: A step's actor names a role of the design
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 1 is in the passive voice ("is checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-252.yaml#/decisions/ADR-252/alternatives/1/why]
         why: |
           The roles come later than the case and change with the
           permissions; a role is checked by the flows, which walk the

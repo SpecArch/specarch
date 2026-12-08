@@ -1006,6 +1006,14 @@ let designSchemaJSON = #"""
             "warning",
             "error"
           ]
+        },
+        "writingStandard": {
+          "description": "SpecArch keyword. The writing standard the text of the specification follows: its statements, descriptions, acceptance criteria, decision text and steps. ste: Simplified Technical English, in the style of ASD-STE100; the validator warns once at each text that breaks a rule it can measure (writing_standard): a sentence of more than 25 words in a description or 20 in a step's action or check, a passive that names its agent with by, and an idiom from a short list. The warning never makes the specification invalid. none: no check. Left out, ste. See 'The writing standard' in docs/conventions.md (ADR-256).",
+          "type": "string",
+          "enum": [
+            "ste",
+            "none"
+          ]
         }
       },
       "required": [
@@ -23134,6 +23142,14 @@ let estateSchemaJSON = #"""
         },
         "description": {
           "$ref": "#/$defs/markdown"
+        },
+        "writingStandard": {
+          "description": "SpecArch keyword. The writing standard the text of this estate file follows: its description and the description of each module. ste: Simplified Technical English, checked as in a specification (writing_standard, a warning); none: no check. Left out, ste. A module's specification sets its own in its info.writingStandard; the estate's value is not passed down (ADR-256).",
+          "type": "string",
+          "enum": [
+            "ste",
+            "none"
+          ]
         }
       },
       "required": [

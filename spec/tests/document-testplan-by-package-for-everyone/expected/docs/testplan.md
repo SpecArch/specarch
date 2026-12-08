@@ -6,7 +6,9 @@ Version 1.0.0 of the specification: 4 design tests, 2 golden and 2 red, about 2 
 
 **Audience:** everyone; 1 internal element is left out (1 in requirements), with the problems and open questions that concern only them.
 
-**Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be known by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/CASE-1/statement]
 
 **Problem:** warning: requirement_unsatisfied: no design element satisfies requirement CASE-5; add satisfies: [CASE-5] to the entity, operation, command, page, algorithm or decision that meets it [requirement_unsatisfied@specarch.yaml#/requirements/CASE-5]
 

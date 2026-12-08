@@ -10,6 +10,7 @@ entities:
       status: {title: Status, type: string, enum: [closed, open, overdue]}
     required: [loanId, member, dueDate, renewed, fee, status]
     origin: inferred
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/entities/Loans/why]
     why: 'Inferred from the values of loans.xlsx (sheet Loans): loanId integer, 7 values, no blank, all distinct, column A; member text, 7 values, no blank, column B; dueDate date, 7 values, no blank, all distinct, column C; renewed boolean, 7 values, no blank, column D; fee text, since the values are mixed, 7 values, no blank, column E; status one of "closed", "open" and "overdue", 7 values, no blank, column F.'
     cites:
       - {source: loans, clause: 'Loans!A1:F8', says: 'A register of 7 rows with the columns Loan ID, Member, Due date, Renewed, Fee, Status.'}
@@ -21,6 +22,7 @@ questions:
     priority: must
     blocks: ['#/entities/Loans/properties/fee/type']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/questions/Q-1/why]
     why: The values do not read as one type, and the reader does not choose between them; a string holds every value, so the field is read.
     cites:
       - {source: loans, clause: 'Loans!E1:E8', says: 'The column Fee: 7 values and 0 blanks.'}
@@ -51,6 +53,6 @@ questions:
     priority: could
     blocks: [entities]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: loans, clause: Loans!A10, says: 'Not held: the cells at Loans!A10 of loans.xlsx are outside the sheet''s table at Loans!A1:F8; they are not read.'}

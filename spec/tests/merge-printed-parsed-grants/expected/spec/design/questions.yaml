@@ -32,6 +32,7 @@ questions:
     priority: could
     blocks: [roles]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: The printer declares the gate, so it is asked about; the parser only lacks its code, which is outside the middlewares it reads, and nothing waits for the answer.
     cites:
       - {source: code, clause: access gate RequireAudit, says: The permission table declares that RequireAudit runs only when AUDIT_ON is present.}
@@ -53,6 +54,7 @@ questions:
     priority: must
     blocks: [roles]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: A check switched off by a setting fails open without an error, so no role's grants hold while it is off. A printer that does not declare a gate hides the one check that fails open; it is to declare it, or the code is to change.
     cites:
       - {source: code, clause: 'api/endpoints.go:26', says: RequireChecks lets every request through while DESK_CHECKS_ON is false.}
@@ -63,6 +65,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1read/post/responses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: The source names the refusals a handler answers with a literal status, not its success response or what each response means; the document dxlib emits declares them.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /loans/read? It is declared at api/endpoints.go:12, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:
@@ -71,6 +74,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1read/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:12', says: Registers POST /loans/read with NewEndPoint.}
@@ -81,6 +85,7 @@ questions:
     priority: must
     blocks: ['#/permissions/loans.read/description', '#/permissions/loans.renew/description']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
     why: The source names the privilege an endpoint checks or a seed grants, and a seed's description is read only as a literal of the privilege's insert.
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:12: the endpoint POST /loans/read: dxlib names it loans_read from its URI, which is not camelCase, as an operationId is; it is named postLoansRead. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
   Q-10:
@@ -89,6 +94,7 @@ questions:
     priority: could
     blocks: ['#/paths/~1loans~1read/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'api/endpoints.go:12', says: 'Not held: the endpoint POST /loans/read: dxlib names it loans_read from its URI, which is not camelCase, as an operationId is; it is named postLoansRead.'}
@@ -113,6 +119,7 @@ questions:
     consequences:
       'Held: the migration that makes it is to be committed': The table stays in the specification, and the migration that makes it is to be committed and run, so the database holds it before the code first uses it.
       'Not held: the declaration is to go': The table leaves the specification, and its declaration in the code is to go, with whatever in the code uses it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
     why: Only the parsed source declares the table, and the catalogue is what the database holds; a table declared and not made fails when the code first uses it.
     cites:
       - {source: code, clause: 'db/model.go:15', says: NewModelDBTable declares table desk.fines with the columns id (its key).}
@@ -147,6 +154,7 @@ questions:
     priority: could
     blocks: ['#/roles/desk-staff/permissions']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
     why: The permission table holds the grant, so the check reads it; the parser only lacks the seed that made it, and nothing waits for the answer.
   # specarch-problem: question: open_question: (must, decision) Seeded, not granted: role clerk is declared at seed/seed.go:16, and the tables the permission check reads do not hold it in Permissions of access. Did the seed not run, or did something remove its rows? Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
   Q-18:
@@ -159,6 +167,7 @@ questions:
     consequences:
       'Granted: the seed is to run again': The grant stays in the specification, and the seed is to run again, so the permission table the check reads holds it.
       'Not granted: the seed is to change': The grant leaves the specification, and the seed is to change so it no longer makes it; whoever held the role loses what it granted.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-18/why]
     why: Only the seed in the source grants it, and the permission table is what the check reads; a seed that did not run is not a grant.
     cites:
       - {source: code, clause: 'seed/seed.go:16', says: Inserts the role clerk.}

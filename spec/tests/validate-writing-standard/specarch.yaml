@@ -1,0 +1,33 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0 }
+problem: { statement: Members cannot tell how long they may keep a book. }
+stakeholders:
+  desk-manager: { description: Runs the lending desk. }
+stakeholdersComplete: { by: desk-manager, date: "2026-12-08" }
+requirements:
+  LEND-1:
+    statement: The desk shall record each loan with the member, the book, the date of the loan, the due date and the clerk who lends the book to the member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - The desk records a loan with twenty-five words in this sentence so that the count of the sentence is at the limit of the rule.
+      - The loan is read by the desk, and the due date is checked on the fly.
+      - The loan record is kept. Do not write "is read by" or "on the fly" in a rule.
+    verification: test
+    why: The desk needs one record of each loan.
+environments:
+  production: { description: The live desk. }
+release:
+  steps:
+    - name: copy
+      action: Copy the new build of the desk service to the host and start it again so that the members see it.
+      check: The service answers.
+    - name: tell
+      action: Tell the members at the desk about the new loan rules.
+      check: The members ask no question about the rules, and the clerk who tells them is sure of each answer that the clerk gives.
+rollback:
+  steps:
+    - name: start
+      action: Start the earlier build of the desk service on the host again so that the members see the old rules.
+      check: The service answers.

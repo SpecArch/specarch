@@ -15,4 +15,5 @@ pages:
         not-signed-in: { message: "Your session has ended. Sign in again, then try once more." }
         member-not-found: { message: "Your account holds no library card, so there is no member record to show." }
     satisfies: [LIB-6]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/pages/profile.yaml#/pages/profile/why]
     why: Every person who holds a card sees their own record and what they owe; the page needs no permission granted by role, so a role added later has it too, and staff, who hold no card, are told so.

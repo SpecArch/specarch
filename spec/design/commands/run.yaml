@@ -2,6 +2,7 @@
 commands:
   run:
     summary: Run a test package against its environment and write the results as JUnit XML
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 51 words, more than 25 for a description; sentence 7 has 51 words, more than 25 for a description; sentence 12 has 39 words, more than 25 for a description; sentence 14 has 27 words, more than 25 for a description; sentence 15 has 58 words, more than 25 for a description; sentence 17 has 53 words, more than 25 for a description; sentence 18 has 49 words, more than 25 for a description; sentence 19 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/run.yaml#/commands/run/description]
     description: |
       Reads a test package, the folder `specarch generate tests --package`
       wrote or its file `specarch-test-package.yaml`, and refuses with
@@ -84,9 +85,11 @@ commands:
         description: "A YAML file of the headers that sign each role in, such as librarian: { Authorization: Bearer <token> }; kept out of the package and the results."
         schema: { type: string, minLength: 1 }
       setup:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/run.yaml#/commands/run/options/setup/description]
         description: A program that puts a case's records in place, run before each case that needs records with the case's name as its argument and the records as JSON on its standard input.
         schema: { type: string, minLength: 1 }
       dry-run:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/run.yaml#/commands/run/options/dry-run/description]
         description: Make no request, run no setup program and write nothing; print what the run would do with each case, would request <method> <address> or would skip and why, and the results file it would write.
         schema: { type: boolean, default: false }
     reads:
@@ -104,6 +107,7 @@ commands:
       "1": "Read the failed and errored lines, and each case's output in the results file: settle each failure with the people who own the system or its specification, and record the run with specarch log test-run."
       "2": "Read the usage message or the reason on standard error, correct the command line, the server or the path it names, and run it again."
     satisfies: [SA-128]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 1 is in the passive voice ("is run by"); put who acts first; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/run.yaml#/commands/run/why]
     why: |
       The tests a specification derives are only worth what a run of them
       in the customer's environment shows, and that environment is run by

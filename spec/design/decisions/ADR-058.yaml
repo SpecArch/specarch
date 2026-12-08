@@ -4,6 +4,7 @@ decisions:
     title: A page's elements are maps keyed by the field they are about beside its fields, a picker goes through a many-to-one relation, and a page is its own mode
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-058.yaml#/decisions/ADR-058/context]
     context: |
       Back-office screens need a field picked from another entity's
       records, row actions offered only in some states, a confirmation
@@ -12,6 +13,7 @@ decisions:
       A page lists its fields as names, which every check, the techspec
       and the UI generator read as names. The word lookup already names
       how an encrypted field is found by a hash of it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-058.yaml#/decisions/ADR-058/decision]
     decision: |
       A form names its pickers under pickers, keyed by the field: the
       list operation it reads (source), the fields of the record it shows
@@ -27,6 +29,7 @@ decisions:
       There is no mode keyword: a form without source creates, a form with
       one edits, and a view shows, so a field hidden in one mode is a field
       that page does not list, and one read-only in it is readOnly there.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-058.yaml#/decisions/ADR-058/consequences]
     consequences: |
       fields, columns and sections stay lists of names, and every reader
       of them is unchanged. Each element has its rule (picker, action,
@@ -35,6 +38,7 @@ decisions:
       reason, a check broken in each way it can be, and a field entered
       twice differently. The UI generators read the same keys for every
       stack.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 1 is in the passive voice ("are keyed by"); put who acts first; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-058.yaml#/decisions/ADR-058/why]
     why: |
       Maps keyed by the field, as a page's failed states are keyed by
       problem type, add what a field needs without a second way to list

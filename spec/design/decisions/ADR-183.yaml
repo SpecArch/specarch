@@ -4,6 +4,7 @@ decisions:
     title: A page of kind custom names a screen the project builds by hand, and the UI generators write its route, its guard and its entry and leave the screen to a file of the project's that the generated route imports
     status: accepted
     date: "2026-10-24"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; sentence 2 is in the passive voice ("is built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/context]
     context: |
       A page was a list, a form, a view, a task or a content page, each
       drawn by the generators. An editor (a document, a spreadsheet, a
@@ -12,6 +13,7 @@ decisions:
       design, no permission, no menu entry, no place in a flow and no
       derived guard test, and the generators warned that an unknown kind
       was left out.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 144 words, more than 25 for a description; sentence 11 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/decision]
     decision: |
       - kind custom, with route, title and permission as every page, an
         optional entity, the records the screen works on, and an
@@ -56,6 +58,7 @@ decisions:
       - The technical specification lists a custom page as the
         project's own screen, with its description; the manual says what
         it is for and where its actions lead.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 4 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/why]
     why: |
       A kind of its own, so that the screen is named in the design and
       every rule that reads pages (the menu, the guard, flows, derived
@@ -76,6 +79,7 @@ decisions:
       Interfaces beyond HTTP, messaging and the command line, such as a
       WebSocket the editor speaks, are a separate question and not part
       of this kind.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/consequences]
     consequences: |
       An editor or a live view is in the specification with its route,
       guard, menu entry, flows and derived tests, and the generated

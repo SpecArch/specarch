@@ -5,6 +5,7 @@ decisions:
     title: Is the trace shown only in an environment with trace true, the last environment showing it a warning, or in every build except that of the last environment, with no key?
     status: accepted
     date: "2026-10-31"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-222.yaml#/decisions/ADR-222/context]
     context: |-
       Q-2 asked: Is the trace shown only in an environment with trace true,
       the last environment showing it a warning, or in every build except that
@@ -15,6 +16,7 @@ decisions:
       environment, with no key. It blocked #/decisions/ADR-083. The second
       option takes the trace away from a project whose last environment is not
       its production, or that tests in it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-222.yaml#/decisions/ADR-222/decision]
     decision: |-
       The trace is shown only in an environment whose entry says trace true,
       such as a user acceptance test environment: its builds carry the pointer

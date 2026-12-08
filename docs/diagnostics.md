@@ -51,6 +51,13 @@ a warning leaves it valid, and a question is an open question of any
 priority (must, should or could). The priority is in the message, as the
 questions document writes it: `(must, decision)`.
 
+A rule of style is a warning and never an error, so a specification that
+breaks it still compiles. The writing standard (`writing_standard`,
+ADR-256) is one: it gives one warning per text that breaks a measurable
+rule of Simplified Technical English, at the text's line, and
+`info.writingStandard: none` turns it off. "The writing standard" in
+`docs/conventions.md` lists what it finds and what a person judges.
+
 ### 2.2 Place: file, line, column, pointer
 
 - The file is the fragment the author edits, named relative to the folder

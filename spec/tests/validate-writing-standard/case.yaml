@@ -1,0 +1,7 @@
+arguments: [validate, .]
+exitStatus: 0
+standardOutput: |
+  specarch.yaml:9:16: warning: /requirements/LEND-1/statement: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/LEND-1/statement]
+  specarch.yaml:15:9: warning: /requirements/LEND-1/acceptance/1: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is read by"); put who acts first; sentence 1 has the idiom "on the fly"; say it in plain words; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/LEND-1/acceptance/1]
+  specarch.yaml:24:15: warning: /release/steps/0/action: writing_standard: the text breaks the writing standard ste: sentence 1 has 21 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/release/steps/0/action]
+  specarch.yaml:28:14: warning: /release/steps/1/check: writing_standard: the text breaks the writing standard ste: sentence 1 has 23 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/release/steps/1/check]

@@ -8,4 +8,5 @@ when: it runs again the same night
 then: the loan stays overdue, and no second LoanOverdue is published for it
 verifies: [LIB-4]
 origin: inferred
+# specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/mark-overdue-runs-twice/test.yaml#/tests/mark-overdue-runs-twice/why]
 why: Drafted by specarch derive, since a job that runs twice is a case nobody tries by hand, then completed by hand; a member must not be told twice.

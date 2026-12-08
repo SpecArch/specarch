@@ -1,0 +1,259 @@
+package validate
+
+import (
+	"fmt"
+	"regexp"
+	"strings"
+	"unicode"
+
+	"go.yaml.in/yaml/v3"
+
+	"github.com/SpecArch/specarch/internal/source"
+)
+
+// The writing standard (ADR-256): the text of a specification follows
+// Simplified Technical English, in the style of ASD-STE100, unless
+// info.writingStandard is none. The check finds only what a rule can
+// measure: a sentence over the word limit, a passive that names its agent
+// with "by", and an idiom from a short closed list. The rest of the
+// standard (one idea in each sentence, one word for one thing, the articles
+// written) is a reader's judgement. Every finding is a warning, so a text
+// that breaks the standard is read whole and the specification compiles.
+
+// WritingStandardSTE and WritingStandardNone are the values of
+// info.writingStandard; left out, the standard is ste.
+const (
+	WritingStandardSTE  = "ste"
+	WritingStandardNone = "none"
+)
+
+// The word limits of one sentence: an instruction tells someone to do
+// something, a description says what is.
+const (
+	instructionWordLimit = 20
+	descriptionWordLimit = 25
+)
+
+// writingKeys are the keys whose text the check reads, with the kind of
+// text each holds: an instruction (a step's action and check) or a
+// description. A key not listed is not read: a name, a title, a message a
+// user sees, a formula and an example's value are not prose of the
+// specification.
+var writingKeys = map[string]string{
+	"description":  "description",
+	"summary":      "description",
+	"statement":    "description",
+	"definition":   "description",
+	"acceptance":   "description",
+	"context":      "description",
+	"decision":     "description",
+	"consequences": "description",
+	"why":          "description",
+	"action":       "instruction",
+	"check":        "instruction",
+}
+
+// passiveWithAgent is a form of "be", at most one adverb ending in -ly, a
+// past participle (a word ending in -ed or a common irregular one) and
+// "by": the passive a rule finds without guessing, because it names the
+// agent that the active sentence puts first. A passive without "by" ("is
+// kept") is often the plainest way to state a rule, and is left to the
+// reader.
+var passiveWithAgent = regexp.MustCompile(`(?i)(?:^|[^A-Za-z0-9_])((?:is|are|was|were|be|been|being) (?:[A-Za-z]+ly )?(?:[A-Za-z]+ed|built|chosen|done|drawn|found|given|held|kept|known|left|made|meant|put|read|run|seen|sent|set|shown|taken|told|written) by)(?:$|[^A-Za-z0-9_])`)
+
+// writingIdioms is SpecArch's own short closed list of idioms and figures
+// of speech that a reader in a second language may not know.
+var writingIdioms = []string{
+	"a piece of cake",
+	"at the end of the day",
+	"back to square one",
+	"ballpark figure",
+	"bells and whistles",
+	"bite the bullet",
+	"by and large",
+	"cut corners",
+	"drop the ball",
+	"game changer",
+	"heavy lifting",
+	"hit the ground running",
+	"in a nutshell",
+	"jump through hoops",
+	"keep an eye on",
+	"low-hanging fruit",
+	"move the needle",
+	"moving target",
+	"on the back burner",
+	"on the fly",
+	"on the same page",
+	"out of the box",
+	"rule of thumb",
+	"silver bullet",
+	"the bottom line",
+	"think outside the box",
+	"touch base",
+	"under the hood",
+	"up in the air",
+}
+
+var idiomPattern = regexp.MustCompile(`(?i)(?:^|[^A-Za-z0-9_])(` + strings.Join(writingIdioms, "|") + `)(?:$|[^A-Za-z0-9_])`)
+
+// quotedText is a span in double quotes, straight or curly: a phrase the
+// text mentions, such as an example of what not to write, and not one it
+// uses. The passive and idiom rules do not read it; its words still count.
+var quotedText = regexp.MustCompile(`"[^"]*"|\x{201C}[^\x{201D}]*\x{201D}`)
+
+// abbreviations end in a full stop that ends no sentence.
+var abbreviations = map[string]bool{"e.g.": true, "i.e.": true, "etc.": true, "cf.": true, "vs.": true}
+
+// writingStandard is the standard the text of the file follows: its
+// info.writingStandard, and ste when the file gives none.
+func (c *checker) writingStandard() string {
+	if v := source.Str(source.Child(source.Child(c.root, "info"), "writingStandard")); v != "" {
+		return v
+	}
+	return WritingStandardSTE
+}
+
+// checkWritingStandard warns of each text that breaks a measurable rule of
+// the writing standard, once per text, naming every rule it breaks.
+func (c *checker) checkWritingStandard() {
+	if c.writingStandard() != WritingStandardSTE {
+		return
+	}
+	walk(c.root, nil, func(n *yaml.Node, path []string) {
+		for _, p := range source.Pairs(n) {
+			kind, ok := writingKeys[p.Key.Value]
+			if !ok {
+				continue
+			}
+			v := source.Deref(p.Value)
+			at := append(append([]string{}, path...), p.Key.Value)
+			switch {
+			case source.IsScalar(v):
+				c.checkWriting(v, at, kind)
+			case v != nil && v.Kind == yaml.SequenceNode:
+				for i, item := range source.Items(v) {
+					if source.IsScalar(item) {
+						c.checkWriting(item, append(append([]string{}, at...), fmt.Sprint(i)), kind)
+					}
+				}
+			}
+		}
+	})
+}
+
+func (c *checker) checkWriting(n *yaml.Node, path []string, kind string) {
+	if findings := WritingFindings(n.Value, kind); len(findings) > 0 {
+		c.warn(n, source.Pointer(path...), RuleWritingStandard,
+			"the text breaks the writing standard ste: %s; write short active sentences, one idea each, or set info.writingStandard to none",
+			strings.Join(findings, "; "))
+	}
+}
+
+// WritingFindings lists what a text of the given kind, instruction or
+// description, breaks of the measurable rules, sentence by sentence.
+func WritingFindings(text, kind string) []string {
+	limit, name := descriptionWordLimit, "a description"
+	if kind == "instruction" {
+		limit, name = instructionWordLimit, "an instruction"
+	}
+	var out []string
+	for i, s := range Sentences(text) {
+		if w := wordCount(s); w > limit {
+			out = append(out, fmt.Sprintf("sentence %d has %d words, more than %d for %s", i+1, w, limit, name))
+		}
+		used := quotedText.ReplaceAllString(s, `""`)
+		if m := passiveWithAgent.FindStringSubmatch(used); m != nil {
+			out = append(out, fmt.Sprintf("sentence %d is in the passive voice (%q); put who acts first", i+1, strings.ToLower(m[1])))
+		}
+		for _, m := range idiomPattern.FindAllStringSubmatch(used, -1) {
+			out = append(out, fmt.Sprintf("sentence %d has the idiom %q; say it in plain words", i+1, strings.ToLower(m[1])))
+		}
+	}
+	return out
+}
+
+// wordCount counts the words of a sentence: the parts between spaces that
+// hold a letter or a digit, so a dash standing alone is no word.
+func wordCount(s string) int {
+	n := 0
+	for _, w := range strings.Fields(s) {
+		if strings.IndexFunc(w, func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }) >= 0 {
+			n++
+		}
+	}
+	return n
+}
+
+var (
+	headingLine = regexp.MustCompile(`^#{1,6} `)
+	listMarker  = regexp.MustCompile(`^(?:[-*+]|[0-9]+[.)]) `)
+	codeSpan    = regexp.MustCompile("`[^`]*`")
+)
+
+// Sentences splits a text into the sentences the check counts. Fenced code
+// and table rows are left out. A heading is a sentence, and a list item
+// starts one. A code span is one word. A sentence ends at a word whose
+// last mark before closing brackets and quotes is a full stop, a question
+// mark or an exclamation mark, except an abbreviation such as "e.g.".
+// Words are separated by spaces, tabs and line breaks.
+func Sentences(text string) []string {
+	var blocks []string
+	var cur []string
+	flush := func() {
+		if len(cur) > 0 {
+			blocks = append(blocks, strings.Join(cur, " "))
+			cur = nil
+		}
+	}
+	fenced := false
+	for _, line := range strings.Split(text, "\n") {
+		t := strings.TrimSpace(line)
+		switch {
+		case strings.HasPrefix(t, "```") || strings.HasPrefix(t, "~~~"):
+			fenced = !fenced
+			flush()
+		case fenced:
+		case t == "" || strings.HasPrefix(t, "|"):
+			flush()
+		case headingLine.MatchString(t):
+			flush()
+			cur = append(cur, strings.TrimLeft(t, "#"))
+			flush()
+		case listMarker.MatchString(t):
+			flush()
+			cur = append(cur, t[len(listMarker.FindString(t)):])
+		default:
+			cur = append(cur, t)
+		}
+	}
+	flush()
+	var out []string
+	for _, b := range blocks {
+		words := strings.Fields(codeSpan.ReplaceAllString(b, "code"))
+		start := 0
+		for i, w := range words {
+			if endsSentence(w) {
+				out = append(out, strings.Join(words[start:i+1], " "))
+				start = i + 1
+			}
+		}
+		if start < len(words) {
+			out = append(out, strings.Join(words[start:], " "))
+		}
+	}
+	return out
+}
+
+// endsSentence tells whether a word ends its sentence.
+func endsSentence(w string) bool {
+	if abbreviations[strings.ToLower(strings.TrimLeft(w, `("'[`))] {
+		return false
+	}
+	core := strings.TrimRight(w, `)"'*_]`)
+	if core == "" {
+		return false
+	}
+	last := core[len(core)-1]
+	return last == '.' || last == '?' || last == '!'
+}

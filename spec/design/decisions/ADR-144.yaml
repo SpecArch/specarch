@@ -4,6 +4,7 @@ decisions:
     title: An operation's handler is followed into the code and recorded under its mapping as steps with their source, drawn as a flowchart, checked against the code and against the operation
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-144.yaml#/decisions/ADR-144/context]
     context: |
       The readers wrote what an endpoint declares and the refusals its
       handler answers, and nothing of what the handler does between the
@@ -17,6 +18,7 @@ decisions:
       and diff, with the code checked against the operation as it is
       read, and for every node to carry a stable id and its lines, so
       that an editor can open a node's code from the chart.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 74 words, more than 25 for a description; sentence 4 has 105 words, more than 25 for a description; sentence 5 has 62 words, more than 25 for a description; sentence 7 has 59 words, more than 25 for a description; sentence 8 has 80 words, more than 25 for a description; sentence 10 has 53 words, more than 25 for a description; sentence 11 has 70 words, more than 25 for a description; sentence 12 has 56 words, more than 25 for a description; sentence 12 is in the passive voice ("is known by"); put who acts first; sentence 13 has 35 words, more than 25 for a description; sentence 14 has 34 words, more than 25 for a description; sentence 15 has 45 words, more than 25 for a description; sentence 16 has 36 words, more than 25 for a description; sentence 17 has 65 words, more than 25 for a description; sentence 18 has 68 words, more than 25 for a description; sentence 19 has 30 words, more than 25 for a description; sentence 20 has 85 words, more than 25 for a description; sentence 21 has 50 words, more than 25 for a description; sentence 22 has 198 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-144.yaml#/decisions/ADR-144/decision]
     decision: |
       The record is implementation, not design: what a handler does on
       one stack is one implementation's, as the function it is. It goes
@@ -142,6 +144,7 @@ decisions:
       operation that reaches it. The problems file and the SARIF log
       carry the certainty; the questions document and the technical
       specification show it in the question's label.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 66 words, more than 25 for a description; sentence 7 has 60 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 9 has 37 words, more than 25 for a description; sentence 10 has 38 words, more than 25 for a description; sentence 11 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-144.yaml#/decisions/ADR-144/why]
     why: |
       The owner's request, 2026-10-19, with the note from the editor's
       diagram design that every node needs a stable id and its lines.
@@ -188,6 +191,7 @@ decisions:
       code is read, and a change to the code shows as a short diff of
       steps at the next extraction and as one warning in validate until
       the record is renewed.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-144.yaml#/decisions/ADR-144/consequences]
     consequences: |
       The implementation schema gains handler, function and step under a
       mapping, and the design schema certainty under a question; the

@@ -4,6 +4,7 @@ decisions:
     title: generate --check compares a page's schema built by hand as a value in the object-literal subset, and a file built by hand without the generated header
     status: accepted
     date: "2026-10-11"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-093.yaml#/decisions/ADR-093/context]
     context: |
       generate --check compares every file byte for byte. A project that
       brings screens built by hand wants to know, page by page, whether
@@ -12,6 +13,7 @@ decisions:
       docs/ui-nextjs-carbon.md). A file built by hand never carries the
       header, draft notice or problem marks every generated file starts
       with, so a byte comparison can never find it equal.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; sentence 3 is in the passive voice ("are compared by"); put who acts first; sentence 6 has 54 words, more than 25 for a description; sentence 6 is in the passive voice ("is built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-093.yaml#/decisions/ADR-093/decision]
     decision: |
       A plug-in marks, in its answer, each file that is one object
       literal of data with comparison: object-literal; the Next.js
@@ -33,6 +35,7 @@ decisions:
       prints a line and is not counted as differing. A generated file is
       compared byte for byte as before, and its value difference is
       printed below the line that says it differs.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-093.yaml#/decisions/ADR-093/consequences]
     consequences: |
       A project points --out at its folder of hand-built pages and reads,
       file by file, which match and which values differ; a page it has
@@ -41,6 +44,7 @@ decisions:
       byte-identical by rule. A plug-in that marks no file keeps the byte
       comparison everywhere, so the plain JavaScript generator and every
       other target are unchanged.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-093.yaml#/decisions/ADR-093/why]
     why: |
       JSON5 is the subset because it is the part of ECMAScript object
       literals that is plain data, with a specification of its own, so a

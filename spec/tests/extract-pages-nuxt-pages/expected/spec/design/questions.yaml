@@ -14,6 +14,7 @@ questions:
     priority: must
     blocks: ['#/pages/help/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (must, decision) For the page at /loans, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
@@ -30,6 +31,7 @@ questions:
     priority: must
     blocks: ['#/pages/loans/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (must, decision) For the page at /loans/{loanId}, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
   Q-5:
@@ -46,6 +48,7 @@ questions:
     priority: must
     blocks: ['#/pages/loans-by-loan-id/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (must, decision) For the page at /profile, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
@@ -62,6 +65,7 @@ questions:
     priority: must
     blocks: ['#/pages/profile/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (must, decision) For the page at /, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
   Q-9:
@@ -78,6 +82,7 @@ questions:
     priority: must
     blocks: ['#/pages/root/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
   # specarch-problem: question: open_question: (must, decision) middleware/auth.global.ts is global route middleware, which runs before every page is shown and may check who is signed in or send them elsewhere. What does it check on each page? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
   Q-11:
@@ -86,6 +91,7 @@ questions:
     priority: must
     blocks: ['#/pages/help/permission', '#/pages/loans/permission', '#/pages/loans-by-loan-id/permission', '#/pages/profile/permission', '#/pages/root/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: Its place says the router runs it, and not which routes it acts on or what it checks; a check that runs before every route is how a permission is usually given, so it is asked, never assumed, until the JavaScript reader reads it.
     cites:
       - {source: code, clause: middleware/auth.global.ts, says: Its place says the router runs it before the routes it covers.}
@@ -96,7 +102,7 @@ questions:
     priority: could
     blocks: [pages]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: pages/README.md, says: 'Not held: a file the router serves only when its configuration adds the extension .md, which the files do not say; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: pages/docs/[...slug].vue: the segment [...slug] is a catch-all segment, and a page's route holds one whole parameter per segment; left out. Does the specification need it, written another way or described by hand? It blocks pages. Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -106,7 +112,7 @@ questions:
     priority: could
     blocks: [pages]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'pages/docs/[...slug].vue', says: 'Not held: the segment [...slug] is a catch-all segment, and a page''s route holds one whole parameter per segment; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: pages/loans.vue: it wraps the pages of the folder loans, a nested route whose index page is the page at its route; the meta-model has no page that holds others; left out. Does the specification need it, written another way or described by hand? It blocks pages. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -116,7 +122,7 @@ questions:
     priority: could
     blocks: [pages]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: pages/loans.vue, says: 'Not held: it wraps the pages of the folder loans, a nested route whose index page is the page at its route; the meta-model has no page that holds others; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: pages/search/[[term]].vue: the segment [[term]] is an optional parameter, which serves the route with and without it, and a page's route holds each parameter it has; left out. Does the specification need it, written another way or described by hand? It blocks pages. Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -126,7 +132,7 @@ questions:
     priority: could
     blocks: [pages]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'pages/search/[[term]].vue', says: 'Not held: the segment [[term]] is an optional parameter, which serves the route with and without it, and a page''s route holds each parameter it has; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: pages/help.vue: pages/help.tsx already serves the page at /help, and a route has one page; left out. Does the specification need it, written another way or described by hand? It blocks pages. Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -136,6 +142,6 @@ questions:
     priority: could
     blocks: [pages]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: pages/help.vue, says: 'Not held: pages/help.tsx already serves the page at /help, and a route has one page; left out.'}

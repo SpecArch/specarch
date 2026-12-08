@@ -4,6 +4,7 @@ decisions:
     title: extract go asks for the callers of a route a client check or a signature check guards, each named under the implementation file's http binding, and lists the claims where golang-jwt mints a token; it writes no callers, client or token of its own
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 34 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/context]
     context: |
       Step 5 of docs/meta-model-0.3.md, the readers. Steps 3 and 4 give
       a route's callers, the clients with their proof and the tokens
@@ -15,6 +16,7 @@ decisions:
       mints a token are each written the project's own way: syntax finds
       the call and not the client names, the algorithm, the parts signed
       or the token's lifetime and checks.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/decision]
     decision: |
       The implementation file's http binding names the project's gates
       that read no permission, beside permissionChecks: clientChecks, a
@@ -35,6 +37,7 @@ decisions:
       keys of the MapClaims literal it is given, or the one the same
       function assigns to the name it is given; claims of any other shape
       are named as not read.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/consequences]
     consequences: |
       An implementation file without the two keys reads as before. A
       route a gate guards keeps the permission its permission check
@@ -46,6 +49,7 @@ decisions:
       stay as they are. The checks of the application, the immediate
       caller and the audience, the event writers, and an argument on
       clientChecks that names the clients, are ADR-159's.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/why]
     why: |
       A question rather than callers written from the code, because the
       compiler principle never guesses: a client list the code does not

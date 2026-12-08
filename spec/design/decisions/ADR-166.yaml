@@ -4,6 +4,7 @@ decisions:
     title: A job that keeps an item apart says, under deadLetter, the role that handles a kept item, where it is kept and the steps to look at it, try it again or discard it, and the operations guide writes them under the job
     status: accepted
     date: "2026-10-20"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-166.yaml#/decisions/ADR-166/context]
     context: |
       ADR-026 gave a job retries with a limit and what follows the last
       try, deadLetter or discard, and ADR-160 wrote the jobs into the
@@ -11,6 +12,7 @@ decisions:
       item is kept apart for a person: the design had no word for which
       person, where the item is, or what they do with it. An operator
       who finds a kept item on the daily checklist had nothing to follow.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-166.yaml#/decisions/ADR-166/decision]
     decision: |
       A job gains deadLetter, what becomes of an item it keeps apart: role,
       the role whose people handle a kept item; description, where a kept
@@ -31,6 +33,7 @@ decisions:
       deadLetter. The daily checklist row of a job with a deadLetter
       sends the reader to that part; a job without one keeps the plain
       row.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-166.yaml#/decisions/ADR-166/consequences]
     consequences: |
       An existing specification reads as before: deadLetter is optional,
       and a job that keeps an item apart without it gets a sentence, not
@@ -40,6 +43,7 @@ decisions:
       item in, such as a queue or a table, which belongs in an
       implementation file's deployment as a monitor's tool does, and a
       test case derived from the steps.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-166.yaml#/decisions/ADR-166/why]
     why: |
       deadLetter on the job rather than inside retries, because retries
       says how often and what follows, and the handling is a person's

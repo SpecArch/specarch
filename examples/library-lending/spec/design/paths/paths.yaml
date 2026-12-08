@@ -43,6 +43,7 @@ paths:
               required: [email, password]
       responses:
         "200": { description: Signed in; the session starts. }
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions/post/responses/201/description]
         "201": { description: "The password is right, and the account confirms each sign-in with a second factor: a sign-in challenge is opened for five minutes and kept with the browser, and the session starts once confirmSecondFactor accepts its code." }
         "401": { description: The email address or the password is wrong., problem: sign-in-refused }
         "400": { description: A field or parameter is missing or not of its form., problem: request-invalid }
@@ -51,6 +52,7 @@ paths:
     get:
       operationId: getSession
       summary: Who is signed in, and what they may do
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions~1current/get/description]
       description: |
         Answers whether the caller's session is open and the permissions
         its roles grant, so the screens show only the menu entries and
@@ -106,6 +108,7 @@ paths:
     post:
       operationId: confirmSecondFactor
       summary: Confirm a sign-in with the code of a second factor
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions~1second-factor/post/description]
       description: |
         Confirms the sign-in challenge signIn opened, with the six-digit
         code of the authenticator app the account set up. The session
@@ -226,6 +229,7 @@ paths:
     post:
       operationId: lendCopies
       summary: Lend several copies to a member at once
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1members~1{memberId}~1loans/post/description]
       description: |
         Lends every copy asked for, or none: refused when the loans would take
         the member past the open loans their tier allows, the member has
@@ -324,6 +328,7 @@ paths:
     post:
       operationId: createLoan
       summary: Lend a copy to a member
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1loans/post/description]
       description: |
         Refused when the member already holds the maximum open loans for their
         tier, has outstanding fees, or the book has no copy available, or when

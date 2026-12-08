@@ -4,6 +4,7 @@ decisions:
     title: Who said what and when is kept as records beside the specification, a communication, a session, a test session and a deploy each with an instant and its offset and evidence hashed with SHA-256; a citation names a communication record; specarch log writes one from options alone and asks for what is missing; the validator warns of a role nobody heard; and two documents, the communication history and the timeline, are written from the records
     status: proposed
     date: "2026-11-03"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/context]
     context: |
       A system analyst talks with the people the system is for by
       meeting, chat, email and call, and types into an agent's chat, in
@@ -21,6 +22,7 @@ decisions:
       approvals and ideas (ADR-196), each checked by the validator against
       the specification. A date on each of them is a calendar day; a
       conversation has a time, read on a clock in a place (ADR-193).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 100 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 119 words, more than 25 for a description; sentence 9 has 65 words, more than 25 for a description; sentence 10 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/decision]
     decision: |
       Four record kinds join the records beside the specification. A
       communication, records/communications/COM-<n>.yaml, is one thing
@@ -70,6 +72,7 @@ decisions:
       time order, a date-only event at the start of its day in the
       specification's timeZone, UTC when none, then by stakeholder, by
       element and by release. Neither is a draft.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/consequences]
     consequences: |
       What a stakeholder said is a record the validator checks, a
       decision cites and a document shows, with the time it was said and
@@ -85,6 +88,7 @@ decisions:
       a communication record. The example and this specification carry
       no real person: a person label is a role's own words for who, kept
       out of the documents for everyone.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 2 has 67 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 5 has 90 words, more than 25 for a description; sentence 6 has 69 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/why]
     why: |
       A citation names the record with a key of its own, record, rather
       than an interview source pointing at it, because a source is

@@ -4,4 +4,5 @@ caller:
   properties:
     memberId: { type: [string, "null"], format: uuid, description: The member signed in; null for staff and for the scheduler. }
   satisfies: [LIB-6]
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/caller.yaml#/caller/why]
   why: A role's rows rule names the caller's properties, and the session fills them at sign-in; how the service carries them from the request to the query is the implementation file's.

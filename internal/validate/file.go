@@ -96,6 +96,7 @@ func checkSpecAll(s *spec.Spec, given ...Given) []Diagnostic {
 		if c.rootIsSpec() {
 			c.checkSchema(KindDesign, s.Value)
 			c.checkChangeLog()
+			c.checkWritingStandard()
 			c.checkBoundaryDesign()
 			d = newDesign(c.root)
 			d.spec = s

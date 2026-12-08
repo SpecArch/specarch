@@ -4,6 +4,7 @@ decisions:
     title: Every tree a command writes passes validate; merge keeps a type where the trees give a field different types and blocks the permissions a role's disputed grants leave ungranted, and derive names a draft from its subject made a valid name
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 69 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/context]
     context: |
       ADR-045 leaves out a key the trees give different values and asks
       a must question that blocks the key. The validator covers a
@@ -23,6 +24,7 @@ decisions:
       underscore, so a requirement `AB-1.2` gave the folder
       `tests/ab-1.2-acceptance-1`, which validate refuses as a test name
       that is not kebab-case.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 62 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 44 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 7 has 57 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 10 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/decision]
     decision: |
       A field's `type` the trees give differently is kept with one value
       rather than left out, under the same must question. Where the
@@ -59,6 +61,7 @@ decisions:
       at the nearest element rather than written as an entry validate
       refuses. The conformance suite validates the tree of every case of
       those commands that exits 0.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 74 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 4 is in the passive voice ("is covered by"); put who acts first; sentence 5 has 69 words, more than 25 for a description; sentence 7 has 67 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 8 is in the passive voice ("were found by"); put who acts first; sentence 9 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/why]
     why: |
       A type kept rather than left out, because a field without one is
       not a field to the schema, the generators or a reader of the
@@ -103,6 +106,7 @@ decisions:
       owner reading the techspec sees the column with both citations and
       the question, and the change asked for is one line in the
       migration of the service that is wrong.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 4 is in the passive voice ("is blocked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/consequences]
     consequences: |
       A merged specification whose trees disagree on a field's type
       validates on its own, and gaps and the documents read it with the

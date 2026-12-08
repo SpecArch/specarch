@@ -4,6 +4,7 @@ decisions:
     title: A guard's writes says what a change writes when no keyword of its entry does, set with given or a literal for each field, or delete, and specarch-gen-scripts writes the guarded script from it
     status: accepted
     date: "2026-10-21"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 48 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-168.yaml#/decisions/ADR-168/context]
     context: |
       Target 8 of the roadmap. ADR-158 derives what a guarded change
       writes by keyword only: a transition its entry triggers, a PUT of the
@@ -15,6 +16,7 @@ decisions:
       corrections an operator runs on a live system are mostly of that
       kind: clear a field on the records that hold some state, put a value
       back on one record, delete the records left over by a job.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 89 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 8 is in the passive voice ("is moved by"); put who acts first; sentence 11 has 50 words, more than 25 for a description; sentence 12 has 27 words, more than 25 for a description; sentence 13 has 27 words, more than 25 for a description; sentence 14 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-168.yaml#/decisions/ADR-168/decision]
     decision: |
       A guard takes writes, one of:
       - set: the fields the change sets, each with its value, one
@@ -58,6 +60,7 @@ decisions:
       keyed change whose recordsChanged is not 1, and an entity whose key
       is not one field; writes setting a field stored encrypted is a
       warning too, since a script cannot encrypt the value it writes.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 4 has 61 words, more than 25 for a description; sentence 5 has 56 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 53 words, more than 25 for a description; sentence 7 is in the passive voice ("is refused by"); put who acts first; sentence 8 has 58 words, more than 25 for a description; sentence 10 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-168.yaml#/decisions/ADR-168/why]
     why: |
       One way to say one thing: a PUT by its key and a DELETE by its key
       already say what they write, so writes on them would be a second way
@@ -96,6 +99,7 @@ decisions:
       or to find already made, so it stays the project's own script; the
       warning at its guard says that a POST that changes records already
       there says what it writes with writes.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; sentence 2 has 66 words, more than 25 for a description; sentence 2 is in the passive voice ("were run by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-168.yaml#/decisions/ADR-168/consequences]
     consequences: |
       The conformance cases generate-scripts and generate-scripts-mariadb
       carry a keyed set of a given value and a literal (amendLoan), a set

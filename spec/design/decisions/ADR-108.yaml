@@ -4,6 +4,7 @@ decisions:
     title: Inside a trust domain the application is checked at every hop in a Transaction Token's tctx, a call crossing a domain follows identity chaining, and the confused-deputy cases take their Txn-Token forms
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/context]
     context: |
       docs/caller-context.md, the owner's decisions 3 and 6. The design
       as first proposed checked the application only where the person's
@@ -14,6 +15,7 @@ decisions:
       the application checked at every hop, with the Transaction Tokens
       draft of the OAuth working group, and the two confused-deputy
       cases derived at every operation for people once a service exists.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 5 has 62 words, more than 25 for a description; sentence 7 has 125 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/decision]
     decision: |
       Inside a trust domain a call on a person's behalf carries one
       Transaction Token (draft-ietf-oauth-transaction-tokens, cited as a
@@ -50,6 +52,7 @@ decisions:
       naming a workload that is not an edge, and txn differing from the
       one the hop received, since a hop passes the token on unmodified
       and never mints a transaction of its own.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/consequences]
     consequences: |
       Every hop checks the application and the person with one token
       and no exchange per hop, and the core's techspec says what it
@@ -59,6 +62,7 @@ decisions:
       boundary hop's outbound call as identity chaining and its inbound
       token as an access token with act. The draft's claim names are
       taken at version 11 and are revisited when it is published.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 64 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/why]
     why: |
       Every hop rather than the edge only, because the owner's rule is
       that no hop trusts another for the application, and the first

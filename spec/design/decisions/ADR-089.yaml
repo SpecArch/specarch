@@ -4,6 +4,7 @@ decisions:
     title: extract javascript reads a code-facts dump that the TypeScript compiler 6.0.3 wrote over the tracked files alone, and turns its facts into routes, bodies, schemas, screens, clients and settings in Go, reading JSDoc types only under checkJs
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 55 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-089.yaml#/decisions/ADR-089/context]
     context: |
       Step 18 of docs/extraction.md reads JavaScript and TypeScript,
       the second language read through a code-facts dump (ADR-075,
@@ -21,6 +22,7 @@ decisions:
       has no dependency. In JavaScript files the compiler takes types
       from JSDoc comments whether or not checkJs is on; only with checkJs
       does it report where the code disagrees with them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 55 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 51 words, more than 25 for a description; sentence 6 has 56 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 9 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-089.yaml#/decisions/ADR-089/decision]
     decision: |
       readers/javascript is a Node program that pins typescript 6.0.3
       exactly with package-lock.json committed; specarch pins the same
@@ -54,6 +56,7 @@ decisions:
       title, fields and navigate actions, text from the default locale's
       catalogue. A JSDoc type is read as stated only under checkJs, and
       is otherwise a should question quoting the comment.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 43 words, more than 25 for a description; sentence 8 has 26 words, more than 25 for a description; sentence 9 has 49 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; sentence 12 has 38 words, more than 25 for a description; sentence 13 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-089.yaml#/decisions/ADR-089/why]
     why: |
       Pinning 6.0.3 keeps the reader on an API that is documented and
       stable, and on a package with no dependency, so the SBOM is one
@@ -97,6 +100,7 @@ decisions:
       no browser, so a result shows early, and each guess is a question
       at its line, so a change someone asks for on seeing a screen or an
       operation is an answer to that question.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-089.yaml#/decisions/ADR-089/consequences]
     consequences: |
       An Express, Fastify or React project is read from a committed dump;
       CI needs no Node. Running the reader needs Node and installs the

@@ -4,6 +4,7 @@ decisions:
     title: A list's action that opens a page whose route takes a parameter is a row action, its parameters under with from the row
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/context]
     context: |
       A list could open a page whose route takes a parameter only from its
       onSelect, the one page a row's first column links to. Its actions of
@@ -12,6 +13,7 @@ decisions:
       page. The library lending example's fee-waiver form, at
       /loans/{loanId}/fee-waiver, was reachable by its URL only, since the
       loans list's rows already open nothing and the form needs a loan.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/decision]
     decision: |
       An action of kind navigate takes with, the route parameters of the
       page it opens, each from a field of the record it is on, as a page
@@ -29,6 +31,7 @@ decisions:
       its own route. On Next.js and Carbon the row's menu holds both kinds
       of row action in the order the page gives them, an action that
       opens a page as a link; the ui-components idiom is 1.7.0.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/consequences]
     consequences: |
       The loans list offers "Ask to waive the fee" on a returned loan's
       row and opens the fee-waiver form for that loan, on plain Carbon and
@@ -36,6 +39,7 @@ decisions:
       after a confirmation is refused by specarch-gen-ui-typescript, which
       asks none before it opens a page. A view's actions keep binding by
       field name; moving them to with is open.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/why]
     why: |
       with already says, for onSelect and then, which field of the record
       fills which route parameter, and the validator already checks it;

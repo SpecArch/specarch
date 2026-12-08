@@ -84,7 +84,7 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: rules-edition, clause: body, says: 'Not held: the lines of the body that start with >, quoted from an earlier message: they are not read; read that message itself.'}
   # specarch-problem: question: open_question: (could, decision) Not held: the signature after the line "-- ": it is not read. Does the specification need it, written another way or described by hand? It blocks requirements. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -94,7 +94,7 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: rules-edition, clause: body, says: 'Not held: the signature after the line "-- ": it is not read.'}
   # specarch-problem: question: open_question: (could, decision) Not held: lending-rules.docx: a picture at paragraph 9: a picture is not read; what it shows becomes a requirement only once a sentence says it. Does the specification need it, written another way or described by hand? It blocks requirements. Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -104,7 +104,7 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: rules-edition, clause: 'lending-rules.docx: 2.1.2', says: 'Not held: lending-rules.docx: a picture at paragraph 9: a picture is not read; what it shows becomes a requirement only once a sentence says it.'}
   # specarch-problem: question: open_question: (could, decision) Not held: lending-rules.docx: paragraph 10 holds tracked changes not yet accepted: the inserted text is read and the deleted text is not; accept or reject them in the document to settle which is meant. Does the specification need it, written another way or described by hand? It blocks requirements. Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -114,7 +114,7 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: rules-edition, clause: 'lending-rules.docx: 2.1.2', says: 'Not held: lending-rules.docx: paragraph 10 holds tracked changes not yet accepted: the inserted text is read and the deleted text is not; accept or reject them in the document to settle which is meant.'}
   # specarch-problem: question: open_question: (could, decision) Not held: the attachment desk.png, of type image/png: this build reads attachments in Markdown (.md, .markdown), PDF (.pdf), Word (.docx), PowerPoint (.pptx), Excel (.xlsx) and email messages (.eml); it is not read. Does the specification need it, written another way or described by hand? It blocks requirements. Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -124,6 +124,6 @@ questions:
     priority: could
     blocks: [requirements]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: rules-edition, clause: desk.png, says: 'Not held: the attachment desk.png, of type image/png: this build reads attachments in Markdown (.md, .markdown), PDF (.pdf), Word (.docx), PowerPoint (.pptx), Excel (.xlsx) and email messages (.eml); it is not read.'}

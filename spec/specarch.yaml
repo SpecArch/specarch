@@ -404,6 +404,7 @@ sources:
     edition: "11, 30 July 2026"
     author: IETF OAuth working group
     url: https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/sources/ietf-oauth-transaction-tokens/description]
     description: A draft on the standards track, not a standard yet; cited for the Txn-Token's claims, its header, its audience as the trust domain, and the rule that a workload never authenticates with one. The claim names are the draft's at this version and may change before it is an RFC.
   ietf-oauth-identity-chaining:
     kind: document
@@ -411,6 +412,7 @@ sources:
     edition: "17, 19 July 2026"
     author: IETF OAuth working group
     url: https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/sources/ietf-oauth-identity-chaining/description]
     description: A draft submitted for publication as a proposed standard, not a standard yet; cited for how a call keeps its identity and authorisation when it crosses a trust domain.
   ietf-wimse-workload-creds:
     kind: document
@@ -516,6 +518,7 @@ sources:
     title: Spec Kit
     author: GitHub
     url: https://github.com/github/spec-kit
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/sources/spec-kit/description]
     description: An open-source toolkit for specification-driven development (MIT licence); its init command sets up a project in one step, and its clarify command asks one question at a time, each with a few options and a recommended one, ranked by impact and uncertainty, at most five per run; and it installs its commands and skills into the folder each of many coding agents reads.
   model-context-protocol:
     kind: standard
@@ -551,4 +554,5 @@ sources:
     title: Agent Skills specification
     author: Agent Skills project
     url: https://agentskills.io/specification
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/sources/agent-skills/description]
     description: The format of an agent skill, a folder holding SKILL.md, whose YAML front matter gives the skill's name, the folder's own name in lower case with hyphens, and a description of what it does and when to use it, and whose Markdown body an agent reads when the skill applies, with references/ for files it reads only when needed.

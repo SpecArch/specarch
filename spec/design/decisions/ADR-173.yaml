@@ -4,6 +4,7 @@ decisions:
     title: extract swift, javascript and dart ask for the transaction token and via of an operation whose handler reads the Txn-Token header, in the words extract go asks it, and the Swift and Dart readers write a read of a request's headers by a name
     status: accepted
     date: "2026-10-21"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/context]
     context: |
       Roadmap 5, caller context. ADR-159 had extract go ask, at every
       operation whose handler reads the Txn-Token header, for the
@@ -16,6 +17,7 @@ decisions:
       JavaScript reader already writes a read of a request's members,
       headers among them; the Swift and Dart readers write neither
       Vapor's headers.first(name:) nor a subscript of the headers.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/decision]
     decision: |
       The Swift reader also writes a subscript of a value whose name ends
       in headers, and a call of first on such a value, as it writes a
@@ -36,6 +38,7 @@ decisions:
       the branch of its method, or outside every branch. Only the
       handler's own body is read; extract go follows the functions a
       handler calls, the other readers do not.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/consequences]
     consequences: |
       The cases extract-swift-txn-token, extract-javascript-txn-token and
       extract-dart-txn-token hold the readings: a header read in either
@@ -47,6 +50,7 @@ decisions:
       built in is named by a hash of its files (ADR-116). The dumps of
       code that reads no header are unchanged. ADR-169's consequence that
       the header read stays with extract go no longer holds.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/why]
     why: |
       One meaning per header: the Txn-Token header carries a transaction
       token whatever the language the handler is written in (the

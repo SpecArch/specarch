@@ -2,6 +2,7 @@
 commands:
   skill:
     summary: Write an agent skill for SpecArch, in the Agent Skills format, from the program's own command definitions
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/skill.yaml#/commands/skill/description]
     description: |
       Writes the folder `{out}/specarch` in the Agent Skills format
       (agentskills.io), which agents read from their skills folder:
@@ -53,6 +54,7 @@ commands:
       "1": "Run specarch skill --out with the same folder and without --check to write the current skill, then run the check again."
       "2": "Read the usage message or the reason on standard error, give --out a folder whose specarch folder is the skill's or does not exist, correct the path it names, and run it again."
     satisfies: [SA-112]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/skill.yaml#/commands/skill/why]
     why: |
       An agent learns a tool from the skills it is given before it reads a
       repository's instructions; a skill written by the program from its

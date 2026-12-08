@@ -4,6 +4,7 @@ decisions:
     title: A server says its zone and what it listens on, a deployment lists its allowed links as firewall rules, the validator checks every declared call has a link, and the documents draw the network diagram from them
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/context]
     context: |
       docs/diagrams.md, gap F. A network diagram shows zones, the ports
       each host listens on and which host may reach which, and a firewall
@@ -12,6 +13,7 @@ decisions:
       ADR-129), which a reader can follow and nothing can check, and the
       convention keeps the picture hand-drawn. The owner may decide it
       stays so; this record is the form it takes if not.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 128 words, more than 25 for a description; sentence 7 has 62 words, more than 25 for a description; sentence 8 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/decision]
     decision: |
       A server gains zone, IEC 62443-3-2's word, the kebab-case name of
       the network zone it is in, and listens, a list of what it accepts,
@@ -51,6 +53,7 @@ decisions:
       paragraphs from the links and listens when a deployment has them
       and prints the infrastructure sentences after them; a deployment
       with links may leave network and ports out.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; sentence 6 has 70 words, more than 25 for a description; sentence 7 has 75 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; sentence 12 has 42 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/why]
     why: |
       zone is IEC 62443-3-2's word with its meaning, a grouping of assets
       that share security requirements; its conduit lost because a
@@ -99,6 +102,7 @@ decisions:
       every other link. The acceptance test holds: an operator sees the
       zones and ports the day the deployment is written, and a link the
       firewall team refuses is one line to remove.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 94 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/consequences]
     consequences: |
       The implementation schema's server object gains zone and listens,
       the deployment object gains links, and designRef admits jobs, so

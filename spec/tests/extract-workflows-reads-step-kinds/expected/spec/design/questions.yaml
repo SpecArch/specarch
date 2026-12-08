@@ -15,6 +15,7 @@ questions:
     blocks: ['#/workflows/refund/trigger']
     decidedBy: system-owner
     names: askRefund
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: The file names the operation and not its method or path, so the workflow's trigger waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Which permission does step approve of workflow refund check? It cannot be the permission of the operation that starts the workflow. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
@@ -48,6 +49,7 @@ questions:
     blocks: ['#/workflows/refund/steps/4/operation']
     decidedBy: system-owner
     names: holdFunds
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Step hold of workflow refund is undone by operation releaseFunds, which the BPMN file names on its compensation task; the file does not declare it, so it waits for the tree that does. Is it that operation? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
@@ -57,6 +59,7 @@ questions:
     blocks: ['#/workflows/refund/steps/4/compensatedBy']
     decidedBy: system-owner
     names: releaseFunds
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Step pay of workflow refund calls operation payRefund, which the BPMN file names on its service task; the file does not declare it, so it waits for the tree that does. Is it that operation? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:
@@ -66,6 +69,7 @@ questions:
     blocks: ['#/workflows/refund/steps/5/operation']
     decidedBy: system-owner
     names: payRefund
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
     why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Step confirmed of workflow refund waits for message refunds/RefundPaid, which the BPMN file names and does not declare; is it the message refunds/RefundPaid declared under channels? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
   Q-9:
@@ -83,6 +87,7 @@ questions:
     blocks: ['#/workflows/refund/steps/9/operation']
     decidedBy: system-owner
     names: closeRefund
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
     why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
   # specarch-problem: question: open_question: (must, decision) Which permissions does role clerk grant? The BPMN file names it as a potential owner and says nothing of what it may do. Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
   Q-11:
@@ -116,13 +121,13 @@ questions:
     blocks: ['#/roles/manager/description']
     decidedBy: system-owner
     why: The BPMN file names the role and does not describe it.
-  # specarch-problem: question: open_question: (could, decision) Not held: workflows/refund.bpmn:166: BPMNDiagram is not in BPMN's semantic model (its namespace is http://www.omg.org/spec/BPMN/20100524/DI), such as diagram layout or a tool's extension; left out. Does the specification need it, written another way or described by hand? It blocks workflows. Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
+  # specarch-problem: question: open_question: (could, decision) Not held: workflows/refund.bpmn:167: BPMNDiagram is not in BPMN's semantic model (its namespace is http://www.omg.org/spec/BPMN/20100524/DI), such as diagram layout or a tool's extension; left out. Does the specification need it, written another way or described by hand? It blocks workflows. Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
   Q-15:
-    question: 'Not held: workflows/refund.bpmn:166: BPMNDiagram is not in BPMN''s semantic model (its namespace is http://www.omg.org/spec/BPMN/20100524/DI), such as diagram layout or a tool''s extension; left out. Does the specification need it, written another way or described by hand?'
+    question: 'Not held: workflows/refund.bpmn:167: BPMNDiagram is not in BPMN''s semantic model (its namespace is http://www.omg.org/spec/BPMN/20100524/DI), such as diagram layout or a tool''s extension; left out. Does the specification need it, written another way or described by hand?'
     kind: decision
     priority: could
     blocks: [workflows]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
-      - {source: code, clause: 'workflows/refund.bpmn:166', says: 'Not held: BPMNDiagram is not in BPMN''s semantic model (its namespace is http://www.omg.org/spec/BPMN/20100524/DI), such as diagram layout or a tool''s extension; left out.'}
+      - {source: code, clause: 'workflows/refund.bpmn:167', says: 'Not held: BPMNDiagram is not in BPMN''s semantic model (its namespace is http://www.omg.org/spec/BPMN/20100524/DI), such as diagram layout or a tool''s extension; left out.'}

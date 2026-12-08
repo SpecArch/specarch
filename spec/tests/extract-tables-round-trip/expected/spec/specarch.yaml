@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Member
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The registers in Member.csv and Member-instructions.csv, read at commit 49f3bd55f233f0a1f2536488e8f7635a26dc9274: each file is a document source cited as a spreadsheet program shows it (C17, or Register!C17 in a workbook), each register an entity whose fields are its columns, their types inferred from every value of every file unless a template or the instructions state them, and what the values do not settle a question.
   tracksOrigin: true

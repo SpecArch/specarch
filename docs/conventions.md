@@ -758,6 +758,81 @@ own and names it under `opens`; `gaps` shows that question with the
 decision that opened it and the questions the decision answered, back
 along the chain.
 
+## The writing standard
+
+The text of a specification follows Simplified Technical English by
+default, in the style of ASD-STE100 (ADR-256). People who decide on a
+specification read it, and many of them read English as a second language.
+Short, plain sentences make each decision faster to take and harder to
+read wrongly. SpecArch writes the rules here in its own words. It does not
+copy the ASD-STE100 text or its dictionary, which has its own licence.
+
+The rules:
+
+- Write up to 20 words in a sentence of an instruction, and up to 25 words
+  in a sentence of a description.
+- Put one idea in each sentence.
+- Use the active voice and the simple present tense where possible.
+- Use the imperative for an instruction: "Close the loan", not "The loan
+  should be closed".
+- Write the articles (a, an, the).
+- Use one word for one thing, and the same word each time.
+- Do not use idioms, slang or figures of speech.
+- Use a list or a table for steps, choices and comparisons.
+- Keep technical names exactly as the code and the tools write them.
+
+### What the validator finds, and what a person judges
+
+The rule `writing_standard` reads the prose of a specification: the keys
+`description`, `summary`, `statement`, `definition`, `acceptance`,
+`context`, `decision`, `consequences` and `why` hold a description, and a
+step's `action` and `check` hold an instruction. A name, a title, a message
+that a user sees, a formula and an example's value are not read.
+
+| Rule | Found by the validator | How |
+|---|---|---|
+| Sentence length | yes | It splits the text into sentences and counts the words of each. |
+| Active voice | in part | It finds a passive that names its agent with "by", such as "is read by". A passive without "by" ("the record is kept") is often the plainest way to state a rule, so a person judges it. |
+| No idioms | in part | It finds an idiom from a short closed list, such as "on the fly". Other idioms and figures of speech are for a person to find. |
+| One idea in each sentence | no | A person judges it. |
+| One word for one thing | no | A person judges it; the glossary names the words of the domain. |
+| The articles, the imperative, the simple present | no | A person judges it. |
+| A list or a table for steps | no | A person judges it. |
+| Technical names exactly | no | A person judges it. |
+
+How the validator reads a text:
+
+- A sentence ends at a full stop, a question mark or an exclamation mark,
+  also before a closing bracket or quote. An abbreviation such as "e.g."
+  ends no sentence, and neither does the dot inside a version number.
+- A heading is a sentence, a list item starts one, and the lines of one
+  paragraph join into one.
+- Fenced code and table rows are left out. A code span counts as one word.
+- A span in double quotes is a mention, not a use: the passive and idiom
+  rules do not read it, but its words still count.
+
+Every finding is a warning, never an error. A text that breaks the
+standard is still read whole, the specification stays valid, and the exit
+status does not change. The validator gives one warning per text, at the
+text's line. The message names each rule that the text breaks, sentence by
+sentence, for example `sentence 2 has 31 words, more than 25 for a
+description`.
+
+### Turning it off
+
+`info.writingStandard` names the standard: `ste`, the default, or `none`,
+which stops the check. An estate file has its own `info.writingStandard`
+for its own description and the descriptions of its modules. A module's
+specification sets its own, because the validator also reads a module
+without its estate; the estate's value does not pass down.
+
+```yaml
+info:
+  title: Library lending desk
+  version: 0.4.0
+  writingStandard: none
+```
+
 ## YAML layout
 
 Top-level keys appear in this order, which is life-cycle order. A target
@@ -996,6 +1071,7 @@ redefined.
 | `onSubmitted`, `onSelect`, `then`, `navigate`, `with`, `message` | SpecArch, after the events and navigation flows of OMG IFML 1.0 | where an event of a page leads, and the status message it carries (WCAG 2.2, 4.1.3); `navigate: signIn` leaves for the identity provider's sign-in (ADR-182), and `navigate: callerHome` leads a task page's answer to the caller's home (ADR-206) |
 | `flows`, `actor`, `steps`, `event`, `action` | SpecArch, after IFML's navigation flows | a task a person does across pages, step by step |
 | `scenarios`, `topic`, `stakeholder`, `steps`, `actor`, `when`, `precondition`, `operation`, `requirements`, `entity`, `change`, `tests`, `result`, a test's `proves`, `info.scenarioCoverage` | SpecArch, after the runtime scenarios of arc42 (section 6) and the scenarios of a use case | one case of the system as a sequence across operations, requirements, entity changes and tests, its branches steps under a condition in words (ADR-251) |
+| `info.writingStandard` | SpecArch, after the Simplified Technical English of ASD-STE100 | the writing standard of the specification's text, `ste` or `none`; see "The writing standard" (ADR-256) |
 | `states`, `empty`, `filteredEmpty`, `failed`, `message`, `field` | SpecArch | what a page shows when it is empty or fails |
 | `sections`, `title`, `fields` | SpecArch | a form's or a view's fields in titled groups, in reading order |
 | `compactColumns` | SpecArch, after the compact size class of Apple's Human Interface Guidelines and Material Design 3 | the columns a list keeps on a compact screen |

@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Holds API
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The OpenAPI document openapi.yaml, read at commit 90b8d42e10ed53d98a707ac5f5aea48c8de04bfc: every operation and component schema is a clause, every operation is written under its path citing it, every component schema of type object that an operation creates or a path with a parameter answers is an entity, and every other one a schema. What the document does not say is a question, and so is what the meta-model cannot hold.
   tracksOrigin: true

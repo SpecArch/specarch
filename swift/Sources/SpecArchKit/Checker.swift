@@ -58,6 +58,7 @@ private func checkSpecAll(_ s: Spec, _ given: Given) -> [Diagnostic] {
         if c.rootIsSpec() {
             c.checkSchema(.design, s.value)
             c.checkChangeLog()
+            c.checkWritingStandard()
             c.checkBoundaryDesign()
             let d = Design(root)
             d.spec = s

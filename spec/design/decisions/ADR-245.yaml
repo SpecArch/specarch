@@ -4,6 +4,7 @@ decisions:
     title: Intent phase 2 builds the work-package record (kind work-package in records/work-packages/, its effort in the change record's shape, assignedTo a free name), its references under record_ref, work_package_cycle as an error at each link on the cycle, six warnings held to live packages only and read from the design's reference graph, the test-run records and the deployments, and the Work packages section of document progress and the Tests by work package section of the test plan, both only once a package is recorded
     status: accepted
     date: "2026-11-05"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/context]
     context: |
       ADR-242 designs the work packages and leaves to each phase the points
       its build settles; phase 2 builds the record, its seven rules, the
@@ -16,6 +17,7 @@ decisions:
       passing run is, which settings a requirement adds and when a missing
       value is worth a warning, and whether a specification without work
       packages sees new sections.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 12 has 45 words, more than 25 for a description; sentence 13 has 39 words, more than 25 for a description; sentence 14 has 60 words, more than 25 for a description; sentence 15 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/decision]
     decision: |
       1. A work package is a record of kind work-package in
          records/work-packages/, named by its ID: id, title, requirements
@@ -75,6 +77,7 @@ decisions:
          both the requirements it withholds (ADR-119), as it does
          everywhere else, and the assignee's name. The burn-up keeps counting the elements
          the change requests name; a package's effort is shown in its row.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 7 is in the passive voice ("is reopened by"); put who acts first; sentence 8 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/why]
     why: |
       One way to say one thing (docs/principles.md): a record's reference to
       what does not exist is record_ref wherever it stands, and effort
@@ -104,11 +107,13 @@ decisions:
       reads as it did.
     alternatives:
       - option: kind workPackage, as the design document's example writes it
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/alternatives/0/why]
         why: |
           It matches the example, but every other kind of more than one word
           is hyphenated (test-session, test-run), and a second spelling
           rule would be one thing said two ways; ADR-242 settles the spelling.
       - option: assignedTo as a stakeholder role, as every other record names people
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/alternatives/1/why]
         why: |
           It keeps records free of names, but a role does not answer who is
           late, and the owner chose a person or a team (ADR-242, decision 4).
@@ -118,15 +123,18 @@ decisions:
           would warn at every step; progress lists unplanned requirements
           instead.
       - option: work_package_unconfigured on every specification, with or without a deployment
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/alternatives/3/why]
         why: |
           It shows the setting early, but before an implementation file
           gives any value every setting of every package would warn, a
           warning people learn to skip.
       - option: Count a package's effort in the burn-up
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/alternatives/4/why]
         why: |
           The burn-up counts elements, not hours, so a package's hours have
           no column there; they stand in the package's row and the effort
           section stays the change requests'.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/consequences]
     consequences: |
       A specification with no work-package record validates and documents
       as before. A project manager writes a package by hand until phase 3's

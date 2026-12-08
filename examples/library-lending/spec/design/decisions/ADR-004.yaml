@@ -4,12 +4,14 @@ decisions:
     title: A waiver is a request of its own that names the amount and the reason, and the fee stands until the request is approved
     status: accepted
     date: "2026-10-25"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/context]
     context: |
       Once the fee is fixed at return (ADR-003) a waiver has a definite
       amount to name. Letting the librarian who asks set the loan's fee to
       zero would leave no record of what was charged, who asked and who
       let it go, which the supervisor's approval (LIB-8) is there to make
       visible.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/decision]
     decision: |
       A waiver is a FeeWaiverRequest that names the loan, the amount to
       waive and the reason, started by requestFeeWaiver and taken through
@@ -22,4 +24,5 @@ decisions:
       stands.
     restsOn: [ADR-003]
     satisfies: [LIB-8]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/why]
     why: A request of its own, approved by a second person, is the one way the amount, the reason and the approval are all readable afterwards; a fee set to zero by the person who asked would make the waiver a change nobody can read back.

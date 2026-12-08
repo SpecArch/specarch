@@ -4,6 +4,7 @@ decisions:
     title: A must question that blocks the environment a deployment installs, the environments section or the deployment stage holds the deployment's link_missing warnings
     status: accepted
     date: "2026-10-21"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/context]
     context: |
       Roadmap 5, diagram keywords. ADR-137 makes a missing link the
       warning link_missing at the server and says that a must question
@@ -12,6 +13,7 @@ decisions:
       pointer into a section of the specification; a deployment, its
       servers and its links live in an implementation file, so no
       question could block them and nothing held the warning.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 3 is in the passive voice ("is held by"); put who acts first; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/decision]
     decision: |
       An open must question holds every link_missing warning of a
       deployment when it blocks the environment the deployment installs
@@ -24,6 +26,7 @@ decisions:
       not listen on is reported whatever the question. The validator
       raises no question of its own; the question is the author's, as
       for middleware_missing.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/why]
     why: |
       The owner chose the environment over a pointer into the
       implementation file (#/deployments/<name>/links). The environment
@@ -47,6 +50,7 @@ decisions:
       firewall rules writes one question on the environment, and
       answering it, then writing the links, brings the warnings back
       where a link is still missing.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/consequences]
     consequences: |
       Both builds hold link_missing so, with the cases
       validate-link-missing-held and gaps-link-missing-held; the rule's

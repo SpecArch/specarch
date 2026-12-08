@@ -2,6 +2,7 @@
 commands:
   init:
     summary: Write the smallest specification that validates into a new folder
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/init.yaml#/commands/init/description]
     description: |
       Writes `specarch.yaml` into the folder given, making the folder when
       it does not exist: the `$schema` line pinned to this release, the
@@ -53,6 +54,7 @@ commands:
     reads:
       - { path: "{folder}/specarch.yaml", description: "Only whether it exists, to refuse overwriting it." }
     writes:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/init.yaml#/commands/init/writes/0/description]
       - { path: "{folder}/specarch.yaml", description: "The smallest specification that validates: the $schema line, specarch and info with title, version and, when --profile is given, profile, then the problem, goals and out-of-scope entries given or answered." }
     standardOutput: The path written, or with --dry-run would write <path> and the text.
     standardError: A usage message on a usage error; the file that is already there or the reason a path could not be written; after writing, the next step.
@@ -62,6 +64,7 @@ commands:
     remedies:
       "2": "Read the reason on standard error: give a folder without specarch.yaml, or a profile of lean or full, or a path that can be written, and run it again."
     satisfies: [SA-108, SA-139]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/init.yaml#/commands/init/why]
     why: |
       The first minutes decide whether a small project uses SpecArch at
       all. Spec Kit's init writes a project skeleton in one command; this

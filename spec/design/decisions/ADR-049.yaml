@@ -4,6 +4,7 @@ decisions:
     title: extract openapi reads an OpenAPI document as a document source, and merge takes the answer one tree gives to another's question and reports a placeholder
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-049.yaml#/decisions/ADR-049/context]
     context: |
       Step 7 of docs/extraction.md, Building extract, reads an OpenAPI
       3.0 or 3.1 document: its operations, parameters, request and
@@ -16,6 +17,7 @@ decisions:
       operation checks, which the router names. The merge copied every
       tree's questions, so a question one tree asked stayed open after
       another tree gave the key.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-049.yaml#/decisions/ADR-049/decision]
     decision: |
       extract openapi reads one OpenAPI document, YAML or JSON, into one
       document source at the commit that last changed it, its clauses
@@ -32,6 +34,7 @@ decisions:
       reports a documents-side source whose operations share no path with
       the code side as a placeholder; its operations are still compared,
       each a not-built question.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 42 words, more than 25 for a description; sentence 10 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-049.yaml#/decisions/ADR-049/why]
     why: |
       A document source, because an OpenAPI file is written by people
       about the system and can drift from it, as the manual can, and the
@@ -67,6 +70,7 @@ decisions:
       not dropped, because the plan gives the refusal to the route-table
       gate, and a reviewer needs the not-built questions to tell a
       placeholder from a contract the code has not caught up with.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-049.yaml#/decisions/ADR-049/consequences]
     consequences: |
       The lending desk's OpenAPI document merged with its router tree
       gives the summaries, responses and parameter values the router

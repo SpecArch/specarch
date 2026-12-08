@@ -66,6 +66,7 @@ questions:
     priority: must
     blocks: ['#/entities/Author/primaryKey']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: A primary key is what a record is found by, and a SwiftData model declares none.
     cites:
       - {source: code, clause: 'app/Library.swift:5', says: class Author is a SwiftData model.}
@@ -116,6 +117,7 @@ questions:
     priority: must
     blocks: ['#/entities/Book/primaryKey']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
     why: A primary key is what a record is found by, and a SwiftData model declares none.
     cites:
       - {source: code, clause: 'app/Library.swift:39', says: class Book is a SwiftData model.}
@@ -166,6 +168,7 @@ questions:
     priority: must
     blocks: ['#/entities/Shelf/primaryKey']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
     why: A primary key is what a record is found by, and a Core Data entity declares none.
     cites:
       - {source: code, clause: 'app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:3', says: The Core Data model declares the entity Shelf.}
@@ -186,6 +189,7 @@ questions:
     priority: must
     blocks: ['#/entities/Slot/primaryKey']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
     why: A primary key is what a record is found by, and a Core Data entity declares none.
     cites:
       - {source: code, clause: 'app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:19', says: The Core Data model declares the entity Slot.}
@@ -206,7 +210,7 @@ questions:
     priority: could
     blocks: ['#/entities/Author']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Library.swift:18', says: 'Not held: Author.selected is marked @Transient, so SwiftData does not store it; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Payloads.swift:10: AuthorPayload.nickname goes on the wire as nick, which info.wireNames cannot give; written by its Swift name. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-22 under answers. [Q-22]
@@ -216,7 +220,7 @@ questions:
     priority: could
     blocks: ['#/schemas/AuthorPayload/properties/nickname']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Payloads.swift:10', says: 'Not held: AuthorPayload.nickname goes on the wire as nick, which info.wireNames cannot give; written by its Swift name.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Payloads.swift:11: AuthorPayload.internalNote is not among the type's CodingKeys, so Codable does not encode it; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
@@ -226,7 +230,7 @@ questions:
     priority: could
     blocks: ['#/schemas/AuthorPayload']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Payloads.swift:11', says: 'Not held: AuthorPayload.internalNote is not among the type''s CodingKeys, so Codable does not encode it; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Library.swift:44: Book.payload holds the schema AuthorPayload, and an entity refers to an entity or an enum, never to a schema; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]
@@ -236,7 +240,7 @@ questions:
     priority: could
     blocks: ['#/entities/Book']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Library.swift:44', says: 'Not held: Book.payload holds the schema AuthorPayload, and an entity refers to an entity or an enum, never to a schema; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Payloads.swift:38: the type Outer.Inner is declared inside another type, and a model is named by one PascalCase word; left out. Does the specification need it, written another way or described by hand? It blocks schemas. Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]
@@ -246,7 +250,7 @@ questions:
     priority: could
     blocks: [schemas]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Payloads.swift:38', says: 'Not held: the type Outer.Inner is declared inside another type, and a model is named by one PascalCase word; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Payloads.swift:30: ShelfKind.kids is "Kids" on the wire, and an enum's values are snake_case words; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-26 under answers. [Q-26]
@@ -256,7 +260,7 @@ questions:
     priority: could
     blocks: ['#/enums/ShelfKind']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Payloads.swift:30', says: 'Not held: ShelfKind.kids is "Kids" on the wire, and an enum''s values are snake_case words; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Payloads.swift:23: Summary.bookCount goes on the wire as bookCount, since its type has no CodingKeys, and info.wireNames snake_case, which another type's CodingKeys give, would write it book_count. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -266,7 +270,7 @@ questions:
     priority: could
     blocks: ['#/schemas/Summary/properties/bookCount']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Payloads.swift:23', says: 'Not held: Summary.bookCount goes on the wire as bookCount, since its type has no CodingKeys, and info.wireNames snake_case, which another type''s CodingKeys give, would write it book_count.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Payloads.swift:24: Summary.topAuthor goes on the wire as topAuthor, since its type has no CodingKeys, and info.wireNames snake_case, which another type's CodingKeys give, would write it top_author. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-28 under answers. [Q-28]
@@ -276,7 +280,7 @@ questions:
     priority: could
     blocks: ['#/schemas/Summary/properties/topAuthor']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Payloads.swift:24', says: 'Not held: Summary.topAuthor goes on the wire as topAuthor, since its type has no CodingKeys, and info.wireNames snake_case, which another type''s CodingKeys give, would write it top_author.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:9: Shelf.scratch is transient, so Core Data does not store it; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-29 under answers. [Q-29]
@@ -286,7 +290,7 @@ questions:
     priority: could
     blocks: ['#/entities/Shelf']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:9', says: 'Not held: Shelf.scratch is transient, so Core Data does not store it; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:11: Shelf.createdAt has the default "today", which is not a value its field's type takes as written; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]
@@ -296,7 +300,7 @@ questions:
     priority: could
     blocks: ['#/entities/Shelf/properties/createdAt']
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:11', says: 'Not held: Shelf.createdAt has the default "today", which is not a value its field''s type takes as written; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:23: the Core Data entity Book: its name is not a PascalCase name, or another model has it; left out. Does the specification need it, written another way or described by hand? It blocks entities. Decided by system-owner. Answer with a decision record that names Q-31 under answers. [Q-31]
@@ -306,7 +310,7 @@ questions:
     priority: could
     blocks: [entities]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:23', says: 'Not held: the Core Data entity Book: its name is not a PascalCase name, or another model has it; left out.'}
   # specarch-problem: question: open_question: (could, decision) Not held: app/Store.xcdatamodeld/Store.xcdatamodel/contents: a version of the Core Data model Store.xcdatamodeld other than its current one, Store 2.xcdatamodel; left out. Does the specification need it, written another way or described by hand? It blocks entities. Decided by system-owner. Answer with a decision record that names Q-32 under answers. [Q-32]
@@ -316,6 +320,6 @@ questions:
     priority: could
     blocks: [entities]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: app/Store.xcdatamodeld/Store.xcdatamodel/contents, says: 'Not held: a version of the Core Data model Store.xcdatamodeld other than its current one, Store 2.xcdatamodel; left out.'}

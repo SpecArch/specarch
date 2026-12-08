@@ -1,23 +1,28 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-requirements-1.0.schema.json
 requirements:
   SA-140:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 124 words, more than 25 for a description; sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/statement]
     statement: A specification shall keep beside it, as records in records/work-packages/, each work package of the delivery - its ID, its release, a title, the requirements it holds by ID (its only content), the packages it comes after, the person or team it is assigned to, its status (proposed, planned, ready, in-progress, done, withdrawn), its effort in the change record's shape and why - and specarch validate shall report, in both builds, a requirement that is not one of the specification or is named by pointer, a release with no record and a package with no record as record_ref at the entry, and a chain of after links that comes back to its package as work_package_cycle, an error at each link on the cycle naming the chain.
     kind: functional
     priority: must
     status: proposed
     acceptance:
       - A work-package record whose requirements, release and after resolve validates with no error, and a specification with no work-package record reads as before.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/acceptance/1]
       - Two packages that come after each other are each reported work_package_cycle at their after link, a package after itself at its own, and validate exits 1.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/acceptance/2]
       - A requirement that is not one of the specification, a requirement named by pointer, a release with no record and a package with no record are record_ref at the entry.
       - Both validator builds print the same lines for the same records.
     verification: test
     needs: [NEED-5, NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/why]
     why: A work package describes the delivery, not the system, so it is a record beside the release records; naming requirements only keeps one way to say which design elements and tests it covers, the satisfy and verify links (ADR-242, ADR-245).
     cites:
       - source: iso-12207
         clause: "6.3.1"
         says: "The project planning process defines the work of the project and divides it into packages of activities and tasks that can be estimated, scheduled and assigned."
   SA-141:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 136 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-141/statement]
     statement: specarch validate shall warn, at the work-package record and in the problems file, in both builds and never at a withdrawn package, work_package_order at a requirement whose satisfying element names an element that only packages outside the package's after chain build, work_package_overlap at a requirement two packages hold, work_package_release at a requirement whose release is not the package's, work_package_unconfigured at a requirement that adds a setting with no default that no deployment of an implementation file gives a value once any deployment gives one, work_package_not_ready at a package marked ready whose requirement is not accepted or has no acceptance criteria, whose satisfying element an open question blocks, or which warns work_package_order, and work_package_unverified at a package marked done with a golden or red test of its requirements that has no passed result in the test-run records.
     kind: functional
     priority: must
@@ -28,60 +33,77 @@ requirements:
       - Both validator builds print the same lines for the same records.
     verification: test
     needs: [NEED-5, NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-141/why]
     why: Ready is QA's entry criterion and done its exit criterion, so both are checked, not just written; the order, overlap, release and configuration checks show a plan that cannot be followed before anyone starts on it, and each is a warning because a plan is never refused (ADR-242, ADR-245).
   SA-142:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/statement]
     statement: specarch document progress shall list, once a work-package record exists, each package with its release, status, assignee, the packages it comes after, its requirements, its effort and what blocks it, and the accepted requirements of a planned release that no package holds as unplanned; and specarch document testplan shall group the design tests by the work package whose requirements they verify, so a package is tested as it lands.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/acceptance/0]
       - document progress on a specification with work-package records writes a Work packages section with one row per package and the unplanned requirements named; without such a record it writes no such section.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/acceptance/1]
       - document testplan on a specification with work-package records writes a Tests by work package section with each package's requirements and the tests that verify them, and the tests no package covers; without such a record it writes no such section.
       - A package that comes after a withdrawn package is not blocked by it.
       - With --audience external, neither section names a requirement the document for everyone withholds.
     verification: test
     needs: [NEED-5, NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/why]
     why: The project manager reads per package what is done, in progress or blocked and by what, and QA tests each package as it lands; a specification without work packages keeps the documents it had (ADR-242, ADR-245).
   SA-143:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 128 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/statement]
     statement: specarch plan shall propose work packages for the accepted requirements of a planned release (or of the release --release names, with the accepted requirements that name no release) that no package not withdrawn holds, grouping requirements met by a common design element, merging groups that need each other and ordering the rest by the reference graph so a package comes after the packages that build what its elements need, and write each as a work-package record with status proposed under the next free ID; and specarch plan --next shall print the first package by ID that is planned or ready, whose after packages are done or withdrawn and that neither work_package_not_ready nor work_package_order would warn of, or each candidate with what it waits on when none can start.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/acceptance/0]
       - plan on a specification whose planned release has accepted requirements no package holds writes one proposed record per group, a package after the package that builds the entity its path names, and the records it writes validate with no work-package warning but work_package_unconfigured.
       - Two groups whose elements name each other are proposed as one package, and no proposal names a release other than its requirements'.
       - A requirement that is proposed, rejected or held by a package not withdrawn is not planned, and the ones left out are named.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/acceptance/3]
       - plan --next prints the first planned or ready package that can start with its brief command, and, when none can, each candidate with what it waits on, and exits 1.
       - With --dry-run nothing is written and each record is listed as would write.
     verification: test
     needs: [NEED-5, NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/why]
     why: A project manager starts from the requirements and the design, not from an empty tracker, and the order is already in the reference graph the diagrams draw; proposing from it and checking readiness with the validator's own rules answers who takes what next, and whether they can start now (ADR-242, ADR-246).
     cites:
       - source: iso-12207
         clause: "6.3.1"
         says: "The project planning process defines the work of the project and divides it into packages of activities and tasks that can be estimated, scheduled and assigned."
   SA-144:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/statement]
     statement: specarch plan --brief shall print one page for a work package that a programmer or an agent can work from alone - whether it can start and why not, its requirements with their acceptance criteria, the design elements that meet them, the tests that verify them, the goals its requirements' needs serve, the out-of-scope entries that rule out one of those needs and the others by ID, the quality goals in rank order, and for DevOps the settings, migrations, jobs, processes and monitors it adds or reaches.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/acceptance/0]
       - plan --brief on a package prints each section, naming the elements, tests, goals, out-of-scope entries, quality goals and operation changes the specification links to its requirements, and exits 0.
       - plan --brief on an ID with no work-package record names the packages there are and exits 1.
     verification: test
     needs: [NEED-5, NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/why]
     why: Whoever takes a package should not have to walk the satisfy, verify and needs links by hand, and the same page serves a person and an agent; DevOps sees what a package changes in operation before it lands (ADR-242, ADR-246).
   SA-145:
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 102 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/statement]
     statement: specarch plan --export shall write every work package for a tracker as CSV (quoted as RFC 4180 quotes, with LF line breaks, a list of IDs in one cell separated by commas) or JSON on standard output, and specarch plan --import shall read such a file back and write into each record only what the tracker owns - status, assignedTo and effort - warning, with both values, at a field the specification owns (title, release, after, requirements) that the file changes, at a status or hours that are not valid, at a row naming no package, and at a column it does not read.
     kind: functional
     priority: must
     status: proposed
     acceptance:
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/0]
       - plan --export csv and --export json write one row or object per package with the columns id, title, release, status, assignedTo, estimatedHours, spentHours, after and requirements.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/1]
       - plan --import of a file changing a package's status, assignee and hours writes them into the record, its other keys and comments kept (a line comment on a changed value too), and a file changing its release or after is warned with both values and leaves them as they were.
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/2]
       - A row naming no package, a status not of a work package and hours that are not a positive finite number (NaN and infinity included) are warned and nothing of them is written.
     verification: test
     needs: [NEED-5, NEED-10]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/why]
     why: The project manager keeps the tracker they already use; each side wins on its own fields and a change on the wrong side is said, never taken silently, so the plan does not drift (ADR-242, ADR-246).
     cites:
       - source: rfc-4180

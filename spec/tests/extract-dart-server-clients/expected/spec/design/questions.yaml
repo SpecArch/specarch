@@ -164,6 +164,7 @@ questions:
     priority: should
     blocks: [dependencies]
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
     why: A dependency is named by the system it calls, and the URL does not name one.
     cites:
       - {source: code, clause: 'svc/lib/api.dart:18', says: Calls POST /local/notes.}
@@ -208,6 +209,6 @@ questions:
     priority: could
     blocks: [paths]
     decidedBy: system-owner
-    why: The source says it, and the meta-model cannot hold it as the source writes it, so the reader left it out or wrote it as the question says. Nothing waits for the answer.
+    why: The source says it, but the meta-model cannot hold it as the source writes it. So the reader left it out or wrote it as the question says. Nothing waits for the answer.
     cites:
       - {source: code, clause: 'svc/lib/server.dart:12', says: 'Not held: the route GET /api/files/<path|.*>: the parameter <path|.*> has a pattern, which a path template cannot say; left out.'}

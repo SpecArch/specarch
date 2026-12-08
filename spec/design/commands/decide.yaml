@@ -2,6 +2,7 @@
 commands:
   decide:
     summary: Answer an open question with a decision record and take the question out
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 118 words, more than 25 for a description; sentence 2 is in the passive voice ("is decided by"); put who acts first; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 96 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 7 has 65 words, more than 25 for a description; sentence 10 has 54 words, more than 25 for a description; sentence 11 has 68 words, more than 25 for a description; sentence 11 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/description]
     description: |
       Validates its input first and prints the errors of an invalid
       specification, then works on what could be read (ADR-065). Finds the
@@ -77,21 +78,25 @@ commands:
         schema: { type: string, minLength: 1 }
         required: true
       source:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/options/source/description]
         description: The key of the source the answer rests on, declared in the root file; an interview for an answer given in words, a document for material provided. One of --source and --record is required when the specification tracks origin.
         schema: { type: string, pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }
       record:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/options/record/description]
         description: The communication record of the answer given, by ID, written by specarch log with type answer and the question under its links; the decision cites it. Not with --source.
         schema: { type: string, pattern: "^COM-[0-9]+$" }
       date:
         description: The date of the decision, as YYYY-MM-DD. Today when not given.
         schema: { type: string, format: date }
       dry-run:
+        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/options/dry-run/description]
         description: Check the question and the answer and write nothing; print the blocked entries, then the decision record it would write and the question file it would edit or remove, as would write <path> and would remove <path>.
         schema: { type: boolean, default: false }
     reads:
       - { path: "{folder}", description: The specification and its implementation files. }
     writes:
       - { path: "design/decisions/<ID>.yaml", description: "The decision record, under the next ID; refused when a file of that name exists." }
+      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/writes/1/description]
       - { path: "the file that holds the question", description: "Without the question's entry, and without the questions key when the entry was its only one; removed when nothing but blank and comment lines is left." }
     standardOutput: The errors of an invalid specification, then one line per entry the question blocked, with the file and line, the pointer and the keys missing there.
     standardError: A usage message on a usage error, the reason a refusal, and one line naming the record written, the file the question left and what to do next.
@@ -103,6 +108,7 @@ commands:
       "1": "Read the refusal on standard error and correct the question, stakeholder, source or record it names, then run it again; when the record was written while the specification has errors, run specarch validate and settle them."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-85, SA-118]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/why]
     why: |
       An answered question is a decision with a context, a decision and
       consequences, and the question leaves the specification because it

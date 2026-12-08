@@ -2,6 +2,7 @@
 commands:
   guide:
     summary: Print the order of work, for a person or, with --agent, for an agent
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 113 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/guide.yaml#/commands/guide/description]
     description: |
       Without --agent it prints the steps of the work in order, from a
       specification written first to code generated and checked, then
@@ -35,4 +36,5 @@ commands:
     remedies:
       "2": "Run specarch guide with no argument or with --agent only."
     satisfies: [SA-96]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/guide.yaml#/commands/guide/why]
     why: An agent that follows the order of work, and stops where the owner decides, makes a specification the owner can trust; the same text in AGENTS.md and in the program keeps the two from drifting.

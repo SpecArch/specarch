@@ -4,6 +4,7 @@ decisions:
     title: A role names its home page, signedIn is a reserved permission every signed-in caller holds, a field's mode may follow a permission, and the gaps in the navigation are warnings
     status: proposed
     date: "2026-10-27"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-197.yaml#/decisions/ADR-197/context]
     context: |
       A specification of screens is best written by going through the
       application in the order a person meets it: how they sign in, what
@@ -17,6 +18,7 @@ decisions:
       readOnlyWhen and hiddenWhen read the record, not the caller. And a
       page nothing leads to, a role with no menu entry, or a form that
       says nothing of where it leads once sent was found only by a reader.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 9 has 67 words, more than 25 for a description; sentence 10 has 38 words, more than 25 for a description; sentence 11 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-197.yaml#/decisions/ADR-197/decision]
     decision: |
       roles.<role>.home names the page a holder of the role is shown after
       signing in and when opening the application: a page without route
@@ -56,6 +58,7 @@ decisions:
       of them with one at the application's start; they treat signedIn as held
       by every signed-in person, and lock or hide a field by the
       permissions the session answers.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 50 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 56 words, more than 25 for a description; sentence 7 is in the passive voice ("is narrowed by"); put who acts first; sentence 8 has 36 words, more than 25 for a description; sentence 8 is in the passive voice ("be reached by"); put who acts first; sentence 9 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-197.yaml#/decisions/ADR-197/why]
     why: |
       A home per role, not per permission: the menu is already drawn from
       permissions, and what a person sees first is a choice about who they
@@ -91,6 +94,7 @@ decisions:
       sign-in or a password reset; a page with states already reports a
       problem type without a message as state, so the fourth looks only at
       pages without them.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-197.yaml#/decisions/ADR-197/consequences]
     consequences: |
       An editor draws the navigation and the permission matrix from the
       specification and turns each warning into a question on its node.

@@ -4,6 +4,7 @@ decisions:
     title: A layout entry says which packages it depends on under dependsOn, CycloneDX's word, which extract go fills from the imports and the component diagram draws
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-133.yaml#/decisions/ADR-133/context]
     context: |
       docs/diagrams.md, gap A. An implementation file's layout lists the
       packages of one implementation with the design objects each
@@ -12,6 +13,7 @@ decisions:
       package and no arrow, so a reviewer of the architecture sees the
       parts and not the structure, and an editor that draws the diagram
       from the specification has nothing to draw the edges from.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 7 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-133.yaml#/decisions/ADR-133/decision]
     decision: |
       A layout entry gains dependsOn, a list of keys of the same layout:
       the packages this one calls, imports or links against. The
@@ -31,6 +33,7 @@ decisions:
       <stack>: a flowchart with a node per layout entry, labelled with its
       key and the count of design objects it implements, an edge per
       dependsOn, and the libraries drawn apart.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-133.yaml#/decisions/ADR-133/why]
     why: |
       The word is CycloneDX's, taken with its exact meaning: in a software
       bill of materials each component names under dependsOn the
@@ -54,6 +57,7 @@ decisions:
       before. The acceptance test holds: the arrows are the first thing a
       reviewer of an architecture asks for, they are shown the day the
       reader fills them, and a wrong arrow is one entry's list to change.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 1 is in the passive voice ("is filled by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-133.yaml#/decisions/ADR-133/consequences]
     consequences: |
       The implementation schema gains dependsOn on a layout entry; the
       rule depends_on is new in both builds, with a case; extract go's

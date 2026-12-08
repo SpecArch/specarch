@@ -4,6 +4,7 @@ decisions:
     title: extract permissions reads a permission table the project's own printer writes, with the checks it declares a setting switches off, and merge reports a grant nothing checks
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-050.yaml#/decisions/ADR-050/context]
     context: |
       Step 8 of docs/extraction.md, Building extract, reads roles and the
       permissions each grants from the tables and seed scripts the
@@ -16,6 +17,7 @@ decisions:
       setting is in code, and the meta-model has no element for such a
       check. The router reader and this reader each declare the
       permissions they meet, each asking for their descriptions.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-050.yaml#/decisions/ADR-050/decision]
     decision: |
       extract permissions reads a permission table in a format SpecArch
       defines, as it does the route table: a JSON object with the version
@@ -31,6 +33,7 @@ decisions:
       question kept before it blocks with the same priority, and, where
       the code side has operations, prints a line for each permission a
       role grants that no operation, command or page checks.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 2 is in the passive voice ("are declared by"); put who acts first; sentence 3 has 49 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 64 words, more than 25 for a description; sentence 6 is in the passive voice ("is reported by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-050.yaml#/decisions/ADR-050/why]
     why: |
       A table the project prints, and not a reader of seed SQL or of the
       check's code, because only the project knows where its running
@@ -54,6 +57,7 @@ decisions:
       question, since such a grant lets no one do anything the code does,
       but it is either left over from code that was removed or guards
       something the routes do not show, and a reviewer should look.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-050.yaml#/decisions/ADR-050/consequences]
     consequences: |
       The lending desk's roles move from a Go map to a roles table filled
       by a seed script, read by its check with lending/grants.sql, which

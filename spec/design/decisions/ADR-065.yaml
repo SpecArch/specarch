@@ -4,6 +4,7 @@ decisions:
     title: Every problem is one record, listed in one problems file with its SARIF form, and marked at the entry in every file SpecArch writes
     status: accepted
     date: "2026-10-09"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 67 words, more than 25 for a description; sentence 3 is in the passive voice ("are listed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-065.yaml#/decisions/ADR-065/context]
     context: |
       SpecArch is a compiler for specifications (docs/principles.md): it
       reads every definition and lists every problem where the author can
@@ -18,6 +19,7 @@ decisions:
       not written when it is needed most. The editor's Problems panel
       reads validate's line and takes its last colon before the severity
       as the line number.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 5 has 49 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 10 has 32 words, more than 25 for a description; sentence 11 has 33 words, more than 25 for a description; sentence 12 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-065.yaml#/decisions/ADR-065/decision]
     decision: |
       A problem is one record (the Problem entity) with a severity
       (error, warning or question), the file, line and column of the
@@ -58,6 +60,7 @@ decisions:
       extract's lines on what it could not hold become could questions in
       its tree, and problems.sarif takes the place of the planned gaps
       --json. The steps are in docs/diagnostics.md, section 6.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 38 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-065.yaml#/decisions/ADR-065/consequences]
     consequences: |
       One file lists everything to fix or decide, and an editor or a CI
       log reader can jump through it as through a compiler's output. The
@@ -71,6 +74,7 @@ decisions:
       line rather than the column inside an expression. Writing marks
       into the files an author edits, and marking generated code while
       the approval gate refuses it, are ADR-066.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; sentence 3 has 62 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-065.yaml#/decisions/ADR-065/why]
     why: |
       People fix a specification as they fix code: from a compiler's
       list, one place at a time. The GNU line is the form GCC, Clang, the

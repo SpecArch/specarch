@@ -6,6 +6,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1addNote/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:30', says: Registers POST /addNote with NewEndPoint.}
@@ -16,6 +17,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1downloadAttachment/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:53', says: Registers POST /downloadAttachment with NewEndPoint.}
@@ -26,6 +28,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1exportVault/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:62', says: Registers POST /exportVault with NewEndPoint.}
@@ -36,6 +39,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1issuePreKey/post/permission']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
     why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /issuePreKey? It is declared at api/endpoints.go:15, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
   Q-5:
@@ -44,6 +48,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1issuePreKey/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:15', says: Registers POST /issuePreKey with NewEndPoint.}
@@ -54,6 +59,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1uploadAttachment/post/responses/200/content/application~1json/schema/properties/size/format']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
     why: Every integer in a specification has a width, and a 64-bit one is held only within 2^53 or as text; which one the code needs is not in the source.
     cites:
       - {source: code, clause: 'api/handlers.go:42', says: 'operation POST /uploadAttachment, response 200, property size: Go''s int64.'}
@@ -64,6 +70,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1uploadAttachment/post']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
     why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:41', says: Registers POST /uploadAttachment with NewEndPoint.}
@@ -98,6 +105,7 @@ questions:
     priority: should
     blocks: ['#/handshakes/preKey/lifetime', '#/handshakes/preKey/uses']
     decidedBy: system-owner
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
     why: dxlib's type fixes the exchange and the cipher, not how long a pre-key lives or how often it is used, and a client must know both.
     cites:
       - {source: code, clause: 'api/endpoints.go:30', says: Registers an endpoint with dxlib's pre-key envelope.}

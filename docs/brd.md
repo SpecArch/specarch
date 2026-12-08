@@ -2,11 +2,11 @@
 
 # SpecArch toolchain: business requirements document
 
-Version 1.8.4-dev of the specification: why the system is built, for whom, and what the business asks of it, 6 stakeholders, 10 needs and 148 requirements, in the order of the business requirements specification of ISO/IEC/IEEE 29148. How each requirement is designed and verified is in the requirements specification.
+Version 1.8.4-dev of the specification: why the system is built, for whom, and what the business asks of it, 6 stakeholders, 10 needs and 149 requirements, in the order of the business requirements specification of ISO/IEC/IEEE 29148. How each requirement is designed and verified is in the requirements specification.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 7 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 785 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -24,6 +24,10 @@ Owners: specarch-maintainers.
 The specification of a system is scattered over documents that disagree with each other and drift from the code, so the people who build it guess at what was meant, a reviewer cannot see why a choice was made or what it rests on, and the people who use the system first see it at acceptance, where every change is the most expensive.
 
 Who it hurts: specification-author, implementer, reviewer.
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/problem/statement]
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 1 is in the passive voice ("is judged by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/problem/why]
 
 **Insight:** Every part of SpecArch is judged by one question, whether it makes a human decision faster, more accurate or traceable (docs/principles.md, Goal); the problem is what that question answers.
 
@@ -48,7 +52,11 @@ What the system will not do, decided on purpose, so a question or a change reque
 | OUT-2 | SpecArch does not track who does what by when; that stays in the team's tracker, and the specification holds the scope and the order only. | not planned |   |
 | OUT-3 | SpecArch has no graphical editor; a specification is YAML text, reviewed in version control. | not planned |   |
 
+**Problem on OUT-1:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/outOfScope/OUT-1/statement]
+
 **Insight on OUT-1:** Running the system would tie SpecArch to one host and one stack, against writing a design once and building it in more than one language.
+
+**Problem on OUT-2:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/outOfScope/OUT-2/why]
 
 **Insight on OUT-2:** The delivery changes when a person is ill or an agent finishes early while the system does not (ADR-242), so the tracker keeps what changes with it.
 
@@ -77,11 +85,11 @@ The qualities that matter most, in rank order: when two pull apart, the higher r
 | ci-job | The continuous-integration job that checks every change of a project that uses SpecArch. | Every check runs with one command and answers with an exit status |
 | owner | The person who owns SpecArch, decides its design where a question is put to them, and approves its releases. | A design choice put to them is explained in plain words with an example, so it can be settled in one reading; What was decided, by whom and on what date is written in the specification, not in a conversation |
 
-**Problem on specification-author:** warning: unheard: specification-author was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-134, requirement SA-14, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-150, requirement SA-151, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-21, requirement SA-22, requirement SA-26, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-30, requirement SA-31, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-4, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-6, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91, requirement SA-95 and requirement SA-96 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/specification-author]
+**Problem on specification-author:** warning: unheard: specification-author was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-134, requirement SA-14, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-150, requirement SA-151, requirement SA-152, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-21, requirement SA-22, requirement SA-26, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-30, requirement SA-31, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-4, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-6, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91, requirement SA-95 and requirement SA-96 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/specification-author]
 
 **Note on specification-author:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.2: Stakeholders are identified at the start, and their needs are the input to every requirement. <https://www.iso.org/standard/72089.html>
 
-**Problem on implementer:** warning: unheard: implementer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-10, requirement SA-146, requirement SA-147, requirement SA-150, requirement SA-2, requirement SA-21, requirement SA-22, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-31, requirement SA-32, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-37, requirement SA-38, requirement SA-39, requirement SA-4, requirement SA-40, requirement SA-41, requirement SA-42, requirement SA-43, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-49, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-52, requirement SA-53, requirement SA-54, requirement SA-55, requirement SA-56, requirement SA-6, requirement SA-61, requirement SA-62, requirement SA-63, requirement SA-65, requirement SA-66, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-77, requirement SA-78, requirement SA-80, requirement SA-81, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-87, requirement SA-88, requirement SA-89, requirement SA-9, requirement SA-91, requirement SA-92, requirement SA-93, requirement SA-94, requirement SA-95 and requirement SA-98 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/implementer]
+**Problem on implementer:** warning: unheard: implementer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-10, requirement SA-146, requirement SA-147, requirement SA-150, requirement SA-152, requirement SA-2, requirement SA-21, requirement SA-22, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-31, requirement SA-32, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-37, requirement SA-38, requirement SA-39, requirement SA-4, requirement SA-40, requirement SA-41, requirement SA-42, requirement SA-43, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-49, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-52, requirement SA-53, requirement SA-54, requirement SA-55, requirement SA-56, requirement SA-6, requirement SA-61, requirement SA-62, requirement SA-63, requirement SA-65, requirement SA-66, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-77, requirement SA-78, requirement SA-80, requirement SA-81, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-87, requirement SA-88, requirement SA-89, requirement SA-9, requirement SA-91, requirement SA-92, requirement SA-93, requirement SA-94, requirement SA-95 and requirement SA-98 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/implementer]
 
 **Problem on reviewer:** warning: unheard: reviewer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-12, requirement SA-13, requirement SA-134, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-15, requirement SA-150, requirement SA-151, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-22, requirement SA-23, requirement SA-24, requirement SA-25, requirement SA-26, requirement SA-30, requirement SA-35, requirement SA-36, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-68, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-73, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91 and requirement SA-97 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/reviewer]
 
@@ -95,7 +103,7 @@ What the stakeholders said they need, the goals each need serves, and the requir
 
 | Need | Statement | Stakeholders | Goals | Status | Refined by |
 |---|---|---|---|---|---|
-| NEED-1 | I want a specification that cannot quietly be wrong, so that the code built from it is right. | specification-author, implementer | GOAL-2 | accepted | SA-33, SA-34, SA-35, SA-47, SA-48, SA-50, SA-75, SA-77, SA-82, SA-83, SA-84, SA-91, SA-102, SA-103, SA-130, SA-104, SA-105, SA-106, SA-109, SA-114, SA-150, SA-146, SA-147, SA-135, SA-136, SA-72, SA-129, SA-133, SA-1, SA-2, SA-3, SA-4, SA-5, SA-6, SA-51, SA-95, SA-100, SA-126 |
+| NEED-1 | I want a specification that cannot quietly be wrong, so that the code built from it is right. | specification-author, implementer | GOAL-2 | accepted | SA-33, SA-34, SA-35, SA-47, SA-48, SA-50, SA-75, SA-77, SA-82, SA-83, SA-84, SA-91, SA-102, SA-103, SA-130, SA-104, SA-105, SA-106, SA-109, SA-114, SA-150, SA-146, SA-147, SA-135, SA-136, SA-72, SA-129, SA-133, SA-1, SA-2, SA-3, SA-4, SA-5, SA-6, SA-51, SA-95, SA-100, SA-126, SA-152 |
 | NEED-2 | I want to write a design once and build it in more than one language. | implementer | GOAL-3 | accepted | SA-33, SA-34, SA-36, SA-37, SA-38, SA-39, SA-40, SA-41, SA-42, SA-43, SA-80, SA-81, SA-52, SA-53, SA-54, SA-55, SA-56, SA-49, SA-62, SA-63, SA-65, SA-66, SA-70, SA-77, SA-78, SA-82, SA-83, SA-84, SA-88, SA-89, SA-91, SA-92, SA-93, SA-94, SA-98, SA-99, SA-115, SA-46, SA-61, SA-71, SA-87, SA-116, SA-32, SA-127, SA-9, SA-10 |
 | NEED-3 | I want the documents and diagrams to come from the specification, so they never drift from it. | reviewer, specification-author | GOAL-3 | accepted | SA-22, SA-36, SA-67, SA-75, SA-77, SA-82, SA-83, SA-84, SA-88, SA-91, SA-134, SA-150, SA-7, SA-8, SA-26, SA-16, SA-58, SA-59, SA-60, SA-90, SA-121, SA-148, SA-149, SA-137, SA-19, SA-74 |
 | NEED-4 | I want a big specification split over many files, each about one thing, so I can find what I am looking for. | specification-author, reviewer | GOAL-4 | accepted | SA-11, SA-2 |
@@ -105,6 +113,12 @@ What the stakeholders said they need, the goals each need serves, and the requir
 | NEED-8 | I want to build a specification from the documents and code that exist, without inventing what they do not say, and to see at every step what is still missing and what can already be made. | specification-author, reviewer | GOAL-4 | accepted | SA-131, SA-69, SA-70, SA-46, SA-59, SA-71, SA-136, SA-138, SA-139, SA-17, SA-18, SA-19, SA-107, SA-20, SA-30, SA-44, SA-45, SA-64, SA-110, SA-113, SA-72, SA-76, SA-79, SA-85, SA-86, SA-118, SA-129, SA-133, SA-151, SA-51 |
 | NEED-9 | I want the tests a specification implies, with the ones that matter most written first and the rest listed with the reason they were left out. | specification-author, implementer | GOAL-2 | accepted | SA-31, SA-120, SA-29, SA-28, SA-111, SA-27, SA-21, SA-22, SA-128, SA-131, SA-75 |
 | NEED-10 | I want to show what a specification builds long before it is finished, and to take a remark from someone looking at the result back into the specification, knowing what it reaches, and out again in the next build. | reviewer, specification-author | GOAL-4 | accepted | SA-128, SA-102, SA-106, SA-58, SA-60, SA-116, SA-121, SA-101, SA-117, SA-132, SA-125, SA-108, SA-57, SA-100, SA-140, SA-141, SA-142, SA-143, SA-144, SA-145 |
+
+**Problem on NEED-8:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-8/statement]
+
+**Problem on NEED-9:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-9/statement]
+
+**Problem on NEED-10:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-10/statement]
 
 ## 8. Business requirements
 
@@ -254,6 +268,7 @@ Each requirement as the business asks it: its statement, how important it is, wh
 | SA-95 | specarch shall read every file by the version its version line declares, 1.0.0 and any later 1.0 patch, and every earlier version beside it (0.3, 0.2 and 0.1 of the meta-model, 0.1 of the other formats), each earlier version with a warning naming specarch upgrade; a version line it does not read shall be an error at the line, the file read as 1.0.0 so that every other problem is still listed; and a key meta-model 1.0.0 renamed shall be read under its old spelling as its replacement, with a warning, until 2.0.0. | must | accepted | NEED-1, NEED-7 | GOAL-2, GOAL-4 |
 | SA-100 | specarch try shall evaluate one algorithm's formula, in both builds, on each of its worked examples or on inputs given on the command line, with the specification's definition of the algorithm or a proposed one read from a file in its place, and print for each evaluation its inputs, every operation and call of the formula with the value it gave, in the order they were computed, the result and, for an example, the expected value and whether it holds. | must | proposed | NEED-1, NEED-10 | GOAL-2, GOAL-4 |
 | SA-126 | The validator shall warn, in both builds, at a binding of an implementation file whose framework no element of the design needs, unless an idiom of the file's stacks approves the framework under technologies or the binding is decided in an accepted decision that satisfies a requirement and names under alternatives the simpler option it rejected; the warning shall name what would justify the binding. | must | proposed | NEED-1, NEED-6 | GOAL-2, GOAL-1 |
+| SA-152 | The validator shall warn once at each text of a specification that breaks a measurable rule of its writing standard, Simplified Technical English by default. | should | accepted | NEED-1 | GOAL-2 |
 | SA-140 | A specification shall keep beside it, as records in records/work-packages/, each work package of the delivery - its ID, its release, a title, the requirements it holds by ID (its only content), the packages it comes after, the person or team it is assigned to, its status (proposed, planned, ready, in-progress, done, withdrawn), its effort in the change record's shape and why - and specarch validate shall report, in both builds, a requirement that is not one of the specification or is named by pointer, a release with no record and a package with no record as record_ref at the entry, and a chain of after links that comes back to its package as work_package_cycle, an error at each link on the cycle naming the chain. | must | proposed | NEED-5, NEED-10 | GOAL-1, GOAL-4 |
 | SA-141 | specarch validate shall warn, at the work-package record and in the problems file, in both builds and never at a withdrawn package, work_package_order at a requirement whose satisfying element names an element that only packages outside the package's after chain build, work_package_overlap at a requirement two packages hold, work_package_release at a requirement whose release is not the package's, work_package_unconfigured at a requirement that adds a setting with no default that no deployment of an implementation file gives a value once any deployment gives one, work_package_not_ready at a package marked ready whose requirement is not accepted or has no acceptance criteria, whose satisfying element an open question blocks, or which warns work_package_order, and work_package_unverified at a package marked done with a golden or red test of its requirements that has no passed result in the test-run records. | must | proposed | NEED-5, NEED-10 | GOAL-1, GOAL-4 |
 | SA-142 | specarch document progress shall list, once a work-package record exists, each package with its release, status, assignee, the packages it comes after, its requirements, its effort and what blocks it, and the accepted requirements of a planned release that no package holds as unplanned; and specarch document testplan shall group the design tests by the work package whose requirements they verify, so a package is tested as it lands. | must | proposed | NEED-5, NEED-10 | GOAL-1, GOAL-4 |
@@ -261,9 +276,37 @@ Each requirement as the business asks it: its statement, how important it is, wh
 | SA-144 | specarch plan --brief shall print one page for a work package that a programmer or an agent can work from alone - whether it can start and why not, its requirements with their acceptance criteria, the design elements that meet them, the tests that verify them, the goals its requirements' needs serve, the out-of-scope entries that rule out one of those needs and the others by ID, the quality goals in rank order, and for DevOps the settings, migrations, jobs, processes and monitors it adds or reaches. | must | proposed | NEED-5, NEED-10 | GOAL-1, GOAL-4 |
 | SA-145 | specarch plan --export shall write every work package for a tracker as CSV (quoted as RFC 4180 quotes, with LF line breaks, a list of IDs in one cell separated by commas) or JSON on standard output, and specarch plan --import shall read such a file back and write into each record only what the tracker owns - status, assignedTo and effort - warning, with both values, at a field the specification owns (title, release, after, requirements) that the file changes, at a status or hours that are not valid, at a row naming no package, and at a column it does not read. | must | proposed | NEED-5, NEED-10 | GOAL-1, GOAL-4 |
 
+**Problem on SA-31:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/statement]
+
+**Problem on SA-31:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/acceptance/1]
+
+**Problem on SA-31:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/acceptance/3]
+
+**Problem on SA-31:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/why]
+
 **Insight on SA-31:** A test the specification implies is worth most when it runs; what differs between two projects in one language (how a caller signs in, how a record is stored, how a request is sent) is the harness, so the generated file needs nothing but it.
 
+**Problem on SA-120:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/statement]
+
+**Problem on SA-120:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/acceptance/0]
+
+**Problem on SA-120:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 87 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/acceptance/1]
+
+**Problem on SA-120:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/acceptance/3]
+
+**Problem on SA-120:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/why]
+
 **Insight on SA-120:** What breaks at the system integration test of an estate is most often a call between two modules owned by different teams; the two designs already say the request, the answers, the permission and the time limit, so a test of each call needs nothing but a harness that runs the two modules (ADR-226).
+
+**Problem on SA-29:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/statement]
+
+**Problem on SA-29:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/acceptance/0]
+
+**Problem on SA-29:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/acceptance/1]
+
+**Problem on SA-29:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/acceptance/2]
+
+**Problem on SA-29:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/why]
 
 **Insight on SA-29:** The red paths a specification could not express, a dependency down or slow, a retry, expired data, an expired session, two writers on one record, are the ones a tester forgets and a live system meets; once the design says them, the tests follow from it like every other case.
 
@@ -271,11 +314,37 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Note on SA-29:** From OWASP Session Management Cheat Sheet: All sessions should implement an idle timeout and an absolute timeout. <https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html>
 
+**Problem on SA-28:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-28/statement]
+
+**Problem on SA-28:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-28/acceptance/3]
+
+**Problem on SA-28:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-28/why]
+
 **Insight on SA-28:** The tests a specification implies are only worth listing if writing them out is cheap; a draft the author completes is cheaper than a warning the author copies.
+
+**Problem on SA-111:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-111/statement]
+
+**Problem on SA-111:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-111/acceptance/0]
+
+**Problem on SA-111:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-111/acceptance/1]
+
+**Problem on SA-111:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-111/why]
 
 **Insight on SA-111:** A generated test whose body is written by hand is a test nobody runs until someone writes it; most of a call is already in the design, and saying how many bodies are owed shows what is left (ADR-213).
 
+**Problem on SA-27:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-27/statement]
+
+**Problem on SA-27:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-27/acceptance/0]
+
+**Problem on SA-27:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-27/why]
+
 **Insight on SA-27:** A generator can only write a test from data it can read, and data checked against the design cannot describe a record that could never exist.
+
+**Problem on SA-21:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-21/statement]
+
+**Problem on SA-21:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-21/acceptance/0]
+
+**Problem on SA-21:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 1 is in the passive voice ("is chosen by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-21/why]
 
 **Insight on SA-21:** Every case a design implies cannot be tested on every project, so the sample is chosen by risk, and the risk is read from the specification rather than from a tester's memory.
 
@@ -285,165 +354,1079 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Note on SA-21:** From ISO/IEC/IEEE 29119-4, Software and systems engineering, Software testing, Part 4, Test techniques, 2021, clause 5.4.1: Error guessing designs test cases from knowledge of the mistakes that are commonly made.
 
+**Problem on SA-22:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-22/statement]
+
+**Problem on SA-22:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-22/acceptance/0]
+
 **Insight on SA-22:** A case left out is a decision, and a decision the reader cannot see is one nobody can question.
+
+**Problem on SA-128:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 129 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/statement]
+
+**Problem on SA-128:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/acceptance/0]
+
+**Problem on SA-128:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/acceptance/1]
+
+**Problem on SA-128:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/acceptance/2]
+
+**Problem on SA-128:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/acceptance/4]
+
+**Problem on SA-128:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 1 is in the passive voice ("is run by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/why]
 
 **Insight on SA-128:** The tests a specification implies are only worth what a run of them in the customer's environment shows, and that environment is run by people who have neither the specification nor the project's harness; a package that holds the cases as data, run by the program that made it, needs nothing on their host but that program, and its results come back as a file the specification's own test-run record maps case by case (ADR-233).
 
 **Note on SA-128:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 8: Actual results, test results and the test execution log are dynamic test documentation items: what was run, when, and with what outcome. <https://www.iso.org/standard/79429.html>
 
+**Problem on SA-131:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 87 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/statement]
+
+**Problem on SA-131:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 96 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/acceptance/0]
+
+**Problem on SA-131:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/acceptance/1]
+
+**Problem on SA-131:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/acceptance/2]
+
+**Problem on SA-131:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/why]
+
 **Insight on SA-131:** A team that already has test scripts has the test cases a stakeholder wrote down, often with a step or a result missing; reading them into the specification, with a question for each missing part instead of a guess, puts that knowledge where the derived cases are, and the test joins the package once a person settles what is missing (ADR-235).
 
 **Note on SA-131:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 8: Actual results, test results and the test execution log are dynamic test documentation items: what was run, when, and with what outcome. <https://www.iso.org/standard/79429.html>
 
+**Problem on SA-33:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-33/statement]
+
+**Problem on SA-33:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-33/acceptance/0]
+
+**Problem on SA-33:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-33/acceptance/3]
+
+**Problem on SA-33:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-33/why]
+
 **Insight on SA-33:** Which fields are personal, which are encrypted and whether a delete can be undone are facts a client, a tester and an auditor need; written in the design, they are checked where a mistake would leak data, and the tests follow from them.
+
+**Problem on SA-34:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-34/statement]
+
+**Problem on SA-34:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-34/acceptance/0]
+
+**Problem on SA-34:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-34/acceptance/2]
+
+**Problem on SA-34:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-34/acceptance/3]
+
+**Problem on SA-34:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-34/why]
 
 **Insight on SA-34:** Which fields a client may filter and sort by, how large a page or a request may be, and what a refusal looks like are part of the interface; a client that guesses them is refused, and a tester who does not know them misses the cases at their edges.
 
 **Note on SA-34:** From RFC 9457, Problem Details for HTTP APIs, 2023, clause 3: A problem details object carries a type URI that identifies the problem type, a short human-readable title, and the HTTP status code; a client branches on the type. <https://www.rfc-editor.org/rfc/rfc9457>
 
+**Problem on SA-35:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-35/statement]
+
+**Problem on SA-35:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-35/acceptance/0]
+
+**Problem on SA-35:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-35/acceptance/1]
+
+**Problem on SA-35:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-35/why]
+
 **Insight on SA-35:** What runs at night or on a queue is the part of a system nobody watches, and the part a test plan forgets; written in the design, its tests follow from it like an operation's.
+
+**Problem on SA-47:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-47/statement]
+
+**Problem on SA-47:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 102 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-47/acceptance/0]
+
+**Problem on SA-47:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-47/acceptance/1]
+
+**Problem on SA-47:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-47/acceptance/3]
+
+**Problem on SA-47:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-47/acceptance/4]
+
+**Problem on SA-47:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-47/why]
 
 **Insight on SA-47:** An approval that lives only in an external engine's configuration, or in prose, cannot be checked against the roles and permissions of the design, and the rule most worth testing, that nobody approves their own request, is the one a hand-written test plan forgets.
 
+**Problem on SA-36:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-36/statement]
+
+**Problem on SA-36:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-36/acceptance/0]
+
+**Problem on SA-36:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-36/acceptance/1]
+
+**Problem on SA-36:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-36/acceptance/2]
+
+**Problem on SA-36:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-36/why]
+
 **Insight on SA-36:** The server interface of a Go service is written by a standard OpenAPI generator in strict mode, so the document is where the design reaches the code; written by hand, it drifts from the design on the first change.
+
+**Problem on SA-37:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-37/statement]
+
+**Problem on SA-37:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-37/acceptance/0]
+
+**Problem on SA-37:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-37/acceptance/2]
+
+**Problem on SA-37:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-37/acceptance/5]
+
+**Problem on SA-37:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-37/why]
 
 **Insight on SA-37:** The schema is where a design reaches the data, and four engines read one design four ways; the rows say each way once, and the migration written from them cannot drift from the design.
 
+**Problem on SA-38:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-38/statement]
+
+**Problem on SA-38:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-38/acceptance/0]
+
+**Problem on SA-38:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-38/acceptance/1]
+
+**Problem on SA-38:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-38/acceptance/3]
+
+**Problem on SA-38:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-38/why]
+
 **Insight on SA-38:** A migration that has run on a database is history; writing the next one from the design, and refusing what could lose data unless it is asked for, is the expand and contract pattern kept honest by the tool.
+
+**Problem on SA-39:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-39/statement]
+
+**Problem on SA-39:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-39/acceptance/0]
+
+**Problem on SA-39:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-39/acceptance/1]
+
+**Problem on SA-39:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-39/why]
 
 **Insight on SA-39:** A service on dxlib binds its handlers to the document at start, so the document is the route table; written from the design, the route table cannot drift from it, and the list of unenforced constraints says where the service checks what the library does not.
 
+**Problem on SA-40:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-40/statement]
+
+**Problem on SA-40:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-40/acceptance/0]
+
+**Problem on SA-40:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-40/acceptance/1]
+
+**Problem on SA-40:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-40/acceptance/2]
+
+**Problem on SA-40:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-40/acceptance/3]
+
+**Problem on SA-40:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-40/why]
+
 **Insight on SA-40:** The handlers, tables and seeds of a dxlib service follow from its design and its dxlib document; written by hand they drift from both, and the constraints dxlib does not enforce are easy to miss.
+
+**Problem on SA-41:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-41/statement]
+
+**Problem on SA-41:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-41/acceptance/0]
+
+**Problem on SA-41:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-41/acceptance/1]
+
+**Problem on SA-41:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-41/acceptance/2]
+
+**Problem on SA-41:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-41/why]
 
 **Insight on SA-41:** Every list page shows a row with names and counts joined onto it; written by hand, the join drifts from the relations it follows, and a client cannot tell from the document which fields it may filter by.
 
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/statement]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/0]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/1]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/2]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/3]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/4]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 93 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/5]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/6]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 2 is in the passive voice ("is keyed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/7]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 83 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/8]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/10]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/acceptance/11]
+
+**Problem on SA-42:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-42/why]
+
 **Insight on SA-42:** Left out of the design, where a person goes after each step is decided by whoever builds the screen, so screens of one application drift apart, and no reviewer sees the flow until it runs.
+
+**Problem on SA-43:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-43/statement]
+
+**Problem on SA-43:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-43/acceptance/0]
+
+**Problem on SA-43:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-43/acceptance/3]
+
+**Problem on SA-43:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("was reproduced by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-43/acceptance/4]
+
+**Problem on SA-43:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-43/acceptance/5]
+
+**Problem on SA-43:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-43/acceptance/6]
+
+**Problem on SA-43:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-43/why]
 
 **Insight on SA-43:** A screen written by hand drifts from the pages, states and messages the owner reviewed; written from them, it says what the design says, and a change to the design reaches the screen on the next run.
 
+**Problem on SA-80:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-80/statement]
+
+**Problem on SA-80:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-80/acceptance/0]
+
+**Problem on SA-80:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-80/acceptance/1]
+
+**Problem on SA-80:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-80/acceptance/2]
+
+**Problem on SA-80:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-80/acceptance/3]
+
+**Problem on SA-80:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 104 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-80/acceptance/4]
+
+**Problem on SA-80:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-80/acceptance/5]
+
+**Problem on SA-80:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-80/why]
+
 **Insight on SA-80:** A list on its own is a screen nobody can act from; the first things a person does with it are open a record and go back, and a design whose pages cannot be reached from each other cannot be shown at the user acceptance test.
+
+**Problem on SA-81:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-81/statement]
+
+**Problem on SA-81:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 105 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-81/acceptance/0]
+
+**Problem on SA-81:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 98 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-81/acceptance/1]
+
+**Problem on SA-81:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-81/acceptance/2]
+
+**Problem on SA-81:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 154 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-81/acceptance/3]
+
+**Problem on SA-81:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-81/acceptance/4]
+
+**Problem on SA-81:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-81/why]
 
 **Insight on SA-81:** Forms are where people put data into the system, and where a mistake costs most; a design whose forms exist only on Next.js cannot be shown at the user acceptance test by a project on the plain JavaScript stack.
 
+**Problem on SA-52:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-52/statement]
+
+**Problem on SA-52:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-52/acceptance/0]
+
+**Problem on SA-52:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 1 is in the passive voice ("is sent by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-52/acceptance/1]
+
+**Problem on SA-52:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-52/acceptance/2]
+
+**Problem on SA-52:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-52/acceptance/3]
+
+**Problem on SA-52:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 98 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-52/acceptance/4]
+
+**Problem on SA-52:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-52/acceptance/5]
+
+**Problem on SA-52:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-52/why]
+
 **Insight on SA-52:** The project that asked builds its screens on Next.js and Carbon, and a screen written by hand there drifts from the design as one in plain JavaScript does; sign-in comes first because it stands in front of every other screen.
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/statement]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/acceptance/0]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 130 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/acceptance/1]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/acceptance/2]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/acceptance/3]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/acceptance/4]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/acceptance/5]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/acceptance/6]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/acceptance/7]
+
+**Problem on SA-53:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-53/why]
 
 **Insight on SA-53:** A menu entry that opens a page its reader is refused is reported as a broken feature, and a list is most of what a back-office screen is; the guard and the menu read one permission so they cannot drift apart.
 
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/statement]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/acceptance/0]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; sentence 1 is in the passive voice ("is drawn by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/acceptance/1]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 1 is in the passive voice ("is sent by"); put who acts first; sentence 2 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/acceptance/2]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/acceptance/3]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/acceptance/4]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/acceptance/5]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 106 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/acceptance/6]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/acceptance/7]
+
+**Problem on SA-54:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-54/why]
+
 **Insight on SA-54:** Forms and views are the rest of a back-office screen, and a form that checks less than the service refuses, or a different rule than it, sends the person a refusal they could have been spared; a hook keeps what the design cannot say in a file the generator never overwrites.
+
+**Problem on SA-55:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-55/statement]
+
+**Problem on SA-55:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-55/acceptance/0]
+
+**Problem on SA-55:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; sentence 1 is in the passive voice ("are checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-55/acceptance/1]
+
+**Problem on SA-55:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-55/acceptance/2]
+
+**Problem on SA-55:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-55/acceptance/3]
+
+**Problem on SA-55:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-55/acceptance/4]
+
+**Problem on SA-55:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-55/acceptance/5]
+
+**Problem on SA-55:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-55/why]
 
 **Insight on SA-55:** Rows under a record, a confirmation that keeps a reason, and a request that waits for a second person are the parts of a back-office screen that decide what is written and by whom; drawn from the specification, the screen sends what the service takes and refuses what it would refuse.
 
+**Problem on SA-56:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-56/statement]
+
+**Problem on SA-56:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-56/acceptance/0]
+
+**Problem on SA-56:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-56/acceptance/1]
+
+**Problem on SA-56:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-56/acceptance/2]
+
+**Problem on SA-56:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-56/acceptance/3]
+
+**Problem on SA-56:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-56/acceptance/4]
+
+**Problem on SA-56:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-56/acceptance/5]
+
+**Problem on SA-56:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-56/why]
+
 **Insight on SA-56:** A route written by hand per operation, a key used with no entry in the second language, and colours typed again into a component library are the parts of a front end that drift from the specification without anyone seeing; generated from it, they follow it.
+
+**Problem on SA-48:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-48/statement]
+
+**Problem on SA-48:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-48/acceptance/0]
+
+**Problem on SA-48:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-48/acceptance/1]
+
+**Problem on SA-48:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-48/why]
 
 **Insight on SA-48:** Data passed around but never stored, a diagnostic, a summary or a token's claims, was written as an entity with a made-up key, so the generators gave it a table nobody uses and a reader of the specification could not tell it from a stored record.
 
+**Problem on SA-49:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-49/statement]
+
+**Problem on SA-49:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-49/acceptance/0]
+
+**Problem on SA-49:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-49/acceptance/1]
+
+**Problem on SA-49:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-49/acceptance/2]
+
+**Problem on SA-49:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-49/why]
+
 **Insight on SA-49:** An API that names its properties in snake_case could not be specified without renaming its contract, and a document generated from the renamed specification would differ from the one every client already calls.
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/statement]
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/acceptance/0]
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 90 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/acceptance/1]
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/acceptance/2]
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/acceptance/3]
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/acceptance/4]
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/acceptance/5]
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/acceptance/7]
+
+**Problem on SA-50:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-50/why]
 
 **Insight on SA-50:** A member's address or a list of phone numbers is a value with no identity that a record holds, and a design could only write its parts as loose fields of the entity or make it an entity with a made-up key.
 
+**Problem on SA-62:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-62/statement]
+
+**Problem on SA-62:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-62/acceptance/0]
+
+**Problem on SA-62:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-62/acceptance/2]
+
+**Problem on SA-62:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-62/why]
+
 **Insight on SA-62:** A system whose token's roles claim and permission tables write DESK_SUPERVISOR came out of extract permissions with no role at all, and a specification that wrote its roles in upper case would break the one naming rule every role and its generated names follow.
+
+**Problem on SA-63:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-63/statement]
+
+**Problem on SA-63:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-63/acceptance/0]
+
+**Problem on SA-63:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-63/acceptance/1]
+
+**Problem on SA-63:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-63/acceptance/2]
+
+**Problem on SA-63:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-63/acceptance/3]
+
+**Problem on SA-63:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-63/why]
 
 **Insight on SA-63:** A system checked by pattern rows names no permission anywhere, and a role with a `*` row beside a `get` row came out of a printer with two names and nothing saying one covers the other; the matrix a reviewer reads has to show what each role reaches.
 
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/statement]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/acceptance/0]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/acceptance/1]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/acceptance/2]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/acceptance/3]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/acceptance/4]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/acceptance/5]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/acceptance/6]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/acceptance/7]
+
+**Problem on SA-65:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-65/why]
+
 **Insight on SA-65:** An estate of modules owned by different teams is specified one module at a time, and a module keeps another's customer number, picks from another's list and calls another's operations; with $ref reaching only its own specification, those links were prose, and nothing checked them when the two specifications met.
+
+**Problem on SA-66:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-66/statement]
+
+**Problem on SA-66:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-66/acceptance/0]
+
+**Problem on SA-66:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-66/acceptance/1]
+
+**Problem on SA-66:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-66/acceptance/2]
+
+**Problem on SA-66:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-66/why]
 
 **Insight on SA-66:** An estate's consistency is checked where the estate is, in one run over every module, and the umbrella that does it lists and pins the modules rather than copying them, so each team's specification stays the one truth of its module.
 
+**Problem on SA-67:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-67/statement]
+
+**Problem on SA-67:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-67/acceptance/1]
+
+**Problem on SA-67:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-67/acceptance/2]
+
+**Problem on SA-67:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-67/why]
+
 **Insight on SA-67:** A note from inside the team must never reach the customer's documents, and a rule read by people does not keep it out; one key on the element and one check of what names it do.
+
+**Problem on SA-68:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-68/statement]
+
+**Problem on SA-68:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-68/acceptance/2]
+
+**Problem on SA-68:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-68/acceptance/3]
+
+**Problem on SA-68:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-68/why]
 
 **Insight on SA-68:** A promise in the customer's documents that another component keeps belongs in the specification, and without a form for it the validator asks for what satisfies and verifies it here, or the promise is left out and its trace is lost.
 
+**Problem on SA-69:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-69/statement]
+
+**Problem on SA-69:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-69/acceptance/0]
+
+**Problem on SA-69:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-69/acceptance/1]
+
+**Problem on SA-69:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; sentence 1 is in the passive voice ("is answered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-69/why]
+
 **Insight on SA-69:** A question that asks for a document is answered by sending it, not by deciding, and a list that puts it among the decisions asks the wrong thing of the wrong person; a split answer written in prose loses where the open half came from; and a list of every question in one cell cannot be read once a specification has many.
+
+**Problem on SA-70:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-70/statement]
+
+**Problem on SA-70:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-70/acceptance/0]
+
+**Problem on SA-70:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-70/acceptance/1]
+
+**Problem on SA-70:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-70/acceptance/2]
+
+**Problem on SA-70:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-70/acceptance/3]
+
+**Problem on SA-70:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-70/acceptance/4]
+
+**Problem on SA-70:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-70/why]
 
 **Insight on SA-70:** Read from an estate's sources, each generated key, each index and each list route was a could question on every table or route, so most of the questions an owner read were noise; and what a reader read but no generator wrote back would be lost the first time the schema or the API was generated.
 
+**Problem on SA-75:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 82 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-75/statement]
+
+**Problem on SA-75:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 71 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-75/acceptance/0]
+
+**Problem on SA-75:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-75/acceptance/1]
+
+**Problem on SA-75:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-75/acceptance/2]
+
+**Problem on SA-75:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-75/why]
+
 **Insight on SA-75:** A service that forwards by the token's audience had no place in its own specification, so the one behaviour it exists for was recorded as a surface not read; written as an element, its token, its table and its refusals are checked, drawn and tested like an operation's.
+
+**Problem on SA-77:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 104 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-77/statement]
+
+**Problem on SA-77:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-77/acceptance/0]
+
+**Problem on SA-77:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-77/acceptance/1]
+
+**Problem on SA-77:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-77/acceptance/2]
+
+**Problem on SA-77:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-77/acceptance/3]
+
+**Problem on SA-77:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-77/acceptance/4]
+
+**Problem on SA-77:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-77/acceptance/5]
+
+**Problem on SA-77:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-77/why]
 
 **Insight on SA-77:** A service whose operations travel in an encrypted envelope, or that streams large files, could not say so in its specification, so a client built from it would send plain JSON to an endpoint that expects an envelope, and a document would show a field table where a stream of bytes travels.
 
+**Problem on SA-78:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-78/statement]
+
+**Problem on SA-78:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-78/acceptance/0]
+
+**Problem on SA-78:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 100 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-78/acceptance/1]
+
+**Problem on SA-78:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-78/acceptance/2]
+
+**Problem on SA-78:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-78/acceptance/3]
+
+**Problem on SA-78:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-78/acceptance/4]
+
+**Problem on SA-78:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-78/acceptance/5]
+
+**Problem on SA-78:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-78/why]
+
 **Insight on SA-78:** The iPhone is the platform the owner's own apps are built for, and a screen written by hand there drifts from the design as one on the web does; the roadmap names SwiftUI the default for the iPhone, and the same pages drawn twice from one specification are the check that the design, not a stack, holds the screens.
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 113 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/statement]
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/acceptance/0]
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/acceptance/1]
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/acceptance/2]
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/acceptance/3]
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/acceptance/4]
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/acceptance/6]
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/acceptance/7]
+
+**Problem on SA-82:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-82/why]
 
 **Insight on SA-82:** A member sees only their own loans, and a tenant's staff only their organisation's records, and the meta-model could say neither, so the rule lived in prose beside the role and the service enforced what no test derived and no policy carried.
 
+**Problem on SA-83:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 116 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-83/statement]
+
+**Problem on SA-83:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-83/acceptance/0]
+
+**Problem on SA-83:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-83/acceptance/1]
+
+**Problem on SA-83:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-83/acceptance/2]
+
+**Problem on SA-83:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-83/acceptance/3]
+
+**Problem on SA-83:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-83/acceptance/4]
+
+**Problem on SA-83:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-83/acceptance/5]
+
+**Problem on SA-83:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-83/why]
+
 **Insight on SA-83:** An identity service served routes open only to named machine clients, routes that also required a signed request, and a route closed to everyone, and each had to be written as a permission with prose, which lost the default-deny caller list and the signature, and a closed route needed a placeholder role, since a permission no role grants is a fail-closed error.
+
+**Problem on SA-84:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 128 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-84/statement]
+
+**Problem on SA-84:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-84/acceptance/0]
+
+**Problem on SA-84:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 107 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-84/acceptance/1]
+
+**Problem on SA-84:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-84/acceptance/2]
+
+**Problem on SA-84:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-84/acceptance/3]
+
+**Problem on SA-84:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-84/acceptance/4]
+
+**Problem on SA-84:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-84/why]
 
 **Insight on SA-84:** An identity service issues access, refresh, step-up, delegated and machine tokens, each with its own claims and lifetime, and the claims were only in prose, so a requirement such as the actor claim never equals the subject could not be checked against the binding, a token minted for one service could be replayed at the next, and a refusal left no event behind.
 
+**Problem on SA-88:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-88/statement]
+
+**Problem on SA-88:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-88/acceptance/1]
+
+**Problem on SA-88:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-88/acceptance/2]
+
+**Problem on SA-88:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 87 words, more than 25 for a description; sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-88/acceptance/3]
+
+**Problem on SA-88:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-88/acceptance/4]
+
+**Problem on SA-88:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-88/acceptance/5]
+
+**Problem on SA-88:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-88/acceptance/6]
+
+**Problem on SA-88:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-88/why]
+
 **Insight on SA-88:** The clients, the roles and the trust domain are facts of the whole estate, not of one service, and every hop of a call must check the same names; kept in each module they drift apart, and kept in the umbrella they would put design into a file that only lists and pins the modules (ADR-107).
+
+**Problem on SA-89:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-89/statement]
+
+**Problem on SA-89:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-89/acceptance/0]
+
+**Problem on SA-89:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-89/acceptance/1]
+
+**Problem on SA-89:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-89/acceptance/2]
+
+**Problem on SA-89:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 116 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-89/acceptance/5]
+
+**Problem on SA-89:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-89/why]
 
 **Insight on SA-89:** An estate written from its code has its application, caller and audience checks in middleware the project writes its own way; read as nothing, the operations look open to any caller, and guessed, a condition on a grant could be written where none holds (ADR-106, ADR-109, ADR-111).
 
+**Problem on SA-91:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-91/statement]
+
+**Problem on SA-91:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-91/acceptance/0]
+
+**Problem on SA-91:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 92 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-91/acceptance/1]
+
+**Problem on SA-91:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-91/acceptance/2]
+
+**Problem on SA-91:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-91/why]
+
 **Insight on SA-91:** In a multi-tenant suite every role's rule over every tenant-owned entity is the same expression, written by hand hundreds of times, and an entity whose rules are forgotten is reached whole by every tenant with no word from the validator (ADR-179).
+
+**Problem on SA-92:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-92/statement]
+
+**Problem on SA-92:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-92/acceptance/0]
+
+**Problem on SA-92:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-92/acceptance/1]
+
+**Problem on SA-92:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-92/acceptance/2]
+
+**Problem on SA-92:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-92/why]
 
 **Insight on SA-92:** A website is mostly pages of copy, images and links; without a page kind for them the site is written by hand around the generated forms, and its copy has no place among the strings a translation covers (ADR-181).
 
+**Problem on SA-93:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 82 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-93/statement]
+
+**Problem on SA-93:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 83 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-93/acceptance/0]
+
+**Problem on SA-93:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-93/acceptance/1]
+
+**Problem on SA-93:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-93/acceptance/2]
+
+**Problem on SA-93:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-93/acceptance/3]
+
+**Problem on SA-93:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-93/acceptance/4]
+
+**Problem on SA-93:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-93/acceptance/5]
+
+**Problem on SA-93:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 1 is in the passive voice ("were written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-93/why]
+
 **Insight on SA-93:** An information system with single sign-on had no element for the redirect, the callback, the state, the nonce and the identity token's checks, so the flow and its refusals were written by hand, untraced and untested by anything the specification produced (ADR-182).
+
+**Problem on SA-94:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-94/statement]
+
+**Problem on SA-94:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-94/acceptance/0]
+
+**Problem on SA-94:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-94/acceptance/1]
+
+**Problem on SA-94:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-94/acceptance/2]
+
+**Problem on SA-94:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("is built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-94/acceptance/4]
+
+**Problem on SA-94:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("is built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-94/why]
 
 **Insight on SA-94:** An editor or a live view is built by hand, and without a page kind for it the screen had no route, guard, menu entry, flow or derived test in the design (ADR-183).
 
 **Problem on SA-98:** warning: requirement_unverified: no test, commissioning check or monitor verifies requirement SA-98; add verifies: [SA-98] to the test that shows it is met [requirement_unverified@requirements/requirements/design-keywords.yaml#/requirements/SA-98]
 
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 94 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/statement]
+
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/acceptance/0]
+
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/acceptance/1]
+
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/acceptance/2]
+
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 91 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/acceptance/3]
+
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/acceptance/4]
+
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/acceptance/5]
+
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/acceptance/6]
+
+**Problem on SA-98:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-98/why]
+
 **Insight on SA-98:** State diagrams and state variables are among the most important parts of a system architecture, and the design could say only an entity's control state and its moves, so retry counts, deadlines, conditions, a second machine of an entity and the machines of things not stored were written outside the specification, undrawn and unchecked (ADR-189 to ADR-192); nothing in a machine is left to the implementation or to a reading, the owner's word of 2026-10-26 (ADR-193).
+
+**Problem on SA-99:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 105 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-99/statement]
+
+**Problem on SA-99:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-99/acceptance/0]
+
+**Problem on SA-99:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-99/acceptance/1]
+
+**Problem on SA-99:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-99/acceptance/2]
+
+**Problem on SA-99:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-99/acceptance/3]
+
+**Problem on SA-99:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-99/acceptance/4]
+
+**Problem on SA-99:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-99/why]
 
 **Insight on SA-99:** A date-time without its zone is read in whatever zone the reader runs in, so the same value means two instants on two hosts and a date is turned into an instant by a guess; the owner's rule of 2026-10-26 is that a date-time carries its zone everywhere, that a zoneless one says why, and that a date meets the clock only in the zone the specification declares (ADR-193, ADR-194).
 
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/statement]
+
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/acceptance/0]
+
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/acceptance/1]
+
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/acceptance/2]
+
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/acceptance/3]
+
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/acceptance/5]
+
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/acceptance/6]
+
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/acceptance/7]
+
+**Problem on SA-102:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; sentence 2 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-102/why]
+
 **Insight on SA-102:** A person meets an application through its pages, in the order they reach them, and the analyst writing the specification asks what each role sees first, what every person has whatever their role, and which fields a role may change or see; until each is written, the screens fall back on a menu nobody chose and a form that shows every field to everyone. A gap in the navigation is found by a check rather than by a reader, and is a question the walkthrough asks (ADR-197).
+
+**Problem on SA-103:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-103/statement]
+
+**Problem on SA-103:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-103/acceptance/0]
+
+**Problem on SA-103:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-103/acceptance/1]
+
+**Problem on SA-103:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-103/acceptance/2]
+
+**Problem on SA-103:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 71 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-103/acceptance/3]
+
+**Problem on SA-103:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-103/why]
 
 **Insight on SA-103:** The workflows read since the sequential subset was taken route a request by its amount or kind, ask a clerk to check something before anyone approves, wait for a payment to arrive, and undo a reservation when a later step fails; written outside the workflow, none of them is checked against the subject, the roles or the operations, and none gets a test.
 
+**Problem on SA-130:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-130/statement]
+
+**Problem on SA-130:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-130/acceptance/0]
+
+**Problem on SA-130:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 106 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-130/acceptance/2]
+
+**Problem on SA-130:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-130/acceptance/3]
+
+**Problem on SA-130:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-130/acceptance/4]
+
+**Problem on SA-130:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-130/why]
+
 **Insight on SA-130:** A business process changes over weeks or months, and during that time the team builds the new process while people still work by the old one; written only as the new one, what the move adds, changes and removes is found by reading two versions side by side, and the pages, approvers and tests the move reaches are found late, in acceptance.
+
+**Problem on SA-104:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-104/statement]
+
+**Problem on SA-104:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 1 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-104/acceptance/0]
+
+**Problem on SA-104:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-104/acceptance/1]
+
+**Problem on SA-104:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-104/acceptance/2]
+
+**Problem on SA-104:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-104/acceptance/3]
+
+**Problem on SA-104:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-104/acceptance/4]
+
+**Problem on SA-104:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-104/why]
 
 **Insight on SA-104:** A business states many rules as cases, and keeps them as a table; written as a formula the cases nobody decided are hidden, since the formula gives a value for them anyway. A table checked for overlap and gaps names those cases, so each is decided by a person, and each rule stays a test (ADR-199).
 
+**Problem on SA-105:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 103 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-105/statement]
+
+**Problem on SA-105:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-105/acceptance/0]
+
+**Problem on SA-105:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-105/acceptance/1]
+
+**Problem on SA-105:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 92 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-105/acceptance/2]
+
+**Problem on SA-105:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-105/acceptance/3]
+
+**Problem on SA-105:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-105/why]
+
 **Insight on SA-105:** An integration is where a system most often fails in production, and the decisions that make it fail are taken in nobody's specification today; how the other system is called, what is sent, what is tried again and what the caller is answered when it fails. Written beside the call they are checked against both sides and each gets a test (ADR-200).
+
+**Problem on SA-106:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-106/statement]
+
+**Problem on SA-106:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-106/acceptance/0]
+
+**Problem on SA-106:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-106/acceptance/1]
+
+**Problem on SA-106:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-106/why]
 
 **Insight on SA-106:** A person checks a mapping faster on a case they recognise than on its expressions, and a mapping's decision taken on an example is checked forever after once the example is a test (ADR-207).
 
+**Problem on SA-109:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 107 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-109/statement]
+
+**Problem on SA-109:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 108 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-109/acceptance/0]
+
+**Problem on SA-109:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-109/acceptance/1]
+
+**Problem on SA-109:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-109/acceptance/2]
+
+**Problem on SA-109:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 107 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-109/acceptance/3]
+
+**Problem on SA-109:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-109/why]
+
 **Insight on SA-109:** A daemon, a scheduled loop or a system service had to be written as a job with commands, which demanded a permission and caller cases it cannot have, while its restart, crash loop, signals and bad configuration, what goes wrong with such a program, had no key and no test (ADR-211).
+
+**Problem on SA-114:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 87 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-114/statement]
+
+**Problem on SA-114:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 113 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-114/acceptance/0]
+
+**Problem on SA-114:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-114/acceptance/1]
+
+**Problem on SA-114:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-114/acceptance/2]
+
+**Problem on SA-114:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-114/acceptance/3]
+
+**Problem on SA-114:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-114/why]
 
 **Insight on SA-114:** A service that serves a browser application answers its document, its files and a health probe by hand, outside the permission and test checks, because none is an operation; a route holds what the design fixes about each, and the stack writes what only it has (ADR-216).
 
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; sentence 1 is in the passive voice ("are compared by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/statement]
+
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/acceptance/0]
+
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/acceptance/1]
+
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/acceptance/2]
+
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/acceptance/3]
+
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/acceptance/4]
+
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/acceptance/5]
+
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/acceptance/6]
+
+**Problem on SA-115:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-115/why]
+
 **Insight on SA-115:** A project that avoids a JavaScript build chain wrote its pages and the data files that mirror the specification's menus, pages and operations by hand, so every change was made twice, and no generator wrote for that stack (ADR-218).
+
+**Problem on SA-134:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-134/statement]
+
+**Problem on SA-134:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-134/acceptance/0]
+
+**Problem on SA-134:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-134/acceptance/1]
+
+**Problem on SA-134:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-134/acceptance/2]
+
+**Problem on SA-134:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-134/why]
 
 **Insight on SA-134:** Teams that deliver to Indonesian customers hand them documents in Indonesian, and translating a generated document by hand loses the next regeneration; the catalog makes the translation part of the program.
 
+**Problem on SA-150:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 89 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-150/statement]
+
+**Problem on SA-150:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-150/acceptance/0]
+
+**Problem on SA-150:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-150/acceptance/1]
+
+**Problem on SA-150:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-150/acceptance/2]
+
+**Problem on SA-150:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-150/acceptance/3]
+
+**Problem on SA-150:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-keywords.yaml#/requirements/SA-150/why]
+
 **Insight on SA-150:** Needs, requirements and tests do not show one case as a sequence across requirements and operations; that sequence lived only in test steps, so a reader could not follow a case per topic and nothing checked it. A scenario holds it on the design side, where validate checks every name it gives (ADR-251).
+
+**Problem on SA-146:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/statement]
+
+**Problem on SA-146:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/0]
+
+**Problem on SA-146:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/1]
+
+**Problem on SA-146:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/3]
+
+**Problem on SA-146:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/4]
+
+**Problem on SA-146:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/6]
+
+**Problem on SA-146:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/why]
 
 **Insight on SA-146:** A weakness written into the design is built into every stack the design is generated for, and costs least to change while it is still a line of the specification; a warning at that line, naming what to change, makes the security decision visible to the person who writes it and to the reviewer (ADR-247).
 
 **Note on SA-146:** From OWASP API Security Top 10, 2023, clause API1:2023: Broken object level authorisation is the most common and most damaging API weakness: an endpoint that takes an object's identifier must check that the caller may act on that object. <https://owasp.org/API-Security/editions/2023/en/0x11-t10/>
 
+**Problem on SA-147:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-147/statement]
+
+**Problem on SA-147:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-147/acceptance/0]
+
+**Problem on SA-147:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-147/why]
+
 **Insight on SA-147:** SARIF readers group results by a rule's tags, and a tool that traces a finding from the specification into the code needs a name it can cite across releases (ADR-247, ADR-156).
+
+**Problem on SA-26:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-26/statement]
 
 **Insight on SA-26:** Reviewers and operators read what changed and why in documents; kept apart from the specification, the history stays out of it and still reaches them.
 
+**Problem on SA-14:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 1 is in the passive voice ("be produced by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-14/statement]
+
 **Note on SA-14:** From Protocol buffers compiler plug-in protocol, plugin.proto, 2024: A plug-in reads a CodeGeneratorRequest from standard input and writes a CodeGeneratorResponse to standard output; protoc writes the files, so a plug-in never touches the disk. <https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/compiler/plugin.proto>
+
+**Problem on SA-15:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-15/statement]
+
+**Problem on SA-15:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-15/acceptance/0]
+
+**Problem on SA-15:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-15/why]
 
 **Insight on SA-15:** A reader can skip every Insight and Note and still read the document, or read only them to follow the reasoning; a label on each makes both possible.
 
+**Problem on SA-16:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-16/statement]
+
 **Note on SA-16:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 7.2 and 8.3: A test plan and test case specifications are the test documentation items of a project. <https://www.iso.org/standard/79429.html>
+
+**Problem on SA-46:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-46/statement]
+
+**Problem on SA-46:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-46/acceptance/0]
+
+**Problem on SA-46:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-46/acceptance/2]
+
+**Problem on SA-46:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-46/why]
 
 **Insight on SA-46:** A system read from its sources often holds parts another team builds and changes, such as a shared table or a service behind the same gateway; the specification must describe them, since the project's code depends on them and its sources cite them, but a project that generated them would overwrite the other team's work or fight it on every change.
 
+**Problem on SA-58:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-58/statement]
+
+**Problem on SA-58:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-58/acceptance/0]
+
+**Problem on SA-58:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-58/acceptance/1]
+
+**Problem on SA-58:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-58/acceptance/2]
+
+**Problem on SA-58:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 1 is in the passive voice ("is reviewed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-58/why]
+
 **Insight on SA-58:** A workflow is reviewed by people who read BPMN diagrams and run BPMN engines, so the design must reach them in that format; written by hand, the diagram drifts from the workflow on the first change, and one that cannot be read back cannot take a change made in a modeller back into the specification.
+
+**Problem on SA-59:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-59/statement]
+
+**Problem on SA-59:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-59/acceptance/0]
+
+**Problem on SA-59:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-59/acceptance/1]
+
+**Problem on SA-59:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-59/acceptance/2]
+
+**Problem on SA-59:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-59/why]
 
 **Insight on SA-59:** The people who answer the questions judge a result faster from the code and screens than from documents, and a compiler that stops at the first gap hides every other one; a draft that says what it is, with each gap at its entry, shows both without letting unapproved code pass for approved.
 
+**Problem on SA-60:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-60/statement]
+
+**Problem on SA-60:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-60/acceptance/0]
+
+**Problem on SA-60:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-60/acceptance/2]
+
+**Problem on SA-60:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-60/acceptance/3]
+
+**Problem on SA-60:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-60/why]
+
 **Insight on SA-60:** Reviewers and testers read a specification long before it is finished and seldom read YAML; one page they can open anywhere, search, and link into by an element's id lets them name exactly what a remark is about, which is what takes it back into the specification.
+
+**Problem on SA-61:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-61/statement]
+
+**Problem on SA-61:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-61/acceptance/0]
+
+**Problem on SA-61:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-61/acceptance/2]
+
+**Problem on SA-61:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-61/acceptance/3]
+
+**Problem on SA-61:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 1 is in the passive voice ("were built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-61/why]
 
 **Insight on SA-61:** Most screens of a project that comes to SpecArch were built by hand; before the generated ones replace them, the owner needs to see, page by page, where the specification and the built screen disagree, without the noise of formatting.
 
+**Problem on SA-71:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 1 is in the passive voice ("be written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-71/statement]
+
+**Problem on SA-71:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-71/acceptance/0]
+
+**Problem on SA-71:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-71/acceptance/1]
+
+**Problem on SA-71:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; sentence 1 is in the passive voice ("be written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-71/acceptance/2]
+
+**Problem on SA-71:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-71/acceptance/3]
+
+**Problem on SA-71:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-71/acceptance/4]
+
+**Problem on SA-71:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-71/why]
+
 **Insight on SA-71:** A project on sqlc writes its queries by hand, and most of them are the same few shapes of every entity; writing those from the design keeps them in step with the tables, and a comparison with the file written by hand shows where the two disagree before the generated one replaces it.
 
+**Problem on SA-87:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; sentence 1 is in the passive voice ("be written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-87/statement]
+
+**Problem on SA-87:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 151 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-87/acceptance/0]
+
+**Problem on SA-87:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-87/acceptance/1]
+
+**Problem on SA-87:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 1 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-87/acceptance/2]
+
+**Problem on SA-87:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-87/acceptance/3]
+
+**Problem on SA-87:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 92 words, more than 25 for a description; sentence 1 is in the passive voice ("be written by"); put who acts first; sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-87/acceptance/4]
+
+**Problem on SA-87:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-87/why]
+
 **Insight on SA-87:** A data change typed by hand against a live system is where a wrong condition changes a thousand records instead of one; a script written from the guard checks the state it expects, shows the change before making it and counts what it changed, so the mistake is refused rather than committed.
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 95 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/statement]
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/acceptance/0]
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/acceptance/1]
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/acceptance/2]
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/acceptance/3]
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/acceptance/4]
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/acceptance/5]
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/acceptance/6]
+
+**Problem on SA-90:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-90/why]
 
 **Insight on SA-90:** The people who use a system and the people who run it read a manual and an operations guide, not a technical specification; written by hand both drift from the pages and the procedures, and written from the specification they show early what a page asks of a person, which is where a change request starts.
 
 **Note on SA-90:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4.12: The operation process uses the system in its intended environment and supports its users. <https://www.iso.org/standard/63712.html>
 
+**Problem on SA-116:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-116/statement]
+
+**Problem on SA-116:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-116/acceptance/0]
+
+**Problem on SA-116:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 155 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-116/acceptance/1]
+
+**Problem on SA-116:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 156 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-116/acceptance/2]
+
+**Problem on SA-116:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 125 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-116/acceptance/3]
+
+**Problem on SA-116:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-116/acceptance/4]
+
+**Problem on SA-116:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-116/why]
+
 **Insight on SA-116:** A project writes the fake records its developers work against by hand, in SQL, and they drift from the specification at every change of a field, an enum or a relation; drawing them from the entities with a fixed seed keeps them in step and byte-identical, so generate --check reads a stale seed as it reads a stale migration.
 
+**Problem on SA-121:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 113 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-121/statement]
+
+**Problem on SA-121:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 136 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-121/acceptance/0]
+
+**Problem on SA-121:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 88 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-121/acceptance/1]
+
+**Problem on SA-121:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-121/acceptance/2]
+
+**Problem on SA-121:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 122 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-121/acceptance/3]
+
+**Problem on SA-121:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 120 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-121/acceptance/4]
+
+**Problem on SA-121:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-121/why]
+
 **Insight on SA-121:** A compose file, a set of manifests or a host image written by hand repeats what the implementation file's deployment already says and drifts from it at the next setting or port; a full regression run on an environment an earlier test left behind passes or fails on what that test wrote; and the quickest way to run a thing by hand is to write its password next to it, so the generated files leave every secret to the host (ADR-227).
+
+**Problem on SA-148:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 110 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-148/statement]
+
+**Problem on SA-148:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-148/acceptance/0]
+
+**Problem on SA-148:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-148/acceptance/1]
+
+**Problem on SA-148:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-148/acceptance/2]
+
+**Problem on SA-148:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-148/acceptance/3]
+
+**Problem on SA-148:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-148/acceptance/4]
+
+**Problem on SA-148:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-148/acceptance/5]
+
+**Problem on SA-148:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-148/why]
 
 **Insight on SA-148:** A business requirements document, a requirements specification, a technical specification and a test document are what a customer signs and files, as PDF; written from the specification they cannot drift from it, and a book written from an incomplete specification shows its gaps where they are instead of hiding them (ADR-248).
 
@@ -451,11 +1434,45 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Note on SA-148:** From ISO 32000-2, Document management, Portable document format, Part 2, PDF 2.0, 2020, clause 14.8: A tagged PDF carries a logical structure of standard types, headings, paragraphs, lists, tables and links, beside the page content, so the text can be extracted, reflowed and read by assistive technology; content not part of the document, such as running headers and page numbers, is marked as an artifact. <https://www.iso.org/standard/75839.html>
 
+**Problem on SA-149:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 95 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-149/statement]
+
+**Problem on SA-149:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-149/acceptance/0]
+
+**Problem on SA-149:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-149/acceptance/1]
+
+**Problem on SA-149:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-149/acceptance/2]
+
+**Problem on SA-149:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-149/acceptance/3]
+
+**Problem on SA-149:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-149/acceptance/5]
+
+**Problem on SA-149:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-149/acceptance/6]
+
+**Problem on SA-149:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/documents-and-generators.yaml#/requirements/SA-149/why]
+
 **Insight on SA-149:** The formal documents go to readers who work in different tools - Markdown in the repository, Word for review and sign-off, PDF for distribution - and each form written from the one Markdown keeps them from saying different things (ADR-249).
 
 **Note on SA-149:** From ISO/IEC 29500-1, Office Open XML File Formats, Fundamentals and Markup Language Reference, 2016, clause 11.3: A WordprocessingML package holds the main document part and the parts it is related to, such as the styles, the numbering definitions, the headers and the footers, each reached through a relationship of its own type. <https://www.iso.org/standard/71691.html>
 
+**Problem on SA-32:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/statement]
+
+**Problem on SA-32:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/acceptance/0]
+
+**Problem on SA-32:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/acceptance/1]
+
+**Problem on SA-32:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/acceptance/3]
+
+**Problem on SA-32:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/acceptance/4]
+
+**Problem on SA-32:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/why]
+
 **Insight on SA-32:** How a decimal, a text column or a missing value is held on a stack is decided once and read by every generator and every agent; without the table each implementation file restates it in prose, each a little differently.
+
+**Problem on SA-135:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 123 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-135/statement]
+
+**Problem on SA-135:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-135/acceptance/1]
+
+**Problem on SA-135:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-135/why]
 
 **Insight on SA-135:** A product requirements document is written beside a full specification only for what the specification has no home for, the problem, the measured goals, the boundary and the order of qualities (ADR-242); giving them keys in the requirements stage makes one source instead of two that drift.
 
@@ -463,55 +1480,237 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Note on SA-135:** From arc42, the template for architecture documentation, 8.2, clause 1: Introduction and goals: the requirements overview, the three to five most important quality goals in order, and the stakeholders, read first because the architecture is judged against them. <https://arc42.org/overview>
 
+**Problem on SA-136:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 102 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-136/statement]
+
+**Problem on SA-136:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; sentence 1 is in the passive voice ("is asked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-136/acceptance/0]
+
+**Problem on SA-136:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-136/why]
+
 **Insight on SA-136:** Every later answer rests on the problem and the measured goals, so their absence is shown first; a compiler for specifications never refuses to read a specification for missing intent, so each is a warning, and on a small tool's lean specification a warning that shows on every run teaches people to skip warnings, so there it is a question (the owner's decision 3 of ADR-242).
+
+**Problem on SA-137:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/statement]
+
+**Problem on SA-137:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/acceptance/0]
+
+**Problem on SA-137:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/acceptance/1]
+
+**Problem on SA-137:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/acceptance/2]
+
+**Problem on SA-137:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/why]
 
 **Insight on SA-137:** The intent is the first thing a reviewer and an agent read, so it is one page of its own, and it is the chapter arc42 opens with; a goal column shows which goal a requirement serves without a second document.
 
+**Problem on SA-138:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-138/statement]
+
+**Problem on SA-138:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-138/why]
+
 **Insight on SA-138:** Every other answer rests on the problem and the goals; a missing problem is a gap and not a refusal, so it never changes whether gaps fails a run.
+
+**Problem on SA-139:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-139/statement]
+
+**Problem on SA-139:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-139/why]
 
 **Insight on SA-139:** The owner chose flags with prompts on a terminal (2026-11-05), so scripts and agents keep working unchanged and a person at the terminal is asked in plain words.
 
+**Problem on SA-11:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-11/statement]
+
+**Problem on SA-11:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-11/acceptance/1]
+
+**Problem on SA-11:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-11/why]
+
 **Insight on SA-11:** One file for a whole system grows past what a reader can navigate; a tree whose folder names say what is inside lets the reader walk to a thing.
+
+**Problem on SA-12:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-12/statement]
+
+**Problem on SA-12:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-12/acceptance/1]
 
 **Note on SA-12:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4: The technical processes run from business or mission analysis and stakeholder needs definition (6.4.2) through requirements definition (6.4.3), design (6.4.4 and 6.4.5), implementation (6.4.7), verification (6.4.9), transition (6.4.10) and validation (6.4.11). <https://www.iso.org/standard/63712.html>
 
 **Note on SA-12:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3 and 6.4: Stakeholder needs are defined first and then transformed into system requirements; each requirement carries attributes and traces to its source. <https://www.iso.org/standard/72089.html>
 
+**Problem on SA-23:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-23/statement]
+
+**Problem on SA-23:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-23/acceptance/1]
+
+**Problem on SA-23:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-23/acceptance/2]
+
+**Problem on SA-23:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-23/why]
+
 **Insight on SA-23:** A change, a defect or a release happens once and moves through statuses; kept in the specification it would turn it into a change log, and kept nowhere it could not be checked against what the specification says.
 
 **Note on SA-23:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.3.5 and 6.4.13: Configuration management records and controls changes to the system and its baselines; maintenance handles the problems and modification requests raised after transition. <https://www.iso.org/standard/63712.html>
+
+**Problem on SA-24:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-24/statement]
+
+**Problem on SA-24:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-24/acceptance/1]
+
+**Problem on SA-24:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-24/acceptance/3]
+
+**Problem on SA-24:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-24/why]
 
 **Insight on SA-24:** A version number is a promise to everyone who depends on the system; one that steps less than its contents say breaks a client that trusted it.
 
 **Note on SA-24:** From Semantic Versioning, 2.0.0, clause rules 4, 6 to 9 and 11: A major version zero is for initial development; patch, minor and major versions step for fixes, additions and incompatible changes; a pre-release version is marked with a hyphen; precedence compares major, minor and patch numerically, and a pre-release ranks below its normal version. <https://semver.org/spec/v2.0.0.html>
 
+**Problem on SA-25:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-25/statement]
+
+**Problem on SA-25:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-25/acceptance/1]
+
+**Problem on SA-25:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-25/acceptance/3]
+
 **Insight on SA-25:** A release record says what a release carries; only a comparison of the two versions shows whether the specification changed that way.
 
+**Problem on SA-13:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-13/statement]
+
 **Note on SA-13:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.8: Rationale and source are attributes every requirement should carry. <https://www.iso.org/standard/72089.html>
+
+**Problem on SA-73:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-73/statement]
+
+**Problem on SA-73:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-73/acceptance/0]
+
+**Problem on SA-73:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-73/acceptance/1]
+
+**Problem on SA-73:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-73/acceptance/2]
+
+**Problem on SA-73:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 83 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-73/acceptance/3]
+
+**Problem on SA-73:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-73/why]
 
 **Insight on SA-73:** Regulated customers take the source into a repository of their own and build and run production themselves; a deployment guide written for the vendor's hosts says nothing to them, and a handover written by hand drifts from the specification.
 
 **Note on SA-73:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4.10: The transition process establishes the capability to provide the service in its operational environment. <https://www.iso.org/standard/63712.html>
 
+**Problem on SA-96:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 83 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-96/statement]
+
+**Problem on SA-96:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-96/acceptance/0]
+
+**Problem on SA-96:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-96/acceptance/1]
+
+**Problem on SA-96:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-96/acceptance/2]
+
+**Problem on SA-96:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-96/acceptance/3]
+
+**Problem on SA-96:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-96/acceptance/4]
+
+**Problem on SA-96:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-96/acceptance/5]
+
+**Problem on SA-96:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-96/why]
+
 **Insight on SA-96:** The installed program is often all a person, a CI job or an agent has; a description built from the same definitions as the program cannot name a flag it lacks, a JSON form lets a program drive it without parsing text, and a dry run shows each file before any is written.
+
+**Problem on SA-119:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 103 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-119/statement]
+
+**Problem on SA-119:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-119/acceptance/0]
+
+**Problem on SA-119:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-119/acceptance/2]
+
+**Problem on SA-119:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-119/why]
 
 **Insight on SA-119:** The facts a person or an agent needs to pick a feature are spread over the agent guide, the capabilities listing, the help topics, the manual and the design documents, each organised by command; a person in a situation does not know which command to look up, and a guide that is not checked against the program names features it no longer has within a release or two.
 
+**Problem on SA-112:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-112/statement]
+
+**Problem on SA-112:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-112/acceptance/0]
+
+**Problem on SA-112:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-112/acceptance/2]
+
+**Problem on SA-112:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-112/acceptance/3]
+
+**Problem on SA-112:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-112/why]
+
 **Insight on SA-112:** An agent uses a tool it is handed and a skill it has loaded far more readily than a command a repository tells it about; made from the same definitions as help and capabilities, neither can name an input the program does not take (ADR-214).
 
+**Problem on SA-101:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-101/statement]
+
+**Problem on SA-101:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-101/acceptance/0]
+
+**Problem on SA-101:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-101/acceptance/1]
+
+**Problem on SA-101:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-101/acceptance/2]
+
+**Problem on SA-101:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-101/why]
+
 **Insight on SA-101:** A proposal that is not yet part of the specification is lost when it is only said, and once it is in the text nobody can tell what was proposed, by which way it came in, and what was turned down and why; kept as a record it is checked like the other records, the person's decision on it is written down, and the decision it became can be traced back to it (ADR-196).
+
+**Problem on SA-117:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 119 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-117/statement]
+
+**Problem on SA-117:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-117/acceptance/0]
+
+**Problem on SA-117:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-117/acceptance/1]
+
+**Problem on SA-117:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-117/acceptance/2]
+
+**Problem on SA-117:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-117/acceptance/3]
+
+**Problem on SA-117:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 91 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-117/acceptance/4]
+
+**Problem on SA-117:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-117/acceptance/6]
+
+**Problem on SA-117:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-117/why]
 
 **Insight on SA-117:** Real requirements come from conversations, meetings, chats and emails that leave no record of who said what and when; kept as records beside the specification, checked like the others and cited by the decisions they led to, a stakeholder's words are traceable, a changed attachment shows, and a role nobody heard shows before it objects at acceptance (ADR-220).
 
 **Note on SA-117:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.4.3: Each requirement is traceable to its source: the stakeholder need or the document it comes from. <https://www.iso.org/standard/72089.html>
 
+**Problem on SA-132:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 99 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-132/statement]
+
+**Problem on SA-132:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-132/acceptance/0]
+
+**Problem on SA-132:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-132/acceptance/1]
+
+**Problem on SA-132:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-132/acceptance/2]
+
+**Problem on SA-132:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 92 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-132/acceptance/3]
+
+**Problem on SA-132:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-132/acceptance/4]
+
+**Problem on SA-132:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-132/why]
+
 **Insight on SA-132:** A team that delivers from a specification is asked how big it is, what is still open and with whom, and how far it has come; answered from what the specification and its records hold, the answer is the same for everyone who asks, and an effort nobody recorded shows as missing instead of being guessed (ADR-237).
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 135 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/statement]
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/acceptance/0]
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/acceptance/1]
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/acceptance/2]
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/acceptance/3]
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/acceptance/4]
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/acceptance/5]
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/acceptance/6]
+
+**Problem on SA-125:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-125/why]
 
 **Insight on SA-125:** Whether the tests passed is known only to the build that ran them, in a results file a CI job throws away; kept as a record with each result tied to the test and so to the elements and requirements it verifies, the question of which requirement was shown met on which build and which element keeps failing is answered from the records, and a testcase the specification does not know shows instead of being lost (ADR-230).
 
 **Note on SA-125:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 8: Actual results, test results and the test execution log are dynamic test documentation items: what was run, when, and with what outcome. <https://www.iso.org/standard/79429.html>
 
+**Problem on SA-127:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 103 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-127/statement]
+
+**Problem on SA-127:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-127/acceptance/0]
+
+**Problem on SA-127:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-127/acceptance/1]
+
+**Problem on SA-127:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-127/acceptance/2]
+
+**Problem on SA-127:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-127/acceptance/3]
+
+**Problem on SA-127:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/layout-and-life-cycle.yaml#/requirements/SA-127/why]
+
 **Insight on SA-127:** Choosing between two implementations of one design is a decision taken from CI logs, scan reports and what people remember of the build; one table built from the kept inputs, every missing result marked rather than left blank and the comparison cited by the decision as a source, makes the choice quick to take and to review and keeps it traceable to its evidence (ADR-232).
+
+**Problem on SA-17:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-17/statement]
+
+**Problem on SA-17:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-17/acceptance/0]
+
+**Problem on SA-17:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-17/acceptance/3]
+
+**Problem on SA-17:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-17/why]
 
 **Insight on SA-17:** A placeholder looks like data and every tool downstream treats it as data; a question says in the specification itself that something is not known, so nothing can be built on it unseen.
 
@@ -519,87 +1718,447 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Note on SA-17:** From IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications, 1998, clause 4.3.3: A to-be-determined item is accompanied by why it is open, what must be done to close it, who is responsible and by when.
 
+**Problem on SA-18:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-18/statement]
+
+**Problem on SA-18:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-18/acceptance/0]
+
+**Problem on SA-18:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-18/acceptance/2]
+
+**Problem on SA-18:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-18/acceptance/3]
+
+**Problem on SA-19:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-19/statement]
+
+**Problem on SA-107:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 95 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-107/statement]
+
+**Problem on SA-107:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-107/acceptance/0]
+
+**Problem on SA-107:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-107/acceptance/2]
+
+**Problem on SA-107:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 1 is in the passive voice ("are answered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-107/why]
+
 **Insight on SA-107:** The questions gaps lists are answered by people, who answer better one question at a time with a choice and a recommended answer than a list at once; ranking by what an answer unblocks puts first the question whose answer moves the most work.
+
+**Problem on SA-108:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-108/statement]
+
+**Problem on SA-108:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-108/acceptance/0]
+
+**Problem on SA-108:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-108/acceptance/3]
+
+**Problem on SA-108:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 1 is in the passive voice ("is tightened by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-108/why]
 
 **Insight on SA-108:** A first draft of a small tool met a wall of errors before anything could be shown, most of them tests the program can write itself; the lean profile lets such a draft validate, keeps every demand visible as a warning, and is tightened by one word, while the smallest specification and its next step take the guessing out of the first minutes.
 
+**Problem on SA-20:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-20/statement]
+
+**Problem on SA-20:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-20/acceptance/0]
+
 **Note on SA-20:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
+
+**Problem on SA-30:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-30/statement]
+
+**Problem on SA-30:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-30/acceptance/1]
+
+**Problem on SA-30:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-30/why]
 
 **Insight on SA-30:** The owner of an existing system reads a partial specification to find out what the documents and the code really say and where they part; a section of either that produced nothing is the first thing to look at, and it cannot be seen without the outline.
 
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/statement]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/2]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/3]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/5]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/6]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/7]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/8]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/9]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/acceptance/10]
+
+**Problem on SA-44:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-44/why]
+
 **Insight on SA-44:** Reading a large system by hand misses the element nobody happened to look at, and a citation without the commit it was read at goes stale while still looking precise; extraction is rerun to see what changed, so any difference that is not a change in the sources hides the one that is.
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/statement]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/0]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/1]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/2]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/3]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/4]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/5]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/7]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/8]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/acceptance/9]
+
+**Problem on SA-45:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-45/why]
 
 **Insight on SA-45:** The comparison between surfaces, and between the documents and the code, is where a specification extracted from an existing system finds what is wrong with it; done by hand it is skipped where the two look alike, and a choice made quietly between two sources hides the disagreement the owner must settle.
 
+**Problem on SA-57:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-57/statement]
+
+**Problem on SA-57:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-57/acceptance/0]
+
+**Problem on SA-57:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-57/acceptance/1]
+
+**Problem on SA-57:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-57/why]
+
 **Insight on SA-57:** People never write a complete specification, and the people who will use a system see it first at the user acceptance test; a remark that cannot name the element it is about, or that has no way back into the specification, is lost or applied by hand where the next generation overwrites it.
+
+**Problem on SA-64:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/statement]
+
+**Problem on SA-64:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/0]
+
+**Problem on SA-64:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/1]
+
+**Problem on SA-64:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/2]
+
+**Problem on SA-64:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/3]
+
+**Problem on SA-64:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/acceptance/5]
+
+**Problem on SA-64:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-64/why]
 
 **Insight on SA-64:** A document in another language gave its outline and nothing else, every table a could line, since the commitment words, the headers and the units were English in the code; a wrong or missing word has to be one line in a data file that the project changes without a release.
 
+**Problem on SA-110:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/statement]
+
+**Problem on SA-110:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 71 words, more than 25 for a description; sentence 1 is in the passive voice ("are numbered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/0]
+
+**Problem on SA-110:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 147 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/1]
+
+**Problem on SA-110:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/2]
+
+**Problem on SA-110:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/3]
+
+**Problem on SA-110:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 113 words, more than 25 for a description; sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/4]
+
+**Problem on SA-110:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/acceptance/5]
+
+**Problem on SA-110:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-110/why]
+
 **Insight on SA-110:** Most requirement documents are PDF or Word, and a records repository also holds decks, registers and correspondence; converting each to Markdown by hand is a step nobody reviews, and the converters drop Word's computed clause numbers, so the citation would no longer name the clause a reader of the file finds (ADR-212).
+
+**Problem on SA-113:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 91 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/statement]
+
+**Problem on SA-113:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/0]
+
+**Problem on SA-113:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/1]
+
+**Problem on SA-113:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/2]
+
+**Problem on SA-113:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/3]
+
+**Problem on SA-113:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/4]
+
+**Problem on SA-113:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/acceptance/5]
+
+**Problem on SA-113:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-113/why]
 
 **Insight on SA-113:** Registers and spreadsheets are the data model of many real systems, kept in a records repository beside the controlled documents, and a reader that typed a column by its first value or dropped a column two files disagree on would write a guess into the design (ADR-215).
 
+**Problem on SA-72:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/statement]
+
+**Problem on SA-72:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/0]
+
+**Problem on SA-72:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("are widened by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/1]
+
+**Problem on SA-72:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/2]
+
+**Problem on SA-72:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/3]
+
+**Problem on SA-72:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/4]
+
+**Problem on SA-72:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/acceptance/5]
+
+**Problem on SA-72:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-72/why]
+
 **Insight on SA-72:** A specification nobody compares with its code drifts and is then read by nobody; a gate that fails on every old difference is switched off, and one whose allowlist may grow lets the drift back in.
+
+**Problem on SA-76:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/statement]
+
+**Problem on SA-76:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/acceptance/0]
+
+**Problem on SA-76:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/acceptance/1]
+
+**Problem on SA-76:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/acceptance/2]
+
+**Problem on SA-76:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-76/why]
 
 **Insight on SA-76:** The table a gateway forwards by was readable by nothing, and a gateway no check compares with its table drifts as every other part of a specification nobody compares with its code does.
 
+**Problem on SA-79:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-79/statement]
+
+**Problem on SA-79:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-79/acceptance/0]
+
+**Problem on SA-79:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 118 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-79/acceptance/1]
+
+**Problem on SA-79:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-79/why]
+
 **Insight on SA-79:** A route registered through the module's own constants was a question where the code was plain, and a handler that takes every unmatched request was dropped with no question, which is the one thing a reader may never do.
+
+**Problem on SA-85:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 100 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/statement]
+
+**Problem on SA-85:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/acceptance/0]
+
+**Problem on SA-85:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/acceptance/1]
+
+**Problem on SA-85:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/acceptance/2]
+
+**Problem on SA-85:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/acceptance/3]
+
+**Problem on SA-85:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-85/why]
 
 **Insight on SA-85:** Writing the decision and removing the question by hand is two edits in two files under a number that must be the next one, which an agent got wrong often enough; and a dispatcher that must parse the question out of a message, or open the specification to find its folder, is one that reads the text instead.
 
 **Note on SA-85:** From IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications, 1998, clause 4.3.3: A to-be-determined item is accompanied by why it is open, what must be done to close it, who is responsible and by when.
 
+**Problem on SA-86:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-86/statement]
+
+**Problem on SA-86:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 90 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-86/acceptance/0]
+
+**Problem on SA-86:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-86/acceptance/1]
+
+**Problem on SA-86:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-86/why]
+
 **Insight on SA-86:** Before approving, the reviewer wants to see what the refinement changed against what the old documents said, and whether anything of them was left behind; read by hand from the citations that is slow and skipped where the two look alike.
 
 **Note on SA-86:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
+
+**Problem on SA-97:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 97 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/statement]
+
+**Problem on SA-97:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 82 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/acceptance/0]
+
+**Problem on SA-97:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/acceptance/1]
+
+**Problem on SA-97:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/acceptance/2]
+
+**Problem on SA-97:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-97/why]
 
 **Insight on SA-97:** A specification is layered decisions, and a reader who changes one wants to know what it rests on and what rests on it before the change; written as links the toolchain checks, the chain is read in one command rather than reconstructed from the records, which is the goal of docs/principles.md.
 
 **Note on SA-97:** From Documenting architecture decisions, 2011: A decision record is never edited once accepted; a later decision supersedes it, and the record says which. <https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions>
 
+**Problem on SA-118:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 105 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/statement]
+
+**Problem on SA-118:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/acceptance/0]
+
+**Problem on SA-118:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/acceptance/1]
+
+**Problem on SA-118:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/acceptance/2]
+
+**Problem on SA-118:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/acceptance/3]
+
+**Problem on SA-118:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-118/why]
+
 **Insight on SA-118:** What a stakeholder said reaches the analyst in a chat or a call, and the agent that writes it down must not fill in who, when or what was answered, since a guessed fact reads as a fact; taking every field as an option and sending back the questions to ask keeps the record true to what the analyst reported, and the decision that follows cites the record rather than a source declared for every chat message (ADR-220).
 
 **Note on SA-118:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.4.3: Each requirement is traceable to its source: the stakeholder need or the document it comes from. <https://www.iso.org/standard/72089.html>
+
+**Problem on SA-129:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/statement]
+
+**Problem on SA-129:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/acceptance/0]
+
+**Problem on SA-129:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/acceptance/1]
+
+**Problem on SA-129:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/acceptance/2]
+
+**Problem on SA-129:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/acceptance/4]
+
+**Problem on SA-129:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 1 is in the passive voice ("is confirmed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-129/why]
 
 **Insight on SA-129:** A stakeholder nobody listed is the one who objects first at acceptance, and the list is confirmed by a person, not by a rule; a warning that stands in every output until a role confirms it keeps the gap visible without stopping the work, which a compiler for specifications never does.
 
 **Note on SA-129:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.2: The stakeholders of the system are identified, so that every class of stakeholder with a legitimate interest in the system is represented. <https://www.iso.org/standard/72089.html>
 
+**Problem on SA-133:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/statement]
+
+**Problem on SA-133:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/acceptance/0]
+
+**Problem on SA-133:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/acceptance/1]
+
+**Problem on SA-133:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/acceptance/2]
+
+**Problem on SA-133:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-133/why]
+
 **Insight on SA-133:** An approval says a role read the documents; a role nobody ever heard approving is the one most likely to object first at acceptance, and an approval that names where the documents were read can be traced back to the session and the people in it.
 
 **Note on SA-133:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
+
+**Problem on SA-151:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 114 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/statement]
+
+**Problem on SA-151:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/acceptance/0]
+
+**Problem on SA-151:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/acceptance/1]
+
+**Problem on SA-151:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/acceptance/2]
+
+**Problem on SA-151:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/acceptance/4]
+
+**Problem on SA-151:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/refinement.yaml#/requirements/SA-151/why]
 
 **Insight on SA-151:** A person asked to approve an option by its ID alone cannot decide from the question; written once beside the question, what each option leads to is reviewed with the specification and told the same way by everyone who asks (ADR-255).
 
 **Insight on SA-1:** The schema is the one definition of a file's shape; checking it first means every later rule can assume the shape.
 
+**Problem on SA-2:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-2/acceptance/0]
+
+**Problem on SA-2:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-2/acceptance/2]
+
+**Problem on SA-3:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-3/acceptance/2]
+
+**Problem on SA-5:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is granted by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-5/statement]
+
+**Problem on SA-5:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-5/acceptance/2]
+
+**Problem on SA-6:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-6/statement]
+
 **Note on SA-6:** From The go command, Go documentation, 1.26: The Go tools print one problem per line as file:line, which editors and CI already parse. <https://go.dev/doc/>
+
+**Problem on SA-51:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/statement]
+
+**Problem on SA-51:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/0]
+
+**Problem on SA-51:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/1]
+
+**Problem on SA-51:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/3]
+
+**Problem on SA-51:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/why]
 
 **Insight on SA-51:** People fix a specification the way they fix code, from a compiler's list of problems, one place at a time; a tool that refuses an invalid specification, or lists errors and questions in different places, hides what the author has to fix.
 
 **Note on SA-51:** From Static Analysis Results Interchange Format (SARIF) Version 2.1.0, 2020, clause result: A result names its rule, its kind and level, its locations, and partial fingerprints that recognise it in a later run. <https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html>
 
+**Problem on SA-74:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/statement]
+
+**Problem on SA-74:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/acceptance/0]
+
+**Problem on SA-74:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/acceptance/1]
+
+**Problem on SA-74:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/why]
+
 **Insight on SA-74:** An editor or any other program that draws from a specification would otherwise load the files itself, a second loader in another language that drifts from the first; one command in both builds, printing one byte form, gives it what specarch reads and lets the conformance suite hold the two builds to the same document.
+
+**Problem on SA-95:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 93 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/statement]
+
+**Problem on SA-95:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/0]
+
+**Problem on SA-95:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/1]
+
+**Problem on SA-95:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/2]
+
+**Problem on SA-95:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 85 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/4]
+
+**Problem on SA-95:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/5]
+
+**Problem on SA-95:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/why]
 
 **Insight on SA-95:** A file's version line is its promise of which rules it is written against (ADR-055); reading every version side by side keeps every specification that exists valid while the format moves on, and an author learns from one warning what moves the file and with which command (ADR-186).
 
+**Problem on SA-100:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/statement]
+
+**Problem on SA-100:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/0]
+
+**Problem on SA-100:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/1]
+
+**Problem on SA-100:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/3]
+
+**Problem on SA-100:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/4]
+
+**Problem on SA-100:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/5]
+
+**Problem on SA-100:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/why]
+
 **Insight on SA-100:** A reader decides on a rule faster and more accurately from its result on a case they recognise than from its formula; validate says only that an example does not hold, so the result of a passing example, the steps that gave a wrong one and the effect of a proposed formula on the examples were worked out by hand, which is the cost the goal names (ADR-195).
 
+**Problem on SA-126:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/statement]
+
+**Problem on SA-126:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/0]
+
+**Problem on SA-126:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/1]
+
+**Problem on SA-126:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/2]
+
+**Problem on SA-126:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/3]
+
+**Problem on SA-126:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 1 is in the passive voice ("is reported by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/4]
+
+**Problem on SA-126:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/why]
+
 **Insight on SA-126:** A broker, a framework or a protocol that nothing in the design needs is the technology choice that costs a delivery most, and the one a reviewer sees last, when it is already built; a warning at the binding makes the decision to adopt it visible where it is written, and names what would make it traceable to a requirement, a rejected simpler option or the organisation's baseline (ADR-231).
+
+**Insight on SA-152:** Short active sentences with one word for one thing are faster to read and to review, also for readers in a second language. A rule finds the measurable part at the text, so the author fixes it early (ADR-256).
+
+**Problem on SA-140:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 124 words, more than 25 for a description; sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/statement]
+
+**Problem on SA-140:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/acceptance/1]
+
+**Problem on SA-140:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/acceptance/2]
+
+**Problem on SA-140:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/why]
 
 **Insight on SA-140:** A work package describes the delivery, not the system, so it is a record beside the release records; naming requirements only keeps one way to say which design elements and tests it covers, the satisfy and verify links (ADR-242, ADR-245).
 
 **Note on SA-140:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.3.1: The project planning process defines the work of the project and divides it into packages of activities and tasks that can be estimated, scheduled and assigned. <https://www.iso.org/standard/63712.html>
 
+**Problem on SA-141:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 136 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-141/statement]
+
+**Problem on SA-141:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-141/why]
+
 **Insight on SA-141:** Ready is QA's entry criterion and done its exit criterion, so both are checked, not just written; the order, overlap, release and configuration checks show a plan that cannot be followed before anyone starts on it, and each is a warning because a plan is never refused (ADR-242, ADR-245).
 
+**Problem on SA-142:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/statement]
+
+**Problem on SA-142:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/acceptance/0]
+
+**Problem on SA-142:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/acceptance/1]
+
+**Problem on SA-142:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/why]
+
 **Insight on SA-142:** The project manager reads per package what is done, in progress or blocked and by what, and QA tests each package as it lands; a specification without work packages keeps the documents it had (ADR-242, ADR-245).
+
+**Problem on SA-143:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 128 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/statement]
+
+**Problem on SA-143:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/acceptance/0]
+
+**Problem on SA-143:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/acceptance/3]
+
+**Problem on SA-143:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/why]
 
 **Insight on SA-143:** A project manager starts from the requirements and the design, not from an empty tracker, and the order is already in the reference graph the diagrams draw; proposing from it and checking readiness with the validator's own rules answers who takes what next, and whether they can start now (ADR-242, ADR-246).
 
 **Note on SA-143:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.3.1: The project planning process defines the work of the project and divides it into packages of activities and tasks that can be estimated, scheduled and assigned. <https://www.iso.org/standard/63712.html>
 
+**Problem on SA-144:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/statement]
+
+**Problem on SA-144:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/acceptance/0]
+
+**Problem on SA-144:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/why]
+
 **Insight on SA-144:** Whoever takes a package should not have to walk the satisfy, verify and needs links by hand, and the same page serves a person and an agent; DevOps sees what a package changes in operation before it lands (ADR-242, ADR-246).
+
+**Problem on SA-145:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 102 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/statement]
+
+**Problem on SA-145:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/0]
+
+**Problem on SA-145:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/1]
+
+**Problem on SA-145:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/2]
+
+**Problem on SA-145:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/why]
 
 **Insight on SA-145:** The project manager keeps the tracker they already use; each side wins on its own fields and a change on the wrong side is said, never taken silently, so the plan does not drift (ADR-242, ADR-246).
 

@@ -4,6 +4,7 @@ decisions:
     title: specarch mcp serves the commands as MCP tools over stdio, and specarch skill writes an Agent Skills folder, both from the command definitions
     status: proposed
     date: "2026-11-01"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 is in the passive voice ("is read by"); put who acts first; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-214.yaml#/decisions/ADR-214/context]
     context: |
       SpecArch already describes itself to a program: capabilities --json
       is a tool listing shaped as the Model Context Protocol's (ADR-187),
@@ -25,6 +26,7 @@ decisions:
       revision 2026-07-28 drops it for a stateless server/discover, and
       tells a client that speaks both to try server/discover first and to
       fall back to initialize when the server does not know it.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; sentence 4 has 62 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 9 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-214.yaml#/decisions/ADR-214/decision]
     decision: |
       `specarch mcp` is a server of MCP revision 2025-11-25 on the stdio
       transport, written with the standard library alone: one JSON-RPC 2.0
@@ -63,6 +65,7 @@ decisions:
       reference made from its definition. The repository holds the skill
       the program writes, in `skills/specarch`, and a test fails when it
       differs, as for AGENTS.md.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-214.yaml#/decisions/ADR-214/consequences]
     consequences: |
       An agent's client configured with `specarch mcp` lists every command
       with its typed inputs, the plug-ins on PATH included, and calls them;
@@ -77,6 +80,7 @@ decisions:
       back to initialize. No command format of a particular agent is
       written, and the skill does not name the plug-ins of the machine.
       Calls are answered one at a time, in the order they come.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-214.yaml#/decisions/ADR-214/why]
     why: |
       Two ways in, each the one an agent's client already reads, cover
       the finding without a format per agent; Spec Kit keeps one per

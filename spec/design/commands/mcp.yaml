@@ -2,6 +2,7 @@
 commands:
   mcp:
     summary: Serve every command as a tool of the Model Context Protocol, over standard input and output
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 10 has 35 words, more than 25 for a description; sentence 11 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/mcp.yaml#/commands/mcp/description]
     description: |
       Runs a server of the Model Context Protocol (MCP), revision
       2025-11-25, on the stdio transport: it reads JSON-RPC 2.0 messages
@@ -59,6 +60,7 @@ commands:
     remedies:
       "2": "Run specarch mcp with no argument and without --json: it speaks JSON-RPC on standard output itself. Configure the agent's client to start it as a stdio server."
     satisfies: [SA-112]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/mcp.yaml#/commands/mcp/why]
     why: |
       An agent's client finds a tool it is given far more readily than a
       command it has to be told about; the server makes every command one

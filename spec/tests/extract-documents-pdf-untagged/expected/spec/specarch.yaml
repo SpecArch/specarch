@@ -3,6 +3,7 @@ specarch: "1.0.0"
 info:
   title: Loan register rules
   version: 0.1.0
+  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
     The document loan-register.pdf, read at commit 5d44b7c5ef57b2ae37eb18a0fcbeb015e6692de2: every heading and numbered section is a clause, and so is every page before the first heading, as page 2, every sentence that makes a commitment is a requirement citing its clause, and every table of fields is an entity's fields. What the document does not say is a question, and so is what the meta-model cannot hold.
   tracksOrigin: true

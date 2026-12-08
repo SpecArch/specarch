@@ -4,6 +4,7 @@ decisions:
     title: merge keeps a reference where the shape written in place agrees with the named one, leaves the key out where a key both give differs, and asks about properties only one side lists
     status: accepted
     date: "2026-10-14"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-117.yaml#/decisions/ADR-117/context]
     context: |
       An OpenAPI document names a request body's schema by reference,
       `{$ref: '#/schemas/CreateThingRequest'}`, and writes the schema once
@@ -20,6 +21,7 @@ decisions:
       property. A reader that asked a question below the position, the
       width of an `int64` or the shape of a map, blocked a pointer that
       no longer existed once one form was taken.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 44 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 8 is in the passive voice ("is answered by"); put who acts first; sentence 9 has 51 words, more than 25 for a description; sentence 12 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-117.yaml#/decisions/ADR-117/decision]
     decision: |
       A position where exactly one tree gives `$ref` and another gives a
       shape in place (a `type`, `properties` or `items`) is not joined key
@@ -56,6 +58,7 @@ decisions:
       An entity's field one tree gives as an object with nothing more and
       another as a schema is not such a position: it is the schema kept
       as JSON (ADR-077).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 89 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 51 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-117.yaml#/decisions/ADR-117/why]
     why: |
       The reference rather than the shape in place, because the design
       says a shape once and names it everywhere else (docs/principles.md,
@@ -86,6 +89,7 @@ decisions:
       a question wherever the struct and the schema disagree; the change
       asked for is one line at the property named, in the document or in
       the code.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-117.yaml#/decisions/ADR-117/consequences]
     consequences: |
       A merged specification whose trees refer and write in place
       validates on its own, and gaps reads it. Two trees that both write a

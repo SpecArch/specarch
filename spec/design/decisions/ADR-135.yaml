@@ -4,6 +4,7 @@ decisions:
     title: A role carries no kind; the context diagram draws a person per role and a system per client of kind service, which clients and callers already say
     status: accepted
     date: "2026-10-19"
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/context]
     context: |
       docs/diagrams.md, gap D. The gap proposed kind, person or system,
       on a role, so that a context diagram draws people and calling
@@ -12,6 +13,7 @@ decisions:
       client of kind service holds roles of its own, and an operation
       that serves one lists it under callers, with people the reserved
       word for anyone signed in (ADR-106, ADR-110).
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/decision]
     decision: |
       No keyword is added. The context diagram (ADR-134) draws one person
       per role and, once the clients section exists, one system per
@@ -25,6 +27,7 @@ decisions:
       consume from one label them. Until the caller-context's first two
       build items land, every role no job acts as is drawn as a person,
       which is what every specification means today.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/why]
     why: |
       A role is what its holders may do, a set of grants; who holds it is
       not the role's business, and clients with callers say it where the
@@ -47,6 +50,7 @@ decisions:
       the day clients are written, and a remark on it ("the reporting
       service is a system, not a person") is a client entry, which the
       caller-context design already asks for.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/consequences]
     consequences: |
       The context diagram reads clients when the section exists; the
       build item for this gap is the caller-context's build items 1 and 2

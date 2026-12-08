@@ -11,6 +11,28 @@ enums:
     valueDescriptions:
       action: the clerk takes an action on the loan at the desk while the member waits in front of the desk for the book that the member asked for
       check: the clerk checks the loan at the desk while the member waits in front of the desk for the book that the member asked for
+algorithms:
+  label:
+    description: The label of a copy.
+    inputs:
+      description: { type: string, maxLength: 500 }
+    output: { type: string, maxLength: 500 }
+    formula: description
+    examples:
+      - { name: long, inputs: { description: "the copy of the book that the member took home from the desk last week and that the clerk then marked as late on the slip" }, expected: "the copy of the book that the member took home from the desk last week and that the clerk then marked as late on the slip" }
+    pseudocode: return the description
+entities:
+  Shelf:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+      place:
+        type: object
+        properties:
+          description: { type: string, maxLength: 500 }
+        default: { description: "the general shelf at the back of the library that holds every book that the clerk has not yet put on a shelf of its own" }
+    required: [id]
+    primaryKey: [id]
 flows:
   lend:
     description: The clerk says "check the card. It is checked by the desk." The clerk then lends it.

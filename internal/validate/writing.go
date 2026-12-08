@@ -140,12 +140,7 @@ func (c *checker) checkWritingStandard() {
 	if c.writingStandard() != WritingStandardSTE {
 		return
 	}
-	walk(c.root, nil, func(n *yaml.Node, path []string) {
-		// The keys of valueDescriptions are the values of an enum, not keys
-		// of the meta-model: an enum value named action is no step.
-		if len(path) > 0 && path[len(path)-1] == "valueDescriptions" {
-			return
-		}
+	walkProse(c.root, nil, func(n *yaml.Node, path []string) {
 		for _, p := range source.Pairs(n) {
 			kind, ok := writingKeys[p.Key.Value]
 			if !ok || kind == "instruction" && !isStep(path) {
@@ -165,6 +160,55 @@ func (c *checker) checkWritingStandard() {
 			}
 		}
 	})
+}
+
+// walkProse calls fn on every mapping in the tree, with its path, as walk
+// does, but does not go into a value that is data (dataValue).
+func walkProse(n *yaml.Node, path []string, fn func(*yaml.Node, []string)) {
+	n = source.Deref(n)
+	if n == nil {
+		return
+	}
+	switch n.Kind {
+	case yaml.MappingNode:
+		fn(n, path)
+		for _, p := range source.Pairs(n) {
+			if !dataValue(n, p.Key.Value, source.Deref(p.Value), path) {
+				walkProse(p.Value, append(append([]string{}, path...), p.Key.Value), fn)
+			}
+		}
+	case yaml.SequenceNode:
+		for i, item := range source.Items(n) {
+			walkProse(item, append(append([]string{}, path...), fmt.Sprint(i)), fn)
+		}
+	}
+}
+
+// dataValue tells whether the value v of key in the mapping m at path holds
+// names or data of the system and no prose of the specification, so that a
+// key in it named like a prose key, such as an input named description, is
+// not read: the values of an enum under valueDescriptions, the list of
+// examples of an algorithm, a mapping or a field, the conditions and the
+// output of a decision rule, the default and const of a field or a claim,
+// which have a type, and the value of a design token.
+func dataValue(m *yaml.Node, key string, v *yaml.Node, path []string) bool {
+	switch key {
+	case "valueDescriptions", "$value":
+		return true
+	case "examples":
+		return v != nil && v.Kind == yaml.SequenceNode
+	case "when", "then":
+		n := len(path)
+		if n < 2 || path[n-2] != "rules" {
+			return false
+		}
+		_, err := strconv.Atoi(path[n-1])
+		return err == nil
+	case "default", "const":
+		t := source.Deref(source.Child(m, "type"))
+		return t != nil && (t.Kind == yaml.ScalarNode || t.Kind == yaml.SequenceNode)
+	}
+	return false
 }
 
 func (c *checker) checkWriting(n *yaml.Node, path []string, kind string) {

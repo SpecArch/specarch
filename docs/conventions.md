@@ -791,8 +791,10 @@ procedure such as `release`, a migration's `steps` or `rollback`, a check,
 a monitor's `response` or a dead-letter queue. A flow step's `action`
 is the label of an action on a page, so it is not read. The keys under
 `valueDescriptions` are the values of an enum, so the texts there are not
-read either. A name, a title, a message that a user sees, a formula and an
-example's value are not read.
+read either. A name, a title, a message that a user sees and a formula are
+not read. Data is not read: the examples of an algorithm, a mapping or a
+field, the `when` and `then` of a decision rule, the `default` and `const`
+of a field and the `$value` of a design token.
 
 | Rule | Found by the validator | How |
 |---|---|---|

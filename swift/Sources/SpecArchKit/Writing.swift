@@ -82,6 +82,42 @@ func isStep(_ path: [String]) -> Bool {
     return n < 4 || path[n - 4] != "flows"
 }
 
+/// Calls fn on every mapping in the tree, with its path, as walk does, but
+/// does not go into a value that is data (dataValue).
+func walkProse(_ n: YNode?, _ path: [String], _ fn: (YNode, [String]) -> Void) {
+    guard let n else { return }
+    switch n.kind {
+    case .mapping:
+        fn(n, path)
+        for p in n.pairs where !dataValue(n, p.key.value, p.value, path) {
+            walkProse(p.value, path + [p.key.value], fn)
+        }
+    case .sequence:
+        for (i, item) in n.items.enumerated() { walkProse(item, path + ["\(i)"], fn) }
+    case .scalar:
+        break
+    }
+}
+
+/// Whether the value v of key in the mapping m at path holds names or data
+/// of the system and no prose; see dataValue in the Go build.
+func dataValue(_ m: YNode, _ key: String, _ v: YNode, _ path: [String]) -> Bool {
+    switch key {
+    case "valueDescriptions", "$value":
+        return true
+    case "examples":
+        return v.kind == .sequence
+    case "when", "then":
+        let n = path.count
+        return n >= 2 && path[n - 2] == "rules" && Int(path[n - 1]) != nil
+    case "default", "const":
+        guard let t = child(m, "type") else { return false }
+        return t.kind == .scalar || t.kind == .sequence
+    default:
+        return false
+    }
+}
+
 let sentenceAbbreviations: Set<String> = ["e.g.", "i.e.", "etc.", "cf.", "vs."]
 
 let headingLine = try! NSRegularExpression(pattern: "^#{1,6} ")
@@ -100,9 +136,7 @@ extension Checker {
     /// standard, once per text, naming every rule it breaks.
     func checkWritingStandard() {
         guard writingStandard() == writingStandardSTE else { return }
-        walk(root, []) { n, path in
-            // The keys of valueDescriptions are the values of an enum.
-            if path.last == "valueDescriptions" { return }
+        walkProse(root, []) { n, path in
             for p in n.pairs {
                 guard let kind = writingKeys[p.key.value] else { continue }
                 if kind == "instruction" && !isStep(path) { continue }

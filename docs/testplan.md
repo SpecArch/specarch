@@ -10737,9 +10737,9 @@ Scenario: golden; level: system; verifies SA-152.
 
 Scenario: red; level: system; verifies SA-152.
 
-- Given: a specification with long texts under an enum's valueDescriptions named action and check, a flow step's long action label, quoted text that holds full stops and a passive, and long actions in a migration's rollback and a monitor's response
+- Given: a specification with long texts under an enum's valueDescriptions named action and check, in a worked example's input named description and in a field default's description, a flow step's long action label, quoted text that holds full stops and a passive, and long actions in a migration's rollback and a monitor's response
 - When: validate is run
-- Then: it warns at the rollback's and the response's actions only; the valueDescriptions, the flow step's label and the quoted text get no writing_standard line, and the incomplete flow is still read
+- Then: it warns at the rollback's and the response's actions only; the valueDescriptions, the example's input, the field's default, the flow step's label and the quoted text get no writing_standard line, and the incomplete flow is still read
 
 #### validate-yaml-anchor-at-line-start-in-flow
 

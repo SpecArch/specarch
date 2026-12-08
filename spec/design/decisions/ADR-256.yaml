@@ -29,7 +29,8 @@ decisions:
          migration's steps or rollback, a check, a monitor's response or a
          dead-letter queue. A flow step's action is the label of an action,
          and the keys under valueDescriptions are the values of an enum. The
-         rule reads neither.
+         rule reads neither. It also reads no data, such as an example's
+         inputs or a field's default.
       3. The rule splits a text into sentences. It finds a sentence of more
          than 25 words in a description or 20 in an instruction. It finds a
          passive that names its agent with by. It finds an idiom from a short

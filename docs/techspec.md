@@ -2,11 +2,11 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.8.4-dev of the specification: 149 requirements, 5 entities, 31 commands, 7 algorithms, 1145 tests, 240 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.8.4-dev of the specification: 149 requirements, 5 entities, 31 commands, 7 algorithms, 1147 tests, 240 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 1813 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 1812 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -581,8 +581,6 @@ Primary key: path.
 **Note on DocumentTarget:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 7.2 and 8.3: A test plan and test case specifications are the test documentation items of a project. <https://www.iso.org/standard/79429.html>
 
 **Problem on GeneratorTarget:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 2 is in the passive voice ("is produced by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/generator-target.yaml#/enums/GeneratorTarget/description]
-
-**Problem on Rule:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/rule.yaml#/enums/Rule/valueDescriptions/action]
 
 ### Components: SpecArch toolchain in Go
 
@@ -12485,7 +12483,7 @@ union; asking about the difference waits for a case that needs it.
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/context]
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/decision]
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/decision]
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 9 has 54 words, more than 25 for a description; sentence 11 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/why]
 
@@ -22710,15 +22708,21 @@ Decision: 1. info.writingStandard names the standard of a specification's text:
    The key is optional in the design and estate schemas of 1.0.
 2. The new rule writing_standard reads the prose keys: description,
    summary, statement, definition, acceptance, context, decision,
-   consequences and why hold a description. A step's action and
-   check hold an instruction.
+   consequences and why hold a description. The action and check
+   of a step hold an instruction. A step is one of a procedure, a
+   migration's steps or rollback, a check, a monitor's response or a
+   dead-letter queue. A flow step's action is the label of an action,
+   and the keys under valueDescriptions are the values of an enum. The
+   rule reads neither.
 3. The rule splits a text into sentences. It finds a sentence of more
    than 25 words in a description or 20 in an instruction. It finds a
    passive that names its agent with by. It finds an idiom from a short
    closed list.
-4. Text in double quotes is a mention, not a use. The passive and
-   idiom rules do not read it, but its words still count. Fenced code
-   and table rows are left out, and a code span counts as one word.
+4. Text in double quotes, straight or curly, is a mention, not a
+   use. The passive and idiom rules do not read it, but its words
+   still count. A full stop inside the quote ends no sentence. Fenced
+   code and table rows are left out, and a code span counts as one
+   word.
 5. The rule gives one warning per text. The message names each rule
    that the text breaks, sentence by sentence. A warning never changes
    the exit status.
@@ -23921,7 +23925,9 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | validate-workflow-valid | command validate | system | golden | a workflow of two approvals, the first escalating to the second after a day, and an operation step, with a test of the requester approving their own request | validate is run | it reports no error, counts the test as covering the four-eyes case, warns that no test covers the approved path, a refusal and the deadline at each approval and an approval without each permission, among the others, and exits 0 |
 | validate-writing-standard | command validate | system | red | a specification whose texts break the writing standard ste: a statement of 29 words, an acceptance line with a passive and an idiom, and a step's action of 21 words | validate is run | it warns once at each text under writing_standard and names every rule it breaks; a line of 25 words, a passive without by and quoted words get no warning, and it exits 0 |
 | validate-writing-standard-estate | command validate | system | red | an estate whose own description is long and a module description passive, a module with info.writingStandard none and a module that keeps the default | validate is run on the estate file | it warns at the estate's texts and at the text of the module with the default, gives the module with none no warning, and exits 0 |
+| validate-writing-standard-estate-none | command validate | system | red | an estate file with info.writingStandard none whose own description is long and a module description passive, and a module that keeps the default with a passive statement | validate is run on the estate file | the estate file gets no writing_standard warning, the module with the default still gets one, and it exits 0 |
 | validate-writing-standard-none | command validate | system | golden | the same specification with info.writingStandard none | validate is run | it gives no writing_standard warning, and exits 0 |
+| validate-writing-standard-places | command validate | system | red | a specification with long texts under an enum's valueDescriptions named action and check, a flow step's long action label, quoted text that holds full stops and a passive, and long actions in a migration's rollback and a monitor's response | validate is run | it warns at the rollback's and the response's actions only; the valueDescriptions, the flow step's label and the quoted text get no writing_standard line, and the incomplete flow is still read |
 | validate-yaml-anchor-at-line-start-in-flow | command validate | system | red | a design file whose [ ] holds an anchored value, then a tag at the start of the next line and a plain value at the start of the line after, with the ] never written | validate is run | both builds report yaml_syntax at the entry instead of stopping, and exit 1 |
 | validate-yaml-flow-key-first | command validate | system | red | an entities file whose first key is written as a [ ], followed by an enum whose [ ] holds a tag followed by a comma and an enum whose tag has a space after it | validate is run | both builds report the [ ] key as a layout error and yaml_syntax at the first enum, read the tag with a space after it, and exit 1 |
 | validate-yaml-not-utf8 | command validate | system | red | an entities file whose first enum has a description with a byte that is not UTF-8, and a second enum that parses | validate is run | both builds report yaml_syntax at the description, say the file holds bytes that are not UTF-8, read the second enum, and exit 1 |
@@ -26168,7 +26174,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-149 | enums DocumentFormat; enums DocumentTarget; commands document; decisions ADR-249; decisions ADR-250 | tests document-books-docx; tests document-diagrams-drawn-in-pdf; tests document-estate-map-markdown-only; tests document-format-books-md-refused; tests document-format-check-missing; tests document-format-from-targets; tests document-format-gaps; tests document-format-html-refused; tests document-html-draws-diagrams; tests validate-document-format |
 | SA-150 | enums Rule; commands document; decisions ADR-251; decisions ADR-252; decisions ADR-253; decisions ADR-254 | tests document-requirements-scenario-problems; tests document-requirements-scenarios; tests document-techspec-scenarios; tests document-traceability-scenarios; tests validate-scenario-coverage-error; tests validate-scenario-duplicate-id; tests validate-scenario-problems; tests validate-scenario-uncovered; tests validate-scenarios |
 | SA-151 | enums Rule; commands gaps; commands merge; decisions ADR-255 | tests gaps-next-consequences; tests gaps-next-consequences-json; tests validate-question-consequences |
-| SA-152 | enums Rule; decisions ADR-256 | tests validate-writing-standard; tests validate-writing-standard-estate; tests validate-writing-standard-none |
+| SA-152 | enums Rule; decisions ADR-256 | tests validate-writing-standard; tests validate-writing-standard-estate; tests validate-writing-standard-estate-none; tests validate-writing-standard-none; tests validate-writing-standard-places |
 
 ## Sources
 

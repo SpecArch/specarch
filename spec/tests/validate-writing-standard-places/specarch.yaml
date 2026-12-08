@@ -1,0 +1,37 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0 }
+problem: { statement: Members cannot tell how long they may keep a book. }
+stakeholders:
+  desk-manager: { description: Runs the lending desk. }
+stakeholdersComplete: { by: desk-manager, date: "2026-12-08" }
+enums:
+  LoanEvent:
+    type: string
+    enum: [action, check]
+    valueDescriptions:
+      action: the clerk takes an action on the loan at the desk while the member waits in front of the desk for the book that the member asked for
+      check: the clerk checks the loan at the desk while the member waits in front of the desk for the book that the member asked for
+flows:
+  lend:
+    description: The clerk says "check the card. It is checked by the desk." The clerk then lends it.
+    actor: desk-manager
+    steps:
+      - { page: loan-form, event: action, action: Lend the book to the member who waits at the desk with a card that the desk has checked today in the morning }
+migrations:
+  add-shelf:
+    description: The clerk says “give every book a shelf.” Then the clerk puts each book that has no shelf yet on the general shelf of the library.
+    steps:
+      - { name: add, action: Add the shelf column to the books., check: The column exists. }
+    rollback:
+      - { name: drop, action: Drop the shelf column from the books table and start the earlier build of the desk service again on the host., check: The column is gone. }
+monitors:
+  latency:
+    description: How long the desk takes to answer.
+    environment: production
+    objective: Nine calls in ten answer within 200 milliseconds.
+    response:
+      - name: look
+        action: Open the slow query log of the database for the last hour and name the slowest query that the desk sent in that hour.
+        check: The slowest query is named.
+environments:
+  production: { description: The live desk. }

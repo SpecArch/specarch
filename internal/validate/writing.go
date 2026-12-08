@@ -3,6 +3,7 @@ package validate
 import (
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -38,7 +39,7 @@ const (
 // text each holds: an instruction (a step's action and check) or a
 // description. A key not listed is not read: a name, a title, a message a
 // user sees, a formula and an example's value are not prose of the
-// specification.
+// specification. An instruction key is read only in a step (isStep).
 var writingKeys = map[string]string{
 	"description":  "description",
 	"summary":      "description",
@@ -102,6 +103,25 @@ var idiomPattern = regexp.MustCompile(`(?i)(?:^|[^A-Za-z0-9_])(` + strings.Join(
 // uses. The passive and idiom rules do not read it; its words still count.
 var quotedText = regexp.MustCompile(`"[^"]*"|\x{201C}[^\x{201D}]*\x{201D}`)
 
+// stepLists are the keys that hold a list of steps whose action and check
+// are instructions: the steps of a procedure, a migration, a check and a
+// dead-letter queue, a migration's rollback and a monitor's response.
+var stepLists = map[string]bool{"steps": true, "rollback": true, "response": true}
+
+// isStep tells whether the mapping at path is a step whose action and check
+// hold an instruction: an item of a list of steps, and not a step of a flow,
+// whose action is the label of an action on a page.
+func isStep(path []string) bool {
+	n := len(path)
+	if n < 2 || !stepLists[path[n-2]] {
+		return false
+	}
+	if _, err := strconv.Atoi(path[n-1]); err != nil {
+		return false
+	}
+	return n < 4 || path[n-4] != "flows"
+}
+
 // abbreviations end in a full stop that ends no sentence.
 var abbreviations = map[string]bool{"e.g.": true, "i.e.": true, "etc.": true, "cf.": true, "vs.": true}
 
@@ -121,9 +141,14 @@ func (c *checker) checkWritingStandard() {
 		return
 	}
 	walk(c.root, nil, func(n *yaml.Node, path []string) {
+		// The keys of valueDescriptions are the values of an enum, not keys
+		// of the meta-model: an enum value named action is no step.
+		if len(path) > 0 && path[len(path)-1] == "valueDescriptions" {
+			return
+		}
 		for _, p := range source.Pairs(n) {
 			kind, ok := writingKeys[p.Key.Value]
-			if !ok {
+			if !ok || kind == "instruction" && !isStep(path) {
 				continue
 			}
 			v := source.Deref(p.Value)
@@ -195,7 +220,9 @@ var (
 // and table rows are left out. A heading is a sentence, and a list item
 // starts one. A code span is one word. A sentence ends at a word whose
 // last mark before closing brackets and quotes is a full stop, a question
-// mark or an exclamation mark, except an abbreviation such as "e.g.".
+// mark or an exclamation mark, except an abbreviation such as "e.g.", and
+// except inside a quoted span: a quote is a mention, so its full stops end
+// no sentence of the text, and the passive and idiom rules see it whole.
 // Words are separated by spaces, tabs and line breaks.
 func Sentences(text string) []string {
 	var blocks []string
@@ -230,12 +257,16 @@ func Sentences(text string) []string {
 	flush()
 	var out []string
 	for _, b := range blocks {
-		words := strings.Fields(codeSpan.ReplaceAllString(b, "code"))
+		b = codeSpan.ReplaceAllString(b, "code")
+		quotes := quotedText.FindAllStringIndex(b, -1)
+		var words []string
 		start := 0
-		for i, w := range words {
-			if endsSentence(w) {
-				out = append(out, strings.Join(words[start:i+1], " "))
-				start = i + 1
+		for _, span := range fieldSpans(b) {
+			w := b[span[0]:span[1]]
+			words = append(words, w)
+			if endsSentence(w) && !insideQuote(quotes, span[1]) {
+				out = append(out, strings.Join(words[start:], " "))
+				start = len(words)
 			}
 		}
 		if start < len(words) {
@@ -245,12 +276,44 @@ func Sentences(text string) []string {
 	return out
 }
 
-// endsSentence tells whether a word ends its sentence.
+// fieldSpans gives the start and end of each word of s, the parts between
+// spaces, as strings.Fields splits them.
+func fieldSpans(s string) [][2]int {
+	var out [][2]int
+	start := -1
+	for i, r := range s {
+		switch {
+		case unicode.IsSpace(r) && start >= 0:
+			out = append(out, [2]int{start, i})
+			start = -1
+		case !unicode.IsSpace(r) && start < 0:
+			start = i
+		}
+	}
+	if start >= 0 {
+		out = append(out, [2]int{start, len(s)})
+	}
+	return out
+}
+
+// insideQuote tells whether a word that ends at end ends inside a quoted
+// span, before its closing quote.
+func insideQuote(quotes [][]int, end int) bool {
+	for _, q := range quotes {
+		if q[0] < end && end < q[1] {
+			return true
+		}
+	}
+	return false
+}
+
+// endsSentence tells whether a word ends its sentence. The opening and
+// closing marks are brackets and quotes, straight or curly.
 func endsSentence(w string) bool {
-	if abbreviations[strings.ToLower(strings.TrimLeft(w, `("'[`))] {
+	if abbreviations[strings.ToLower(strings.TrimLeft(w, "(\"'[\u201C\u2018"))] {
 		return false
 	}
-	core := strings.TrimRight(w, `)"'*_]`)
+	core := strings.TrimRight(w, ")\"'*_]\u201D\u2019")
 	if core == "" {
 		return false
 	}

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a specification with long texts under an enum's valueDescriptions named action and check, a flow step's long action label, quoted text that holds full stops and a passive, and long actions in a migration's rollback and a monitor's response"
+when: "validate is run"
+then: "it warns at the rollback's and the response's actions only; the valueDescriptions, the flow step's label and the quoted text get no writing_standard line, and the incomplete flow is still read"
+verifies: [SA-152]

@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 10 needs, 149 requirements, and 1 gap. E
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 1798 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 1797 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 is in the passive voice ("be granted by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/permission-granted.yaml#/algorithms/permissionGranted/description]
 
@@ -938,7 +938,7 @@ Version 1.8.4-dev of the specification: 10 needs, 149 requirements, and 1 gap. E
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/context]
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/decision]
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/decision]
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 9 has 54 words, more than 25 for a description; sentence 11 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/why]
 
@@ -2049,8 +2049,6 @@ Version 1.8.4-dev of the specification: 10 needs, 149 requirements, and 1 gap. E
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 90 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/document-target.yaml#/enums/DocumentTarget/description]
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 2 is in the passive voice ("is produced by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/generator-target.yaml#/enums/GeneratorTarget/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/rule.yaml#/enums/Rule/valueDescriptions/action]
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@operation/monitors/monitors.yaml#/monitors/main-stays-green/why]
 
@@ -3771,7 +3769,7 @@ Version 1.8.4-dev of the specification: 10 needs, 149 requirements, and 1 gap. E
 | SA-149 | GOAL-3 | NEED-3 | enums DocumentFormat; enums DocumentTarget; commands document; decisions ADR-249; decisions ADR-250 | tests document-books-docx; tests document-diagrams-drawn-in-pdf; tests document-estate-map-markdown-only; tests document-format-books-md-refused; tests document-format-check-missing; tests document-format-from-targets; tests document-format-gaps; tests document-format-html-refused; tests document-html-draws-diagrams; tests validate-document-format |
 | SA-150 | GOAL-2, GOAL-3 | NEED-1, NEED-3 | enums Rule; commands document; decisions ADR-251; decisions ADR-252; decisions ADR-253; decisions ADR-254 | tests document-requirements-scenario-problems; tests document-requirements-scenarios; tests document-techspec-scenarios; tests document-traceability-scenarios; tests validate-scenario-coverage-error; tests validate-scenario-duplicate-id; tests validate-scenario-problems; tests validate-scenario-uncovered; tests validate-scenarios |
 | SA-151 | GOAL-4 | NEED-8 | enums Rule; commands gaps; commands merge; decisions ADR-255 | tests gaps-next-consequences; tests gaps-next-consequences-json; tests validate-question-consequences |
-| SA-152 | GOAL-2 | NEED-1 | enums Rule; decisions ADR-256 | tests validate-writing-standard; tests validate-writing-standard-estate; tests validate-writing-standard-none |
+| SA-152 | GOAL-2 | NEED-1 | enums Rule; decisions ADR-256 | tests validate-writing-standard; tests validate-writing-standard-estate; tests validate-writing-standard-estate-none; tests validate-writing-standard-none; tests validate-writing-standard-places |
 
 ## 3. Gaps
 

@@ -20,7 +20,7 @@ decisions:
       of who may call an operation, people and clients by name, with no
       all; this build keeps decision 3's gate and leaves callers to the
       caller context's own items.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/decision]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/decision]
     decision: |
       A gate of the permission table names, in place of setting,
       bypassedFor: the kind of caller the check lets through whatever its

@@ -24,15 +24,21 @@ decisions:
          The key is optional in the design and estate schemas of 1.0.
       2. The new rule writing_standard reads the prose keys: description,
          summary, statement, definition, acceptance, context, decision,
-         consequences and why hold a description. A step's action and
-         check hold an instruction.
+         consequences and why hold a description. The action and check
+         of a step hold an instruction. A step is one of a procedure, a
+         migration's steps or rollback, a check, a monitor's response or a
+         dead-letter queue. A flow step's action is the label of an action,
+         and the keys under valueDescriptions are the values of an enum. The
+         rule reads neither.
       3. The rule splits a text into sentences. It finds a sentence of more
          than 25 words in a description or 20 in an instruction. It finds a
          passive that names its agent with by. It finds an idiom from a short
          closed list.
-      4. Text in double quotes is a mention, not a use. The passive and
-         idiom rules do not read it, but its words still count. Fenced code
-         and table rows are left out, and a code span counts as one word.
+      4. Text in double quotes, straight or curly, is a mention, not a
+         use. The passive and idiom rules do not read it, but its words
+         still count. A full stop inside the quote ends no sentence. Fenced
+         code and table rows are left out, and a code span counts as one
+         word.
       5. The rule gives one warning per text. The message names each rule
          that the text breaks, sentence by sentence. A warning never changes
          the exit status.

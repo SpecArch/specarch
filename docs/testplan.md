@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.4-dev of the specification: 1145 design tests, 598 golden and 547 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.4-dev of the specification: 1147 design tests, 598 golden and 549 red, about 33 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -1557,7 +1557,7 @@ Version 1.8.4-dev of the specification: 1145 design tests, 598 golden and 547 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1141 |
+| system | 1143 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -10717,6 +10717,14 @@ Scenario: red; level: system; verifies SA-152.
 - When: validate is run on the estate file
 - Then: it warns at the estate's texts and at the text of the module with the default, gives the module with none no warning, and exits 0
 
+#### validate-writing-standard-estate-none
+
+Scenario: red; level: system; verifies SA-152.
+
+- Given: an estate file with info.writingStandard none whose own description is long and a module description passive, and a module that keeps the default with a passive statement
+- When: validate is run on the estate file
+- Then: the estate file gets no writing_standard warning, the module with the default still gets one, and it exits 0
+
 #### validate-writing-standard-none
 
 Scenario: golden; level: system; verifies SA-152.
@@ -10724,6 +10732,14 @@ Scenario: golden; level: system; verifies SA-152.
 - Given: the same specification with info.writingStandard none
 - When: validate is run
 - Then: it gives no writing_standard warning, and exits 0
+
+#### validate-writing-standard-places
+
+Scenario: red; level: system; verifies SA-152.
+
+- Given: a specification with long texts under an enum's valueDescriptions named action and check, a flow step's long action label, quoted text that holds full stops and a passive, and long actions in a migration's rollback and a monitor's response
+- When: validate is run
+- Then: it warns at the rollback's and the response's actions only; the valueDescriptions, the flow step's label and the quoted text get no writing_standard line, and the incomplete flow is still read
 
 #### validate-yaml-anchor-at-line-start-in-flow
 

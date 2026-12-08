@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "an estate file with info.writingStandard none whose own description is long and a module description passive, and a module that keeps the default with a passive statement"
+when: "validate is run on the estate file"
+then: "the estate file gets no writing_standard warning, the module with the default still gets one, and it exits 0"
+verifies: [SA-152]

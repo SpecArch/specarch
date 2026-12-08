@@ -785,9 +785,14 @@ The rules:
 
 The rule `writing_standard` reads the prose of a specification: the keys
 `description`, `summary`, `statement`, `definition`, `acceptance`,
-`context`, `decision`, `consequences` and `why` hold a description, and a
-step's `action` and `check` hold an instruction. A name, a title, a message
-that a user sees, a formula and an example's value are not read.
+`context`, `decision`, `consequences` and `why` hold a description. The
+`action` and `check` of a step hold an instruction. A step is one of a
+procedure such as `release`, a migration's `steps` or `rollback`, a check,
+a monitor's `response` or a dead-letter queue. A flow step's `action`
+is the label of an action on a page, so it is not read. The keys under
+`valueDescriptions` are the values of an enum, so the texts there are not
+read either. A name, a title, a message that a user sees, a formula and an
+example's value are not read.
 
 | Rule | Found by the validator | How |
 |---|---|---|
@@ -803,13 +808,15 @@ that a user sees, a formula and an example's value are not read.
 How the validator reads a text:
 
 - A sentence ends at a full stop, a question mark or an exclamation mark,
-  also before a closing bracket or quote. An abbreviation such as "e.g."
+  also before a closing bracket or quote, straight or curly. An abbreviation such as "e.g."
   ends no sentence, and neither does the dot inside a version number.
 - A heading is a sentence, a list item starts one, and the lines of one
   paragraph join into one.
 - Fenced code and table rows are left out. A code span counts as one word.
-- A span in double quotes is a mention, not a use: the passive and idiom
-  rules do not read it, but its words still count.
+- A span in double quotes, straight or curly, is a mention, not a use: the
+  passive and idiom rules do not read it, but its words still count. A full
+  stop inside the span ends no sentence; one just before the closing quote
+  ends the sentence that holds the quote.
 
 Every finding is a warning, never an error. A text that breaks the
 standard is still read whole, the specification stays valid, and the exit

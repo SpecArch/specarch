@@ -13,6 +13,7 @@ let instructionWordLimit = 20
 let descriptionWordLimit = 25
 
 /// The keys whose text the check reads, with the kind of text each holds.
+/// An instruction key is read only in a step (isStep).
 let writingKeys: [String: String] = [
     "description": "description",
     "summary": "description",
@@ -69,6 +70,18 @@ let idiomPattern = try! NSRegularExpression(pattern: "(?:^|[^A-Za-z0-9_])(" + wr
 /// The passive and idiom rules do not read it; its words still count.
 let quotedText = try! NSRegularExpression(pattern: "\"[^\"]*\"|\u{201C}[^\u{201D}]*\u{201D}")
 
+/// The keys that hold a list of steps whose action and check are
+/// instructions.
+let stepLists: Set<String> = ["steps", "rollback", "response"]
+
+/// Whether the mapping at path is a step whose action and check hold an
+/// instruction: an item of a list of steps, and not a step of a flow.
+func isStep(_ path: [String]) -> Bool {
+    let n = path.count
+    guard n >= 2, stepLists.contains(path[n - 2]), Int(path[n - 1]) != nil else { return false }
+    return n < 4 || path[n - 4] != "flows"
+}
+
 let sentenceAbbreviations: Set<String> = ["e.g.", "i.e.", "etc.", "cf.", "vs."]
 
 let headingLine = try! NSRegularExpression(pattern: "^#{1,6} ")
@@ -88,8 +101,11 @@ extension Checker {
     func checkWritingStandard() {
         guard writingStandard() == writingStandardSTE else { return }
         walk(root, []) { n, path in
+            // The keys of valueDescriptions are the values of an enum.
+            if path.last == "valueDescriptions" { return }
             for p in n.pairs {
                 guard let kind = writingKeys[p.key.value] else { continue }
+                if kind == "instruction" && !isStep(path) { continue }
                 let at = path + [p.key.value]
                 switch p.value.kind {
                 case .scalar:
@@ -223,11 +239,15 @@ func sentences(_ text: String) -> [String] {
     for b in blocks {
         let ns = b as NSString
         let replaced = codeSpan.stringByReplacingMatches(in: b, range: NSRange(location: 0, length: ns.length), withTemplate: "code")
-        let words = fields(replaced)
+        let quotes = quotedText.matches(in: replaced, range: NSRange(location: 0, length: (replaced as NSString).length)).map { $0.range }
+        var words: [String] = []
         var start = 0
-        for (i, w) in words.enumerated() where endsSentence(w) {
-            out.append(words[start...i].joined(separator: " "))
-            start = i + 1
+        for (w, end) in fieldEnds(replaced) {
+            words.append(w)
+            if endsSentence(w) && !quotes.contains(where: { $0.location < end && end < $0.location + $0.length }) {
+                out.append(words[start...].joined(separator: " "))
+                start = words.count
+            }
         }
         if start < words.count {
             out.append(words[start...].joined(separator: " "))
@@ -236,10 +256,29 @@ func sentences(_ text: String) -> [String] {
     return out
 }
 
-/// Whether a word ends its sentence.
+/// The words of s, as fields gives them, each with the UTF-16 offset of its
+/// end, so it compares with the ranges of a regular expression.
+private func fieldEnds(_ s: String) -> [(String, Int)] {
+    var out: [(String, Int)] = []
+    var cur = String.UnicodeScalarView()
+    var offset = 0
+    for c in s.unicodeScalars {
+        if isSpace(c) {
+            if !cur.isEmpty { out.append((String(cur), offset)); cur = String.UnicodeScalarView() }
+        } else {
+            cur.append(c)
+        }
+        offset += c.utf16.count
+    }
+    if !cur.isEmpty { out.append((String(cur), offset)) }
+    return out
+}
+
+/// Whether a word ends its sentence. The opening and closing marks are
+/// brackets and quotes, straight or curly.
 func endsSentence(_ w: String) -> Bool {
-    let opening: Set<Unicode.Scalar> = ["(", "\"", "'", "["]
-    let closing: Set<Unicode.Scalar> = [")", "\"", "'", "*", "_", "]"]
+    let opening: Set<Unicode.Scalar> = ["(", "\"", "'", "[", "\u{201C}", "\u{2018}"]
+    let closing: Set<Unicode.Scalar> = [")", "\"", "'", "*", "_", "]", "\u{201D}", "\u{2019}"]
     var head = Array(w.unicodeScalars)
     while let f = head.first, opening.contains(f) { head.removeFirst() }
     var v = String.UnicodeScalarView()

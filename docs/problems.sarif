@@ -18844,7 +18844,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+            "text": "the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
           },
           "locations": [
             {
@@ -45625,37 +45625,6 @@
           ],
           "partialFingerprints": {
             "specarchId/v1": "writing_standard@design/enums/generator-target.yaml#/enums/GeneratorTarget/description"
-          }
-        },
-        {
-          "ruleId": "writing_standard",
-          "kind": "fail",
-          "level": "warning",
-          "message": {
-            "text": "the text breaks the writing standard ste: sentence 1 has 44 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../spec/design/enums/rule.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 334,
-                  "startColumn": 15
-                }
-              },
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "/enums/Rule/valueDescriptions/action",
-                  "kind": "element"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "specarchId/v1": "writing_standard@design/enums/rule.yaml#/enums/Rule/valueDescriptions/action"
           }
         },
         {

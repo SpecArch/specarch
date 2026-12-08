@@ -22,6 +22,9 @@ func TestSentences(t *testing.T) {
 		{"a heading is a sentence", "## Overview\nThe text.", []string{"Overview", "The text."}},
 		{"fenced code and tables are left out", "Before.\n```\ncode. here.\n```\n| a | b |\n|---|---|\nAfter.", []string{"Before.", "After."}},
 		{"a question and an exclamation end one", "Is it read? Yes! It is.", []string{"Is it read?", "Yes!", "It is."}},
+		{"a full stop before a curly closing quote ends one", "The clerk says \u201cclose it.\u201d Then the clerk leaves.", []string{"The clerk says \u201cclose it.\u201d", "Then the clerk leaves."}},
+		{"a full stop inside a quote ends none", `The note says "the loan is closed. It is read by the clerk." Then it ends.`, []string{`The note says "the loan is closed. It is read by the clerk."`, "Then it ends."}},
+		{"a full stop inside a curly quote ends none", "It says \u201cstop. go.\u201d Next.", []string{"It says \u201cstop. go.\u201d", "Next."}},
 	}
 	for _, c := range cases {
 		if got := Sentences(c.text); !reflect.DeepEqual(got, c.want) {
@@ -53,6 +56,7 @@ func TestWritingFindings(t *testing.T) {
 		{"an idiom inside a word is none", "The onthe fly reader.", "description", nil},
 		{"a quoted passive is a mention", `Do not write "is read by" in a rule.`, "description", nil},
 		{"a quoted idiom is a mention", "The list holds \u201con the fly\u201d and others.", "description", nil},
+		{"a quote that holds a full stop is a mention", `The note says "the loan is closed. It is read by the clerk." Then it ends.`, "description", nil},
 		{"the words of a quote still count", `"` + strings.Repeat("word ", 25) + `end."`, "description", []string{"sentence 1 has 26 words, more than 25 for a description"}},
 		{"every finding of a text, in order", long + " It is written by hand.", "description", []string{
 			"sentence 1 has 26 words, more than 25 for a description",

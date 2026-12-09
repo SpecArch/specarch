@@ -1,0 +1,15 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-4
+title: Show the fine in the member's language
+raisedBy: client-sponsor
+raised: "2026-11-09"
+phase: development
+type: additive
+urgency: normal
+reason: Some members read another language.
+cause: omitted
+affects: { changes: [CASE-1] }
+impact: minor
+effort: { estimatedHours: 3 }
+status: approved

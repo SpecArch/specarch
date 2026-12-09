@@ -1,0 +1,17 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-5
+title: Round the fine to the nearest coin
+raisedBy: client-sponsor
+raised: "2026-11-10"
+phase: development
+type: additive
+urgency: normal
+reason: The desk has no small coins.
+cause: changed
+affects: { changes: [CASE-1] }
+impact: minor
+effort: { estimatedHours: 2 }
+lockedFiles: [requirements/requirements/loans.yaml]
+decision: { by: client-sponsor, date: "11 November 2026", outcome: approved, why: The desk asks for it. }
+status: approved

@@ -1,0 +1,18 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-2
+title: Print the fine on the receipt
+raisedBy: client-sponsor
+raised: "2026-11-07"
+phase: development
+type: additive
+urgency: normal
+reason: The member asks for a paper receipt.
+cause: omitted
+affects: { changes: [CASE-1] }
+impact: minor
+risk: [high, for the printer]
+scheduleImpactDays: two weeks
+waitsFor: [design-and-contract]
+lockedFiles: requirements/requirements/loans.yaml
+status: proposed

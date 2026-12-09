@@ -1,0 +1,6 @@
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-2
+gate: design-and-contract
+signoff: { by: Client Sponsor, date: "2026-11-20" }
+locked: { stages: [design, tests], files: [] }

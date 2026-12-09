@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a scrum product whose cycles and a work package break their shape: a start date written 1 December 2026, a status that is a number, a key that a cycle cannot have, a queue written as one text, a codified rule with a key it cannot have, no specarchRecord line, an ID and a queue item that are not IDs, and a work package whose boundary is a text, whose dataImpacts hold a number and whose invariants repeat an item"
+when: validate is run
+then: "it gives each finding as a warning of cycle_check at its place in the cycle or in the work package; it does not repeat the finding as a second warning at the same place; it gives no error and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-155]

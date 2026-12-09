@@ -1,0 +1,5 @@
+kind: gate-signoff
+id: GS-40
+gate: acceptance-and-handover
+signoff: { by: owner, date: "2026-12-01" }
+locked: { stages: [deployment, commissioning, operation], files: [] }

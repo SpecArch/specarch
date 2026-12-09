@@ -1,0 +1,6 @@
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-5
+gate: acceptance-and-handover
+signoff: { by: owner, date: "2026-12-02"
+locked: { stages: [deployment, commissioning, operation], files: [] }

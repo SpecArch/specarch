@@ -1,0 +1,7 @@
+requirements:
+  CASE-1:
+    statement: A member shall borrow at most five books at once.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [A sixth loan is refused., The page shows the fine of a late loan., The receipt shows the fine.]

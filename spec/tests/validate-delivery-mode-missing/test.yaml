@@ -2,7 +2,7 @@
 command: validate
 level: system
 scenario: golden
-given: "two specifications on meta-model 1.0.0: one with no info.deliveryMode, and one whose deliveryMode is agile, which is not a mode"
-when: validate is run on both
-then: "it warns delivery_mode_missing at /info of the first and at /info/deliveryMode of the second, names scrum and waterfall, picks no mode, and exits 0, in the Go build and the Swift build alike"
+given: "three specifications on meta-model 1.0.0: one with no info.deliveryMode, one whose deliveryMode is agile, which is not a mode, and one whose deliveryMode is a list of two modes"
+when: validate is run on the three
+then: "it warns delivery_mode_missing at /info of the first and at /info/deliveryMode of the second, names scrum and waterfall, and picks no mode; it gives the wrong type of the third as a warning of delivery_mode_missing at /info/deliveryMode, never as an error; it exits 0, in the Go build and the Swift build alike"
 verifies: [SA-154]

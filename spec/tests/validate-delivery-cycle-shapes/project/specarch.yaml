@@ -1,0 +1,41 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0, deliveryMode: scrum }
+timeZone: Asia/Jakarta
+problem:
+  statement: Members cannot renew a loan, so they come back to the desk.
+stakeholders:
+  owner: { description: The product owner. }
+stakeholdersComplete: { by: owner, date: "2026-12-01" }
+requirements:
+  CASE-1:
+    statement: A member shall renew a loan once.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [A second renewal is refused.]
+  CASE-2:
+    statement: A renewal shall move the due date by seven days.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The new due date is seven days after the old one.]
+  CASE-3:
+    statement: The desk shall see the renewals of a member.
+    kind: functional
+    priority: should
+    status: accepted
+    acceptance: [The list shows each renewal with its date.]
+  CASE-4:
+    statement: The desk shall print a renewal slip.
+    kind: functional
+    priority: could
+    status: accepted
+tests:
+  renew-once:
+    requirement: CASE-1
+    level: system
+    scenario: golden
+    given: a loan renewed once
+    when: the member renews it again
+    then: the renewal is refused
+    verifies: [CASE-1]

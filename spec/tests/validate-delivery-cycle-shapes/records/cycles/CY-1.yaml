@@ -1,0 +1,15 @@
+specarchRecord: "1.0.0"
+kind: cycle
+id: CY-1
+title: A member renews a loan once
+start: "1 December 2026"
+end: "2026-12-05"
+status: 3
+goal: Renewals without a visit to the desk.
+workPackages: WP-1, WP-2, WP-3
+rulesCodified:
+  - from: WP-2
+    finding: The draft test wrote the due date without its offset.
+    rule: Every instant in a test fixture carries its offset.
+    where: tests/renew-loan/test.yaml
+    owner: the tester

@@ -1,0 +1,19 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-1
+title: Show the fine on the loan page
+raisedBy: client-sponsor
+raised: "2026-11-05"
+phase: development
+type: additive
+urgency: normal
+reason: The desk staff ask the member to pay at the desk.
+cause: changed
+affects: { changes: [CASE-1] }
+impact: minor
+effort: { estimatedHours: 6 }
+risk: low
+scheduleImpactDays: 1
+lockedFiles: [requirements/requirements/loans.yaml]
+decision: { by: client-sponsor, date: "2026-11-06", outcome: approved, why: The fine is part of the contract. }
+status: approved

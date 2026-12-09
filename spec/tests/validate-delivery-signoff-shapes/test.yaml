@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a waterfall client project whose gate sign-offs and change request break their shape: a sign-off date written 2 November 2026, a signer that is not kebab-case, a gate that is a list, a date without quotes, a key that a sign-off cannot have, a digest that is not sha256, no specarchRecord line, a file name that is not the ID, an entry that is not well-formed YAML, a kind line with no colon, and a change request whose risk, scheduleImpactDays, waitsFor and lockedFiles have the wrong type"
+when: validate is run
+then: "it gives each finding as a warning of gate_signoff at its place in the sign-off, and of change_request_check at the key of the change request; it reads each record whole, so scope_lock still warns of the locked file that changed, and says that the sign-off has no date that can be read; it gives no error and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-156]

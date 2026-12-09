@@ -1,0 +1,11 @@
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-3
+gate: [build-and-quality]
+signoff: { by: owner, date: 2026-11-25 }
+signedBy: owner
+locked:
+  stages: [implementation]
+  files:
+    - path: implementation/go/desk.go.specarch-implementation.yaml
+      digest: md5:0f6dff0b04366eb284be4b5c69b18582

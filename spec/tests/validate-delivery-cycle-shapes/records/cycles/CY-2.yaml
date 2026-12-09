@@ -1,0 +1,5 @@
+kind: cycle
+id: cy2
+title: The desk sees the renewals
+status: open
+workPackages: [WP-1, WP-2, wp3]

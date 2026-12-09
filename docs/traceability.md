@@ -3773,7 +3773,7 @@ Version 1.8.4-dev of the specification: 10 needs, 153 requirements, and 1 gap. E
 | SA-153 | GOAL-2 | NEED-1 | enums Rule; decisions ADR-258 | tests validate-writing-standard-bits; tests validate-writing-standard-two-languages |
 | SA-154 | GOAL-2 | NEED-1 | enums DeliveryMode; enums Rule; decisions ADR-259 | tests log-signoff-warns-no-mode; tests log-signoff-warns-unknown-mode; tests validate-delivery-mode-bleed; tests validate-delivery-mode-bleed-scrum; tests validate-delivery-mode-missing |
 | SA-155 | GOAL-2 | NEED-1 | enums Rule; decisions ADR-259 | tests validate-delivery-scrum-cycle |
-| SA-156 | GOAL-2 | NEED-1 | enums DeliveryMode; enums Rule; commands log signoff; decisions ADR-260 | tests log-signoff-asks-missing; tests log-signoff-refuses-by; tests log-signoff-refuses-date; tests log-signoff-refuses-gate; tests log-signoff-usage-error; tests log-signoff-warns-no-mode; tests log-signoff-warns-scrum; tests log-signoff-warns-unknown-mode; tests log-signoff-writes-record; tests validate-delivery-scope-lock-errors; tests validate-delivery-waterfall-scope-lock |
+| SA-156 | GOAL-2 | NEED-1 | enums DeliveryMode; enums Rule; commands log signoff; decisions ADR-260 | tests log-signoff-asks-missing; tests log-signoff-refuses-by; tests log-signoff-refuses-date; tests log-signoff-refuses-gate; tests log-signoff-stage-not-folder; tests log-signoff-usage-error; tests log-signoff-warns-no-mode; tests log-signoff-warns-scrum; tests log-signoff-warns-unknown-mode; tests log-signoff-writes-record; tests validate-delivery-scope-lock-errors; tests validate-delivery-scope-lock-stage-not-folder; tests validate-delivery-waterfall-scope-lock |
 
 ## 3. Gaps
 

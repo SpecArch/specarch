@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.4-dev of the specification: 1164 design tests, 607 golden and 557 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.4-dev of the specification: 1166 design tests, 607 golden and 559 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -1557,7 +1557,7 @@ Version 1.8.4-dev of the specification: 1164 design tests, 607 golden and 557 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1160 |
+| system | 1162 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -6427,6 +6427,14 @@ Scenario: red; level: system; verifies SA-156.
 - When: log signoff is run with --gate design, which is a stage and not a gate
 - Then: it prints that design is not a gate, names the four gates and that nothing is written, writes no record and exits 1
 
+#### log-signoff-stage-not-folder
+
+Scenario: red; level: system; verifies SA-156.
+
+- Given: a waterfall client project where tests, a stage that the gate design-and-contract locks, is a plain file and not a folder
+- When: log signoff is run for the gate design-and-contract
+- Then: it prints one line that names tests and the error text not a directory, and that nothing is written, writes no record and exits 2, as for a file that could not be read
+
 #### log-signoff-usage-error
 
 Scenario: red; level: system; covers usage error, exit 2; verifies SA-156.
@@ -7958,6 +7966,14 @@ Scenario: red; level: system; verifies SA-156.
 - Given: a waterfall client project whose specification-and-scope sign-off locks a file that is now removed, a path that is now a folder, a path outside the specification's folder, an unchanged file, and a file that changed under an approved change request decided before the sign-off; a second sign-off names a gate with a typing mistake, and a third names no gate
 - When: validate is run
 - Then: it warns scope_lock at the removed file, at the folder with the error text is a directory, at the path outside the folder, and at the changed file, because a change request decided before the sign-off does not cover a change after it; it warns gate_signoff at the wrong gate with the gate it is close to, and at the missing gate; it gives nothing for the unchanged file and exits 0, in the Go build and the Swift build alike
+
+#### validate-delivery-scope-lock-stage-not-folder
+
+Scenario: red; level: system; verifies SA-156.
+
+- Given: a waterfall client project with a clean specification-and-scope sign-off, and a design-and-contract sign-off that locks tests/cases.yaml, where tests is now a plain file and not a folder
+- When: validate is run
+- Then: it warns scope_lock at the locked stages, because tests cannot be read, with the error text not a directory, and at the locked file with the same error text and not as a removed file; it gives nothing for the first sign-off and exits 0, in the Go build and the Swift build alike
 
 #### validate-delivery-scrum-cycle
 
@@ -10971,7 +10987,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-713 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+716 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10992,6 +11008,9 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-156 | acceptance 4 | golden | SA-156 names no harm |
 | requirement SA-156 | acceptance 5 | golden | SA-156 names no harm |
 | requirement SA-156 | acceptance 6 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 7 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 8 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 9 | golden | SA-156 names no harm |
 | requirement SA-31 | acceptance 1 | golden | SA-31 names no harm |
 | requirement SA-31 | acceptance 2 | golden | SA-31 names no harm |
 | requirement SA-31 | acceptance 3 | golden | SA-31 names no harm |

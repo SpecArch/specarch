@@ -29,6 +29,10 @@ lines are under `log.missing` (ADR-220).
 It refuses a wrong gate, a role that is not a stakeholder and a date
 not written as 2026-11-02. It then writes nothing and exits 1.
 
+When a file or a folder of the gate's stages cannot be read, it
+prints one line with the path and the error text. It then writes
+nothing and exits 2.
+
 When the mode of the specification is not waterfall, it writes the
 record. It also prints a warning on standard error. The validator then warns
 mode_bleed or delivery_mode_missing. With `--dry-run` it prints the
@@ -60,7 +64,7 @@ The errors of an invalid specification; then, when something is missing, one lin
 
 ## Standard error
 
-A usage message on a usage error, the reason for a refusal, one line that names the record written with its count of files, and a warning when the mode is not waterfall.
+A usage message on a usage error, the reason for a refusal, the path and the error text of a stage that could not be read, one line that names the record written with its count of files, and a warning when the mode is not waterfall.
 
 ## Exit status
 

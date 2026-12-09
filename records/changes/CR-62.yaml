@@ -19,9 +19,18 @@ affects:
     - "#/tests/validate-delivery-mode-bleed-scrum"
     - "#/tests/validate-delivery-scrum-cycle"
     - "#/tests/validate-delivery-waterfall-scope-lock"
+    - "#/tests/validate-delivery-scope-lock-errors"
+    - "#/tests/validate-delivery-scope-lock-stage-not-folder"
     - "#/tests/log-signoff-writes-record"
     - "#/tests/log-signoff-asks-missing"
     - "#/tests/log-signoff-usage-error"
+    - "#/tests/log-signoff-refuses-gate"
+    - "#/tests/log-signoff-refuses-by"
+    - "#/tests/log-signoff-refuses-date"
+    - "#/tests/log-signoff-stage-not-folder"
+    - "#/tests/log-signoff-warns-scrum"
+    - "#/tests/log-signoff-warns-no-mode"
+    - "#/tests/log-signoff-warns-unknown-mode"
 impact: minor
 decision:
   by: specification-author

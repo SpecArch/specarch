@@ -318,6 +318,10 @@ commands:
       It refuses a wrong gate, a role that is not a stakeholder and a date
       not written as 2026-11-02. It then writes nothing and exits 1.
 
+      When a file or a folder of the gate's stages cannot be read, it
+      prints one line with the path and the error text. It then writes
+      nothing and exits 2.
+
       When the mode of the specification is not waterfall, it writes the
       record. It also prints a warning on standard error. The validator then warns
       mode_bleed or delivery_mode_missing. With `--dry-run` it prints the
@@ -349,7 +353,7 @@ commands:
     writes:
       - { path: "records/gate-signoffs/GS-<n>.yaml", description: "The gate-signoff record, under the next number; refused when a file of that name exists." }
     standardOutput: The errors of an invalid specification; then, when something is missing, one line per missing option with the question to ask; or the path of the record written.
-    standardError: A usage message on a usage error, the reason for a refusal, one line that names the record written with its count of files, and a warning when the mode is not waterfall.
+    standardError: A usage message on a usage error, the reason for a refusal, the path and the error text of a stage that could not be read, one line that names the record written with its count of files, and a warning when the mode is not waterfall.
     exitCodes:
       "0": the record is written
       "1": nothing written, since a required option is missing or a value is refused; or written, while the specification has errors

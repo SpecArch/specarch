@@ -161,8 +161,13 @@ locked:
   SHA-256 of the file without its problem marks, as the approval digest
   is. The path is relative to the specification's folder.
 
-The rule `gate_signoff` gives a warning when a gate is signed off before
-the gate in front of it, or when `signoff.by` is not a stakeholder.
+The rule `gate_signoff` gives a warning at a sign-off when:
+
+1. It names no gate, or a name that is not a gate.
+2. It has no `signoff` with `by` and `date`.
+3. Its `signoff.by` is not a stakeholder of the specification.
+4. The gate in front of its gate has no sign-off on or before its date.
+5. It has no `locked` key, so the scope lock has nothing to compare.
 
 The rule `scope_lock` compares the latest sign-off of each gate with the
 files on disk. It gives a warning at the sign-off for each locked file
@@ -177,10 +182,15 @@ change request covers it. A change request covers a file when:
    the file. A change request decided before the lock is not a request
    for a change after it.
 
+A date has no time of day. A change request decided on the day of the
+sign-off covers the file, also when the decision came before the sign-off
+on that day. The tool cannot tell the two apart.
+
 A path outside the specification's folder also gets the warning, because
 a lock holds only the specification's own files. The warning says
 "removed" only for a file that does not exist. A locked file or a stage
 folder that cannot be read gets the warning with the error text.
+`specarch log signoff` writes nothing for such a stage and exits 2.
 
 A change request in a waterfall project states its impact:
 
@@ -251,6 +261,10 @@ The cases in `spec/tests/` run each mode with made-up data:
   specification's folder, and a file changed under a change request
   decided before the sign-off. Each gets a `scope_lock` warning. A gate
   with a typing mistake and a sign-off with no gate get `gate_signoff`.
+- `validate-delivery-scope-lock-stage-not-folder` is a client project
+  where `tests`, a stage of a signed gate, is a plain file. The scope
+  lock warns with the error text `not a directory`, at the stage and at
+  the locked file under it.
 - `validate-delivery-mode-bleed` is a waterfall project with a cycle
   record. `validate-delivery-mode-bleed-scrum` is a scrum project with a
   gate sign-off and a change request that waits for a gate.
@@ -258,6 +272,8 @@ The cases in `spec/tests/` run each mode with made-up data:
 - `log-signoff-writes-record` writes a sign-off with the digests.
   `log-signoff-refuses-gate`, `log-signoff-refuses-by` and
   `log-signoff-refuses-date` refuse a wrong option.
+  `log-signoff-stage-not-folder` writes nothing and exits 2, because a
+  stage of the gate is a plain file.
   `log-signoff-warns-scrum`, `log-signoff-warns-no-mode` and
   `log-signoff-warns-unknown-mode` write the record and print a warning on
   standard error.

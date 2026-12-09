@@ -1,7 +1,11 @@
 package validate
 
 import (
+	"errors"
+	"io/fs"
 	"os"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -60,5 +64,39 @@ func TestDeliveryTablesMatchTheDesign(t *testing.T) {
 		if want := g.Name + " locks " + strings.Join(g.Stages, ", "); gates[i] != want {
 			t.Errorf("gate %d: the design says %q and the table %q", i, gates[i], want)
 		}
+	}
+}
+
+// TestLockedFilesNamesAFolderThatCannotBeSearched checks that a stage
+// under a folder that cannot be searched is a read error with the
+// system's text, never a stage with no folder, and that a locked file
+// under it is not a file that does not exist. The Swift build has the
+// same test: both skip a stage only when it does not exist.
+func TestLockedFilesNamesAFolderThatCannotBeSearched(t *testing.T) {
+	if runtime.GOOS == "windows" || os.Geteuid() == 0 {
+		t.Skip("the test takes the search permission off a folder, which does not stop this user")
+	}
+	specDir := filepath.Join(t.TempDir(), "spec")
+	file := filepath.Join(specDir, "requirements", "loans.yaml")
+	if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(file, []byte("requirements: {}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if files, err := LockedFiles(specDir, []string{"design", "requirements"}); err != nil || len(files) != 1 || files[0].Path != "requirements/loans.yaml" {
+		t.Fatalf("with the folder readable: %v, %v; want requirements/loans.yaml and no error, the stage design having no folder", files, err)
+	}
+	if err := os.Chmod(specDir, 0); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.Chmod(specDir, 0o755) })
+	_, err := LockedFiles(specDir, []string{"requirements"})
+	var le *LockReadError
+	if !errors.As(err, &le) || le.Path != "requirements" || le.Text != "permission denied" {
+		t.Errorf("LockedFiles gives %v; want a LockReadError of requirements with the text permission denied", err)
+	}
+	if _, err := FileDigest(file); err == nil || errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("FileDigest gives %v; want an error that is not fs.ErrNotExist, so the scope lock does not say removed", err)
 	}
 }

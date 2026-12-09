@@ -10,8 +10,8 @@ locked:
   stages: [requirements]
   files:
     - path: requirements/requirements/fines.yaml
-      digest: sha256:7b2f5715daf80285ced035e1815f99a04a9f9c28f7c64cf187f5b137f86166a8
+      digest: sha256:ac8c1d782db21ea5ca003ce8df94e805c61b9515247306d76e5eccdf40b87803
     - path: requirements/requirements/loans.yaml
-      digest: sha256:b1eeb55a9d1bc14faad1eca5cf530457f7e0325f52a444d35052dbb1d7041242
+      digest: sha256:6931dee3340f6e0313319a0d532cd7a0e3ecb137ac14fd1778b2a48f09f05ce7
     - path: requirements/stakeholders.yaml
-      digest: sha256:f1cd8bcb8919bf1fbf314ec56cc73ebfcc7f896254beccadbf334e01edcf396d
+      digest: sha256:e82e74c814994c1143a5955d4c88a917a629d024e6bd6c9c0f50cedd432d299d

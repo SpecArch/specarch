@@ -33,6 +33,9 @@ decisions:
          names. The request must be decided on or after the date of the
          sign-off that locks the file. It does not cover the file when its
          waitsFor names a gate with no sign-off.
+         A date has no time of day. A request decided on the day of the
+         sign-off covers the file, also when the decision came before the
+         sign-off on that day. The tool cannot tell the two apart.
          A locked file that cannot be read, or a stage folder that cannot
          be read, gets the warning with the error text.
          A locked path outside the specification's folder also gets the
@@ -42,7 +45,11 @@ decisions:
       writes the digests, so no person types one. Marks are left out of
       the digest, so a run of the validator does not break a lock. A
       warning keeps the build going and still shows the change to the
-      owner and the client.
+      owner and the client. The date check counts the day of the sign-off
+      as after it. A client often decides a change request in the meeting
+      that signs the gate, after the signature. A time of day would need
+      a clock time and a time zone in each record, which nobody writes by
+      hand.
     alternatives:
       - option: Read the lock from git history at the sign-off commit
         why: |

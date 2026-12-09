@@ -39,7 +39,10 @@ requirements:
       - When an option is missing, specarch log signoff prints one line for each missing option with the choices, writes nothing and exits 1.
       - A sign-off gets a gate_signoff warning for a missing or wrong gate and for a signer that is not a stakeholder. It also gets one when the gate in front has no sign-off.
       - A locked file that changed, was removed or was added after the latest sign-off of its gate gets a scope_lock warning at the sign-off.
-      - A change record that is approved and names the file in lockedFiles removes the warning. A change record that waits for a gate with no sign-off does not.
+      - An approved change record that names the file in lockedFiles removes the warning. It must be decided on or after the date of the sign-off that locks the file.
+      - A change record decided before that date does not remove the warning.
+      - A change record that waits for a gate with no sign-off does not remove the warning.
+      - A locked file or a stage folder that cannot be read gets a scope_lock warning with the error text. specarch log signoff then writes nothing and exits 2.
       - Every warning keeps the record readable, and both validator builds print the same lines.
     verification: test
     needs: [NEED-1]

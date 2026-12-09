@@ -119,31 +119,47 @@ func lockedFiles(_ specDir: String, _ stages: [String]) throws -> [LockedFile] {
         }
     }
     for st in stages {
-        let root = joinPath(specDir, st)
-        var isDir: ObjCBool = false
-        guard FileManager.default.fileExists(atPath: root, isDirectory: &isDir) else { continue }
-        guard isDir.boolValue else { throw LockReadError(path: st, text: "not a directory") }
+        let isDir: Bool
+        do {
+            isDir = try isDirectory(joinPath(specDir, st))
+        } catch let e where isNotExist(e) {
+            continue
+        } catch {
+            throw LockReadError(path: st, text: plainIOError(error))
+        }
+        guard isDir else { throw LockReadError(path: st, text: "not a directory") }
         try visit(st)
     }
     return out.sorted { byteLess($0.path, $1.path) }
+}
+
+/// Whether a path is a folder, from stat. It throws the error stat gives,
+/// as a POSIX error that plainIOError turns into Go's text.
+/// FileManager.fileExists is not used here: it says false for every error,
+/// so a path under a folder that cannot be searched, or under a plain
+/// file, would read as a path that does not exist.
+private func isDirectory(_ p: String) throws -> Bool {
+    var st = stat()
+    if stat(p, &st) != 0 {
+        let code = Int(errno)
+        throw NSError(domain: NSPOSIXErrorDomain, code: code, userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: code)])
+    }
+    return (st.st_mode & S_IFMT) == S_IFDIR
 }
 
 /// sha256: and the SHA-256 of a file without its problem marks, as the
 /// approval digest takes each file. It throws the read error, which
 /// plainIOError turns into Go's text.
 func fileDigest(_ p: String) throws -> String {
-    var isDir: ObjCBool = false
-    guard FileManager.default.fileExists(atPath: p, isDirectory: &isDir) else {
-        throw NSError(domain: NSPOSIXErrorDomain, code: Int(ENOENT), userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: Int(ENOENT))])
-    }
-    if isDir.boolValue {
+    if try isDirectory(p) {
         throw NSError(domain: NSPOSIXErrorDomain, code: Int(EISDIR), userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: Int(EISDIR))])
     }
     let data = try Data(contentsOf: URL(fileURLWithPath: p))
     return "sha256:" + sha256Hex(stripMarks(data))
 }
 
-/// Whether an error from fileDigest says the file does not exist.
+/// Whether an error from fileDigest or isDirectory says the path does not
+/// exist: ENOENT and nothing else, as Go's fs.ErrNotExist.
 private func isNotExist(_ error: Error) -> Bool {
     let ns = error as NSError
     if ns.domain == NSPOSIXErrorDomain && ns.code == Int(ENOENT) { return true }

@@ -105,6 +105,7 @@ key is still in the record schema, so an editor shows it.
 | A gate sign-off record | Every finding of the schema, of the file name and of the YAML | `gate_signoff` |
 | `boundary`, `dataImpacts` or `invariants` of a work package | A schema finding at the key | `cycle_check` |
 | `risk`, `scheduleImpactDays`, `waitsFor` or `lockedFiles` of a change request | A schema finding at the key | `change_request_check` |
+| `effort` or `decision` of a change request, in a waterfall project | A schema finding at the key, and an approved request with no decision (`change_decision` in a scrum project) | `change_request_check` |
 | `info.deliveryMode` | A schema finding at the key | `delivery_mode_missing` |
 
 Examples of such a finding are a wrong type, a date that is not a date,
@@ -215,7 +216,8 @@ change request covers it. A change request covers a file when:
    and
 4. its `decision.date` is on or after the date of the sign-off that locks
    the file. A change request decided before the lock is not a request
-   for a change after it.
+   for a change after it. A request with no decision date, or with a
+   decision date that is not a date, covers no file.
 
 A date has no time of day. A change request decided on the day of the
 sign-off covers the file, also when the decision came before the sign-off
@@ -316,7 +318,10 @@ The cases in `spec/tests/` run each mode with made-up data:
   have, a file name that is not the ID and an entry that is not
   well-formed YAML. Each is a `gate_signoff` warning. The scope lock
   still warns of the locked file that changed. A change request with
-  four wrong types gets `change_request_check`. validate exits 0.
+  four wrong types gets `change_request_check`. So do a change request
+  whose effort is a text, an approved change request with no decision,
+  and one whose decision date is not a date. The scope lock says that
+  the last one cannot be placed after the sign-off. validate exits 0.
 - `validate-delivery-cycle-shapes` is a product whose cycles and a work
   package break their shape: a date in words, a queue written as one
   text, a status that is a number and a `boundary` that is a text. Each

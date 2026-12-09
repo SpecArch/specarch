@@ -280,6 +280,9 @@ Acceptance criteria:
 - It also holds for a missing specarchRecord line, a file name that is not the ID and an entry that is not well-formed YAML.
 - A sign-off with no date, or with a date that is not a date, still locks its files. No change record covers them, and the scope_lock warning says so.
 - A risk, scheduleImpactDays, waitsFor or lockedFiles of a change record with a wrong shape gets a change_request_check warning at the key, never an error.
+- In a waterfall specification, a wrong effort or decision of a change record gets a change_request_check warning at the place, never an error.
+- In a waterfall specification, an approved change record with no decision gets that warning too. A scrum specification keeps both as errors.
+- A change record whose decision date is not a date does not remove a scope_lock warning, and the warning says so.
 - Every warning keeps the record readable, and both validator builds print the same lines.
 
 **Insight:** A client signs off the scope at each gate. A digest shows a later change to a locked file at once, and the change request makes the change visible to the client (ADR-260).

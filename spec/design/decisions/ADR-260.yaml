@@ -40,6 +40,9 @@ decisions:
          A sign-off with no date, or with a date that is not a date,
          still locks its files. No request can be placed after it, so no
          request covers its files, and the warning says so.
+         A request with no decision date, or with a decision date that
+         is not a date, cannot be placed after a sign-off. It covers no
+         file, and the warning says so.
          A locked file that cannot be read, or a stage folder that cannot
          be read, gets the warning with the error text.
          A locked path outside the specification's folder also gets the

@@ -100,3 +100,35 @@ func TestLockedFilesNamesAFolderThatCannotBeSearched(t *testing.T) {
 		t.Errorf("FileDigest gives %v; want an error that is not fs.ErrNotExist, so the scope lock does not say removed", err)
 	}
 }
+
+// TestModeShapesTurnsRequestErrorsOnlyInAWaterfall checks that an error
+// at effort or decision of a change request, and a change_decision error,
+// become change_request_check warnings in a waterfall specification only:
+// a scrum specification and one with no mode keep them as errors.
+func TestModeShapesTurnsRequestErrorsOnlyInAWaterfall(t *testing.T) {
+	ds := func() []Diagnostic {
+		return []Diagnostic{
+			{Severity: Error, Path: "/effort/estimatedHours", Rule: RuleSchema, Message: "this is a string, but a number is expected here"},
+			{Severity: Error, Path: "/status", Rule: RuleChangeDecision, Message: "CR-4 is approved but has no decision"},
+			{Severity: Error, Path: "/title", Rule: RuleSchema, Message: "this is an array, but a string is expected here"},
+		}
+	}
+	r := &record{kind: "change"}
+	for _, name := range []string{"", "scrum"} {
+		for _, d := range modeShapes(r, deliveryMode(name), ds()) {
+			if d.Severity != Error || d.Rule == RuleChangeRequestCheck {
+				t.Errorf("mode %q: %s is %s %s, want it kept as an error", name, d.Path, d.Severity, d.Rule)
+			}
+		}
+	}
+	got := modeShapes(r, deliveryMode("waterfall"), ds())
+	want := map[string]Rule{"/effort/estimatedHours": RuleChangeRequestCheck, "/status": RuleChangeRequestCheck, "/title": RuleSchema}
+	for _, d := range got {
+		if d.Rule != want[d.Path] {
+			t.Errorf("waterfall: %s is %s, want %s", d.Path, d.Rule, want[d.Path])
+		}
+		if (d.Rule == RuleChangeRequestCheck) != (d.Severity != Error) {
+			t.Errorf("waterfall: %s is %s %s", d.Path, d.Severity, d.Rule)
+		}
+	}
+}

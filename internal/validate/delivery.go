@@ -29,12 +29,15 @@ import (
 // file name that is not its ID) is a warning of the mode's rule too
 // (modeShapes).
 
-// DeliveryMode is one mode: the record kinds that belong to it, and the
-// keys of a change request that belong to it.
+// DeliveryMode is one mode: the record kinds that belong to it, the keys
+// of a change request that belong to it, and the keys and rules of a
+// change request whose errors are warnings in a specification of the mode.
 type DeliveryMode struct {
-	Name       string
-	Kinds      []string
-	ChangeKeys []string
+	Name         string
+	Kinds        []string
+	ChangeKeys   []string
+	RequestKeys  []string
+	RequestRules []Rule
 }
 
 // DeliveryGate is one gate of the simplified waterfall: the stages, each
@@ -47,7 +50,13 @@ type DeliveryGate struct {
 // DeliveryModes lists the modes, in the order of the design's enum.
 var DeliveryModes = []DeliveryMode{
 	{Name: "scrum", Kinds: []string{"cycle"}},
-	{Name: "waterfall", Kinds: []string{"gate-signoff"}, ChangeKeys: []string{"waitsFor", "lockedFiles"}},
+	{
+		Name: "waterfall", Kinds: []string{"gate-signoff"}, ChangeKeys: []string{"waitsFor", "lockedFiles"},
+		// The change request is the waterfall's own record: its effort and
+		// its decision are what the client reads and signs, so a wrong one
+		// is an item of the mode. A scrum project keeps them as errors.
+		RequestKeys: []string{"effort", "decision"}, RequestRules: []Rule{RuleChangeDecision},
+	},
 }
 
 // DeliveryGates lists the gates of the waterfall, in their order.
@@ -94,8 +103,11 @@ var modeKeyRules = map[string]map[string]Rule{
 // (ADR-259). In a record of a mode, by its kind, or by its folder when the
 // kind cannot be read, that is every error: the schema's, the file name's
 // and the YAML's. In a record both modes share it is a schema error at a
-// key the modes add. The message and the place stay.
-func modeShapes(r *record, ds []Diagnostic) []Diagnostic {
+// key the modes add. In a change request of a specification whose mode
+// names request keys and rules (the waterfall: effort, decision and
+// change_decision) it is also every error at one of those keys and every
+// error of one of those rules. The message and the place stay.
+func modeShapes(r *record, m *DeliveryMode, ds []Diagnostic) []Diagnostic {
 	whole := modeRecordRules[r.kind]
 	if r.kind == "" {
 		for kind, folder := range recordFolders {
@@ -112,11 +124,15 @@ func modeShapes(r *record, ds []Diagnostic) []Diagnostic {
 		if whole != "" {
 			return whole
 		}
+		key, _, _ := strings.Cut(strings.TrimPrefix(d.Path, "/"), "/")
+		key = source.UnescapeToken(key)
+		if m != nil && r.kind == "change" && (contains(m.RequestKeys, key) || containsRule(m.RequestRules, d.Rule)) {
+			return RuleChangeRequestCheck
+		}
 		if d.Rule != RuleSchema {
 			return ""
 		}
-		key, _, _ := strings.Cut(strings.TrimPrefix(d.Path, "/"), "/")
-		return keys[source.UnescapeToken(key)]
+		return keys[key]
 	})
 }
 
@@ -162,6 +178,15 @@ func turnShapes(ds []Diagnostic, ruleOf func(Diagnostic) Rule) []Diagnostic {
 		out = append(out, d)
 	}
 	return out
+}
+
+func containsRule(rules []Rule, r Rule) bool {
+	for _, x := range rules {
+		if x == r {
+			return true
+		}
+	}
+	return false
 }
 
 // isDate tells whether a text is a date as the schema reads one:
@@ -598,6 +623,8 @@ func (rc *recordChecks) checkScopeLock(recs []*record) {
 			q.why = q.id + " names it and waits for " + w + ", which is not signed off"
 		case q.date == "":
 			q.why = q.id + " names it and has no decision date, so it cannot be placed after the sign-off"
+		case !isDate(q.date):
+			q.why = q.id + " names it and its decision date is not a date, so it cannot be placed after the sign-off"
 		}
 		for _, f := range source.Items(source.Child(r.root, "lockedFiles")) {
 			q.files[f.Value] = true

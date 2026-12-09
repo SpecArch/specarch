@@ -7995,9 +7995,9 @@ Scenario: golden; level: system; verifies SA-155.
 
 Scenario: red; level: system; verifies SA-156.
 
-- Given: a waterfall client project whose gate sign-offs and change request break their shape: a sign-off date written 2 November 2026, a signer that is not kebab-case, a gate that is a list, a date without quotes, a key that a sign-off cannot have, a digest that is not sha256, no specarchRecord line, a file name that is not the ID, an entry that is not well-formed YAML, a kind line with no colon, and a change request whose risk, scheduleImpactDays, waitsFor and lockedFiles have the wrong type
+- Given: a waterfall client project whose gate sign-offs and change request break their shape: a sign-off date written 2 November 2026, a signer that is not kebab-case, a gate that is a list, a date without quotes, a key that a sign-off cannot have, a digest that is not sha256, no specarchRecord line, a file name that is not the ID, an entry that is not well-formed YAML, a kind line with no colon, a change request whose risk, scheduleImpactDays, waitsFor and lockedFiles have the wrong type, a change request whose effort is a text, an approved change request with no decision, and an approved change request whose decision date is not a date and that names a locked file
 - When: validate is run
-- Then: it gives each finding as a warning of gate_signoff at its place in the sign-off, and of change_request_check at the key of the change request; it reads each record whole, so scope_lock still warns of the locked file that changed, and says that the sign-off has no date that can be read; it gives no error and exits 0, in the Go build and the Swift build alike
+- Then: it gives each finding as a warning of gate_signoff at its place in the sign-off, and of change_request_check at the key of the change request, the missing decision included; it reads each record whole, so scope_lock still warns of the locked file that changed, and says that the sign-off has no date that can be read and that the decision date of CR-5 is not a date; it gives no error and exits 0, in the Go build and the Swift build alike
 
 #### validate-delivery-waterfall-scope-lock
 
@@ -11003,7 +11003,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-724 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+727 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -11035,6 +11035,9 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-156 | acceptance 11 | golden | SA-156 names no harm |
 | requirement SA-156 | acceptance 12 | golden | SA-156 names no harm |
 | requirement SA-156 | acceptance 13 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 14 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 15 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 16 | golden | SA-156 names no harm |
 | requirement SA-31 | acceptance 1 | golden | SA-31 names no harm |
 | requirement SA-31 | acceptance 2 | golden | SA-31 names no harm |
 | requirement SA-31 | acceptance 3 | golden | SA-31 names no harm |

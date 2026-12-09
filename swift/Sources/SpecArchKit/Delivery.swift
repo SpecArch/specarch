@@ -9,12 +9,15 @@ import Foundation
 // file name that is not its ID) is a warning of the mode's rule too
 // (modeShapes).
 
-/// One mode: the record kinds that belong to it, and the keys of a change
-/// request that belong to it.
+/// One mode: the record kinds that belong to it, the keys of a change
+/// request that belong to it, and the keys and rules of a change request
+/// whose errors are warnings in a specification of the mode.
 struct DeliveryMode {
     let name: String
     let kinds: [String]
     let changeKeys: [String]
+    var requestKeys: [String] = []
+    var requestRules: [Rule] = []
 }
 
 /// One gate of the simplified waterfall: the stages, each a folder of the
@@ -27,7 +30,13 @@ struct DeliveryGate {
 /// The modes, in the order of the design's enum.
 let deliveryModes: [DeliveryMode] = [
     DeliveryMode(name: "scrum", kinds: ["cycle"], changeKeys: []),
-    DeliveryMode(name: "waterfall", kinds: ["gate-signoff"], changeKeys: ["waitsFor", "lockedFiles"]),
+    // The change request is the waterfall's own record: its effort and its
+    // decision are what the client reads and signs, so a wrong one is an
+    // item of the mode. A scrum project keeps them as errors.
+    DeliveryMode(
+        name: "waterfall", kinds: ["gate-signoff"], changeKeys: ["waitsFor", "lockedFiles"],
+        requestKeys: ["effort", "decision"], requestRules: [.changeDecision]
+    ),
 ]
 
 /// The gates of the waterfall, in their order.
@@ -70,8 +79,11 @@ private let modeKeyRules: [String: [String: Rule]] = [
 /// a record of a mode, by its kind, or by its folder when the kind cannot
 /// be read, that is every error: the schema's, the file name's and the
 /// YAML's. In a record both modes share it is a schema error at a key the
-/// modes add. The message and the place stay.
-func modeShapes(_ r: Record, _ ds: [Diagnostic]) -> [Diagnostic] {
+/// modes add. In a change request of a specification whose mode names
+/// request keys and rules (the waterfall: effort, decision and
+/// change_decision) it is also every error at one of those keys and every
+/// error of one of those rules. The message and the place stay.
+func modeShapes(_ r: Record, _ m: DeliveryMode?, _ ds: [Diagnostic]) -> [Diagnostic] {
     var whole = modeRecordRules[r.kind]
     if r.kind.isEmpty {
         for (kind, folder) in recordFolders where folder == r.folder {
@@ -82,9 +94,13 @@ func modeShapes(_ r: Record, _ ds: [Diagnostic]) -> [Diagnostic] {
     if whole == nil && keys == nil { return ds }
     return turnShapes(ds) { d in
         if let whole { return whole }
+        let first = d.path.dropFirst().split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? ""
+        let key = unescapeToken(first)
+        if let m, r.kind == "change", m.requestKeys.contains(key) || m.requestRules.contains(d.rule) {
+            return .changeRequestCheck
+        }
         if d.rule != .schema { return nil }
-        let key = d.path.dropFirst().split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? ""
-        return keys?[unescapeToken(key)]
+        return keys?[key]
     }
 }
 
@@ -126,7 +142,7 @@ private func turnShapes(_ dsIn: [Diagnostic], _ ruleOf: (Diagnostic) -> Rule?) -
 /// A sign-off date for a message.
 private func dateText(_ date: String) -> String { date.isEmpty ? "no date" : date }
 
-private func deliveryMode(_ name: String) -> DeliveryMode? {
+func deliveryMode(_ name: String) -> DeliveryMode? {
     deliveryModes.first { $0.name == name }
 }
 
@@ -510,6 +526,8 @@ extension RecordChecks {
                 why = id + " names it and waits for " + w + ", which is not signed off"
             } else if date.isEmpty {
                 why = id + " names it and has no decision date, so it cannot be placed after the sign-off"
+            } else if !isDate(date) {
+                why = id + " names it and its decision date is not a date, so it cannot be placed after the sign-off"
             }
             requests.append(Request(id: id, why: why, date: date, files: Set(items(r.root?.child("lockedFiles")).map(\.value))))
         }

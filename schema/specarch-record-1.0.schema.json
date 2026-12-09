@@ -452,10 +452,11 @@
           ]
         },
         "effort": {
-          "$ref": "#/$defs/effort"
+          "$ref": "#/$defs/effort",
+          "description": "The work that the change asks for. In a waterfall project, a value that breaks its shape is warned of (change_request_check, ADR-259); in another project it is an error."
         },
         "decision": {
-          "description": "The decision on the request.",
+          "description": "The decision on the request. In a waterfall project, a value that breaks its shape, or an approved request with no decision, is warned of (change_request_check, ADR-259); in another project it is an error.",
           "type": "object",
           "properties": {
             "by": {

@@ -55,10 +55,17 @@ decisions:
          change_request_check at risk, scheduleImpactDays, waitsFor and
          lockedFiles of a change request. Every other key of those
          records keeps its rule and its severity.
-      9. A schema finding at info.deliveryMode is a warning of
+      9. A change request is the record of the waterfall that the client
+         reads and signs. In a waterfall specification, each finding at
+         effort or decision of a change request is a warning of
+         change_request_check. A change_decision finding, such as an
+         approved request with no decision, is that warning too. A
+         scrum specification and a specification with no mode keep
+         these findings as errors.
+      10. A schema finding at info.deliveryMode is a warning of
          delivery_mode_missing. The specification is then read as one
          with no mode.
-      10. A rule that reads a value with a wrong shape does not use the
+      11. A rule that reads a value with a wrong shape does not use the
           value. It does not warn a second time at the same place. A
           sign-off date that is not a date is read as no date (ADR-260).
     why: |
@@ -76,6 +83,11 @@ decisions:
       Here the validator is that program, and it reads a value with a
       wrong shape as no value. The schema itself is not relaxed, so an
       editor and another tool still see the shape.
+
+      In a waterfall project, the change request is an item of the mode.
+      The client signs its effort, risk, schedule impact and decision.
+      So a wrong effort or a missing decision is a warning there too. In a scrum project a change request is not a
+      record of the mode, so it keeps the rules of every project.
     alternatives:
       - option: A default mode of scrum
         why: |

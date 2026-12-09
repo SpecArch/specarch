@@ -70,7 +70,9 @@ gate signed before the gate it follows) and
 `scope_lock` (a locked file changed after its sign-off with no approved
 change request that names it and was decided on or after the sign-off)
 and `change_request_check` (a `risk`, `scheduleImpactDays`, `waitsFor` or
-`lockedFiles` of a change request that breaks its shape). A cycle or a
+`lockedFiles` of a change request that breaks its shape; in a waterfall
+project also an `effort` or a `decision` that breaks its shape, and an
+approved change request with no decision). A cycle or a
 gate sign-off that breaks its shape is a warning of `cycle_check` or
 `gate_signoff` too, with the message that the schema, the file name or
 the YAML gives in another record: a sign-off with a date that is not a

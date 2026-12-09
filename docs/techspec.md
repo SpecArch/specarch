@@ -340,7 +340,7 @@ Primary key: path.
 | Enum | Value | Meaning |
 |---|---|---|
 | DeliveryMode | scrum | simplified scrum, for a product the team owns; its record kind is cycle; no key of a change request belongs to it only |
-| DeliveryMode | waterfall | simplified waterfall, for a client project; its record kind is gate-signoff; the keys waitsFor and lockedFiles of a change request belong to it; its gates, in order: specification-and-scope locks requirements; design-and-contract locks design, tests; build-and-quality locks implementation; acceptance-and-handover locks deployment, commissioning, operation |
+| DeliveryMode | waterfall | simplified waterfall, for a client project; its record kind is gate-signoff; the keys waitsFor and lockedFiles of a change request belong to it; a wrong effort or decision of a change request, and the rule change_decision, are warnings in it; its gates, in order: specification-and-scope locks requirements; design-and-contract locks design, tests; build-and-quality locks implementation; acceptance-and-handover locks deployment, commissioning, operation |
 | DocumentKind | specification | a specification, the tree rooted at `specarch.yaml`; its design side is the SpecArch Definition (SDF) |
 | DocumentKind | implementation | a SpecArch Implementation File (SIF), `<name>.<stack>.specarch-implementation.yaml`, one stack's implementation of a specification |
 | DocumentFormat | md | <target>.md, the Markdown document: the source form every other is rendered from |

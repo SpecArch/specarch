@@ -49,6 +49,16 @@ func TestDeliveryTablesMatchTheDesign(t *testing.T) {
 				t.Errorf("%s: the design does not name the change key %s: %q", m.Name, k, desc)
 			}
 		}
+		for _, k := range m.RequestKeys {
+			if !strings.Contains(desc, " "+k+" ") {
+				t.Errorf("%s: the design does not name the request key %s: %q", m.Name, k, desc)
+			}
+		}
+		for _, r := range m.RequestRules {
+			if !strings.Contains(desc, "the rule "+string(r)) {
+				t.Errorf("%s: the design does not name the request rule %s: %q", m.Name, r, desc)
+			}
+		}
 	}
 	desc := modes.ValueDescriptions["waterfall"]
 	const lead = "its gates, in order: "

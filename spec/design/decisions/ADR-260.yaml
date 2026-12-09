@@ -25,7 +25,8 @@ decisions:
       4. The rule gate_signoff warns at a sign-off with no gate or a
          wrong gate, and at a signer that is not a stakeholder. It also
          warns when the gate in front has no sign-off on or before the
-         date.
+         date. A sign-off with no date, or with a date that is not a
+         date, does not count as a sign-off of the gate in front.
       5. The rule scope_lock compares the latest sign-off of each gate
          with the files on disk. It warns at the sign-off for each
          locked file that changed, was removed or was added after it.
@@ -36,6 +37,9 @@ decisions:
          A date has no time of day. A request decided on the day of the
          sign-off covers the file, also when the decision came before the
          sign-off on that day. The tool cannot tell the two apart.
+         A sign-off with no date, or with a date that is not a date,
+         still locks its files. No request can be placed after it, so no
+         request covers its files, and the warning says so.
          A locked file that cannot be read, or a stage folder that cannot
          be read, gets the warning with the error text.
          A locked path outside the specification's folder also gets the

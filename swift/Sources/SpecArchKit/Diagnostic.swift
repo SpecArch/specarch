@@ -204,6 +204,7 @@ public enum Rule: String, CaseIterable, Sendable {
     case cycleCheck = "cycle_check"
     case gateSignoff = "gate_signoff"
     case scopeLock = "scope_lock"
+    case changeRequestCheck = "change_request_check"
 }
 
 /// Whether a diagnostic makes the file invalid.

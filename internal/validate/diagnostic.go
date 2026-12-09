@@ -215,6 +215,7 @@ const (
 	RuleCycleCheck              Rule = "cycle_check"
 	RuleGateSignoff             Rule = "gate_signoff"
 	RuleScopeLock               Rule = "scope_lock"
+	RuleChangeRequestCheck      Rule = "change_request_check"
 )
 
 // Rules lists every rule, in the order of the design's Rule enum.
@@ -420,6 +421,7 @@ var Rules = []Rule{
 	RuleCycleCheck,
 	RuleGateSignoff,
 	RuleScopeLock,
+	RuleChangeRequestCheck,
 }
 
 // Severity says whether a diagnostic makes the file invalid.

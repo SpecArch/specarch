@@ -39,9 +39,28 @@ decisions:
       5. The rule mode_bleed warns at a record of the other mode, and at
          waitsFor and lockedFiles on a change record in a scrum
          specification.
-      6. Every rule of a mode is a warning at the entry and in the
-         problems file. The envelope of a record and the type of each
-         key stay in the record schema, as for every other record.
+      6. Every finding in an item of a mode is a warning at the entry
+         and in the problems file, and validate exits 0 on it. This
+         holds for the rules of a mode and for the shape of the item.
+         The record schema holds the shape of each key, so an editor
+         shows it.
+      7. In a cycle or a gate-signoff record, each finding of the
+         schema, of the file name and of the YAML is a warning. Its
+         rule is cycle_check or gate_signoff. The message and the place
+         stay. A file in records/cycles/ or records/gate-signoffs/ whose
+         kind cannot be read is a record of the kind of its folder.
+      8. On a record that both modes share, a schema finding at a key
+         that the modes add is a warning too. It is cycle_check at
+         boundary, dataImpacts and invariants of a work package. It is
+         change_request_check at risk, scheduleImpactDays, waitsFor and
+         lockedFiles of a change request. Every other key of those
+         records keeps its rule and its severity.
+      9. A schema finding at info.deliveryMode is a warning of
+         delivery_mode_missing. The specification is then read as one
+         with no mode.
+      10. A rule that reads a value with a wrong shape does not use the
+          value. It does not warn a second time at the same place. A
+          sign-off date that is not a date is read as no date (ADR-260).
     why: |
       A warning that names the key makes the choice a human decision. A
       default would choose the mode for the owner without a word. One
@@ -49,6 +68,14 @@ decisions:
       and a third mode would add only data. Each mode reuses the records
       that exist, so the two modes share the trace from need to
       deployment.
+
+      The owner's rule for the modes is that a missing or wrong item
+      never stops a build. A sign-off with its date in words is still a
+      sign-off, and a person corrects the date later. JSON Schema makes
+      a wrong type an error to protect a program that reads the value.
+      Here the validator is that program, and it reads a value with a
+      wrong shape as no value. The schema itself is not relaxed, so an
+      editor and another tool still see the shape.
     alternatives:
       - option: A default mode of scrum
         why: |
@@ -60,6 +87,16 @@ decisions:
           The specification files and the trace are the same in both
           modes. Two formats would split the validator and the
           documents for no gain.
+      - option: Schema errors for the shape of a mode record, as for every other record
+        why: |
+          One wrong date in a sign-off would fail validate for the whole
+          project. The request says that a wrong item of a mode is a
+          warning with its place, never an error that stops a build.
+      - option: Warnings for every schema finding of every record kind
+        why: |
+          Rules that every project has read a defect, a release or an
+          approval. A change of their severity is a change for every
+          specification, and it needs its own decision.
       - option: Errors for a record of the other mode
         why: |
           A compiler for specifications reads what it is given. A
@@ -67,8 +104,10 @@ decisions:
           error would stop its build.
     consequences: |
       Every specification on meta-model 1.0.0 gets one warning until it
-      names its mode. The estate-level mode, the UAT checklist, the
-      handover list and the records in the documents are later slices.
+      names its mode. A wrong mode record does not fail validate, so
+      the warning in the problems file is the signal that a person
+      reads. The estate-level mode, the UAT checklist, the handover list
+      and the records in the documents are later slices.
     weighs: [QG-1, QG-2]
-    satisfies: [SA-154, SA-155]
+    satisfies: [SA-154, SA-155, SA-156]
     restsOn: [ADR-245]

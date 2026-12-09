@@ -8,6 +8,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
+	"github.com/SpecArch/specarch/internal/metamodel"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 )
@@ -103,7 +104,11 @@ func checkSpecAll(s *spec.Spec, given ...Given) []Diagnostic {
 			c.checkDesign(d)
 		}
 	}
-	out = append(out, withoutEchoes(withoutHeld(c.diags, s.Held))...)
+	own := withoutEchoes(withoutHeld(c.diags, s.Held))
+	if d != nil && !metamodel.Design.IsEarlier(d.metaModelVersion()) {
+		own = modeSettingShapes(own)
+	}
+	out = append(out, own...)
 	for _, impl := range s.Implementations {
 		ic := &checker{file: impl.Path}
 		ic.runImplementation(impl.Data, s)

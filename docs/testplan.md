@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.8.4-dev of the specification: 1166 design tests, 607 golden and 559 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.8.4-dev of the specification: 1168 design tests, 607 golden and 561 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -1557,7 +1557,7 @@ Version 1.8.4-dev of the specification: 1166 design tests, 607 golden and 559 re
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1162 |
+| system | 1164 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -7935,6 +7935,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-23.
 - When: validate is run
 - Then: it reports defect_test for each and exits 1
 
+#### validate-delivery-cycle-shapes
+
+Scenario: red; level: system; verifies SA-155.
+
+- Given: a scrum product whose cycles and a work package break their shape: a start date written 1 December 2026, a status that is a number, a key that a cycle cannot have, a queue written as one text, a codified rule with a key it cannot have, no specarchRecord line, an ID and a queue item that are not IDs, and a work package whose boundary is a text, whose dataImpacts hold a number and whose invariants repeat an item
+- When: validate is run
+- Then: it gives each finding as a warning of cycle_check at its place in the cycle or in the work package; it does not repeat the finding as a second warning at the same place; it gives no error and exits 0, in the Go build and the Swift build alike
+
 #### validate-delivery-mode-bleed
 
 Scenario: golden; level: system; verifies SA-154.
@@ -7955,9 +7963,9 @@ Scenario: golden; level: system; verifies SA-154.
 
 Scenario: golden; level: system; verifies SA-154.
 
-- Given: two specifications on meta-model 1.0.0: one with no info.deliveryMode, and one whose deliveryMode is agile, which is not a mode
-- When: validate is run on both
-- Then: it warns delivery_mode_missing at /info of the first and at /info/deliveryMode of the second, names scrum and waterfall, picks no mode, and exits 0, in the Go build and the Swift build alike
+- Given: three specifications on meta-model 1.0.0: one with no info.deliveryMode, one whose deliveryMode is agile, which is not a mode, and one whose deliveryMode is a list of two modes
+- When: validate is run on the three
+- Then: it warns delivery_mode_missing at /info of the first and at /info/deliveryMode of the second, names scrum and waterfall, and picks no mode; it gives the wrong type of the third as a warning of delivery_mode_missing at /info/deliveryMode, never as an error; it exits 0, in the Go build and the Swift build alike
 
 #### validate-delivery-scope-lock-errors
 
@@ -7982,6 +7990,14 @@ Scenario: golden; level: system; verifies SA-155.
 - Given: a scrum product with a closed cycle of three work packages, where one package is still in progress and states no invariants and a codified rule names a package outside the queue; a planned cycle whose queue holds one package that has no record; a second closed cycle with no rulesCodified, whose done packages hold a requirement with no acceptance criteria and a requirement whose golden test has no passed result; and a cycle with a status that is not a status of a cycle
 - When: validate is run
 - Then: it warns cycle_check at the package in progress, at the missing invariants, at the codified rule from outside the queue, at the short queue, at the package with no record, at the closed cycle with no rulesCodified, at the requirement with no acceptance criteria in each cycle that holds it, at the done package whose test has no passed result in each closed cycle, and at the wrong status, gives no mode_bleed and exits 0, in the Go build and the Swift build alike
+
+#### validate-delivery-signoff-shapes
+
+Scenario: red; level: system; verifies SA-156.
+
+- Given: a waterfall client project whose gate sign-offs and change request break their shape: a sign-off date written 2 November 2026, a signer that is not kebab-case, a gate that is a list, a date without quotes, a key that a sign-off cannot have, a digest that is not sha256, no specarchRecord line, a file name that is not the ID, an entry that is not well-formed YAML, a kind line with no colon, and a change request whose risk, scheduleImpactDays, waitsFor and lockedFiles have the wrong type
+- When: validate is run
+- Then: it gives each finding as a warning of gate_signoff at its place in the sign-off, and of change_request_check at the key of the change request; it reads each record whole, so scope_lock still warns of the locked file that changed, and says that the sign-off has no date that can be read; it gives no error and exits 0, in the Go build and the Swift build alike
 
 #### validate-delivery-waterfall-scope-lock
 
@@ -10987,7 +11003,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-716 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+724 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10996,12 +11012,16 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-154 | acceptance 3 | golden | SA-154 names no harm |
 | requirement SA-154 | acceptance 4 | golden | SA-154 names no harm |
 | requirement SA-154 | acceptance 5 | golden | SA-154 names no harm |
+| requirement SA-154 | acceptance 6 | golden | SA-154 names no harm |
 | requirement SA-155 | acceptance 1 | golden | SA-155 names no harm |
 | requirement SA-155 | acceptance 2 | golden | SA-155 names no harm |
 | requirement SA-155 | acceptance 3 | golden | SA-155 names no harm |
 | requirement SA-155 | acceptance 4 | golden | SA-155 names no harm |
 | requirement SA-155 | acceptance 5 | golden | SA-155 names no harm |
 | requirement SA-155 | acceptance 6 | golden | SA-155 names no harm |
+| requirement SA-155 | acceptance 7 | golden | SA-155 names no harm |
+| requirement SA-155 | acceptance 8 | golden | SA-155 names no harm |
+| requirement SA-155 | acceptance 9 | golden | SA-155 names no harm |
 | requirement SA-156 | acceptance 1 | golden | SA-156 names no harm |
 | requirement SA-156 | acceptance 2 | golden | SA-156 names no harm |
 | requirement SA-156 | acceptance 3 | golden | SA-156 names no harm |
@@ -11011,6 +11031,10 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-156 | acceptance 7 | golden | SA-156 names no harm |
 | requirement SA-156 | acceptance 8 | golden | SA-156 names no harm |
 | requirement SA-156 | acceptance 9 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 10 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 11 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 12 | golden | SA-156 names no harm |
+| requirement SA-156 | acceptance 13 | golden | SA-156 names no harm |
 | requirement SA-31 | acceptance 1 | golden | SA-31 names no harm |
 | requirement SA-31 | acceptance 2 | golden | SA-31 names no harm |
 | requirement SA-31 | acceptance 3 | golden | SA-31 names no harm |

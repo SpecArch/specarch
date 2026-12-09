@@ -21,6 +21,8 @@ affects:
     - "#/tests/validate-delivery-waterfall-scope-lock"
     - "#/tests/validate-delivery-scope-lock-errors"
     - "#/tests/validate-delivery-scope-lock-stage-not-folder"
+    - "#/tests/validate-delivery-signoff-shapes"
+    - "#/tests/validate-delivery-cycle-shapes"
     - "#/tests/log-signoff-writes-record"
     - "#/tests/log-signoff-asks-missing"
     - "#/tests/log-signoff-usage-error"

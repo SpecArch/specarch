@@ -1030,7 +1030,7 @@
           ]
         },
         "deliveryMode": {
-          "description": "SpecArch keyword. The delivery mode of the project. scrum: simplified scrum, for a product the team owns; its process record is the cycle. waterfall: simplified waterfall, for a client project; its process records are the gate sign-offs, and a change to a locked file goes through a change request. The key has no default: left out, or another value, the validator warns delivery_mode_missing at /info and reads the specification the same way. See docs/delivery-modes.md (ADR-259).",
+          "description": "SpecArch keyword. The delivery mode of the project. scrum: simplified scrum, for a product the team owns; its process record is the cycle. waterfall: simplified waterfall, for a client project; its process records are the gate sign-offs, and a change to a locked file goes through a change request. The key has no default: left out, or another value, the validator warns delivery_mode_missing at /info and reads the specification the same way; a value with a wrong type gets the same warning, never an error. See docs/delivery-modes.md (ADR-259).",
           "type": "string",
           "minLength": 1
         }

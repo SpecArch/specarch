@@ -4,7 +4,10 @@ import Foundation
 // and simplified waterfall for a client project. The modes are plain data,
 // the tables below, the same as spec/design/enums/delivery.yaml; the rules
 // that read them are written once. Every rule of a mode is a warning: a
-// record of a mode is read whole, whatever it lacks.
+// record of a mode is read whole, whatever it lacks, and a finding of its
+// shape (a wrong type, a date that is not a date, a key it cannot have, a
+// file name that is not its ID) is a warning of the mode's rule too
+// (modeShapes).
 
 /// One mode: the record kinds that belong to it, and the keys of a change
 /// request that belong to it.
@@ -38,6 +41,90 @@ let deliveryGates: [DeliveryGate] = [
 private let cycleQueueMin = 3
 private let cycleQueueMax = 7
 private let cycleStatuses = ["planned", "open", "closed"]
+
+/// Each record kind of a mode and the rule that carries every finding in
+/// a record of that kind.
+private let modeRecordRules: [String: Rule] = [
+    "cycle": .cycleCheck,
+    "gate-signoff": .gateSignoff,
+]
+
+/// Each key that the modes add to a record both modes share, and the rule
+/// that carries a finding of its shape.
+private let modeKeyRules: [String: [String: Rule]] = [
+    "work-package": [
+        "boundary": .cycleCheck,
+        "dataImpacts": .cycleCheck,
+        "invariants": .cycleCheck,
+    ],
+    "change": [
+        "risk": .changeRequestCheck,
+        "scheduleImpactDays": .changeRequestCheck,
+        "waitsFor": .changeRequestCheck,
+        "lockedFiles": .changeRequestCheck,
+    ],
+]
+
+/// Turns the errors of the items of a mode into warnings of the mode's
+/// rule, so that a wrong item of a mode never stops a build (ADR-259). In
+/// a record of a mode, by its kind, or by its folder when the kind cannot
+/// be read, that is every error: the schema's, the file name's and the
+/// YAML's. In a record both modes share it is a schema error at a key the
+/// modes add. The message and the place stay.
+func modeShapes(_ r: Record, _ ds: [Diagnostic]) -> [Diagnostic] {
+    var whole = modeRecordRules[r.kind]
+    if r.kind.isEmpty {
+        for (kind, folder) in recordFolders where folder == r.folder {
+            if let rule = modeRecordRules[kind] { whole = rule }
+        }
+    }
+    let keys = modeKeyRules[r.kind]
+    if whole == nil && keys == nil { return ds }
+    return turnShapes(ds) { d in
+        if let whole { return whole }
+        if d.rule != .schema { return nil }
+        let key = d.path.dropFirst().split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? ""
+        return keys?[unescapeToken(key)]
+    }
+}
+
+/// Turns a schema error at info.deliveryMode, such as a list where the
+/// mode's name stands, into a warning of delivery_mode_missing: the
+/// specification is read as one with no mode.
+func modeSettingShapes(_ ds: [Diagnostic]) -> [Diagnostic] {
+    turnShapes(ds) { d in
+        d.rule == .schema && d.path == "/info/deliveryMode" ? .deliveryModeMissing : nil
+    }
+}
+
+/// Makes each error that ruleOf gives a rule a warning of that rule. A
+/// warning that the same rule gives at the same place is dropped: it reads
+/// the value the finding is about, so it only repeats the finding. A
+/// missing key is reported at the object that lacks it, so it makes no
+/// echo of what the object does hold.
+private func turnShapes(_ dsIn: [Diagnostic], _ ruleOf: (Diagnostic) -> Rule?) -> [Diagnostic] {
+    var ds = dsIn
+    var turned = [Bool](repeating: false, count: ds.count)
+    var shapeAt: [String: Rule] = [:]
+    for i in ds.indices where ds[i].severity == .error {
+        guard let to = ruleOf(ds[i]) else { continue }
+        if ds[i].rule != .schema || !ds[i].message.hasSuffix(" is missing; add it here") {
+            shapeAt[ds[i].path] = to
+        }
+        ds[i].severity = .warning
+        ds[i].rule = to
+        turned[i] = true
+    }
+    var out: [Diagnostic] = []
+    for (i, d) in ds.enumerated() {
+        if !turned[i] && d.severity == .warning && shapeAt[d.path] == d.rule { continue }
+        out.append(d)
+    }
+    return out
+}
+
+/// A sign-off date for a message.
+private func dateText(_ date: String) -> String { date.isEmpty ? "no date" : date }
 
 private func deliveryMode(_ name: String) -> DeliveryMode? {
     deliveryModes.first { $0.name == name }
@@ -212,7 +299,13 @@ private func bleedRemedy(_ mode: String) -> String {
     return "a product build does not carry a client's gate ceremony: take the record out, or change info.deliveryMode when the project is a client project"
 }
 
-private func signoffDate(_ r: Record) -> String { str(r.root?.child("signoff")?.child("date")) }
+/// The date of a gate sign-off, "" when it has none or a text that is not
+/// a date: a date that cannot be read places nothing in time, so the order
+/// of the gates and the scope lock read it as no date.
+private func signoffDate(_ r: Record) -> String {
+    let v = str(r.root?.child("signoff")?.child("date"))
+    return isDate(v) ? v : ""
+}
 
 private func insideSpec(_ p: String) -> Bool {
     if p.hasPrefix("/") { return false }
@@ -305,13 +398,16 @@ extension RecordChecks {
             }
         }
         let codified = r.root?.child("rulesCodified")
+        // A queue that is not a list is warned of at the queue: no item of
+        // it can be read, so no rule is traced to one.
+        let queueRead = queue == nil || queue?.kind == .sequence
         if closed && codified == nil {
             r.c.warn(r.root?.child("status"), "/status", .cycleCheck, "\(id) is closed and has no rulesCodified; list each repeated mistake or gap the cycle turned into a rule or a check, or write rulesCodified: [] when it codified nothing")
         }
         for (i, item) in items(codified).enumerated() {
             if let n = item.child("from") {
                 let v = str(n)
-                if !v.isEmpty && !inQueue.contains(v) {
+                if !v.isEmpty && queueRead && !inQueue.contains(v) {
                     r.c.warn(n, pointer("rulesCodified", String(i), "from"), .cycleCheck, "\(v) is not in the queue of \(id); a codified rule comes from an item of the cycle")
                 }
             }
@@ -350,8 +446,8 @@ extension RecordChecks {
         }
         let signoff = r.root?.child("signoff")
         let by = signoff?.child("by")
-        let date = str(signoff?.child("date"))
-        if by == nil || date.isEmpty {
+        let date = signoffDate(r)
+        if by == nil || signoff?.child("date") == nil {
             r.c.warn(signoff ?? r.root?.child("id"), "/signoff", .gateSignoff, "\(id) has no signoff with by and date, so nobody is named as the one who signed the gate; add by, the stakeholder role that signed it, and date")
         } else if let by, d.stakeholders[by.value] == nil {
             r.c.warn(by, "/signoff/by", .gateSignoff, "\(by.value) is not a stakeholder of the specification\(suggest(by.value, d.stakeholders)); the signer of a gate is a stakeholder role, never a person's name")
@@ -390,7 +486,8 @@ extension RecordChecks {
     /// the file in lockedFiles, is approved, waits for no gate that is not
     /// signed off, and was decided on or after the date of that gate's
     /// sign-off: a request decided before the lock is not a request for a
-    /// change after it.
+    /// change after it, and a sign-off with no date that can be read
+    /// places no request after it.
     func checkScopeLock(_ recs: [Record]) {
         let latest = latestSignoffs(recs)
         if latest.isEmpty { return }
@@ -427,6 +524,8 @@ extension RecordChecks {
                 for q in requests where q.files.contains(p) {
                     if !q.why.isEmpty {
                         pending.append(q.why)
+                    } else if date.isEmpty {
+                        pending.append(q.id + " names it, and " + id + " has no date that can be read, so the request cannot be placed after the sign-off")
                     } else if q.date < date {
                         pending.append(q.id + " names it and was decided on " + q.date + ", before the sign-off")
                     } else {
@@ -453,12 +552,12 @@ extension RecordChecks {
                 do {
                     let got = try fileDigest(joinPath(specDir, p))
                     if got != str(item.child("digest")) {
-                        r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(date)) and changed after the sign-off, \(why); undo the change, or raise a change request and name the file in its lockedFiles")
+                        r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(dateText(date))) and changed after the sign-off, \(why); undo the change, or raise a change request and name the file in its lockedFiles")
                     }
                 } catch let e where isNotExist(e) {
-                    r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(date)) and is removed, \(why); restore the file, or raise a change request")
+                    r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(dateText(date))) and is removed, \(why); restore the file, or raise a change request")
                 } catch {
-                    r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(date)) and cannot be read (\(plainIOError(error))), so the lock cannot compare it; make the file readable, then run validate again")
+                    r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(dateText(date))) and cannot be read (\(plainIOError(error))), so the lock cannot compare it; make the file readable, then run validate again")
                 }
             }
             let lockedAt = r.root?.child("locked") ?? r.root?.child("id")
@@ -468,13 +567,13 @@ extension RecordChecks {
             } catch {
                 var bad = g.stages.joined(separator: ", "), text = "\(error)"
                 if let le = error as? LockReadError { bad = le.path; text = le.text }
-                r.c.warn(lockedAt, "/locked", .scopeLock, "\(bad) is in a stage that \(id) (\(g.name), \(date)) locks and cannot be read (\(text)), so a file added after the sign-off cannot be found; make it readable, then run validate again")
+                r.c.warn(lockedAt, "/locked", .scopeLock, "\(bad) is in a stage that \(id) (\(g.name), \(dateText(date))) locks and cannot be read (\(text)), so a file added after the sign-off cannot be found; make it readable, then run validate again")
                 continue
             }
             for f in now where !locked.contains(f.path) {
                 let why = cover(f.path)
                 if !why.isEmpty {
-                    r.c.warn(lockedAt, "/locked", .scopeLock, "\(f.path) is in a stage that \(id) (\(g.name), \(date)) locks and was added after the sign-off, \(why); take it out, or raise a change request")
+                    r.c.warn(lockedAt, "/locked", .scopeLock, "\(f.path) is in a stage that \(id) (\(g.name), \(dateText(date))) locks and was added after the sign-off, \(why); take it out, or raise a change request")
                 }
             }
         }

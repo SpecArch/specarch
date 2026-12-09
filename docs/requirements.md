@@ -233,6 +233,7 @@ Acceptance criteria:
 
 - A specification on meta-model 1.0.0 with no info.deliveryMode gets one delivery_mode_missing warning at /info. The warning names the key and both values.
 - A value that is not a mode gets the same warning at the value. The specification is then read as one with no mode.
+- A deliveryMode with a wrong type, such as a list, gets the delivery_mode_missing warning at the value, never an error.
 - In a waterfall specification, a cycle record gets a mode_bleed warning at its kind.
 - In a scrum specification, a gate-signoff record gets a mode_bleed warning, and so do waitsFor and lockedFiles on a change record.
 - The warnings do not change the exit status, and both validator builds print the same lines.
@@ -252,6 +253,9 @@ Acceptance criteria:
 - A requirement of an item with no acceptance criteria gets a cycle_check warning at the item.
 - A closed cycle gets a cycle_check warning for an open item, for no rulesCodified and for a done item whose tests have no passed result.
 - A codified rule whose from is not in the queue gets a cycle_check warning at from.
+- A cycle record that breaks its shape gets a cycle_check warning at the place, never an error. This holds for a wrong type, a date that is not a date and a key that a cycle cannot have.
+- It also holds for a missing specarchRecord line, a file name that is not the ID and an entry that is not well-formed YAML.
+- A boundary, dataImpacts or invariants of a work package with a wrong shape gets a cycle_check warning at the key, never an error.
 - Every warning keeps the record readable, and both validator builds print the same lines.
 
 **Insight:** A short queue with stated limits and a close check keeps a product cycle small and its result tested. The codified rules keep the lessons of each cycle (ADR-259).
@@ -272,6 +276,10 @@ Acceptance criteria:
 - A change record decided before that date does not remove the warning.
 - A change record that waits for a gate with no sign-off does not remove the warning.
 - A locked file or a stage folder that cannot be read gets a scope_lock warning with the error text. specarch log signoff then writes nothing and exits 2.
+- A gate-signoff record that breaks its shape gets a gate_signoff warning at the place, never an error. This holds for a wrong type, a date or a signer with a wrong form and a key that a sign-off cannot have.
+- It also holds for a missing specarchRecord line, a file name that is not the ID and an entry that is not well-formed YAML.
+- A sign-off with no date, or with a date that is not a date, still locks its files. No change record covers them, and the scope_lock warning says so.
+- A risk, scheduleImpactDays, waitsFor or lockedFiles of a change record with a wrong shape gets a change_request_check warning at the key, never an error.
 - Every warning keeps the record readable, and both validator builds print the same lines.
 
 **Insight:** A client signs off the scope at each gate. A digest shows a later change to a locked file at once, and the change request makes the change visible to the client (ADR-260).

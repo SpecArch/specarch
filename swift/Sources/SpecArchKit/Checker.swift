@@ -66,7 +66,11 @@ private func checkSpecAll(_ s: Spec, _ given: Given) -> [Diagnostic] {
             design = d
         }
     }
-    out += withoutEchoes(withoutHeld(c.diags, s.held))
+    var own = withoutEchoes(withoutHeld(c.diags, s.held))
+    if let design, !MetaModelFormat.design.isEarlier(design.metaModelVersion) {
+        own = modeSettingShapes(own)
+    }
+    out += own
     for impl in s.implementations {
         let ic = Checker(file: impl.path)
         ic.runImplementation(impl.data, s, nil)

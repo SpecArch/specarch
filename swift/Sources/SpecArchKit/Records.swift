@@ -81,7 +81,7 @@ func checkRecords(_ s: Spec, _ d: Design) -> [Diagnostic] {
     rc.checkDelivery(recs)
     var out = rootChecker.diags
     for r in recs {
-        out += withoutEchoes(withoutHeld(r.c.diags, r.held))
+        out += modeShapes(r, withoutEchoes(withoutHeld(r.c.diags, r.held)))
     }
     return out
 }

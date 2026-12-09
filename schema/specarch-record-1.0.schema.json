@@ -506,21 +506,21 @@
           ]
         },
         "risk": {
-          "description": "The risk of the change, as the team judges it: low, medium or high in usual use. A waterfall project states it before the client decides; the value is not checked against a list.",
+          "description": "The risk of the change, as the team judges it: low, medium or high in usual use. A waterfall project states it before the client decides; the value is not checked against a list. A value that is not text is warned of (change_request_check).",
           "type": "string",
           "minLength": 1
         },
         "scheduleImpactDays": {
-          "description": "The days that the change adds to the schedule, a number that is zero or more.",
+          "description": "The days that the change adds to the schedule, a number that is zero or more. Another value is warned of (change_request_check).",
           "type": "number",
           "minimum": 0
         },
         "waitsFor": {
-          "description": "The gate of a waterfall project that must be signed off before the change is done, a gate name (ADR-260). It belongs to a waterfall project; a scrum project with it is warned of (mode_bleed).",
+          "description": "The gate of a waterfall project that must be signed off before the change is done, a gate name (ADR-260). It belongs to a waterfall project; a scrum project with it is warned of (mode_bleed). A value that is not text is warned of (change_request_check).",
           "$ref": "#/$defs/gate"
         },
         "lockedFiles": {
-          "description": "The files locked by a gate sign-off that the change changes, each a path relative to the specification's folder. An approved change request covers a change to these files after the sign-off, so the scope lock does not warn of them (scope_lock, ADR-260). It belongs to a waterfall project.",
+          "description": "The files locked by a gate sign-off that the change changes, each a path relative to the specification's folder. An approved change request covers a change to these files after the sign-off, so the scope lock does not warn of them (scope_lock, ADR-260). It belongs to a waterfall project. A value that is not such a list is warned of (change_request_check) and covers no file.",
           "type": "array",
           "items": {
             "type": "string",
@@ -2055,7 +2055,7 @@
           "minLength": 1
         },
         "boundary": {
-          "description": "The files, folders or modules that the work of the package stays inside. An empty list says that the package declares no boundary on purpose. A package in a cycle without the key is warned of (cycle_check).",
+          "description": "The files, folders or modules that the work of the package stays inside. An empty list says that the package declares no boundary on purpose. A package in a cycle without the key is warned of (cycle_check), and so is a value that is not such a list.",
           "type": "array",
           "items": {
             "type": "string",
@@ -2064,7 +2064,7 @@
           "uniqueItems": true
         },
         "dataImpacts": {
-          "description": "The data that the package changes: the entities, tables or stored files, in plain words. An empty list says that the package changes no data.",
+          "description": "The data that the package changes: the entities, tables or stored files, in plain words. An empty list says that the package changes no data. A value that is not such a list is warned of (cycle_check).",
           "type": "array",
           "items": {
             "type": "string",
@@ -2073,7 +2073,7 @@
           "uniqueItems": true
         },
         "invariants": {
-          "description": "The rules that must still hold after the package is done, in plain words. An empty list says that the package names none on purpose.",
+          "description": "The rules that must still hold after the package is done, in plain words. An empty list says that the package names none on purpose. A value that is not such a list is warned of (cycle_check).",
           "type": "array",
           "items": {
             "type": "string",
@@ -2101,7 +2101,7 @@
       "minLength": 1
     },
     "cycle": {
-      "description": "One cycle of the simplified scrum: the specification queue of 3 to 7 work packages, the rules the cycle codified, and its status. Kept in records/cycles/, named by its ID. The checks that run before a cycle closes are warnings at the record (cycle_check, ADR-259).",
+      "description": "One cycle of the simplified scrum: the specification queue of 3 to 7 work packages, the rules the cycle codified, and its status. Kept in records/cycles/, named by its ID. The checks that run before a cycle closes are warnings at the record (cycle_check, ADR-259). A key that breaks its shape here is kept and warned of at its place by the same rule, never refused.",
       "type": "object",
       "properties": {
         "specarchRecord": {},
@@ -2182,7 +2182,7 @@
       "additionalProperties": false
     },
     "gate-signoff": {
-      "description": "The sign-off of one gate of the simplified waterfall: the gate, the role that signed it and the date, and the digest of each file the gate locks. Write it with specarch log signoff. Kept in records/gate-signoffs/, named by its ID. A later change to a locked file is found by comparing the digests (scope_lock, ADR-260).",
+      "description": "The sign-off of one gate of the simplified waterfall: the gate, the role that signed it and the date, and the digest of each file the gate locks. Write it with specarch log signoff. Kept in records/gate-signoffs/, named by its ID. A later change to a locked file is found by comparing the digests (scope_lock, ADR-260). A key that breaks its shape here, such as a date that is not a date, is kept and warned of at its place (gate_signoff, ADR-259), never refused; a sign-off whose date cannot be read still locks its files.",
       "type": "object",
       "properties": {
         "specarchRecord": {},

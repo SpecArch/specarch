@@ -19,9 +19,11 @@ In short:
 - Scrum adds one record kind, the cycle. Waterfall adds one record kind,
   the gate sign-off. Both extend records that exist: the work package
   and the change request.
-- Every check of a mode is a warning at the record and in the problems
-  file. A record of the other mode is a warning too (`mode_bleed`). No
-  check of a mode refuses a record or stops a build.
+- Every finding in an item of a mode is a warning at the record and in
+  the problems file. A record of the other mode is a warning too
+  (`mode_bleed`). So is a mode record that breaks its shape, such as a
+  sign-off with a date that is not a date. No item of a mode is refused,
+  and none stops a build.
 
 ## Which feature carries each part
 
@@ -60,6 +62,8 @@ The key has no default. The tool does not choose a mode for a project.
 A specification on meta-model 1.0.0 or later without the key gets one
 warning, `delivery_mode_missing`, at `/info`. A file on an earlier
 meta-model gets no warning, because its schema has no key to set.
+A value that is not a mode gets the same warning at the value. So does a
+value with a wrong type, such as a list of two modes.
 
 The mode tells the validator which records belong to the project. It
 does not change how the specification is read.
@@ -87,6 +91,37 @@ The four gates of the waterfall, in their order:
 
 A stage is a folder of the specification. A gate locks the YAML files in
 the folders of its stages.
+
+## A wrong item of a mode is a warning
+
+A missing or wrong item of a mode never stops a build. The tool reads
+the record whole, marks the place, and lists the finding in the problems
+file as a warning. `specarch validate` exits 0 on it. The shape of each
+key is still in the record schema, so an editor shows it.
+
+| Where the finding is | What becomes a warning | The rule |
+|---|---|---|
+| A cycle record | Every finding of the schema, of the file name and of the YAML | `cycle_check` |
+| A gate sign-off record | Every finding of the schema, of the file name and of the YAML | `gate_signoff` |
+| `boundary`, `dataImpacts` or `invariants` of a work package | A schema finding at the key | `cycle_check` |
+| `risk`, `scheduleImpactDays`, `waitsFor` or `lockedFiles` of a change request | A schema finding at the key | `change_request_check` |
+| `info.deliveryMode` | A schema finding at the key | `delivery_mode_missing` |
+
+Examples of such a finding are a wrong type, a date that is not a date,
+a signer that is not kebab-case, a key that the record cannot have, a
+missing `specarchRecord` line, a file name that is not the ID and an
+entry that is not well-formed YAML. The message and the place are the
+ones that the same finding has in another record. A file in
+`records/cycles/` or `records/gate-signoffs/` whose `kind` cannot be read
+is a record of the kind of its folder.
+
+A rule that reads a value with a wrong shape does not use the value, and
+it does not warn a second time at the same place. A queue that is not a
+list holds no item. A sign-off date that is not a date is read as no
+date.
+
+The other keys of a work package and of a change request are shared with
+every project. They keep the rule and the severity that they have there.
 
 ## Simplified scrum: the cycle
 
@@ -186,6 +221,11 @@ A date has no time of day. A change request decided on the day of the
 sign-off covers the file, also when the decision came before the sign-off
 on that day. The tool cannot tell the two apart.
 
+A sign-off with no date, or with a date that is not a date, still locks
+its files. No change request can be placed after it, so none covers its
+files, and the warning says so. Such a sign-off also does not count as
+the sign-off of the gate in front of the next gate.
+
 A path outside the specification's folder also gets the warning, because
 a lock holds only the specification's own files. The warning says
 "removed" only for a file that does not exist. A locked file or a stage
@@ -268,7 +308,19 @@ The cases in `spec/tests/` run each mode with made-up data:
 - `validate-delivery-mode-bleed` is a waterfall project with a cycle
   record. `validate-delivery-mode-bleed-scrum` is a scrum project with a
   gate sign-off and a change request that waits for a gate.
-- `validate-delivery-mode-missing` is a specification with no mode.
+- `validate-delivery-mode-missing` is a specification with no mode, one
+  with a value that is not a mode, and one whose mode is a list.
+- `validate-delivery-signoff-shapes` is a client project whose sign-offs
+  break their shape: a date written `2 November 2026`, a signer that is
+  not kebab-case, a gate that is a list, a key that a sign-off cannot
+  have, a file name that is not the ID and an entry that is not
+  well-formed YAML. Each is a `gate_signoff` warning. The scope lock
+  still warns of the locked file that changed. A change request with
+  four wrong types gets `change_request_check`. validate exits 0.
+- `validate-delivery-cycle-shapes` is a product whose cycles and a work
+  package break their shape: a date in words, a queue written as one
+  text, a status that is a number and a `boundary` that is a text. Each
+  is a `cycle_check` warning, and validate exits 0.
 - `log-signoff-writes-record` writes a sign-off with the digests.
   `log-signoff-refuses-gate`, `log-signoff-refuses-by` and
   `log-signoff-refuses-date` refuse a wrong option.

@@ -68,7 +68,13 @@ impacts, invariants or acceptance criteria, or a closed cycle with open
 work), `gate_signoff` (a sign-off with no gate, signer or locked files, or a
 gate signed before the gate it follows) and
 `scope_lock` (a locked file changed after its sign-off with no approved
-change request that names it and was decided on or after the sign-off). `docs/delivery-modes.md` gives each one.
+change request that names it and was decided on or after the sign-off)
+and `change_request_check` (a `risk`, `scheduleImpactDays`, `waitsFor` or
+`lockedFiles` of a change request that breaks its shape). A cycle or a
+gate sign-off that breaks its shape is a warning of `cycle_check` or
+`gate_signoff` too, with the message that the schema, the file name or
+the YAML gives in another record: a sign-off with a date that is not a
+date does not make validate exit 1. `docs/delivery-modes.md` gives each one.
 
 ### 2.2 Place: file, line, column, pointer
 

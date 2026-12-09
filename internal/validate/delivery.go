@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 
 	"go.yaml.in/yaml/v3"
 
@@ -23,7 +24,10 @@ import (
 // and simplified waterfall for a client project. The modes are plain data,
 // the tables below, the same as spec/design/enums/delivery.yaml; the rules
 // that read them are written once. Every rule of a mode is a warning: a
-// record of a mode is read whole, whatever it lacks.
+// record of a mode is read whole, whatever it lacks, and a finding of its
+// shape (a wrong type, a date that is not a date, a key it cannot have, a
+// file name that is not its ID) is a warning of the mode's rule too
+// (modeShapes).
 
 // DeliveryMode is one mode: the record kinds that belong to it, and the
 // keys of a change request that belong to it.
@@ -61,6 +65,129 @@ const (
 )
 
 var cycleStatuses = []string{"planned", "open", "closed"}
+
+// modeRecordRules gives each record kind of a mode the rule that carries
+// every finding in a record of that kind.
+var modeRecordRules = map[string]Rule{
+	"cycle":        RuleCycleCheck,
+	"gate-signoff": RuleGateSignoff,
+}
+
+// modeKeyRules gives each key that the modes add to a record both modes
+// share the rule that carries a finding of its shape.
+var modeKeyRules = map[string]map[string]Rule{
+	"work-package": {
+		"boundary":    RuleCycleCheck,
+		"dataImpacts": RuleCycleCheck,
+		"invariants":  RuleCycleCheck,
+	},
+	"change": {
+		"risk":               RuleChangeRequestCheck,
+		"scheduleImpactDays": RuleChangeRequestCheck,
+		"waitsFor":           RuleChangeRequestCheck,
+		"lockedFiles":        RuleChangeRequestCheck,
+	},
+}
+
+// modeShapes turns the errors of the items of a mode into warnings of the
+// mode's rule, so that a wrong item of a mode never stops a build
+// (ADR-259). In a record of a mode, by its kind, or by its folder when the
+// kind cannot be read, that is every error: the schema's, the file name's
+// and the YAML's. In a record both modes share it is a schema error at a
+// key the modes add. The message and the place stay.
+func modeShapes(r *record, ds []Diagnostic) []Diagnostic {
+	whole := modeRecordRules[r.kind]
+	if r.kind == "" {
+		for kind, folder := range recordFolders {
+			if folder == r.folder && modeRecordRules[kind] != "" {
+				whole = modeRecordRules[kind]
+			}
+		}
+	}
+	keys := modeKeyRules[r.kind]
+	if whole == "" && keys == nil {
+		return ds
+	}
+	return turnShapes(ds, func(d Diagnostic) Rule {
+		if whole != "" {
+			return whole
+		}
+		if d.Rule != RuleSchema {
+			return ""
+		}
+		key, _, _ := strings.Cut(strings.TrimPrefix(d.Path, "/"), "/")
+		return keys[source.UnescapeToken(key)]
+	})
+}
+
+// modeSettingShapes turns a schema error at info.deliveryMode, such as a
+// list where the mode's name stands, into a warning of
+// delivery_mode_missing: the specification is read as one with no mode.
+func modeSettingShapes(ds []Diagnostic) []Diagnostic {
+	return turnShapes(ds, func(d Diagnostic) Rule {
+		if d.Rule == RuleSchema && d.Path == "/info/deliveryMode" {
+			return RuleDeliveryModeMissing
+		}
+		return ""
+	})
+}
+
+// turnShapes makes each error that ruleOf gives a rule a warning of that
+// rule. A warning that the same rule gives at the same place is dropped:
+// it reads the value the finding is about, so it only repeats the finding.
+// A missing key is reported at the object that lacks it, so it makes no
+// echo of what the object does hold.
+func turnShapes(ds []Diagnostic, ruleOf func(Diagnostic) Rule) []Diagnostic {
+	turned := make([]bool, len(ds))
+	shapeAt := map[string]Rule{}
+	for i := range ds {
+		d := &ds[i]
+		if d.Severity != Error {
+			continue
+		}
+		to := ruleOf(*d)
+		if to == "" {
+			continue
+		}
+		if d.Rule != RuleSchema || !strings.HasSuffix(d.Message, " is missing; add it here") {
+			shapeAt[d.Path] = to
+		}
+		d.Severity, d.Rule, turned[i] = Warning, to, true
+	}
+	out := ds[:0]
+	for i, d := range ds {
+		if !turned[i] && d.Severity == Warning && shapeAt[d.Path] == d.Rule {
+			continue
+		}
+		out = append(out, d)
+	}
+	return out
+}
+
+// isDate tells whether a text is a date as the schema reads one:
+// YYYY-MM-DD, and a day the calendar has.
+func isDate(s string) bool {
+	_, err := time.Parse("2006-01-02", s)
+	return err == nil
+}
+
+// signoffDate is the date of a gate sign-off, "" when it has none or a
+// text that is not a date: a date that cannot be read places nothing in
+// time, so the order of the gates and the scope lock read it as no date.
+func signoffDate(r *record) string {
+	if v := source.Str(source.Child(source.Child(r.root, "signoff"), "date")); isDate(v) {
+		return v
+	}
+	return ""
+}
+
+// dateText is a sign-off date for a message.
+func dateText(date string) string {
+	if date == "" {
+		return "no date"
+	}
+	return date
+}
 
 func deliveryMode(name string) *DeliveryMode {
 	for i := range DeliveryModes {
@@ -313,12 +440,17 @@ func (rc *recordChecks) checkCycle(r *record) {
 		}
 	}
 	codified := source.Child(r.root, "rulesCodified")
+	if queue != nil && queue.Kind != yaml.SequenceNode {
+		// The queue is not a list, which is warned of at the queue: no
+		// item of it can be read, so no rule is traced to one.
+		inQueue = nil
+	}
 	if closed && codified == nil {
 		r.c.warn(source.Child(r.root, "status"), "/status", RuleCycleCheck, "%s is closed and has no rulesCodified; list each repeated mistake or gap the cycle turned into a rule or a check, or write rulesCodified: [] when it codified nothing", id)
 	}
 	for i, item := range source.Items(codified) {
 		n := source.Child(item, "from")
-		if v := source.Str(n); n != nil && v != "" && !inQueue[v] {
+		if v := source.Str(n); n != nil && v != "" && inQueue != nil && !inQueue[v] {
 			r.c.warn(n, source.Pointer("rulesCodified", fmt.Sprint(i), "from"), RuleCycleCheck, "%s is not in the queue of %s; a codified rule comes from an item of the cycle", v, id)
 		}
 	}
@@ -381,9 +513,9 @@ func (rc *recordChecks) checkGateSignoff(r *record) {
 	}
 	signoff := source.Child(r.root, "signoff")
 	by := source.Child(signoff, "by")
-	date := source.Str(source.Child(signoff, "date"))
+	date := signoffDate(r)
 	switch {
-	case by == nil || date == "":
+	case by == nil || source.Child(signoff, "date") == nil:
 		at := signoff
 		if at == nil {
 			at = source.Child(r.root, "id")
@@ -396,7 +528,7 @@ func (rc *recordChecks) checkGateSignoff(r *record) {
 		prev := DeliveryGates[idx-1].Name
 		signed := false
 		for _, other := range rc.set["gate-signoff"] {
-			od := source.Str(source.Child(source.Child(other.root, "signoff"), "date"))
+			od := signoffDate(other)
 			if other.str("gate") == prev && od != "" && od <= date {
 				signed = true
 			}
@@ -427,8 +559,7 @@ func latestSignoffs(recs []*record) map[string]*record {
 			continue
 		}
 		g := r.str("gate")
-		date := source.Str(source.Child(source.Child(r.root, "signoff"), "date"))
-		if cur := out[g]; cur == nil || source.Str(source.Child(source.Child(cur.root, "signoff"), "date")) <= date {
+		if cur := out[g]; cur == nil || signoffDate(cur) <= signoffDate(r) {
 			out[g] = r
 		}
 	}
@@ -441,7 +572,8 @@ func latestSignoffs(recs []*record) map[string]*record {
 // it. A change request covers a file of a gate when it names the file in
 // lockedFiles, is approved, waits for no gate that is not signed off, and
 // was decided on or after the date of that gate's sign-off: a request
-// decided before the lock is not a request for a change after it.
+// decided before the lock is not a request for a change after it, and a
+// sign-off with no date that can be read places no request after it.
 func (rc *recordChecks) checkScopeLock(recs []*record) {
 	latest := latestSignoffs(recs)
 	if len(latest) == 0 {
@@ -478,7 +610,7 @@ func (rc *recordChecks) checkScopeLock(recs []*record) {
 			continue
 		}
 		id := r.str("id")
-		date := source.Str(source.Child(source.Child(r.root, "signoff"), "date"))
+		date := signoffDate(r)
 		// cover is "" when a change request covers the file, and otherwise
 		// the end of the warning: why no change request covers it.
 		cover := func(p string) string {
@@ -488,6 +620,8 @@ func (rc *recordChecks) checkScopeLock(recs []*record) {
 				case !q.files[p]:
 				case q.why != "":
 					pending = append(pending, q.why)
+				case date == "":
+					pending = append(pending, q.id+" names it, and "+id+" has no date that can be read, so the request cannot be placed after the sign-off")
 				case q.date < date:
 					pending = append(pending, q.id+" names it and was decided on "+q.date+", before the sign-off")
 				default:
@@ -520,11 +654,11 @@ func (rc *recordChecks) checkScopeLock(recs []*record) {
 			got, err := FileDigest(filepath.Join(rc.specDir, filepath.FromSlash(p)))
 			switch {
 			case errors.Is(err, fs.ErrNotExist):
-				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and is removed, %s; restore the file, or raise a change request", p, id, g.Name, date, why)
+				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and is removed, %s; restore the file, or raise a change request", p, id, g.Name, dateText(date), why)
 			case err != nil:
-				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and cannot be read (%s), so the lock cannot compare it; make the file readable, then run validate again", p, id, g.Name, date, spec.PlainIOError(err))
+				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and cannot be read (%s), so the lock cannot compare it; make the file readable, then run validate again", p, id, g.Name, dateText(date), spec.PlainIOError(err))
 			case got != source.Str(source.Child(item, "digest")):
-				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and changed after the sign-off, %s; undo the change, or raise a change request and name the file in its lockedFiles", p, id, g.Name, date, why)
+				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and changed after the sign-off, %s; undo the change, or raise a change request and name the file in its lockedFiles", p, id, g.Name, dateText(date), why)
 			}
 		}
 		lockedAt := source.Child(r.root, "locked")
@@ -538,7 +672,7 @@ func (rc *recordChecks) checkScopeLock(recs []*record) {
 			if errors.As(err, &le) {
 				bad, text = le.Path, le.Text
 			}
-			r.c.warn(lockedAt, "/locked", RuleScopeLock, "%s is in a stage that %s (%s, %s) locks and cannot be read (%s), so a file added after the sign-off cannot be found; make it readable, then run validate again", bad, id, g.Name, date, text)
+			r.c.warn(lockedAt, "/locked", RuleScopeLock, "%s is in a stage that %s (%s, %s) locks and cannot be read (%s), so a file added after the sign-off cannot be found; make it readable, then run validate again", bad, id, g.Name, dateText(date), text)
 			continue
 		}
 		for _, f := range now {
@@ -546,7 +680,7 @@ func (rc *recordChecks) checkScopeLock(recs []*record) {
 				continue
 			}
 			if why := cover(f.Path); why != "" {
-				r.c.warn(lockedAt, "/locked", RuleScopeLock, "%s is in a stage that %s (%s, %s) locks and was added after the sign-off, %s; take it out, or raise a change request", f.Path, id, g.Name, date, why)
+				r.c.warn(lockedAt, "/locked", RuleScopeLock, "%s is in a stage that %s (%s, %s) locks and was added after the sign-off, %s; take it out, or raise a change request", f.Path, id, g.Name, dateText(date), why)
 			}
 		}
 	}

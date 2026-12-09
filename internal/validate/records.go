@@ -79,7 +79,7 @@ func checkRecords(s *spec.Spec, d *design) []Diagnostic {
 	rc.checkDelivery(recs)
 	out := rootChecker.diags
 	for _, r := range recs {
-		out = append(out, withoutEchoes(withoutHeld(r.c.diags, r.held))...)
+		out = append(out, modeShapes(r, withoutEchoes(withoutHeld(r.c.diags, r.held)))...)
 	}
 	return out
 }

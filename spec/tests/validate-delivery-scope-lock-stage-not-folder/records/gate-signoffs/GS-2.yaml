@@ -1,0 +1,12 @@
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-2
+gate: design-and-contract
+signoff:
+  by: client-sponsor
+  date: "2026-11-16"
+locked:
+  stages: [design, tests]
+  files:
+    - path: tests/cases.yaml
+      digest: sha256:5b7d9f1a3c5e7092b4d6f8a0c2e4f6081a3c5e7f9b1d3f507294b6d8fa1c3e50

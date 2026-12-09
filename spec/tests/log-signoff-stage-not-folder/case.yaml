@@ -1,0 +1,5 @@
+arguments: [log, signoff, --gate, design-and-contract, --by, client-sponsor, --date, "2026-11-16", project]
+exitStatus: 2
+standardOutput: ""
+standardError: |
+  specarch log signoff: tests cannot be read (not a directory), so the files that design-and-contract locks cannot be listed; make it readable, and run it again; nothing written

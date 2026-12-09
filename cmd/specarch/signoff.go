@@ -132,7 +132,10 @@ func logSignoff(args []string, stdout, stderr io.Writer, kept **logResult) int {
 	gate := validate.DeliveryGates[idx]
 	files, err := validate.LockedFiles(l.spec.Dir, gate.Stages)
 	if err != nil {
-		return refuse("the files of the stages %s cannot be read: %v", strings.Join(gate.Stages, ", "), err)
+		// A *LockReadError names the file or folder and the error; exit 2,
+		// as for every file that could not be read.
+		fmt.Fprintf(stderr, "specarch log signoff: %v, so the files that %s locks cannot be listed; make it readable, and run it again; nothing written\n", err, gate.Name)
+		return 2
 	}
 
 	records := parsedRecords(l.spec)

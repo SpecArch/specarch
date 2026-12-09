@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: log signoff
+level: system
+scenario: red
+given: "a waterfall client project where tests, a stage that the gate design-and-contract locks, is a plain file and not a folder"
+when: "log signoff is run for the gate design-and-contract"
+then: "it prints one line that names tests and the error text not a directory, and that nothing is written, writes no record and exits 2, as for a file that could not be read"
+verifies: [SA-156]

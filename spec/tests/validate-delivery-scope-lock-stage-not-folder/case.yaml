@@ -1,0 +1,5 @@
+arguments: [validate, project]
+exitStatus: 0
+standardOutput: |
+  records/gate-signoffs/GS-2.yaml:9:3: warning: /locked: scope_lock: tests is in a stage that GS-2 (design-and-contract, 2026-11-16) locks and cannot be read (not a directory), so a file added after the sign-off cannot be found; make it readable, then run validate again [scope_lock@../records/gate-signoffs/GS-2.yaml#/locked]
+  records/gate-signoffs/GS-2.yaml:11:13: warning: /locked/files/0/path: scope_lock: tests/cases.yaml is locked by GS-2 (design-and-contract, 2026-11-16) and cannot be read (not a directory), so the lock cannot compare it; make the file readable, then run validate again [scope_lock@../records/gate-signoffs/GS-2.yaml#/locked/files/0/path]

@@ -6,51 +6,7 @@ Version 1.8.4-dev of the specification: 10 needs, 153 requirements, and 1 gap. E
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 344 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-170.yaml#/decisions/ADR-170/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 74 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-170.yaml#/decisions/ADR-170/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-170.yaml#/decisions/ADR-170/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 4 has 55 words, more than 25 for a description; sentence 6 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 3 is in the passive voice ("is held by"); put who acts first; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 75 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/consequences]
+**Problems:** 322 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-176.yaml#/decisions/ADR-176/context]
 

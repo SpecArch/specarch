@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 350 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 328 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -17628,25 +17628,31 @@ the readings.
 Status: accepted, 2026-10-21.
 
 Context: Roadmap 5, caller context. ADR-106 lets a grant hold through one
-application, and the permission table's grants carry it as
-through; a check that reads a policy of path patterns prints rules
-(ADR-100), and a rule had no way to say it, so a policy whose rows
-admit a role only from one application was read as admitting it
-from every client.
+application, and the permission table's grants carry it as through. A
+check that reads a policy of path patterns prints rules (ADR-100). A
+rule had no way to say it. So a policy whose rows admit a role only
+from one application was read as if it admitted it from every client.
 
-Decision: A rule of the permission table may name through: the software_id
-of the one client its row holds through, in kebab-case, as a
-grant's through is; a rule without it reads as before. Each
-permission the rules give is granted to the row's role through
-that client, and written under the role's through, the client
-declared as an application, with the questions a grant's through
-gives: what each client is, which token carries the application,
-and, where one row of a role holds a permission through a client
-and another holds it with none, a must question at the role's
-through, the permission left out of it. Two rows that differ only
-in through are two rows; a row listed twice with the same through
-is refused, and so is a through that is not kebab-case, naming the
-rule. A row's citation names the client it holds through.
+Decision: A rule of the permission table may name through. That is the
+software_id of the one client that its row holds through, in
+kebab-case, as a grant's through is. A rule without it reads as
+before.
+
+Each permission that the rules give is granted to the row's role
+through that client. It is written under the role's through, with the
+client declared as an application. It has the questions that a grant's
+through gives:
+
+- what each client is;
+- which token carries the application;
+- a must question at the role's through, where one row of a role
+  holds a permission through a client and another holds it with none.
+  The permission is left out of it.
+
+Two rows that differ only in through are two rows. A row listed twice
+with the same through is refused. So is a through that is not
+kebab-case. The refusal names the rule. A row's citation names the
+client that it holds through.
 
 Consequences: A policy of path patterns says who may call from where as a table
 of grants does, and the matrix shows it. The operations a route
@@ -17654,115 +17660,120 @@ table gives are unchanged: through is the role's, never the
 operation's (ADR-106). The case extract-permissions-pattern-through
 holds the reading.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-170.yaml#/decisions/ADR-170/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 74 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-170.yaml#/decisions/ADR-170/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-170.yaml#/decisions/ADR-170/why]
-
-**Insight:** One meaning per key: through is the one client a grant holds through whatever row gives the grant, so a rule says it with the same key and the reader writes it with the same code, and the questions read the same in both. A row with no through beside one with it is asked, never read as either, because the check reads them in an order the table does not show and through is never guessed. Compiler test: a rule through a client is written on the role, a disagreeing pair is a must question at the role's through, and a malformed through is refused naming the rule. Acceptance test: the first techspec of a service whose policy narrows rows to one application shows the narrowing in the matrix.
+**Insight:** One meaning per key. through is the one client that a grant holds through, whatever row gives the grant. So a rule says it with the same key, the reader writes it with the same code, and the questions read the same in both. A row with no through beside one with it is asked, and never read as either. The check reads them in an order that the table does not show, and through is never guessed. Compiler test: a rule through a client is written on the role. A disagreeing pair is a must question at the role's through. A malformed through is refused, with the rule named. Acceptance test: the first techspec of a service whose policy narrows rows to one application shows the narrowing in the matrix.
 
 ### ADR-171: A module's derived cases read the identity module given in the same run, for the through of its roles and for the security events and trust domain it holds, and each event names its identifier under the trust domain
 
 Status: accepted, 2026-10-21.
 
-Context: Roadmap 5, caller context. ADR-107 keeps the roles, their through
-and the trust domain in the identity module, and ADR-109 has the
-identity module declare securityEvents. The derived cases read one
-specification: a module whose roles and security events live in the
-identity module derived no case for a caller through a client the
-role's through does not list, and its refusals named no security
-event, although validate resolved the same references in the same
-run. The event clause named the rule and the severity, and not the
-identifier <trustDomain>/events/<rule> that ADR-109 gives each
-event.
+Context: Roadmap 5, caller context. ADR-107 keeps the roles, their through and
+the trust domain in the identity module. ADR-109 has the identity
+module declare securityEvents.
 
-Decision: The derived cases of a specification read the identity module when
-it is given in the same run: the dependency of kind
+The derived cases read one specification. Take a module whose roles
+and security events live in the identity module. It derived no case
+for a caller through a client that the role's through does not list.
+Its refusals named no security event, although validate resolved the
+same references in the same run.
+
+The event clause named the rule and the severity. It did not name the
+identifier <trustDomain>/events/<rule> that ADR-109 gives each event.
+
+Decision: The derived cases of a specification read the identity module when it
+is given in the same run. That is the dependency of kind
 identityProvider, resolved as every reference is, in an estate or
-among the folders given. A role of the identity module whose through
-names a permission of the module by reference,
-<dependency>#/permissions/<name>, derives at each route or command
-that permission guards the case refused through a client not listed
-for <role> of <identity module>, as a role of the module's own does.
-A client of the identity module named in callers by reference,
-<dependency>#/clients/<name>, resolves there and gets the cases a
-client of the module's own gets: the bad signature when its proof
-is signedRequest, the version outside its admitted range at the
-edge, and, when it is a service, the confused deputy's cases
-(ADR-108).
-A refusal's then names its security event when the module or the
-identity module declares securityEvents, and the event's identifier,
-the trust domain with /events/<rule> after it, when the module or
-the identity module declares trustDomain, the module's own first:
-"it is refused as not allowed, and the security event through
-(medium), https://estate.example.org/events/through, is written".
-validate, derive, the documents' cases left out and the problems
-target read the cases so; validate does in both builds. A module checked alone,
-without the identity module, accepts a test that covers a through
-case of a role of the identity module named so, the bad signature or
-the version of one of its clients named in callers, or the confused
-deputy's case while only such a client could be the service, as
-waiting for that module, as a reference into it waits.
+among the folders given.
 
-Consequences: derive over an estate, or over the folders of a module and its
-identity module, writes the through cases of the identity module's
-roles into the module's tests, and the security event and its
-identifier in each refusal's then; the drafts carry no problem mark,
+Take a role of the identity module whose through names a permission of
+the module by reference, <dependency>#/permissions/<name>. At each
+route or command that the permission guards, it derives the case
+refused through a client not listed for <role> of <identity module>. A
+role of the module's own does the same.
+
+A client of the identity module named in callers by reference,
+<dependency>#/clients/<name>, resolves there. It gets the cases that a
+client of the module's own gets:
+
+- the bad signature, when its proof is signedRequest;
+- the version outside its admitted range at the edge;
+- when it is a service, the confused deputy's cases (ADR-108).
+
+A refusal's then names its security event when the module or the
+identity module declares securityEvents. It names the event's
+identifier when the module or the identity module declares
+trustDomain, the module's own first. The identifier is the trust
+domain with /events/<rule> after it. An example: "it is refused as not
+allowed, and the security event through (medium),
+https://estate.example.org/events/through, is written".
+
+validate, derive, the documents' cases left out, and the problems
+target read the cases so. validate does so in both builds.
+
+A module checked alone, without the identity module, accepts some
+tests as waiting for that module, as a reference into it waits. They
+are these:
+
+- a test that covers a through case of a role of the identity module
+  named so;
+- the bad signature or the version of one of its clients named in
+  callers;
+- the confused deputy's case, while only such a client could be the
+  service.
+
+Consequences: derive runs over an estate, or over the folders of a module and its
+identity module. It writes the through cases of the identity module's
+roles into the module's tests. It writes the security event and its
+identifier in each refusal's then. The drafts carry no problem mark,
 since the check that marks them is given the same modules. A module
 with neither key and no identity module given derives as before.
-A test that covers a through case of a role of the identity module
-is checked against the derived cases when the identity module is
-given, and waits when it is not.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/context]
+Take a test that covers a through case of a role of the identity
+module. It is checked against the derived cases when the identity
+module is given. It waits when it is not.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 4 has 55 words, more than 25 for a description; sentence 6 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-171.yaml#/decisions/ADR-171/why]
-
-**Insight:** One meaning per key: a role's through narrows its grant wherever the role is written, so a refusal the validator derives from a local role is derived from a referenced one too, and a specification split into modules by ADR-107 gets the cases it would have had in one file. Read from the run, not from a path the dependency names, because the references already resolve only against the specifications given together, and a second way of finding the identity module would find another one. The role is named with its module because a module may have a role of the same name, and two cases of one name would be one test for two refusals. The identifier in the then, because ADR-109 makes it the name a reviewer and the event store use, and a test that checks the refusal wrote the event checks it under that name. The case waits when the module is alone, as ADR-107's references do, because the compiler reads an incomplete estate: a test the estate run checks is not an error in a run that cannot tell. Compiler test: a module validated alone keeps its tests of the identity module's cases and reports nothing of them; the estate run checks them at the entry. Acceptance test: derive over an estate writes the drafts of every refusal a role of the identity module narrows, each naming the event a security reviewer looks for.
+**Insight:** One meaning per key. A role's through narrows its grant wherever the role is written. So a refusal that the validator derives from a local role is derived from a referenced one too. A specification split into modules by ADR-107 gets the cases that it would have had in one file. The identity module is read from the run, and not from a path that the dependency names. The references already resolve only against the specifications given together. A second way to find the identity module would find another one. The role is named with its module, because a module may have a role of the same name. Two cases of one name would be one test for two refusals. The identifier is in the then, because ADR-109 makes it the name that a reviewer and the event store use. A test that checks that the refusal wrote the event checks it under that name. The case waits when the module is alone, as ADR-107's references do, because the compiler reads an incomplete estate. A test that the estate run checks is not an error in a run that cannot tell. Compiler test: a module validated alone keeps its tests of the identity module's cases, and reports nothing of them. The estate run checks them at the entry. Acceptance test: derive over an estate writes the drafts of every refusal that a role of the identity module narrows. Each names the event that a security reviewer looks for.
 
 ### ADR-172: A must question that blocks the environment a deployment installs, the environments section or the deployment stage holds the deployment's link_missing warnings
 
 Status: accepted, 2026-10-21.
 
-Context: Roadmap 5, diagram keywords. ADR-137 makes a missing link the
-warning link_missing at the server and says that a must question
-that blocks the deployment or its links holds it. A question lives
-in the specification and its blocks name a stage, a section or a
-pointer into a section of the specification; a deployment, its
-servers and its links live in an implementation file, so no
-question could block them and nothing held the warning.
+Context: Roadmap 5, diagram keywords. ADR-137 makes a missing link the warning
+link_missing at the server. It says that a must question that blocks
+the deployment or its links holds it.
 
-Decision: An open must question holds every link_missing warning of a
-deployment when it blocks the environment the deployment installs
-(#/environments/<name>, the element itself), the environments
-section, or the deployment stage. A key of the environment
-blocked alone (#/environments/<name>/runBy) holds nothing of the
-links. A deployment that names no environment is held by the
-section or the stage. The link errors stay: a link that names no
-server, joins a server to itself or names a port the target does
-not listen on is reported whatever the question. The validator
-raises no question of its own; the question is the author's, as
-for middleware_missing.
+A question lives in the specification. Its blocks name a stage, a
+section, or a pointer into a section of the specification. A
+deployment, its servers and its links live in an implementation file.
+So no question could block them, and nothing held the warning.
+
+Decision: An open must question holds every link_missing warning of a deployment
+when it blocks one of these:
+
+- the environment that the deployment installs
+  (#/environments/<name>, the element itself);
+- the environments section;
+- the deployment stage.
+
+A key of the environment blocked alone (#/environments/<name>/runBy)
+holds nothing of the links. For a deployment that names no
+environment, the section or the stage holds it.
+
+The link errors stay. The validator reports these, whatever the
+question:
+
+- a link that names no server;
+- a link that joins a server to itself;
+- a link that names a port that the target does not listen on.
+
+The validator raises no question of its own. The question is the
+author's, as for middleware_missing.
 
 Consequences: Both builds hold link_missing so, with the cases
-validate-link-missing-held and gaps-link-missing-held; the rule's
-description, the conventions and docs/diagrams.md say it, and the
+validate-link-missing-held and gaps-link-missing-held. The rule's
+description, the conventions and docs/diagrams.md say it. The
 roadmap's gap for it is closed.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 3 is in the passive voice ("is held by"); put who acts first; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-172.yaml#/decisions/ADR-172/consequences]
-
-**Insight:** The owner chose the environment over a pointer into the implementation file (#/deployments/<name>/links). The environment is the design's word for where the system runs, so the question stays in the specification and points at what the specification declares, and design and implementation stay apart: one question holds the deployment of that environment in every stack's file. The blocks grammar does not change, so decide, gaps, the documents and the problems file read the question as they read any other, and the deployment documents are drafts while it is open, which is right, since they draw the network the question leaves open. The section and the stage hold as ADR-129's handover checks are held, the one other hold in the deployment stage. A key of the environment does not hold the links because it is about that key, not about how the hosts reach each other. The compiler test holds: nothing is refused or left unread; the deployment is read, its wrong links are errors at the entry, and only the warning that the open question explains is held. The acceptance test holds: an operator who does not yet know the firewall rules writes one question on the environment, and answering it, then writing the links, brings the warnings back where a link is still missing.
+**Insight:** The owner chose the environment over a pointer into the implementation file (#/deployments/<name>/links). The environment is the design's word for where the system runs. So the question stays in the specification, and points at what the specification declares. Design and implementation stay apart. One question holds the deployment of that environment in every stack's file. The blocks grammar does not change. So decide, gaps, the documents and the problems file read the question as they read any other. The deployment documents are drafts while it is open. That is right, since they draw the network that the question leaves open. The section and the stage hold as ADR-129's handover checks are held, the one other hold in the deployment stage. A key of the environment does not hold the links, because it is about that key, not about how the hosts reach each other. The compiler test holds. Nothing is refused or left unread. The deployment is read, and its wrong links are errors at the entry. Only the warning that the open question explains is held. The acceptance test holds. An operator who does not yet know the firewall rules writes one question on the environment. The answer to it, and then the links written, bring the warnings back where a link is still missing.
 
 ### ADR-173: extract swift, javascript and dart ask for the transaction token and via of an operation whose handler reads the Txn-Token header, in the words extract go asks it, and the Swift and Dart readers write a read of a request's headers by a name
 
@@ -17770,133 +17781,137 @@ Status: accepted, 2026-10-21.
 
 Context: Roadmap 5, caller context. ADR-159 had extract go ask, at every
 operation whose handler reads the Txn-Token header, for the
-transaction token it accepts and its via, since that header carries
-a transaction token and nothing else (ADR-111). ADR-169 brought the
-gates to the swift, javascript and dart readers and left the header
-read with extract go, because those readers did not read a
-handler's headers: an operation in Swift, TypeScript or Dart that
-accepts a transaction token was read as one that takes none. The
-JavaScript reader already writes a read of a request's members,
-headers among them; the Swift and Dart readers write neither
-Vapor's headers.first(name:) nor a subscript of the headers.
+transaction token that it accepts and its via. That header carries a
+transaction token and nothing else (ADR-111).
 
-Decision: The Swift reader also writes a subscript of a value whose name ends
-in headers, and a call of first on such a value, as it writes a
-subscript of the environment: the call only on that value, since
-first is a name every collection has. The Dart reader also writes a
-read of a value whose name ends in headers by an index, as it writes
-one of Platform.environment, and extract dart reads only the
-environment's as settings. A handler that reads the header named
-Txn-Token in any case, by a literal name, is one must question at
-its operation, blocking its token and via, with the words, the
-reason and the citation extract go gives, from the one function the
-four readers share: in swift, Vapor's req.headers.first(name:) or
-req.headers[...] in the handler function a route names; in
-javascript, a read of the headers of the handler's first parameter,
-req.headers['txn-token'] in Express or Fastify; in dart, a shelf
-handler's request.headers[...] in the function or closure a route
-names, and a dart_frog onRequest's context.request.headers[...] in
-the branch of its method, or outside every branch. Only the
-handler's own body is read; extract go follows the functions a
-handler calls, the other readers do not.
+ADR-169 brought the gates to the swift, javascript and dart readers.
+It left the header read with extract go, because those readers did not
+read a handler's headers. So an operation in Swift, TypeScript or Dart
+that accepts a transaction token was read as one that takes none.
+
+The JavaScript reader already writes a read of a request's members,
+headers among them. The Swift and Dart readers write neither Vapor's
+headers.first(name:) nor a subscript of the headers.
+
+Decision: The Swift reader also writes a subscript of a value whose name ends in
+headers. It also writes a call of first on such a value, as it writes
+a subscript of the environment. The call counts only on that value,
+since first is a name that every collection has.
+
+The Dart reader also writes a read by an index of a value whose name
+ends in headers, as it writes one of Platform.environment. extract
+dart reads only the environment's as settings.
+
+A handler that reads the header named Txn-Token, in any case, by a
+literal name, is one must question at its operation. The question
+blocks its token and via. It has the words, the reason and the
+citation that extract go gives, from the one function that the four
+readers share. The reads are these:
+
+- swift: Vapor's req.headers.first(name:) or req.headers[...], in
+  the handler function that a route names;
+- javascript: a read of the headers of the handler's first
+  parameter, req.headers['txn-token'] in Express or Fastify;
+- dart: a shelf handler's request.headers[...] in the function or
+  closure that a route names. Also a dart_frog onRequest's
+  context.request.headers[...], in the branch of its method or outside
+  every branch.
+
+Only the handler's own body is read. extract go follows the functions
+that a handler calls, and the other readers do not.
 
 Consequences: The cases extract-swift-txn-token, extract-javascript-txn-token and
-extract-dart-txn-token hold the readings: a header read in either
-case and by either form is asked, a handler reading another header
-is not, and a dart_frog route is asked for the method whose branch
-reads it. A Swift or Dart dump made before this release has no
-header reads, so the question is asked only once the dump is made
-again; the reader is built again on its own, since the cache it is
-built in is named by a hash of its files (ADR-116). The dumps of
-code that reads no header are unchanged. ADR-169's consequence that
-the header read stays with extract go no longer holds.
+extract-dart-txn-token hold the readings:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/context]
+- a header read in either case and by either form is asked;
+- a handler that reads another header is not;
+- a dart_frog route is asked for the method whose branch reads it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/decision]
+A Swift or Dart dump made before this release has no header reads. So
+the question is asked only once the dump is made again. The reader is
+built again on its own, since a hash of its files names the cache that
+it is built in (ADR-116). The dumps of code that reads no header are
+unchanged. ADR-169's consequence that the header read stays with
+extract go no longer holds.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/why]
-
-**Insight:** One meaning per header: the Txn-Token header carries a transaction token whatever the language the handler is written in (the Transaction Tokens draft, section 12), so every reader asks the same question, and from one function, since the merge joins questions by their words and two copies drift apart. A header's name is matched in any case, as HTTP compares field names (RFC 9110, section 5.1), and Node gives them lower case. The printers write what the syntax says and widen only by the base the read is made on, so a dump of code with no header reads keeps its bytes and an app full of collections gains no facts. The handler's own body only, because the dumps say in which function a fact is and not which functions a handler calls; a read in a helper is left to the question on what the operation does. Compiler test: a header read is asked at the operation whose handler makes it, in every reader, in the same words. Acceptance test: the first techspec of a service in any of the four languages shows which operations accept a transaction token still to declare.
+**Insight:** One meaning per header. The Txn-Token header carries a transaction token, whatever the language that the handler is written in (the Transaction Tokens draft, section 12). So every reader asks the same question, and from one function. The merge joins questions by their words, and two copies drift apart. A header's name is matched in any case, as HTTP compares field names (RFC 9110, section 5.1). Node gives them lower case. The printers write what the syntax says, and widen only by the base that the read is made on. So a dump of code with no header reads keeps its bytes, and an app full of collections gains no facts. The handler's own body only. The dumps say in which function a fact is, and not which functions a handler calls. A read in a helper is left to the question on what the operation does. Compiler test: a header read is asked at the operation whose handler makes it, in every reader, in the same words. Acceptance test: the first techspec of a service in any of the four languages shows which operations accept a transaction token still to declare.
 
 ### ADR-174: Both builds read a plain integer as yaml.v3 reads it, a bare leading 0 as octal and a decimal past 64 bits as a float
 
 Status: accepted, 2026-10-21.
 
 Context: The Go build reads YAML with yaml.v3, and the Swift build resolves
-each plain scalar itself. The model both print must be the same
-bytes (ADR-138), and so must validate's output. The Swift build
-read a hexadecimal, octal or binary integer as text, so `0x1` was
-the number 1 from the Go build and the string "0x1" from the Swift
-build (BUG-048). YAML 1.2's core schema reads `0x1F` as 31, `0o17`
-as 15 and `017` as the decimal 17; yaml.v3 reads `017` as the
-octal 15, as YAML 1.1 did, and also takes capital prefixes, a sign
-before any prefix, underscores anywhere, and `0b`, which the core
-schema leaves out.
+each plain scalar itself. The model that both print must be the same
+bytes (ADR-138), and so must validate's output.
 
-Decision: The Swift build reads a plain integer as yaml.v3 does: underscores
-are dropped, then an optional sign, then `0x` or `0X` hexadecimal,
-`0o` or `0O` octal, `0b` or `0B` binary, a bare leading `0` octal,
-otherwise decimal; a value that fits neither a signed nor an
-unsigned 64-bit integer stays text when it has a prefix, and a
-decimal one is a float. Both builds therefore print `0x1F` and
-`017` as 31 and 15.
+The Swift build read a hexadecimal, octal or binary integer as text.
+So `0x1` was the number 1 from the Go build, and the string "0x1" from
+the Swift build (BUG-048).
+
+YAML 1.2's core schema reads `0x1F` as 31, `0o17` as 15, and `017` as
+the decimal 17. yaml.v3 reads `017` as the octal 15, as YAML 1.1 did.
+It also takes capital prefixes, a sign before any prefix, underscores
+anywhere, and `0b`, which the core schema leaves out.
+
+Decision: The Swift build reads a plain integer as yaml.v3 does:
+
+1. underscores are dropped;
+2. then an optional sign;
+3. then `0x` or `0X` hexadecimal, `0o` or `0O` octal, `0b` or `0B`
+binary, or a bare leading `0` octal;
+4. otherwise decimal.
+
+A value that fits neither a signed nor an unsigned 64-bit integer
+stays text when it has a prefix. A decimal one is a float. So both
+builds print `0x1F` and `017` as 31 and 15.
 
 Consequences: The case model-integer-forms prints hexadecimal, octal and binary
 integers, with capital and small prefixes, signs and underscores,
 as the same numbers from both builds.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-174.yaml#/decisions/ADR-174/why]
-
-**Insight:** The core schema protects a reader from guessing a base from a leading zero, which YAML 1.1 did and which surprised people writing a zero-padded decimal. That protection matters where one parser reads a document in isolation; here two builds must print the same model, and the Go build cannot read the core schema's way without a parser of its own beside yaml.v3, which every other reading of the document goes through. Following yaml.v3 in the Swift build is a few lines; a specification that needs a zero-padded decimal quotes it, as it would for any value YAML could read another way. A decimal past 64 bits stays a number, as a float, because a 40-digit value where a string is expected is then reported as a number in both builds rather than passing as text in one.
+**Insight:** The core schema protects a reader from a guess of a base from a leading zero. YAML 1.1 made that guess, and it surprised people who wrote a zero-padded decimal. That protection matters where one parser reads a document in isolation. Here two builds must print the same model. The Go build cannot read the core schema's way without a parser of its own beside yaml.v3. Every other reading of the document goes through yaml.v3. To follow yaml.v3 in the Swift build is a few lines. A specification that needs a zero-padded decimal quotes it, as it would for any value that YAML could read another way. A decimal past 64 bits stays a number, as a float. Then a 40-digit value where a string is expected is reported as a number in both builds. It does not pass as text in one.
 
 ### ADR-175: Both builds read a plain float with underscores as yaml.v3 reads it
 
 Status: accepted, 2026-10-21.
 
-Context: The model both builds print must be the same bytes (ADR-138), and
-so must validate's output. YAML 1.2's core schema has no
-underscores in a float, and yaml.v3 takes them: a plain scalar
-that starts with a digit or a sign has every underscore dropped
-before it is read as an integer or a float, so `0_8` is 8 and
-`1_0.5` is 10.5; one that starts with a dot goes to Go's ParseFloat
-as written, which takes an underscore only between two digits, so
-`.5_0` is 0.5 and `._5` stays text. The Swift build matched its
-float pattern on the text as written, so each of these was a
-number from the Go build and text from the Swift build (BUG-054).
+Context: The model that both builds print must be the same bytes (ADR-138), and
+so must validate's output. YAML 1.2's core schema has no underscores
+in a float, and yaml.v3 takes them.
 
-Decision: The Swift build reads a plain float as yaml.v3 does: a scalar that
-starts with a digit or a sign is a float when, with its underscores
-dropped, it is not an integer and has the core schema's float form;
-a scalar that starts with a dot is a float when it has that form
-with its underscores dropped and each underscore stands between
-two digits. The value is read with the underscores dropped. A
-scalar tagged `!!float` by hand follows the same rule: its
-underscores are dropped only where a plain float's would be, and
-any other start keeps them, so the scalar stays text. Both builds
-therefore print `0_8`, `1_0.5` and `.5_0` as 8, 10.5 and 0.5, and
-`._5`, `.5_` and `_1.5` as text, tagged `!!float` or not.
+A plain scalar that starts with a digit or a sign has every underscore
+dropped before it is read as an integer or a float. So `0_8` is 8, and
+`1_0.5` is 10.5. One that starts with a dot goes to Go's ParseFloat as
+written. ParseFloat takes an underscore only between two digits. So
+`.5_0` is 0.5, and `._5` stays text.
+
+The Swift build matched its float pattern on the text as written. So
+each of these was a number from the Go build, and text from the Swift
+build (BUG-054).
+
+Decision: The Swift build reads a plain float as yaml.v3 does:
+
+- Take a scalar that starts with a digit or a sign, with its
+  underscores dropped. It is a float when it is not an integer, and
+  has the core schema's float form.
+- Take a scalar that starts with a dot. It is a float when it has
+  that form with its underscores dropped, and each underscore stands
+  between two digits.
+
+The value is read with the underscores dropped. A scalar tagged
+`!!float` by hand follows the same rule. Its underscores are dropped
+only where a plain float's would be. Any other start keeps them, so
+the scalar stays text.
+
+So both builds print `0_8`, `1_0.5` and `.5_0` as 8, 10.5 and 0.5.
+They print `._5`, `.5_` and `_1.5` as text, tagged `!!float` or not.
 
 Consequences: The case model-float-underscores prints floats written with
-underscores in each place yaml.v3 takes one, and the forms it
-leaves as text, plain and under an explicit `!!float` tag, as the
-same values from both builds.
+underscores in each place where yaml.v3 takes one. It also prints the
+forms that yaml.v3 leaves as text, plain and under an explicit
+`!!float` tag. Both builds print the same values.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 75 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-175.yaml#/decisions/ADR-175/consequences]
-
-**Insight:** The core schema leaves underscores out of a float so that every parser reads the same text as the same number, with no rule on where a separator may stand. Here the two builds must print the same model, and the Go build reads every document through yaml.v3, which cannot be told to refuse them; following yaml.v3 in the Swift build is a few lines, as for integers (ADR-174). A value that must stay text, such as a version written with underscores, is quoted, as any value YAML could read another way.
+**Insight:** The core schema leaves underscores out of a float. So every parser reads the same text as the same number, with no rule on where a separator may stand. Here the two builds must print the same model. The Go build reads every document through yaml.v3, which cannot be told to refuse them. To follow yaml.v3 in the Swift build is a few lines, as for integers (ADR-174). A value that must stay text, such as a version written with underscores, is quoted, as any value that YAML could read another way is.
 
 ### ADR-176: The Swift build reads every YAML scalar by yaml.v3's own resolve, and a table of scalar forms holds both builds to the same bytes
 

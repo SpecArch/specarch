@@ -4,69 +4,81 @@ decisions:
     title: extract swift, javascript and dart ask for the transaction token and via of an operation whose handler reads the Txn-Token header, in the words extract go asks it, and the Swift and Dart readers write a read of a request's headers by a name
     status: accepted
     date: "2026-10-21"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/context]
     context: |
       Roadmap 5, caller context. ADR-159 had extract go ask, at every
       operation whose handler reads the Txn-Token header, for the
-      transaction token it accepts and its via, since that header carries
-      a transaction token and nothing else (ADR-111). ADR-169 brought the
-      gates to the swift, javascript and dart readers and left the header
-      read with extract go, because those readers did not read a
-      handler's headers: an operation in Swift, TypeScript or Dart that
-      accepts a transaction token was read as one that takes none. The
-      JavaScript reader already writes a read of a request's members,
-      headers among them; the Swift and Dart readers write neither
-      Vapor's headers.first(name:) nor a subscript of the headers.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/decision]
+      transaction token that it accepts and its via. That header carries a
+      transaction token and nothing else (ADR-111).
+
+      ADR-169 brought the gates to the swift, javascript and dart readers.
+      It left the header read with extract go, because those readers did not
+      read a handler's headers. So an operation in Swift, TypeScript or Dart
+      that accepts a transaction token was read as one that takes none.
+
+      The JavaScript reader already writes a read of a request's members,
+      headers among them. The Swift and Dart readers write neither Vapor's
+      headers.first(name:) nor a subscript of the headers.
     decision: |
-      The Swift reader also writes a subscript of a value whose name ends
-      in headers, and a call of first on such a value, as it writes a
-      subscript of the environment: the call only on that value, since
-      first is a name every collection has. The Dart reader also writes a
-      read of a value whose name ends in headers by an index, as it writes
-      one of Platform.environment, and extract dart reads only the
-      environment's as settings. A handler that reads the header named
-      Txn-Token in any case, by a literal name, is one must question at
-      its operation, blocking its token and via, with the words, the
-      reason and the citation extract go gives, from the one function the
-      four readers share: in swift, Vapor's req.headers.first(name:) or
-      req.headers[...] in the handler function a route names; in
-      javascript, a read of the headers of the handler's first parameter,
-      req.headers['txn-token'] in Express or Fastify; in dart, a shelf
-      handler's request.headers[...] in the function or closure a route
-      names, and a dart_frog onRequest's context.request.headers[...] in
-      the branch of its method, or outside every branch. Only the
-      handler's own body is read; extract go follows the functions a
-      handler calls, the other readers do not.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/consequences]
+      The Swift reader also writes a subscript of a value whose name ends in
+      headers. It also writes a call of first on such a value, as it writes
+      a subscript of the environment. The call counts only on that value,
+      since first is a name that every collection has.
+
+      The Dart reader also writes a read by an index of a value whose name
+      ends in headers, as it writes one of Platform.environment. extract
+      dart reads only the environment's as settings.
+
+      A handler that reads the header named Txn-Token, in any case, by a
+      literal name, is one must question at its operation. The question
+      blocks its token and via. It has the words, the reason and the
+      citation that extract go gives, from the one function that the four
+      readers share. The reads are these:
+
+      - swift: Vapor's req.headers.first(name:) or req.headers[...], in
+        the handler function that a route names;
+      - javascript: a read of the headers of the handler's first
+        parameter, req.headers['txn-token'] in Express or Fastify;
+      - dart: a shelf handler's request.headers[...] in the function or
+        closure that a route names. Also a dart_frog onRequest's
+        context.request.headers[...], in the branch of its method or outside
+        every branch.
+
+      Only the handler's own body is read. extract go follows the functions
+      that a handler calls, and the other readers do not.
     consequences: |
       The cases extract-swift-txn-token, extract-javascript-txn-token and
-      extract-dart-txn-token hold the readings: a header read in either
-      case and by either form is asked, a handler reading another header
-      is not, and a dart_frog route is asked for the method whose branch
-      reads it. A Swift or Dart dump made before this release has no
-      header reads, so the question is asked only once the dump is made
-      again; the reader is built again on its own, since the cache it is
-      built in is named by a hash of its files (ADR-116). The dumps of
-      code that reads no header are unchanged. ADR-169's consequence that
-      the header read stays with extract go no longer holds.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-173.yaml#/decisions/ADR-173/why]
+      extract-dart-txn-token hold the readings:
+
+      - a header read in either case and by either form is asked;
+      - a handler that reads another header is not;
+      - a dart_frog route is asked for the method whose branch reads it.
+
+      A Swift or Dart dump made before this release has no header reads. So
+      the question is asked only once the dump is made again. The reader is
+      built again on its own, since a hash of its files names the cache that
+      it is built in (ADR-116). The dumps of code that reads no header are
+      unchanged. ADR-169's consequence that the header read stays with
+      extract go no longer holds.
     why: |
-      One meaning per header: the Txn-Token header carries a transaction
-      token whatever the language the handler is written in (the
-      Transaction Tokens draft, section 12), so every reader asks the
-      same question, and from one function, since the merge joins
-      questions by their words and two copies drift apart. A header's
-      name is matched in any case, as HTTP compares field names (RFC
-      9110, section 5.1), and Node gives them lower case. The printers
-      write what the syntax says and widen only by the base the read is
-      made on, so a dump of code with no header reads keeps its bytes and
-      an app full of collections gains no facts. The handler's own body
-      only, because the dumps say in which function a fact is and not
-      which functions a handler calls; a read in a helper is left to the
-      question on what the operation does.
-      Compiler test: a header read is asked at the operation whose
-      handler makes it, in every reader, in the same words. Acceptance
-      test: the first techspec of a service in any of the four languages
-      shows which operations accept a transaction token still to declare.
+      One meaning per header. The Txn-Token header carries a transaction
+      token, whatever the language that the handler is written in (the
+      Transaction Tokens draft, section 12). So every reader asks the same
+      question, and from one function. The merge joins questions by their
+      words, and two copies drift apart.
+
+      A header's name is matched in any case, as HTTP compares field names
+      (RFC 9110, section 5.1). Node gives them lower case.
+
+      The printers write what the syntax says, and widen only by the base
+      that the read is made on. So a dump of code with no header reads keeps
+      its bytes, and an app full of collections gains no facts.
+
+      The handler's own body only. The dumps say in which function a fact
+      is, and not which functions a handler calls. A read in a helper is
+      left to the question on what the operation does.
+
+      Compiler test: a header read is asked at the operation whose handler
+      makes it, in every reader, in the same words. Acceptance test: the
+      first techspec of a service in any of the four languages shows which
+      operations accept a transaction token still to declare.
     satisfies: [SA-89]

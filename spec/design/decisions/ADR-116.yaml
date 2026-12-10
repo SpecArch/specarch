@@ -4,76 +4,90 @@ decisions:
     title: specarch facts writes the code-facts dumps from the installed binary; the JavaScript reader is inside it on typescript-go copied into third_party at a pinned tag, with a Vue reader of its own, and the Swift and Dart readers are carried by it and built in a per-user cache
     status: accepted
     date: "2026-10-14"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 1 is in the passive voice ("were made by"); put who acts first; sentence 2 has 41 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/context]
     context: |
-      Point 7 of docs/estate.md, second half of build item 8: the code-facts
-      dumps of JavaScript, Swift and Dart were made by scripts of a SpecArch
-      checkout, the JavaScript one by a Node program on the TypeScript
-      compiler 6.0.3 and @vue/compiler-sfc installed with npm ci, and a team
-      that installs the binary has no checkout. TypeScript 7 ships its
-      compiler written in Go, github.com/microsoft/typescript-go
-      (Apache-2.0); its parser, binder, checker and program are under
-      internal/, which Go lets no other module import, and it offers no
-      public Go API, only a JSON-RPC API to its own binary. The JavaScript
-      reader resolves names with the checker, so it needs the program and
-      the checker, not the parser alone. The owner decided on 2026-10-14
-      to copy the needed Go source at a pinned release tag rather than run
-      the tsgo binary beside specarch, and to write a Go reader of the Vue
-      parts the facts use, falling back to a Node helper for Vue only if
-      it could not match the existing dumps.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 64 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 7 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/decision]
+      Point 7 of docs/estate.md, second half of build item 8. Scripts of a
+      SpecArch checkout made the code-facts dumps of JavaScript, Swift and
+      Dart. The JavaScript one used a Node program on the TypeScript
+      compiler 6.0.3 and @vue/compiler-sfc, installed with npm ci. A team
+      that installs the binary has no checkout.
+
+      TypeScript 7 ships its compiler written in Go,
+      github.com/microsoft/typescript-go (Apache-2.0). Its parser, binder,
+      checker and program are under internal/, which Go lets no other module
+      import. It offers no public Go API, only a JSON-RPC API to its own
+      binary. The JavaScript reader resolves names with the checker. So it
+      needs the program and the checker, not the parser alone.
+
+      On 2026-10-14, the owner decided to copy the needed Go source at a
+      pinned release tag, and not to run the tsgo binary beside specarch.
+      The owner also decided to write a Go reader of the Vue parts that the
+      facts use. The fallback was a Node helper for Vue, only if the Go
+      reader could not match the existing dumps.
     decision: |
-      specarch facts <language> <folder> <dump> writes the dump the
-      scripts wrote, with the same checks of a committed folder, the same
-      file list and the same repository key; tools/code-facts/dump-*.sh
-      build specarch from the checkout and call it.
-      javascript runs a reader inside the binary, internal/facts, a port
-      of the Node reader onto typescript-go: the packages the program and
-      the checker need (44, with the bundled lib.d.ts files) are copied
-      into third_party/typescript-go by tools/typescript-go/pull.sh at the
-      tag typescript/v7.0.2, out of internal/ with their import paths
-      rewritten and nothing else changed, with upstream's LICENSE,
-      NOTICE.txt and UPSTREAM naming the tag and its commit. The script is
-      how a later tag is pulled in, followed by the modules upstream's
-      go.mod pins, their scan, and every JavaScript dump made again and
-      compared. Its dumps name TypeScript 7.0.2, which specarch extract
-      reads. A .vue file is split by the reader's own Vue reader, which
-      reads a component as Vue 3's compiler-sfc parses it, and the dump
-      names it as the SpecArch Vue reader, version 1, which extract reads
-      in place of @vue/compiler-sfc 3.5.43. The Node reader is removed.
-      swift and dart run readers/swift and readers/dart, which the binary
-      embeds with Package.resolved or pubspec.lock: they are written once
-      into the user's cache ($XDG_CACHE_HOME, else the operating system's
-      cache folder, under specarch/readers/<language>-<hash of the files>)
-      and built there with swift build or dart pub get --enforce-lockfile.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 4 is in the passive voice ("are pinned by"); put who acts first; sentence 5 has 46 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/why]
+      specarch facts <language> <folder> <dump> writes the dump that the
+      scripts wrote. It makes the same checks of a committed folder, with
+      the same file list and the same repository key.
+      tools/code-facts/dump-*.sh build specarch from the checkout and call
+      it.
+
+      javascript runs a reader inside the binary, internal/facts. It is a
+      port of the Node reader onto typescript-go.
+      tools/typescript-go/pull.sh copies the packages that the program and
+      the checker need into third_party/typescript-go at the tag
+      typescript/v7.0.2. They are 44 packages, with the bundled lib.d.ts
+      files. The script moves them out of internal/, rewrites their import
+      paths, and changes nothing else. upstream's LICENSE, NOTICE.txt and
+      UPSTREAM name the tag and its commit.
+
+      The script is how a later tag is pulled in. The modules that
+      upstream's go.mod pins follow, with their scan, and every JavaScript
+      dump is made again and compared. Its dumps name TypeScript 7.0.2,
+      which specarch extract reads.
+
+      The reader's own Vue reader splits a .vue file. It reads a component
+      as Vue 3's compiler-sfc parses it. The dump names it as the SpecArch
+      Vue reader, version 1, which extract reads in place of
+      @vue/compiler-sfc 3.5.43. The Node reader is removed.
+
+      swift and dart run readers/swift and readers/dart. The binary embeds
+      them with Package.resolved or pubspec.lock. They are written once into
+      the user's cache, under specarch/readers/<language>-<hash of the
+      files>. The cache is $XDG_CACHE_HOME, or else the operating system's
+      cache folder. They are built there with swift build or dart pub get
+      --enforce-lockfile.
     why: |
       The compiler's own Go source, because the reader's facts are the
-      checker's answers, and only the checker gives them as TypeScript
-      gives them; a resolver of our own would be a second resolver to keep
-      right. Copied rather than run as a second binary, because one binary
-      is what a team installs and pins, and a subprocess API is one more
-      version to keep in step. Copied whole per package and never edited,
-      so pulling a tag is mechanical and every difference in a dump after
-      it is the compiler's, seen in the dumps' diff. Swift and Dart keep
-      their helpers because no Go parser of either is faithful to
-      SwiftSyntax or the analyzer; they are pinned by their lock files and
-      a cache named by a hash, so a binary never runs another binary's
-      reader.
-      The port was checked against the Node reader before it was removed:
-      every JavaScript, TypeScript and Vue file committed under spec/tests
-      and examples, about 15,000 facts, gave the same dump from both, and
-      the 14 committed JavaScript dumps were made again identical below
-      the parser line. TypeScript 7 answered one thing differently: a name
-      imported from a CommonJS module that exports it as module.exports =
-      { allow } resolves to the shorthand property, where 6.0.3 resolved it
-      to the function; the reader follows such a property to its value's
-      declaration, so the dump keeps the place the value is declared.
+      checker's answers. Only the checker gives them as TypeScript gives
+      them. A resolver of our own would be a second resolver to keep right.
+
+      Copied, and not run as a second binary, because one binary is what a
+      team installs and pins. A subprocess API is one more version to keep
+      in step. Copied whole per package and never edited. So the pull of a
+      tag is mechanical, and every difference in a dump after it is the
+      compiler's, seen in the dumps' diff.
+
+      Swift and Dart keep their helpers, because no Go parser of either is
+      faithful to SwiftSyntax or the analyzer. Their lock files pin them,
+      and a cache named by a hash holds them. So a binary never runs another
+      binary's reader.
+
+      The port was checked against the Node reader before the Node reader
+      was removed. Every JavaScript, TypeScript and Vue file committed under
+      spec/tests and examples gave the same dump from both. That was about
+      15,000 facts. The 14 committed JavaScript dumps were made again,
+      identical below the parser line.
+
+      TypeScript 7 answered one thing differently. Take a name imported from
+      a CommonJS module that exports it as module.exports = { allow }. It
+      resolves to the shorthand property, where 6.0.3 resolved it to the
+      function. The reader follows such a property to its value's
+      declaration. So the dump keeps the place where the value is declared.
       The Vue reader gave the same facts on every .vue file there, so the
       Node helper for Vue was not needed.
-      Acceptance test: the first techspec of a module comes from a dump
-      the team makes with the binary it installed, with nothing else to
-      install for JavaScript, and a dump made again after a change is the
+
+      Acceptance test: the first techspec of a module comes from a dump that
+      the team makes with the binary that it installed. Nothing else needs
+      an install for JavaScript. A dump made again after a change is the
       same as before wherever the source did not change.
     consequences: |
       The binary grows from about 19 MB to about 40 MB, most of it the

@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 550 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 525 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -13229,85 +13229,92 @@ difference waits for a case that needs it.
 
 Status: accepted, 2026-10-14.
 
-Context: Point 7 of docs/estate.md, first half of build item 8: an admin
-application keeps the schema its component library renders a page
-from in _schema.ts beside page.tsx, a private file by the App
-Router's rule, where extract pages reads page.schema.ts (ADR-057)
-and specarch-gen-ui-typescript writes it (ADR-067). The name is the
-project's convention, so a project with another one got pages with
-no content from the reader and schemas it does not use from the
+Context: Point 7 of docs/estate.md, first half of build item 8. An admin
+application keeps the schema that its component library renders a page
+from in _schema.ts beside page.tsx. That is a private file by the App
+Router's rule. extract pages reads page.schema.ts (ADR-057), and
+specarch-gen-ui-typescript writes it (ADR-067). The name is the
+project's convention. So a project with another one got pages with no
+content from the reader, and schemas that it does not use from the
 generator.
 
-Decision: The ui binding of an implementation file takes schemaFile, the name
-of the file beside a page's file that holds its schema. The
-implementation schema holds it to a TypeScript or JavaScript file
-name with no folder, and not one the App Router serves itself
-(page, route, layout, loading, error, not-found, template or
-default), so both validator builds report another value at its
-entry. extract pages takes --implementation with or without
---facts, prints a line naming the schema file the binding gives,
-and reads each page's schema from the file of that name; a name the
-reader cannot take prints a line, is asked for in a must question
-blocking the pages, and page.schema.ts is read meanwhile.
-specarch-gen-ui-typescript writes each page's schema under that
-name and imports it from there in the page and its derived tests.
-Left out, the name is page.schema.ts, as before.
+Decision: The ui binding of an implementation file takes schemaFile. That is the
+name of the file beside a page's file that holds its schema. The
+implementation schema holds it to a TypeScript or JavaScript file name
+with no folder. It must not be a name that the App Router serves
+itself: page, route, layout, loading, error, not-found, template or
+default. So both validator builds report another value at its entry.
+
+extract pages takes --implementation, with or without --facts. It
+prints a line that names the schema file that the binding gives. It
+reads each page's schema from the file of that name. A name that the
+reader cannot take prints a line. A must question that blocks the
+pages asks for it, and page.schema.ts is read meanwhile.
+
+specarch-gen-ui-typescript writes each page's schema under that name.
+It imports it from there in the page and its derived tests. When the
+key is left out, the name is page.schema.ts, as before.
 
 Consequences: An implementation file without schemaFile reads and generates as
 before, byte for byte. The Pages Router and Nuxt readers keep no
 schema file of their own.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-115.yaml#/decisions/ADR-115/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 42 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-115.yaml#/decisions/ADR-115/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-115.yaml#/decisions/ADR-115/why]
-
-**Insight:** One key in the implementation file, because the name is a fact of the stack and not of the design, and one key read by both the reader and the generator, so a project that has the one convention gets both halves from it and the two cannot disagree. The ui binding, beside components, because both say how the project's component library is used. The router's own file names are refused because a schema file of that name would be served as a page, a route or a layout, and the reader would read the same file twice. A name the reader cannot take is asked for, not refused, by the compiler test: the router's folder is still read, every page is written, and the question stands at the pages until the name is corrected. Acceptance test: the first techspec made from such an application shows each page's content, read from the file the team keeps it in, and the generator's output lands in the files the team already reviews.
+**Insight:** One key in the implementation file, because the name is a fact of the stack and not of the design. One key that both the reader and the generator read. So a project that has the one convention gets both halves from it, and the two cannot disagree. The ui binding, beside components, because both say how the project's component library is used. The router's own file names are refused. The router would serve a schema file of that name as a page, a route or a layout. The reader would read the same file twice. A name that the reader cannot take is asked for, not refused, by the compiler test. The router's folder is still read, and every page is written. The question stands at the pages until the name is corrected. Acceptance test: the first techspec made from such an application shows each page's content, read from the file that the team keeps it in. The generator's output lands in the files that the team already reviews.
 
 ### ADR-116: specarch facts writes the code-facts dumps from the installed binary; the JavaScript reader is inside it on typescript-go copied into third_party at a pinned tag, with a Vue reader of its own, and the Swift and Dart readers are carried by it and built in a per-user cache
 
 Status: accepted, 2026-10-14.
 
-Context: Point 7 of docs/estate.md, second half of build item 8: the code-facts
-dumps of JavaScript, Swift and Dart were made by scripts of a SpecArch
-checkout, the JavaScript one by a Node program on the TypeScript
-compiler 6.0.3 and @vue/compiler-sfc installed with npm ci, and a team
-that installs the binary has no checkout. TypeScript 7 ships its
-compiler written in Go, github.com/microsoft/typescript-go
-(Apache-2.0); its parser, binder, checker and program are under
-internal/, which Go lets no other module import, and it offers no
-public Go API, only a JSON-RPC API to its own binary. The JavaScript
-reader resolves names with the checker, so it needs the program and
-the checker, not the parser alone. The owner decided on 2026-10-14
-to copy the needed Go source at a pinned release tag rather than run
-the tsgo binary beside specarch, and to write a Go reader of the Vue
-parts the facts use, falling back to a Node helper for Vue only if
-it could not match the existing dumps.
+Context: Point 7 of docs/estate.md, second half of build item 8. Scripts of a
+SpecArch checkout made the code-facts dumps of JavaScript, Swift and
+Dart. The JavaScript one used a Node program on the TypeScript
+compiler 6.0.3 and @vue/compiler-sfc, installed with npm ci. A team
+that installs the binary has no checkout.
 
-Decision: specarch facts <language> <folder> <dump> writes the dump the
-scripts wrote, with the same checks of a committed folder, the same
-file list and the same repository key; tools/code-facts/dump-*.sh
-build specarch from the checkout and call it.
-javascript runs a reader inside the binary, internal/facts, a port
-of the Node reader onto typescript-go: the packages the program and
-the checker need (44, with the bundled lib.d.ts files) are copied
-into third_party/typescript-go by tools/typescript-go/pull.sh at the
-tag typescript/v7.0.2, out of internal/ with their import paths
-rewritten and nothing else changed, with upstream's LICENSE,
-NOTICE.txt and UPSTREAM naming the tag and its commit. The script is
-how a later tag is pulled in, followed by the modules upstream's
-go.mod pins, their scan, and every JavaScript dump made again and
-compared. Its dumps name TypeScript 7.0.2, which specarch extract
-reads. A .vue file is split by the reader's own Vue reader, which
-reads a component as Vue 3's compiler-sfc parses it, and the dump
-names it as the SpecArch Vue reader, version 1, which extract reads
-in place of @vue/compiler-sfc 3.5.43. The Node reader is removed.
-swift and dart run readers/swift and readers/dart, which the binary
-embeds with Package.resolved or pubspec.lock: they are written once
-into the user's cache ($XDG_CACHE_HOME, else the operating system's
-cache folder, under specarch/readers/<language>-<hash of the files>)
-and built there with swift build or dart pub get --enforce-lockfile.
+TypeScript 7 ships its compiler written in Go,
+github.com/microsoft/typescript-go (Apache-2.0). Its parser, binder,
+checker and program are under internal/, which Go lets no other module
+import. It offers no public Go API, only a JSON-RPC API to its own
+binary. The JavaScript reader resolves names with the checker. So it
+needs the program and the checker, not the parser alone.
+
+On 2026-10-14, the owner decided to copy the needed Go source at a
+pinned release tag, and not to run the tsgo binary beside specarch.
+The owner also decided to write a Go reader of the Vue parts that the
+facts use. The fallback was a Node helper for Vue, only if the Go
+reader could not match the existing dumps.
+
+Decision: specarch facts <language> <folder> <dump> writes the dump that the
+scripts wrote. It makes the same checks of a committed folder, with
+the same file list and the same repository key.
+tools/code-facts/dump-*.sh build specarch from the checkout and call
+it.
+
+javascript runs a reader inside the binary, internal/facts. It is a
+port of the Node reader onto typescript-go.
+tools/typescript-go/pull.sh copies the packages that the program and
+the checker need into third_party/typescript-go at the tag
+typescript/v7.0.2. They are 44 packages, with the bundled lib.d.ts
+files. The script moves them out of internal/, rewrites their import
+paths, and changes nothing else. upstream's LICENSE, NOTICE.txt and
+UPSTREAM name the tag and its commit.
+
+The script is how a later tag is pulled in. The modules that
+upstream's go.mod pins follow, with their scan, and every JavaScript
+dump is made again and compared. Its dumps name TypeScript 7.0.2,
+which specarch extract reads.
+
+The reader's own Vue reader splits a .vue file. It reads a component
+as Vue 3's compiler-sfc parses it. The dump names it as the SpecArch
+Vue reader, version 1, which extract reads in place of
+@vue/compiler-sfc 3.5.43. The Node reader is removed.
+
+swift and dart run readers/swift and readers/dart. The binary embeds
+them with Package.resolved or pubspec.lock. They are written once into
+the user's cache, under specarch/readers/<language>-<hash of the
+files>. The cache is $XDG_CACHE_HOME, or else the operating system's
+cache folder. They are built there with swift build or dart pub get
+--enforce-lockfile.
 
 Consequences: The binary grows from about 19 MB to about 40 MB, most of it the
 compiler and the bundled library files. go.mod gains
@@ -13317,13 +13324,7 @@ JavaScript made before names TypeScript 6.0.3 and is refused until
 it is made again. The Swift and Dart readers still need their
 toolchains, and their first run builds them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 1 is in the passive voice ("were made by"); put who acts first; sentence 2 has 41 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 64 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 7 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 4 is in the passive voice ("are pinned by"); put who acts first; sentence 5 has 46 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-116.yaml#/decisions/ADR-116/why]
-
-**Insight:** The compiler's own Go source, because the reader's facts are the checker's answers, and only the checker gives them as TypeScript gives them; a resolver of our own would be a second resolver to keep right. Copied rather than run as a second binary, because one binary is what a team installs and pins, and a subprocess API is one more version to keep in step. Copied whole per package and never edited, so pulling a tag is mechanical and every difference in a dump after it is the compiler's, seen in the dumps' diff. Swift and Dart keep their helpers because no Go parser of either is faithful to SwiftSyntax or the analyzer; they are pinned by their lock files and a cache named by a hash, so a binary never runs another binary's reader. The port was checked against the Node reader before it was removed: every JavaScript, TypeScript and Vue file committed under spec/tests and examples, about 15,000 facts, gave the same dump from both, and the 14 committed JavaScript dumps were made again identical below the parser line. TypeScript 7 answered one thing differently: a name imported from a CommonJS module that exports it as module.exports = { allow } resolves to the shorthand property, where 6.0.3 resolved it to the function; the reader follows such a property to its value's declaration, so the dump keeps the place the value is declared. The Vue reader gave the same facts on every .vue file there, so the Node helper for Vue was not needed. Acceptance test: the first techspec of a module comes from a dump the team makes with the binary it installed, with nothing else to install for JavaScript, and a dump made again after a change is the same as before wherever the source did not change.
+**Insight:** The compiler's own Go source, because the reader's facts are the checker's answers. Only the checker gives them as TypeScript gives them. A resolver of our own would be a second resolver to keep right. Copied, and not run as a second binary, because one binary is what a team installs and pins. A subprocess API is one more version to keep in step. Copied whole per package and never edited. So the pull of a tag is mechanical, and every difference in a dump after it is the compiler's, seen in the dumps' diff. Swift and Dart keep their helpers, because no Go parser of either is faithful to SwiftSyntax or the analyzer. Their lock files pin them, and a cache named by a hash holds them. So a binary never runs another binary's reader. The port was checked against the Node reader before the Node reader was removed. Every JavaScript, TypeScript and Vue file committed under spec/tests and examples gave the same dump from both. That was about 15,000 facts. The 14 committed JavaScript dumps were made again, identical below the parser line. TypeScript 7 answered one thing differently. Take a name imported from a CommonJS module that exports it as module.exports = { allow }. It resolves to the shorthand property, where 6.0.3 resolved it to the function. The reader follows such a property to its value's declaration. So the dump keeps the place where the value is declared. The Vue reader gave the same facts on every .vue file there, so the Node helper for Vue was not needed. Acceptance test: the first techspec of a module comes from a dump that the team makes with the binary that it installed. Nothing else needs an install for JavaScript. A dump made again after a change is the same as before wherever the source did not change.
 
 ### ADR-117: merge keeps a reference where the shape written in place agrees with the named one, leaves the key out where a key both give differs, and asks about properties only one side lists
 
@@ -13331,125 +13332,161 @@ Status: accepted, 2026-10-14.
 
 Context: An OpenAPI document names a request body's schema by reference,
 `{$ref: '#/schemas/CreateThingRequest'}`, and writes the schema once
-under its components; the code's handler decodes the body into a
-struct, which the Go reader writes in place, `{type: object,
-properties: {...}, required: [...]}`. ADR-045 joins two trees key
-by key: a key only one tree gives is kept, and a key both give with
-different values is left out with a must question. The two forms
-share no key, so both were kept, and the merged tree held `$ref`
-beside `type`, which the design schema refuses as two forms of one
-field. Each tree validated on its own, and the merged one did not,
-in either order; the same held at every position where two schema
-mappings meet: a response, a parameter, an array's items, a
-property. A reader that asked a question below the position, the
-width of an `int64` or the shape of a map, blocked a pointer that
-no longer existed once one form was taken.
+under its components. The code's handler decodes the body into a
+struct. The Go reader writes that in place, `{type: object,
+properties: {...}, required: [...]}`.
 
-Decision: A position where exactly one tree gives `$ref` and another gives a
-shape in place (a `type`, `properties` or `items`) is not joined key
-by key. It is kept as it was first given while the trees are read,
-and settled once every tree is in, when the merged entries hold the
-reference's target under schemas, entities or enums. The named shape
-and each shape written in place are compared on what both say: the
-keys that say what a value is (type, format, the widths and bounds,
-pattern, enum as a set), `required` as a set, the items, and each
-property both list, down through a property that is itself a
-reference on one side and a shape on the other. A key only one side
-gives says nothing.
-Where nothing both say differs, the reference is kept, the one name
-for the shape, and a line names the trees that refer and the trees
-that write; the element above carries every tree's citation as
-before. Where a key both give differs, the key is left out and the
-must question of ADR-045 asks which is right, its why naming each
-difference (the property, and what each side says). Where nothing
-both say differs and the sides list different properties, the
-reference is kept and one should question at the position names
-the properties each lists and the other does not; nothing is
-written into the named shape and nothing is dropped unsaid.
-A question a tree asked at the position where the reference is kept
-is answered by the trees that refer, since the named shape is the
-shape. A question asked below the position follows the reference:
-its pointer is written under the named entry, where the rules of
-ADR-049 and ADR-050 take it from there, so a width the document's
-schema gives answers it and one it does not give stays asked, at
-the property it is about. Where the key is left out, a question
-below it moves up to the position, the one missing key the must
-question blocks. A field of an entity left out so leaves the
-entity's required list too, which may only name the fields the
-entity has.
-An entity's field one tree gives as an object with nothing more and
-another as a schema is not such a position: it is the schema kept
-as JSON (ADR-077).
+ADR-045 joins two trees key by key. A key that only one tree gives is
+kept. A key that both give with different values is left out with a
+must question. The two forms share no key, so both were kept. The
+merged tree held `$ref` beside `type`, which the design schema refuses
+as two forms of one field.
 
-Consequences: A merged specification whose trees refer and write in place
-validates on its own, and gaps reads it. Two trees that both write a
-shape in place, or both refer, merge as before. A key only the
-document gives (a maximum length, a pattern) stays with the named
-schema, and a key only the code gives at a property both list (a
-nullable type where the document states none) is a disagreement,
-asked as any other. Where the trees give the same position three
-ways, the trees that write in place are each compared with the
-named shape.
+Each tree validated on its own, and the merged one did not, in either
+order. The same held at every position where two schema mappings meet:
+a response, a parameter, an array's items, a property. A reader could
+ask a question below the position, such as the width of an `int64` or
+the shape of a map. That question blocked a pointer that no longer
+existed once one form was taken.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-117.yaml#/decisions/ADR-117/context]
+Decision: Take a position where exactly one tree gives `$ref`, and another gives
+a shape in place (a `type`, `properties` or `items`). Merge does not
+join it key by key. It keeps it as it was first given while it reads
+the trees. It settles it once every tree is in, when the merged
+entries hold the reference's target under schemas, entities or enums.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 44 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 8 is in the passive voice ("is answered by"); put who acts first; sentence 9 has 51 words, more than 25 for a description; sentence 12 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-117.yaml#/decisions/ADR-117/decision]
+Merge compares the named shape and each shape written in place on what
+both say:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 89 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 51 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-117.yaml#/decisions/ADR-117/why]
+- the keys that say what a value is: type, format, the widths and
+  bounds, pattern, and enum as a set;
+- `required` as a set;
+- the items;
+- each property that both list, down through a property that is
+  itself a reference on one side and a shape on the other.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-117.yaml#/decisions/ADR-117/consequences]
+A key that only one side gives says nothing.
 
-**Insight:** The reference rather than the shape in place, because the design says a shape once and names it everywhere else (docs/principles.md, one way to say one thing); writing the shape out where the code has it would say the same thing twice and let the two drift. Comparing only what both say, because that is ADR-045's rule for every other key, and a struct cannot state a maximum length or a pattern that a document states; a key only one side gives was never a disagreement. Properties only one side lists as a should question rather than a union or a silence, because writing the code's extra property into the named schema would say every operation that refers to it takes that property, which the merge does not know, and leaving it out would hide a difference between the document and the code, which is what the merge is for; should rather than must, because the shapes do not contradict each other and the reader decides whether the document or the code is to change. Settling the position after every tree is in rather than as the trees are read, because the named entry may come from a tree merged later, or from a section merged after the one that refers to it, and the comparison needs the whole entry. Moving a question below the position to the named entry, because the validator holds every question to a pointer the tree has (BUG-010), and the question is about the property, which now lives under its name; collapsing it to the position where the key is left out, for the same rule. Acceptance test: the first merge of a service's OpenAPI document with its Go source validates with no error, and an owner reading the techspec sees one schema per request body, cited from both, and a question wherever the struct and the schema disagree; the change asked for is one line at the property named, in the document or in the code.
+Where nothing that both say differs, the reference is kept, the one
+name for the shape. A line names the trees that refer and the trees
+that write. The element above carries every tree's citation, as
+before.
+
+Where a key that both give differs, the key is left out. The must
+question of ADR-045 asks which is right. Its why names each
+difference: the property, and what each side says.
+
+Where nothing that both say differs and the sides list different
+properties, the reference is kept. One should question at the position
+names the properties that each lists and the other does not. Nothing
+is written into the named shape, and nothing is dropped unsaid.
+
+Take a question that a tree asked at the position where the reference
+is kept. The trees that refer answer it, since the named shape is the
+shape. A question asked below the position follows the reference. Its
+pointer is written under the named entry, and the rules of ADR-049 and
+ADR-050 take it from there. So a width that the document's schema
+gives answers it. One that it does not give stays asked, at the
+property that it is about.
+
+Where the key is left out, a question below it moves up to the
+position. That is the one missing key that the must question blocks.
+An entity's field that is left out this way also leaves the entity's
+required list, which may only name the fields that the entity has.
+
+Take an entity's field that one tree gives as an object with nothing
+more, and another as a schema. That is not such a position. It is the
+schema kept as JSON (ADR-077).
+
+Consequences: A merged specification whose trees refer and write in place validates
+on its own, and gaps reads it. Two trees that both write a shape in
+place, or that both refer, merge as before.
+
+A key that only the document gives (a maximum length, a pattern) stays
+with the named schema. Take a key that only the code gives at a
+property that both list, such as a nullable type where the document
+states none. That is a disagreement, asked as any other. Where the
+trees give the same position three ways, merge compares each tree that
+writes in place with the named shape.
+
+**Insight:** The reference, and not the shape in place. The design says a shape once and names it everywhere else (docs/principles.md, one way to say one thing). The shape written out where the code has it would say the same thing twice, and let the two drift. Merge compares only what both say, because that is ADR-045's rule for every other key. A struct cannot state a maximum length or a pattern that a document states. A key that only one side gives was never a disagreement. Properties that only one side lists are a should question, and not a union or a silence. The code's extra property written into the named schema would say that every operation that refers to it takes that property. The merge does not know that. A silence would hide a difference between the document and the code, and that difference is what the merge is for. Should, and not must, because the shapes do not contradict each other. The reader decides whether the document or the code is to change. Merge settles the position after every tree is in, and not while it reads the trees. The named entry may come from a tree merged later, or from a section merged after the one that refers to it. The comparison needs the whole entry. A question below the position moves to the named entry. The validator holds every question to a pointer that the tree has (BUG-010). The question is about the property, which now lives under its name. Where the key is left out, the question collapses to the position, for the same rule. Acceptance test: the first merge of a service's OpenAPI document with its Go source validates with no error. An owner who reads the techspec sees one schema per request body, cited from both. A question stands wherever the struct and the schema disagree. The change asked for is one line at the property named, in the document or in the code.
 
 ### ADR-118: Workflow definitions in a format of a project's own are read through a workflow table the project's printer writes, read by extract workflows --table into the workflows the BPMN reader writes, with the same questions at the same keys
 
 Status: accepted, 2026-10-14.
 
-Context: Point 8 of docs/estate.md, build item 9: an estate's workflow
-engine keeps its definitions in JSON of its own (a flow per action,
-a trigger, a binding and a form schema, in many files), and the
-same files sit in two folders of which the seeding script loads
-one. Only extract outline took them, so gaps listed the folder as
-unread. A documented plug-in reader was asked for, or a neutral
-format a project's printer writes. The owner decided on 2026-10-14
-(decision 5 of docs/estate.md) that a standard workflow format gets
-a reader of its own, as BPMN 2.0 has (ADR-054), and a format of a
-project's own gets a table its printer writes.
+Context: Point 8 of docs/estate.md, build item 9. An estate's workflow engine
+keeps its definitions in JSON of its own, in many files. They hold a
+flow per action, a trigger, a binding and a form schema. The same
+files sit in two folders, and the seeding script loads one of them.
+Only extract outline took them, so gaps listed the folder as unread.
+
+A documented plug-in reader was asked for, or a neutral format that a
+project's printer writes. On 2026-10-14, the owner decided this
+(decision 5 of docs/estate.md). A standard workflow format gets a
+reader of its own, as BPMN 2.0 has (ADR-054). A format of a project's
+own gets a table that its printer writes.
 
 Decision: SpecArch defines the workflow table, as it does the route table
-(ADR-044) and the permission table (ADR-050): a JSON object with
-workflowTable 1, the path of the folder the engine loads its
-definitions from, the commit that last changed it, repository when
-the dump is in another repository (ADR-098), and workflows, each
-with name, file (the file it is defined in, or null), description
-(or null), trigger (operation, a name or null, and form, a list of
-fields each with a name and the engine's type), steps in order, and
-emits (the messages it publishes when it ends, channel/Message). A
-step has a name and a kind: approval with approvers, deadline,
-onDeadline and escalateTo; operation with operation; other with a
-description. Every key is written, null where the format allows
-it, and no other key is; a table that breaks this, a workflow with
-no name or listed twice, and a step or a form field with no name
-are refused, naming the workflow and the step.
+(ADR-044) and the permission table (ADR-050). It is a JSON object with
+these keys:
+
+- workflowTable 1;
+- the path of the folder that the engine loads its definitions from,
+  and the commit that last changed it;
+- repository, when the dump is in another repository (ADR-098);
+- workflows.
+
+Each workflow has these:
+
+- name;
+- file, the file that it is defined in, or null;
+- description, or null;
+- trigger: operation, a name or null, and form, a list of fields,
+  each with a name and the engine's type;
+- steps, in order;
+- emits, the messages that it publishes when it ends,
+  channel/Message.
+
+A step has a name and a kind:
+
+- approval, with approvers, deadline, onDeadline and escalateTo;
+- operation, with operation;
+- other, with a description.
+
+Every key is written, null where the format allows it, and no other
+key is. These are refused, with the workflow and the step named:
+
+- a table that breaks this;
+- a workflow with no name, or listed twice;
+- a step or a form field with no name.
+
+
 tools/workflows/dump-workflows.sh runs the project's printer in a
-committed folder and wraps what it prints with the version, the
-path and the commit, as dump-routes.sh does.
-extract workflows --table reads it with the BPMN reader's rules and
-questions at the same keys: the workflow named in kebab-case, a step
-in camelCase, an approver as a role in kebab-case citing the
-workflow's file, the trigger's and each operation step's operation
-left out with a must question naming it under names, and the
-subject, each approval's permission and each role's grants and
-description must questions. A value the subset does not hold prints
-a line and is asked for or left out, as the BPMN reader does with
-an element; a step of kind other ends the steps there with a must
-question on the workflow. The form's fields and the messages
-emitted each print a line and are a could question, since the 0.2
-workflow holds neither: the form is the request body of the
-trigger's operation, which another tree declares, and emits names
-messages of channels, which the table does not declare and the
-validator checks. The workflow cites its file, or the folder when
-the file is null, outside the folder or not in the repository.
+committed folder. It wraps what the printer prints with the version,
+the path and the commit, as dump-routes.sh does.
+
+extract workflows --table reads it with the BPMN reader's rules, and
+asks questions at the same keys:
+
+- the workflow is named in kebab-case, and a step in camelCase;
+- an approver is a role in kebab-case that cites the workflow's
+  file;
+- the trigger's and each operation step's operation are left out,
+  with a must question that names it under names;
+- the subject, each approval's permission, and each role's grants
+  and description are must questions.
+
+A value that the subset does not hold prints a line. It is asked for
+or left out, as the BPMN reader does with an element. A step of kind
+other ends the steps there, with a must question on the workflow.
+
+The form's fields and the messages emitted each print a line and are a
+could question, since the 0.2 workflow holds neither. The form is the
+request body of the trigger's operation, which another tree declares.
+emits names messages of channels, which the table does not declare and
+the validator checks. The workflow cites its file. It cites the folder
+when the file is null, outside the folder, or not in the repository.
 
 Consequences: extract workflows reads a BPMN 2.0 XML file as before; --table is
 refused for any other source. A project writes its printer, a
@@ -13458,233 +13495,252 @@ the list of workflows. A plug-in reader protocol waits until a
 format appears that a printer cannot flatten into the sequential
 subset.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-118.yaml#/decisions/ADR-118/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 99 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 7 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-118.yaml#/decisions/ADR-118/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 2 is in the passive voice ("is answered by"); put who acts first; sentence 3 has 59 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 57 words, more than 25 for a description; sentence 8 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-118.yaml#/decisions/ADR-118/why]
-
-**Insight:** A table the project prints rather than a reader of the project's format, because the readers' test keeps extract's rules in one place: a plug-in that writes elements would be a second place for them, and a format of one project is not a standard whose rules SpecArch can learn once. The printer loads the definitions as the engine does, so the two-folders question is answered by construction: the folder the engine does not load is never read, and the commit names what was loaded. The same questions at the same keys as the BPMN reader, because merge leaves out a question another tree asks at the same key, so the two readings of one workflow merge into one workflow with both citations and each question once, and a disagreement between them is a must question at the key, as for any two trees. The keys of a step are the 0.2 workflow step's own (approvers, deadline, onDeadline, escalateTo, operation), one word for one meaning. Every key written and null allowed, as the route table writes a permission null, because a key left out is ambiguous between a printer that cannot say and one that forgot; null says the first, and the reader asks for it. Kind other, rather than refusing a step the subset does not hold, because the compiler test keeps an incomplete definition readable: the steps before it are written, and the rest is a must question at the workflow. The form and the messages are kept as could questions rather than written in a key of the reader's own, because the 0.2 workflow has no key for either and a tree a reader writes validates on its own; a reviewer who reads the question writes the request body or the channel where the specification holds them. Acceptance test: the first techspec of a module whose workflows are in its own format shows each workflow with its steps, approvers and deadlines, merged with the routes' tree, and a change a reviewer asks for in a workflow is a change to its definition, printed again.
+**Insight:** A table that the project prints, and not a reader of the project's format. The readers' test keeps extract's rules in one place. A plug-in that writes elements would be a second place for them. A format of one project is not a standard whose rules SpecArch can learn once. The printer loads the definitions as the engine does. So the construction answers the question of the two folders. The folder that the engine does not load is never read, and the commit names what was loaded. The same questions at the same keys as the BPMN reader. merge leaves out a question that another tree asks at the same key. So the two readings of one workflow merge into one workflow with both citations, and each question once. A disagreement between them is a must question at the key, as for any two trees. The keys of a step are the 0.2 workflow step's own (approvers, deadline, onDeadline, escalateTo, operation), one word for one meaning. Every key is written and null is allowed, as the route table writes a permission null. A key left out is ambiguous between a printer that cannot say and one that forgot. null says the first, and the reader asks for it. Kind other, and not a refusal of a step that the subset does not hold. The compiler test keeps an incomplete definition readable. The steps before it are written, and the rest is a must question at the workflow. The form and the messages are kept as could questions, and not written in a key of the reader's own. The 0.2 workflow has no key for either, and a tree that a reader writes validates on its own. A reviewer who reads the question writes the request body or the channel where the specification holds them. Acceptance test: take the first techspec of a module whose workflows are in its own format. It shows each workflow with its steps, approvers and deadlines, merged with the routes' tree. A change that a reviewer asks for in a workflow is a change to its definition, printed again.
 
 ### ADR-119: An element says it is internal with audience, document --audience external leaves it out and counts it, and a requirement another stakeholder's component fulfils carries ownedBy and fulfilledBy
 
 Status: accepted, 2026-10-14.
 
 Context: Point 9 of docs/estate.md, build item 10. An estate's specification
-holds what its team writes for itself beside what it promises the
-customer: a note from inside the team, a requirement written as a
-proposal below the promises. Today an extension key and a rule read
-by people keep such an element out of the customer's documents, and
-nothing checks it. A promise in the customer's documents that
-another component keeps has no form either: written as a
-requirement, the validator asks what here satisfies and verifies
-it; left out, its trace is lost. The owner decided on 2026-10-14
-(decision 7 of docs/estate.md) that such a requirement carries
-ownedBy, the word SpecArch already has for what someone else builds
-(ADR-046), rather than a status value.
+holds what its team writes for itself, beside what it promises the
+customer. Examples are a note from inside the team, and a requirement
+written as a proposal below the promises. Today an extension key, and
+a rule that people read, keep such an element out of the customer's
+documents. Nothing checks it.
 
-Decision: audience, a SpecArch keyword with the one value internal, may be
-written on every element named by a key: an entry of a section of
-named elements, the session, release, rollback and sign-off, an
-operation, an entity's relation or unique constraint, and a
-channel's message; left out, the element is for everyone. An
-element inside an internal one is internal with it.
-The validator, in both builds, reports the error audience where an
-element for everyone names an internal element of the
-specification at one of four places: a $ref, a relation's target,
-a page's entity and a requirement's needs. Other names an element
-gives (the permission an operation requires, a role a workflow
-names, a satisfies or verifies entry) are not checked.
-specarch document --audience external writes a document for
-everyone: every internal element is left out with what is inside
-it, and so are the satisfies, verifies and needs entries that name
-an internal requirement or need, an implementation file's mappings
-of an internal element and its satisfies entries naming an internal
-requirement, the open questions whose every pointer is at or under
-an internal element, and the errors,
-warnings and waiting references at one; the summary says how many
-elements it left out in each section. It needs --out, writes no
-region of specarch.md, and is refused for the problems target.
-Without the flag every document holds every element and marks the
-internal ones.
-A requirement may carry ownedBy, a stakeholder of the
-specification, and beside it fulfilledBy,
-<dependency>#/requirements/<id>, the requirement of another
-specification that fulfils it. The validator checks ownedBy as it
-checks a mapping's, resolves fulfilledBy as any reference into
-another specification (ADR-112), and warns neither
-requirement_unsatisfied nor requirement_unverified for it; it still
-warns acceptance_missing. The traceability document lists such a
-requirement under Requirements held elsewhere and out of its gaps.
+A promise in the customer's documents that another component keeps has
+no form either. Written as a requirement, it makes the validator ask
+what here satisfies and verifies it. Left out, its trace is lost. On
+2026-10-14, the owner decided that such a requirement carries ownedBy,
+and not a status value (decision 7 of docs/estate.md). ownedBy is the
+word that SpecArch already has for what someone else builds (ADR-046).
 
-Consequences: The schema gains audience on 36 element definitions and ownedBy and
-fulfilledBy on a requirement, with fulfilledBy requiring ownedBy;
-the fragment schemas and the Swift build's embedded schemas follow.
-The rule enum gains audience. The origin table of
-docs/conventions.md gains audience and fulfilledBy, and ownedBy
-names both its uses. An element of another specification is not
-checked for its audience; that waits on the caller context
-(docs/caller-context.md), which designs who may see what across
-specifications.
+Decision: audience is a SpecArch keyword with the one value internal. It may be
+written on every element named by a key:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-119.yaml#/decisions/ADR-119/context]
+- an entry of a section of named elements;
+- the session, release, rollback and sign-off;
+- an operation, an entity's relation or unique constraint;
+- a channel's message.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 5 has 86 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-119.yaml#/decisions/ADR-119/decision]
+When it is left out, the element is for everyone. An element inside an
+internal one is internal with it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 9 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-119.yaml#/decisions/ADR-119/why]
+The validator, in both builds, reports the error audience at four
+places where an element for everyone names an internal element of the
+specification. They are a $ref, a relation's target, a page's entity,
+and a requirement's needs. Other names that an element gives are not
+checked. Examples are the permission that an operation requires, a
+role that a workflow names, and a satisfies or verifies entry.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-119.yaml#/decisions/ADR-119/consequences]
+specarch document --audience external writes a document for everyone.
+It leaves out these:
 
-**Insight:** One key with one value, because left out already says everyone: a second value would be a second way to say it. The four places the check reads are the names that make one element part of another's definition, so the external document could not show the element for everyone without the internal one; a satisfies or verifies entry only traces, and the external document drops the entry with the requirement, so an element for everyone may still satisfy an internal proposal. The compiler test holds: an element that breaks the rule is read and marked at the name, never left unread, and a document for everyone leaves out only what the specification says is internal, counting it, so the reader knows the document is not the whole. --out is required with --audience external because both documents are kept, and the folder the implementation files name is the full one's; writing the external one there would make --check of the full one fail. The problems target is refused because the problems file marks the YAML files themselves, which are the team's. ownedBy rather than a status value, as decision 7 says: status keeps the life cycle of ISO/IEC/IEEE 29148 (proposed, accepted, rejected, retired), and who fulfils a requirement is another fact. acceptance_missing stays, since the other component's promise is still accepted by its criteria. fulfilledBy is a reference so the umbrella checks it when the other specification is given, and gaps counts it while it is not. Acceptance test: the first document a customer reads is written from the same specification as the team's, with the internal part left out and counted, and a change a customer asks for in a promise another component keeps names the stakeholder who keeps it.
+- every internal element, with what is inside it;
+- the satisfies, verifies and needs entries that name an internal
+  requirement or need;
+- an implementation file's mappings of an internal element, and its
+  satisfies entries that name an internal requirement;
+- the open questions whose every pointer is at or under an internal
+  element;
+- the errors, warnings and waiting references at one.
+
+The summary says how many elements it left out in each section. It
+needs --out, writes no region of specarch.md, and is refused for the
+problems target. Without the flag, every document holds every element
+and marks the internal ones.
+
+A requirement may carry ownedBy, a stakeholder of the specification.
+Beside it, it may carry fulfilledBy, <dependency>#/requirements/<id>:
+the requirement of another specification that fulfils it. The
+validator checks ownedBy as it checks a mapping's. It resolves
+fulfilledBy as any reference into another specification (ADR-112). It
+warns neither requirement_unsatisfied nor requirement_unverified for
+it, and still warns acceptance_missing. The traceability document
+lists such a requirement under Requirements held elsewhere, and out of
+its gaps.
+
+Consequences: The schema gains audience on 36 element definitions, and ownedBy and
+fulfilledBy on a requirement. fulfilledBy requires ownedBy. The
+fragment schemas and the Swift build's embedded schemas follow. The
+rule enum gains audience.
+
+The origin table of docs/conventions.md gains audience and
+fulfilledBy, and ownedBy names both its uses. An element of another
+specification is not checked for its audience. That waits on the
+caller context (docs/caller-context.md), which designs who may see
+what across specifications.
+
+**Insight:** One key with one value, because left out already says everyone. A second value would be a second way to say it. The four places that the check reads are the names that make one element part of another's definition. So the external document could not show the element for everyone without the internal one. A satisfies or verifies entry only traces. The external document drops the entry with the requirement. So an element for everyone may still satisfy an internal proposal. The compiler test holds. An element that breaks the rule is read and marked at the name, never left unread. A document for everyone leaves out only what the specification says is internal, and counts it. So the reader knows that the document is not the whole. --out is required with --audience external, because both documents are kept. The folder that the implementation files name is the full one's. The external one written there would make --check of the full one fail. The problems target is refused, because the problems file marks the YAML files themselves, which are the team's. ownedBy, and not a status value, as decision 7 says. status keeps the life cycle of ISO/IEC/IEEE 29148 (proposed, accepted, rejected, retired). Who fulfils a requirement is another fact. acceptance_missing stays, since the other component's promise is still accepted by its criteria. fulfilledBy is a reference. So the umbrella checks it when the other specification is given, and gaps counts it while it is not. Acceptance test: the first document that a customer reads is written from the same specification as the team's. The internal part is left out and counted. A change that a customer asks for in a promise that another component keeps names the stakeholder who keeps it.
 
 ### ADR-120: Material questions form a group of their own in gaps and the questions document, a decision names under opens the questions it raised, and the outputs table counts the questions per stage
 
 Status: accepted, 2026-10-14.
 
 Context: Point 9 of docs/estate.md, build item 11. An estate's specification
-read from its sources holds many open questions, and three things
-made the list hard to act on. A question of kind material asks a
-stakeholder to send a document, a file or a record, yet gaps and
-the questions document put it among the decisions, under "Decided
-by", and nothing said how many decisions each stakeholder must
-take. A decision that answered a question only in part wrote the
-open half in prose or as a new question with nothing tying the two,
-so a reader of the new question could not see where it came from.
-And the outputs table named every question that holds an output
-up in one cell, which a specification with dozens of questions
-makes unreadable. The fourth part of the build item, the warning
-for a citation whose clause falls under none of its source's listed
-clauses, shipped in 0.6.2 as source_clause (both builds, the case
-validate-source-clause), so it is not added again under another
-name.
+read from its sources holds many open questions. Three things made the
+list hard to act on:
 
-Decision: gaps and the questions document list the decision questions by
-stage as before and the questions of kind material after them, in
-a section of their own, Material to provide, in the same order,
-each with Needed from in place of Decided by. The summary gains one
-sentence: the decisions each stakeholder must take and the material
-each must provide, a material question counted only as the second.
+- A question of kind material asks a stakeholder to send a document,
+  a file or a record. Yet gaps and the questions document put it among
+  the decisions, under "Decided by". Nothing said how many decisions
+  each stakeholder must take.
+- A decision that answered a question only in part wrote the open
+  half in prose. Or it wrote a new question, with nothing that ties
+  the two. So a reader of the new question could not see where it came
+  from.
+- The outputs table named every question that holds an output up in
+  one cell. A specification with dozens of questions makes that
+  unreadable.
+
+The fourth part of the build item shipped in 0.6.2 as source_clause
+(both builds, the case validate-source-clause). It is the warning for
+a citation whose clause falls under none of its source's listed
+clauses. So it is not added again under another name.
+
+Decision: gaps and the questions document list the decision questions by stage,
+as before. They list the questions of kind material after them, in a
+section of their own, Material to provide, in the same order. Each has
+Needed from in place of Decided by. The summary gains one sentence:
+the decisions that each stakeholder must take, and the material that
+each must provide. A material question counts only as the second.
+
 A decision may name under opens, a SpecArch keyword, the questions
-it raised, by ID. The validator, in both builds, reports
-question_opened, an error at the entry, for a question that is
-neither open in the specification nor named under answers by any
-decision, with the nearest open question suggested, and for one the
-decision answers itself. It checks every decision, whatever its
-status. A question a decision opened shows Opened by: the decision
-with its title and the questions it answered, then for each of
-those that a decision opened in turn, that decision, back along the
-chain.
+that it raised, by ID. The validator, in both builds, reports
+question_opened, an error at the entry, for two cases. One is a
+question that is neither open in the specification nor named under
+answers by any decision. The nearest open question is suggested. The
+other is a question that the decision answers itself. The validator
+checks every decision, whatever its status.
+
+A question that a decision opened shows Opened by. That is the
+decision, with its title and the questions that it answered. Then, for
+each of those that a decision opened in turn, it shows that decision,
+back along the chain.
+
 The outputs table gives the questions that hold each output up per
-stage, in the order of the stages: how many, and the first three by
-priority then ID, the rest counted as "and N more".
+stage, in the order of the stages. It gives how many, and the first
+three by priority then ID. The rest are counted as "and N more".
 
-Consequences: The schema gains opens on a decision; the fragment schemas and the
+Consequences: The schema gains opens on a decision. The fragment schemas and the
 Swift build's embedded schemas follow, and the rule enum gains
-question_opened. Every gaps output and questions document changes
-in its outputs table and gains the summary sentence; one with a
-material question gains the section. The Open question paragraph
-that other documents write at an element, and the html site's mark,
-still say Decided by for a material question, and the draft notice
-of each document still names every question; both are left as they
-are, since point 9 asks for the change in gaps and the questions
-document only.
+question_opened. Every gaps output and questions document changes in
+its outputs table, and gains the summary sentence. One with a material
+question gains the section.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 41 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-120.yaml#/decisions/ADR-120/context]
+Two things stay as they are, since point 9 asks for the change in gaps
+and the questions document only:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-120.yaml#/decisions/ADR-120/decision]
+- the Open question paragraph that other documents write at an
+  element, and the html site's mark, still say Decided by for a
+  material question;
+- the draft notice of each document still names every question.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 1 is in the passive voice ("is answered by"); put who acts first; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 11 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-120.yaml#/decisions/ADR-120/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-120.yaml#/decisions/ADR-120/consequences]
-
-**Insight:** A material question is answered by sending something, not by choosing, and the person who sends it is often not the one who decides; listed among the decisions it asks the wrong thing, and counted with them it overstates what a stakeholder must decide. Its blocks line stays, since what it holds up is what makes it urgent. Leaving it out of the stage sections keeps each question in the document once. opens is the inverse of answers, so the convention of answering in part is kept and made visible without a new meaning: the open half is a question like any other. An opened question that is answered later leaves the specification, so the check accepts an ID a decision answers, as answers itself does, rather than refusing the record of an older decision. A decision that answers and opens the same question says two contrary things at one ID, which is the ambiguity the principles make an error. Every status is checked because a stale ID is stale in a proposal too. Three identifiers per stage keep a cell one line wide; the stage section above lists every question, so nothing is lost, and the first by priority are the ones a reader acts on first. The stage comes first because a stage's questions go to the people who own that stage. The compiler test holds: nothing is refused that was read before, and a wrong opens entry is read and marked at the entry. The acceptance test holds: a change request arriving as a document is a material question its sender sees in a group addressed to them, and a reviewer's partial answer keeps its open half traced.
+**Insight:** A person answers a material question by sending something, not by a choice. The person who sends it is often not the one who decides. Listed among the decisions, it asks the wrong thing. Counted with them, it overstates what a stakeholder must decide. Its blocks line stays, since what it holds up is what makes it urgent. It is left out of the stage sections, so each question is in the document once. opens is the inverse of answers. So the convention of an answer in part is kept and made visible, without a new meaning. The open half is a question like any other. An opened question that is answered later leaves the specification. So the check accepts an ID that a decision answers, as answers itself does. It does not refuse the record of an older decision. A decision that answers and opens the same question says two contrary things at one ID. That is the ambiguity that the principles make an error. Every status is checked, because a stale ID is stale in a proposal too. Three identifiers per stage keep a cell one line wide. The stage section above lists every question, so nothing is lost. The first by priority are the ones that a reader acts on first. The stage comes first, because a stage's questions go to the people who own that stage. The compiler test holds. Nothing that was read before is refused, and a wrong opens entry is read and marked at the entry. The acceptance test holds. A change request that arrives as a document is a material question. Its sender sees it in a group addressed to them. A reviewer's partial answer keeps its open half traced.
 
 ### ADR-121: A field may say generatedDefault, an entity's mapping lists its table's plain indexes, the database reader writes them into an implementation fragment, and a list served two ways is two operations named after one handler
 
 Status: accepted, 2026-10-14.
 
-Context: Point 10 of docs/estate.md, build item 12. Three things a database
-or a router of an estate says, and the specification could not, were
-a could question at every table or route read from the sources. A
-column default the database computes, gen_random_uuid() or
-CURRENT_TIMESTAMP, is no value, so default could not hold it. A plain
-index had no word, and docs/sync-gates.md already put it in the
-implementation file as physical design. And the standard list
-contract of the estate serves each list by GET on its path and by
-POST on that path with a literal segment added, so one handler
-served two routes and the router reader named both by method and
-path with a could question each. The owner decided (decision 6 of
-docs/estate.md) that a reader may write an implementation fragment.
+Context: Point 10 of docs/estate.md, build item 12. A database or a router of
+an estate says three things that the specification could not say. Each
+was a could question at every table or route read from the sources:
+
+- A column default that the database computes, gen_random_uuid() or
+  CURRENT_TIMESTAMP, is no value. So default could not hold it.
+- A plain index had no word. docs/sync-gates.md already put it in
+  the implementation file as physical design.
+- The standard list contract of the estate serves each list by GET
+  on its path. It also serves it by POST on that path with a literal
+  segment added. So one handler served two routes. The router reader
+  named both by method and path, with a could question each.
+
+The owner decided that a reader may write an implementation fragment
+(decision 6 of docs/estate.md).
 
 Decision: A field gains generatedDefault, a SpecArch keyword with a closed set
-every stack shares: identifier, a new random UUID, on a field of
-format uuid, and currentTime, the instant the record is written, on
-a field of format date-time. The schema refuses it beside default and
-on a field of another format, so both builds refuse it alike. The
-type-rendering idiom, version 1.3.0, names each dialect's expression
-in its defaults part, which held an unused now and holds currentTime
-in its place: gen_random_uuid() and CURRENT_TIMESTAMP on PostgreSQL,
-NEWID() and SYSDATETIMEOFFSET() on SQL Server, (UUID()) and
-CURRENT_TIMESTAMP on MariaDB, SYSTIMESTAMP on Oracle, which has no
-identifier. generate sql writes the expression as the column's
-default and refuses a dialect that names none at the field; the
-snapshot keeps it, and a change of it is refused as a change of
-default is. extract database writes generatedDefault where the
-catalogue's default is the expression the idiom names for PostgreSQL
-on a field of the format it fits; any other expression stays a could
-question, which now names the expressions the idiom names.
+that every stack shares:
 
-An entity's mapping in an implementation file lists under indexes
-the plain indexes of its table, each its fields in order and, when
-the database names it otherwise, its name; the derived name is
-ix_<table>_<columns>. The validator refuses, as field in both builds,
-a field the entity lacks and indexes under a mapping that is not an
-entity's. generate sql writes each as CREATE INDEX after its table,
-keeps them in the snapshot only when there are any, and a next
-migration drops an index removed or changed and creates one added,
-both in the expand file. extract database, given
---implementation-out and a new file's name, writes there an
-implementation fragment: a file holding only mappings, every table's
-as its target and its plain btree indexes, each citing the
-catalogue. Without the option, a plain index is a could question
-that names it; an index of an expression, with a condition, an order
-or another method, and a unique index without a constraint, stay
-could questions.
+- identifier, a new random UUID, on a field of format uuid;
+- currentTime, the instant when the record is written, on a field of
+  format date-time.
 
-extract router reads a handler that serves exactly a GET on a path
-and a POST on that path with one literal segment added as one list
-served two ways: the GET is named after the handler, the POST after
-it with Post added, each cites both routes, one must question asks
-what the two do, and no could question asks about their names. The
-http binding of an implementation file may say under listRoutes,
-with postSegment, that every list is served so; generate openapi
-then writes the POST twin of each list operation served by GET,
-named after it with Post added, its list's parameters in a JSON body
-and the same paged answer, and refuses a twin the specification also
-declares. The dxlib dialect, which serves every operation as one
-POST, refuses listRoutes.
+The schema refuses it beside default, and on a field of another
+format. So both builds refuse it alike.
 
-Consequences: The design schema gains generatedDefault, the implementation schema
-indexes on a mapping and listRoutes on a binding; the fragment
+The type-rendering idiom, version 1.3.0, names each dialect's
+expression in its defaults part. That part held an unused now, and
+holds currentTime in its place:
+
+- gen_random_uuid() and CURRENT_TIMESTAMP on PostgreSQL;
+- NEWID() and SYSDATETIMEOFFSET() on SQL Server;
+- (UUID()) and CURRENT_TIMESTAMP on MariaDB;
+- SYSTIMESTAMP on Oracle, which has no identifier.
+
+generate sql writes the expression as the column's default. It refuses
+a dialect that names none, at the field. The snapshot keeps it, and a
+change of it is refused, as a change of default is.
+
+extract database writes generatedDefault where the catalogue's default
+is the expression that the idiom names for PostgreSQL. The field must
+be of the format that it fits. Any other expression stays a could
+question. That question now names the expressions that the idiom
+names.
+
+An entity's mapping in an implementation file lists the plain indexes
+of its table under indexes. Each lists its fields in order, and its
+name when the database names it otherwise. The derived name is
+ix_<table>_<columns>. The validator refuses these, as field in both
+builds: a field that the entity lacks, and indexes under a mapping
+that is not an entity's.
+
+generate sql writes each as CREATE INDEX after its table. It keeps
+them in the snapshot only when there are any. A next migration drops
+an index that was removed or changed, and creates one that was added,
+both in the expand file.
+
+extract database, given --implementation-out and a new file's name,
+writes an implementation fragment there. That is a file that holds
+only mappings: every table's as its target, and its plain btree
+indexes, each with a citation of the catalogue. Without the option, a
+plain index is a could question that names it. These stay could
+questions: an index of an expression, and an index with a condition,
+an order or another method. So does a unique index without a
+constraint.
+
+extract router reads a handler that serves exactly a GET on a path,
+and a POST on that path with one literal segment added. It reads that
+as one list served two ways:
+
+- the GET is named after the handler, and the POST after it with
+  Post added;
+- each cites both routes;
+- one must question asks what the two do;
+- no could question asks about their names.
+
+The http binding of an implementation file may say under listRoutes,
+with postSegment, that every list is served so. generate openapi then
+writes the POST twin of each list operation served by GET, named after
+it with Post added. The twin has its list's parameters in a JSON body,
+and the same paged answer. generate openapi refuses a twin that the
+specification also declares. The dxlib dialect serves every operation
+as one POST, so it refuses listRoutes.
+
+Consequences: The design schema gains generatedDefault. The implementation schema
+gains indexes on a mapping and listRoutes on a binding. The fragment
 schemas and the Swift build's embedded schemas and idioms follow.
-type-rendering moves to 1.3.0, so every generated migration header
-and snapshot names it, and the library lending example's snapshot
-is written again with no new migration. extract database gains
---implementation-out. The go, swift, javascript and dart readers
-still name a handler that serves two routes by method and path with
-a could question; they take the twin when a project that needs it
-comes. The database gate, still to be built, compares a generated
-default and a plain index exactly.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-121.yaml#/decisions/ADR-121/context]
+type-rendering moves to 1.3.0. So every generated migration header and
+snapshot names it. The library lending example's snapshot is written
+again, with no new migration. extract database gains
+--implementation-out.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; sentence 10 has 36 words, more than 25 for a description; sentence 11 has 64 words, more than 25 for a description; sentence 12 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-121.yaml#/decisions/ADR-121/decision]
+The go, swift, javascript and dart readers still name a handler that
+serves two routes by method and path, with a could question. They take
+the twin when a project that needs it comes. The database gate, still
+to be built, compares a generated default and a plain index exactly.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 8 has 32 words, more than 25 for a description; sentence 10 has 52 words, more than 25 for a description; sentence 13 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-121.yaml#/decisions/ADR-121/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-121.yaml#/decisions/ADR-121/consequences]
-
-**Insight:** A generated default is the database's and the stacks share the two that matter, so a closed set names them once and the idiom, which already holds each dialect's literals, says how each writes them; an open expression would be stack-specific text in the design, and the list stays closed as estate.md asks. Oracle's SYS_GUID gives 16 raw bytes that are no version 4 UUID and do not fit the VARCHAR2(36 CHAR) a uuid is on Oracle, so the idiom leaves it out and the generator says so at the field, which is the compiler test: read, never dropped, marked where it is. now was in the defaults part and read by nothing; one word for one meaning keeps currentTime only. Changing a part moves the idiom's version, so every snapshot and every migration header written from now names 1.3.0. An index is physical design, as docs/sync-gates.md says and SQL's own standard agrees by leaving indexes out of ISO SQL, so it goes in the implementation file and not the design; its fields are the design's names, so a rename is caught by the validator. Its name is kept only when it differs from the derived one, so the database gate can compare names exactly. Creating and dropping an index loses no data, so neither needs destructive: true. The fragment holds only mappings because a catalogue does not say the stack's language, which a whole implementation file requires, and writing a guess would invent what the source does not say. It is written to a new file only, so a fragment edited by hand is never written over. The twin keeps HTTP's own model, two operations, and only takes the noise away; the names follow the single-route rule for the GET, so a design that names its list after its handler meets the reader's tree, and the POST's name is what generate openapi derives, so the two meet in merge. The convention is HTTP's, so it is the implementation file's binding, not the design's. The compiler test holds: nothing read before is refused, and what the meta-model still cannot hold is a could question at its entry. The acceptance test holds: an index or a generated key asked for at a review is one line in the implementation file or one keyword on a field, and the questions an owner reads from an estate are fewer and each one real.
+**Insight:** A generated default is the database's, and the stacks share the two that matter. So a closed set names them once. The idiom already holds each dialect's literals, so it says how each writes them. An open expression would be stack-specific text in the design. The list stays closed, as estate.md asks. Oracle's SYS_GUID gives 16 raw bytes that are no version 4 UUID. They do not fit the VARCHAR2(36 CHAR) that a uuid is on Oracle. So the idiom leaves it out, and the generator says so at the field. That is the compiler test: read, never dropped, and marked where it is. now was in the defaults part, and nothing read it. One word for one meaning keeps currentTime only. A change of a part moves the idiom's version. So every snapshot and every migration header written from now names 1.3.0. An index is physical design, as docs/sync-gates.md says. SQL's own standard agrees: ISO SQL leaves indexes out. So it goes in the implementation file, and not in the design. Its fields are the design's names, so the validator catches a rename. Its name is kept only when it differs from the derived one. So the database gate can compare names exactly. A created or dropped index loses no data, so neither needs destructive: true. The fragment holds only mappings. A catalogue does not say the stack's language, which a whole implementation file requires. A guess there would invent what the source does not say. It is written to a new file only. So a fragment edited by hand is never written over. The twin keeps HTTP's own model, two operations, and only takes the noise away. The names follow the single-route rule for the GET. So a design that names its list after its handler meets the reader's tree. The POST's name is what generate openapi derives, so the two meet in merge. The convention is HTTP's, so it is the implementation file's binding, not the design's. The compiler test holds. Nothing that was read before is refused. What the meta-model still cannot hold is a could question at its entry. The acceptance test holds. An index or a generated key asked for at a review is one line in the implementation file, or one keyword on a field. The questions that an owner reads from an estate are fewer, and each one is real.
 
 ### ADR-122: Every tree a command writes passes validate; merge keeps a type where the trees give a field different types and blocks the permissions a role's disputed grants leave ungranted, and derive names a draft from its subject made a valid name
 

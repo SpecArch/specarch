@@ -4,50 +4,51 @@ decisions:
     title: The name of a page's schema file is the ui binding's schemaFile in the implementation file, page.schema.ts when left out, read by extract pages and written by the TypeScript UI generator
     status: accepted
     date: "2026-10-14"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-115.yaml#/decisions/ADR-115/context]
     context: |
-      Point 7 of docs/estate.md, first half of build item 8: an admin
-      application keeps the schema its component library renders a page
-      from in _schema.ts beside page.tsx, a private file by the App
-      Router's rule, where extract pages reads page.schema.ts (ADR-057)
-      and specarch-gen-ui-typescript writes it (ADR-067). The name is the
-      project's convention, so a project with another one got pages with
-      no content from the reader and schemas it does not use from the
+      Point 7 of docs/estate.md, first half of build item 8. An admin
+      application keeps the schema that its component library renders a page
+      from in _schema.ts beside page.tsx. That is a private file by the App
+      Router's rule. extract pages reads page.schema.ts (ADR-057), and
+      specarch-gen-ui-typescript writes it (ADR-067). The name is the
+      project's convention. So a project with another one got pages with no
+      content from the reader, and schemas that it does not use from the
       generator.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 42 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-115.yaml#/decisions/ADR-115/decision]
     decision: |
-      The ui binding of an implementation file takes schemaFile, the name
-      of the file beside a page's file that holds its schema. The
-      implementation schema holds it to a TypeScript or JavaScript file
-      name with no folder, and not one the App Router serves itself
-      (page, route, layout, loading, error, not-found, template or
-      default), so both validator builds report another value at its
-      entry. extract pages takes --implementation with or without
-      --facts, prints a line naming the schema file the binding gives,
-      and reads each page's schema from the file of that name; a name the
-      reader cannot take prints a line, is asked for in a must question
-      blocking the pages, and page.schema.ts is read meanwhile.
-      specarch-gen-ui-typescript writes each page's schema under that
-      name and imports it from there in the page and its derived tests.
-      Left out, the name is page.schema.ts, as before.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-115.yaml#/decisions/ADR-115/why]
+      The ui binding of an implementation file takes schemaFile. That is the
+      name of the file beside a page's file that holds its schema. The
+      implementation schema holds it to a TypeScript or JavaScript file name
+      with no folder. It must not be a name that the App Router serves
+      itself: page, route, layout, loading, error, not-found, template or
+      default. So both validator builds report another value at its entry.
+
+      extract pages takes --implementation, with or without --facts. It
+      prints a line that names the schema file that the binding gives. It
+      reads each page's schema from the file of that name. A name that the
+      reader cannot take prints a line. A must question that blocks the
+      pages asks for it, and page.schema.ts is read meanwhile.
+
+      specarch-gen-ui-typescript writes each page's schema under that name.
+      It imports it from there in the page and its derived tests. When the
+      key is left out, the name is page.schema.ts, as before.
     why: |
-      One key in the implementation file, because the name is a fact of
-      the stack and not of the design, and one key read by both the
-      reader and the generator, so a project that has the one convention
-      gets both halves from it and the two cannot disagree. The ui
-      binding, beside components, because both say how the project's
-      component library is used. The router's own file names are refused
-      because a schema file of that name would be served as a page, a
-      route or a layout, and the reader would read the same file twice.
-      A name the reader cannot take is asked for, not refused, by the
-      compiler test: the router's folder is still read, every page is
-      written, and the question stands at the pages until the name is
-      corrected.
+      One key in the implementation file, because the name is a fact of the
+      stack and not of the design. One key that both the reader and the
+      generator read. So a project that has the one convention gets both
+      halves from it, and the two cannot disagree. The ui binding, beside
+      components, because both say how the project's component library is
+      used.
+
+      The router's own file names are refused. The router would serve a
+      schema file of that name as a page, a route or a layout. The reader
+      would read the same file twice. A name that the reader cannot take is
+      asked for, not refused, by the compiler test. The router's folder is
+      still read, and every page is written. The question stands at the
+      pages until the name is corrected.
+
       Acceptance test: the first techspec made from such an application
-      shows each page's content, read from the file the team keeps it
-      in, and the generator's output lands in the files the team
-      already reviews.
+      shows each page's content, read from the file that the team keeps it
+      in. The generator's output lands in the files that the team already
+      reviews.
     consequences: |
       An implementation file without schemaFile reads and generates as
       before, byte for byte. The Pages Router and Nuxt readers keep no

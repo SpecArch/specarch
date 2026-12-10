@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 525 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 501 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -13746,444 +13746,490 @@ to be built, compares a generated default and a plain index exactly.
 
 Status: accepted, 2026-10-14.
 
-Context: ADR-045 leaves out a key the trees give different values and asks
-a must question that blocks the key. The validator covers a
-required key missing at a pointer a must question blocks, so a
-merged tree with such a key left out passes validate, except in
-two cases. A field with neither `$ref` nor `type` fails the design
-schema's one-of between the two forms of a field, and the error
-names `$ref`, which the question on `type` does not block; so two
-databases that give one column as `boolean` and as
-`[boolean, "null"]`, one a replica of the other, merged into a
-field with a default and no type, and validate, gaps and document
-refused the merged tree. A role's grants left out as a disputed
-list can leave a permission no role grants, which the validator
-reports at the permission, where no question blocks it. derive
-named a requirement's acceptance drafts from the requirement's ID
-as written, lower-cased, and an ID may hold a dot or an
-underscore, so a requirement `AB-1.2` gave the folder
-`tests/ab-1.2-acceptance-1`, which validate refuses as a test name
-that is not kebab-case.
+Context: ADR-045 leaves out a key that the trees give different values, and
+asks a must question that blocks the key. The validator covers a
+required key missing at a pointer that a must question blocks. So a
+merged tree with such a key left out passes validate, except in two
+cases.
 
-Decision: A field's `type` the trees give differently is kept with one value
-rather than left out, under the same must question. Where the
-types differ only in whether null is allowed, the union is kept,
-the types every tree lists and `"null"`. Otherwise the first
-tree's type is kept, and each key of another tree that goes with
-its type (a format, a width or a bound, a pattern, the values, a
-default or an example, the items, the properties) that the first
-tree does not give is left out with that type, and a tree that
-gives the kept type keeps its keys. The question's why says what the sources say,
-what the merge keeps and why, and names each key left out with a
-type; the merge's output names the type kept at the question.
-The must question on a role's `permissions` left out blocks, as
-well as the list, each permission the lists name that no merged
-role grants, itself or through a permission it implies, among the
-permissions the merged specification declares, and its why says
-so.
-Every tree merge writes passes validate with no error: where
-leaving a key out would leave an entry the schema cannot read, one
-valid form is kept and the question says which; where a key left
-out leaves an error elsewhere, the question blocks that place too.
-derive makes each subject's name a valid test name before it names
-a draft from it: small letters and digits, every run of other
-characters one hyphen, none at either end, and the subject key in
-front of a name that starts with no letter; the draft keeps the
-subject's own name in its keys and `verifies`. Where two subjects
-of one key have different names that give the same valid name,
-each after the first in document order takes a suffix, `-2`, `-3`,
-and derive asks about it on standard error and in the draft's
+The first case is a field with neither `$ref` nor `type`. It fails the
+design schema's one-of between the two forms of a field. The error
+names `$ref`, which the question on `type` does not block. Take two
+databases that give one column as `boolean` and as `[boolean,
+"null"]`, one a replica of the other. They merged into a field with a
+default and no type. validate, gaps and document refused the merged
+tree.
+
+The second case is a role's grants, left out as a disputed list. That
+can leave a permission that no role grants. The validator reports it
+at the permission, where no question blocks it.
+
+derive named a requirement's acceptance drafts from the requirement's
+ID as written, in lower case. An ID may hold a dot or an underscore.
+So a requirement `AB-1.2` gave the folder `tests/ab-1.2-acceptance-1`.
+validate refuses that as a test name that is not kebab-case.
+
+Decision: A field's `type` that the trees give differently is kept with one
+value, and not left out, under the same must question:
+
+- Where the types differ only in whether null is allowed, the union
+  is kept: the types that every tree lists, and `"null"`.
+- Otherwise the first tree's type is kept. Take each key of another
+  tree that goes with its type and that the first tree does not give.
+  It is left out with that type. Such keys are a format, a width or a
+  bound, a pattern, the values, a default or an example, the items,
+  and the properties. A tree that gives the kept type keeps its keys.
+
+The question's why says what the sources say, what the merge keeps,
+and why. It names each key left out with a type. The merge's output
+names the type kept at the question.
+
+Take the must question on a role's `permissions` left out. It blocks
+the list. It also blocks each permission that the lists name and that
+no merged role grants, among the permissions that the merged
+specification declares. A grant through a permission that it implies
+counts. The question's why says so.
+
+Every tree that merge writes passes validate with no error. Where a
+key left out would leave an entry that the schema cannot read, one
+valid form is kept, and the question says which. Where a key left out
+leaves an error elsewhere, the question blocks that place too.
+
+derive makes each subject's name a valid test name before it names a
+draft from it:
+
+- small letters and digits;
+- every run of other characters is one hyphen, with none at either
+  end;
+- the subject key goes in front of a name that starts with no
+  letter.
+
+The draft keeps the subject's own name in its keys and `verifies`. Two
+subjects of one key can have different names that give the same valid
+name. Then each after the first in document order takes a suffix,
+`-2`, `-3`. derive asks about it on standard error and in the draft's
 `why`. The validator suggests the same names, in both builds.
-One rule holds for every command that writes a tree, the readers
-of extract, merge, derive, and approve: what it writes passes
-validate with no error, the problems it found asked as questions
-at the nearest element rather than written as an entry validate
+
+One rule holds for every command that writes a tree: the readers of
+extract, merge, derive, and approve. What it writes passes validate
+with no error. The problems that it found are asked as questions at
+the nearest element. They are not written as an entry that validate
 refuses. The conformance suite validates the tree of every case of
 those commands that exits 0.
 
 Consequences: A merged specification whose trees disagree on a field's type
-validates on its own, and gaps and the documents read it with the
-type kept until the question is answered. Where the first tree's
-type is kept, a format or width only another tree gave is in the
-question and not in the tree. Where the types differ only in
-null, the tree says the column may be null until the owner says
-which service is wrong. A permission a disputed grants list leaves
-ungranted is blocked by the question on the list, and the
-validator reports it once the list is answered and it is still
-granted by nobody. A requirement whose ID holds a dot gets drafts
-validate accepts, under a name that is not its ID. A case of
-extract, merge, derive or approve whose tree does not validate
-fails the suite.
+validates on its own. gaps and the documents read it with the type
+kept until the question is answered. Where the first tree's type is
+kept, a format or width that only another tree gave is in the
+question, and not in the tree. Where the types differ only in null,
+the tree says that the column may be null until the owner says which
+service is wrong.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 69 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/context]
+The question on the list blocks a permission that a disputed grants
+list leaves ungranted. The validator reports it once the list is
+answered, if nobody grants it still. A requirement whose ID holds a
+dot gets drafts that validate accepts, under a name that is not its
+ID. A case of extract, merge, derive or approve whose tree does not
+validate fails the suite.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 62 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 44 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 7 has 57 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 10 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 74 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 4 is in the passive voice ("is covered by"); put who acts first; sentence 5 has 69 words, more than 25 for a description; sentence 7 has 67 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 8 is in the passive voice ("were found by"); put who acts first; sentence 9 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 4 is in the passive voice ("is blocked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/consequences]
-
-**Insight:** A type kept rather than left out, because a field without one is not a field to the schema, the generators or a reader of the techspec, and SpecArch reads an incomplete definition rather than refusing it (docs/principles.md): the problem is marked at the entry, by the must question that blocks the type, and nothing is dropped. The union where only null differs, because a nullable column and a non-null one agree on the type and differ on one more value, and the union allows what either allows, so no tree is contradicted while the question is open. The first tree's type otherwise, because the order of the trees is the one input the reviewer chooses and can repeat (ADR-045), and the question says in words that it is not a choice between the sources; the keys that go with the other type leave with it, because a format of one type is refused on another, and leaving them out unsaid would hide what that tree says, so the question names them. A field's type alone and not every required key, because every other key left out is covered by the question that blocks it, and keeping a value the design does not need would choose between the sources where the merge has no reason to. The ungranted permissions blocked by the question on the grants, because the grant is what is missing and it is written in the role, not under the permission; the validator holds that a question on the permission itself is the one place that can say the grant is not known (BUG-011), and the merge is where the grant was left out, so it is the merge that says so. A union of the grants would widen a role while the question is open, which ADR-045 refuses for anything that concerns security. A name made valid rather than copied, because a folder name validate refuses makes the whole tree one validate refuses, and the ID is still cited in the draft's keys, so nothing of it is lost; a suffix and a question rather than an error where two names meet, because the subjects differ and both drafts can be written, and the reviewer decides whether the name suits. Every output of a tree-writing command validated in the suite, because the three cases were found by users, each after a release, each a different command writing a tree validate refused, and one check over every case catches the next before it ships. Acceptance test: two database trees that differ on a column's nullability merge into a tree validate accepts with no error, the column read with the union type and one must question on it; an owner reading the techspec sees the column with both citations and the question, and the change asked for is one line in the migration of the service that is wrong.
+**Insight:** A type is kept, and not left out. A field without one is not a field to the schema, the generators or a reader of the techspec. SpecArch reads an incomplete definition, and does not refuse it (docs/principles.md). The problem is marked at the entry, by the must question that blocks the type, and nothing is dropped. The union where only null differs. A nullable column and a non-null one agree on the type, and differ on one more value. The union allows what either allows. So no tree is contradicted while the question is open. The first tree's type otherwise. The order of the trees is the one input that the reviewer chooses and can repeat (ADR-045). The question says in words that it is not a choice between the sources. The keys that go with the other type leave with it, because a format of one type is refused on another. If they left unsaid, that tree's words would be hidden. So the question names them. A field's type alone, and not every required key. The question that blocks it covers every other key left out. A value kept that the design does not need would choose between the sources, where the merge has no reason to. The question on the grants blocks the ungranted permissions. The grant is what is missing, and it is written in the role, not under the permission. The validator holds that a question on the permission itself is the one place that can say that the grant is not known (BUG-011). The merge is where the grant was left out, so the merge says so. A union of the grants would widen a role while the question is open. ADR-045 refuses that for anything that concerns security. A name is made valid, and not copied. A folder name that validate refuses makes the whole tree one that validate refuses. The ID is still cited in the draft's keys, so nothing of it is lost. A suffix and a question, and not an error, where two names meet. The subjects differ, and both drafts can be written. The reviewer decides whether the name suits. Every output of a tree-writing command is validated in the suite. Users found the three cases, each after a release. Each was a different command that wrote a tree that validate refused. One check over every case catches the next before it ships. Acceptance test: two database trees that differ on a column's nullability merge into a tree that validate accepts with no error. The column is read with the union type and one must question on it. An owner who reads the techspec sees the column with both citations and the question. The change asked for is one line in the migration of the service that is wrong.
 
 ### ADR-123: specarch-gen-sqlc writes the sqlc queries the design derives, in PostgreSQL, one file per table, against the tables specarch-gen-sql writes, and leaves every other query to be written by hand beside them
 
 Status: accepted, 2026-10-14.
 
 Context: Point 11 of docs/estate.md, build item 13. A service on sqlc writes
-its queries by hand in SQL files, and sqlc derives typed Go from
-them; the query is the reviewed input, which is rule 5 of
-docs/generators.md. Most of those queries are the same few shapes of
-every entity: insert a record, read, replace or amend one by its
-key, and a page of a list with its filters, search and sort. The
-design already says each of them by keyword (a request body that
-names an entity, a path parameter that is the key, listOf with its
-whitelists), so they can be written from it, and every other query
-stays the project's own. The plan was to check the generator
-against a real project's first hand-written query file; none exists
-yet, and the owner chose to build it now against a file written by
-hand for the lending desk, with the check against a real project's
-file still owed (docs/generators.md, Adding a target).
+its queries by hand in SQL files, and sqlc derives typed Go from them.
+The query is the reviewed input, which is rule 5 of
+docs/generators.md.
+
+Most of those queries are the same few shapes for every entity. They
+insert a record, or read, replace or amend one by its key. Or they
+give a page of a list with its filters, search and sort. The design
+already says each of them by keyword. The keywords are a request body
+that names an entity, a path parameter that is the key, and listOf
+with its whitelists. So they can be written from it, and every other
+query stays the project's own.
+
+The plan was to check the generator against a real project's first
+hand-written query file. None exists yet. The owner chose to build it
+now against a file written by hand for the lending desk. The check
+against a real project's file is still owed (docs/generators.md,
+Adding a target).
 
 Decision: The target is sqlc, the plug-in specarch-gen-sqlc. It writes
-PostgreSQL only: another dialect is an error at the target, naming
-the engine sqlc would read it with. It reads the tables and columns
-through specarch-gen-sql's own model (gensql.Schema), so a query
-never names a column the migrations do not create, and writes one
-file per table, named after the table, holding that table's
-queries in the order of the paths, each named after its operation
-in PascalCase, as sqlc names the Go method. It derives a query by
-keyword only:
-- a POST whose request body is an entity, on a path with no
-  parameter: an insert of every column but the ones the database
-  draws (generatedDefault) and the soft-delete flag, the audit
-  columns among them, answering the record (:one, RETURNING);
-- a GET that answers an entity, a PUT or a PATCH whose request body
-  is one, on a path with one parameter, of an entity whose key is
-  one field: a read or a change by the key, a softly deleted
-  record left out. A change sets every column a caller may set,
-  not the key, a readOnly field, a generated one or the creation's
-  audit columns, and sets the change's audit columns; a PATCH keeps
-  a column the request leaves out (coalesce of a nullable argument);
-- an operation with listOf on an entity, on a path with no
-  parameter: the page (:many) and its total (<Operation>Total,
-  :one), under the same conditions. Each query parameter that names
-  a field of the entity, by its name or its wire name, and each
-  filterable field is an equality filter, optional unless the
-  parameter is required; the searchable fields are matched
-  case-insensitively by position() of the lowered text; the
-  sortable fields are a pair of CASE terms each, ascending under the
-  field's wire name and descending under it after a minus sign,
-  then the key, so a page is stable; the page is LIMIT and OFFSET
-  from the arguments page_size and page_offset.
-A list of a view, a list under a path parameter, a list with a query
-parameter that names no field held in one column, a list whose
-filter, search or sort field is held in more than one column, and a
-read or change of an entity whose key is not one field are warnings
-at the operation, and their queries are left to be written by hand.
-An entity another stakeholder owns gets no query. A DELETE and every
-other operation derive nothing and are not reported: they are the
-queries sqlc's rule leaves to the project. A file in the output
-folder that the plug-in did not write is refused without --check
-and compared with it, after the generators' rule for files built by
-hand. tools/sqlc/compile-queries.sh runs sqlc vet, version 1.31.1 at
-a pinned digest, on a folder of queries against a folder of
-migrations in a disposable container.
+PostgreSQL only. Another dialect is an error at the target, which
+names the engine that sqlc would read it with. It reads the tables and
+columns through specarch-gen-sql's own model (gensql.Schema). So a
+query never names a column that the migrations do not create.
 
-Consequences: The implementation file's dialect setting describes the sqlc target;
-the schemas and the Swift build's embedded schemas follow. The
-library lending example names the sqlc target and checks in its
-queries; CI compares them and compiles them under sqlc. The lending
-desk's queries, written by hand under sources/code/queries with a
-sqlc.yaml, are compared with generate --check, which differs only
-where the members table has no phone number column while Q-6 is
-open, and compile against the desk's migrations; the desk's route
-and permission dumps and its code edition move to the commit that
-added them. The byte comparison of a file written by hand is
-exact, so a real project's file that lists the columns in another
-order differs at that line; the real project's first file decides
-whether --check needs a comparison that reads the queries, and the
-check against it is still owed. MariaDB, a DELETE, a list under a
-path parameter and a read by a key of several fields are not
-written yet.
+It writes one file per table, named after the table, that holds that
+table's queries in the order of the paths. Each query is named after
+its operation in PascalCase, as sqlc names the Go method. It derives a
+query by keyword only:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 5 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-123.yaml#/decisions/ADR-123/context]
+- A POST whose request body is an entity, on a path with no
+  parameter. That gives an insert of every column but the ones that
+  the database draws (generatedDefault) and the soft-delete flag. The
+  audit columns are among them. It answers the record (:one,
+  RETURNING).
+- A GET that answers an entity, or a PUT or a PATCH whose request
+  body is one. It is on a path with one parameter, of an entity whose
+  key is one field. That gives a read or a change by the key, with a
+  softly deleted record left out.
+- An operation with listOf on an entity, on a path with no
+  parameter. That gives the page (:many) and its total
+  (<Operation>Total, :one), under the same conditions.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 56 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 6 has 44 words, more than 25 for a description; sentence 7 has 43 words, more than 25 for a description; sentence 9 has 87 words, more than 25 for a description; sentence 10 has 69 words, more than 25 for a description; sentence 10 is in the passive voice ("be written by"); put who acts first; sentence 13 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-123.yaml#/decisions/ADR-123/decision]
+A change sets every column that a caller may set. It does not set the
+key, a readOnly field, a generated one, or the creation's audit
+columns. It sets the change's audit columns. A PATCH keeps a column
+that the request leaves out (coalesce of a nullable argument).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 4 has 75 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 5 is in the passive voice ("is matched by"); put who acts first; sentence 8 has 28 words, more than 25 for a description; sentence 9 has 41 words, more than 25 for a description; sentence 9 is in the passive voice ("be written by"); put who acts first; sentence 10 has 36 words, more than 25 for a description; sentence 11 has 26 words, more than 25 for a description; sentence 11 is in the passive voice ("be written by"); put who acts first; sentence 12 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-123.yaml#/decisions/ADR-123/why]
+In a list, each query parameter that names a field of the entity, by
+its name or its wire name, is an equality filter. So is each
+filterable field. It is optional unless the parameter is required. The
+searchable fields are matched case-insensitively by position() of the
+lowered text.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 56 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-123.yaml#/decisions/ADR-123/consequences]
+The sortable fields are a pair of CASE terms each. The ascending one
+is under the field's wire name. The descending one is under it after a
+minus sign. The key comes after them, so a page is stable. The page is
+LIMIT and OFFSET from the arguments page_size and page_offset.
 
-**Insight:** Keywords only, because the rules for a specification say one way to say one thing: a request body that names an entity says the record is written whole, a key of one field in the path says which record, and listOf says the whitelists. A GET answering an array with no listOf, or a POST whose body is a shape of its own, says no more than that the operation exists; guessing its query from the route would put a meaning in the specification nobody wrote, so those stay the project's, as sqlc's rule has it. The model of gensql, because two derivations of a table's columns would drift, and the queries must compile against what the migrations create. sqlc's own conventions decide the rest: the query names are the Go methods, a nullable argument (sqlc.narg) with a cast is how sqlc types an optional filter, and sqlc builds no SQL at run time, so an optional filter is "the argument is null or the column equals it" and a sort is a CASE term per direction, each of one column's type, since a single CASE over columns of different types does not type-check. Text is matched by position() rather than LIKE, so a percent sign or an underscore in what a user types is matched as itself, as the paginated-list idiom's free-text search means. The key after the sorts makes the order total, without which PostgreSQL may give one record on two pages. LIMIT and OFFSET follow the idiom's page from 1 and page size; the caller passes the offset, so the arithmetic is in one place. PostgreSQL only, because sqlc's engines are PostgreSQL, MySQL and SQLite; MariaDB would be the second, when a project needs it, and SQL Server and Oracle have no engine. A warning rather than an error for a list left to be written by hand, because listOf is expressible, the query is the project's to write, and the rest of the output is ready; the warning keeps it from being silent. sqlc vet rather than compile, because sqlc compile and generate with no gen block exit 0 with a column that does not exist; vet with no rules of its own type-checks every query as generate does. The compiler test holds: nothing is refused that was read before, and every query left to be written by hand is a warning at its operation. The acceptance test holds: a change request that changes a field changes the queries the next run writes, and generate --check against the queries written by hand names the first line that differs.
+These are warnings at the operation, and their queries are left to the
+project to write:
+
+- a list of a view;
+- a list under a path parameter;
+- a list with a query parameter that names no field held in one
+  column;
+- a list whose filter, search or sort field is held in more than one
+  column;
+- a read or change of an entity whose key is not one field.
+
+An entity that another stakeholder owns gets no query. A DELETE and
+every other operation derive nothing, and are not reported. They are
+the queries that sqlc's rule leaves to the project.
+
+A file in the output folder that the plug-in did not write is refused
+without --check. With --check, it is compared, after the generators'
+rule for files built by hand. tools/sqlc/compile-queries.sh runs sqlc
+vet, version 1.31.1 at a pinned digest, in a disposable container. It
+runs on a folder of queries against a folder of migrations.
+
+Consequences: The implementation file's dialect setting describes the sqlc target.
+The schemas and the Swift build's embedded schemas follow. The library
+lending example names the sqlc target and checks in its queries. CI
+compares them and compiles them under sqlc.
+
+The lending desk's queries are hand-written under
+sources/code/queries, with a sqlc.yaml. generate --check compares
+them. They differ only where the members table has no phone number
+column while Q-6 is open. They compile against the desk's migrations.
+The desk's route and permission dumps and its code edition move to the
+commit that added them.
+
+The byte comparison of a file written by hand is exact. So a real
+project's file that lists the columns in another order differs at that
+line. The real project's first file decides whether --check needs a
+comparison that reads the queries. The check against it is still owed.
+MariaDB, a DELETE, a list under a path parameter, and a read by a key
+of several fields are not written yet.
+
+**Insight:** Keywords only, because the rules for a specification say one way to say one thing. A request body that names an entity says that the record is written whole. A key of one field in the path says which record. listOf says the whitelists. Take a GET that answers an array with no listOf, or a POST whose body is a shape of its own. It says only that the operation exists. A query guessed from the route would put a meaning in the specification that nobody wrote. So those stay the project's, as sqlc's rule has it. The model of gensql, because two derivations of a table's columns would drift. The queries must compile against what the migrations create. sqlc's own conventions decide the rest. The query names are the Go methods. A nullable argument (sqlc.narg) with a cast is how sqlc types an optional filter. sqlc builds no SQL at run time. So an optional filter is "the argument is null or the column equals it". A sort is a CASE term per direction, each of one column's type. A single CASE over columns of different types does not type-check. The query matches text with position(), and not with LIKE. So a percent sign or an underscore in what a user types is matched as itself, as the paginated-list idiom's free-text search means. The key after the sorts makes the order total. Without it, PostgreSQL may give one record on two pages. LIMIT and OFFSET follow the idiom's page from 1 and page size. The caller passes the offset, so the arithmetic is in one place. PostgreSQL only, because sqlc's engines are PostgreSQL, MySQL and SQLite. MariaDB would be the second, when a project needs it. SQL Server and Oracle have no engine. A warning, and not an error, for a list whose query the project writes. listOf is expressible, the query is the project's to write, and the rest of the output is ready. The warning keeps it from being silent. sqlc vet, and not compile. sqlc compile and generate with no gen block exit 0 with a column that does not exist. vet with no rules of its own type-checks every query, as generate does. The compiler test holds. Nothing that was read before is refused. Every query left to the project is a warning at its operation. The acceptance test holds. A change request that changes a field changes the queries that the next run writes. generate --check against the queries written by hand names the first line that differs.
 
 ### ADR-124: specarch check compares a specification with the dumps of its code by the merge's matching, the database through the tables generate sql writes, fails on a difference an allowlist does not name, and lets the allowlist only shrink
 
 Status: accepted, 2026-10-14.
 
-Context: Point 12 of docs/estate.md, build item 14. docs/sync-gates.md
-designs three comparisons a CI job runs on every change: the spec
-against the route table, against the database, and the generated
-output against the generator. The third is generate --check. The
-readers already read the route table, the permission table and the
-catalogue, and merge already matches the elements of two trees,
-but nothing exits 1 on a difference, and a service that predates
-its specification cannot pass on the first day, so the gate needs
-an allowlist of the known differences that may only shrink.
+Context: Point 12 of docs/estate.md, build item 14. docs/sync-gates.md designs
+three comparisons that a CI job runs on every change:
+
+- the specification against the route table;
+- the specification against the database;
+- the generated output against the generator.
+
+The third is generate --check. The readers already read the route
+table, the permission table and the catalogue. merge already matches
+the elements of two trees. But nothing exits 1 on a difference. A
+service that predates its specification cannot pass on the first day.
+So the gate needs an allowlist of the known differences that may only
+shrink.
 
 Decision: A verb, specarch check <specification> <dump>..., with --allowlist
-<file> and --since <revision>. The specification must pass
-validate. Each dump is told by the key that names its format
-(routeTable, permissionTable, catalogue) and read with the reader
-of specarch extract, after the same checks of the commit it names.
-It is compared by the merge's matching:
-- a route table, an operation by its method and path, and the
-  permission each checks; the list twins bindings.http.listRoutes
-  names are the specification's routes too, and an operation another
-  stakeholder owns is not compared;
-- a permission table, a grant by its role and permission, each
-  side widened through the specification's implies, the names read
-  as the permissions reader reads them; the gates are not compared;
-- a catalogue dump, a table by its name and a column by its table
-  and name, where the specification's side is the tables generate
-  sql writes for PostgreSQL through the implementation file
-  (gensql.Schema), not the database reader's entities.
-Exact, and an error: an operation, route, grant, table or column
-only one side has; a permission that differs; a column's type as
-PostgreSQL's format_type spells it, its nullability and whether a
-generated default draws it; the primary key; a foreign key, a
-unique constraint by its columns, a check constraint by its name;
-a plain index the mapping lists. A report, a warning: the text of
-a check both name, and an index the mapping does not list.
+<file> and --since <revision>. The specification must pass validate.
+The key that names its format (routeTable, permissionTable, catalogue)
+tells each dump. The reader of specarch extract reads it, after the
+same checks of the commit that it names.
+
+The merge's matching compares it:
+
+- A route table: an operation by its method and path, and the
+  permission that each checks. The list twins that
+  bindings.http.listRoutes names are the specification's routes too.
+  An operation that another stakeholder owns is not compared.
+- A permission table: a grant by its role and permission. Each side
+  is widened through the specification's implies. The names are read
+  as the permissions reader reads them. The gates are not compared.
+- A catalogue dump: a table by its name, and a column by its table
+  and name. The specification's side is the tables that generate sql
+  writes for PostgreSQL through the implementation file
+  (gensql.Schema). It is not the database reader's entities.
+
+These are exact, and an error:
+
+- an operation, route, grant, table or column that only one side
+  has;
+- a permission that differs;
+- a column's type as PostgreSQL's format_type spells it, its
+  nullability, and whether a generated default draws it;
+- the primary key;
+- a foreign key, a unique constraint by its columns, and a check
+  constraint by its name;
+- a plain index that the mapping lists.
+
+These are a report, a warning: the text of a check that both name, and
+an index that the mapping does not list.
+
 Every problem is printed in validate's form at its entry, the
-specification's or the dump's line, and its id is the rule and the
-subject by the matching (POST /loans, members.phone_number,
-desk-staff loans.read). The allowlist holds ids, one per line, and
-# comments; an allowed difference is counted, not printed. A line
-that names no failing difference of a format the run compares, or
-repeats one, or names no rule, is allowlist_stale, and a line about
-a format the run does not compare is skipped; with --since, a line the allowlist at that
-revision did not hold is allowlist_added, and an allowlist the
-revision does not hold is the gate turned on. Status 1 on any
-error, 2 on what could not be read, 0 otherwise.
+specification's line or the dump's line. Its id is the rule and the
+subject by the matching (POST /loans, members.phone_number, desk-staff
+loans.read).
+
+The allowlist holds ids, one per line, and # comments. An allowed
+difference is counted, not printed. A line is allowlist_stale when it
+names no failing difference of a format that the run compares, repeats
+one, or names no rule. A line about a format that the run does not
+compare is skipped.
+
+With --since, a line that the allowlist at that revision did not hold
+is allowlist_added. An allowlist that the revision does not hold is
+the gate turned on. The status is 1 on any error, 2 on what could not
+be read, and 0 otherwise.
 
 Consequences: docs/sync-gates.md names the verb for gates 1 and 2 and for the
-grants. The lending desk's CI runs specarch check on its route
-table, permission table and catalogue with an allowlist of what it
-knows, fifteen lines, each with why it stays open: the renewal Q-4
-leaves unbuilt, the phone number of Q-6, the open member route of
-Q-7, the loan period's check of Q-1, the books table of Q-8, the
-write-off routes and the supervisor's grants the specification does
-not hold yet, the roles tables, the CHAR card numbers and the
-address check's two names. MySQL, SQL Server and Oracle catalogues,
-a view, an enum type, a unique constraint with a condition and a
-column default other than a generated one are not compared yet.
+grants. The lending desk's CI runs specarch check on its route table,
+permission table and catalogue. It has an allowlist of what it knows:
+fifteen lines, each with why it stays open. They cover these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 4 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-124.yaml#/decisions/ADR-124/context]
+- the renewal that Q-4 leaves unbuilt;
+- the phone number of Q-6;
+- the open member route of Q-7;
+- the loan period's check of Q-1;
+- the books table of Q-8;
+- the write-off routes, and the supervisor's grants that the
+  specification does not hold yet;
+- the roles tables;
+- the CHAR card numbers;
+- the address check's two names.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 3 is in the passive voice ("is told by"); put who acts first; sentence 4 is in the passive voice ("is compared by"); put who acts first; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 60 words, more than 25 for a description; sentence 10 has 33 words, more than 25 for a description; sentence 14 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-124.yaml#/decisions/ADR-124/decision]
+Some things are not compared yet. They are MySQL, SQL Server and
+Oracle catalogues, a view and an enum type. They are also a unique
+constraint with a condition, and a column default other than a
+generated one.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 6 is in the passive voice ("is matched by"); put who acts first; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 9 is in the passive voice ("is widened by"); put who acts first; sentence 11 has 27 words, more than 25 for a description; sentence 12 has 35 words, more than 25 for a description; sentence 13 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-124.yaml#/decisions/ADR-124/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 83 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-124.yaml#/decisions/ADR-124/consequences]
-
-**Insight:** The database is compared against gensql.Schema, because the database reader names an entity after its table (Members) and a field after its column, where the specification has Member and a value object held in three columns, and because it reads a CHAR column as a string of that width, which hides the very difference the gate is for. docs/sync-gates.md asks for names derived by the rules the migration emitter uses, so the two sides meet without a mapping table; the emitter's own model is those rules, and its tables are the ones the specification's migrations would create. The readers stay the way a dump is read, so a stale dump or one of an unknown commit is refused exactly as extract refuses it. Types are compared as PostgreSQL's format_type spells them, since the catalogue prints that spelling and the idiom writes the short one; only the spelling is normalised, never a width or a kind. The exact comparisons are the ones an extractor produces exactly, the reports the ones the database rewrites (a check's text) or no mapping holds, after the rule of docs/sync-gates.md that a gate that reports noise is switched off. A unique constraint is matched by its columns, since the database and the emitter name it each their own way, and a check by its name, which is all both keep. The id names the difference and not its place, as validate's ids do (ADR-065): an allowlist that broke when an entry moved to another file would be rewritten, not shrunk. A stale line fails, because a difference settled and still allowed would let the same difference come back unseen; --since makes a line added fail, the rule docs/sync-gates.md states, from what git holds, so no second file keeps the old list. A grant is widened by implies on both sides, because a table that grants the implied permission as well means what the specification means. The gates of a permission table are left out, since what a kind of caller may do is the caller context's (ADR-110). check is a verb on the readers and the generators' model, which are built in Go only; the Swift build exits 2 for it, as for extract. The compiler test holds: check reads what it is given and never refuses a specification for a difference, which is a problem at its entry, and a dump it cannot read is refused naming why. The acceptance test holds: a change request taken into the specification shows in the next run as a difference at the entry changed until the code follows.
+**Insight:** The database is compared against gensql.Schema, for two reasons. The database reader names an entity after its table (Members) and a field after its column. The specification has Member, and a value object held in three columns. Also, the reader reads a CHAR column as a string of that width, which hides the very difference that the gate is for. docs/sync-gates.md asks for names derived by the rules that the migration emitter uses. So the two sides meet without a mapping table. The emitter's own model is those rules. Its tables are the ones that the specification's migrations would create. The readers stay the way in which a dump is read. So check refuses a stale dump, or one of an unknown commit, exactly as extract refuses it. Types are compared as PostgreSQL's format_type spells them. The catalogue prints that spelling, and the idiom writes the short one. Only the spelling is normalised, never a width or a kind. The exact comparisons are the ones that an extractor produces exactly. The reports are the ones that the database rewrites (a check's text), or that no mapping holds. This follows the rule of docs/sync-gates.md that a gate that reports noise is switched off. check matches a unique constraint by its columns, since the database and the emitter each name it their own way. It matches a check by its name, which is all that both keep. The id names the difference and not its place, as validate's ids do (ADR-065). An allowlist that broke when an entry moved to another file would be rewritten, not shrunk. A stale line fails. A difference settled and still allowed would let the same difference come back unseen. --since makes a line added fail, the rule that docs/sync-gates.md states, from what git holds. So no second file keeps the old list. check widens a grant through implies on both sides. A table that also grants the implied permission means what the specification means. The gates of a permission table are left out, since what a kind of caller may do is the caller context's (ADR-110). check is a verb on the readers and the generators' model, which are built in Go only. The Swift build exits 2 for it, as for extract. The compiler test holds. check reads what it is given, and never refuses a specification for a difference, which is a problem at its entry. It refuses a dump that it cannot read, with the reason. The acceptance test holds. A change request taken into the specification shows in the next run as a difference at the entry changed, until the code follows.
 
 ### ADR-125: A map is JSON Schema's additionalProperties on an object, a field or a boolean, read from every reader's map shapes and written by every generator, with patternProperties and propertyNames left out
 
 Status: accepted, 2026-10-14.
 
 Context: The field subset had no way to say a map. validate refused
-additionalProperties as a key the object cannot have, extract
-openapi left it out, and the Go reader wrote map[string]T as an
-object with a should question naming the Go type, so a map of
-integers and a map of any value came out alike, an OpenAPI document
-read back lost its value types, and no generator could write the
-types again. Extracting a service, writing its specification and
-generating it again must give the same interface, so the shape is
-needed before 0.7.0. A reported shape is a request property of
-map[string]any bound from JSON.
+additionalProperties as a key that the object cannot have. extract
+openapi left it out. The Go reader wrote map[string]T as an object
+with a should question that names the Go type. So a map of integers
+and a map of any value came out alike. An OpenAPI document read back
+lost its value types, and no generator could write the types again.
+
+Extraction of a service, a written specification of it, and its
+generation again must give the same interface. So the shape is needed
+before 0.7.0. A reported shape is a request property of map[string]any
+bound from JSON.
 
 Decision: additionalProperties joins the field subset with its JSON Schema
-2020-12 and OpenAPI 3.1 meaning: on an object, the members the
-object's properties do not name. Its value is a field, the type of
-every such member's value; true, members of any value; or false,
-none. Left out, the object says nothing of other members. An object
-with additionalProperties and no properties is a map, whose keys
-are data; with both, the named members are fixed and the rest follow
-additionalProperties, and required names properties only. The
-keyword goes on a field of type object, nullable or not, and the
-schema refuses it elsewhere; any value is written true, and {} is
-refused, as a field that has neither a type nor a reference.
-patternProperties and propertyNames stay out of the subset. An
-entity and a value object do not take it: their members are columns
-and named parts, so a map is a field of one, stored as JSON. The
+2020-12 and OpenAPI 3.1 meaning. On an object, it covers the members
+that the object's properties do not name. Its value is one of three:
+
+- a field, the type of every such member's value;
+- true, members of any value;
+- false, no such members.
+
+When it is left out, the object says nothing of other members. An
+object with additionalProperties and no properties is a map, whose
+keys are data. With both, the named members are fixed, and the rest
+follow additionalProperties. required names properties only.
+
+The keyword goes on a field of type object, nullable or not. The
+schema refuses it elsewhere. Any value is written true. {} is refused,
+as a field that has neither a type nor a reference is.
+patternProperties and propertyNames stay out of the subset.
+
+An entity and a value object do not take it. Their members are columns
+and named parts. So a map is a field of one, stored as JSON. The
 meta-model stays 0.2 (ADR-052).
 
 The readers write a map wherever the code says one:
+
 - Go: map[K]T is an object whose additionalProperties is T's schema,
-  whatever K, since encoding/json writes every key as text; a map
-  of an interface or any is true, with a should question blocking
-  the values; a value type the meta-model has no type for leaves
-  the map true, with the question at the values;
-- dxlib: DataTypeMapStringString is a map of strings;
-- OpenAPI: additionalProperties is kept, {} as true, values with no
-  field the meta-model holds as true with a line, and a component
-  schema that is a map, naming no properties, is written in place,
-  not as an entity or a schema, and one that names properties stays
-  one, its additionalProperties a line;
-- Swift: [String: T] and a dictionary keyed by an integer, as
-  JSONEncoder writes them as objects; another key and Any values
-  print a line;
-- Dart: Map keyed by String or int, dynamic or Object values or no
-  type arguments true with a should question;
+  whatever K, since encoding/json writes every key as text. A map of
+  an interface or any is true, with a should question that blocks the
+  values. A value type that the meta-model has no type for leaves the
+  map true, with the question at the values.
+- dxlib: DataTypeMapStringString is a map of strings.
+- OpenAPI: additionalProperties is kept, and {} is kept as true.
+  Values with no field that the meta-model holds are kept as true,
+  with a line. A component schema that is a map, which names no
+  properties, is written in place, not as an entity or a schema. One
+  that names properties stays one, and its additionalProperties is a
+  line.
+- Swift: [String: T], and a dictionary keyed by an integer, since
+  JSONEncoder writes them as objects. Another key, and Any values,
+  print a line.
+- Dart: Map keyed by String or int. dynamic or Object values, or no
+  type arguments, are true with a should question.
 - JavaScript and TypeScript: zod's record() keyed by string(), and
-  Record<string, T>, any or unknown values true with a should
-  question;
-- a database's json and jsonb columns stay an object with a should
-  question, since such a column holds any JSON value, not only an
-  object.
+  Record<string, T>. any or unknown values are true with a should
+  question.
+- A database's json and jsonb columns stay an object with a should
+  question. Such a column holds any JSON value, not only an object.
 
-The generators write it as the design has it: the OpenAPI document
-as additionalProperties, its keys never wire-named; the dxlib dialect
-a map of plain text as map-string-string and any other as
-json-passthrough; the go-dxlib handler a map of text through dxlib's
-map getter into map[string]string and any other typed map decoded
-from JSON into map[string]T, a pointer for a value that may be null;
-the documents a map of T, with the limits of its values as each
-value's. type-rendering moves to 1.4.0, its Go row naming the map.
-merge treats it as any key, keeping the first tree's value type with
-a must question where the types differ, and takes a typed map over
-one a tree writes open and asks about (ADR-126). diff calls
-allowing more members minor and allowing fewer, or changing the
-values' type, major, with additionalProperties left out read as
-true.
+The generators write it as the design has it:
 
-Consequences: A map of integers and a map of any value differ in every tree a
-reader writes, the OpenAPI document generated from it and the one
-read back, and the dxlib handler's request type. The extract cases
-of Go, Swift, Dart and JavaScript write maps where they printed a
-line or asked, and new cases cover validate, merge and diff. The
-limits of a map's values derive no test cases and are not checked
-by the dxlib handler, as a list's items' limits are not. A map keyed
-by an enum (zod's record() keyed by an enum, a Swift dictionary
-keyed by another type) still prints a line, since a key constraint
-is not in the subset.
+- the OpenAPI document as additionalProperties, with its keys never
+  wire-named;
+- the dxlib dialect, a map of plain text as map-string-string, and
+  any other as json-passthrough;
+- the go-dxlib handler, a map of text through dxlib's map getter
+  into map[string]string. It decodes any other typed map from JSON
+  into map[string]T, with a pointer for a value that may be null;
+- the documents, a map of T, with the limits of its values as each
+  value's.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-125.yaml#/decisions/ADR-125/context]
+type-rendering moves to 1.4.0, and its Go row names the map. merge
+treats it as any key. It keeps the first tree's value type, with a
+must question where the types differ. It takes a typed map over one
+that a tree writes open and asks about (ADR-126).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 31 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 10 has 54 words, more than 25 for a description; sentence 12 has 51 words, more than 25 for a description; sentence 17 has 80 words, more than 25 for a description; sentence 19 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-125.yaml#/decisions/ADR-125/decision]
+diff calls a change that allows more members minor. It calls a change
+that allows fewer, or that changes the values' type, major. It reads
+additionalProperties left out as true.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; sentence 10 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-125.yaml#/decisions/ADR-125/why]
+Consequences: A map of integers and a map of any value differ in every tree that a
+reader writes. They differ in the OpenAPI document generated from it,
+the one read back, and the dxlib handler's request type. The extract
+cases of Go, Swift, Dart and JavaScript write maps where they printed
+a line or asked. New cases cover validate, merge and diff.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-125.yaml#/decisions/ADR-125/consequences]
+The limits of a map's values derive no test cases. The dxlib handler
+does not check them, as it does not check a list's items' limits. A
+map keyed by an enum still prints a line, since a key constraint is
+not in the subset. Examples are zod's record() keyed by an enum, and a
+Swift dictionary keyed by another type.
 
-**Insight:** JSON Schema and OpenAPI 3.1 say a map this way, and every stack's own map type (Go's map[string]T, TypeScript's Record<string, T>, Swift's [String: T], Dart's Map<String, T>) is the same shape, so the standard keyword with its standard meaning is the one way to say it. JSON Schema reads {} and true alike; the subset keeps true only, after one way to say one thing, and {} is refused rather than read, since a field without a type or a reference is refused everywhere else. The keyword constrains an object only, so on any other type it would say nothing, which is ambiguity the validator reports. patternProperties and propertyNames are left out because a key pattern names no member a stack's type holds: a generator could only leave it unchecked, and no reader writes one. They can join when a real system asks, which is the roadmap's rule for the meta-model. An entity's and a value object's members are named because each is a column or a part; a map has no fixed columns, so it is a field kept as JSON. The Go key is left out of the schema because the wire is text whatever the key, and the design says what is on the wire; the Go type that holds a key is the implementation's. A JSON column is not a map because it may hold an array or a scalar as well. Absent additionalProperties is read as true in diff because that is its meaning in JSON Schema, so a change from absent to true is no change to a client. The compiler test holds: a map the meta-model cannot hold whole is still written, open with true, and the question or the line says what is missing at the entry; {} and the keyword on a string are errors at their entry, the rest of the file read. The acceptance test holds: a map's value type is one field to change, and diff says whether the change breaks a client.
+**Insight:** JSON Schema and OpenAPI 3.1 say a map this way. Every stack's own map type is the same shape: Go's map[string]T, TypeScript's Record<string, T>, Swift's [String: T], Dart's Map<String, T>. So the standard keyword with its standard meaning is the one way to say it. JSON Schema reads {} and true alike. The subset keeps true only, after one way to say one thing. {} is refused and not read, since a field without a type or a reference is refused everywhere else. The keyword constrains an object only. On any other type it would say nothing, which is ambiguity that the validator reports. patternProperties and propertyNames are left out, because a key pattern names no member that a stack's type holds. A generator could only leave it unchecked, and no reader writes one. They can join when a real system asks, which is the roadmap's rule for the meta-model. An entity's and a value object's members are named, because each is a column or a part. A map has no fixed columns, so it is a field kept as JSON. The Go key is left out of the schema, because the wire is text whatever the key. The design says what is on the wire. The Go type that holds a key is the implementation's. A JSON column is not a map, because it may also hold an array or a scalar. diff reads absent additionalProperties as true, because that is its meaning in JSON Schema. So a change from absent to true is no change to a client. The compiler test holds. A map that the meta-model cannot hold whole is still written, open with true. The question or the line says what is missing at the entry. {} and the keyword on a string are errors at their entry, and the rest of the file is read. The acceptance test holds. A map's value type is one field to change, and diff says whether the change breaks a client.
 
 ### ADR-126: merge takes a typed map over one another tree writes open and asks about, with no dispute, and closes that tree's question
 
 Status: accepted, 2026-10-14.
 
-Context: A reader that meets a map whose values the code does not type, such
-as Go's map[string]any or TypeScript's Record<string, unknown>,
-writes it open, additionalProperties: true, with a should question
-on what the values are (ADR-125). Another tree read from the same
-system, a database's or an OpenAPI document's, may give the values'
-type. merge compared the two as any key: true against a field is a
-disagreement, so the key was left out with a must question, and the
-reader's should question was carried as well. The merged map lost
-the type one tree did know, and the owner was asked twice about one
-thing a source already said.
+Context: A reader can meet a map whose values the code does not type, such as
+Go's map[string]any or TypeScript's Record<string, unknown>. It writes
+it open, additionalProperties: true, with a should question on what
+the values are (ADR-125). Another tree read from the same system, a
+database's or an OpenAPI document's, may give the values' type.
 
-Decision: Where one tree writes a map open, additionalProperties: true, with
-a question of its own blocking that key, and another tree writes the
-map with a value type, merge takes the value type and records no
+merge compared the two as any key. true against a field is a
+disagreement. So the key was left out with a must question, and the
+reader's should question was carried as well. The merged map lost the
+type that one tree did know. The owner was asked twice about one thing
+that a source already said.
+
+Decision: Take a map that one tree writes open, additionalProperties: true, with
+a question of its own that blocks that key. Another tree writes the
+map with a value type. Then merge takes the value type and records no
 disagreement, whichever tree is given first. The asking tree's
-question is left out as answered, with the line merge prints for
-every answered question, naming the trees that give the type. This
-holds for every priority of the question; the readers ask a should
-question. Where several trees write the map open, each must ask, or
-the type is a disagreement as before.
+question is left out as answered. merge prints the line that it prints
+for every answered question, with the trees that give the type named.
 
-Everything else stays a disagreement with a must question: two value
-types that differ (the first tree's type kept so the field is read,
-ADR-122), true written by a tree that asks nothing about the values,
-and false against true or a type.
+This holds for every priority of the question. The readers ask a
+should question. Where several trees write the map open, each must
+ask. Otherwise the type is a disagreement, as before.
 
-Consequences: Merging a code tree with an open map and a tree that types its
-values writes the map with that type and asks nothing about it, in
-either order; the cases merge-map-typed-then-open and
+Everything else stays a disagreement with a must question:
+
+- two value types that differ, with the first tree's type kept so
+  that the field is read (ADR-122);
+- true written by a tree that asks nothing about the values;
+- false against true or a type.
+
+Consequences: A merge of a code tree with an open map and a tree that types its
+values writes the map with that type. It asks nothing about it, in
+either order. The cases merge-map-typed-then-open and
 merge-map-open-then-typed cover it, beside a pair of differing types
 that is still a disagreement. merge-map-values keeps a map written
-open with no question against a typed one as a disagreement. A type
-taken this way cites both trees through the field's entity, as any
-merged key does; it is not marked as filled from another tree, so a
-wrong type is caught by review or by the user acceptance test, not by
-a question.
+open with no question against a typed one as a disagreement.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-126.yaml#/decisions/ADR-126/context]
+A type taken this way cites both trees through the field's entity, as
+any merged key does. It is not marked as filled from another tree. So
+review or the user acceptance test catches a wrong type, and a
+question does not.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-126.yaml#/decisions/ADR-126/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-126.yaml#/decisions/ADR-126/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-126.yaml#/decisions/ADR-126/consequences]
-
-**Insight:** A tree that writes true and asks what the values are is saying it does not know them; true is the place-holding value ADR-125 gives that case, so the map stays readable, not a claim that any value is allowed. A type from another tree fills that unknown the way an answer would, which is the rule merge already follows for a key one tree does not give and another does (ADR-049): the open map is the same gap, held by a value instead of left out. Asking a must question there would ask the owner to choose between knowing and not knowing. A tree that writes true and asks nothing is different: an OpenAPI document's additionalProperties: true, or {}, says on purpose that the values may be anything, and that competes with a type as much as another type does. JSON Schema reads true as allowing every value, and only the question marks the true as a reader's stand-in, so the question is what tells the two apart. false allows no member, so it is a claim as well. Two types are two claims, and the order the trees are given must not choose between them beyond keeping the field readable. The compiler test holds: nothing is refused or left unread; the open map's question is closed only because the merged map holds the answer, and the line says which tree gave it, so a reader of the output sees where the type came from. The acceptance test holds: the merged map has its value type at once, and a type that turns out wrong is one field to change, with diff saying whether the change breaks a client.
+**Insight:** A tree that writes true and asks what the values are says that it does not know them. true is the place-holding value that ADR-125 gives that case, so the map stays readable. It is not a claim that any value is allowed. A type from another tree fills that unknown in the way that an answer would. That is the rule that merge already follows for a key that one tree does not give and another does (ADR-049). The open map is the same gap, held by a value and not left out. A must question there would ask the owner to choose between knowing and not knowing. A tree that writes true and asks nothing is different. An OpenAPI document's additionalProperties: true, or {}, says on purpose that the values may be anything. That competes with a type as much as another type does. JSON Schema reads true as allowing every value. Only the question marks the true as a reader's stand-in. So the question is what tells the two apart. false allows no member, so it is a claim as well. Two types are two claims. The order in which the trees are given must not choose between them, beyond keeping the field readable. The compiler test holds. Nothing is refused or left unread. The open map's question is closed only because the merged map holds the answer. The line says which tree gave it. So a reader of the output sees where the type came from. The acceptance test holds. The merged map has its value type at once. A type that turns out wrong is one field to change, and diff says whether the change breaks a client.
 
 ### ADR-127: merge adds up a role's grants from trees that declare different permissions, and disputes only a grant a tree declares and withholds
 
 Status: accepted, 2026-10-19.
 
-Context: A system of several services keeps one permission table per
-service, each read into a tree of its own, and one role is in
-several of them: a clerk the stock service's table grants
-stock.read and the invoice service's grants invoices.read. merge
-compared the lists as any key: two lists that differ were a
-disagreement, so the role's permissions were left out with a must
-question asking which list is right, and the question blocked
-every permission the lists name that no other role grants. The
-merged specification lost every grant of such a role, though each
-tree still held them, and the owner was asked to choose between
-two lists that were both right.
+Context: A system of several services keeps one permission table per service,
+each read into a tree of its own. One role is in several of them. An
+example is a clerk to whom the stock service's table grants stock.read
+and the invoice service's grants invoices.read.
 
-Decision: A role's grants are joined grant by grant once every tree is in,
-on the permissions the trees declare. A tree's list says nothing
-of a permission the tree does not declare in its permissions
-section, so the merged list is the first tree's, then what each
-later tree adds, with every tree's citation; a line names the
-trees whose grants add up. A permission one tree grants that
-another tree, which has the role, declares and does not grant is a
-disagreement as before: the list is left out, and the must
-question names each such permission with the trees that grant it
-and the trees that withhold it, beside the list each tree gives.
-A role a printed and a parsed tree both give is compared grant by
-grant as before: the printed trees' grants are what the check
-reads, and a grant only a seed makes is a must question.
+merge compared the lists as any key. Two lists that differ were a
+disagreement. So the role's permissions were left out with a must
+question that asks which list is right. The question blocked every
+permission that the lists name and that no other role grants. The
+merged specification lost every grant of such a role, though each tree
+still held them. The owner was asked to choose between two lists that
+were both right.
 
-Consequences: Merging the permission tables of several services writes each
-shared role with the grants of every table and asks nothing on
-the grants; merge-role-grants-add-up covers it.
-merge-role-grants-withheld covers the disagreement kept: a
-permission both tables declare that one grants the role and the
-other withholds. A role's grants are no longer compared while the
-trees are read in, since whether a grant is disputed depends on
-what every tree that has the role declares; they are joined after
-the last tree, before the disputed keys are left out, so the
-order the trees are given no longer decides whether a list is a
-dispute. merge-role-names-disagree, whose two tables declare
-different permissions, now joins the role's grants and asks only
-how the roles go on the wire. The lending desk's roles, printed
-and parsed, are unchanged.
+Decision: merge joins a role's grants grant by grant once every tree is in, on
+the permissions that the trees declare. A tree's list says nothing of
+a permission that the tree does not declare in its permissions
+section. So the merged list is the first tree's, then what each later
+tree adds, with every tree's citation. A line names the trees whose
+grants add up.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-127.yaml#/decisions/ADR-127/context]
+Take a permission that one tree grants, and that another tree with the
+role declares and does not grant. That is a disagreement, as before.
+The list is left out. The must question names each such permission
+with the trees that grant it and the trees that withhold it. It also
+gives the list of each tree.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-127.yaml#/decisions/ADR-127/decision]
+A role that a printed and a parsed tree both give is compared grant by
+grant, as before. The printed trees' grants are what the check reads.
+A grant that only a seed makes is a must question.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 42 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 7 has 42 words, more than 25 for a description; sentence 8 has 50 words, more than 25 for a description; sentence 9 has 44 words, more than 25 for a description; sentence 11 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-127.yaml#/decisions/ADR-127/why]
+Consequences: A merge of the permission tables of several services writes each
+shared role with the grants of every table. It asks nothing on the
+grants, and merge-role-grants-add-up covers it.
+merge-role-grants-withheld covers the disagreement that is kept: a
+permission that both tables declare, which one grants the role and the
+other withholds.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-127.yaml#/decisions/ADR-127/consequences]
+A role's grants are no longer compared while the trees are read in.
+Whether a grant is disputed depends on what every tree that has the
+role declares. merge joins them after the last tree, before the
+disputed keys are left out. So the order in which the trees are given
+no longer decides whether a list is a dispute.
 
-**Insight:** A permission table claims what it declares. A role that holds stock.read in the stock service's table and invoices.read in the invoice service's holds both, since each check reads only its own table, so the two lists are two parts of one claim, not two claims about one key. Asking which is right asks the owner to choose between two true things, and the question blocked every grant of the role until it was answered. SA-45 turns every disagreement between the trees into a must question; two lists that add up are no disagreement, because neither tree says the other's grant is not made. A tree that declares a permission and does not grant it to a role it has is saying something: its table has the place the grant would be in, and the grant is not there. Against another tree that grants it, that is a disagreement, and the rule keeps it one. It is the case of a document against the code: a manual that lists a role's permissions and leaves one out, against a table that grants it, is a difference the owner decides (docs/from-sources.md, Never choose between a document and the code). A rule that joined the lists whenever the trees come from different sources would lose that case, and a rule that joined them only for sources of one kind would need the trees to say what kind they are, while whether a tree declares the permission is in the tree. The compiler test holds: nothing is refused or left unread; the merged role holds every grant with the citation of the tree that makes it, and the line says whose grants were added, so a reader of the output sees where each came from. A grant one tree withholds still surfaces, in the problems file and at the entry, as the question that names it. The acceptance test holds: the merged role grants at once what it grants in every service, so the user acceptance test shows the whole role, and a grant that turns out wrong is one item of one list to change, with diff saying what it breaks.
+merge-role-names-disagree, whose two tables declare different
+permissions, now joins the role's grants. It asks only how the roles
+go on the wire. The lending desk's roles, printed and parsed, are
+unchanged.
+
+**Insight:** A permission table claims what it declares. Take a role that holds stock.read in the stock service's table and invoices.read in the invoice service's. It holds both, since each check reads only its own table. So the two lists are two parts of one claim, not two claims about one key. A question of which is right asks the owner to choose between two true things. The question blocked every grant of the role until it was answered. SA-45 turns every disagreement between the trees into a must question. Two lists that add up are no disagreement, because neither tree says that the other's grant is not made. A tree that declares a permission and does not grant it to a role that it has says something. Its table has the place where the grant would be, and the grant is not there. Against another tree that grants it, that is a disagreement, and the rule keeps it one. It is the case of a document against the code. Take a manual that lists a role's permissions and leaves one out, against a table that grants it. That is a difference that the owner decides (docs/from-sources.md, Never choose between a document and the code). A rule that joined the lists whenever the trees come from different sources would lose that case. A rule that joined them only for sources of one kind would need the trees to say what kind they are. Whether a tree declares the permission is in the tree. The compiler test holds. Nothing is refused or left unread. The merged role holds every grant, with the citation of the tree that makes it. The line says whose grants were added. So a reader of the output sees where each came from. A grant that one tree withholds still shows, in the problems file and at the entry, as the question that names it. The acceptance test holds. The merged role grants at once what it grants in every service. So the user acceptance test shows the whole role. A grant that turns out wrong is one item of one list to change, and diff says what it breaks.
 
 ### ADR-128: extract database reads a partition as the table it is a partition of, and check compares that table alone
 

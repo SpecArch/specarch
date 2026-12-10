@@ -4,121 +4,140 @@ decisions:
     title: Every tree a command writes passes validate; merge keeps a type where the trees give a field different types and blocks the permissions a role's disputed grants leave ungranted, and derive names a draft from its subject made a valid name
     status: accepted
     date: "2026-10-14"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 69 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/context]
     context: |
-      ADR-045 leaves out a key the trees give different values and asks
-      a must question that blocks the key. The validator covers a
-      required key missing at a pointer a must question blocks, so a
-      merged tree with such a key left out passes validate, except in
-      two cases. A field with neither `$ref` nor `type` fails the design
-      schema's one-of between the two forms of a field, and the error
-      names `$ref`, which the question on `type` does not block; so two
-      databases that give one column as `boolean` and as
-      `[boolean, "null"]`, one a replica of the other, merged into a
-      field with a default and no type, and validate, gaps and document
-      refused the merged tree. A role's grants left out as a disputed
-      list can leave a permission no role grants, which the validator
-      reports at the permission, where no question blocks it. derive
-      named a requirement's acceptance drafts from the requirement's ID
-      as written, lower-cased, and an ID may hold a dot or an
-      underscore, so a requirement `AB-1.2` gave the folder
-      `tests/ab-1.2-acceptance-1`, which validate refuses as a test name
-      that is not kebab-case.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 62 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 44 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 7 has 57 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 10 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/decision]
+      ADR-045 leaves out a key that the trees give different values, and
+      asks a must question that blocks the key. The validator covers a
+      required key missing at a pointer that a must question blocks. So a
+      merged tree with such a key left out passes validate, except in two
+      cases.
+
+      The first case is a field with neither `$ref` nor `type`. It fails the
+      design schema's one-of between the two forms of a field. The error
+      names `$ref`, which the question on `type` does not block. Take two
+      databases that give one column as `boolean` and as `[boolean,
+      "null"]`, one a replica of the other. They merged into a field with a
+      default and no type. validate, gaps and document refused the merged
+      tree.
+
+      The second case is a role's grants, left out as a disputed list. That
+      can leave a permission that no role grants. The validator reports it
+      at the permission, where no question blocks it.
+
+      derive named a requirement's acceptance drafts from the requirement's
+      ID as written, in lower case. An ID may hold a dot or an underscore.
+      So a requirement `AB-1.2` gave the folder `tests/ab-1.2-acceptance-1`.
+      validate refuses that as a test name that is not kebab-case.
     decision: |
-      A field's `type` the trees give differently is kept with one value
-      rather than left out, under the same must question. Where the
-      types differ only in whether null is allowed, the union is kept,
-      the types every tree lists and `"null"`. Otherwise the first
-      tree's type is kept, and each key of another tree that goes with
-      its type (a format, a width or a bound, a pattern, the values, a
-      default or an example, the items, the properties) that the first
-      tree does not give is left out with that type, and a tree that
-      gives the kept type keeps its keys. The question's why says what the sources say,
-      what the merge keeps and why, and names each key left out with a
-      type; the merge's output names the type kept at the question.
-      The must question on a role's `permissions` left out blocks, as
-      well as the list, each permission the lists name that no merged
-      role grants, itself or through a permission it implies, among the
-      permissions the merged specification declares, and its why says
-      so.
-      Every tree merge writes passes validate with no error: where
-      leaving a key out would leave an entry the schema cannot read, one
-      valid form is kept and the question says which; where a key left
-      out leaves an error elsewhere, the question blocks that place too.
-      derive makes each subject's name a valid test name before it names
-      a draft from it: small letters and digits, every run of other
-      characters one hyphen, none at either end, and the subject key in
-      front of a name that starts with no letter; the draft keeps the
-      subject's own name in its keys and `verifies`. Where two subjects
-      of one key have different names that give the same valid name,
-      each after the first in document order takes a suffix, `-2`, `-3`,
-      and derive asks about it on standard error and in the draft's
+      A field's `type` that the trees give differently is kept with one
+      value, and not left out, under the same must question:
+
+      - Where the types differ only in whether null is allowed, the union
+        is kept: the types that every tree lists, and `"null"`.
+      - Otherwise the first tree's type is kept. Take each key of another
+        tree that goes with its type and that the first tree does not give.
+        It is left out with that type. Such keys are a format, a width or a
+        bound, a pattern, the values, a default or an example, the items,
+        and the properties. A tree that gives the kept type keeps its keys.
+
+      The question's why says what the sources say, what the merge keeps,
+      and why. It names each key left out with a type. The merge's output
+      names the type kept at the question.
+
+      Take the must question on a role's `permissions` left out. It blocks
+      the list. It also blocks each permission that the lists name and that
+      no merged role grants, among the permissions that the merged
+      specification declares. A grant through a permission that it implies
+      counts. The question's why says so.
+
+      Every tree that merge writes passes validate with no error. Where a
+      key left out would leave an entry that the schema cannot read, one
+      valid form is kept, and the question says which. Where a key left out
+      leaves an error elsewhere, the question blocks that place too.
+
+      derive makes each subject's name a valid test name before it names a
+      draft from it:
+
+      - small letters and digits;
+      - every run of other characters is one hyphen, with none at either
+        end;
+      - the subject key goes in front of a name that starts with no
+        letter.
+
+      The draft keeps the subject's own name in its keys and `verifies`. Two
+      subjects of one key can have different names that give the same valid
+      name. Then each after the first in document order takes a suffix,
+      `-2`, `-3`. derive asks about it on standard error and in the draft's
       `why`. The validator suggests the same names, in both builds.
-      One rule holds for every command that writes a tree, the readers
-      of extract, merge, derive, and approve: what it writes passes
-      validate with no error, the problems it found asked as questions
-      at the nearest element rather than written as an entry validate
+
+      One rule holds for every command that writes a tree: the readers of
+      extract, merge, derive, and approve. What it writes passes validate
+      with no error. The problems that it found are asked as questions at
+      the nearest element. They are not written as an entry that validate
       refuses. The conformance suite validates the tree of every case of
       those commands that exits 0.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 74 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 4 is in the passive voice ("is covered by"); put who acts first; sentence 5 has 69 words, more than 25 for a description; sentence 7 has 67 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 8 is in the passive voice ("were found by"); put who acts first; sentence 9 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/why]
     why: |
-      A type kept rather than left out, because a field without one is
-      not a field to the schema, the generators or a reader of the
-      techspec, and SpecArch reads an incomplete definition rather than
-      refusing it (docs/principles.md): the problem is marked at the
-      entry, by the must question that blocks the type, and nothing is
-      dropped. The union where only null differs, because a nullable
-      column and a non-null one agree on the type and differ on one
-      more value, and the union allows what either allows, so no tree is
-      contradicted while the question is open. The first tree's type
-      otherwise, because the order of the trees is the one input the
-      reviewer chooses and can repeat (ADR-045), and the question says
-      in words that it is not a choice between the sources; the keys
-      that go with the other type leave with it, because a format of
-      one type is refused on another, and leaving them out unsaid would
-      hide what that tree says, so the question names them. A field's
-      type alone and not every required key, because every other key
-      left out is covered by the question that blocks it, and keeping a
-      value the design does not need would choose between the sources
-      where the merge has no reason to.
-      The ungranted permissions blocked by the question on the grants,
-      because the grant is what is missing and it is written in the
-      role, not under the permission; the validator holds that a
-      question on the permission itself is the one place that can say
-      the grant is not known (BUG-011), and the merge is where the
-      grant was left out, so it is the merge that says so. A union of
-      the grants would widen a role while the question is open, which
-      ADR-045 refuses for anything that concerns security.
-      A name made valid rather than copied, because a folder name
-      validate refuses makes the whole tree one validate refuses, and
-      the ID is still cited in the draft's keys, so nothing of it is
-      lost; a suffix and a question rather than an error where two names
-      meet, because the subjects differ and both drafts can be written,
-      and the reviewer decides whether the name suits.
-      Every output of a tree-writing command validated in the suite,
-      because the three cases were found by users, each after a release,
-      each a different command writing a tree validate refused, and one
-      check over every case catches the next before it ships.
+      A type is kept, and not left out. A field without one is not a field
+      to the schema, the generators or a reader of the techspec. SpecArch
+      reads an incomplete definition, and does not refuse it
+      (docs/principles.md). The problem is marked at the entry, by the must
+      question that blocks the type, and nothing is dropped.
+
+      The union where only null differs. A nullable column and a non-null
+      one agree on the type, and differ on one more value. The union allows
+      what either allows. So no tree is contradicted while the question is
+      open.
+
+      The first tree's type otherwise. The order of the trees is the one
+      input that the reviewer chooses and can repeat (ADR-045). The question
+      says in words that it is not a choice between the sources. The keys
+      that go with the other type leave with it, because a format of one
+      type is refused on another. If they left unsaid, that tree's words
+      would be hidden. So the question names them.
+
+      A field's type alone, and not every required key. The question that
+      blocks it covers every other key left out. A value kept that the
+      design does not need would choose between the sources, where the merge
+      has no reason to.
+
+      The question on the grants blocks the ungranted permissions. The grant
+      is what is missing, and it is written in the role, not under the
+      permission. The validator holds that a question on the permission
+      itself is the one place that can say that the grant is not known
+      (BUG-011). The merge is where the grant was left out, so the merge
+      says so. A union of the grants would widen a role while the question
+      is open. ADR-045 refuses that for anything that concerns security.
+
+      A name is made valid, and not copied. A folder name that validate
+      refuses makes the whole tree one that validate refuses. The ID is
+      still cited in the draft's keys, so nothing of it is lost. A suffix
+      and a question, and not an error, where two names meet. The subjects
+      differ, and both drafts can be written. The reviewer decides whether
+      the name suits.
+
+      Every output of a tree-writing command is validated in the suite.
+      Users found the three cases, each after a release. Each was a
+      different command that wrote a tree that validate refused. One check
+      over every case catches the next before it ships.
+
       Acceptance test: two database trees that differ on a column's
-      nullability merge into a tree validate accepts with no error, the
-      column read with the union type and one must question on it; an
-      owner reading the techspec sees the column with both citations and
-      the question, and the change asked for is one line in the
-      migration of the service that is wrong.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 4 is in the passive voice ("is blocked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-122.yaml#/decisions/ADR-122/consequences]
+      nullability merge into a tree that validate accepts with no error. The
+      column is read with the union type and one must question on it. An
+      owner who reads the techspec sees the column with both citations and
+      the question. The change asked for is one line in the migration of the
+      service that is wrong.
     consequences: |
       A merged specification whose trees disagree on a field's type
-      validates on its own, and gaps and the documents read it with the
-      type kept until the question is answered. Where the first tree's
-      type is kept, a format or width only another tree gave is in the
-      question and not in the tree. Where the types differ only in
-      null, the tree says the column may be null until the owner says
-      which service is wrong. A permission a disputed grants list leaves
-      ungranted is blocked by the question on the list, and the
-      validator reports it once the list is answered and it is still
-      granted by nobody. A requirement whose ID holds a dot gets drafts
-      validate accepts, under a name that is not its ID. A case of
-      extract, merge, derive or approve whose tree does not validate
-      fails the suite.
+      validates on its own. gaps and the documents read it with the type
+      kept until the question is answered. Where the first tree's type is
+      kept, a format or width that only another tree gave is in the
+      question, and not in the tree. Where the types differ only in null,
+      the tree says that the column may be null until the owner says which
+      service is wrong.
+
+      The question on the list blocks a permission that a disputed grants
+      list leaves ungranted. The validator reports it once the list is
+      answered, if nobody grants it still. A requirement whose ID holds a
+      dot gets drafts that validate accepts, under a name that is not its
+      ID. A case of extract, merge, derive or approve whose tree does not
+      validate fails the suite.
     satisfies: [SA-45]

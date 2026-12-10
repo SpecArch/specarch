@@ -4,40 +4,42 @@ decisions:
     title: Sensitivity, encryption at rest, audit fields and soft delete are design, and their mechanics are idioms
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-024.yaml#/decisions/ADR-024/context]
     context: |
-      The dxlib study found four facts about stored data that a client or a
-      tester needs and that the design could not say: which fields are
-      personal or secret, which are encrypted, who changed a record and
-      when, and whether a delete can be undone.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-024.yaml#/decisions/ADR-024/decision]
+      The dxlib study found four facts about stored data that the design
+      could not say. A client or a tester needs them. They are which fields
+      are personal or secret, and which are encrypted. They are also who
+      changed a record and when, and whether a delete can be undone.
     decision: |
       A field may carry sensitivity (public, internal, personal or
       credential), atRest: encrypted, and with it lookup: hash. An entity
-      may carry audited: true and deletion: soft. The validator refuses a
-      credential field a response can carry unless it is writeOnly, warns
-      for a personal field in a public operation's response, refuses lookup
-      without encryption and an encrypted key or unique field without
-      lookup hash, and refuses an audited or softly deleted entity that
-      declares the fields the system sets. A read of a softly deleted entity
-      gets two derived cases, deleted record not listed and deleted record
-      read.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-024.yaml#/decisions/ADR-024/consequences]
+      may carry audited: true and deletion: soft. The validator does these
+      checks:
+
+      - it refuses a credential field that a response can carry, unless
+        the field is writeOnly;
+      - it warns for a personal field in a public operation's response;
+      - it refuses lookup without encryption, and an encrypted key or
+        unique field without lookup hash;
+      - it refuses an audited or softly deleted entity that declares the
+        fields the system sets.
+
+      A read of a softly deleted entity gets two derived cases, deleted
+      record not listed and deleted record read.
     consequences: |
-      The audit fields, createdAt, createdBy, lastModifiedAt and
-      lastModifiedBy, and the deleted flag are not declared by the entity:
-      the audit-fields and soft-delete idioms give their columns, and the
+      The entity does not declare the audit fields (createdAt, createdBy,
+      lastModifiedAt and lastModifiedBy) or the deleted flag. The
+      audit-fields and soft-delete idioms give their columns, and the
       techspec shows them. A test cannot yet name them in a fixture. The
-      masking per sensitivity, the engine function of an encrypted column
-      and its key are the pii-in-logs and encrypted-column idioms, not
-      built yet. The meta-model stays at 0.1; the keywords are additions no
-      existing file breaks on.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-024.yaml#/decisions/ADR-024/why]
+      pii-in-logs and encrypted-column idioms hold three things that are not
+      built yet. These are the masking per sensitivity, the engine function
+      of an encrypted column, and its key. The meta-model stays at 0.1. The
+      keywords are additions that no existing file breaks on.
     why: |
-      Declaring the audit fields and also marking the entity audited would
-      be two ways to say one thing, so the keyword wins and the fields are
-      implied. A credential arrives in a request body by design, so only
-      responses are checked; writeOnly is JSON Schema's own word for a value
-      that is sent and never returned. An encrypted value cannot be compared
-      in storage, so it can be a key or unique only through a hash of it.
+      To declare the audit fields and also mark the entity audited would be
+      two ways to say one thing. So the keyword wins and implies the fields.
+      A credential arrives in a request body by design, so the validator
+      checks only responses. writeOnly is JSON Schema's own word for a value
+      that a client sends and the server never returns. Storage cannot
+      compare an encrypted value. So it can be a key or unique only through
+      a hash of it.
     satisfies: [SA-33]

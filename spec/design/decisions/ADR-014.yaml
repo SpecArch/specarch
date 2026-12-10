@@ -4,26 +4,23 @@ decisions:
     title: Design elements satisfy requirements, tests and checks verify them
     status: accepted
     date: "2026-10-07"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-014.yaml#/decisions/ADR-014/context]
     context: |
       With requirements inside the specification, `requirements` is the
       section that holds them. The same word on every element, as the list
-      of requirements it serves, would mean two things at two levels, and
-      a reader would have to look at the indentation to tell which.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-014.yaml#/decisions/ADR-014/decision]
+      of requirements it serves, would mean two things at two levels. A
+      reader would have to look at the indentation to tell which.
     decision: |
       A design or deployment element names the requirements it meets under
-      `satisfies`; a test or a commissioning check names the ones it shows
-      to be met under `verifies`; a requirement names the needs it comes
+      `satisfies`. A test or a commissioning check names the ones it shows
+      to be met under `verifies`. A requirement names the needs it comes
       from under `needs`. The IDs are those of the `requirements` section,
-      or of an external requirement set declared under `sources` with its
-      prefix.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-014.yaml#/decisions/ADR-014/why]
+      or of an external requirement set. Such a set is declared under
+      `sources` with its prefix.
     why: |
       Satisfy and verify are the names of these two relations in
-      requirements engineering and in SysML, so a reader who knows them
-      pays nothing, and the two words make the two columns of the
-      traceability matrix, satisfied by and verified by, say themselves.
+      requirements engineering and in SysML. So a reader who knows them pays
+      nothing. The two words also name the two columns of the traceability
+      matrix, satisfied by and verified by.
     consequences: |
       The validator checks both links and derives the traceability
       warnings from them. The techspec's matrix has one column for each.

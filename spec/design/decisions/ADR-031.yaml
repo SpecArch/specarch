@@ -4,61 +4,65 @@ decisions:
     title: The dxlib dialect is a stack, and its document says only what dxlib enforces
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/context]
     context: |
-      A service on dxlib binds its handlers to an OpenAPI document at start,
-      and dxlib's reader refuses whatever its server would not enforce. Two
-      things in a design do not fit as they are: dxlib routes by the URI
-      alone, so a path holds one method, and its validator applies few of
-      JSON Schema's bounds, so a maxLength or a pattern is refused.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 64 words, more than 25 for a description; sentence 6 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/decision]
+      A service on dxlib binds its handlers to an OpenAPI document at start.
+      dxlib's reader refuses whatever its server would not enforce. Two
+      things in a design do not fit as they are. dxlib routes by the URI
+      alone, so a path holds one method. Its validator applies few of JSON
+      Schema's bounds, so it refuses a maxLength or a pattern.
     decision: |
-      The openapi target takes dialect: dxlib, a value of the dialect key,
-      and so a stack of the implementation file, which is how the idioms'
-      dxlib renderings are found. In that dialect every operation is a POST
-      at /<operationId> with every parameter, path, query and body, in one
-      JSON body: dxlib's own command convention. Every name on the wire, a
-      parameter's or a field's, is written in snake_case, since dxlib's
-      standard operations take a parameter's name as its column's. A field keeps only what
-      dxlib's validator applies, carries its dxlib type in x-dxlib-type, and
-      lists every other constraint in x-specarch-unenforced, which the
-      reader skips as it skips any extension not its own. dxlib's reader
-      takes nothing but extensions beside a $ref, so a field that is a
-      $ref carries its constraints as unenforced and SpecArch's keywords as
-      extensions; a description beside it is left out with a warning at
-      the field, and a type, enum, items, properties or required beside
-      it, whose loss would change what the value may be, is an error at
-      the field. dxlib reads a
-      parameter sent as null and one left out as one case, not given, so a
-      field that may be null takes dxlib's nullable type where its base has
-      one (nullable-string, nullable-int32, nullable-int64) and is never
-      required, with a warning where the design requires it; the
-      specification's default or branch says what not given means. A sensitive text
-      field is a protected string. Permissions become x-dxlib-privileges,
-      and a public operation has none, which dxlib reads as no privilege
-      check. No security scheme is written, since the reader refuses one it
-      cannot enforce. A refusal answers dxlib's error body, named by its
-      problem type, and a list takes the dxlib names and envelope of the
-      paginated-list idiom. A response that is a bare list is refused, since
-      dxlib answers an object.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/consequences]
+      The openapi target takes dialect: dxlib, a value of the dialect key.
+      So it is a stack of the implementation file, and through it SpecArch
+      finds the idioms' dxlib renderings. In that dialect, every operation
+      is a POST at /<operationId>. Every parameter (path, query and body)
+      goes in one JSON body. This is dxlib's own command convention.
+
+      - Every name on the wire, a parameter's or a field's, is in
+        snake_case. dxlib's standard operations take a parameter's name as
+        its column's.
+      - A field keeps only what dxlib's validator applies, and it carries
+        its dxlib type in x-dxlib-type. It lists every other constraint in
+        x-specarch-unenforced. The reader skips that, as it skips any
+        extension not its own.
+      - dxlib's reader takes nothing but extensions beside a $ref. So a
+        field that is a $ref carries its constraints as unenforced and
+        SpecArch's keywords as extensions. The document leaves out a
+        description beside it, with a warning at the field. A type, enum,
+        items, properties or required beside it is an error at the field.
+        Its loss would change what the value may be.
+      - dxlib reads a parameter sent as null and one left out as one case,
+        not given. So a field that may be null takes dxlib's nullable type
+        where its base has one: nullable-string, nullable-int32,
+        nullable-int64. Such a field is never required, with a warning where
+        the design requires it. The specification's default or branch says
+        what not given means.
+      - A sensitive text field is a protected string.
+      - Permissions become x-dxlib-privileges. A public operation has
+        none, and dxlib reads that as no privilege check.
+      - The document has no security scheme, since the reader refuses one
+        that it cannot enforce.
+      - A refusal answers dxlib's error body, named by its problem type.
+      - A list takes the dxlib names and envelope of the paginated-list
+        idiom.
+      - The target refuses a response that is a bare list, since dxlib
+        answers an object.
     consequences: |
-      The document dxlib binds is not the design's paths: the route-table
-      gate compares dxlib's document with dxlib's registrations, which agree
-      by construction. The unenforced constraints are the go-dxlib
-      generator's to check in the handler, until dxlib's validator enforces
-      JSON Schema's bounds, which is dxlib's item. dxlib carries money as
-      NUMERIC(23,4), at least as wide as a design's decimal of that size.
-      Two implementation files of one stack that name one target with
-      different outputs are run as one group and refused; a second dialect
-      for the same service needs a second specification folder or the
-      grouping to change.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/why]
+      The document that dxlib binds is not the design's paths. The
+      route-table gate compares dxlib's document with dxlib's registrations,
+      which agree by construction. The go-dxlib generator checks the
+      unenforced constraints in the handler. It does so until dxlib's
+      validator enforces JSON Schema's bounds, which is dxlib's item. dxlib
+      carries money as NUMERIC(23,4), at least as wide as a design's decimal
+      of that size. SpecArch runs as one group two implementation files of
+      one stack that name one target with different outputs, and refuses
+      them. A second dialect for the same service needs a second
+      specification folder or a change to the grouping.
     why: |
-      A uniform POST is dxlib's own convention, needs no path parameters
-      read by a middleware, and avoids the boolean query parameter dxlib
+      A uniform POST is dxlib's own convention. It needs no middleware to
+      read path parameters. It avoids the boolean query parameter that dxlib
       cannot read. snake_case names let the standard list, create and read
-      operations work on the request as it arrives. Listing what is not enforced, instead of dropping it,
-      keeps the document from promising less than the design asks and the
-      server from claiming more than it does.
+      operations work on the request as it arrives. A list of what is not
+      enforced, instead of a drop, keeps two promises true. The document
+      does not promise less than the design asks. The server does not claim
+      more than it does.
     satisfies: [SA-39]

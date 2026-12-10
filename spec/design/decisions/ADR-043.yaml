@@ -4,34 +4,39 @@ decisions:
     title: The database reader names entities after their tables, carries a bigint as text, and asks for what a catalogue cannot hold
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/context]
     context: |
-      The first reader of specarch extract reads a PostgreSQL catalogue
-      dump into entities. A catalogue says less than a design does in some
-      places (no message for a constraint, no reason for a table without a
-      key) and more in others (indexes, CHAR padding, defaults that are
-      expressions), and its names are the database's, not the design's.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 76 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/decision]
+      The first reader of specarch extract reads a PostgreSQL catalogue dump
+      into entities. In some places a catalogue says less than a design
+      does. It has no message for a constraint, and no reason for a table
+      without a key. In others it says more: indexes, CHAR padding, and
+      defaults that are expressions. Its names are the database's, not the
+      design's.
     decision: |
-      Each table becomes the entity of its own name in PascalCase (loans is
-      Loans; a table outside the public schema gets its schema in front),
-      never singularised, and each column the field of its name in
-      camelCase. A bigint is a string with format int64; a smallint an
-      int32 bounded to its range; CHAR(n) a string of at most n characters,
-      with a line saying the padding is not held. A primary key, a foreign
-      key to a primary key (a relation named after the target table, via
-      the column) and a unique key are written as such; a check is written
-      as an expression when the subset can say it and the validator's own
-      checker accepts it, a check that is a list of allowed values becomes
-      the field's enum, and any other check is written by kind with a must
-      question for its expression. Every constraint's message, which no
-      catalogue holds, and a missing primary key are must questions,
-      decided by the stakeholder system-owner, which the tree declares as
-      inferred for the reviewer to rename. Every entity cites the
-      migrations folder and its table, and the folder is the source's one
-      clause. The source is keyed code unless --source-key says otherwise,
-      titled the code repository, with its url the repository's folder as
-      seen from the tree.
+      Each table becomes the entity of its own name in PascalCase, never
+      singularised. So loans is Loans. A table outside the public schema
+      gets its schema in front. Each column becomes the field of its name in
+      camelCase.
+
+      - A bigint is a string with format int64.
+      - A smallint is an int32 bounded to its range.
+      - CHAR(n) is a string of at most n characters, with a line that says
+        the reader does not hold the padding.
+      - A primary key, a foreign key to a primary key and a unique key
+        stay as such. A foreign key becomes a relation named after the
+        target table, via the column.
+      - A check becomes an expression when the subset can say it and the
+        validator's own checker accepts it.
+      - A check that is a list of allowed values becomes the field's enum.
+      - The reader writes any other check by kind, with a must question
+        for its expression.
+
+      Every constraint's message, which no catalogue holds, is a must
+      question. So is a missing primary key. The stakeholder system-owner
+      decides them. The tree declares that stakeholder as inferred, for the
+      reviewer to rename. Every entity cites the migrations folder and its
+      table, and the folder is the source's one clause. The source is keyed
+      code unless --source-key says otherwise. Its title is the code
+      repository. Its url is the repository's folder as seen from the tree.
     consequences: |
       Generating SQL from the extracted tree gives back the table names,
       since a PascalCase name in snake case is the table's own. The merge
@@ -39,19 +44,18 @@ decisions:
       by asking, not by a rule that turns plurals into singulars. A tree
       from a large database carries one question per table with
       constraints, which is the record of what the catalogue does not say.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 4 is in the passive voice ("is checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/why]
     why: |
-      A singular form is a guess, and it breaks on names English does not
-      inflect by rule; the table's own name is what the catalogue states,
-      and the plan's check (regenerate and compare) passes with it. A
-      bigint as text, because an integer carried in JSON needs bounds
-      inside 2^53, and the catalogue states no such bound; inventing one
-      would be a value the source does not say. A must question for each
-      message, because the schema requires one and the catalogue has
-      none, and a question is the one licence for a required key to be
-      missing. The expression is checked by the validator's own checker
-      before it is written, so a check that reads well in SQL but means
-      something else in the subset, a date plus a number, is asked about
-      instead of written wrong. The stakeholder system-owner, because a
-      question names who decides, and a reader cannot know the role.
+      A singular form is a guess, and it breaks on names that English does
+      not inflect by rule. The table's own name is what the catalogue
+      states, and the plan's check (regenerate and compare) passes with it.
+      A bigint is text, because an integer carried in JSON needs bounds
+      inside 2^53. The catalogue states no such bound, and an invented one
+      would be a value that the source does not say. Each message gets a
+      must question, because the schema requires one and the catalogue has
+      none. A question is the one licence for a required key to be missing.
+      The validator's own checker checks the expression before the reader
+      writes it. A check can read well in SQL but mean something else in the
+      subset, for example a date plus a number. The reader asks about such a
+      check instead of a wrong one. The stakeholder is system-owner, because
+      a question names who decides, and a reader cannot know the role.
     satisfies: [SA-44]

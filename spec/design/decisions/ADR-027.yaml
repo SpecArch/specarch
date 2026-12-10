@@ -4,38 +4,45 @@ decisions:
     title: The OpenAPI document in the standard dialect, and idioms in the plug-in request
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/context]
     context: |
       Plain Go services get their server interface from a standard OpenAPI
-      generator in strict mode, so the OpenAPI document is where the design
-      reaches the code. The document has to say everything a client needs
-      that SpecArch adds to OpenAPI, the refusals and the paging among
-      them, and a plug-in must render through the idioms that apply without
-      reading the project's files.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/decision]
+      generator in strict mode. So the OpenAPI document is where the design
+      reaches the code. The document has to say everything that a client
+      needs and that SpecArch adds to OpenAPI. This includes the refusals
+      and the paging. A plug-in must render through the idioms that apply,
+      and it must not read the project's files.
     decision: |
-      specarch-gen-openapi writes openapi.yaml, OpenAPI 3.1.0. Paths,
-      parameters, bodies and responses are the design's as they are; an
-      entity or an enum is a schema under components, and a field that
-      names one by $ref keeps beside it the keywords any field carries,
-      since OpenAPI 3.1's schemas are JSON Schema 2020-12, where a $ref
-      applies beside other keywords. A view's path that may have no value
-      and ends in a $ref is written as that $ref, which takes no type
-      beside it to add null to, with a warning at the path. SpecArch's own field
-      and operation keywords become x-specarch- extensions (permission,
-      limits, emits, satisfies, precision, scale, sensitivity, atRest,
-      lookup); rationale and test hints (why, cites, origin, mistakes,
-      guard, calls, algorithm) are not interface and are left out. A
-      response that names a problem type answers application/problem+json
-      with RFC 9457's problem schema and names the type in
-      x-specarch-problem; the catalogue is x-specarch-problems under
-      components. A list takes the names of the paginated-list idiom that
-      applies: as query parameters on a GET, as properties of the request
-      body on another method, and its answer is wrapped in the idiom's
-      envelope with totals bounded to 2^53 - 1. The security scheme is the
-      one the target's settings give under securityScheme; without it the
-      document has none, and each operation still names its permission. An
-      audited entity's schema carries the four audit fields as read-only.
+      specarch-gen-openapi writes openapi.yaml, OpenAPI 3.1.0.
+
+      - Paths, parameters, bodies and responses are the design's as they
+        are.
+      - An entity or an enum is a schema under components. A field that
+        names one by $ref keeps beside it the keywords that any field
+        carries. OpenAPI 3.1's schemas are JSON Schema 2020-12, where a $ref
+        applies beside other keywords.
+      - A view's path that may have no value and ends in a $ref becomes
+        that $ref, with a warning at the path. A $ref takes no type beside
+        it to add null to.
+      - SpecArch's own field and operation keywords become x-specarch-
+        extensions: permission, limits, emits, satisfies, precision, scale,
+        sensitivity, atRest, lookup.
+      - Rationale and test hints are not interface, and the document
+        leaves them out: why, cites, origin, mistakes, guard, calls,
+        algorithm.
+      - A response that names a problem type answers
+        application/problem+json with RFC 9457's problem schema. It names
+        the type in x-specarch-problem. The catalogue is x-specarch-problems
+        under components.
+      - A list takes the names of the paginated-list idiom that applies.
+        They are query parameters on a GET, and properties of the request
+        body on another method. The idiom's envelope wraps its answer, with
+        totals bounded to 2^53 - 1.
+      - The security scheme is the one that the target's settings give
+        under securityScheme. Without it the document has none, and each
+        operation still names its permission.
+      - An audited entity's schema carries the four audit fields as
+        read-only.
+
       Each implementation file in a plug-in's request carries its idioms
       with their content and the override.
     consequences: |
@@ -45,13 +52,13 @@ decisions:
       against an OpenAPI validator yet, which would be a new dependency;
       the test parses it back and checks its parts. Server code is the
       standard generator's.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/why]
     why: |
-      A made-up URI for a problem type would be a placeholder, so a type
-      without its own URI is named, not invented; RFC 9457 reserves only
-      about:blank. The security scheme is the implementation's choice, so
-      no default is guessed. The idiom's names are read from the request,
-      never written into the plug-in, or an override would change nothing.
+      A made-up URI for a problem type would be a placeholder. So the
+      document names a type without its own URI and does not invent one. RFC
+      9457 reserves only about:blank. The security scheme is the
+      implementation's choice, so the plug-in guesses no default. The
+      plug-in reads the idiom's names from the request and never holds them
+      in its code. Otherwise an override would change nothing.
     cites:
       - source: rfc-9457
         clause: "3.1.1"

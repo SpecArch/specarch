@@ -4,55 +4,58 @@ decisions:
     title: A page's events say where each leads, after the navigation flows of IFML
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("are decided by"); put who acts first; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/context]
     context: |
-      A page says what it shows and what a person can do on it, but only an
-      action of kind navigate says where it leads. Where a form goes once it
-      is submitted, what selecting a row of a list opens, and what follows
-      an operation run from a page are decided by whoever builds the screen,
-      so screens of one application drift apart and a reviewer sees the flow
-      only once it runs. OMG's Interaction Flow Modeling Language (IFML 1.0,
-      2015) is the standard for this part of a front end: view containers
-      and components raise events, and each event follows a navigation flow
-      to a target, carrying parameters. It came from fifteen years of
-      generating web front ends from models (WebML) and keeps events and
-      flows, not layout. WCAG 2.2, criterion 4.1.3, asks that a status
-      message reach a person without moving focus.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 6 has 71 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/decision]
+      A page says what it shows and what a person can do on it. But only an
+      action of kind navigate says where it leads. Whoever builds the screen
+      decides three things. They decide where a form goes once it is
+      submitted, and what a selected row of a list opens. They decide what
+      follows an operation run from a page. So screens of one application
+      drift apart, and a reviewer sees the flow only once it runs. OMG's
+      Interaction Flow Modeling Language (IFML 1.0, 2015) is the standard
+      for this part of a front end. In it, view containers and components
+      raise events. Each event follows a navigation flow to a target,
+      carrying parameters. It came from fifteen years of generating web
+      front ends from models (WebML). It keeps events and flows, not layout.
+      WCAG 2.2, criterion 4.1.3, asks that a status message reach a person
+      without moving focus.
     decision: |
       A form's onSubmitted, a list's onSelect and an operation action's then
       are page events. Each may navigate to a page, giving under with
-      exactly that page's route parameters, each from a field of the page's
-      entity (the record submitted, selected or acted on), and may carry a
-      message, a status message in a full sentence. An event on a page or an
-      action that does not raise it, a page that does not exist, a route
-      parameter missing or not the target's, a field the entity lacks and a
-      message that is not a full sentence are refused (flow). IFML's concepts are taken and its diagram notation
-      is not: the events are written on the page that raises them. The
-      techspec's screen-flow diagram draws every event. A flow, under
-      flows, is a task a person does across pages: its actor, a role that
-      must be allowed to open every page on the way and take every action a
-      step names, and its steps, each a
-      page and the event on it (select, submitted, or an action by its
-      label) that leads to the next step's page; it is drawn as its steps
-      and is a test subject. This decision is D3 of docs/ui-design.md and
+      exactly that page's route parameters. Each parameter comes from a
+      field of the page's entity: the record submitted, selected or acted
+      on. Each event may carry a message, a status message in a full
+      sentence. The validator refuses these (flow):
+
+      - an event on a page or an action that does not raise it;
+      - a page that does not exist;
+      - a route parameter that is missing or not the target's;
+      - a field that the entity lacks;
+      - a message that is not a full sentence.
+
+      SpecArch takes IFML's concepts and not its diagram notation. The
+      events go on the page that raises them. The techspec's screen-flow
+      diagram draws every event. A flow, under flows, is a task that a
+      person does across pages. It has an actor and steps. The actor is a
+      role that must be allowed to open every page on the way and take every
+      action that a step names. Each step is a page and the event on it that
+      leads to the next step's page. The event is select, submitted, or an
+      action by its label. The techspec draws a flow as its steps, and a
+      flow is a test subject. This decision is D3 of docs/ui-design.md, and
       the owner confirmed it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/consequences]
     consequences: |
       A reviewer reads where each step leads from the page itself and sees
-      it drawn, and a generator writes the navigation instead of guessing
-      it. A failed submission stays on its page; what it shows there is the
-      page's failed state, a decision of its own. A flow is checked against
-      the events, so a renamed action or a changed navigation that breaks a
-      task is caught where the task is written down, and an acceptance test
-      walks it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/why]
+      it drawn. A generator writes the navigation instead of a guess. A
+      failed submission stays on its page. What it shows there is the page's
+      failed state, a decision of its own. The validator checks a flow
+      against the events. So it catches a renamed action or a changed
+      navigation that breaks a task where the task is written down. An
+      acceptance test walks it.
     why: |
-      Writing an event on the page that raises it keeps one place for it,
-      as an action already is. Taking the route parameters from the
-      entity's fields makes each navigation checkable: a target page cannot
-      be opened without the parameter its route needs, and a misspelt field
-      is caught before a screen is built. A message rather than a free
-      callback keeps the design free of a stack's notification component,
-      which the generator chooses.
+      An event on the page that raises it keeps one place for it, as an
+      action already is. Route parameters from the entity's fields make each
+      navigation checkable. Nobody can open a target page without the
+      parameter that its route needs. The validator catches a misspelt field
+      before anyone builds a screen. A message rather than a free callback
+      keeps the design free of a stack's notification component. The
+      generator chooses that component.
     satisfies: [SA-42]

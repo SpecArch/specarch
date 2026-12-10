@@ -21,11 +21,11 @@ decisions:
       Notes. The traceability of an extracted specification back to its
       source is the citations the stated elements already carry; no second
       way to cite is added.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-018.yaml#/decisions/ADR-018/why]
     why: |
-      The citation is the provenance: "from the old design document,
-      section 4.2" is both the Note a reader wants and the proof the
-      element was stated. The trigger for the warning is declared rather
-      than inferred from the presence of one `origin`, so that marking one
-      element never turns a quiet specification into hundreds of warnings.
+      The citation is the provenance. "From the old design document, section
+      4.2" is both the Note a reader wants and the proof that someone stated
+      the element. The specification declares the trigger for the warning.
+      The validator does not infer it from the presence of one `origin`. So
+      marking one element never turns a quiet specification into hundreds of
+      warnings.
     satisfies: [SA-18]

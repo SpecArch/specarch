@@ -5,17 +5,16 @@ decisions:
     status: accepted
     date: "2026-10-07"
     context: The same interface has a contract and a build, and they change for different reasons.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-002.yaml#/decisions/ADR-002/decision]
     decision: |
-      Whatever a client of an interface must know is design: the kind of
-      interface (HTTP, messaging, command line), operations, paths,
-      parameters, bodies, responses and status codes, channels and messages,
-      commands, arguments, options and exit codes, and the permission each
-      needs. Whatever only the builders or operators of one implementation
-      need is implementation: code-generator settings, framework binding,
-      the CLI library, servers, hosts, ports and environments. A standalone
-      OpenAPI or AsyncAPI document is generated from the definition, never
-      kept by hand beside it.
+      Whatever a client of an interface must know is design. This is the
+      kind of interface (HTTP, messaging, command line) and its operations,
+      paths, parameters, bodies, responses and status codes. It is also
+      channels and messages, commands, arguments, options and exit codes,
+      and the permission each needs. Whatever only the builders or operators
+      of one implementation need is implementation. This is code-generator
+      settings, framework binding, the CLI library, servers, hosts, ports
+      and environments. SpecArch generates a standalone OpenAPI or AsyncAPI
+      document from the definition. Nobody keeps one by hand beside it.
     consequences: |
       The definition schema refuses stack-specific extension keys and the
       implementation schema has no design keywords; the validator reports

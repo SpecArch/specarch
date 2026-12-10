@@ -4,75 +4,79 @@ decisions:
     title: The Swift and Dart test plug-ins write the Go plug-in's tests through a harness of the same shape, for Swift Testing and for package:test or flutter_test
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 is in the passive voice ("is served by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/context]
     context: |
-      Step 7 of docs/test-generation.md: the tests target for Swift and
-      for Flutter. The Go plug-in writes one file of tests through a
-      Harness the project implements. generate finds a plug-in by the
-      implementation file's language, so a Flutter app, whose language
-      is Dart, is served by specarch-gen-tests-dart. docs/generators.md
-      accepts a target against a real project's hand-written test, and
-      no Swift or Flutter project among those SpecArch serves has one
-      yet.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 6 is in the passive voice ("is refused by"); put who acts first; sentence 7 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/decision]
+      Step 7 of docs/test-generation.md is the tests target for Swift and
+      for Flutter. The Go plug-in writes one file of tests through a Harness
+      that the project implements. generate finds a plug-in by the
+      implementation file's language. So specarch-gen-tests-dart serves a
+      Flutter app, whose language is Dart. docs/generators.md accepts a
+      target against a real project's hand-written test. No Swift or Flutter
+      project among those that SpecArch serves has one yet.
     decision: |
       Both plug-ins read the specification into the same model as the Go
-      plug-in, so the three write the same tests, calls and checks, and
-      differ only in the language. Swift: one file,
-      SpecArchDesignTests.swift, in Swift Testing, with its types and
-      checks in a caseless enum SpecArch and the project's
-      makeHarness(); a check records an issue at the line that called
-      it and the test goes on, as Go's t.Errorf does. Dart: two files,
-      specarch_design.dart with the types, the Harness and the checks,
-      and specarch_design_test.dart with the tests, which imports the
-      project's specarch_harness.dart for newHarness and the bodies; a
-      check fails the test where it stands. The test file writes each
-      import only when its main names something of it, so a
-      specification whose tests all have bodies written by hand gets no
-      import of the library, since dart analyze warns of an unused
-      import and a project's strict run fails on it. The harness methods
-      are asynchronous and may throw, in both. The implementation file's
-      testing framework picks the import: Swift Testing for Swift, and
-      package:test or flutter_test for Dart, package:test when the file
-      names none; any other is refused by name. Decimals and numbers are
-      compared exactly, whatever their length, with the standard library
-      only: the whole text must be a number, and both are brought to one
-      form, digits and a power of ten, before they are compared.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/consequences]
+      plug-in. So the three write the same tests, calls and checks, and
+      differ only in the language.
+
+      - Swift: one file, SpecArchDesignTests.swift, in Swift Testing. Its
+        types and checks are in a caseless enum SpecArch, with the project's
+        makeHarness(). A check records an issue at the line that called it,
+        and the test goes on, as Go's t.Errorf does.
+      - Dart: two files. specarch_design.dart holds the types, the Harness
+        and the checks. specarch_design_test.dart holds the tests and
+        imports the project's specarch_harness.dart for newHarness and the
+        bodies. A check fails the test where it stands.
+
+      The test file writes each import only when its main names something of
+      it. So a specification whose tests all have bodies written by hand
+      gets no import of the library. dart analyze warns of an unused import,
+      and a project's strict run fails on it. In both, the harness methods
+      are asynchronous and may throw. The implementation file's testing
+      framework picks the import. It is Swift Testing for Swift, and
+      package:test or flutter_test for Dart. It is package:test when the
+      file names none. The plug-in refuses any other framework by name. It
+      compares decimals and numbers exactly, whatever their length, with the
+      standard library only. The whole text must be a number. The plug-in
+      brings both to one form, digits and a power of ten, before it compares
+      them.
     consequences: |
-      A project on either stack gets the same tests as a Go project from
-      one specification, and writes one harness. The generated Dart files
-      are not in dart format's layout, so a project that checks its
-      format leaves them out, as it does any generated file. A project
-      on XCTest cannot use the Swift plug-in until it adds Swift Testing,
-      which runs beside XCTest in one test target. Until the first real
-      project on each stack writes a test by hand that the generated one
-      must match, the acceptance is the library lending example's tests
-      built in Swift and analyzed in Dart beside a harness that does
-      nothing, as for Go.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 48 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/why]
+      A project on either stack gets the same tests as a Go project from one
+      specification, and writes one harness. The generated Dart files are
+      not in the layout of dart format. So a project that checks its format
+      leaves them out, as it does any generated file. A project on XCTest
+      cannot use the Swift plug-in until it adds Swift Testing. Swift
+      Testing runs beside XCTest in one test target. The first real project
+      on each stack will write a test by hand that the generated one must
+      match. Until then, the acceptance is the library lending example's
+      tests, as for Go. They are built in Swift and analyzed in Dart beside
+      a harness that does nothing.
     why: |
-      Swift Testing over XCTest: it is the framework Swift 6 ships on
-      every platform it runs on, its #expect and Issue.record take the
-      caller's source location as a default argument, which gives a
-      helper the same failure line t.Helper gives in Go, and a test is a
-      plain function, so a test with a body written by hand is a call
-      like any other. XCTest needs a class per suite, SpecArch's own
-      Swift build already tests with Swift Testing, and supporting both
-      would be two ways to say one thing. A namespace keeps Value, Record,
-      Response and Harness from colliding with the project's own types,
-      which live in the same test target; Go has its own package for
-      that, and Dart has an import prefix. Dart's test runners look only
-      at files ending in _test.dart, and every Dart file is its own
-      library, so the types the project's harness needs go in a library
-      of their own that both import, rather than in the test file.
-      package:test and flutter_test export the same test, group and
-      fail, so they differ only in the import, and flutter_test is
-      needed for a widget test's binding. Asynchronous harness methods,
-      because a harness on either stack talks to a server, a database
-      or a widget tree; in Swift a synchronous method satisfies an
-      asynchronous requirement, and in Dart an async body that awaits
-      nothing does, so a harness that needs none of it loses nothing. The standard library alone for decimals,
-      because a decimal package would be a dependency, with its licence
-      and scan, that every project using the plug-in has to take.
+      Swift Testing wins over XCTest for three reasons:
+
+      - It is the framework that Swift 6 ships on every platform it runs
+        on.
+      - Its #expect and Issue.record take the caller's source location as
+        a default argument. This gives a helper the same failure line that
+        t.Helper gives in Go.
+      - A test is a plain function, so a test with a body written by hand
+        is a call like any other.
+
+      XCTest needs a class per suite. SpecArch's own Swift build already
+      tests with Swift Testing. Support for both would be two ways to say
+      one thing. A namespace keeps Value, Record, Response and Harness apart
+      from the project's own types, which live in the same test target. Go
+      has its own package for that, and Dart has an import prefix. Dart's
+      test runners look only at files that end in _test.dart, and every Dart
+      file is its own library. So the types that the project's harness needs
+      go in a library of their own that both import. They do not go in the
+      test file. package:test and flutter_test export the same test, group
+      and fail, so they differ only in the import. A widget test's binding
+      needs flutter_test.
+
+      The harness methods are asynchronous, because a harness on either
+      stack talks to a server, a database or a widget tree. In Swift, a
+      synchronous method satisfies an asynchronous requirement. In Dart, an
+      async body that awaits nothing does. So a harness that needs none of
+      it loses nothing. The standard library alone serves decimals. A
+      decimal package would be a dependency, with its licence and scan, that
+      every project using the plug-in has to take.
     satisfies: [SA-31]

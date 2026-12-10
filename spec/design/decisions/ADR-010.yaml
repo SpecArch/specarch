@@ -4,48 +4,44 @@ decisions:
     title: A specification is a folder tree with one root file, specarch.yaml
     status: accepted
     date: "2026-10-07"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/context]
     context: |
-      One file for a whole system grows past what a reader can navigate,
-      and the stages of the life cycle (requirements, design, tests,
-      deployment, commissioning) each have their own readers and their own
-      pace of change. Tools need one fixed name to find a project's root,
+      One file for a whole system grows past what a reader can navigate. The
+      stages of the life cycle each have their own readers and their own
+      pace of change. The stages are requirements, design, tests, deployment
+      and commissioning. Tools need one fixed name to find a project's root,
       as `go.mod`, `Cargo.toml` and `package.json` give theirs.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 39 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 8 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/decision]
     decision: |
-      A specification is one folder. Its root file is `specarch.yaml`,
-      which names the system, its version, the stages it keeps as folders
-      (`stages`) and the sources it cites. Each listed stage is a folder of
-      that name beside the root: `requirements/`, `design/`,
+      A specification is one folder. Its root file is `specarch.yaml`. The
+      root file names the system, its version, the stages it keeps as
+      folders (`stages`) and the sources it cites. Each listed stage is a
+      folder of that name beside the root: `requirements/`, `design/`,
       `implementation/<stack>/`, `tests/<scenario>/`, `deployment/`,
-      `commissioning/`. A file under a stage folder holds only that
-      stage's sections, and a sub-folder named after a section holds only
-      that section; the convention is one sub-folder per section and one
-      object per file where that helps the reader. Each test is a folder
-      holding `test.yaml` and its own data files, which the validator never
-      reads. A stage that is not listed has no folder, and its sections,
-      if any, are written in the root file, so a tiny specification is one
-      file. The hand-written explanation is `specarch.md` beside the root.
-      The validator merges the tree into one document, so every name is
-      unique within its section across the specification, and a reference
-      is the plain key it always was: `target: Loan`,
-      `$ref: "#/entities/Loan"`, `satisfies: [SA-1]`. No reference names
-      a file. A diagnostic names the file and line of the node, and the
-      YAML path in the merged document.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/why]
+      `commissioning/`. A file under a stage folder holds only that stage's
+      sections. A sub-folder named after a section holds only that section.
+      The convention is one sub-folder per section, and one object per file
+      where that helps the reader. Each test is a folder that holds
+      `test.yaml` and its own data files. The validator never reads those
+      data files. A stage that is not listed has no folder. Its sections, if
+      any, are in the root file, so a tiny specification is one file. The
+      hand-written explanation is `specarch.md` beside the root. The
+      validator merges the tree into one document. So every name is unique
+      within its section across the specification. A reference is the plain
+      key it always was: `target: Loan`, `$ref: "#/entities/Loan"`,
+      `satisfies: [SA-1]`. No reference names a file. A diagnostic names the
+      file and line of the node, and the YAML path in the merged document.
     why: |
       The folder names say what is inside, so a reader walks to a thing
-      instead of searching a file; the root file's `stages` list is the
-      specification's own claim of what it covers, and a folder that is
-      not listed, or a listed stage without a folder, is caught instead of
-      silently skipped. References stay plain keys because a file path in
-      a reference would break every time an object moved between files,
-      and the point of the tree is to let files be reorganised. Golden and
-      red stay a mark inside each test rather than two folders, because a
-      test moved between folders could then disagree with its content,
-      and tests group by subject, not by outcome. There is one root form,
-      not a separate single-file kind, because two ways to write the same
-      specification would be two things to learn and to support.
+      instead of searching a file. The root file's `stages` list is the
+      specification's own claim of what it covers. The validator catches a
+      folder that is not listed, or a listed stage without a folder. It does
+      not skip them silently. References stay plain keys because a file path
+      in a reference would break every time an object moved between files.
+      The point of the tree is to let people reorganise files. Golden and
+      red stay a mark inside each test rather than two folders. A test moved
+      between folders could then disagree with its content, and tests group
+      by subject, not by outcome. There is one root form, not a separate
+      single-file kind. Two ways to write the same specification would be
+      two things to learn and to support.
     consequences: |
       `specarch validate` finds a specification by its root file and reads
       nothing under it that the layout does not name. A single-file

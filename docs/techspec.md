@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 915 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 798 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -7369,21 +7369,21 @@ turns into a description of one implementation, and a second stack
 cannot reuse it. Stack details in the design also make every library
 upgrade look like a design change.
 
-Decision: A specification (the SpecArch Definition, SDF: `specarch.yaml` and its
-stage folders) holds the design: what the system is and does,
-including its interfaces as a client sees them.
-A SpecArch Implementation File (`<name>.<stack>.specarch-implementation.yaml`)
-holds one stack's implementation: language, toolchain, libraries,
-layout, mappings, generator settings, tasks, deployments and the
-decisions that depend on the stack. It names the specification and
-version it implements and has no keyword that adds design.
+Decision: A specification holds the design. It is the SpecArch Definition (SDF):
+`specarch.yaml` and its stage folders. The design is what the system
+is and does, including its interfaces as a client sees them. A
+SpecArch Implementation File
+(`<name>.<stack>.specarch-implementation.yaml`) holds the
+implementation of one stack. That is its language, toolchain,
+libraries, layout, mappings, generator settings, tasks and
+deployments. It also holds the decisions that depend on the stack. It
+names the specification and version it implements and has no keyword
+that adds design.
 
 Consequences: One design can have several implementations. Generators read the
 definition for design and the implementation for target choices. The
 validator checks both kinds and that an implementation's references
 resolve in its definition.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-001.yaml#/decisions/ADR-001/decision]
 
 ### ADR-002: The interface boundary between the two kinds
 
@@ -7391,21 +7391,19 @@ Status: accepted, 2026-10-07.
 
 Context: The same interface has a contract and a build, and they change for different reasons.
 
-Decision: Whatever a client of an interface must know is design: the kind of
-interface (HTTP, messaging, command line), operations, paths,
-parameters, bodies, responses and status codes, channels and messages,
-commands, arguments, options and exit codes, and the permission each
-needs. Whatever only the builders or operators of one implementation
-need is implementation: code-generator settings, framework binding,
-the CLI library, servers, hosts, ports and environments. A standalone
-OpenAPI or AsyncAPI document is generated from the definition, never
-kept by hand beside it.
+Decision: Whatever a client of an interface must know is design. This is the
+kind of interface (HTTP, messaging, command line) and its operations,
+paths, parameters, bodies, responses and status codes. It is also
+channels and messages, commands, arguments, options and exit codes,
+and the permission each needs. Whatever only the builders or operators
+of one implementation need is implementation. This is code-generator
+settings, framework binding, the CLI library, servers, hosts, ports
+and environments. SpecArch generates a standalone OpenAPI or AsyncAPI
+document from the definition. Nobody keeps one by hand beside it.
 
 Consequences: The definition schema refuses stack-specific extension keys and the
 implementation schema has no design keywords; the validator reports
 both with their own rule.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-002.yaml#/decisions/ADR-002/decision]
 
 ### ADR-003: The validator applies the published JSON Schema first, then its own rules
 
@@ -7432,16 +7430,17 @@ Status: accepted, 2026-10-07.
 Context: A check or a formula kept as free text cannot be told apart from a
 typo. A grammar of SpecArch's own would be one more thing to learn.
 CEL keeps int, uint and double apart and never converts between them
-by itself; its authors did that because an implicit conversion is
-where precision is lost without anyone noticing.
+by itself. Its authors did that because an implicit conversion loses
+precision without anyone noticing.
 
-Decision: Checks and formulas are written in a small subset of CEL with CEL's
-type rules: no implicit conversion, every conversion written, and a
-lossy one only after the rounding is written. SpecArch adds three
-types CEL lacks: decimal (CEL serves protocol buffers, which have no
-decimal, and money needs one), date and enum values. It is stricter
-than CEL in one place: numbers of different types are not compared
-without a conversion, so every operator follows one rule.
+Decision: Checks and formulas use a small subset of CEL with CEL's type rules.
+There is no implicit conversion, and every conversion is written. A
+lossy conversion comes only after the rounding is written. SpecArch
+adds three types CEL lacks: decimal, date and enum values. CEL serves
+protocol buffers, which have no decimal, and money needs one. SpecArch
+is stricter than CEL in one place. It does not compare numbers of
+different types without a conversion, so every operator follows one
+rule.
 
 Consequences: A reader who knows C, Java or JavaScript reads the expressions. A
 formula's result has exactly its declared type, and a worked example
@@ -7449,13 +7448,7 @@ is checked to the last digit. Generators translate a parsed
 expression, and a construct the target cannot express is an error
 at its entry (ADR-086).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/why]
-
-**Insight:** CEL keeps int, uint and double apart and never converts between them by itself because an implicit conversion is where precision is lost without anyone noticing; a subset of a real language is one less grammar to learn and cannot drift from it.
+**Insight:** CEL keeps int, uint and double apart and never converts between them by itself. An implicit conversion loses precision without anyone noticing. A subset of a real language is one less grammar to learn, and it cannot drift from that language.
 
 **Note:** From Common Expression Language, language definition, 2024: CEL has no implicit numeric conversion: int, uint and double are distinct types and arithmetic on mixed types is an error. <https://github.com/google/cel-spec/blob/master/doc/langdef.md>
 
@@ -7474,9 +7467,7 @@ error.
 
 Consequences: Editors and CI can parse the output. Tests assert the exact lines.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/why]
-
-**Insight:** A reader fixes a file in one pass when every problem is on the screen at once, and a stable rule name is what a test and a reader look up.
+**Insight:** A reader fixes a file in one pass when every problem is on the screen at once. A test and a reader look up a stable rule name.
 
 ### ADR-006: Commands are part of meta-model 0.1
 
@@ -7485,15 +7476,13 @@ Status: accepted, 2026-10-07.
 Context: SpecArch's own specification is a command-line tool, and the
 meta-model could describe HTTP and events but not a command line.
 
-Decision: `commands` is added to 0.1 as an additive keyword: summary, permission,
-arguments, options, files read and written, standard output and error,
-exit codes and the algorithm a command runs. Other non-HTTP interfaces
-(gRPC, file exchange, Bluetooth or serial, a menu-bar UI) stay 0.2
-items.
+Decision: `commands` joins 0.1 as an additive keyword. It holds the summary,
+permission, arguments, options, files read and written, standard
+output and error, and exit codes. It also holds the algorithm a
+command runs. Other non-HTTP interfaces stay 0.2 items: gRPC, file
+exchange, Bluetooth or serial, and a menu-bar UI.
 
 Consequences: Existing files stay valid. The validator checks a command's permission and algorithm like an operation's.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-006.yaml#/decisions/ADR-006/decision]
 
 ### ADR-007: File names say which kind of file they are
 
@@ -7525,20 +7514,18 @@ in one plain sentence.
 
 Consequences: A keyword, option or message that needs explaining is a defect to fix, not documentation to add.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-008.yaml#/decisions/ADR-008/why]
-
-**Insight:** Attention is the scarce resource of every reader, tired, new or six months later; a format that spends it on itself leaves less for the system.
+**Insight:** Attention is the scarce resource of every reader: a tired reader, a new reader, or a reader six months later. A format that spends attention on itself leaves less for the system.
 
 ### ADR-009: Types are concrete, and the design says how they travel
 
 Status: accepted, 2026-10-07.
 
-Context: Implementations differ in exactly the places an abstract type hides:
-a JavaScript number is a 64-bit float, so an int64 above 2^53 loses
-digits, and a string of digits is easily read as a number. JSON Schema
-separates `type` (the JSON value) from `format` (what it means), and
-OpenAPI uses `format` for widths such as int32 and int64, so a client
-knows the range before it parses a value.
+Context: Implementations differ in exactly the places an abstract type hides. A
+JavaScript number is a 64-bit float, so an int64 above 2^53 loses
+digits. A reader easily takes a string of digits for a number. JSON
+Schema separates `type` (the JSON value) from `format` (what it
+means). OpenAPI uses `format` for widths such as int32 and int64, so a
+client knows the range before it parses a value.
 
 Decision: Every field has a concrete type: an integer names int32, int64 or
 uint64, a number names double, a decimal names precision and scale.
@@ -7550,8 +7537,6 @@ Consequences: Every implementation reads the same range and representation from 
 design. The validator refuses an unbounded int64 carried as a JSON
 number.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-009.yaml#/decisions/ADR-009/context]
-
 **Note:** From ECMA-262, ECMAScript language specification, the Number type, 2025: The Number type is a double-precision 64-bit IEEE 754 value, so an integer above 2^53 cannot be held exactly. <https://tc39.es/ecma262/#sec-ecmascript-language-types-number-type>
 
 **Note:** From JSON Schema, a media type for describing JSON documents, 2020-12: type names the JSON value; format names what the value is. <https://json-schema.org/specification>
@@ -7562,31 +7547,30 @@ number.
 
 Status: accepted, 2026-10-07.
 
-Context: One file for a whole system grows past what a reader can navigate,
-and the stages of the life cycle (requirements, design, tests,
-deployment, commissioning) each have their own readers and their own
-pace of change. Tools need one fixed name to find a project's root,
+Context: One file for a whole system grows past what a reader can navigate. The
+stages of the life cycle each have their own readers and their own
+pace of change. The stages are requirements, design, tests, deployment
+and commissioning. Tools need one fixed name to find a project's root,
 as `go.mod`, `Cargo.toml` and `package.json` give theirs.
 
-Decision: A specification is one folder. Its root file is `specarch.yaml`,
-which names the system, its version, the stages it keeps as folders
-(`stages`) and the sources it cites. Each listed stage is a folder of
-that name beside the root: `requirements/`, `design/`,
+Decision: A specification is one folder. Its root file is `specarch.yaml`. The
+root file names the system, its version, the stages it keeps as
+folders (`stages`) and the sources it cites. Each listed stage is a
+folder of that name beside the root: `requirements/`, `design/`,
 `implementation/<stack>/`, `tests/<scenario>/`, `deployment/`,
-`commissioning/`. A file under a stage folder holds only that
-stage's sections, and a sub-folder named after a section holds only
-that section; the convention is one sub-folder per section and one
-object per file where that helps the reader. Each test is a folder
-holding `test.yaml` and its own data files, which the validator never
-reads. A stage that is not listed has no folder, and its sections,
-if any, are written in the root file, so a tiny specification is one
-file. The hand-written explanation is `specarch.md` beside the root.
-The validator merges the tree into one document, so every name is
-unique within its section across the specification, and a reference
-is the plain key it always was: `target: Loan`,
-`$ref: "#/entities/Loan"`, `satisfies: [SA-1]`. No reference names
-a file. A diagnostic names the file and line of the node, and the
-YAML path in the merged document.
+`commissioning/`. A file under a stage folder holds only that stage's
+sections. A sub-folder named after a section holds only that section.
+The convention is one sub-folder per section, and one object per file
+where that helps the reader. Each test is a folder that holds
+`test.yaml` and its own data files. The validator never reads those
+data files. A stage that is not listed has no folder. Its sections, if
+any, are in the root file, so a tiny specification is one file. The
+hand-written explanation is `specarch.md` beside the root. The
+validator merges the tree into one document. So every name is unique
+within its section across the specification. A reference is the plain
+key it always was: `target: Loan`, `$ref: "#/entities/Loan"`,
+`satisfies: [SA-1]`. No reference names a file. A diagnostic names the
+file and line of the node, and the YAML path in the merged document.
 
 Consequences: `specarch validate` finds a specification by its root file and reads
 nothing under it that the layout does not name. A single-file
@@ -7596,13 +7580,7 @@ keep their suffix, because several stacks sit side by side under
 per target, `<target>.md`, in the folder the implementation file
 names, since one specification is one document.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 39 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 8 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-010.yaml#/decisions/ADR-010/why]
-
-**Insight:** The folder names say what is inside, so a reader walks to a thing instead of searching a file; the root file's `stages` list is the specification's own claim of what it covers, and a folder that is not listed, or a listed stage without a folder, is caught instead of silently skipped. References stay plain keys because a file path in a reference would break every time an object moved between files, and the point of the tree is to let files be reorganised. Golden and red stay a mark inside each test rather than two folders, because a test moved between folders could then disagree with its content, and tests group by subject, not by outcome. There is one root form, not a separate single-file kind, because two ways to write the same specification would be two things to learn and to support.
+**Insight:** The folder names say what is inside, so a reader walks to a thing instead of searching a file. The root file's `stages` list is the specification's own claim of what it covers. The validator catches a folder that is not listed, or a listed stage without a folder. It does not skip them silently. References stay plain keys because a file path in a reference would break every time an object moved between files. The point of the tree is to let people reorganise files. Golden and red stay a mark inside each test rather than two folders. A test moved between folders could then disagree with its content, and tests group by subject, not by outcome. There is one root form, not a separate single-file kind. Two ways to write the same specification would be two things to learn and to support.
 
 **Note:** From The go command, Go documentation, 1.26: The go command finds a module by walking up to the directory that holds go.mod; one fixed file name marks the root. <https://go.dev/doc/>
 
@@ -7617,31 +7595,38 @@ acceptance on the real installation after its tests. Each of those
 has an established standard that says what to write down, and
 projects that skip them find out at handover.
 
-Decision: Six stages, in life-cycle order, each a folder and a set of
-sections. Requirements: `stakeholders`, `needs`, `requirements`
-(statement, kind, priority, status, acceptance criteria,
-verification method, the needs it refines), `glossary`,
-`assumptions`, `constraints`. Design: the sections 0.1 had. Tests:
-the design tests, each with a level, system or acceptance; unit and
-integration suites stay in the implementation file. Deployment:
-`environments` (what each is for and which one a release goes to
-next), `configuration` (each setting with its type and whether it is
-a secret; a secret's value is never in a specification), `release`
-and `rollback` as steps with a check each, and `migrations`.
-Commissioning: `checks` on the installed system (smoke, end-to-end,
-performance, security, data), each in a named environment with its
-steps, and `signoff` with the acceptance criteria and the roles that
-sign. The results of a commissioning run are records, not design:
-they live outside the specification, one file per run under
+Decision: There are six stages, in life-cycle order. Each stage is a folder and
+a set of sections.
+
+- Requirements: `stakeholders`, `needs`, `requirements`, `glossary`,
+  `assumptions`, `constraints`. A requirement holds its statement,
+  kind, priority, status, acceptance criteria, verification method and
+  the needs it refines.
+- Design: the sections 0.1 had.
+- Tests: the design tests, each with a level, system or acceptance.
+  Unit and integration suites stay in the implementation file.
+- Deployment: `environments`, `configuration`, `release`, `rollback`
+  and `migrations`. An environment says what it is for and which one a
+  release goes to next. A setting has its type and says whether it is
+  a secret. A secret's value is never in a specification. `release`
+  and `rollback` are steps with a check each.
+- Commissioning: `checks` on the installed system (smoke,
+  end-to-end, performance, security, data), and `signoff`. Each check
+  is in a named environment with its steps. `signoff` holds the
+  acceptance criteria and the roles that sign.
+
+The results of a commissioning run are records, not design. They live
+outside the specification, one file per run under
 `records/commissioning/` beside the specification's folder, as
 `docs/conventions.md` describes. Nothing is mandatory except what a
-stage the specification keeps needs: a project starts with
-requirements alone and adds stages as it reaches them. Design
-elements name the requirements they satisfy; tests and checks name
-the ones they verify; a requirement names the needs it refines. Once
-a later stage exists, the validator warns for every requirement
-nothing satisfies or verifies, every need nothing refines, and every
-requirement without acceptance criteria.
+stage the specification keeps needs. A project starts with
+requirements alone and adds stages as it reaches them. Design elements
+name the requirements they satisfy. Tests and checks name the ones
+they verify. A requirement names the needs it refines. Once a later
+stage exists, the validator warns for three things. It warns for every
+requirement that nothing satisfies or verifies, and every need that
+nothing refines. It also warns for every requirement without
+acceptance criteria.
 
 Consequences: The techspec gains chapters 2, 7, 12 and 13 from the new stages,
 with the traceability matrix. The documentor makes one document per
@@ -7649,11 +7634,7 @@ stage from the same tree. The validator has rules for the new links
 (need, stakeholder, environment, setting), for secrets
 (secret_value), and the four traceability warnings.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 5 has 45 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-011.yaml#/decisions/ADR-011/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-011.yaml#/decisions/ADR-011/why]
-
-**Insight:** The stages are those of ISO/IEC/IEEE 12207's technical processes, so a reader who knows the standard knows the folders, and each section's fields are the attributes the standard for that stage asks for: 29148 for requirements, 29119 for tests, 12207's transition and validation processes for deployment and commissioning, and the site acceptance test of IEC 62381 for the checks. Traceability is warned, not refused, because a specification is written in order and the gaps are its to-do list. Records are kept out of the specification because a result is a fact about one run, not about the design, and a design file that changed on every run would be a change log. Stakeholders and signers are roles, not people, so the specification holds no personal data.
+**Insight:** The stages are those of the technical processes of ISO/IEC/IEEE 12207. So a reader who knows the standard knows the folders. Each section's fields are the attributes that the standard for that stage asks for. These are 29148 for requirements and 29119 for tests. They are the transition and validation processes of 12207 for deployment and commissioning. They are the site acceptance test of IEC 62381 for the checks. Traceability gives a warning, not a refusal. People write a specification in order, and the gaps are its to-do list. Records stay out of the specification because a result is a fact about one run, not about the design. A design file that changed on every run would be a change log. Stakeholders and signers are roles, not people, so the specification holds no personal data.
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4: The technical processes, from stakeholder needs and requirements definition (6.4.2) to verification (6.4.9), transition (6.4.10) and validation (6.4.11). <https://www.iso.org/standard/63712.html>
 
@@ -7677,25 +7658,25 @@ stage from the same tree. The validator has rules for the new links
 
 Status: accepted, 2026-10-07.
 
-Context: A reader of a specification, and the documents made from it, wants
-to know why an element is the way it is and which standard,
-regulation, document or interview asked for it. Decision records
-carry a context and consequences but no named rationale, and
-nothing else carried one at all.
+Context: A reader of a specification, and of the documents made from it, wants
+to know why an element is the way it is. The reader also wants to know
+which standard, regulation, document or interview asked for it.
+Decision records carry a context and consequences but no named
+rationale. Nothing else carried one at all.
 
-Decision: Two optional fields on every element at every stage, the same
-everywhere: `why`, the rationale in plain words, and `cites`, a list
-of citations. A citation names a source by key, the clause where
+Decision: Every element at every stage has two optional fields, the same
+everywhere. `why` is the rationale in plain words, and `cites` is a
+list of citations. A citation names a source by key, the clause where
 relevant, and what the source says that applies here (`says`). The
-sources themselves are declared once, under `sources` in the root
-file, with their kind (standard, regulation, document, interview,
-system or an external requirement set), title, edition, author and
-URL. The validator refuses a citation of a source that is not
-declared. A decision keeps its context, decision and consequences
-and gains `why` like everything else: the context is what was true
-and at stake, `why` the reasoning that led from it to the decision.
-The documentor renders `why` as an Insight block and each citation
-as a Note block.
+root file declares the sources once, under `sources`. Each source has
+its kind, title, edition, author and URL. The kind is standard,
+regulation, document, interview, system or an external requirement
+set. The validator refuses a citation of a source that is not
+declared. A decision keeps its context, decision and consequences and
+gains `why` like everything else. The context is what was true and at
+stake. `why` is the reasoning that led from it to the decision. The
+documentor renders `why` as an Insight block and each citation as a
+Note block.
 
 Consequences: Design, deployment, commissioning and implementation elements all
 take `why` and `cites`; the schema allows them wherever an element
@@ -7703,13 +7684,7 @@ has a description. An external requirement set is a source of kind
 requirement-set, declared with its prefix, and a link into it resolves
 through that prefix.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-012.yaml#/decisions/ADR-012/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 30 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-012.yaml#/decisions/ADR-012/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-012.yaml#/decisions/ADR-012/why]
-
-**Insight:** Two fields rather than one, because a conclusion and a quotation are different things and are read differently: a reader can skip every Insight and still read the document, or read only the Notes to see what the standards require. Sources are a registry rather than written inline in each citation, because a standard cited twenty times would otherwise carry its title and edition twenty times and drift between them, and the index of sources at the end of a document needs one entry per source. `says` rather than `requires`, because an interview or a book does not require; it says.
+**Insight:** There are two fields rather than one, because a conclusion and a quotation are different things. A reader reads them differently. A reader can skip every Insight and still read the document. A reader can also read only the Notes to see what the standards require. Sources are a registry, not text written inline in each citation. Otherwise a standard cited twenty times would carry its title and edition twenty times, and they would drift apart. The index of sources at the end of a document also needs one entry per source. The field is `says` rather than `requires`, because an interview or a book does not require. It says.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.8: Rationale and source are attributes a requirement should carry. <https://www.iso.org/standard/72089.html>
 
@@ -7725,18 +7700,23 @@ Separate programs (a spec2doc, a doc2spec, a spec2code) would each
 carry a parser, a diagnostic format and a version of their own, and
 drift apart.
 
-Decision: One program, `specarch`, with verbs named by direction: `validate`
-checks; `document <target>` goes from the specification to a
-document; `generate <target>` goes from the specification to code,
-SQL, OpenAPI, UI or tests; `extract <source>` goes from existing
-code or documents to a specification (designed now, built when the
-first real project needs it); `version` says which SpecArch this is.
-A code target the program does not build in is produced by the
-executable `specarch-gen-<target>` found on PATH, the pattern of
+Decision: There is one program, `specarch`. Its verbs name a direction.
+
+- `validate` checks.
+- `document <target>` goes from the specification to a document.
+- `generate <target>` goes from the specification to code, SQL,
+  OpenAPI, UI or tests.
+- `extract <source>` goes from existing code or documents to a
+  specification. It is designed now and built when the first real
+  project needs it.
+- `version` says which SpecArch this is.
+
+A code target that the program does not build in comes from the
+executable `specarch-gen-<target>` on PATH. This is the pattern of
 `protoc-gen-*`, `git-*` and `kubectl-*`. The program validates the
-specification, passes it to the plug-in on its standard input as
-JSON, and takes the files to write back on the plug-in's standard
-output; the program writes them, compares them with `--check`, and
+specification and passes it to the plug-in on its standard input as
+JSON. It takes the files to write back on the plug-in's standard
+output. The program writes them and compares them with `--check`. It
 refuses a path outside the target's folder.
 
 Consequences: The techspec target moves from `generate` to `document`. `generate`
@@ -7744,11 +7724,7 @@ has no built-in target until a real project needs one; every target
 is a plug-in. The implementation file names the folder of each
 document and code target under `targets`.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 2 is in the passive voice ("is produced by"); put who acts first; sentence 3 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-013.yaml#/decisions/ADR-013/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-013.yaml#/decisions/ADR-013/why]
-
-**Insight:** One name to learn and install; `specarch help` lists everything; one parser, one validator, one diagnostic format and one version shared by every verb, so a file's header can say which SpecArch made it and the answer is one number. Verbs named by direction read as what they do. Plug-ins on PATH let anyone add a target in any language without changing the program, and the protoc protocol, in which the plug-in never touches the disk, keeps the rules that every target must follow (only its folder, `--check`) in one place instead of in every plug-in.
+**Insight:** There is one name to learn and install, and `specarch help` lists everything. Every verb shares one parser, one validator, one diagnostic format and one version. So a file's header can say which SpecArch made it, and the answer is one number. Verbs named by direction read as what they do. Plug-ins on PATH let anyone add a target in any language without a change to the program. In the protoc protocol, the plug-in never touches the disk. So the rules that every target must follow (only its folder, `--check`) stay in one place instead of in every plug-in.
 
 **Note:** From Protocol buffers compiler plug-in protocol, plugin.proto, 2024: A plug-in reads a CodeGeneratorRequest from standard input and writes a CodeGeneratorResponse to standard output; protoc writes the files. <https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/compiler/plugin.proto>
 
@@ -7760,26 +7736,20 @@ Status: accepted, 2026-10-07.
 
 Context: With requirements inside the specification, `requirements` is the
 section that holds them. The same word on every element, as the list
-of requirements it serves, would mean two things at two levels, and
-a reader would have to look at the indentation to tell which.
+of requirements it serves, would mean two things at two levels. A
+reader would have to look at the indentation to tell which.
 
 Decision: A design or deployment element names the requirements it meets under
-`satisfies`; a test or a commissioning check names the ones it shows
-to be met under `verifies`; a requirement names the needs it comes
+`satisfies`. A test or a commissioning check names the ones it shows
+to be met under `verifies`. A requirement names the needs it comes
 from under `needs`. The IDs are those of the `requirements` section,
-or of an external requirement set declared under `sources` with its
-prefix.
+or of an external requirement set. Such a set is declared under
+`sources` with its prefix.
 
 Consequences: The validator checks both links and derives the traceability
 warnings from them. The techspec's matrix has one column for each.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-014.yaml#/decisions/ADR-014/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-014.yaml#/decisions/ADR-014/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-014.yaml#/decisions/ADR-014/why]
-
-**Insight:** Satisfy and verify are the names of these two relations in requirements engineering and in SysML, so a reader who knows them pays nothing, and the two words make the two columns of the traceability matrix, satisfied by and verified by, say themselves.
+**Insight:** Satisfy and verify are the names of these two relations in requirements engineering and in SysML. So a reader who knows them pays nothing. The two words also name the two columns of the traceability matrix, satisfied by and verified by.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.5.2: Requirements activities in verification trace each requirement to the verification that shows it is met. <https://www.iso.org/standard/72089.html>
 
@@ -7787,64 +7757,53 @@ warnings from them. The techspec's matrix has one column for each.
 
 Status: accepted, 2026-10-07.
 
-Context: A document shows an element either under a heading of its own (an
-entity, an operation, a requirement in the requirements
-specification, a decision) or as one row of a table (a stakeholder,
-a need, a setting, a step). A table cell cannot hold a paragraph,
-and an Insight or a Note can be several sentences long.
+Context: A document shows an element in one of two ways. It shows it under a
+heading of its own: an entity, an operation, a requirement in the
+requirements specification, a decision. Or it shows it as one row of a
+table: a stakeholder, a need, a setting, a step. A table cell cannot
+hold a paragraph, and an Insight or a Note can be several sentences
+long.
 
-Decision: An Insight is one paragraph that starts with `Insight:` in bold; a
-Note is one paragraph that starts with `Note:` in bold and reads
-"From <title>, <edition>, clause <clause>: <what it says>", followed
-by the source's URL when it has one. Under an element's own heading
-they follow its description, the Insight first. For elements shown
-as rows, they follow the table, each labelled with the row's name
-(`Insight on LIB-5:`). Every document that cites a source ends with
-a Sources table of exactly the sources its Notes name. The
-traceability matrix names elements by ID only and carries no
-Insights; they are in the documents that describe the elements.
+Decision: An Insight is one paragraph that starts with `Insight:` in bold. A
+Note is one paragraph that starts with `Note:` in bold. It reads "From
+<title>, <edition>, clause <clause>: <what it says>". The source's URL
+follows when it has one. Under an element's own heading, they follow
+its description, the Insight first. For elements shown as rows, they
+follow the table. Each one has the row's name as its label (`Insight
+on LIB-5:`). Every document that cites a source ends with a Sources
+table. The table holds exactly the sources its Notes name. The
+traceability matrix names elements by ID only and carries no Insights.
+The Insights are in the documents that describe the elements.
 
 Consequences: A decision's why is its Insight, so decisions no longer have a Why
 paragraph of their own. Documents grow where the specification
 explains itself, and stay as they were where it does not.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-015.yaml#/decisions/ADR-015/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-015.yaml#/decisions/ADR-015/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-015.yaml#/decisions/ADR-015/why]
-
-**Insight:** A bold label and no other mark is the least a reader has to learn: plain Markdown, readable as text, with no symbol to decode, and the same in every document. Placing a row's Insight after the table keeps the table scannable and still puts the reasoning one glance away, named by the same key the row shows.
+**Insight:** A bold label and no other mark is the least a reader has to learn. It is plain Markdown, readable as text, with no symbol to decode, and the same in every document. A row's Insight after the table keeps the table easy to scan. It still puts the reasoning one glance away, named by the same key the row shows.
 
 ### ADR-016: The first documents are the ones the specification already holds
 
 Status: accepted, 2026-10-07.
 
 Context: DocumentTarget names eight documents. The specification holds the
-whole of what five of them need: the requirements stage, the tests,
-the traceability links, the deployment stage with the
-implementation's installations, and the commissioning stage. The
-user manual and the operations guide need task-by-task instructions
-and operational procedures that no section holds yet.
+whole of what five of them need. These are the requirements stage, the
+tests, the traceability links, the deployment stage with the
+implementation's installations, and the commissioning stage. The user
+manual and the operations guide need task-by-task instructions and
+operational procedures. No section holds these yet.
 
-Decision: techspec, requirements, testplan, traceability, deployment and
-commissioning are built; manual and operations wait until the
+Decision: SpecArch builds techspec, requirements, testplan, traceability,
+deployment and commissioning. Manual and operations wait until the
 specification can say what they need. Each document is one file,
-<target>.md, in the folder the implementation file's targets name
-for it; SpecArch's own and the example's go into their docs/
-folder, beside the hand-written documents, whose names they do not
-share.
+<target>.md, in the folder that the implementation file's targets name
+for it. SpecArch's own documents and the example's go into their docs/
+folder. They sit beside the hand-written documents, and they do not
+share their names.
 
 Consequences: `specarch document manual` and `operations` answer with status 2.
 CI runs --check for every built target.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/why]
-
-**Insight:** A document made from data the specification does not have would be a template with blanks, which is a document someone writes by hand anyway. The five built now pay off at once: they are what a project hands over at each stage, and they cannot drift from the specification because CI checks them.
+**Insight:** A document made from data the specification does not have would be a template with blanks. Someone writes such a document by hand anyway. The five built now pay off at once. A project hands them over at each stage. They cannot drift from the specification because CI checks them.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018: A requirements specification presents the stakeholders, their needs and the requirements with their attributes. <https://www.iso.org/standard/72089.html>
 
@@ -7861,30 +7820,38 @@ key is a schema error. The owner asked for a partial mode in which
 incomplete elements are allowed and reported instead of failing.
 
 Decision: A section `questions`, which every stage folder may hold, names what
-is not known: the question, its kind (decision or material), its
-priority (must, should, could), what it blocks (a stage, a section,
-or a pointer to an element or to one key of it), who decides, and
-the options when the answer is a choice. A required key missing at or
-under a pointer a must question blocks is covered, as are the warnings
-about that element and the idiom checks on it: a pointer to an element,
-written out in part or only by name as an empty mapping, covers what
-is missing at or under it, and a pointer to a key that is not there
-covers that key alone. Covered too are a permission no role grants when the question
-blocks that permission, since the grant is written in a role and not
-under the permission, a response that names no problem while
-problem types are declared when the question blocks its problem,
-since the problem is the key missing, and a schema or a view named
-like an entity, or a schema like a view, when the question blocks
-that schema or view, since merge writes both from trees that each
-pass on their own and asks whether they are one element (ADR-132);
-nothing else is. A missing key is never taken
-as the cause of another error at the same element, so an error the
-question does not cover is still reported beside it. validate counts
-the open questions and lists none; `gaps` and the document
-`questions` list them with what they hold up. A question is written in the folder of
-the stage it blocks and is removed when answered; the decision that
-answered it names it under `answers`, and the validator refuses an
-accepted decision that answers a question still present.
+is not known. Each question holds the question and its kind (decision
+or material). It holds its priority (must, should, could) and what it
+blocks. What it blocks is a stage, a section, or a pointer to an
+element or to one key of it. It also holds who decides, and the
+options when the answer is a choice.
+
+A must question covers a required key that is missing at or under a
+pointer it blocks. It also covers the warnings about that element and
+the idiom checks on it. A pointer to an element covers what is missing
+at or under it. The element can be written out in part, or only by
+name as an empty mapping. A pointer to a key that is not there covers
+that key alone. The question also covers three more cases:
+
+- a permission that no role grants, when the question blocks that
+  permission, since a role holds the grant and the permission does
+  not;
+- a response that names no problem while problem types are declared,
+  when the question blocks its problem, since the problem is the key
+  missing;
+- a schema or a view named like an entity, or a schema named like a
+  view, when the question blocks that schema or view. Merge writes
+  both from trees that each pass on their own and asks whether they
+  are one element (ADR-132).
+
+Nothing else is covered. A missing key is never taken as the cause of
+another error at the same element. So an error that the question does
+not cover is still reported beside it. validate counts the open
+questions and lists none. `gaps` and the document `questions` list
+them with what they hold up. A question goes in the folder of the
+stage it blocks, and its author removes it when it is answered. The
+decision that answered it names it under `answers`. The validator
+refuses an accepted decision that answers a question still present.
 
 Consequences: There is no partial-mode switch: a specification with open questions
 is partial, one without is complete. `questions` is the one section
@@ -7893,11 +7860,7 @@ or `implementation/`, whose other entries are folders. Seven rules
 join the Rule enum. The questions are reported on standard error by
 validate only as a count.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 2 has 67 words, more than 25 for a description; sentence 3 has 98 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-017.yaml#/decisions/ADR-017/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-017.yaml#/decisions/ADR-017/why]
-
-**Insight:** A placeholder looks like data; a question says it is not data, and says who turns it into data and what waits. Covering only what a question names keeps the rule "nothing half-defined is accepted as defined": the element is accepted as open, not as defined, and generation refuses it. One section in every stage folder, rather than a root-only list, keeps what changes often (questions come and go) apart from the root file, which rarely changes, and puts each question beside what it is about.
+**Insight:** A placeholder looks like data. A question says it is not data, and says who turns it into data and what waits. If a question covers only what it names, the rule "nothing half-defined is accepted as defined" stays. The element is accepted as open, not as defined, and generation refuses it. Every stage folder has one section, rather than a list in the root only. This keeps what changes often apart from the root file, which rarely changes. Questions come and go. It also puts each question beside what it is about.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.6: A complete set of requirements holds no to-be-defined, to-be-specified or to-be-resolved clause; resolving them is iterative, within a time set by risk and dependency. <https://www.iso.org/standard/72089.html>
 
@@ -7924,9 +7887,7 @@ Notes. The traceability of an extracted specification back to its
 source is the citations the stated elements already carry; no second
 way to cite is added.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-018.yaml#/decisions/ADR-018/why]
-
-**Insight:** The citation is the provenance: "from the old design document, section 4.2" is both the Note a reader wants and the proof the element was stated. The trigger for the warning is declared rather than inferred from the presence of one `origin`, so that marking one element never turns a quiet specification into hundreds of warnings.
+**Insight:** The citation is the provenance. "From the old design document, section 4.2" is both the Note a reader wants and the proof that someone stated the element. The specification declares the trigger for the warning. The validator does not infer it from the presence of one `origin`. So marking one element never turns a quiet specification into hundreds of warnings.
 
 ### ADR-019: Code is generated only from a specification approved through its documents
 
@@ -7937,18 +7898,18 @@ it, and wants code generated only from what was read and approved.
 The version does not change while a specification is being written,
 so it cannot say what was approved.
 
-Decision: `specarch approve --by <stakeholder>` writes
-`records/approvals/<version>.yaml` beside the specification's folder,
-with the role, the date, the documents that were current, and the
-SHA-256 digest of the specification's files, after checking that the
-specification has no error and no must or should question, and that
-every configured document on disk is what the specification
-generates now. `specarch generate` refuses while a must or should
-question blocks a section the target reads, and without an approval
-whose digest is the digest of the files now, unless `--unapproved` is
-given. The sections a code target reads are declared in the
-implementation file under `targets.<name>.reads`; a target that
-declares none reads every section.
+Decision: `specarch approve --by <stakeholder>` first checks three things. The
+specification has no error and no must or should question. Every
+configured document on disk is what the specification generates now.
+Then it writes `records/approvals/<version>.yaml` beside the
+specification's folder. The record holds the role, the date, the
+documents that were current, and the SHA-256 digest of the
+specification's files. `specarch generate` refuses while a must or
+should question blocks a section the target reads. It also refuses
+without an approval whose digest is the digest of the files now.
+`--unapproved` lifts both refusals. The implementation file declares
+the sections a code target reads under `targets.<name>.reads`. A
+target that declares none reads every section.
 
 Consequences: Any edit to a specification file voids its approval, and the owner
 approves again after reading again. The documents are never refused:
@@ -7956,11 +7917,7 @@ they are how a partial specification is reviewed. The record is a
 record, not specification, and will sit under the record schema of
 the maintenance design when that is built.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-019.yaml#/decisions/ADR-019/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-019.yaml#/decisions/ADR-019/why]
-
-**Insight:** Approval is of exactly what was read, and a digest of the files says so where a version cannot. Documents reads are fixed in the program; a plug-in's are not known to it, so the person who installed the plug-in declares them, and the default is the conservative one.
+**Insight:** An approval is of exactly what was read. A digest of the files says so where a version cannot. The program fixes the sections that documents read. The program does not know a plug-in's sections. So the person who installed the plug-in declares them, and the default is the conservative one.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
 
@@ -7970,37 +7927,31 @@ the maintenance design when that is built.
 
 Status: accepted, 2026-10-08.
 
-Context: The validator derives a red case from every limit, format,
-permission, relation, state and response of a design, and a golden
-case from every boundary. On a real design that is far more cases
-than a project writes tests for, and a warning for each one buries
-the few that matter.
+Context: The validator derives a red case from every limit, format, permission,
+relation, state and response of a design. It derives a golden case
+from every boundary. On a real design, that is far more cases than a
+project writes tests for. A warning for each one buries the few that
+matter.
 
-Decision: A requirement may name its `harm`: data-loss, money, security,
-safety, privacy or availability. A subject (an operation, command,
-page, constraint or transition) is critical when a requirement it
-satisfies, through its own `satisfies`, names a harm. Every derived
-case has a kind with a default frequency (frequent, occasional or
-rare) from a fixed table, and a field may replace the frequency of
-every case about it with `mistakes: frequent` or `mistakes: rare`.
-A case is critical when its subject is critical or it is a failing
-dependency, frequent when its frequency is frequent, and other
-otherwise. The validator warns about the critical and frequent cases
-no test covers; the test plan lists the others, uncovered, as left
-out, with the reason.
+Decision: A requirement may name its `harm`: data-loss, money, security, safety,
+privacy or availability. A subject is an operation, command, page,
+constraint or transition. A subject is critical when a requirement
+that it satisfies, through its own `satisfies`, names a harm. Every
+derived case has a kind with a default frequency from a fixed table.
+The frequency is frequent, occasional or rare. A field may replace the
+frequency of every case about it with `mistakes: frequent` or
+`mistakes: rare`. A case is critical when its subject is critical or
+when it is a failing dependency. It is frequent when its frequency is
+frequent, and other in all other cases. The validator warns about the
+critical and frequent cases that no test covers. The test plan lists
+the others, uncovered, as left out, with the reason.
 
 Consequences: A design gets fewer warnings, each about a case worth writing, and
 the left-out cases stay in sight in the test plan. Marking one
 requirement with a harm brings back every case of the elements that
 satisfy it. The rank says nothing of a case a test already covers.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-020.yaml#/decisions/ADR-020/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-020.yaml#/decisions/ADR-020/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-020.yaml#/decisions/ADR-020/why]
-
-**Insight:** `priority: must` says whether a release may go without a requirement, not what its failure costs: a must requirement on the colour of a button has no harm, and a could requirement on a backup can lose data, so harm is a separate attribute. Privacy and availability stand beside the four harms first asked for because a regulator and an operations team ask about them in the same breath. The frequency override sits on a field only, because a mistake is made in a field; a subject's frequency would not be about users. A failing dependency is critical whatever the subject, because it is the case nobody exercises by hand. A subject takes the harm of what it satisfies itself, not of the entity that holds it, so marking one constraint does not mark every transition of the entity.
+**Insight:** `priority: must` says whether a release may go without a requirement. It does not say what its failure costs. A must requirement on the colour of a button has no harm. A could requirement on a backup can lose data. So harm is a separate attribute. Privacy and availability stand beside the four harms first asked for. A regulator and an operations team ask about them in the same breath. The frequency override sits on a field only, because a user makes a mistake in a field. A subject's frequency would not be about users. A failing dependency is critical whatever the subject, because nobody exercises that case by hand. A subject takes the harm of what it satisfies itself, not of the entity that holds it. So marking one constraint does not mark every transition of the entity.
 
 **Note:** From ISO/IEC/IEEE 29119-1, Software and systems engineering, Software testing, Part 1, General concepts, 2022, clause 4.2.3: The requirements and the risks of the item under test are the basis of the test strategy.
 
@@ -8010,11 +7961,11 @@ satisfy it. The rank says nothing of a case a test already covers.
 
 Status: accepted, 2026-10-08.
 
-Context: Five red paths every reviewer asks for could not be derived, because
-the meta-model had no word for what they rest on: a dependency that
-is down or slow, a request sent twice, a record past its date, a
-session past its limit, and two writers on one record. Each was a
-test written by hand or forgotten.
+Context: Every reviewer asks for five red paths that nobody could derive. The
+meta-model had no word for what they rest on. They are a dependency
+that is down or slow, and a request sent twice. They are also a record
+past its date, a session past its limit, and two writers on one
+record. Each was a test written by hand or forgotten.
 
 Decision: `dependencies` is a design section of external systems, each with a
 `timeout`, and an operation lists the ones it `calls`. An operation
@@ -8036,11 +7987,7 @@ for the emitted script. The meta-model stays at 0.1, as it did for
 harm, mistakes and the structured test data; the keywords are
 additions no existing file breaks on.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-021.yaml#/decisions/ADR-021/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 6 has 50 words, more than 25 for a description; sentence 6 is in the passive voice ("is asserted by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-021.yaml#/decisions/ADR-021/why]
-
-**Insight:** The limit sits on the dependency and not on the call site, so one system has one limit wherever it is called. The idempotency key is refused on GET, PUT and DELETE because RFC 9110 already makes them idempotent, and saying it twice would be two ways to say one thing. Validity sits on the entity because a record is current or not as a whole. The session's two timeouts are the ones the OWASP cheat sheet asks for, and one of them is enough to declare a session. A guard joins the precondition and the record count because both are checked with the change itself, which is what refuses the second writer. A duration leaves out weeks, months and years because their length depends on the calendar, and a limit must mean the same every day; both validator builds check the one narrow form, where the general duration format of JSON Schema is asserted by one build's library and not the other's.
+**Insight:** The limit sits on the dependency and not on the call site, so one system has one limit wherever it is called. The idempotency key is refused on GET, PUT and DELETE because RFC 9110 already makes them idempotent. Saying it twice would be two ways to say one thing. Validity sits on the entity because a record is current or not as a whole. The session's two timeouts are the ones that the OWASP cheat sheet asks for. One of them is enough to declare a session. A guard joins the precondition and the record count. The system checks both with the change itself, and that refuses the second writer. A duration leaves out weeks, months and years because their length depends on the calendar. A limit must mean the same every day. Both validator builds check the one narrow form. One build's library asserts the general duration format of JSON Schema, and the other build's library does not.
 
 **Note:** From RFC 9110, HTTP Semantics, 2022, clause 9.2.2: Idempotent methods are distinguished because the request can be repeated automatically if a communication failure occurs before any response is received. <https://www.rfc-editor.org/rfc/rfc9110>
 
@@ -8053,82 +8000,83 @@ additions no existing file breaks on.
 Status: accepted, 2026-10-08.
 
 Context: An existing system usually has prose documents and code, and the two
-rarely agree everywhere. An agent writing its specification has to
-say for every element where it came from, mark what only the code
-has and what only the documents have, and never choose silently
-where they disagree. The meta-model had origin and questions, but
-no kind of source for code, no outline of a source to find what it
-left unread, and no origin on an implementation file's mappings,
-where the as-built facts of the code go.
+rarely agree everywhere. An agent that writes its specification has to
+say for every element where it came from. It has to mark what only the
+code has and what only the documents have. It must never choose
+silently where they disagree. The meta-model had origin and questions,
+but no kind of source for code. It had no outline of a source to find
+what it left unread. It had no origin on an implementation file's
+mappings, where the as-built facts of the code go.
 
 Decision: A source may be of kind `code`: the source code of a system, read at
-one commit, named as its `edition`; a citation of it names a file
-and line, or a package and function, as its `clause`. A source may
-list its `clauses`, each with a `title`: the numbered sections of a
-document, or the files and folders of code. A mapping of an
+one commit, named as its `edition`. A citation of it names a file and
+line, or a package and function, as its `clause`. A source may list
+its `clauses`, each with a `title`. Clauses are the numbered sections
+of a document, or the files and folders of code. A mapping of an
 implementation file may carry `why`, `cites`, `origin` and
-`decidedIn`, as libraries, bindings and targets already do.
-`specarch gaps` adds a Coverage section: per source with clauses,
-the elements each clause produced, the clauses that produced
-nothing, and the citations that fall outside the outline. A
-citation falls under the longest listed clause it equals or starts
-with, followed by a dot, a colon, a slash or a space, so that
-`4.2` falls under `4` and `lending/routes.go:17` under
-`lending/routes.go` or `lending`.
+`decidedIn`, as libraries, bindings and targets already do. `specarch
+gaps` adds a Coverage section for each source with clauses. It shows
+the elements each clause produced, the clauses that produced nothing,
+and the citations that fall outside the outline. A citation falls
+under the longest listed clause that it equals or starts with,
+followed by a dot, a colon, a slash or a space. So `4.2` falls under
+`4`, and `lending/routes.go:17` falls under `lending/routes.go` or
+`lending`.
 
-Consequences: The four cases of two sources are said with what exists. Where
-both agree, one element cites both. Where they disagree, a question
-cites both and the element waits for it. What only the code has is
-an element with origin inferred, a why that starts "Undocumented,
-from code", and a should question for the owner to confirm. What
-only the documents have is stated from them, and a should question
-in the implementation stage says it is not built yet.
-`docs/from-sources.md` is the procedure. A citation outside the
-outline is a line in gaps and not yet a validator rule; the rule
-waits until a real project shows whether outlines stay complete.
+Consequences: The four cases of two sources use what exists. Where both agree, one
+element cites both. Where they disagree, a question cites both and the
+element waits for it. What only the code has is an element with origin
+inferred. Its why starts "Undocumented, from code", and a should
+question asks the owner to confirm it. What only the documents have is
+stated from them. A should question in the implementation stage says
+it is not built yet. `docs/from-sources.md` is the procedure. A
+citation outside the outline is a line in gaps and not yet a validator
+rule. The rule waits until a real project shows whether outlines stay
+complete.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-022.yaml#/decisions/ADR-022/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-022.yaml#/decisions/ADR-022/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 27 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-022.yaml#/decisions/ADR-022/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-022.yaml#/decisions/ADR-022/why]
-
-**Insight:** A source of kind `system` is a running system that was observed, which code is not: code is read, at a commit, and its citation is a line that anyone can open. Undocumented and not built are not new origins, because they are not new ways of knowing: the first is a conclusion from the code, which is what inferred means, and the second is a fact the documents state about something the code lacks; both are things the owner must confirm, which is what a should question is. One way to say each thing keeps the agent from choosing between two.
+**Insight:** A source of kind `system` is a running system that someone observed, and code is not that. People read code at a commit, and its citation is a line that anyone can open. Undocumented and not built are not new origins, because they are not new ways of knowing. The first is a conclusion from the code, which is what inferred means. The second is a fact that the documents state about something the code lacks. The owner must confirm both, and a should question is for that. One way to say each thing keeps the agent from a choice between two.
 
 ### ADR-023: Idioms are shipped files, applied by default, overridden part by part with the reason
 
 Status: accepted, 2026-10-08.
 
 Context: docs/idioms.md designs idioms, and the owner confirmed its decisions:
-an override may add contract statements but not weaken one; lists on
-engines without arrays are JSON text with the reason; a UUID is
-native where the engine has it and 36-character text elsewhere; a
-duration is an interval where the engine has one and ISO 8601 text
-elsewhere; an enum column is text with a check constraint. Building
-it left seven points open that both validator builds must settle
-the same way.
+
+- an override may add contract statements but not weaken one;
+- lists on engines without arrays are JSON text with the reason;
+- a UUID is native where the engine has it and 36-character text
+  elsewhere;
+- a duration is an interval where the engine has one and ISO 8601
+  text elsewhere;
+- an enum column is text with a check constraint.
+
+The build left seven points open. Both validator builds must settle
+them the same way.
 
 Decision: The shipped idioms are files under idioms/, embedded in both builds.
-An implementation file's stacks are its language, from its file name,
-the dialect of each target that has one, and the framework of each
-ui target; a target named sql without a dialect is postgresql, and a
-ui target without a framework has plain-javascript on platform web
-and swiftui on platform iphone. An idiom applies when it renders one
-of those stacks and the specification uses a keyword it reads, unless
-the file excludes it. A type row matches a field on its JSON type with
-null dropped, its format, whether it is an enum, its maxLength and its
-precision; the first row that matches renders it, and a row without a
-format matches only a format no row of the rendering names, so a
-decimal never falls through to plain text. Words in braces in a row's
-render are filled from the field by a generator. An idiom file
-declares the sources it cites. An override stays behind on purpose
-only with staysBehind: true. An override may add contract statements;
-one it repeats must be identical in statement and check. The checks on
-an override are reported in the override's file, a missing row at the
-stack's node in the implementation file: the stack key for the
-language, the target's dialect for a SQL dialect.
+An implementation file has these stacks:
+
+- its language, from its file name;
+- the dialect of each target that has one;
+- the framework of each ui target.
+
+A target named sql without a dialect is postgresql. A ui target
+without a framework has plain-javascript on platform web and swiftui
+on platform iphone. An idiom applies when it renders one of those
+stacks and the specification uses a keyword it reads. The file can
+exclude it. A type row matches a field on five keys. They are its JSON
+type with null dropped, its format, whether it is an enum, its
+maxLength and its precision. The first row that matches renders it. A
+row without a format matches only a format that no row of the
+rendering names. So a decimal never falls through to plain text. A
+generator fills the words in braces in a row's render from the field.
+An idiom file declares the sources it cites. An override stays behind
+on purpose only with staysBehind: true. An override may add contract
+statements. A statement that it repeats must be identical in statement
+and check. The validator reports the checks on an override in the
+override's file. It reports a missing row at the stack's node in the
+implementation file. That node is the stack key for the language, and
+the target's dialect for a SQL dialect.
 
 Consequences: An implementation file says nothing to get the shipped idioms, and a
 reviewer sees each deviation where it is made. The type rendering's
@@ -8136,93 +8084,77 @@ rows are checked for every entity field now; specarch-gen-sql renders
 through them when it is built. The cases an idiom's tests imply do
 not yet join the derived cases.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-023.yaml#/decisions/ADR-023/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-023.yaml#/decisions/ADR-023/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-023.yaml#/decisions/ADR-023/why]
-
-**Insight:** Matching on the field's own keys, not on a type the validator infers, keeps the two builds equal without a shared library. A format that a row names is a type of its own on that stack (a decimal, a date, a UUID), so letting the general text row take it would hide the one thing the check is for. Placeholders are forbidden in data, but a render pattern is a function of the field, filled by a generator and never left in output. staysBehind is a key rather than a phrase in why, because prose cannot be checked.
+**Insight:** A match on the field's own keys, not on a type that the validator infers, keeps the two builds equal without a shared library. A format that a row names is a type of its own on that stack: a decimal, a date, a UUID. If the general text row took it, it would hide the one thing the check is for. Placeholders are forbidden in data. But a render pattern is a function of the field. A generator fills it, and it never stays in output. staysBehind is a key rather than a phrase in why, because nothing can check prose.
 
 ### ADR-024: Sensitivity, encryption at rest, audit fields and soft delete are design, and their mechanics are idioms
 
 Status: accepted, 2026-10-08.
 
-Context: The dxlib study found four facts about stored data that a client or a
-tester needs and that the design could not say: which fields are
-personal or secret, which are encrypted, who changed a record and
-when, and whether a delete can be undone.
+Context: The dxlib study found four facts about stored data that the design
+could not say. A client or a tester needs them. They are which fields
+are personal or secret, and which are encrypted. They are also who
+changed a record and when, and whether a delete can be undone.
 
 Decision: A field may carry sensitivity (public, internal, personal or
 credential), atRest: encrypted, and with it lookup: hash. An entity
-may carry audited: true and deletion: soft. The validator refuses a
-credential field a response can carry unless it is writeOnly, warns
-for a personal field in a public operation's response, refuses lookup
-without encryption and an encrypted key or unique field without
-lookup hash, and refuses an audited or softly deleted entity that
-declares the fields the system sets. A read of a softly deleted entity
-gets two derived cases, deleted record not listed and deleted record
-read.
+may carry audited: true and deletion: soft. The validator does these
+checks:
 
-Consequences: The audit fields, createdAt, createdBy, lastModifiedAt and
-lastModifiedBy, and the deleted flag are not declared by the entity:
-the audit-fields and soft-delete idioms give their columns, and the
+- it refuses a credential field that a response can carry, unless
+  the field is writeOnly;
+- it warns for a personal field in a public operation's response;
+- it refuses lookup without encryption, and an encrypted key or
+  unique field without lookup hash;
+- it refuses an audited or softly deleted entity that declares the
+  fields the system sets.
+
+A read of a softly deleted entity gets two derived cases, deleted
+record not listed and deleted record read.
+
+Consequences: The entity does not declare the audit fields (createdAt, createdBy,
+lastModifiedAt and lastModifiedBy) or the deleted flag. The
+audit-fields and soft-delete idioms give their columns, and the
 techspec shows them. A test cannot yet name them in a fixture. The
-masking per sensitivity, the engine function of an encrypted column
-and its key are the pii-in-logs and encrypted-column idioms, not
-built yet. The meta-model stays at 0.1; the keywords are additions no
-existing file breaks on.
+pii-in-logs and encrypted-column idioms hold three things that are not
+built yet. These are the masking per sensitivity, the engine function
+of an encrypted column, and its key. The meta-model stays at 0.1. The
+keywords are additions that no existing file breaks on.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-024.yaml#/decisions/ADR-024/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-024.yaml#/decisions/ADR-024/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-024.yaml#/decisions/ADR-024/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-024.yaml#/decisions/ADR-024/why]
-
-**Insight:** Declaring the audit fields and also marking the entity audited would be two ways to say one thing, so the keyword wins and the fields are implied. A credential arrives in a request body by design, so only responses are checked; writeOnly is JSON Schema's own word for a value that is sent and never returned. An encrypted value cannot be compared in storage, so it can be a key or unique only through a hash of it.
+**Insight:** To declare the audit fields and also mark the entity audited would be two ways to say one thing. So the keyword wins and implies the fields. A credential arrives in a request body by design, so the validator checks only responses. writeOnly is JSON Schema's own word for a value that a client sends and the server never returns. Storage cannot compare an encrypted value. So it can be a key or unique only through a hash of it.
 
 ### ADR-025: A list's whitelists, an operation's limits and the problem catalogue are design
 
 Status: accepted, 2026-10-08.
 
-Context: The dxlib study found that every list in the services it serves has
-one shape, that its endpoints carry a request size ceiling and a rate
-limit, and that every refusal has one body; none of it could be said
-in a specification, so a client and a tester had to learn it from the
-code.
+Context: The dxlib study found three facts about the services that dxlib
+serves. Every list has one shape. Its endpoints carry a request size
+ceiling and a rate limit. Every refusal has one body. A specification
+could say none of it, so a client and a tester had to learn it from
+the code.
 
-Decision: An operation may carry listOf, naming the entity, the fields a search
-matches (searchable), the fields a filter may name (filterable) and the
-fields to sort by (sortable), and a pageSize with a maximum and a
-default. It may carry limits: maxRequestBytes, and a rate of requests
-per a duration with a burst. The design may declare errors, a
-catalogue of RFC 9457 problem types keyed by name, each with its
-status, title and condition, and a response names one under problem;
-once the catalogue exists, every 4xx and 5xx response names one, of
-its own status. An encrypted field is never searched or sorted by, and
-is filtered by only through its hash. A list derives page beyond last,
-page size above the maximum, and a sort and a filter outside the
-lists; limits derive request too large and rate exceeded.
+Decision: An operation may carry listOf. It names the entity and the fields a
+search matches (searchable). It names the fields a filter may name
+(filterable) and the fields to sort by (sortable). It names a pageSize
+with a maximum and a default. An operation may carry limits:
+maxRequestBytes, and a rate of requests per a duration with a burst.
+The design may declare errors, a catalogue of RFC 9457 problem types
+keyed by name. Each type has its status, title and condition, and a
+response names one under problem. Once the catalogue exists, every 4xx
+and 5xx response names one of its own status. A search or a sort never
+uses an encrypted field. A filter uses it only through its hash. A
+list derives four cases: page beyond last, page size above the
+maximum, and a sort and a filter outside the lists. Limits derive
+request too large and rate exceeded.
 
-Consequences: The parameter names and the answer's envelope of a list are the
-paginated-list idiom, which now has its keyword; the OpenAPI target
-expands listOf through it when it is built, and a test of a list
-therefore carries no input for the paging parameters yet. The runtime
-side of limits is the rate-limit idiom. The problem catalogue is
-optional, so a specification without one is not refused; the meta-model
-stays at 0.1.
+Consequences: The paginated-list idiom holds the parameter names and the answer's
+envelope of a list, and now it has its keyword. The OpenAPI target
+expands listOf through it when it is built. So a test of a list
+carries no input for the paging parameters yet. The rate-limit idiom
+is the runtime side of limits. The problem catalogue is optional, so
+the validator does not refuse a specification without one. The
+meta-model stays at 0.1.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-025.yaml#/decisions/ADR-025/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 is in the passive voice ("is filtered by"); put who acts first; sentence 5 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-025.yaml#/decisions/ADR-025/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-025.yaml#/decisions/ADR-025/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-025.yaml#/decisions/ADR-025/why]
-
-**Insight:** A request outside the whitelists is refused rather than ignored, since an ignored filter answers rows the caller did not ask for. RFC 9457 is taken over a shape of SpecArch's own because a problem carries a type a client can branch on without parsing a message, and every HTTP client library reads it. A rate is a duration in the form the timeouts use, never zero, since a rate over no time allows nothing.
+**Insight:** The system refuses a request outside the whitelists rather than ignoring it. An ignored filter answers rows that the caller did not ask for. RFC 9457 wins over a shape of SpecArch's own for two reasons. A problem carries a type that a client can branch on without parsing a message. Every HTTP client library reads it. A rate is a duration in the form that the timeouts use, never zero. A rate over no time allows nothing.
 
 **Note:** From RFC 9457, Problem Details for HTTP APIs, 2023, clause 3: A problem details object carries a type URI that identifies the problem type, a short human-readable title, and the HTTP status code. <https://www.rfc-editor.org/rfc/rfc9457>
 
@@ -8230,75 +8162,83 @@ stays at 0.1.
 
 Status: accepted, 2026-10-08.
 
-Context: The dxlib study found background work that runs once or on a loop, a
-queue drained with retries and a dead-letter state, and menus that
-place pages in a tree. The design had no word for either, so a job's
-tests and a page's place were left to the code.
+Context: The dxlib study found three things. It found background work that runs
+once or on a loop. It found a queue drained with retries and a
+dead-letter state. It found menus that place pages in a tree. The
+design had no word for any of them, so the code held a job's tests and
+a page's place.
 
-Decision: jobs is a design section. A job has a description, a trigger that is
-exactly one of schedule (five cron fields, in UTC), every (a duration)
-or consumes (a channel and message), the role it acts as, the
-entities it reads and writes, the dependencies it calls, the messages
-it emits, and retries with a limit and what follows the last try,
-deadLetter or discard. A test may name a job as its subject. A job
-gets the cases runs twice, which is critical on its own, dependency
-fails and dependency times out for each dependency it calls, and an
-item fails every try when it retries. menus is a design section: a
-tree of entries, each a title with a page or with entries of its own.
+Decision: jobs is a design section. A job has these parts:
 
-Consequences: A job's dependency cases reuse the calls and dependencies of item
-024, and runs twice is the job's side of what idempotencyKey is for
-an operation; neither keyword is defined again. A job acts as a role,
-so what it may do is the role's permissions; whether its writes stay
-inside them is not checked yet. A cron expression is checked for its
-five fields and nothing more, since checking its values would need a
-library in both builds. A menu entry is shown to who may open its
-page, which the techspec says and nothing needs to check. The
-meta-model stays at 0.1.
+- a description;
+- a trigger that is exactly one of schedule (five cron fields, in
+  UTC), every (a duration) or consumes (a channel and message);
+- the role it acts as;
+- the entities it reads and writes, the dependencies it calls and
+  the messages it emits;
+- retries with a limit and what follows the last try, deadLetter or
+  discard.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/context]
+A test may name a job as its subject. A job gets the case runs twice,
+which is critical on its own. It gets dependency fails and dependency
+times out for each dependency it calls. It gets an item fails every
+try when it retries. menus is a design section: a tree of entries.
+Each entry is a title with a page or with entries of its own.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/decision]
+Consequences: A job's dependency cases reuse the calls and dependencies of item 024.
+Runs twice is the job's side of what idempotencyKey is for an
+operation. Neither keyword has a second definition. A job acts as a
+role, so what it may do is the role's permissions. Nothing checks yet
+whether its writes stay inside them. The validator checks only the
+five fields of a cron expression. A check of its values would need a
+library in both builds. A menu entry shows to who may open its page.
+The techspec says so, and nothing needs to check it. The meta-model
+stays at 0.1.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/why]
-
-**Insight:** A trigger is one of three, because a job that both runs hourly and consumes a queue is two jobs. Runs twice is critical on its own as a concurrent write is: a scheduler that fires twice, or a message delivered twice, is what happens in production and never by hand.
+**Insight:** A trigger is one of three, because a job that both runs hourly and consumes a queue is two jobs. Runs twice is critical on its own, as a concurrent write is. A scheduler that fires twice, or a message delivered twice, happens in production and never by hand.
 
 ### ADR-027: The OpenAPI document in the standard dialect, and idioms in the plug-in request
 
 Status: accepted, 2026-10-08.
 
 Context: Plain Go services get their server interface from a standard OpenAPI
-generator in strict mode, so the OpenAPI document is where the design
-reaches the code. The document has to say everything a client needs
-that SpecArch adds to OpenAPI, the refusals and the paging among
-them, and a plug-in must render through the idioms that apply without
-reading the project's files.
+generator in strict mode. So the OpenAPI document is where the design
+reaches the code. The document has to say everything that a client
+needs and that SpecArch adds to OpenAPI. This includes the refusals
+and the paging. A plug-in must render through the idioms that apply,
+and it must not read the project's files.
 
-Decision: specarch-gen-openapi writes openapi.yaml, OpenAPI 3.1.0. Paths,
-parameters, bodies and responses are the design's as they are; an
-entity or an enum is a schema under components, and a field that
-names one by $ref keeps beside it the keywords any field carries,
-since OpenAPI 3.1's schemas are JSON Schema 2020-12, where a $ref
-applies beside other keywords. A view's path that may have no value
-and ends in a $ref is written as that $ref, which takes no type
-beside it to add null to, with a warning at the path. SpecArch's own field
-and operation keywords become x-specarch- extensions (permission,
-limits, emits, satisfies, precision, scale, sensitivity, atRest,
-lookup); rationale and test hints (why, cites, origin, mistakes,
-guard, calls, algorithm) are not interface and are left out. A
-response that names a problem type answers application/problem+json
-with RFC 9457's problem schema and names the type in
-x-specarch-problem; the catalogue is x-specarch-problems under
-components. A list takes the names of the paginated-list idiom that
-applies: as query parameters on a GET, as properties of the request
-body on another method, and its answer is wrapped in the idiom's
-envelope with totals bounded to 2^53 - 1. The security scheme is the
-one the target's settings give under securityScheme; without it the
-document has none, and each operation still names its permission. An
-audited entity's schema carries the four audit fields as read-only.
+Decision: specarch-gen-openapi writes openapi.yaml, OpenAPI 3.1.0.
+
+- Paths, parameters, bodies and responses are the design's as they
+  are.
+- An entity or an enum is a schema under components. A field that
+  names one by $ref keeps beside it the keywords that any field
+  carries. OpenAPI 3.1's schemas are JSON Schema 2020-12, where a $ref
+  applies beside other keywords.
+- A view's path that may have no value and ends in a $ref becomes
+  that $ref, with a warning at the path. A $ref takes no type beside
+  it to add null to.
+- SpecArch's own field and operation keywords become x-specarch-
+  extensions: permission, limits, emits, satisfies, precision, scale,
+  sensitivity, atRest, lookup.
+- Rationale and test hints are not interface, and the document
+  leaves them out: why, cites, origin, mistakes, guard, calls,
+  algorithm.
+- A response that names a problem type answers
+  application/problem+json with RFC 9457's problem schema. It names
+  the type in x-specarch-problem. The catalogue is x-specarch-problems
+  under components.
+- A list takes the names of the paginated-list idiom that applies.
+  They are query parameters on a GET, and properties of the request
+  body on another method. The idiom's envelope wraps its answer, with
+  totals bounded to 2^53 - 1.
+- The security scheme is the one that the target's settings give
+  under securityScheme. Without it the document has none, and each
+  operation still names its permission.
+- An audited entity's schema carries the four audit fields as
+  read-only.
+
 Each implementation file in a plug-in's request carries its idioms
 with their content and the override.
 
@@ -8309,13 +8249,7 @@ against an OpenAPI validator yet, which would be a new dependency;
 the test parses it back and checks its parts. Server code is the
 standard generator's.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-027.yaml#/decisions/ADR-027/why]
-
-**Insight:** A made-up URI for a problem type would be a placeholder, so a type without its own URI is named, not invented; RFC 9457 reserves only about:blank. The security scheme is the implementation's choice, so no default is guessed. The idiom's names are read from the request, never written into the plug-in, or an override would change nothing.
+**Insight:** A made-up URI for a problem type would be a placeholder. So the document names a type without its own URI and does not invent one. RFC 9457 reserves only about:blank. The security scheme is the implementation's choice, so the plug-in guesses no default. The plug-in reads the idiom's names from the request and never holds them in its code. Otherwise an override would change nothing.
 
 **Note:** From RFC 9457, Problem Details for HTTP APIs, 2023, clause 3.1.1: The type member is a URI reference that identifies the problem type; when it is not present its value is assumed to be about:blank. <https://www.rfc-editor.org/rfc/rfc9457>
 
@@ -8324,77 +8258,76 @@ standard generator's.
 Status: accepted, 2026-10-08.
 
 Context: The first set of idioms, written from dxlib, holds statements of three
-kinds: some a rule of the validator or a derived case already checks,
-some only a generator that does not exist yet can check, and some no
-tool can check from the design.
+kinds. A rule of the validator or a derived case already checks some.
+Only a generator that does not exist yet can check others. No tool can
+check the rest from the design.
 
-Decision: A statement is marked schema only when a validator rule checks it
-(sensitivity_exposed, secret_value, problem, idiom_contract), test
-only when a derived case covers it, document when a generator's
---check covers it, and guidance otherwise. A document statement about
-a table's columns waits for specarch-gen-sql and says so in
-docs/idioms.md. The health endpoint is guidance, since which
-operation answers a health check cannot be told from the design.
-Money in Go is decimal.Decimal from github.com/shopspring/decimal,
-read from and written to its JSON string, never through a float, and
-a request field that may be left out is a plain Go type with a
-presence flag, not a pointer.
+Decision: A statement has one of four marks:
+
+- schema, only when a validator rule checks it (sensitivity_exposed,
+  secret_value, problem, idiom_contract);
+- test, only when a derived case covers it;
+- document, when a generator's --check covers it;
+- guidance, in all other cases.
+
+A document statement about a table's columns waits for
+specarch-gen-sql, and docs/idioms.md says so. The health endpoint is
+guidance. The design cannot tell which operation answers a health
+check. Money in Go is decimal.Decimal from
+github.com/shopspring/decimal. The code reads and writes it as its
+JSON string, never through a float. A request field that a client may
+leave out is a plain Go type with a presence flag, not a pointer.
 
 Consequences: The shipped set is fifteen idioms, each with a Go rendering; Swift and
 Dart renderings come with the first project on each stack.
 type-rendering moves to 1.1.0 for its Go money rendering, so an
 override copied from 1.0.0 is warned about.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/why]
-
-**Insight:** A statement marked checked that nothing checks is the "written but not enforced" state the README refuses; marking it for what it is keeps the reader from trusting a gate that is not there.
+**Insight:** A statement marked checked that nothing checks is the "written but not enforced" state that the README refuses. A mark that says what the statement is keeps the reader from trust in a gate that is not there.
 
 ### ADR-029: SQL migrations through the type-rendering rows, named by rule, with a snapshot beside them
 
 Status: accepted, 2026-10-08.
 
-Context: The design is one schema and the engines are four. The type-rendering
-idiom says how each holds each field; a generator has to turn that
-into migrations that are never edited once applied, so it needs to
+Context: The design is one schema, and the engines are four. The type-rendering
+idiom says how each engine holds each field. A generator has to turn
+that into migrations that nobody edits once applied. So it needs to
 know what the last migration built without reading the disk.
 
-Decision: specarch-gen-sql writes NNNN_expand.sql and snapshot.yaml into the
-sql target's folder, in the target's dialect. Every column type is
-the render of the first type-rendering row that matches the field,
-and a row's check becomes a check constraint; the defaults are the
-dialect's literals from the idiom. A table is the entity's name in
-snake case, or the table a mapping names; a column is the field's
-name in snake case; the constraints are pk_<table>, ck_<table>_<column>
-for a row's check, fk_<table>_<column>, and a declared constraint
-keeps its own name. A field that is not required or may be null is
-nullable, any other NOT NULL, and DEFAULT is written before NOT NULL.
-An audited entity gains the audit-fields columns, a softly deleted one
-the soft-delete column, an encrypted field the encrypted-column
-ciphertext type and, with lookup hash, a hash column that its keys and
-unique constraints use. A check expression is translated per dialect;
-one SQL is not given for fails generation. A key or unique text column
-needs a maxLength of at most 255. On SQL Server a unique constraint
-over a nullable column is a filtered unique index; Oracle writes no
-ON DELETE for restrict and SQL Server writes NO ACTION. Each plug-in
-request carries the files already in the output folder.
+Decision: specarch-gen-sql writes NNNN_expand.sql and snapshot.yaml into the sql
+target's folder, in the target's dialect.
 
-Consequences: The first run writes the whole schema; a run on an unchanged schema
-answers only the snapshot, so generate --check passes; a changed
-schema gets the next migrations, as ADR-030 decides. The type-rendering idiom's SQL rows carry type text only, with
-a check beside, and the column names of the audit, soft-delete,
-identifier and encryption idioms sit under any. Identifiers are not
-quoted, so a name that is a reserved word of an engine is not caught
-yet. Indexes from a mapping's settings are not written yet.
+- Every column type is the render of the first type-rendering row
+  that matches the field. A row's check becomes a check constraint.
+  The defaults are the dialect's literals from the idiom.
+- A table is the entity's name in snake case, or the table that a
+  mapping names. A column is the field's name in snake case.
+- The constraints are pk_<table>, ck_<table>_<column> for a row's
+  check, and fk_<table>_<column>. A declared constraint keeps its own
+  name.
+- A field that is not required or may be null is nullable. Any other
+  field is NOT NULL. DEFAULT comes before NOT NULL.
+- An audited entity gains the audit-fields columns, and a softly
+  deleted one the soft-delete column. An encrypted field gets the
+  encrypted-column ciphertext type. With lookup hash, it also gets a
+  hash column that its keys and unique constraints use.
+- The generator translates a check expression per dialect. When no
+  SQL is given for one dialect, generation fails.
+- A key or unique text column needs a maxLength of at most 255.
+- On SQL Server, a unique constraint over a nullable column is a
+  filtered unique index. Oracle writes no ON DELETE for restrict, and
+  SQL Server writes NO ACTION.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-029.yaml#/decisions/ADR-029/context]
+Each plug-in request carries the files already in the output folder.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 8 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-029.yaml#/decisions/ADR-029/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-029.yaml#/decisions/ADR-029/consequences]
+Consequences: The first run writes the whole schema. A run on an unchanged schema
+answers only the snapshot, so generate --check passes. A changed
+schema gets the next migrations, as ADR-030 decides. The SQL rows of
+the type-rendering idiom carry type text only, with a check beside.
+The column names of the audit, soft-delete, identifier and encryption
+idioms sit under any. Identifiers have no quotes. So the generator
+does not catch yet a name that is a reserved word of an engine. The
+generator does not write indexes from a mapping's settings yet.
 
 **Insight:** Names derived by rule let the database gate derive the same names without a mapping table. A key over unbounded text is the failure a DBA meets on the second engine, so it is refused on all four. The snapshot keeps only what the schema is made from, so a changed description is not a schema change.
 
@@ -8402,97 +8335,97 @@ yet. Indexes from a mapping's settings are not written yet.
 
 Status: accepted, 2026-10-08.
 
-Context: Once a migration has run on a database it is history, and the schema
-keeps changing. The generator has to write each change as new files,
-keep what can lose data apart from what cannot, and know where its
-own judgement ends.
+Context: Once a migration has run on a database, it is history, and the schema
+keeps changing. The generator has to write each change as new files.
+It has to keep what can lose data apart from what cannot. It has to
+know where its own judgement ends.
 
 Decision: specarch-gen-sql compares the snapshot of the last migration with the
-schema now. A new table, a new nullable column or one with a default,
-a new or changed constraint, a new foreign key, a wider text column
-or more precision at the same scale, a new enum value and a NOT NULL
-column made nullable go into NNNN_expand.sql; dropping a constraint or
-a foreign key goes there too, since it cannot fail on the data. A
-dropped table or column, a narrower column, a removed enum value and a
-nullable column made NOT NULL go into the next NNNN_contract.sql, and
-only when the sql target's settings say destructive: true; without it
-each is reported. A changed type, key, default or table name, a new
-required column without a default, an entity becoming audited, and a
-new dialect are refused with what to do by hand. Each dialect writes
-its own ALTER statements.
+schema now. It sorts each change into one of three groups.
+
+- NNNN_expand.sql gets a new table and a new nullable column or one
+  with a default. It gets a new or changed constraint and a new
+  foreign key. It gets a wider text column, or more precision at the
+  same scale. It gets a new enum value, and a NOT NULL column made
+  nullable. A dropped constraint or foreign key also goes there, since
+  it cannot fail on the data.
+- The next NNNN_contract.sql gets a dropped table or column, a
+  narrower column, and a removed enum value. It also gets a nullable
+  column made NOT NULL. These go there only when the sql target's
+  settings say destructive: true. Without it, the generator reports
+  each one.
+- The generator refuses a changed type, key, default or table name,
+  and a new required column without a default. It also refuses an
+  entity that becomes audited, and a new dialect. Each refusal says
+  what to do by hand.
+
+Each dialect writes its own ALTER statements.
 
 Consequences: The earlier migrations are never written again. destructive is meant
 for the one run that writes a contract file, then taken out, so the
 next change cannot drop data unasked. A rename reads as a drop and an
 add, so it is written as two releases, as docs/generators.md says.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-030.yaml#/decisions/ADR-030/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-030.yaml#/decisions/ADR-030/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-030.yaml#/decisions/ADR-030/why]
-
-**Insight:** Splitting the files by whether they can lose data is the expand and contract pattern: the expand file can run while the old code still reads the table, and the contract file only after the code moved on. A setting rather than a flag, because the plug-in protocol carries settings and no flags.
+**Insight:** A split of the files by whether they can lose data is the expand and contract pattern. The expand file can run while the old code still reads the table. The contract file runs only after the code moved on. It is a setting rather than a flag, because the plug-in protocol carries settings and no flags.
 
 ### ADR-031: The dxlib dialect is a stack, and its document says only what dxlib enforces
 
 Status: accepted, 2026-10-08.
 
-Context: A service on dxlib binds its handlers to an OpenAPI document at start,
-and dxlib's reader refuses whatever its server would not enforce. Two
-things in a design do not fit as they are: dxlib routes by the URI
-alone, so a path holds one method, and its validator applies few of
-JSON Schema's bounds, so a maxLength or a pattern is refused.
+Context: A service on dxlib binds its handlers to an OpenAPI document at start.
+dxlib's reader refuses whatever its server would not enforce. Two
+things in a design do not fit as they are. dxlib routes by the URI
+alone, so a path holds one method. Its validator applies few of JSON
+Schema's bounds, so it refuses a maxLength or a pattern.
 
-Decision: The openapi target takes dialect: dxlib, a value of the dialect key,
-and so a stack of the implementation file, which is how the idioms'
-dxlib renderings are found. In that dialect every operation is a POST
-at /<operationId> with every parameter, path, query and body, in one
-JSON body: dxlib's own command convention. Every name on the wire, a
-parameter's or a field's, is written in snake_case, since dxlib's
-standard operations take a parameter's name as its column's. A field keeps only what
-dxlib's validator applies, carries its dxlib type in x-dxlib-type, and
-lists every other constraint in x-specarch-unenforced, which the
-reader skips as it skips any extension not its own. dxlib's reader
-takes nothing but extensions beside a $ref, so a field that is a
-$ref carries its constraints as unenforced and SpecArch's keywords as
-extensions; a description beside it is left out with a warning at
-the field, and a type, enum, items, properties or required beside
-it, whose loss would change what the value may be, is an error at
-the field. dxlib reads a
-parameter sent as null and one left out as one case, not given, so a
-field that may be null takes dxlib's nullable type where its base has
-one (nullable-string, nullable-int32, nullable-int64) and is never
-required, with a warning where the design requires it; the
-specification's default or branch says what not given means. A sensitive text
-field is a protected string. Permissions become x-dxlib-privileges,
-and a public operation has none, which dxlib reads as no privilege
-check. No security scheme is written, since the reader refuses one it
-cannot enforce. A refusal answers dxlib's error body, named by its
-problem type, and a list takes the dxlib names and envelope of the
-paginated-list idiom. A response that is a bare list is refused, since
-dxlib answers an object.
+Decision: The openapi target takes dialect: dxlib, a value of the dialect key.
+So it is a stack of the implementation file, and through it SpecArch
+finds the idioms' dxlib renderings. In that dialect, every operation
+is a POST at /<operationId>. Every parameter (path, query and body)
+goes in one JSON body. This is dxlib's own command convention.
 
-Consequences: The document dxlib binds is not the design's paths: the route-table
-gate compares dxlib's document with dxlib's registrations, which agree
-by construction. The unenforced constraints are the go-dxlib
-generator's to check in the handler, until dxlib's validator enforces
-JSON Schema's bounds, which is dxlib's item. dxlib carries money as
-NUMERIC(23,4), at least as wide as a design's decimal of that size.
-Two implementation files of one stack that name one target with
-different outputs are run as one group and refused; a second dialect
-for the same service needs a second specification folder or the
-grouping to change.
+- Every name on the wire, a parameter's or a field's, is in
+  snake_case. dxlib's standard operations take a parameter's name as
+  its column's.
+- A field keeps only what dxlib's validator applies, and it carries
+  its dxlib type in x-dxlib-type. It lists every other constraint in
+  x-specarch-unenforced. The reader skips that, as it skips any
+  extension not its own.
+- dxlib's reader takes nothing but extensions beside a $ref. So a
+  field that is a $ref carries its constraints as unenforced and
+  SpecArch's keywords as extensions. The document leaves out a
+  description beside it, with a warning at the field. A type, enum,
+  items, properties or required beside it is an error at the field.
+  Its loss would change what the value may be.
+- dxlib reads a parameter sent as null and one left out as one case,
+  not given. So a field that may be null takes dxlib's nullable type
+  where its base has one: nullable-string, nullable-int32,
+  nullable-int64. Such a field is never required, with a warning where
+  the design requires it. The specification's default or branch says
+  what not given means.
+- A sensitive text field is a protected string.
+- Permissions become x-dxlib-privileges. A public operation has
+  none, and dxlib reads that as no privilege check.
+- The document has no security scheme, since the reader refuses one
+  that it cannot enforce.
+- A refusal answers dxlib's error body, named by its problem type.
+- A list takes the dxlib names and envelope of the paginated-list
+  idiom.
+- The target refuses a response that is a bare list, since dxlib
+  answers an object.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/context]
+Consequences: The document that dxlib binds is not the design's paths. The
+route-table gate compares dxlib's document with dxlib's registrations,
+which agree by construction. The go-dxlib generator checks the
+unenforced constraints in the handler. It does so until dxlib's
+validator enforces JSON Schema's bounds, which is dxlib's item. dxlib
+carries money as NUMERIC(23,4), at least as wide as a design's decimal
+of that size. SpecArch runs as one group two implementation files of
+one stack that name one target with different outputs, and refuses
+them. A second dialect for the same service needs a second
+specification folder or a change to the grouping.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 64 words, more than 25 for a description; sentence 6 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-031.yaml#/decisions/ADR-031/why]
-
-**Insight:** A uniform POST is dxlib's own convention, needs no path parameters read by a middleware, and avoids the boolean query parameter dxlib cannot read. snake_case names let the standard list, create and read operations work on the request as it arrives. Listing what is not enforced, instead of dropping it, keeps the document from promising less than the design asks and the server from claiming more than it does.
+**Insight:** A uniform POST is dxlib's own convention. It needs no middleware to read path parameters. It avoids the boolean query parameter that dxlib cannot read. snake_case names let the standard list, create and read operations work on the request as it arrives. A list of what is not enforced, instead of a drop, keeps two promises true. The document does not promise less than the design asks. The server does not claim more than it does.
 
 ### ADR-032: specarch-gen-go-dxlib writes one file of glue and leaves the bodies to the service
 
@@ -8505,23 +8438,29 @@ the business logic of an operation does not. The schema itself is
 already written by specarch-gen-sql.
 
 Decision: The go-dxlib target writes one file, specarch_dxlib.go, in the package
-its settings name, for the database its settings name; a target
-without databaseNameId is refused. The file holds a table per entity,
-Register binding every handler, and per operation a request struct
-with a Has flag per field, a reader using dxlib's getters that takes
-the field's design default when the value is not given (left out or
-null, which dxlib reads alike), a check of
-every constraint the dxlib dialect lists as unenforced, and the
-handler. A list runs the table's paging list after checking the page
-size, a create inserts the given fields with a new identifier and the
-audit fields and answers the stored row, and a read by identifier
-answers the row or a not-found refusal. Any other operation calls
-body<Operation>, which the service writes. Permissions, roles and the
-menu are data for the service to seed; a job that repeats at an
-interval is a task calling job<Name>, which the service writes. No
-entity model types and no schema are written; the only types beside
-the request structs are those of the value objects a request carries
-(ADR-078).
+that its settings name. It writes it for the database that its
+settings name. The target refuses a target without databaseNameId. The
+file holds these parts:
+
+- a table per entity;
+- Register, which binds every handler;
+- per operation, a request struct with a Has flag per field;
+- per operation, a reader that uses dxlib's getters. It takes the
+  field's design default when the value is not given (left out or
+  null, which dxlib reads alike);
+- per operation, a check of every constraint that the dxlib dialect
+  lists as unenforced;
+- per operation, the handler.
+
+A list runs the table's paging list after it checks the page size. A
+create inserts the given fields with a new identifier and the audit
+fields, and answers the stored row. A read by identifier answers the
+row or a not-found refusal. Any other operation calls body<Operation>,
+which the service writes. Permissions, roles and the menu are data for
+the service to seed. A job that repeats at an interval is a task that
+calls job<Name>, which the service writes. The file has no entity
+model types and no schema. The only types beside the request structs
+are those of the value objects that a request carries (ADR-078).
 
 Consequences: A missing body or job function is a compile error in the service,
 which is where it is noticed. Encryption keys, scheduled and consuming
@@ -8529,165 +8468,164 @@ jobs, and the seeding itself stay the service's, and the generator
 warns where a design asks for them. A constraint the generator cannot
 check in Go is reported as a warning.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 62 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-032.yaml#/decisions/ADR-032/decision]
-
 **Insight:** Generated glue beside hand-written bodies keeps regeneration safe: the file is replaced whole and never edited. specarch-gen-sql already owns the schema, so writing it here would give two sources for one table.
 
 ### ADR-033: A view is an entity's row with fields read through its relations and counts added, and is never written
 
 Status: accepted, 2026-10-08.
 
-Context: Every list page shows a row of one entity with names and counts
-joined onto it: a loan with its member's name and its book's title, a
-member with the number of loans open. JSON Schema, OpenAPI and
-AsyncAPI have no word for such a read model. SQL has one, the view of
-ISO/IEC 9075, a named query; the standard lets a view be updated only
-when it reads one table without grouping, so a view that joins or
-counts is read-only there, and the engines differ in what else they
-allow to be written through one. dxlib reads a table's lists, reads by
-identifier, counts and its deleted filter all through the table's list
-view when one is set.
+Context: Every list page shows a row of one entity with names and counts joined
+onto it. Examples are a loan with its member's name and its book's
+title, and a member with the number of loans open. JSON Schema,
+OpenAPI and AsyncAPI have no word for such a read model. SQL has one,
+the view of ISO/IEC 9075, a named query. The standard lets a client
+update a view only when it reads one table without grouping. So a view
+that joins or counts is read-only there. The engines differ in what
+else they allow a client to write through a view. When a table has a
+list view, dxlib reads all of these through it: the table's lists,
+reads by identifier, counts and its deleted filter.
 
-Decision: views is a SpecArch keyword, after the SQL view. A view, named like
-an entity, reads from one entity (from) and holds one row per record
-of it, carrying every field of that entity, its audit and deleted
-fields included, and the properties it adds. A property is either a
-path, relations separated by dots ending in a field, where every
-relation is many-to-one or one-to-one, or a count of a one-to-many or
-many-to-many relation of the entity. A property declares no type: a
-path has its field's type, and a count is a 64-bit integer. A path
-through a relation that has no record is null; a count leaves out
-softly deleted records. A property may not repeat a field of the
-entity, and a view may not share an entity's name. A view is never
-written: it may be the item of a response and the subject of a list,
-whose whitelists then name the view's fields, and it is refused under
-a request body. A view has no derived tests of its own; the list that
-reads it is the subject.
+Decision: views is a SpecArch keyword, after the SQL view. A view has the name
+form of an entity. It reads from one entity (from) and holds one row
+per record of it. It carries every field of that entity, its audit and
+deleted fields included, and the properties it adds. A property is one
+of two kinds:
+
+- a path: relations separated by dots, ending in a field, where
+  every relation is many-to-one or one-to-one;
+- a count of a one-to-many or many-to-many relation of the entity.
+
+A property declares no type. A path has its field's type, and a count
+is a 64-bit integer. A path through a relation that has no record is
+null. A count leaves out softly deleted records. A property may not
+repeat a field of the entity. A view may not share an entity's name.
+Nothing ever writes a view. It may be the item of a response and the
+subject of a list, whose whitelists then name the view's fields. The
+validator refuses it under a request body. A view has no derived tests
+of its own. The list that reads it is the subject.
 
 Consequences: A list over a view gives a client the joined names and counts as
-fields it may filter and sort by, and a generator writes the view
-from the relations, so the join follows them. Carrying the entity's
-fields keeps its key, so a read by identifier and the deleted filter
-work through the view, as dxlib needs; dxlib reads a table through one
-list view, so every list of an entity names the same view, or none
-does. In SQL a view's column list is fixed when it is created, and
-PostgreSQL refuses to change the type of a column a view reads, so a
-migration that changes a view, an entity it reads or an enum of a
-field it reads drops the view first and creates it again last, in the
-expand migration and again around a contract one. A view holds no
-rows, so dropping it loses nothing and belongs with the steps that
-only add; on an engine whose DDL does not run in a transaction the
-view is missing while the migration runs. A path reads a related
-record even when it is softly deleted, so a deleted member's name
-still shows on a loan, while a count leaves deleted records out. An
-added field may not take the name of an audit, deleted or hash
-column, and a path may not end in a field that is only written. A
-view of many rows per record, or one joined over a to-many relation,
-cannot be said; it waits for a real specification that needs one.
+fields that it may filter and sort by. A generator writes the view
+from the relations, so the join follows them. The view carries the
+entity's fields, so it keeps its key. So a read by identifier and the
+deleted filter work through the view, as dxlib needs. dxlib reads a
+table through one list view. So every list of an entity names the same
+view, or none does.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-033.yaml#/decisions/ADR-033/context]
+In SQL, a view's column list is fixed when it is created. PostgreSQL
+refuses to change the type of a column that a view reads. So a
+migration drops the view first and creates it again last when it
+changes three things. These are the view, an entity it reads, or an
+enum of a field it reads. This happens in the expand migration and
+again around a contract one. A view holds no rows. So a drop of it
+loses nothing and belongs with the steps that only add. On an engine
+whose DDL does not run in a transaction, the view is missing while the
+migration runs.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 7 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-033.yaml#/decisions/ADR-033/decision]
+A path reads a related record even when it is softly deleted. So a
+deleted member's name still shows on a loan, while a count leaves
+deleted records out. An added field may not take the name of an audit,
+deleted or hash column. A path may not end in a field that is only
+written. A view cannot say many rows per record, or a join over a
+to-many relation. That waits for a real specification that needs one.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-033.yaml#/decisions/ADR-033/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-033.yaml#/decisions/ADR-033/why]
-
-**Insight:** Paths only through relations that lead to one record keep one row per record, which is what a list pages through; a to-many hop would repeat the record. A null for a missing related record, as a left join gives, keeps the record listed rather than dropping it. Keeping a view unwritten avoids the standard's and each engine's rules for updatable views, which differ, and a write has one place to go, the entity. A 64-bit count cannot overflow on any table an engine holds. Leaving softly deleted records out of a count follows the soft-delete idiom: a deleted record is not listed.
+**Insight:** Paths only through relations that lead to one record keep one row per record. A list pages through such rows. A to-many hop would repeat the record. A null for a missing related record, as a left join gives, keeps the record listed rather than dropping it. An unwritten view avoids the rules for updatable views of the standard and of each engine, which differ. A write has one place to go, the entity. A 64-bit count cannot overflow on any table that an engine holds. A count leaves out softly deleted records, as the soft-delete idiom says: a deleted record is not listed.
 
 ### ADR-034: A page's events say where each leads, after the navigation flows of IFML
 
 Status: accepted, 2026-10-08.
 
-Context: A page says what it shows and what a person can do on it, but only an
-action of kind navigate says where it leads. Where a form goes once it
-is submitted, what selecting a row of a list opens, and what follows
-an operation run from a page are decided by whoever builds the screen,
-so screens of one application drift apart and a reviewer sees the flow
-only once it runs. OMG's Interaction Flow Modeling Language (IFML 1.0,
-2015) is the standard for this part of a front end: view containers
-and components raise events, and each event follows a navigation flow
-to a target, carrying parameters. It came from fifteen years of
-generating web front ends from models (WebML) and keeps events and
-flows, not layout. WCAG 2.2, criterion 4.1.3, asks that a status
-message reach a person without moving focus.
+Context: A page says what it shows and what a person can do on it. But only an
+action of kind navigate says where it leads. Whoever builds the screen
+decides three things. They decide where a form goes once it is
+submitted, and what a selected row of a list opens. They decide what
+follows an operation run from a page. So screens of one application
+drift apart, and a reviewer sees the flow only once it runs. OMG's
+Interaction Flow Modeling Language (IFML 1.0, 2015) is the standard
+for this part of a front end. In it, view containers and components
+raise events. Each event follows a navigation flow to a target,
+carrying parameters. It came from fifteen years of generating web
+front ends from models (WebML). It keeps events and flows, not layout.
+WCAG 2.2, criterion 4.1.3, asks that a status message reach a person
+without moving focus.
 
 Decision: A form's onSubmitted, a list's onSelect and an operation action's then
 are page events. Each may navigate to a page, giving under with
-exactly that page's route parameters, each from a field of the page's
-entity (the record submitted, selected or acted on), and may carry a
-message, a status message in a full sentence. An event on a page or an
-action that does not raise it, a page that does not exist, a route
-parameter missing or not the target's, a field the entity lacks and a
-message that is not a full sentence are refused (flow). IFML's concepts are taken and its diagram notation
-is not: the events are written on the page that raises them. The
-techspec's screen-flow diagram draws every event. A flow, under
-flows, is a task a person does across pages: its actor, a role that
-must be allowed to open every page on the way and take every action a
-step names, and its steps, each a
-page and the event on it (select, submitted, or an action by its
-label) that leads to the next step's page; it is drawn as its steps
-and is a test subject. This decision is D3 of docs/ui-design.md and
+exactly that page's route parameters. Each parameter comes from a
+field of the page's entity: the record submitted, selected or acted
+on. Each event may carry a message, a status message in a full
+sentence. The validator refuses these (flow):
+
+- an event on a page or an action that does not raise it;
+- a page that does not exist;
+- a route parameter that is missing or not the target's;
+- a field that the entity lacks;
+- a message that is not a full sentence.
+
+SpecArch takes IFML's concepts and not its diagram notation. The
+events go on the page that raises them. The techspec's screen-flow
+diagram draws every event. A flow, under flows, is a task that a
+person does across pages. It has an actor and steps. The actor is a
+role that must be allowed to open every page on the way and take every
+action that a step names. Each step is a page and the event on it that
+leads to the next step's page. The event is select, submitted, or an
+action by its label. The techspec draws a flow as its steps, and a
+flow is a test subject. This decision is D3 of docs/ui-design.md, and
 the owner confirmed it.
 
 Consequences: A reviewer reads where each step leads from the page itself and sees
-it drawn, and a generator writes the navigation instead of guessing
-it. A failed submission stays on its page; what it shows there is the
-page's failed state, a decision of its own. A flow is checked against
-the events, so a renamed action or a changed navigation that breaks a
-task is caught where the task is written down, and an acceptance test
-walks it.
+it drawn. A generator writes the navigation instead of a guess. A
+failed submission stays on its page. What it shows there is the page's
+failed state, a decision of its own. The validator checks a flow
+against the events. So it catches a renamed action or a changed
+navigation that breaks a task where the task is written down. An
+acceptance test walks it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("are decided by"); put who acts first; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 6 has 71 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-034.yaml#/decisions/ADR-034/why]
-
-**Insight:** Writing an event on the page that raises it keeps one place for it, as an action already is. Taking the route parameters from the entity's fields makes each navigation checkable: a target page cannot be opened without the parameter its route needs, and a misspelt field is caught before a screen is built. A message rather than a free callback keeps the design free of a stack's notification component, which the generator chooses.
+**Insight:** An event on the page that raises it keeps one place for it, as an action already is. Route parameters from the entity's fields make each navigation checkable. Nobody can open a target page without the parameter that its route needs. The validator catches a misspelt field before anyone builds a screen. A message rather than a free callback keeps the design free of a stack's notification component. The generator chooses that component.
 
 ### ADR-035: A page names what it shows when empty or failed, from a fixed set of states
 
 Status: accepted, 2026-10-08.
 
 Context: A page that reads or submits something is loading, showing its
-content, empty, or failed, and what it says in each is decided by
-whoever builds it, so one screen says "Error" and the next explains
-what happened and what to do. ISO 9241-110:2020 asks that a system be
-self-descriptive and robust against use errors, and WCAG 2.2 asks
-that an error be identified in text (3.3.1), with a suggestion when
-one is known (3.3.3). The problem types a page can meet are already
-in the catalogue under errors, named by the responses of the
-operations it calls. Statecharts would let each page declare its own
-machine, but a page's states are few and the same on every page.
+content, empty, or failed. Whoever builds it decides what it says in
+each state. So one screen says "Error", and the next explains what
+happened and what to do. ISO 9241-110:2020 asks that a system be
+self-descriptive and robust against use errors. WCAG 2.2 asks that a
+page identify an error in text (3.3.1), with a suggestion when one is
+known (3.3.3). The problem types that a page can meet are already in
+the catalogue under errors. The responses of the operations it calls
+name them. Statecharts would let each page declare its own machine.
+But a page's states are few and the same on every page.
 
-Decision: A page may declare states: empty for a list, filteredEmpty for a list
-with filters, and failed, keyed by each problem type the page's
-operations can answer (the one it reads or submits and those its
-actions run), or default for every problem type not named. Each
-state is a message, a full sentence; a failed state of a form may
-name the field the problem is about. Loading and submitting have no
-text and are drawn by the stack. A page without states is valid and
-shows what its stack shows. Once a page declares states they must be
-complete: a list has empty, a list with filters has filteredEmpty and
-only it, every problem type has a message or there is a default, and
-no other problem type is named (state). Each state is a derived case
-of the page. This decision is D2 of docs/ui-design.md and the owner
-confirmed it.
+Decision: A page may declare states:
 
-Consequences: An owner reads every message a person can meet, in the techspec,
-before a screen exists, and a new problem type on an operation is
-caught on every page that calls it. Retrying a failed read and
-clearing filters are offered by the generator, the same way on every
-page, rather than declared per page.
+- empty, for a list;
+- filteredEmpty, for a list with filters;
+- failed, keyed by each problem type that the page's operations can
+  answer, or default for every problem type not named. The operations
+  are the one it reads or submits and those its actions run.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-035.yaml#/decisions/ADR-035/context]
+Each state is a message, a full sentence. A failed state of a form may
+name the field that the problem is about. Loading and submitting have
+no text, and the stack draws them. A page without states is valid and
+shows what its stack shows. Once a page declares states, they must be
+complete (state):
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 3 is in the passive voice ("are drawn by"); put who acts first; sentence 5 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-035.yaml#/decisions/ADR-035/decision]
+- a list has empty;
+- a list with filters has filteredEmpty, and only such a list has
+  it;
+- every problem type has a message, or there is a default;
+- no other problem type is named.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 is in the passive voice ("are offered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-035.yaml#/decisions/ADR-035/consequences]
+Each state is a derived case of the page. This decision is D2 of
+docs/ui-design.md, and the owner confirmed it.
+
+Consequences: An owner reads every message that a person can meet, in the techspec,
+before a screen exists. The validator catches a new problem type on an
+operation on every page that calls it. The generator offers a retry of
+a failed read and a clear of the filters. It offers them the same way
+on every page, and no page declares them.
 
 **Insight:** Named states rather than a machine per page keep the design short and the checks exact: there are no transitions to get wrong. Keying the failed states by problem type ties each message to a condition the design already states, so the message cannot drift from the cause. Leaving states optional keeps every existing specification valid, and requiring them complete once present means a reader never meets a half-defined page.
 
@@ -8696,348 +8634,324 @@ page, rather than declared per page.
 Status: accepted, 2026-10-08.
 
 Context: A list of loans with six columns fits a desktop window and not a
-phone. Which columns to keep is a design decision, since it says
-what matters most to the person; how small compact is, and whether
-the kept columns become a stacked row, is the platform's. Apple's
-Human Interface Guidelines name two size classes, compact and
-regular; Material Design 3 names window size classes compact, medium
-and expanded, at 600 and 840 density independent pixels. Both agree
-on compact.
+phone. Which columns to keep is a design decision, since it says what
+matters most to the person. The platform decides how small compact is,
+and whether the kept columns become a stacked row. Apple's Human
+Interface Guidelines name two size classes, compact and regular.
+Material Design 3 names window size classes compact, medium and
+expanded, at 600 and 840 density independent pixels. Both agree on
+compact.
 
-Decision: A list may name compactColumns, the columns a compact screen keeps,
-in order; each must be one of the list's columns, and only a list
-has them (page). SpecArch names one class, compact; its size in
-points or pixels and the layout of a compact row are the stack's,
-defaulting to the platform's. This decision is D5 of
-docs/ui-design.md and the owner confirmed it.
+Decision: A list may name compactColumns, the columns that a compact screen
+keeps, in order. Each must be one of the list's columns, and only a
+list has them (page). SpecArch names one class, compact. Its size in
+points or pixels and the layout of a compact row are the stack's. They
+default to the platform's. This decision is D5 of docs/ui-design.md,
+and the owner confirmed it.
 
 Consequences: A phone screen shows what the analyst chose rather than what fits,
 and a reviewer sees it beside the full columns in the techspec. A
 form or a view, whose fields are read in order anyway, needs no
 compact variant.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-036.yaml#/decisions/ADR-036/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-036.yaml#/decisions/ADR-036/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-036.yaml#/decisions/ADR-036/why]
-
-**Insight:** Naming one class keeps the design from negotiating with each platform's breakpoints, which differ and change; compact is the one class both platforms define the same way, and the only one where something has to be left out.
+**Insight:** One class keeps the design from a negotiation with each platform's breakpoints, which differ and change. Compact is the one class that both platforms define the same way. It is also the only one where something has to be left out.
 
 ### ADR-037: A specification names its accessibility target, WCAG 2.2 at a level, and the design is checked against it
 
 Status: accepted, 2026-10-08.
 
-Context: WCAG 2.2 (W3C Recommendation, October 2023) is the conformance
-target of nearly every accessibility law and procurement rule, as
-testable success criteria at levels A, AA and AAA; AA is what laws
-ask for. Some criteria are decided by the design rather than the
-build: every input has a label (3.3.2), labels describe their purpose
-(2.4.6), every control has a name of its own (4.1.2), errors are
-identified in text (3.3.1), status messages are announced (4.1.3).
+Context: WCAG 2.2 (W3C Recommendation, October 2023) is the conformance target
+of nearly every accessibility law and procurement rule. It has
+testable success criteria at levels A, AA and AAA. AA is what laws ask
+for. The design, not the build, decides some criteria:
+
+- every input has a label (3.3.2);
+- labels describe their purpose (2.4.6);
+- every control has a name of its own (4.1.2);
+- errors are identified in text (3.3.1);
+- status messages are announced (4.1.3).
+
 A specification can check those before a screen exists. Without a
 label, a page can only show a field's name.
 
-Decision: accessibility names the target once, with its standard (WCAG 2.2)
-and its level (A, AA or AAA). With it, the validator checks that every
-field a page shows or filters by has a title, JSON Schema's own
-keyword, used as its label, and that no two actions of a page share a
-label (accessibility). Without it, neither is checked; a theme's
-contrast is checked either way. The techspec lists the criteria of
-the level that the design settles or leaves to the generator, and who
-meets each; every other criterion of the level is a person's to check
-at commissioning. This decision is D6 of docs/ui-design.md and the
-owner confirmed it.
+Decision: accessibility names the target once, with its standard (WCAG 2.2) and
+its level (A, AA or AAA). With it, the validator checks two things
+(accessibility). Every field that a page shows or filters by has a
+title, JSON Schema's own keyword, used as its label. No two actions of
+a page share a label. Without it, the validator checks neither. It
+checks a theme's contrast either way. The techspec lists the criteria
+of the level that the design settles or leaves to the generator, and
+who meets each. A person checks every other criterion of the level at
+commissioning. This decision is D6 of docs/ui-design.md, and the owner
+confirmed it.
 
-Consequences: A specification that claims a level shows, criterion by criterion,
-what is settled in the design and what is left to the build and to a
-person at commissioning. Contrast and colour join the checked
+Consequences: A specification that claims a level shows what the design settles,
+criterion by criterion. It also shows what it leaves to the build and
+to a person at commissioning. Contrast and colour join the checked
 criteria once a theme declares its colours.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 2 is in the passive voice ("are decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-037.yaml#/decisions/ADR-037/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-037.yaml#/decisions/ADR-037/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-037.yaml#/decisions/ADR-037/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-037.yaml#/decisions/ADR-037/why]
-
-**Insight:** Checking only when a target is named keeps specifications without a user interface, or written before this keyword, free of warnings they cannot act on. JSON Schema's title is the standard place for a human-readable name of a value, so a label needs no keyword of SpecArch's and reaches the OpenAPI document as it is. A field's name made readable would be a guess, and a guess is not a label.
+**Insight:** The validator checks only when a target is named. So specifications without a user interface, or written before this keyword, stay free of warnings they cannot act on. JSON Schema's title is the standard place for a human-readable name of a value. So a label needs no keyword of SpecArch's and reaches the OpenAPI document as it is. A field's name made readable would be a guess, and a guess is not a label.
 
 ### ADR-038: The theme is design tokens in the W3C Design Tokens format, and its pairs of colours are checked for contrast
 
 Status: accepted, 2026-10-08.
 
-Context: The visual design of an application is a set of named values,
-colours, spaces, fonts and durations, that a design tool and several
-code bases all need. The W3C Design Tokens Community Group's Format
-Module (2025.10, the first stable version) is the format design tools
-and token build tools read: a tree of groups and tokens, each token a
-$type and a $value, aliases written {group.token}, and a colour an
-object of a colour space, components and an optional alpha and hex.
-WCAG 2.2 sets a floor on the contrast of text (1.4.3: 4.5:1, 3:1 for
-large text; 1.4.6 at AAA: 7:1 and 4.5:1) and of the parts of a
-control (1.4.11: 3:1), computed from the relative luminance of 8-bit
-sRGB values.
+Context: The visual design of an application is a set of named values: colours,
+spaces, fonts and durations. A design tool and several code bases all
+need them. Design tools and token build tools read one format. It is
+the W3C Design Tokens Community Group's Format Module (2025.10, the
+first stable version). It is a tree of groups and tokens, and each
+token is a $type and a $value. An alias has the form {group.token}. A
+colour is an object of a colour space, components, and an optional
+alpha and hex. WCAG 2.2 sets a floor on the contrast of text and of
+the parts of a control:
 
-Decision: theme, one object in the design, holds tokens in the format, its $
-keys kept, $extensions and $deprecated among them, which SpecArch keeps
-and does not read, and an alias without a type taking the type of the
-token it names, as the format says; modes, each giving tokens by path another value, the
-tokens' own values being the default; and pairs, each a text colour,
-a background colour and its use (text, largeText or control). The
-types taken are color, dimension, fontFamily, fontWeight, duration
-and number, a colour is in the srgb space, and a number is written in
-decimals. The validator checks
-every token's type and value, every alias, every mode, and the
-contrast of every pair in every mode against the floor of its use, at
-AAA when the accessibility target is AAA and at AA otherwise, since
-WCAG asks no contrast at level A; a
-translucent pair is refused, since its contrast depends on what lies
-beneath (theme). The techspec lists the tokens per mode and each
-pair's contrast. This decision is D7 of docs/ui-design.md and the
-owner confirmed it.
+- text, 1.4.3: 4.5:1, and 3:1 for large text;
+- text at AAA, 1.4.6: 7:1 and 4.5:1;
+- the parts of a control, 1.4.11: 3:1.
 
-Consequences: A contrast that fails is caught when the colour is chosen, in every
-mode, rather than by a person with a tool after the screens exist,
-and the techspec shows the owner the ratios. A token file a design
-tool exports can be pasted in, as long as its colours are srgb.
-Typography, shadows, borders and gradients wait for a real
+The contrast comes from the relative luminance of 8-bit sRGB values.
+
+Decision: theme, one object in the design, holds three parts:
+
+- tokens in the format, its $ keys kept. $extensions and $deprecated
+  are among them, and SpecArch keeps them and does not read them. An
+  alias without a type takes the type of the token it names, as the
+  format says.
+- modes. Each mode gives another value to tokens by path. The
+  tokens' own values are the default.
+- pairs. Each pair is a text colour, a background colour and its use
+  (text, largeText or control).
+
+The types are color, dimension, fontFamily, fontWeight, duration and
+number. A colour is in the srgb space, and a number is in decimals.
+The validator checks every token's type and value, every alias and
+every mode. It checks the contrast of every pair in every mode against
+the floor of its use. It uses AAA when the accessibility target is
+AAA, and AA in all other cases. WCAG asks no contrast at level A. The
+validator refuses a translucent pair, since its contrast depends on
+what lies beneath (theme). The techspec lists the tokens per mode and
+each pair's contrast. This decision is D7 of docs/ui-design.md, and
+the owner confirmed it.
+
+Consequences: The validator catches a contrast that fails when the colour is chosen,
+in every mode. A person with a tool does not have to find it after the
+screens exist. The techspec shows the owner the ratios. A token file
+that a design tool exports can go in as it is, as long as its colours
+are srgb. Typography, shadows, borders and gradients wait for a real
 specification that needs them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 55 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/why]
-
-**Insight:** Taking the format as it is costs a designer nothing new, and keeps the theme readable by the tools that already build tokens into CSS, asset catalogues and resources. srgb only, because WCAG's luminance is defined on sRGB and a contrast computed from another space would be a conversion SpecArch would have to choose. Numbers in decimals only, because YAML readers differ on hexadecimal, octal and separated digits, and the two validator builds must read the same value. Components are read as 8-bit values, as WCAG's formula expects, and the luminance of each is a fixed table, so both validator builds compute the same ratio.
+**Insight:** The format as it is costs a designer nothing new. It keeps the theme readable by the tools that already build tokens into CSS, asset catalogues and resources. Only srgb, because WCAG defines its luminance on sRGB. A contrast from another space would need a conversion that SpecArch would have to choose. Only decimal numbers, because YAML readers differ on hexadecimal, octal and separated digits. The two validator builds must read the same value. SpecArch reads components as 8-bit values, as WCAG's formula expects. The luminance of each is a fixed table, so both validator builds compute the same ratio.
 
 ### ADR-039: A form or a view groups its fields in titled sections, whose order is the focus order
 
 Status: accepted, 2026-10-08.
 
-Context: A form or a view with more than a handful of fields groups them: a
-member's identity apart from their membership. Which fields belong
-together, and in what order a person reads them, is a design decision;
-where the groups sit on a screen is the stack's. WCAG 2.2 asks that
-focus move in an order that keeps meaning (2.4.3) and that headings
-describe what they head (2.4.6).
+Context: A form or a view with more than a handful of fields groups them, for
+example a member's identity apart from their membership. Which fields
+belong together, and in what order a person reads them, is a design
+decision. Where the groups sit on a screen is the stack's decision.
+WCAG 2.2 asks that focus move in an order that keeps meaning (2.4.3).
+It asks that headings describe what they head (2.4.6).
 
-Decision: A form or a view gives its fields once: as fields, a flat list, or as
-sections, each a title and its fields, in reading order, which is the
-focus order. Neither, both, a field in two sections, a field the
-entity lacks and sections on a list are refused (page, field). A page
-says nothing of columns, widths or positions. This decision is D4 of
-docs/ui-design.md and the owner confirmed it.
+Decision: A form or a view gives its fields once, in one of two ways. As fields,
+it is a flat list. As sections, each section is a title and its
+fields. The order is reading order, which is the focus order. The
+validator refuses neither, both, a field in two sections, a field that
+the entity lacks, and sections on a list (page, field). A page says
+nothing of columns, widths or positions. This decision is D4 of
+docs/ui-design.md, and the owner confirmed it.
 
 Consequences: An owner reviews the grouping and the order of every form and view in
 the techspec, and a generator draws a heading per section. Every
 check that reads a page's fields reads them from either form, so a
 page can move from fields to sections without anything else changing.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-039.yaml#/decisions/ADR-039/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-039.yaml#/decisions/ADR-039/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-039.yaml#/decisions/ADR-039/why]
-
-**Insight:** Keeping fields for a short page and sections for a grouped one, with exactly one allowed, keeps one way to say each thing on a page while leaving every existing page valid. The check is the validator's rather than the schema's, because the schema's message for a choice of two cannot name what is wrong here.
+**Insight:** Fields for a short page and sections for a grouped one, with exactly one allowed, keep one way to say each thing on a page. All existing pages stay valid. The validator does the check rather than the schema. The schema's message for a choice of two cannot name what is wrong here.
 
 ### ADR-040: The first UI generator writes list pages for the web in plain JavaScript, and was accepted against a screen written by hand in the example
 
 Status: accepted, 2026-10-08.
 
 Context: The owner picked plain JavaScript for the web as the first UI
-generator (D9 of docs/ui-design.md). docs/generators.md accepts a
-UI emitter only once it reproduces a screen built by hand in a
-real project, because a generator nobody checked against a real
-screen was once found unused beside the screens people wrote
-instead. No plain JavaScript project exists yet among the projects
-SpecArch serves. The roadmap sets the web's rules: native ES
-modules, no package install, no bundler, no build step, and one
-small event bus whose event names are declared once.
+generator (D9 of docs/ui-design.md). docs/generators.md accepts a UI
+emitter only once it reproduces a screen built by hand in a real
+project. Once, people left a generator that nobody checked against a
+real screen unused, and wrote their own screens beside it. No plain
+JavaScript project exists yet among the projects that SpecArch serves.
+The roadmap sets the web's rules. These are native ES modules, no
+package install, no bundler and no build step. There is one small
+event bus, and its event names are declared once.
 
-Decision: specarch-gen-ui writes, for a ui target of platform web in
-plain-javascript, each list page as an HTML page and an ES module,
-events.js with every event of the screens, and theme.css from the
-theme. The reference screen, the library lending example's loans
-list, was written by hand and committed alone before the
-generator, and the generator reproduces it apart from its header;
-the first real plain JavaScript project repeats that test against
-its own first screen before the generator is used there. The
-target's settings give the page language and which tokens play
-which part (text, background, accent, danger, border, space,
-font), since that mapping is the stack's. A list filters by its
-operation's query parameters or by the fields its listOf makes
-filterable, through the idiom's filter name; a list whose path
-takes a parameter, one that does not page, and a service whose API
-is in the dxlib dialect are refused, and an action whose operation
-takes a request body is left out. The tokens are written as CSS
-directly; a token-rendering idiom arrives with a second stack that
-needs one. Forms, views, navigation and modes other than dark are
-reported and left out of this version.
+Decision: For a ui target of platform web in plain-javascript, specarch-gen-ui
+writes three things. It writes each list page as an HTML page and an
+ES module. It writes events.js with every event of the screens, and
+theme.css from the theme. The reference screen is the library lending
+example's loans list. Someone wrote it by hand and committed it alone
+before the generator. The generator reproduces it apart from its
+header. The first real plain JavaScript project repeats that test
+against its own first screen before it uses the generator.
 
-Consequences: The check shows the generator reproduces a screen; written by the
-same hand a commit before it, the screen does not show how a real
-project builds its screens, which is why the first real project
-repeats the check. A list in the design is a working screen with
-one run, and its states and messages are the ones the owner
-reviewed. Two things the generator found were fixed in the
-example: a list filtering by a field its operation did not take,
-and a list page reading an operation that did not page. A plug-in
-receives objects with their keys sorted, so the custom properties
-of theme.css are in the order of their names, not the order the
-theme file writes them. Beyond its header, the generated example
-first differed from the hand-built one there and in events.js,
-which also declares the members list's events; the review that
-followed made the screen sturdier (stale answers, a page past the
-last, focus, names of row buttons), so the generated loans list
-has moved on from the reference since, as the history records.
+The target's settings give the page language. They also say which
+tokens play which part: text, background, accent, danger, border,
+space, font. That mapping is the stack's. A list filters by its
+operation's query parameters, or by the fields that its listOf makes
+filterable, through the idiom's filter name. The generator refuses
+three things. These are a list whose path takes a parameter, a list
+that does not page, and a service whose API is in the dxlib dialect.
+It leaves out an action whose operation takes a request body. The
+tokens go directly into CSS. A token-rendering idiom arrives with a
+second stack that needs one. This version reports forms, views,
+navigation and modes other than dark, and leaves them out.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/context]
+Consequences: The check shows that the generator reproduces a screen. The same hand
+wrote the screen a commit before the generator. So the screen does not
+show how a real project builds its screens, and the first real project
+repeats the check. A list in the design is a working screen with one
+run. Its states and messages are the ones that the owner reviewed. The
+generator found two things, and the example got a fix for both. A list
+filtered by a field that its operation did not take. A list page read
+an operation that did not page.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 2 is in the passive voice ("was written by"); put who acts first; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/decision]
+A plug-in receives objects with their keys sorted. So the custom
+properties of theme.css are in the order of their names, not the order
+of the theme file. Beyond its header, the generated example first
+differed from the hand-built one there and in events.js. events.js
+also declares the members list's events. The review that followed made
+the screen sturdier: stale answers, a page past the last, focus, and
+names of row buttons. So the generated loans list has moved on from
+the reference since, as the history records.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/why]
-
-**Insight:** Lists first, because they carry most of what the design keywords say: columns, compact columns, filters, every state, actions with confirmations and messages, and the theme. Writing the reference by hand in the example, and saying so, keeps the rule's purpose, a generator checked against a real screen, while no real project exists; the commit that holds the screen alone is the evidence.
+**Insight:** Lists come first, because they carry most of what the design keywords say. This is columns, compact columns, filters, every state, actions with confirmations and messages, and the theme. A reference written by hand in the example, with a statement that says so, keeps the rule's purpose while no real project exists. The purpose is a generator checked against a real screen. The commit that holds the screen alone is the evidence.
 
 ### ADR-041: The Swift and Dart test plug-ins write the Go plug-in's tests through a harness of the same shape, for Swift Testing and for package:test or flutter_test
 
 Status: accepted, 2026-10-08.
 
-Context: Step 7 of docs/test-generation.md: the tests target for Swift and
-for Flutter. The Go plug-in writes one file of tests through a
-Harness the project implements. generate finds a plug-in by the
-implementation file's language, so a Flutter app, whose language
-is Dart, is served by specarch-gen-tests-dart. docs/generators.md
-accepts a target against a real project's hand-written test, and
-no Swift or Flutter project among those SpecArch serves has one
-yet.
+Context: Step 7 of docs/test-generation.md is the tests target for Swift and
+for Flutter. The Go plug-in writes one file of tests through a Harness
+that the project implements. generate finds a plug-in by the
+implementation file's language. So specarch-gen-tests-dart serves a
+Flutter app, whose language is Dart. docs/generators.md accepts a
+target against a real project's hand-written test. No Swift or Flutter
+project among those that SpecArch serves has one yet.
 
 Decision: Both plug-ins read the specification into the same model as the Go
-plug-in, so the three write the same tests, calls and checks, and
-differ only in the language. Swift: one file,
-SpecArchDesignTests.swift, in Swift Testing, with its types and
-checks in a caseless enum SpecArch and the project's
-makeHarness(); a check records an issue at the line that called
-it and the test goes on, as Go's t.Errorf does. Dart: two files,
-specarch_design.dart with the types, the Harness and the checks,
-and specarch_design_test.dart with the tests, which imports the
-project's specarch_harness.dart for newHarness and the bodies; a
-check fails the test where it stands. The test file writes each
-import only when its main names something of it, so a
-specification whose tests all have bodies written by hand gets no
-import of the library, since dart analyze warns of an unused
-import and a project's strict run fails on it. The harness methods
-are asynchronous and may throw, in both. The implementation file's
-testing framework picks the import: Swift Testing for Swift, and
-package:test or flutter_test for Dart, package:test when the file
-names none; any other is refused by name. Decimals and numbers are
-compared exactly, whatever their length, with the standard library
-only: the whole text must be a number, and both are brought to one
-form, digits and a power of ten, before they are compared.
+plug-in. So the three write the same tests, calls and checks, and
+differ only in the language.
 
-Consequences: A project on either stack gets the same tests as a Go project from
-one specification, and writes one harness. The generated Dart files
-are not in dart format's layout, so a project that checks its
-format leaves them out, as it does any generated file. A project
-on XCTest cannot use the Swift plug-in until it adds Swift Testing,
-which runs beside XCTest in one test target. Until the first real
-project on each stack writes a test by hand that the generated one
-must match, the acceptance is the library lending example's tests
-built in Swift and analyzed in Dart beside a harness that does
-nothing, as for Go.
+- Swift: one file, SpecArchDesignTests.swift, in Swift Testing. Its
+  types and checks are in a caseless enum SpecArch, with the project's
+  makeHarness(). A check records an issue at the line that called it,
+  and the test goes on, as Go's t.Errorf does.
+- Dart: two files. specarch_design.dart holds the types, the Harness
+  and the checks. specarch_design_test.dart holds the tests and
+  imports the project's specarch_harness.dart for newHarness and the
+  bodies. A check fails the test where it stands.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 is in the passive voice ("is served by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/context]
+The test file writes each import only when its main names something of
+it. So a specification whose tests all have bodies written by hand
+gets no import of the library. dart analyze warns of an unused import,
+and a project's strict run fails on it. In both, the harness methods
+are asynchronous and may throw. The implementation file's testing
+framework picks the import. It is Swift Testing for Swift, and
+package:test or flutter_test for Dart. It is package:test when the
+file names none. The plug-in refuses any other framework by name. It
+compares decimals and numbers exactly, whatever their length, with the
+standard library only. The whole text must be a number. The plug-in
+brings both to one form, digits and a power of ten, before it compares
+them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 6 is in the passive voice ("is refused by"); put who acts first; sentence 7 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/decision]
+Consequences: A project on either stack gets the same tests as a Go project from one
+specification, and writes one harness. The generated Dart files are
+not in the layout of dart format. So a project that checks its format
+leaves them out, as it does any generated file. A project on XCTest
+cannot use the Swift plug-in until it adds Swift Testing. Swift
+Testing runs beside XCTest in one test target. The first real project
+on each stack will write a test by hand that the generated one must
+match. Until then, the acceptance is the library lending example's
+tests, as for Go. They are built in Swift and analyzed in Dart beside
+a harness that does nothing.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 64 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 48 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-041.yaml#/decisions/ADR-041/why]
-
-**Insight:** Swift Testing over XCTest: it is the framework Swift 6 ships on every platform it runs on, its #expect and Issue.record take the caller's source location as a default argument, which gives a helper the same failure line t.Helper gives in Go, and a test is a plain function, so a test with a body written by hand is a call like any other. XCTest needs a class per suite, SpecArch's own Swift build already tests with Swift Testing, and supporting both would be two ways to say one thing. A namespace keeps Value, Record, Response and Harness from colliding with the project's own types, which live in the same test target; Go has its own package for that, and Dart has an import prefix. Dart's test runners look only at files ending in _test.dart, and every Dart file is its own library, so the types the project's harness needs go in a library of their own that both import, rather than in the test file. package:test and flutter_test export the same test, group and fail, so they differ only in the import, and flutter_test is needed for a widget test's binding. Asynchronous harness methods, because a harness on either stack talks to a server, a database or a widget tree; in Swift a synchronous method satisfies an asynchronous requirement, and in Dart an async body that awaits nothing does, so a harness that needs none of it loses nothing. The standard library alone for decimals, because a decimal package would be a dependency, with its licence and scan, that every project using the plug-in has to take.
+**Insight:** Swift Testing wins over XCTest for three reasons: - It is the framework that Swift 6 ships on every platform it runs on. - Its #expect and Issue.record take the caller's source location as a default argument. This gives a helper the same failure line that t.Helper gives in Go. - A test is a plain function, so a test with a body written by hand is a call like any other. XCTest needs a class per suite. SpecArch's own Swift build already tests with Swift Testing. Support for both would be two ways to say one thing. A namespace keeps Value, Record, Response and Harness apart from the project's own types, which live in the same test target. Go has its own package for that, and Dart has an import prefix. Dart's test runners look only at files that end in _test.dart, and every Dart file is its own library. So the types that the project's harness needs go in a library of their own that both import. They do not go in the test file. package:test and flutter_test export the same test, group and fail, so they differ only in the import. A widget test's binding needs flutter_test. The harness methods are asynchronous, because a harness on either stack talks to a server, a database or a widget tree. In Swift, a synchronous method satisfies an asynchronous requirement. In Dart, an async body that awaits nothing does. So a harness that needs none of it loses nothing. The standard library alone serves decimals. A decimal package would be a dependency, with its licence and scan, that every project using the plug-in has to take.
 
 ### ADR-042: extract is built one reader at a time, each writing a partial specification at a named commit, and the readers' trees are merged into one
 
 Status: accepted, 2026-10-08.
 
-Context: The first real project to need specarch extract has arrived: a
+Context: The first real project to need specarch extract has arrived. It is a
 production service with an HTTP router, a Postgres database under
-migrations, a web interface on a file-system router and a large set
-of drifted design documents. docs/extraction.md asks for a reader
-per surface; docs/from-sources.md is the procedure the readers
-replace. The project asked for seven readers and a merge.
+migrations and a web interface on a file-system router. It also has a
+large set of drifted design documents. docs/extraction.md asks for a
+reader per surface. docs/from-sources.md is the procedure that the
+readers replace. The project asked for seven readers and a merge.
 
-Decision: extract is built in the steps of docs/extraction.md, Building
-extract. Each reader reads one surface into a partial specification
-tree that tracks origin; a code source's edition is the newest of
-the commits that last changed each path read, and a path with
-changes not committed, untracked files or a shallow history is
-refused. The output is byte-identical for the same sources at the
-same commit. Standard output adds the commit read and every count
-with how it was counted to the lines for what the meta-model could
-not hold. The trees of several readers are merged into one
-specification by a verb of its own, specarch merge, by the rules of
-docs/from-sources.md, section 3.2, except that a question about an
-element only one source has is must when the element concerns
-security or the source was given to parties outside, and should
-otherwise. The database is read from a catalogue dump and the
-router from the route table it prints, each naming the commit it
-was made from. A source no reader reads yet is recorded by its
-outline, so it shows as not read. An element another team owns is
-marked on its mapping, one element at a time, so it is compared but
-not generated. The usage text marks extract designed, not built,
-until the first reader is built.
+Decision: extract follows the steps of docs/extraction.md, Building extract.
+Each reader reads one surface into a partial specification tree that
+tracks origin. A code source's edition is the newest of the commits
+that last changed each path read. A reader refuses a path with changes
+not committed, untracked files or a shallow history. The output is
+byte-identical for the same sources at the same commit. Standard
+output holds the lines for what the meta-model could not hold. It adds
+the commit read, and every count with how it was counted.
+
+A verb of its own, specarch merge, merges the trees of several readers
+into one specification. It follows the rules of docs/from-sources.md,
+section 3.2, with one exception. A question about an element that only
+one source has is must in two cases. These are when the element
+concerns security, and when the source was given to parties outside.
+In all other cases it is should. A reader reads the database from a
+catalogue dump, and the router from the route table it prints. Each
+dump names the commit it was made from. The tree records a source that
+no reader reads yet by its outline, so it shows as not read. An
+element that another team owns has a mark on its mapping, one element
+at a time. So the merge compares it and the generator does not
+generate it. The usage text marks extract designed, not built, until
+the first reader is built.
 
 Consequences: Each reader can be built, checked and released on its own, and the
 merge is written once for all of them. A reader whose output the
 meta-model cannot hold yet, such as workflow definitions, waits for
 the meta-model rather than writing prose.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; sentence 7 is in the passive voice ("is recorded by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/why]
-
-**Insight:** One tree per reader keeps each reader small and testable on its own sources, and keeps the comparison between sources in one place, the merge, where a disagreement becomes a question. The commit that last changed the path, rather than the repository's head, because a citation is only true for the content it was read from, and a commit elsewhere in the repository does not change that content; a head commit would make every committed extraction stale on each unrelated commit. Uncommitted changes are refused because no commit names them, so a citation to them could never be checked again. Byte-identical output, because extraction is rerun to see what changed, and a difference that is not a change in the sources hides the one that is. The database first and the router next, because the meta-model holds their output as it is, and the merge needs two code readers to be tested against. A dump rather than a connection, because a connection string is not a path, puts credentials on the command line and needs a database driver, while a dump can be kept with its commit and read again offline. A route table the running router prints, because only routes actually registered appear in it. merge as a verb of its own, because its input is specifications, and each source's tree can be checked before they meet. must for security and for what was promised outside, because an undocumented route is how an open endpoint is usually found, and a broken promise outside is not the project's alone to accept. The ownership mark per element, because one file often holds a single part another team owns. Marking the verb in the usage text, because a reader of the help plans around what it lists.
+**Insight:** One tree per reader keeps each reader small and testable on its own sources. It keeps the comparison between sources in one place, the merge, where a disagreement becomes a question. - The edition is the commit that last changed the path, not the repository's head. A citation is only true for the content it came from. A commit elsewhere in the repository does not change that content. A head commit would make every committed extraction stale on each unrelated commit. - Uncommitted changes are refused because no commit names them. So nobody could check a citation to them again. - The output is byte-identical, because people rerun extraction to see what changed. A difference that is not a change in the sources hides the one that is. - The database comes first and the router next. The meta-model holds their output as it is, and the merge needs two code readers to test against. - The reader takes a dump rather than a connection. A connection string is not a path. It puts credentials on the command line and needs a database driver. A dump can stay with its commit, and a reader can read it again offline. - The reader takes a route table that the running router prints, because only routes actually registered appear in it. - merge is a verb of its own, because its input is specifications. The merge can check each source's tree before they meet. - must applies to security and to what was promised outside. An undocumented route is how people usually find an open endpoint. A broken promise outside is not the project's alone to accept. - The ownership mark is per element, because one file often holds a single part that another team owns. - The usage text marks the verb, because a reader of the help plans around what it lists.
 
 ### ADR-043: The database reader names entities after their tables, carries a bigint as text, and asks for what a catalogue cannot hold
 
 Status: accepted, 2026-10-08.
 
-Context: The first reader of specarch extract reads a PostgreSQL catalogue
-dump into entities. A catalogue says less than a design does in some
-places (no message for a constraint, no reason for a table without a
-key) and more in others (indexes, CHAR padding, defaults that are
-expressions), and its names are the database's, not the design's.
+Context: The first reader of specarch extract reads a PostgreSQL catalogue dump
+into entities. In some places a catalogue says less than a design
+does. It has no message for a constraint, and no reason for a table
+without a key. In others it says more: indexes, CHAR padding, and
+defaults that are expressions. Its names are the database's, not the
+design's.
 
-Decision: Each table becomes the entity of its own name in PascalCase (loans is
-Loans; a table outside the public schema gets its schema in front),
-never singularised, and each column the field of its name in
-camelCase. A bigint is a string with format int64; a smallint an
-int32 bounded to its range; CHAR(n) a string of at most n characters,
-with a line saying the padding is not held. A primary key, a foreign
-key to a primary key (a relation named after the target table, via
-the column) and a unique key are written as such; a check is written
-as an expression when the subset can say it and the validator's own
-checker accepts it, a check that is a list of allowed values becomes
-the field's enum, and any other check is written by kind with a must
-question for its expression. Every constraint's message, which no
-catalogue holds, and a missing primary key are must questions,
-decided by the stakeholder system-owner, which the tree declares as
-inferred for the reviewer to rename. Every entity cites the
-migrations folder and its table, and the folder is the source's one
-clause. The source is keyed code unless --source-key says otherwise,
-titled the code repository, with its url the repository's folder as
-seen from the tree.
+Decision: Each table becomes the entity of its own name in PascalCase, never
+singularised. So loans is Loans. A table outside the public schema
+gets its schema in front. Each column becomes the field of its name in
+camelCase.
+
+- A bigint is a string with format int64.
+- A smallint is an int32 bounded to its range.
+- CHAR(n) is a string of at most n characters, with a line that says
+  the reader does not hold the padding.
+- A primary key, a foreign key to a primary key and a unique key
+  stay as such. A foreign key becomes a relation named after the
+  target table, via the column.
+- A check becomes an expression when the subset can say it and the
+  validator's own checker accepts it.
+- A check that is a list of allowed values becomes the field's enum.
+- The reader writes any other check by kind, with a must question
+  for its expression.
+
+Every constraint's message, which no catalogue holds, is a must
+question. So is a missing primary key. The stakeholder system-owner
+decides them. The tree declares that stakeholder as inferred, for the
+reviewer to rename. Every entity cites the migrations folder and its
+table, and the folder is the source's one clause. The source is keyed
+code unless --source-key says otherwise. Its title is the code
+repository. Its url is the repository's folder as seen from the tree.
 
 Consequences: Generating SQL from the extracted tree gives back the table names,
 since a PascalCase name in snake case is the table's own. The merge
@@ -9046,75 +8960,67 @@ by asking, not by a rule that turns plurals into singulars. A tree
 from a large database carries one question per table with
 constraints, which is the record of what the catalogue does not say.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 76 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 4 is in the passive voice ("is checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-043.yaml#/decisions/ADR-043/why]
-
-**Insight:** A singular form is a guess, and it breaks on names English does not inflect by rule; the table's own name is what the catalogue states, and the plan's check (regenerate and compare) passes with it. A bigint as text, because an integer carried in JSON needs bounds inside 2^53, and the catalogue states no such bound; inventing one would be a value the source does not say. A must question for each message, because the schema requires one and the catalogue has none, and a question is the one licence for a required key to be missing. The expression is checked by the validator's own checker before it is written, so a check that reads well in SQL but means something else in the subset, a date plus a number, is asked about instead of written wrong. The stakeholder system-owner, because a question names who decides, and a reader cannot know the role.
+**Insight:** A singular form is a guess, and it breaks on names that English does not inflect by rule. The table's own name is what the catalogue states, and the plan's check (regenerate and compare) passes with it. A bigint is text, because an integer carried in JSON needs bounds inside 2^53. The catalogue states no such bound, and an invented one would be a value that the source does not say. Each message gets a must question, because the schema requires one and the catalogue has none. A question is the one licence for a required key to be missing. The validator's own checker checks the expression before the reader writes it. A check can read well in SQL but mean something else in the subset, for example a date plus a number. The reader asks about such a check instead of a wrong one. The stakeholder is system-owner, because a question names who decides, and a reader cannot know the role.
 
 ### ADR-044: The router reader reads a route table in a format SpecArch defines, printed by the project's own router, and asks for everything a route table does not say
 
 Status: accepted, 2026-10-08.
 
 Context: The second reader of specarch extract reads the endpoints. The
-authoritative source is the router the running system builds, not
-the files that declare routes, since a route registered in a loop,
-behind a setting or by a library shows only once the router is
-built. Routers differ in how they write a path parameter (:id,
-{id}, <id>), in where the permission check sits (a middleware, a
-wrapper, a field of the route) and in whether they register HEAD and
-OPTIONS by themselves, so SpecArch cannot read them all, while every
+authoritative source is the router that the running system builds, not
+the files that declare routes. A route registered in a loop, behind a
+setting or by a library shows only once the router is built. Routers
+differ in three ways. They write a path parameter differently (:id,
+{id}, <id>). The permission check sits in different places: a
+middleware, a wrapper, a field of the route. Some register HEAD and
+OPTIONS by themselves. So SpecArch cannot read them all, but every
 project can print its own.
 
-Decision: SpecArch defines the route table, a JSON object holding the version
-of the format (routeTable: 1), the path of the folder the router is
-built from, the commit that last changed it, and every registered
-route as an object of exactly four keys: method, in capitals; path,
-starting with /, each parameter written {name}; permission, the one
-permission the route checks, or null when it checks none; and
-handler, the name of the function that answers it. A key missing or
-a key more is refused, and so is a method and path pair listed
-twice. The project prints the routes with a printer of its own;
-tools/routes/dump-routes.sh runs it in the router's folder, refuses
-a folder with changes not committed, and adds the version, the path
-and the commit. The dump is committed beside the code and is stale,
-as a catalogue dump is, once that folder changes.
-Each held route becomes one operation under its path, in the order
-of the paths and then get, post, put, patch, delete, named after its
-handler with the first letter in lower case; a handler serving more
-than one route, or a name that cannot be an operationId, gives each
-of its operations the method and the path's words instead, with a
-line. A path's parameters are written once on the path, in: path and
-required, and one must question asks the values they take. Every
-permission a route checks is declared, citing the routes that check
-it, one must question asks what each allows, and one more which role
-grants each, since a route table names no roles. Each operation has
-a must question for its summary and responses, and one more for its
-permission when the route checks none or checks a name the
-meta-model cannot hold. HEAD, OPTIONS and any other method, and a
-path whose segment is neither a fixed word nor one whole parameter,
-such as a wildcard, are left out with a line.
+Decision: SpecArch defines the route table, a JSON object. It holds the version
+of the format (routeTable: 1) and the path of the router's folder. It
+holds the commit that last changed that folder. It holds every
+registered route as an object of exactly four keys:
 
-Consequences: A project adds a printer once, usually a flag of its server or a
-small program beside it that builds the router as the server does;
-the lending desk's is cmd/routetable. A route that checks more than
-one permission has no form in the route table, as an operation has
-one permission; its printer stops on it rather than choosing one. A
-change anywhere in the router's folder makes the dump stale, so the
-printer is run again after each change, as the catalogue is after
-each migration.
+- method, in capitals;
+- path, which starts with /, with each parameter written {name};
+- permission, the one permission that the route checks, or null when
+  it checks none;
+- handler, the name of the function that answers it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-044.yaml#/decisions/ADR-044/context]
+The reader refuses a key missing or a key more, and a method and path
+pair listed twice. The project prints the routes with a printer of its
+own. tools/routes/dump-routes.sh runs it in the router's folder,
+refuses a folder with changes not committed, and adds the version, the
+path and the commit. The dump is committed beside the code. It is
+stale once that folder changes, as a catalogue dump is.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 5 has 63 words, more than 25 for a description; sentence 7 has 34 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-044.yaml#/decisions/ADR-044/decision]
+Each held route becomes one operation under its path. The order is the
+order of the paths, and then get, post, put, patch, delete. The
+operation's name is its handler's, with the first letter in lower
+case. Some handlers serve more than one route, and some names cannot
+be an operationId. In those cases each operation takes the method and
+the path's words instead, with a line. A path's parameters appear once
+on the path, in: path and required. One must question asks the values
+they take. Every permission that a route checks is declared, and it
+cites the routes that check it. One must question asks what each
+allows. One more asks which role grants each, since a route table
+names no roles. Each operation has a must question for its summary and
+responses. It has one more for its permission when the route checks
+none or checks a name that the meta-model cannot hold. The reader
+leaves out HEAD, OPTIONS and any other method, with a line. It also
+leaves out a path whose segment is neither a fixed word nor one whole
+parameter, such as a wildcard.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-044.yaml#/decisions/ADR-044/consequences]
+Consequences: A project adds a printer once. It is usually a flag of its server, or
+a small program beside it that builds the router as the server does.
+The lending desk's printer is cmd/routetable. A route that checks more
+than one permission has no form in the route table, as an operation
+has one permission. Its printer stops on it rather than choosing one.
+A change anywhere in the router's folder makes the dump stale. So the
+project runs the printer again after each change, as it runs the
+catalogue after each migration.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-044.yaml#/decisions/ADR-044/why]
-
-**Insight:** A table the router prints, because only routes actually registered appear in it (ADR-042), and a printer of the project's own, because it knows its router's path syntax and where its permission check sits, which SpecArch would otherwise have to guess per library. JSON, as the catalogue dump is, so any language can print it with its standard library. {name} for a parameter, because it is the path templating of OpenAPI that the meta-model's paths follow, so the path is written as printed. null for no permission, and the key required, because a route that checks none and a printer that forgot to say are different facts, and an open endpoint is the one a reader must not miss; for the same reason such a route is a must question and is never written as public. Exactly four keys, because a key the reader did not know would be dropped without a word. HEAD and OPTIONS left out, because a path item holds the five methods the meta-model generates, and most routers answer HEAD as GET without a body (RFC 9110, 9.3.2) and OPTIONS by themselves. The handler's name, because it is what the code calls the operation; the method and path when it is shared, because an operationId names one operation (OpenAPI 3.1, 4.8.10). The router's folder as the path the dump is made from, rather than one file, because a router is built from the folder's code, and a change to any of it can change the routes.
+**Insight:** - A table that the router prints, because only routes actually registered appear in it (ADR-042). - A printer of the project's own, because it knows its router's path syntax and where its permission check sits. Otherwise SpecArch would have to guess these per library. - JSON, as the catalogue dump is, so any language can print it with its standard library. - {name} for a parameter, because it is the path templating of OpenAPI that the meta-model's paths follow. So the path stays as printed. - null for no permission, and the key required. A route that checks none and a printer that forgot to say are different facts. An open endpoint is the one that a reader must not miss. For the same reason, such a route is a must question and never becomes public. - Exactly four keys, because the reader would drop a key that it did not know without a word. - HEAD and OPTIONS left out, because a path item holds the five methods that the meta-model generates. Most routers answer HEAD as GET without a body (RFC 9110, 9.3.2), and OPTIONS by themselves. - The handler's name, because the code calls the operation by it. The method and path when the handler is shared, because an operationId names one operation (OpenAPI 3.1, 4.8.10). - The router's folder as the path of the dump, rather than one file. The router is built from the folder's code, and a change to any of it can change the routes.
 
 ### ADR-045: specarch merge joins the readers' trees element by element, asks wherever they disagree, and compares the documents with the code only where the code was read
 

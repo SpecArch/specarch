@@ -11,47 +11,52 @@ decisions:
       acceptance on the real installation after its tests. Each of those
       has an established standard that says what to write down, and
       projects that skip them find out at handover.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 5 has 45 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-011.yaml#/decisions/ADR-011/decision]
     decision: |
-      Six stages, in life-cycle order, each a folder and a set of
-      sections. Requirements: `stakeholders`, `needs`, `requirements`
-      (statement, kind, priority, status, acceptance criteria,
-      verification method, the needs it refines), `glossary`,
-      `assumptions`, `constraints`. Design: the sections 0.1 had. Tests:
-      the design tests, each with a level, system or acceptance; unit and
-      integration suites stay in the implementation file. Deployment:
-      `environments` (what each is for and which one a release goes to
-      next), `configuration` (each setting with its type and whether it is
-      a secret; a secret's value is never in a specification), `release`
-      and `rollback` as steps with a check each, and `migrations`.
-      Commissioning: `checks` on the installed system (smoke, end-to-end,
-      performance, security, data), each in a named environment with its
-      steps, and `signoff` with the acceptance criteria and the roles that
-      sign. The results of a commissioning run are records, not design:
-      they live outside the specification, one file per run under
+      There are six stages, in life-cycle order. Each stage is a folder and
+      a set of sections.
+
+      - Requirements: `stakeholders`, `needs`, `requirements`, `glossary`,
+        `assumptions`, `constraints`. A requirement holds its statement,
+        kind, priority, status, acceptance criteria, verification method and
+        the needs it refines.
+      - Design: the sections 0.1 had.
+      - Tests: the design tests, each with a level, system or acceptance.
+        Unit and integration suites stay in the implementation file.
+      - Deployment: `environments`, `configuration`, `release`, `rollback`
+        and `migrations`. An environment says what it is for and which one a
+        release goes to next. A setting has its type and says whether it is
+        a secret. A secret's value is never in a specification. `release`
+        and `rollback` are steps with a check each.
+      - Commissioning: `checks` on the installed system (smoke,
+        end-to-end, performance, security, data), and `signoff`. Each check
+        is in a named environment with its steps. `signoff` holds the
+        acceptance criteria and the roles that sign.
+
+      The results of a commissioning run are records, not design. They live
+      outside the specification, one file per run under
       `records/commissioning/` beside the specification's folder, as
       `docs/conventions.md` describes. Nothing is mandatory except what a
-      stage the specification keeps needs: a project starts with
-      requirements alone and adds stages as it reaches them. Design
-      elements name the requirements they satisfy; tests and checks name
-      the ones they verify; a requirement names the needs it refines. Once
-      a later stage exists, the validator warns for every requirement
-      nothing satisfies or verifies, every need nothing refines, and every
-      requirement without acceptance criteria.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-011.yaml#/decisions/ADR-011/why]
+      stage the specification keeps needs. A project starts with
+      requirements alone and adds stages as it reaches them. Design elements
+      name the requirements they satisfy. Tests and checks name the ones
+      they verify. A requirement names the needs it refines. Once a later
+      stage exists, the validator warns for three things. It warns for every
+      requirement that nothing satisfies or verifies, and every need that
+      nothing refines. It also warns for every requirement without
+      acceptance criteria.
     why: |
-      The stages are those of ISO/IEC/IEEE 12207's technical processes,
-      so a reader who knows the standard knows the folders, and each
-      section's fields are the attributes the standard for that stage
-      asks for: 29148 for requirements, 29119 for tests, 12207's
-      transition and validation processes for deployment and
-      commissioning, and the site acceptance test of IEC 62381 for the
-      checks. Traceability is warned, not refused, because a specification
-      is written in order and the gaps are its to-do list. Records are
-      kept out of the specification because a result is a fact about one
-      run, not about the design, and a design file that changed on every
-      run would be a change log. Stakeholders and signers are roles, not
-      people, so the specification holds no personal data.
+      The stages are those of the technical processes of ISO/IEC/IEEE 12207.
+      So a reader who knows the standard knows the folders. Each section's
+      fields are the attributes that the standard for that stage asks for.
+      These are 29148 for requirements and 29119 for tests. They are the
+      transition and validation processes of 12207 for deployment and
+      commissioning. They are the site acceptance test of IEC 62381 for the
+      checks. Traceability gives a warning, not a refusal. People write a
+      specification in order, and the gaps are its to-do list. Records stay
+      out of the specification because a result is a fact about one run, not
+      about the design. A design file that changed on every run would be a
+      change log. Stakeholders and signers are roles, not people, so the
+      specification holds no personal data.
     consequences: |
       The techspec gains chapters 2, 7, 12 and 13 from the new stages,
       with the traceability matrix. The documentor makes one document per

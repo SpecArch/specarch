@@ -10,26 +10,31 @@ decisions:
       entity. Most of that follows from the design and the dxlib document;
       the business logic of an operation does not. The schema itself is
       already written by specarch-gen-sql.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 62 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-032.yaml#/decisions/ADR-032/decision]
     decision: |
       The go-dxlib target writes one file, specarch_dxlib.go, in the package
-      its settings name, for the database its settings name; a target
-      without databaseNameId is refused. The file holds a table per entity,
-      Register binding every handler, and per operation a request struct
-      with a Has flag per field, a reader using dxlib's getters that takes
-      the field's design default when the value is not given (left out or
-      null, which dxlib reads alike), a check of
-      every constraint the dxlib dialect lists as unenforced, and the
-      handler. A list runs the table's paging list after checking the page
-      size, a create inserts the given fields with a new identifier and the
-      audit fields and answers the stored row, and a read by identifier
-      answers the row or a not-found refusal. Any other operation calls
-      body<Operation>, which the service writes. Permissions, roles and the
-      menu are data for the service to seed; a job that repeats at an
-      interval is a task calling job<Name>, which the service writes. No
-      entity model types and no schema are written; the only types beside
-      the request structs are those of the value objects a request carries
-      (ADR-078).
+      that its settings name. It writes it for the database that its
+      settings name. The target refuses a target without databaseNameId. The
+      file holds these parts:
+
+      - a table per entity;
+      - Register, which binds every handler;
+      - per operation, a request struct with a Has flag per field;
+      - per operation, a reader that uses dxlib's getters. It takes the
+        field's design default when the value is not given (left out or
+        null, which dxlib reads alike);
+      - per operation, a check of every constraint that the dxlib dialect
+        lists as unenforced;
+      - per operation, the handler.
+
+      A list runs the table's paging list after it checks the page size. A
+      create inserts the given fields with a new identifier and the audit
+      fields, and answers the stored row. A read by identifier answers the
+      row or a not-found refusal. Any other operation calls body<Operation>,
+      which the service writes. Permissions, roles and the menu are data for
+      the service to seed. A job that repeats at an interval is a task that
+      calls job<Name>, which the service writes. The file has no entity
+      model types and no schema. The only types beside the request structs
+      are those of the value objects that a request carries (ADR-078).
     consequences: |
       A missing body or job function is a compile error in the service,
       which is where it is noticed. Encryption keys, scheduled and consuming

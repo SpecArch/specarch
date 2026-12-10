@@ -4,56 +4,60 @@ decisions:
     title: The theme is design tokens in the W3C Design Tokens format, and its pairs of colours are checked for contrast
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 55 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/context]
     context: |
-      The visual design of an application is a set of named values,
-      colours, spaces, fonts and durations, that a design tool and several
-      code bases all need. The W3C Design Tokens Community Group's Format
-      Module (2025.10, the first stable version) is the format design tools
-      and token build tools read: a tree of groups and tokens, each token a
-      $type and a $value, aliases written {group.token}, and a colour an
-      object of a colour space, components and an optional alpha and hex.
-      WCAG 2.2 sets a floor on the contrast of text (1.4.3: 4.5:1, 3:1 for
-      large text; 1.4.6 at AAA: 7:1 and 4.5:1) and of the parts of a
-      control (1.4.11: 3:1), computed from the relative luminance of 8-bit
-      sRGB values.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/decision]
+      The visual design of an application is a set of named values: colours,
+      spaces, fonts and durations. A design tool and several code bases all
+      need them. Design tools and token build tools read one format. It is
+      the W3C Design Tokens Community Group's Format Module (2025.10, the
+      first stable version). It is a tree of groups and tokens, and each
+      token is a $type and a $value. An alias has the form {group.token}. A
+      colour is an object of a colour space, components, and an optional
+      alpha and hex. WCAG 2.2 sets a floor on the contrast of text and of
+      the parts of a control:
+
+      - text, 1.4.3: 4.5:1, and 3:1 for large text;
+      - text at AAA, 1.4.6: 7:1 and 4.5:1;
+      - the parts of a control, 1.4.11: 3:1.
+
+      The contrast comes from the relative luminance of 8-bit sRGB values.
     decision: |
-      theme, one object in the design, holds tokens in the format, its $
-      keys kept, $extensions and $deprecated among them, which SpecArch keeps
-      and does not read, and an alias without a type taking the type of the
-      token it names, as the format says; modes, each giving tokens by path another value, the
-      tokens' own values being the default; and pairs, each a text colour,
-      a background colour and its use (text, largeText or control). The
-      types taken are color, dimension, fontFamily, fontWeight, duration
-      and number, a colour is in the srgb space, and a number is written in
-      decimals. The validator checks
-      every token's type and value, every alias, every mode, and the
-      contrast of every pair in every mode against the floor of its use, at
-      AAA when the accessibility target is AAA and at AA otherwise, since
-      WCAG asks no contrast at level A; a
-      translucent pair is refused, since its contrast depends on what lies
-      beneath (theme). The techspec lists the tokens per mode and each
-      pair's contrast. This decision is D7 of docs/ui-design.md and the
-      owner confirmed it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/consequences]
+      theme, one object in the design, holds three parts:
+
+      - tokens in the format, its $ keys kept. $extensions and $deprecated
+        are among them, and SpecArch keeps them and does not read them. An
+        alias without a type takes the type of the token it names, as the
+        format says.
+      - modes. Each mode gives another value to tokens by path. The
+        tokens' own values are the default.
+      - pairs. Each pair is a text colour, a background colour and its use
+        (text, largeText or control).
+
+      The types are color, dimension, fontFamily, fontWeight, duration and
+      number. A colour is in the srgb space, and a number is in decimals.
+      The validator checks every token's type and value, every alias and
+      every mode. It checks the contrast of every pair in every mode against
+      the floor of its use. It uses AAA when the accessibility target is
+      AAA, and AA in all other cases. WCAG asks no contrast at level A. The
+      validator refuses a translucent pair, since its contrast depends on
+      what lies beneath (theme). The techspec lists the tokens per mode and
+      each pair's contrast. This decision is D7 of docs/ui-design.md, and
+      the owner confirmed it.
     consequences: |
-      A contrast that fails is caught when the colour is chosen, in every
-      mode, rather than by a person with a tool after the screens exist,
-      and the techspec shows the owner the ratios. A token file a design
-      tool exports can be pasted in, as long as its colours are srgb.
-      Typography, shadows, borders and gradients wait for a real
+      The validator catches a contrast that fails when the colour is chosen,
+      in every mode. A person with a tool does not have to find it after the
+      screens exist. The techspec shows the owner the ratios. A token file
+      that a design tool exports can go in as it is, as long as its colours
+      are srgb. Typography, shadows, borders and gradients wait for a real
       specification that needs them.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-038.yaml#/decisions/ADR-038/why]
     why: |
-      Taking the format as it is costs a designer nothing new, and keeps
-      the theme readable by the tools that already build tokens into CSS,
-      asset catalogues and resources. srgb only, because WCAG's luminance
-      is defined on sRGB and a contrast computed from another space would be
-      a conversion SpecArch would have to choose. Numbers in decimals only,
+      The format as it is costs a designer nothing new. It keeps the theme
+      readable by the tools that already build tokens into CSS, asset
+      catalogues and resources. Only srgb, because WCAG defines its
+      luminance on sRGB. A contrast from another space would need a
+      conversion that SpecArch would have to choose. Only decimal numbers,
       because YAML readers differ on hexadecimal, octal and separated
-      digits, and the two validator builds must read the same value.
-      Components are read as
-      8-bit values, as WCAG's formula expects, and the luminance of each is
-      a fixed table, so both validator builds compute the same ratio.
+      digits. The two validator builds must read the same value. SpecArch
+      reads components as 8-bit values, as WCAG's formula expects. The
+      luminance of each is a fixed table, so both validator builds compute
+      the same ratio.
     satisfies: [SA-42]

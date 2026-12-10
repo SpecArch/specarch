@@ -4,68 +4,72 @@ decisions:
     title: extract is built one reader at a time, each writing a partial specification at a named commit, and the readers' trees are merged into one
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/context]
     context: |
-      The first real project to need specarch extract has arrived: a
+      The first real project to need specarch extract has arrived. It is a
       production service with an HTTP router, a Postgres database under
-      migrations, a web interface on a file-system router and a large set
-      of drifted design documents. docs/extraction.md asks for a reader
-      per surface; docs/from-sources.md is the procedure the readers
-      replace. The project asked for seven readers and a merge.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; sentence 7 is in the passive voice ("is recorded by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/decision]
+      migrations and a web interface on a file-system router. It also has a
+      large set of drifted design documents. docs/extraction.md asks for a
+      reader per surface. docs/from-sources.md is the procedure that the
+      readers replace. The project asked for seven readers and a merge.
     decision: |
-      extract is built in the steps of docs/extraction.md, Building
-      extract. Each reader reads one surface into a partial specification
-      tree that tracks origin; a code source's edition is the newest of
-      the commits that last changed each path read, and a path with
-      changes not committed, untracked files or a shallow history is
-      refused. The output is byte-identical for the same sources at the
-      same commit. Standard output adds the commit read and every count
-      with how it was counted to the lines for what the meta-model could
-      not hold. The trees of several readers are merged into one
-      specification by a verb of its own, specarch merge, by the rules of
-      docs/from-sources.md, section 3.2, except that a question about an
-      element only one source has is must when the element concerns
-      security or the source was given to parties outside, and should
-      otherwise. The database is read from a catalogue dump and the
-      router from the route table it prints, each naming the commit it
-      was made from. A source no reader reads yet is recorded by its
-      outline, so it shows as not read. An element another team owns is
-      marked on its mapping, one element at a time, so it is compared but
-      not generated. The usage text marks extract designed, not built,
-      until the first reader is built.
+      extract follows the steps of docs/extraction.md, Building extract.
+      Each reader reads one surface into a partial specification tree that
+      tracks origin. A code source's edition is the newest of the commits
+      that last changed each path read. A reader refuses a path with changes
+      not committed, untracked files or a shallow history. The output is
+      byte-identical for the same sources at the same commit. Standard
+      output holds the lines for what the meta-model could not hold. It adds
+      the commit read, and every count with how it was counted.
+
+      A verb of its own, specarch merge, merges the trees of several readers
+      into one specification. It follows the rules of docs/from-sources.md,
+      section 3.2, with one exception. A question about an element that only
+      one source has is must in two cases. These are when the element
+      concerns security, and when the source was given to parties outside.
+      In all other cases it is should. A reader reads the database from a
+      catalogue dump, and the router from the route table it prints. Each
+      dump names the commit it was made from. The tree records a source that
+      no reader reads yet by its outline, so it shows as not read. An
+      element that another team owns has a mark on its mapping, one element
+      at a time. So the merge compares it and the generator does not
+      generate it. The usage text marks extract designed, not built, until
+      the first reader is built.
     consequences: |
       Each reader can be built, checked and released on its own, and the
       merge is written once for all of them. A reader whose output the
       meta-model cannot hold yet, such as workflow definitions, waits for
       the meta-model rather than writing prose.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-042.yaml#/decisions/ADR-042/why]
     why: |
       One tree per reader keeps each reader small and testable on its own
-      sources, and keeps the comparison between sources in one place, the
-      merge, where a disagreement becomes a question. The commit that last
-      changed the path, rather than the repository's head, because a
-      citation is only true for the content it was read from, and a
-      commit elsewhere in the repository does not change that content; a
-      head commit would make every committed extraction stale on each
-      unrelated commit. Uncommitted changes are refused because no commit
-      names them, so a citation to them could never be checked again.
-      Byte-identical output, because extraction is rerun to see what
-      changed, and a difference that is not a change in the sources hides
-      the one that is. The database first and the router next, because
-      the meta-model holds their output as it is, and the merge needs two
-      code readers to be tested against. A dump rather than a
-      connection, because a connection string is not a path, puts
-      credentials on the command line and needs a database driver, while
-      a dump can be kept with its commit and read again offline. A route
-      table the running router prints, because only routes actually
-      registered appear in it. merge as a verb of its own, because its
-      input is specifications, and each source's tree can be checked
-      before they meet. must for security and for what was promised
-      outside, because an undocumented route is how an open endpoint is
-      usually found, and a broken promise outside is not the project's
-      alone to accept. The ownership mark per element, because one file
-      often holds a single part another team owns. Marking the verb in
-      the usage text, because a reader of the help plans around what it
-      lists.
+      sources. It keeps the comparison between sources in one place, the
+      merge, where a disagreement becomes a question.
+
+      - The edition is the commit that last changed the path, not the
+        repository's head. A citation is only true for the content it came
+        from. A commit elsewhere in the repository does not change that
+        content. A head commit would make every committed extraction stale
+        on each unrelated commit.
+      - Uncommitted changes are refused because no commit names them. So
+        nobody could check a citation to them again.
+      - The output is byte-identical, because people rerun extraction to
+        see what changed. A difference that is not a change in the sources
+        hides the one that is.
+      - The database comes first and the router next. The meta-model holds
+        their output as it is, and the merge needs two code readers to test
+        against.
+      - The reader takes a dump rather than a connection. A connection
+        string is not a path. It puts credentials on the command line and
+        needs a database driver. A dump can stay with its commit, and a
+        reader can read it again offline.
+      - The reader takes a route table that the running router prints,
+        because only routes actually registered appear in it.
+      - merge is a verb of its own, because its input is specifications.
+        The merge can check each source's tree before they meet.
+      - must applies to security and to what was promised outside. An
+        undocumented route is how people usually find an open endpoint. A
+        broken promise outside is not the project's alone to accept.
+      - The ownership mark is per element, because one file often holds a
+        single part that another team owns.
+      - The usage text marks the verb, because a reader of the help plans
+        around what it lists.
     satisfies: [SA-11]

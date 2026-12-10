@@ -4,33 +4,34 @@ decisions:
     title: An idiom's statement says what checks it today, or that it is guidance
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/context]
     context: |
       The first set of idioms, written from dxlib, holds statements of three
-      kinds: some a rule of the validator or a derived case already checks,
-      some only a generator that does not exist yet can check, and some no
-      tool can check from the design.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/decision]
+      kinds. A rule of the validator or a derived case already checks some.
+      Only a generator that does not exist yet can check others. No tool can
+      check the rest from the design.
     decision: |
-      A statement is marked schema only when a validator rule checks it
-      (sensitivity_exposed, secret_value, problem, idiom_contract), test
-      only when a derived case covers it, document when a generator's
-      --check covers it, and guidance otherwise. A document statement about
-      a table's columns waits for specarch-gen-sql and says so in
-      docs/idioms.md. The health endpoint is guidance, since which
-      operation answers a health check cannot be told from the design.
-      Money in Go is decimal.Decimal from github.com/shopspring/decimal,
-      read from and written to its JSON string, never through a float, and
-      a request field that may be left out is a plain Go type with a
-      presence flag, not a pointer.
+      A statement has one of four marks:
+
+      - schema, only when a validator rule checks it (sensitivity_exposed,
+        secret_value, problem, idiom_contract);
+      - test, only when a derived case covers it;
+      - document, when a generator's --check covers it;
+      - guidance, in all other cases.
+
+      A document statement about a table's columns waits for
+      specarch-gen-sql, and docs/idioms.md says so. The health endpoint is
+      guidance. The design cannot tell which operation answers a health
+      check. Money in Go is decimal.Decimal from
+      github.com/shopspring/decimal. The code reads and writes it as its
+      JSON string, never through a float. A request field that a client may
+      leave out is a plain Go type with a presence flag, not a pointer.
     consequences: |
       The shipped set is fifteen idioms, each with a Go rendering; Swift and
       Dart renderings come with the first project on each stack.
       type-rendering moves to 1.1.0 for its Go money rendering, so an
       override copied from 1.0.0 is warned about.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-028.yaml#/decisions/ADR-028/why]
     why: |
       A statement marked checked that nothing checks is the "written but not
-      enforced" state the README refuses; marking it for what it is keeps
-      the reader from trusting a gate that is not there.
+      enforced" state that the README refuses. A mark that says what the
+      statement is keeps the reader from trust in a gate that is not there.
     satisfies: [SA-32]

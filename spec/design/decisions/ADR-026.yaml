@@ -4,39 +4,42 @@ decisions:
     title: Jobs are design and a subject of tests; menus are a tree of pages
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/context]
     context: |
-      The dxlib study found background work that runs once or on a loop, a
-      queue drained with retries and a dead-letter state, and menus that
-      place pages in a tree. The design had no word for either, so a job's
-      tests and a page's place were left to the code.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/decision]
+      The dxlib study found three things. It found background work that runs
+      once or on a loop. It found a queue drained with retries and a
+      dead-letter state. It found menus that place pages in a tree. The
+      design had no word for any of them, so the code held a job's tests and
+      a page's place.
     decision: |
-      jobs is a design section. A job has a description, a trigger that is
-      exactly one of schedule (five cron fields, in UTC), every (a duration)
-      or consumes (a channel and message), the role it acts as, the
-      entities it reads and writes, the dependencies it calls, the messages
-      it emits, and retries with a limit and what follows the last try,
-      deadLetter or discard. A test may name a job as its subject. A job
-      gets the cases runs twice, which is critical on its own, dependency
-      fails and dependency times out for each dependency it calls, and an
-      item fails every try when it retries. menus is a design section: a
-      tree of entries, each a title with a page or with entries of its own.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/consequences]
+      jobs is a design section. A job has these parts:
+
+      - a description;
+      - a trigger that is exactly one of schedule (five cron fields, in
+        UTC), every (a duration) or consumes (a channel and message);
+      - the role it acts as;
+      - the entities it reads and writes, the dependencies it calls and
+        the messages it emits;
+      - retries with a limit and what follows the last try, deadLetter or
+        discard.
+
+      A test may name a job as its subject. A job gets the case runs twice,
+      which is critical on its own. It gets dependency fails and dependency
+      times out for each dependency it calls. It gets an item fails every
+      try when it retries. menus is a design section: a tree of entries.
+      Each entry is a title with a page or with entries of its own.
     consequences: |
-      A job's dependency cases reuse the calls and dependencies of item
-      024, and runs twice is the job's side of what idempotencyKey is for
-      an operation; neither keyword is defined again. A job acts as a role,
-      so what it may do is the role's permissions; whether its writes stay
-      inside them is not checked yet. A cron expression is checked for its
-      five fields and nothing more, since checking its values would need a
-      library in both builds. A menu entry is shown to who may open its
-      page, which the techspec says and nothing needs to check. The
-      meta-model stays at 0.1.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-026.yaml#/decisions/ADR-026/why]
+      A job's dependency cases reuse the calls and dependencies of item 024.
+      Runs twice is the job's side of what idempotencyKey is for an
+      operation. Neither keyword has a second definition. A job acts as a
+      role, so what it may do is the role's permissions. Nothing checks yet
+      whether its writes stay inside them. The validator checks only the
+      five fields of a cron expression. A check of its values would need a
+      library in both builds. A menu entry shows to who may open its page.
+      The techspec says so, and nothing needs to check it. The meta-model
+      stays at 0.1.
     why: |
       A trigger is one of three, because a job that both runs hourly and
-      consumes a queue is two jobs. Runs twice is critical on its own as a
-      concurrent write is: a scheduler that fires twice, or a message
-      delivered twice, is what happens in production and never by hand.
+      consumes a queue is two jobs. Runs twice is critical on its own, as a
+      concurrent write is. A scheduler that fires twice, or a message
+      delivered twice, happens in production and never by hand.
     satisfies: [SA-35]

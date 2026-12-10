@@ -10,33 +10,40 @@ decisions:
       The Low IQ Tax principle forbids placeholders, and a missing required
       key is a schema error. The owner asked for a partial mode in which
       incomplete elements are allowed and reported instead of failing.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 2 has 67 words, more than 25 for a description; sentence 3 has 98 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-017.yaml#/decisions/ADR-017/decision]
     decision: |
       A section `questions`, which every stage folder may hold, names what
-      is not known: the question, its kind (decision or material), its
-      priority (must, should, could), what it blocks (a stage, a section,
-      or a pointer to an element or to one key of it), who decides, and
-      the options when the answer is a choice. A required key missing at or
-      under a pointer a must question blocks is covered, as are the warnings
-      about that element and the idiom checks on it: a pointer to an element,
-      written out in part or only by name as an empty mapping, covers what
-      is missing at or under it, and a pointer to a key that is not there
-      covers that key alone. Covered too are a permission no role grants when the question
-      blocks that permission, since the grant is written in a role and not
-      under the permission, a response that names no problem while
-      problem types are declared when the question blocks its problem,
-      since the problem is the key missing, and a schema or a view named
-      like an entity, or a schema like a view, when the question blocks
-      that schema or view, since merge writes both from trees that each
-      pass on their own and asks whether they are one element (ADR-132);
-      nothing else is. A missing key is never taken
-      as the cause of another error at the same element, so an error the
-      question does not cover is still reported beside it. validate counts
-      the open questions and lists none; `gaps` and the document
-      `questions` list them with what they hold up. A question is written in the folder of
-      the stage it blocks and is removed when answered; the decision that
-      answered it names it under `answers`, and the validator refuses an
-      accepted decision that answers a question still present.
+      is not known. Each question holds the question and its kind (decision
+      or material). It holds its priority (must, should, could) and what it
+      blocks. What it blocks is a stage, a section, or a pointer to an
+      element or to one key of it. It also holds who decides, and the
+      options when the answer is a choice.
+
+      A must question covers a required key that is missing at or under a
+      pointer it blocks. It also covers the warnings about that element and
+      the idiom checks on it. A pointer to an element covers what is missing
+      at or under it. The element can be written out in part, or only by
+      name as an empty mapping. A pointer to a key that is not there covers
+      that key alone. The question also covers three more cases:
+
+      - a permission that no role grants, when the question blocks that
+        permission, since a role holds the grant and the permission does
+        not;
+      - a response that names no problem while problem types are declared,
+        when the question blocks its problem, since the problem is the key
+        missing;
+      - a schema or a view named like an entity, or a schema named like a
+        view, when the question blocks that schema or view. Merge writes
+        both from trees that each pass on their own and asks whether they
+        are one element (ADR-132).
+
+      Nothing else is covered. A missing key is never taken as the cause of
+      another error at the same element. So an error that the question does
+      not cover is still reported beside it. validate counts the open
+      questions and lists none. `gaps` and the document `questions` list
+      them with what they hold up. A question goes in the folder of the
+      stage it blocks, and its author removes it when it is answered. The
+      decision that answered it names it under `answers`. The validator
+      refuses an accepted decision that answers a question still present.
     consequences: |
       There is no partial-mode switch: a specification with open questions
       is partial, one without is complete. `questions` is the one section
@@ -44,16 +51,15 @@ decisions:
       or `implementation/`, whose other entries are folders. Seven rules
       join the Rule enum. The questions are reported on standard error by
       validate only as a count.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-017.yaml#/decisions/ADR-017/why]
     why: |
-      A placeholder looks like data; a question says it is not data, and
-      says who turns it into data and what waits. Covering only what a
-      question names keeps the rule "nothing half-defined is accepted as
-      defined": the element is accepted as open, not as defined, and
-      generation refuses it. One section in every stage folder, rather than
-      a root-only list, keeps what changes often (questions come and go)
-      apart from the root file, which rarely changes, and puts each question
-      beside what it is about.
+      A placeholder looks like data. A question says it is not data, and
+      says who turns it into data and what waits. If a question covers only
+      what it names, the rule "nothing half-defined is accepted as defined"
+      stays. The element is accepted as open, not as defined, and generation
+      refuses it. Every stage folder has one section, rather than a list in
+      the root only. This keeps what changes often apart from the root file,
+      which rarely changes. Questions come and go. It also puts each
+      question beside what it is about.
     satisfies: [SA-17]
     cites:
       - source: iso-29148

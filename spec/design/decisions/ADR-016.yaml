@@ -4,30 +4,27 @@ decisions:
     title: The first documents are the ones the specification already holds
     status: accepted
     date: "2026-10-07"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/context]
     context: |
       DocumentTarget names eight documents. The specification holds the
-      whole of what five of them need: the requirements stage, the tests,
-      the traceability links, the deployment stage with the
-      implementation's installations, and the commissioning stage. The
-      user manual and the operations guide need task-by-task instructions
-      and operational procedures that no section holds yet.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/decision]
+      whole of what five of them need. These are the requirements stage, the
+      tests, the traceability links, the deployment stage with the
+      implementation's installations, and the commissioning stage. The user
+      manual and the operations guide need task-by-task instructions and
+      operational procedures. No section holds these yet.
     decision: |
-      techspec, requirements, testplan, traceability, deployment and
-      commissioning are built; manual and operations wait until the
+      SpecArch builds techspec, requirements, testplan, traceability,
+      deployment and commissioning. Manual and operations wait until the
       specification can say what they need. Each document is one file,
-      <target>.md, in the folder the implementation file's targets name
-      for it; SpecArch's own and the example's go into their docs/
-      folder, beside the hand-written documents, whose names they do not
-      share.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-016.yaml#/decisions/ADR-016/why]
+      <target>.md, in the folder that the implementation file's targets name
+      for it. SpecArch's own documents and the example's go into their docs/
+      folder. They sit beside the hand-written documents, and they do not
+      share their names.
     why: |
-      A document made from data the specification does not have would be
-      a template with blanks, which is a document someone writes by hand
-      anyway. The five built now pay off at once: they are what a project
-      hands over at each stage, and they cannot drift from the
-      specification because CI checks them.
+      A document made from data the specification does not have would be a
+      template with blanks. Someone writes such a document by hand anyway.
+      The five built now pay off at once. A project hands them over at each
+      stage. They cannot drift from the specification because CI checks
+      them.
     consequences: |
       `specarch document manual` and `operations` answer with status 2.
       CI runs --check for every built target.

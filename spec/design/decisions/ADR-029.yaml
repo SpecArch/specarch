@@ -4,42 +4,46 @@ decisions:
     title: SQL migrations through the type-rendering rows, named by rule, with a snapshot beside them
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-029.yaml#/decisions/ADR-029/context]
     context: |
-      The design is one schema and the engines are four. The type-rendering
-      idiom says how each holds each field; a generator has to turn that
-      into migrations that are never edited once applied, so it needs to
+      The design is one schema, and the engines are four. The type-rendering
+      idiom says how each engine holds each field. A generator has to turn
+      that into migrations that nobody edits once applied. So it needs to
       know what the last migration built without reading the disk.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 8 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-029.yaml#/decisions/ADR-029/decision]
     decision: |
-      specarch-gen-sql writes NNNN_expand.sql and snapshot.yaml into the
-      sql target's folder, in the target's dialect. Every column type is
-      the render of the first type-rendering row that matches the field,
-      and a row's check becomes a check constraint; the defaults are the
-      dialect's literals from the idiom. A table is the entity's name in
-      snake case, or the table a mapping names; a column is the field's
-      name in snake case; the constraints are pk_<table>, ck_<table>_<column>
-      for a row's check, fk_<table>_<column>, and a declared constraint
-      keeps its own name. A field that is not required or may be null is
-      nullable, any other NOT NULL, and DEFAULT is written before NOT NULL.
-      An audited entity gains the audit-fields columns, a softly deleted one
-      the soft-delete column, an encrypted field the encrypted-column
-      ciphertext type and, with lookup hash, a hash column that its keys and
-      unique constraints use. A check expression is translated per dialect;
-      one SQL is not given for fails generation. A key or unique text column
-      needs a maxLength of at most 255. On SQL Server a unique constraint
-      over a nullable column is a filtered unique index; Oracle writes no
-      ON DELETE for restrict and SQL Server writes NO ACTION. Each plug-in
-      request carries the files already in the output folder.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-029.yaml#/decisions/ADR-029/consequences]
+      specarch-gen-sql writes NNNN_expand.sql and snapshot.yaml into the sql
+      target's folder, in the target's dialect.
+
+      - Every column type is the render of the first type-rendering row
+        that matches the field. A row's check becomes a check constraint.
+        The defaults are the dialect's literals from the idiom.
+      - A table is the entity's name in snake case, or the table that a
+        mapping names. A column is the field's name in snake case.
+      - The constraints are pk_<table>, ck_<table>_<column> for a row's
+        check, and fk_<table>_<column>. A declared constraint keeps its own
+        name.
+      - A field that is not required or may be null is nullable. Any other
+        field is NOT NULL. DEFAULT comes before NOT NULL.
+      - An audited entity gains the audit-fields columns, and a softly
+        deleted one the soft-delete column. An encrypted field gets the
+        encrypted-column ciphertext type. With lookup hash, it also gets a
+        hash column that its keys and unique constraints use.
+      - The generator translates a check expression per dialect. When no
+        SQL is given for one dialect, generation fails.
+      - A key or unique text column needs a maxLength of at most 255.
+      - On SQL Server, a unique constraint over a nullable column is a
+        filtered unique index. Oracle writes no ON DELETE for restrict, and
+        SQL Server writes NO ACTION.
+
+      Each plug-in request carries the files already in the output folder.
     consequences: |
-      The first run writes the whole schema; a run on an unchanged schema
-      answers only the snapshot, so generate --check passes; a changed
-      schema gets the next migrations, as ADR-030 decides. The type-rendering idiom's SQL rows carry type text only, with
-      a check beside, and the column names of the audit, soft-delete,
-      identifier and encryption idioms sit under any. Identifiers are not
-      quoted, so a name that is a reserved word of an engine is not caught
-      yet. Indexes from a mapping's settings are not written yet.
+      The first run writes the whole schema. A run on an unchanged schema
+      answers only the snapshot, so generate --check passes. A changed
+      schema gets the next migrations, as ADR-030 decides. The SQL rows of
+      the type-rendering idiom carry type text only, with a check beside.
+      The column names of the audit, soft-delete, identifier and encryption
+      idioms sit under any. Identifiers have no quotes. So the generator
+      does not catch yet a name that is a reserved word of an engine. The
+      generator does not write indexes from a mapping's settings yet.
     why: |
       Names derived by rule let the database gate derive the same names
       without a mapping table. A key over unbounded text is the failure a

@@ -4,39 +4,37 @@ decisions:
     title: Every element may say why, and cite its sources
     status: accepted
     date: "2026-10-07"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-012.yaml#/decisions/ADR-012/context]
     context: |
-      A reader of a specification, and the documents made from it, wants
-      to know why an element is the way it is and which standard,
-      regulation, document or interview asked for it. Decision records
-      carry a context and consequences but no named rationale, and
-      nothing else carried one at all.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 30 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-012.yaml#/decisions/ADR-012/decision]
+      A reader of a specification, and of the documents made from it, wants
+      to know why an element is the way it is. The reader also wants to know
+      which standard, regulation, document or interview asked for it.
+      Decision records carry a context and consequences but no named
+      rationale. Nothing else carried one at all.
     decision: |
-      Two optional fields on every element at every stage, the same
-      everywhere: `why`, the rationale in plain words, and `cites`, a list
-      of citations. A citation names a source by key, the clause where
+      Every element at every stage has two optional fields, the same
+      everywhere. `why` is the rationale in plain words, and `cites` is a
+      list of citations. A citation names a source by key, the clause where
       relevant, and what the source says that applies here (`says`). The
-      sources themselves are declared once, under `sources` in the root
-      file, with their kind (standard, regulation, document, interview,
-      system or an external requirement set), title, edition, author and
-      URL. The validator refuses a citation of a source that is not
-      declared. A decision keeps its context, decision and consequences
-      and gains `why` like everything else: the context is what was true
-      and at stake, `why` the reasoning that led from it to the decision.
-      The documentor renders `why` as an Insight block and each citation
-      as a Note block.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-012.yaml#/decisions/ADR-012/why]
+      root file declares the sources once, under `sources`. Each source has
+      its kind, title, edition, author and URL. The kind is standard,
+      regulation, document, interview, system or an external requirement
+      set. The validator refuses a citation of a source that is not
+      declared. A decision keeps its context, decision and consequences and
+      gains `why` like everything else. The context is what was true and at
+      stake. `why` is the reasoning that led from it to the decision. The
+      documentor renders `why` as an Insight block and each citation as a
+      Note block.
     why: |
-      Two fields rather than one, because a conclusion and a quotation are
-      different things and are read differently: a reader can skip every
-      Insight and still read the document, or read only the Notes to see
-      what the standards require. Sources are a registry rather than
-      written inline in each citation, because a standard cited twenty
-      times would otherwise carry its title and edition twenty times and
-      drift between them, and the index of sources at the end of a
-      document needs one entry per source. `says` rather than `requires`,
-      because an interview or a book does not require; it says.
+      There are two fields rather than one, because a conclusion and a
+      quotation are different things. A reader reads them differently. A
+      reader can skip every Insight and still read the document. A reader
+      can also read only the Notes to see what the standards require.
+      Sources are a registry, not text written inline in each citation.
+      Otherwise a standard cited twenty times would carry its title and
+      edition twenty times, and they would drift apart. The index of sources
+      at the end of a document also needs one entry per source. The field is
+      `says` rather than `requires`, because an interview or a book does not
+      require. It says.
     consequences: |
       Design, deployment, commissioning and implementation elements all
       take `why` and `cites`; the schema allows them wherever an element

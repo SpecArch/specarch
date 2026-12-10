@@ -4,14 +4,13 @@ decisions:
     title: Types are concrete, and the design says how they travel
     status: accepted
     date: "2026-10-07"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-009.yaml#/decisions/ADR-009/context]
     context: |
-      Implementations differ in exactly the places an abstract type hides:
-      a JavaScript number is a 64-bit float, so an int64 above 2^53 loses
-      digits, and a string of digits is easily read as a number. JSON Schema
-      separates `type` (the JSON value) from `format` (what it means), and
-      OpenAPI uses `format` for widths such as int32 and int64, so a client
-      knows the range before it parses a value.
+      Implementations differ in exactly the places an abstract type hides. A
+      JavaScript number is a 64-bit float, so an int64 above 2^53 loses
+      digits. A reader easily takes a string of digits for a number. JSON
+      Schema separates `type` (the JSON value) from `format` (what it
+      means). OpenAPI uses `format` for widths such as int32 and int64, so a
+      client knows the range before it parses a value.
     decision: |
       Every field has a concrete type: an integer names int32, int64 or
       uint64, a number names double, a decimal names precision and scale.

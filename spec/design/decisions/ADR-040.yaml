@@ -4,62 +4,61 @@ decisions:
     title: The first UI generator writes list pages for the web in plain JavaScript, and was accepted against a screen written by hand in the example
     status: accepted
     date: "2026-10-08"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/context]
     context: |
       The owner picked plain JavaScript for the web as the first UI
-      generator (D9 of docs/ui-design.md). docs/generators.md accepts a
-      UI emitter only once it reproduces a screen built by hand in a
-      real project, because a generator nobody checked against a real
-      screen was once found unused beside the screens people wrote
-      instead. No plain JavaScript project exists yet among the projects
-      SpecArch serves. The roadmap sets the web's rules: native ES
-      modules, no package install, no bundler, no build step, and one
-      small event bus whose event names are declared once.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 2 is in the passive voice ("was written by"); put who acts first; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/decision]
+      generator (D9 of docs/ui-design.md). docs/generators.md accepts a UI
+      emitter only once it reproduces a screen built by hand in a real
+      project. Once, people left a generator that nobody checked against a
+      real screen unused, and wrote their own screens beside it. No plain
+      JavaScript project exists yet among the projects that SpecArch serves.
+      The roadmap sets the web's rules. These are native ES modules, no
+      package install, no bundler and no build step. There is one small
+      event bus, and its event names are declared once.
     decision: |
-      specarch-gen-ui writes, for a ui target of platform web in
-      plain-javascript, each list page as an HTML page and an ES module,
-      events.js with every event of the screens, and theme.css from the
-      theme. The reference screen, the library lending example's loans
-      list, was written by hand and committed alone before the
-      generator, and the generator reproduces it apart from its header;
-      the first real plain JavaScript project repeats that test against
-      its own first screen before the generator is used there. The
-      target's settings give the page language and which tokens play
-      which part (text, background, accent, danger, border, space,
-      font), since that mapping is the stack's. A list filters by its
-      operation's query parameters or by the fields its listOf makes
-      filterable, through the idiom's filter name; a list whose path
-      takes a parameter, one that does not page, and a service whose API
-      is in the dxlib dialect are refused, and an action whose operation
-      takes a request body is left out. The tokens are written as CSS
-      directly; a token-rendering idiom arrives with a second stack that
-      needs one. Forms, views, navigation and modes other than dark are
-      reported and left out of this version.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/consequences]
+      For a ui target of platform web in plain-javascript, specarch-gen-ui
+      writes three things. It writes each list page as an HTML page and an
+      ES module. It writes events.js with every event of the screens, and
+      theme.css from the theme. The reference screen is the library lending
+      example's loans list. Someone wrote it by hand and committed it alone
+      before the generator. The generator reproduces it apart from its
+      header. The first real plain JavaScript project repeats that test
+      against its own first screen before it uses the generator.
+
+      The target's settings give the page language. They also say which
+      tokens play which part: text, background, accent, danger, border,
+      space, font. That mapping is the stack's. A list filters by its
+      operation's query parameters, or by the fields that its listOf makes
+      filterable, through the idiom's filter name. The generator refuses
+      three things. These are a list whose path takes a parameter, a list
+      that does not page, and a service whose API is in the dxlib dialect.
+      It leaves out an action whose operation takes a request body. The
+      tokens go directly into CSS. A token-rendering idiom arrives with a
+      second stack that needs one. This version reports forms, views,
+      navigation and modes other than dark, and leaves them out.
     consequences: |
-      The check shows the generator reproduces a screen; written by the
-      same hand a commit before it, the screen does not show how a real
-      project builds its screens, which is why the first real project
-      repeats the check. A list in the design is a working screen with
-      one run, and its states and messages are the ones the owner
-      reviewed. Two things the generator found were fixed in the
-      example: a list filtering by a field its operation did not take,
-      and a list page reading an operation that did not page. A plug-in
-      receives objects with their keys sorted, so the custom properties
-      of theme.css are in the order of their names, not the order the
-      theme file writes them. Beyond its header, the generated example
-      first differed from the hand-built one there and in events.js,
-      which also declares the members list's events; the review that
-      followed made the screen sturdier (stale answers, a page past the
-      last, focus, names of row buttons), so the generated loans list
-      has moved on from the reference since, as the history records.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-040.yaml#/decisions/ADR-040/why]
+      The check shows that the generator reproduces a screen. The same hand
+      wrote the screen a commit before the generator. So the screen does not
+      show how a real project builds its screens, and the first real project
+      repeats the check. A list in the design is a working screen with one
+      run. Its states and messages are the ones that the owner reviewed. The
+      generator found two things, and the example got a fix for both. A list
+      filtered by a field that its operation did not take. A list page read
+      an operation that did not page.
+
+      A plug-in receives objects with their keys sorted. So the custom
+      properties of theme.css are in the order of their names, not the order
+      of the theme file. Beyond its header, the generated example first
+      differed from the hand-built one there and in events.js. events.js
+      also declares the members list's events. The review that followed made
+      the screen sturdier: stale answers, a page past the last, focus, and
+      names of row buttons. So the generated loans list has moved on from
+      the reference since, as the history records.
     why: |
-      Lists first, because they carry most of what the design keywords
-      say: columns, compact columns, filters, every state, actions with
-      confirmations and messages, and the theme. Writing the reference
-      by hand in the example, and saying so, keeps the rule's purpose, a
-      generator checked against a real screen, while no real project
-      exists; the commit that holds the screen alone is the evidence.
+      Lists come first, because they carry most of what the design keywords
+      say. This is columns, compact columns, filters, every state, actions
+      with confirmations and messages, and the theme. A reference written by
+      hand in the example, with a statement that says so, keeps the rule's
+      purpose while no real project exists. The purpose is a generator
+      checked against a real screen. The commit that holds the screen alone
+      is the evidence.
     satisfies: [SA-43]

@@ -4,44 +4,40 @@ decisions:
     title: Separation of duties is a set of permissions with a cardinality, after the static separation of duty of ANSI RBAC, and the validator checks it against each role
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-053.yaml#/decisions/ADR-053/context]
     context: |
-      A system that lets one person both start and approve a change, or
-      lend and write off the same loss, has no control against fraud or
-      error. Extraction found such rules written only in prose. A
-      specification grants permissions through roles; which person holds
-      which role is data the specification does not hold.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-053.yaml#/decisions/ADR-053/decision]
+      Some systems let one person both start and approve a change, or lend
+      and write off the same loss. Such a system has no control against
+      fraud or error. Extraction found such rules written only in prose. A
+      specification grants permissions through roles. Which person holds
+      which role is data that the specification does not hold.
     decision: |
-      separationOfDuties holds named sets, each with a description, two or
-      more declared permissions, none of them public, and a cardinality, 2
-      when left out and never below 2: no holder may reach that many of
-      the set. The validator refuses a role that grants cardinality or
-      more of a set (separation_of_duties). The technical specification
-      lists, for every set, the combinations of roles that together reach
-      it, as roles never to be given to one person. A workflow's approval
-      uses the same sets: when the trigger's permission and the approval's
+      separationOfDuties holds named sets. Each set has a description, two
+      or more declared permissions, and a cardinality. None of the
+      permissions is public. The cardinality is 2 when left out, and never
+      below 2. No holder may reach that many of the set. The validator
+      refuses a role that grants cardinality or more of a set
+      (separation_of_duties). For every set, the technical specification
+      lists the combinations of roles that together reach it. These are
+      roles never to be given to one person. A workflow's approval uses the
+      same sets. When the trigger's permission and the approval's permission
       are in one set, no role may grant both.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-053.yaml#/decisions/ADR-053/consequences]
     consequences: |
-      A role that breaks a set is refused before anything is generated.
-      One person holding two roles that each grant part of a set is not
-      caught by the validator; the techspec's list is what a reviewer of
-      role assignments checks it against, and a role-assignment check at
-      run time is the system's.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-053.yaml#/decisions/ADR-053/why]
+      The validator refuses a role that breaks a set before anything is
+      generated. It does not catch one person who holds two roles that each
+      grant part of a set. A reviewer of role assignments checks against the
+      techspec's list. A role-assignment check at run time is the system's.
     why: |
       ANSI INCITS 359, the RBAC standard, states static separation of duty
-      as a set and a number n of at least 2: no user is assigned n or more
-      of the set. It is stated over roles there, because RBAC assigns
-      roles to users; a SpecArch specification declares permissions and
-      the roles that grant them, and the conflict is between duties, so
-      the set is of permissions and the check is per role. The
-      cardinality is kept, rather than always two, because a set of three
-      duties of which any two are safe together is a different rule from
-      one where every pair conflicts, and the standard keeps it for that
-      reason. public is refused in a set because everyone holds it, so the
-      set could never be kept. The cross-role combinations are listed and
-      not checked because the assignment of roles to people is run-time
-      data; listing them puts the rule where an assignment is reviewed.
+      as a set and a number n of at least 2. No user may have n or more of
+      the set. The standard states it over roles, because RBAC assigns roles
+      to users. A SpecArch specification declares permissions and the roles
+      that grant them. The conflict is between duties, so the set is of
+      permissions and the check is per role. The cardinality stays, and is
+      not always two. A set of three duties where any two are safe together
+      is a different rule from one where every pair conflicts. The standard
+      keeps it for that reason. The validator refuses public in a set,
+      because everyone holds it, so the set could never be kept. The
+      techspec lists the cross-role combinations and the validator does not
+      check them. The assignment of roles to people is run-time data. The
+      list puts the rule where people review an assignment.
     satisfies: [SA-5]

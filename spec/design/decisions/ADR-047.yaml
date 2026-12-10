@@ -4,44 +4,44 @@ decisions:
     title: A date moves by whole days written as an ISO 8601 duration, date + duration("P14D")
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-047.yaml#/decisions/ADR-047/context]
     context: |
       A due date fourteen days after the loan date is a common rule, and
-      databases hold it as a check: PostgreSQL writes it due_on = loaned_on
+      databases hold it as a check. PostgreSQL writes it due_on = loaned_on
       + 14, since it adds a number of days to a date. The expression subset
-      had no date arithmetic, so a reader of such a check could only turn
-      it into a question. CEL adds a duration to a timestamp, but has no
-      date type, and its duration() reads a protocol buffers duration, a
-      fixed number of seconds written as "336h", with no unit for a day.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-047.yaml#/decisions/ADR-047/decision]
+      had no date arithmetic. So a reader of such a check could only turn it
+      into a question. CEL adds a duration to a timestamp, but has no date
+      type. Its duration() reads a protocol buffers duration: a fixed number
+      of seconds written as "336h", with no unit for a day.
     decision: |
       duration(x) takes a quoted ISO 8601 duration in days, hours, minutes
-      and seconds, the form every other duration in SpecArch is written
-      in, and gives a duration. A date plus or minus duration("P<n>D")
-      gives a date, the date first, and the duration written in place in
-      whole days. A bare number added to a date is refused with the form
-      to write, and so is a duration with hours, minutes or seconds, one
-      in weeks, months or years, and one written before the date.
-      Generators write the days the way each engine keeps a date:
-      date + n on PostgreSQL and Oracle, DATEADD on SQL Server, + INTERVAL
-      n DAY on MariaDB. The database reader translates PostgreSQL's date
-      plus a whole number into this form.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-047.yaml#/decisions/ADR-047/why]
+      and seconds, and gives a duration. Every other duration in SpecArch
+      uses that form. A date plus or minus duration("P<n>D") gives a date.
+      The date comes first, and the duration is in place, in whole days. The
+      validator refuses these, and gives the form to write:
+
+      - a bare number added to a date;
+      - a duration with hours, minutes or seconds;
+      - a duration in weeks, months or years;
+      - a duration before the date.
+
+      Generators write the days the way each engine keeps a date. This is
+      date + n on PostgreSQL and Oracle, DATEADD on SQL Server, and +
+      INTERVAL n DAY on MariaDB. The database reader translates PostgreSQL's
+      date plus a whole number into this form.
     why: |
-      A bare number names no unit, and CEL refuses to mix types without a
-      written conversion so that a reader never has to guess one; date +
-      14 would be the one place the subset guessed. A date has no time of
-      day, so moving it by hours would need a rounding nobody wrote, and a
-      week, month or year has a length that depends on the calendar,
-      which the durations of the meta-model leave out for the same
-      reason. The ISO 8601 form rather than CEL's "336h", because the
-      meta-model writes every other duration that way and one way to say
-      a thing is the rule; CEL's form has no day, since CEL has no date.
-      The date first, so that one rule reads every such expression. Only
-      in place, so that validate can tell the duration is whole days
-      before any value is known. PostgreSQL and Oracle get a number rather
-      than an interval, since adding an interval to a date gives a
-      timestamp there.
+      A bare number names no unit. CEL refuses to mix types without a
+      written conversion, so a reader never has to guess one. date + 14
+      would be the one place where the subset guessed. A date has no time of
+      day, so a move by hours would need a rounding that nobody wrote. A
+      week, month or year has a length that depends on the calendar. The
+      durations of the meta-model leave them out for the same reason. The
+      ISO 8601 form wins over CEL's "336h", because the meta-model writes
+      every other duration that way. One way to say a thing is the rule.
+      CEL's form has no day, since CEL has no date. The date comes first, so
+      one rule reads every such expression. The duration is only in place,
+      so validate can tell that it is whole days before any value is known.
+      PostgreSQL and Oracle get a number and not an interval. There, an
+      interval added to a date gives a timestamp.
     consequences: |
       The lending desk's check on the loan period becomes an expression,
       dueOn == loanedOn + duration("P14D"), and leaves only its message as

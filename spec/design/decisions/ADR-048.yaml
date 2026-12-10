@@ -4,67 +4,70 @@ decisions:
     title: extract documents reads a Markdown document's outline, its commitment sentences as requirements and its tables of fields, and merge joins a number of days to the one check that names it
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-048.yaml#/decisions/ADR-048/context]
     context: |
-      Step 6 of docs/extraction.md, Building extract, reads the documents:
-      the outline as clauses, a sentence that makes a commitment as an
-      element citing its clause, and a field's sensitivity from a table
-      or a sentence, so that a manual merged with the code shows where
-      they disagree. The lending desk's manual gives a loan period of 21
-      days; the database checks 14. The manual's sentence is a
-      requirement and the database's rule a check on an entity, and the
+      Step 6 of docs/extraction.md, Building extract, reads the documents.
+      It reads the outline as clauses, and a sentence that makes a
+      commitment as an element that cites its clause. It reads a field's
+      sensitivity from a table or a sentence. So a manual merged with the
+      code shows where they disagree. The lending desk's manual gives a loan
+      period of 21 days, and the database checks 14. The manual's sentence
+      is a requirement, and the database's rule is a check on an entity. The
       merge matches elements by name within one section, so the two never
       met.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 60 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-048.yaml#/decisions/ADR-048/decision]
     decision: |
-      extract documents reads one Markdown file into one document source,
-      at the commit that last changed it. Its headings and numbered
-      paragraphs are the clauses, a parent listed only when it holds text
-      of its own. A sentence with a modal of obligation, a number followed
-      by what it counts, a time of day, once or twice, or a time limit
-      becomes a requirement with the sentence as its statement, must
-      unless it says should, accepted, citing its clause; its kind is a
-      must question, and a commitment whose subject is a pronoun is a
-      question. A table headed Field and any of Type, Required,
-      Sensitivity and Description gives an entity named after its
-      section's heading; its primary key is a question, and so is a
-      sensitivity neither a column nor a sentence gives. The owner chose
-      the link to the code: merge compares a documents-side requirement
-      that gives one number of days with the code-side check constraints
-      that move a date by one number of whole days, and when exactly one
-      has every word of the statement's subject in its name, the check
-      satisfies the requirement; different numbers leave the statement
-      out with one must question citing both.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 7 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-048.yaml#/decisions/ADR-048/why]
+      extract documents reads one Markdown file into one document source, at
+      the commit that last changed it. Its headings and numbered paragraphs
+      are the clauses. A parent is listed only when it holds text of its
+      own. Some sentences become a requirement. Such a sentence has a modal
+      of obligation, or a number followed by what it counts. Or it has a
+      time of day, once or twice, or a time limit. The sentence is the
+      requirement's statement. The requirement is must unless the sentence
+      says should. It is accepted and cites its clause. Its kind is a must
+      question. A commitment whose subject is a pronoun is a question.
+
+      A table headed Field and any of Type, Required, Sensitivity and
+      Description gives an entity. The entity's name comes from its
+      section's heading. Its primary key is a question. A sensitivity that
+      neither a column nor a sentence gives is also a question. The owner
+      chose the link to the code. merge compares a documents-side
+      requirement that gives one number of days with certain code-side check
+      constraints. These are the checks that move a date by one number of
+      whole days. When exactly one check has every word of the statement's
+      subject in its name, the check satisfies the requirement. When the
+      numbers differ, the merge leaves out the statement, with one must
+      question that cites both.
     why: |
-      A Markdown reader needs no dependency: headings, paragraphs, lists,
-      tables and fences are read line by line, while PDF and slide decks
-      wait for a reader that passes the dependency rules. The commit of
-      the file as its edition, for the same reason as the code readers': a
-      citation is only true of the text it was read from. A parent
-      heading is listed only with text of its own, since
-      docs/from-sources.md lists the leaves of an outline and a parent
-      beside its children would show as producing nothing. The sentence
-      as written is the statement, since rewriting it would be a guess;
-      the kind is asked, since a document says what is committed and not
-      how to classify it, and a must question is the one that covers a
-      missing required key. A pronoun subject is asked about because the
-      element it names is in another sentence. The entity takes its
-      section's heading in PascalCase because the database reader names
-      a table that way, so a manual's Members meet the code's Members. The
-      link by days and by the words of the subject in a check's name,
-      because the merge matches by name everywhere else and a check's
-      name is the code's own name for the rule; the comparison is narrow,
-      a number of days on both sides and exactly one candidate, so a
-      wrong pairing can only cost a question and never set a value. The
-      check keeps its expression because it is what the system runs, and
-      a question is about one stage, so it blocks the requirement's
-      statement.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-048.yaml#/decisions/ADR-048/consequences]
+      - A Markdown reader needs no dependency. It reads headings,
+        paragraphs, lists, tables and fences line by line. PDF and slide
+        decks wait for a reader that passes the dependency rules.
+      - The commit of the file is its edition, for the same reason as the
+        code readers'. A citation is only true of the text it came from.
+      - A parent heading is listed only with text of its own.
+        docs/from-sources.md lists the leaves of an outline. A parent beside
+        its children would show as producing nothing.
+      - The sentence as written is the statement, since a rewrite would be
+        a guess.
+      - The reader asks the kind, since a document says what is committed
+        and not how to classify it. A must question is the one that covers a
+        missing required key.
+      - The reader asks about a pronoun subject, because the element it
+        names is in another sentence.
+      - The entity takes its section's heading in PascalCase, because the
+        database reader names a table that way. So a manual's Members meet
+        the code's Members.
+      - The link uses days and the words of the subject in a check's name.
+        The merge matches by name everywhere else, and a check's name is the
+        code's own name for the rule. The comparison is narrow: a number of
+        days on both sides and exactly one candidate. So a wrong pair can
+        only cost a question and never set a value.
+      - The check keeps its expression, because the system runs it. A
+        question is about one stage, so it blocks the requirement's
+        statement.
     consequences: |
-      The lending desk's manual merged with its database and router
-      trees gives the loan period as one must question citing the
-      manual's clause 3.3 and the loans table. A disagreement in any other
-      unit, or about a rule the code holds in a function rather than a
-      check, is not found by the merge and stays for the reviewer.
+      The lending desk's manual merged with its database and router trees
+      gives the loan period as one must question. The question cites the
+      manual's clause 3.3 and the loans table. The merge does not find a
+      disagreement in any other unit. It also does not find a disagreement
+      about a rule that the code holds in a function and not in a check.
+      That stays for the reviewer.
     satisfies: [SA-11, SA-44, SA-45]

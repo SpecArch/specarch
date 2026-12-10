@@ -4,76 +4,78 @@ decisions:
     title: extract openapi reads an OpenAPI document as a document source, and merge takes the answer one tree gives to another's question and reports a placeholder
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-049.yaml#/decisions/ADR-049/context]
     context: |
-      Step 7 of docs/extraction.md, Building extract, reads an OpenAPI
-      3.0 or 3.1 document: its operations, parameters, request and
-      response schemas. Where it and the router disagree, the merge asks;
-      a document none of whose paths the router serves is reported as a
-      placeholder, since a service template often ships a sample file
-      that is never served. The router reader asks what each operation
-      does and answers, and what values its path parameters take, which an
-      OpenAPI document says; the document cannot say which permission an
-      operation checks, which the router names. The merge copied every
-      tree's questions, so a question one tree asked stayed open after
-      another tree gave the key.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-049.yaml#/decisions/ADR-049/decision]
+      Step 7 of docs/extraction.md, Building extract, reads an OpenAPI 3.0
+      or 3.1 document. It reads its operations, parameters, request and
+      response schemas. Where it and the router disagree, the merge asks.
+      The merge reports a document none of whose paths the router serves as
+      a placeholder. A service template often ships a sample file that it
+      never serves. The router reader asks what each operation does and
+      answers, and what values its path parameters take. An OpenAPI document
+      says these. The document cannot say which permission an operation
+      checks, and the router names it. The merge copied every tree's
+      questions. So a question that one tree asked stayed open after another
+      tree gave the key.
     decision: |
       extract openapi reads one OpenAPI document, YAML or JSON, into one
-      document source at the commit that last changed it, its clauses
-      the JSON pointers of its operations and component schemas.
-      Operations under get, post, put, patch and delete, their
-      parameters, request bodies and responses are written in the
-      meta-model's terms, with schemas in the field subset; a component
-      schema of type object is an entity when an operation creates it or
-      a path with a parameter answers it, otherwise a schema (ADR-060),
-      and a string enum of snake_case values an enum. What the meta-model cannot hold prints a line and
-      is left out. An operation's permission is always a must question,
-      and so is an integer or number with no width. merge leaves out a
-      tree's question when another tree gives every key it blocks, and
-      reports a documents-side source whose operations share no path with
-      the code side as a placeholder; its operations are still compared,
-      each a not-built question.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 42 words, more than 25 for a description; sentence 10 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-049.yaml#/decisions/ADR-049/why]
+      document source at the commit that last changed it. Its clauses are
+      the JSON pointers of its operations and component schemas. The reader
+      writes operations under get, post, put, patch and delete in the
+      meta-model's terms. This includes their parameters, request bodies and
+      responses, with schemas in the field subset. A component schema of
+      type object is an entity in two cases. These are when an operation
+      creates it, and when a path with a parameter answers it. In all other
+      cases it is a schema (ADR-060). A string enum of snake_case values is
+      an enum. What the meta-model cannot hold prints a line, and the reader
+      leaves it out. An operation's permission is always a must question. So
+      is an integer or number with no width. merge leaves out a tree's
+      question when another tree gives every key it blocks. It reports as a
+      placeholder a documents-side source whose operations share no path
+      with the code side. It still compares its operations, each as a
+      not-built question.
     why: |
-      A document source, because an OpenAPI file is written by people
-      about the system and can drift from it, as the manual can, and the
-      merge compares the documents side with the code side; read as code,
-      a path the router does not serve would join the specification
-      unasked. No OpenAPI library, because the reader takes a subset of
-      the format that yaml/v3, already a dependency, parses in both
-      notations, and a library would add a dependency to check every
-      release for this subset alone. OpenAPI 3.0's nullable, example and
-      boolean exclusive bounds are rewritten in the 3.1 form, which is
-      JSON Schema's and the meta-model's, since they say the same thing.
-      A schema with properties and no type is written as an object, and
-      one with items as an array, because JSON Schema applies those
-      keywords only to that type, so the type is read from the document
-      and not guessed. A component schema is an entity only when one of
-      its properties can be held, since an entity needs a property, and
-      a reference to one that is not is written in place rather than
-      left pointing at nothing.
-      A security scheme is not a permission: it says how a caller proves
-      who it is, and scopes are a scheme's own, so the permission is
-      asked, never derived, and never written as public, for the reason
-      the router reader gives. An integer with no width is asked because
-      the meta-model refuses one, and choosing int32 or int64 for the
-      document would be a guess. A property whose name is not camelCase
-      is left out rather than renamed, because a renamed property would
-      generate a document that differs from the contract clients use;
-      a document that names every property in snake_case is read with
-      info.wireNames (ADR-062), which gives each name back. A question another tree
-      answers is left out because the element then cites the tree that
-      gives the key, which is the row "agree" of docs/from-sources.md,
-      section 3.2, and an open question beside the value would ask what
-      the specification already states. The placeholder is reported and
-      not dropped, because the plan gives the refusal to the route-table
-      gate, and a reviewer needs the not-built questions to tell a
-      placeholder from a contract the code has not caught up with.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-049.yaml#/decisions/ADR-049/consequences]
+      - A document source, because people write an OpenAPI file about the
+        system, and it can drift from it, as the manual can. The merge
+        compares the documents side with the code side. Read as code, a path
+        that the router does not serve would join the specification unasked.
+      - No OpenAPI library, because the reader takes a subset of the
+        format. yaml/v3, already a dependency, parses it in both notations.
+        A library would add a dependency to check every release, for this
+        subset alone.
+      - The reader rewrites OpenAPI 3.0's nullable, example and boolean
+        exclusive bounds in the 3.1 form. That form is JSON Schema's and the
+        meta-model's, and they say the same thing.
+      - A schema with properties and no type becomes an object, and one
+        with items an array. JSON Schema applies those keywords only to that
+        type. So the reader reads the type from the document and does not
+        guess it.
+      - A component schema is an entity only when one of its properties
+        can be held, since an entity needs a property. The reader writes in
+        place a reference to one that is not, so it does not point at
+        nothing.
+      - A security scheme is not a permission. It says how a caller proves
+        who it is, and scopes are a scheme's own. So the reader asks the
+        permission. It never derives it and never writes it as public, for
+        the reason that the router reader gives.
+      - The reader asks about an integer with no width, because the
+        meta-model refuses one. A choice of int32 or int64 for the document
+        would be a guess.
+      - The reader leaves out a property whose name is not camelCase and
+        does not rename it. A renamed property would generate a document
+        that differs from the contract that clients use. The reader reads a
+        document that names every property in snake_case with info.wireNames
+        (ADR-062), which gives each name back.
+      - The merge leaves out a question that another tree answers, because
+        the element then cites the tree that gives the key. That is the row
+        "agree" of docs/from-sources.md, section 3.2. An open question
+        beside the value would ask what the specification already states.
+      - The merge reports the placeholder and does not drop it, because
+        the plan gives the refusal to the route-table gate. A reviewer needs
+        the not-built questions to tell a placeholder from a contract that
+        the code has not caught up with.
     consequences: |
-      The lending desk's OpenAPI document merged with its router tree
-      gives the summaries, responses and parameter values the router
-      could not, takes the permissions from the router, and asks one
-      question about the path the router does not serve.
+      The lending desk's OpenAPI document merged with its router tree gives
+      the summaries, responses and parameter values that the router could
+      not. It takes the permissions from the router. It asks one question
+      about the path that the router does not serve.
     satisfies: [SA-11, SA-44, SA-45]

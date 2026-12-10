@@ -4,55 +4,64 @@ decisions:
     title: A page not about an entity is a task page that submits to an operation, and the elements of a back-office form are page keywords in the design
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-056.yaml#/decisions/ADR-056/context]
     context: |
-      Sign-in, a second factor, a password reset and an e-mail
-      confirmation show no record of an entity, and pages require one. A
-      request for generated back-office screens listed what every screen
-      does that the design cannot say: lookup fields, row actions that
-      depend on the row, a confirmation with a reason, fields read-only or
-      hidden by mode, checks across fields, child rows, and a write that
-      waits for approval.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 1 is in the passive voice ("is keyed by"); put who acts first; sentence 5 has 77 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-056.yaml#/decisions/ADR-056/decision]
+      Sign-in, a second factor, a password reset and an e-mail confirmation
+      show no record of an entity, and pages require one. A request for
+      generated back-office screens listed what every screen does that the
+      design cannot say:
+
+      - lookup fields;
+      - row actions that depend on the row;
+      - a confirmation with a reason;
+      - fields read-only or hidden by mode;
+      - checks across fields;
+      - child rows;
+      - a write that waits for approval.
     decision: |
-      A page of kind task has no entity and no source; it submits to an
-      operation, its fields are properties of that operation's request
-      body and include every required one, and onSubmitted is keyed by the
-      success status it acts on, each declared by the operation, with the
-      route parameters of the page it leads to taken from the body of that
-      response. A problem the operation answers is shown under the page's
-      failed states. A flow's step that submits a task page leads on when
-      any of its answers leads to the next step's page. Its derived cases
-      are one golden case per success the operation answers and one red
-      case per problem type. The
-      other elements are page keywords: a lookup on a field held through a
-      relation, when on an action as an expression over the row, a
-      confirmation with a named reason property, a field's mode and
-      condition, checks across a form's fields and a field entered twice
-      to confirm it, child rows of a relation, and a page that submits to a
-      workflow's trigger acting on its 202 answer, with an inbox list for
-      an approval step. Each comes with its validator rule and derived
-      cases, in steps 2 and 4 to 6 of docs/meta-model-0.2.md.
+      A page of kind task has no entity and no source. It submits to an
+      operation. Its fields are properties of that operation's request body,
+      and they include every required one. onSubmitted has a key for each
+      success status that it acts on, and the operation declares each one.
+      The route parameters of the page it leads to come from the body of
+      that response. The page's failed states show a problem that the
+      operation answers. A flow's step that submits a task page leads on
+      when any of its answers leads to the next step's page. Its derived
+      cases are one golden case per success that the operation answers, and
+      one red case per problem type.
+
+      The other elements are page keywords:
+
+      - a lookup on a field held through a relation;
+      - when on an action, as an expression over the row;
+      - a confirmation with a named reason property;
+      - a field's mode and condition;
+      - checks across a form's fields, and a field entered twice to
+        confirm it;
+      - child rows of a relation;
+      - a page that submits to a workflow's trigger and acts on its 202
+        answer, with an inbox list for an approval step.
+
+      Each comes with its validator rule and derived cases, in steps 2 and 4
+      to 6 of docs/meta-model-0.2.md.
     consequences: |
       Screens a generator writes can carry these elements from the
       specification, and each is tested from it. A UI generator renders
       them in its own components and waits for the 0.2 step that gives it
       the word it needs.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-056.yaml#/decisions/ADR-056/why]
     why: |
-      A kind of its own rather than an optional entity on a form, because a
-      form loads and writes a record of its entity and a task page does
-      neither, and a page with an optional entity would mean two things.
-      The fields come from the request body so that the validation the
-      person sees is the one the server applies, written once. onSubmitted
-      by status, because a sign-in leads to a different page when a second
-      factor is due, and the operation's declared responses are the only
-      list of answers a page can rely on. Only successes are keyed there,
-      because a problem's message already has its place under failed, and a
-      second place would be two ways to say one thing. A flow step goes on
-      when any answer leads on, because which answer comes is the server's
-      and a flow is one path a person takes through them. The other elements are design
-      and not stack because each states behaviour a tester can check (what
-      is offered, what is refused, what is sent), the test of
-      docs/ui-design.md for what belongs in a specification.
+      A kind of its own wins over an optional entity on a form. A form loads
+      and writes a record of its entity, and a task page does neither. A
+      page with an optional entity would mean two things. The fields come
+      from the request body, so the validation that the person sees is the
+      one that the server applies, written once. onSubmitted is by status,
+      because a sign-in leads to a different page when a second factor is
+      due. The operation's declared responses are the only list of answers
+      that a page can rely on. Only successes have keys there, because a
+      problem's message already has its place under failed. A second place
+      would be two ways to say one thing. A flow step goes on when any
+      answer leads on, because the server decides which answer comes. A flow
+      is one path that a person takes through them. The other elements are
+      design and not stack, because each states behaviour that a tester can
+      check. That is what is offered, what is refused and what is sent. This
+      is the test of docs/ui-design.md for what belongs in a specification.
     satisfies: [SA-42]

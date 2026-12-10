@@ -4,127 +4,169 @@ decisions:
     title: A dxlib service's endpoints and privileges are read from the OpenAPI document dxlib emits, and the Go reader reads from its source only what dxlib cannot emit
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-076.yaml#/decisions/ADR-076/context]
     context: |
       Most of the owner's Go services are built on dxlib and dxlib_module
-      (docs/dxlib-lessons.md). dxlib already writes, from what a service
-      registers at start, an OpenAPI 3.1 document in its own dialect
-      (OpenAPIAsJSON, api/OPENAPI.md in dxlib): every endpoint by method
-      and URI, its parameters with their dxlib types, its responses, and
-      in extensions its endpoint type, its privileges, its rate-limit
-      group and its content-length ceiling, with WebSocket endpoints in a
-      document-level extension. extract openapi reads that document today
-      and reports every x-dxlib- key as a thing it cannot hold, so each
-      operation's permission is a must question although the document
-      names it. dxlib_module grants privileges to roles through tables its
-      seed calls fill, and checks an endpoint's privileges against a
-      member's effective privileges: holding any one of them is enough,
-      an endpoint with none lets every caller its middleware lets through,
-      and the privilege EVERYTHING stands for all. The middleware chain,
-      which decides whether a caller must sign in at all, is code; the
-      document names each operation's middlewares by their function names
-      in x-dxlib-middlewares, and not what they check.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 75 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 6 has 62 words, more than 25 for a description; sentence 8 has 67 words, more than 25 for a description; sentence 9 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-076.yaml#/decisions/ADR-076/decision]
+      (docs/dxlib-lessons.md). From what a service registers at start, dxlib
+      already writes an OpenAPI 3.1 document in its own dialect
+      (OpenAPIAsJSON, api/OPENAPI.md in dxlib). It holds these:
+
+      - every endpoint by method and URI;
+      - its parameters with their dxlib types, and its responses;
+      - in extensions, its endpoint type, its privileges, its rate-limit
+        group and its content-length ceiling;
+      - WebSocket endpoints in a document-level extension.
+
+      extract openapi reads that document today. It reports every x-dxlib-
+      key as a thing that it cannot hold. So each operation's permission is
+      a must question, although the document names it.
+
+      dxlib_module grants privileges to roles through tables that its seed
+      calls fill. It checks an endpoint's privileges against a member's
+      effective privileges:
+
+      - a caller that holds any one of them passes;
+      - an endpoint with none lets through every caller that its
+        middleware lets through;
+      - the privilege EVERYTHING stands for all.
+
+      The middleware chain decides whether a caller must sign in at all, and
+      it is code. The document names each operation's middlewares by their
+      function names in x-dxlib-middlewares. It does not say what they
+      check.
     decision: |
-      For a dxlib service the emitted document is the printer of the
-      endpoints: the project writes it with dxlib's own emitter after
-      every Define hook has run, commits it beside the code with the
-      commit it was made from, and extract openapi reads it. A document
-      every operation of which is in dxlib's dialect is what the running
-      service printed, so its source is a code source with reading:
-      printed (ADR-075), and merge compares it with the Go reader's tree
-      as it compares a route table. An operation
-      whose x-dxlib-endpoint-type is present is read in dxlib's dialect:
-      one name in x-dxlib-privileges is the operation's permission, stated,
-      citing the operation's pointer, and declared; none, or the key
-      absent, is a must question saying that the operation checks no
-      privilege and is open to every caller its middleware admits; two or
-      more is a must question naming them, since dxlib lets a caller
-      holding any one through and an operation has one permission. A
-      name in dxlib_module's form, words in capitals and digits joined by
-      underscores in segments joined by dots, such as ORDER.CREATE,
-      GLOBAL.SET_MAINTENANCE_MODE and EVERYTHING, maps to a permission
-      name by one fixed rule: the name in lower case, with every
-      underscore a dot, so GLOBAL.SET_MAINTENANCE_MODE is
-      global.set.maintenance.mode and EVERYTHING is everything. The
-      permission is written at the operation, and declared with origin
-      inferred, the rule its why, citing the operation. A name of another
-      form, one the rule makes into no permission name (a segment that
-      starts with a digit after an underscore) or into public, two names
-      of one document that give one permission (REPORT_RUN and
-      REPORT.RUN), the name public, which dxlib grants like any other
-      privilege, and a value that is not a list are each a must question
-      too. The other x-dxlib- keys keep their lines, and so does the WebSocket
-      extension, since the meta-model has no socket. The roles come from
-      a permission table that a printer in dxlib_module writes from the
-      tables its check reads (ADR-050); a grant of EVERYTHING is printed
-      as it is and is a must question, never expanded: an endpoint that
-      requires EVERYTHING checks the permission everything, which only a
-      role granted EVERYTHING holds, while a role granted EVERYTHING
-      holds every permission, which no list of grants can say. The Go
-      reader
-      (ADR-075) reads from source only what dxlib cannot emit: where each
-      endpoint is registered, the handler's name and the middleware chain,
-      the parameters a handler reads with dxlib's getters, the problems it
-      answers, the list endpoints' search, filter and order whitelists,
-      the tables and fields the handler touches, the role and privilege
-      seeds, and the configuration keys read.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 5 is in the passive voice ("is decided by"); put who acts first; sentence 6 has 63 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 8 has 28 words, more than 25 for a description; sentence 9 has 47 words, more than 25 for a description; sentence 10 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-076.yaml#/decisions/ADR-076/why]
+      For a dxlib service, the emitted document is the printer of the
+      endpoints. The project writes it with dxlib's own emitter after every
+      Define hook has run. It commits it beside the code with the commit
+      that it was made from, and extract openapi reads it. Take a document
+      in which every operation is in dxlib's dialect. It is what the running
+      service printed. So its source is a code source with reading: printed
+      (ADR-075). merge compares it with the Go reader's tree as it compares
+      a route table.
+
+      The reader reads an operation whose x-dxlib-endpoint-type is present
+      in dxlib's dialect:
+
+      - One name in x-dxlib-privileges is the operation's permission. It
+        is stated, cites the operation's pointer, and is declared.
+      - No name, or the key absent, is a must question. It says that the
+        operation checks no privilege and is open to every caller that its
+        middleware admits.
+      - Two or more names are a must question that names them. dxlib lets
+        through a caller that holds any one of them, and an operation has
+        one permission.
+
+      A name can be in dxlib_module's form: words in capitals and digits
+      joined by underscores, in segments joined by dots. Examples are
+      ORDER.CREATE, GLOBAL.SET_MAINTENANCE_MODE and EVERYTHING. One fixed
+      rule maps such a name to a permission name: the name in lower case,
+      with every underscore a dot. So GLOBAL.SET_MAINTENANCE_MODE is
+      global.set.maintenance.mode, and EVERYTHING is everything. The
+      permission is written at the operation. It is declared with origin
+      inferred, with the rule as its why, and cites the operation.
+
+      Each of these is also a must question:
+
+      - a name of another form;
+      - a name that the rule makes into no permission name (a segment that
+        starts with a digit after an underscore), or into public;
+      - two names of one document that give one permission (REPORT_RUN and
+        REPORT.RUN);
+      - the name public, which dxlib grants like any other privilege;
+      - a value that is not a list.
+
+      The other x-dxlib- keys keep their lines. So does the WebSocket
+      extension, since the meta-model has no socket.
+
+      The roles come from a permission table that a printer in dxlib_module
+      writes from the tables that its check reads (ADR-050). A grant of
+      EVERYTHING is printed as it is and is a must question. It is never
+      expanded. An endpoint that requires EVERYTHING checks the permission
+      everything, which only a role granted EVERYTHING holds. But a role
+      granted EVERYTHING holds every permission, and no list of grants can
+      say that.
+
+      The Go reader (ADR-075) reads from source only what dxlib cannot emit:
+
+      - where each endpoint is registered, the handler's name and the
+        middleware chain;
+      - the parameters that a handler reads with dxlib's getters, and the
+        problems that it answers;
+      - the list endpoints' search, filter and order whitelists;
+      - the tables and fields that the handler touches;
+      - the role and privilege seeds;
+      - the configuration keys read.
     why: |
-      dxlib's emitter is a printer in the sense of ADR-044: it runs the
-      service's own Define hooks, so an endpoint registered in a loop, by
-      a module or under a setting is in it, and only what is registered
-      is. It already exists, its round trip is tested in dxlib, and its
-      dialect is the one specarch's own dxlib generator writes, so reading
-      it back closes the loop with no new format. x-dxlib-privileges is
-      read only beside x-dxlib-endpoint-type, because an x- key means what
-      its own tools define (OpenAPI 3.1, 4.9), and only that key says the
-      document is dxlib's. More than one privilege is a question and not
-      the first one, because dxlib's any-of check and the meta-model's one
-      permission differ, and choosing would write a check the code does
-      not make. No privilege is a must question and never public, as for
-      the route table (ADR-044), because the open endpoint is the one a
-      reader must not miss, and whether a caller must sign in is decided
-      by middlewares, which are code even where the document names them.
-      A fixed rule maps dxlib_module's names, as the owner decided,
-      because the same question on every operation of a service hides the
-      one that matters among dozens; the rule keeps every segment and
-      every word, so the name the code checks reads back from the
-      permission, and the permission is inferred and not stated, since the
-      rule is SpecArch's and not the code's. Two names that give one
-      permission are asked, because dxlib checks them as two privileges,
-      and one permission would hold for a caller the code refuses. A
-      grant of EVERYTHING is asked about and not expanded, because
-      expanding it would write grants that change whenever a permission
-      is added, which no role table holds. A document wholly in dxlib's
-      dialect is read as printed, because its emitter lists what the
-      service registers, so an operation the Go reader finds and the
-      document lacks is one the running service does not serve, which a
-      documents-side reading would ask as not yet built. The rest
-      is read from source because nothing at run time lists it: a handler
-      body is code, and only a parser sees which getters it calls.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 1 is in the passive voice ("are mapped by"); put who acts first; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-076.yaml#/decisions/ADR-076/consequences]
+      dxlib's emitter is a printer in the sense of ADR-044. It runs the
+      service's own Define hooks. So an endpoint registered in a loop, by a
+      module or under a setting is in it, and only what is registered is in
+      it. It already exists, and dxlib tests its round trip. Its dialect is
+      the one that specarch's own dxlib generator writes. So reading it back
+      closes the loop with no new format.
+
+      x-dxlib-privileges is read only beside x-dxlib-endpoint-type. An x-
+      key means what its own tools define (OpenAPI 3.1, 4.9), and only that
+      key says that the document is dxlib's.
+
+      More than one privilege is a question, and the reader does not take
+      the first one. dxlib's any-of check and the meta-model's one
+      permission differ. A choice would write a check that the code does not
+      make.
+
+      No privilege is a must question and never public, as for the route
+      table (ADR-044). The open endpoint is the one that a reader must not
+      miss. Middlewares decide whether a caller must sign in, and they are
+      code, even where the document names them.
+
+      A fixed rule maps dxlib_module's names, as the owner decided. The same
+      question on every operation of a service hides the one that matters
+      among dozens. The rule keeps every segment and every word, so the name
+      that the code checks reads back from the permission. The permission is
+      inferred and not stated, since the rule is SpecArch's and not the
+      code's.
+
+      The reader asks about two names that give one permission. dxlib checks
+      them as two privileges. One permission would hold for a caller that
+      the code refuses.
+
+      The reader asks about a grant of EVERYTHING and does not expand it. An
+      expanded grant would write grants that change whenever a permission is
+      added, and no role table holds that.
+
+      A document wholly in dxlib's dialect is read as printed, because its
+      emitter lists what the service registers. So an operation that the Go
+      reader finds and the document lacks is one that the running service
+      does not serve. A documents-side reading would ask about it as not yet
+      built.
+
+      The rest is read from source, because nothing at run time lists it. A
+      handler body is code, and only a parser sees which getters it calls.
     consequences: |
-      On a service on dxlib_module most operations' privileges are mapped
-      by the rule, each permission inferred and citing the operation that
-      names it; an owner who wants another name answers by renaming the
-      permission, and the code keeps its own. The permission table reader
-      of ADR-050 and the Go reader of dxlib_module's seeds apply the same
-      rule, so a mapped permission meets the role that grants it in the
-      merge, and a grant of EVERYTHING is a must question in both. The
-      Go reader finds a gate on a setting in the middlewares an
+      On a service on dxlib_module, the rule maps most operations'
+      privileges. Each permission is inferred and cites the operation that
+      names it. An owner who wants another name answers by renaming the
+      permission, and the code keeps its own.
+
+      The permission table reader of ADR-050 and the Go reader of
+      dxlib_module's seeds apply the same rule. So a mapped permission meets
+      the role that grants it in the merge, and a grant of EVERYTHING is a
+      must question in both.
+
+      The Go reader finds a gate on a setting in the middlewares that an
       endpoint's own chain names, since dxlib names them at the
-      registration, so a dxlib service needs no key in its
-      implementation file to name its check; a router without such a
-      chain names it there (docs/extraction.md, step 15). The security an operation in this dialect is given, such as
-      the mutualTLS dxlib writes under its mtls mode, prints a line, since
-      it says how a caller proves who it is and not what it may do. A
-      service on DXApp writes each API's document under
-      DXLIB_OPENAPI_DUMP; any other needs one small program that runs its
-      Define hooks and writes the document, as api/OPENAPI.md section 6
-      describes, such as cmd/openapi of the notice board example. A
-      service needs one printer for its permission table, until
-      dxlib_module offers it. The dxlib and dxlib_module changes that
-      would help are listed in docs/reading-code.md, Go on dxlib, for
-      those repositories' own queues.
+      registration. So a dxlib service needs no key in its implementation
+      file to name its check. A router without such a chain names it there
+      (docs/extraction.md, step 15).
+
+      The security that an operation in this dialect is given prints a line.
+      An example is the mutualTLS that dxlib writes under its mtls mode. It
+      says how a caller proves who it is, and not what it may do.
+
+      A service on DXApp writes each API's document under
+      DXLIB_OPENAPI_DUMP. Any other service needs one small program that
+      runs its Define hooks and writes the document, as api/OPENAPI.md
+      section 6 describes. An example is cmd/openapi of the notice board
+      example. A service needs one printer for its permission table, until
+      dxlib_module offers it. docs/reading-code.md, Go on dxlib, lists the
+      dxlib and dxlib_module changes that would help, for those
+      repositories' own queues.
     satisfies: [SA-44]

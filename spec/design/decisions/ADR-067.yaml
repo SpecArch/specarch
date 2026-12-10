@@ -4,66 +4,77 @@ decisions:
     title: The TypeScript generator writes task pages first, each a schema of data a component reads, its checks as rules in that data, and returnTo handed on until sign-in is done
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 is in the passive voice ("were written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-067.yaml#/decisions/ADR-067/context]
     context: |
       Step 2 of docs/ui-nextjs-carbon.md writes the sign-in task forms on
-      Next.js and Carbon (ADR-051). A task page's checks are expressions,
-      but its schema file holds data only and a page that renders on the
-      server hands the browser only what can be serialised. sign-in leads
-      on to the second factor or, when it is done, back to the page that
-      asked for it, and the design says neither which page asked nor how
-      a message reaches the next page. The example's reference screens
-      were written by hand first and committed alone (ADR-040's rule).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 6 has 50 words, more than 25 for a description; sentence 9 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-067.yaml#/decisions/ADR-067/decision]
+      Next.js and Carbon (ADR-051). A task page's checks are expressions.
+      But its schema file holds data only, and a page that renders on the
+      server hands the browser only what can be serialised.
+
+      sign-in leads on to the second factor, or, when it is done, back to
+      the page that asked for it. The design does not say which page asked.
+      It also does not say how a message reaches the next page. A person
+      wrote the example's reference screens by hand first and committed them
+      alone (ADR-040's rule).
     decision: |
-      specarch-gen-ui-typescript writes, per task page, page.schema.ts
-      and page.tsx at the page's route under app/, {param} becoming
-      [param]; once per application the components under screens/ and
-      every text in strings.ts. A check becomes a rule in the data, a
-      nested array of an operator and its operands (field, value, !,
-      size, the comparisons, && and ||), which the components evaluate;
-      any other operator or function is refused at the check, never
-      dropped. Texts are string keys, page by page and the screens' own,
-      and page.tsx hands the component the texts its schema names. A page
-      reads returnTo from its query; an event to another task page hands
-      it on, an event to any other page goes to it in place of its own
-      when the browser, resolving it against the page's origin, reads it
-      as the same origin, and then only to its path, query and fragment;
-      one with a tab, a line break or a backslash is ignored. A message is kept in the session's
-      storage for the page an event leads to, and the Notice the layout
-      shows announces it there. A field of type string with format
-      email or password, or none, is all a task page shows in this
-      version; other fields, fields given in sections or entered twice,
-      actions, enabledBy, a permission other than public, and a success
-      the operation answers with no event are refused, never dropped. The
-      default failed state is the message for any refusal the page names
-      none for. The
-      service is called directly at NEXT_PUBLIC_API_URL until step 6
-      brings the server routes. The schema is laid out as prettier lays
-      out an object literal at a width of 140, so a generated file reads
-      as one written by hand.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-067.yaml#/decisions/ADR-067/consequences]
+      specarch-gen-ui-typescript writes page.schema.ts and page.tsx for each
+      task page, at the page's route under app/, with {param} as [param].
+      Once per application, it writes the components under screens/ and
+      every text in strings.ts.
+
+      A check becomes a rule in the data: a nested array of an operator and
+      its operands (field, value, !, size, the comparisons, && and ||). The
+      components evaluate it. The generator refuses any other operator or
+      function at the check, and never drops it. Texts are string keys, page
+      by page and the screens' own. page.tsx hands the component the texts
+      that its schema names.
+
+      A page reads returnTo from its query. An event to another task page
+      hands it on. An event to any other page goes to returnTo in place of
+      its own page, under two conditions. The browser, which resolves it
+      against the page's origin, must read it as the same origin. Then the
+      event goes only to its path, query and fragment. A returnTo with a
+      tab, a line break or a backslash is ignored.
+
+      A message is kept in the session's storage for the page that an event
+      leads to. The Notice that the layout shows announces it there.
+
+      In this version, a task page shows only a field of type string with
+      format email or password, or with no format. The generator refuses
+      these, and never drops them:
+
+      - other fields, fields given in sections or entered twice;
+      - actions, enabledBy, and a permission other than public;
+      - a success that the operation answers with no event.
+
+      The default failed state is the message for any refusal for which the
+      page names none. The page calls the service directly at
+      NEXT_PUBLIC_API_URL until step 6 brings the server routes. The schema
+      is laid out as prettier lays out an object literal at a width of 140.
+      So a generated file reads as one written by hand.
     consequences: |
-      The example's sign-in and second-factor screens were reproduced
-      apart from the header, and strings.ts differs from the reference
-      only by the password reset's texts, which the reference did not
-      hold; the reset page is generated with them, and the application
-      builds with tsc, its lint and next build. A check the browser cannot
-      evaluate stops generation until it is rewritten or left to the
-      server. The guard that sends a person to sign-in with returnTo comes
-      with the lists in step 3, so until then returnTo is given only by a
-      link.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-067.yaml#/decisions/ADR-067/why]
+      The generator reproduced the example's sign-in and second-factor
+      screens, apart from the header. strings.ts differs from the reference
+      only by the password reset's texts, which the reference did not hold.
+      The generator writes the reset page with them. The application builds with
+      tsc, its lint and next build.
+
+      A check that the browser cannot evaluate stops generation until it is
+      rewritten or left to the server. The guard that sends a person to
+      sign-in with returnTo comes with the lists in step 3. So until then,
+      only a link gives returnTo.
     why: |
-      A rule as data keeps the schema file data, comparable as a value
-      (Q9), and serialisable from the server to the browser, where a
-      function is neither; the few operators a form needs are a small
-      evaluator, and refusing the rest keeps every check either in the
-      browser or reported. returnTo in the query, rather than a cookie,
-      keeps the pages stateless and visible in the address, and resolving
-      it as the browser will, rather than looking at its first characters,
-      stops an open redirect: the URL parser drops tabs and line breaks, so
-      "/<tab>/host" passes a prefix check and leaves the site. The session's storage
-      carries a message across a navigation without a server or a query
-      parameter a person could forge.
+      A rule as data keeps the schema file data. It stays comparable as a
+      value (Q9), and the server can serialise it to the browser. A function
+      is neither. The few operators that a form needs make a small
+      evaluator. Because the rest is refused, every check is either in the
+      browser or reported.
+
+      returnTo is in the query, and not in a cookie. So the pages stay
+      stateless, and returnTo is visible in the address. The page resolves
+      it as the browser will, and does not look at its first characters.
+      This stops an open redirect. The URL parser drops tabs and line
+      breaks, so "/<tab>/host" passes a prefix check and leaves the site.
+
+      The session's storage carries a message across a navigation. It needs
+      no server and no query parameter that a person could forge.
     satisfies: [SA-52]

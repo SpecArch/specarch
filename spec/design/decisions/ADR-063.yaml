@@ -4,90 +4,107 @@ decisions:
     title: An entity's field may hold a schema, kept in columns of the entity's row named after the field and the part, or as one JSON value with storage json, and a list of schemas only as JSON
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-063.yaml#/decisions/ADR-063/context]
     context: |
-      A value object is a schema (ADR-060). A member's address, a loan's fee as an amount and a
-      currency, and a list of a member's phone numbers are values with no
-      identity that a record holds. Written as loose fields of the entity
-      their parts lose that they belong together, and written as an entity
-      each needs a made-up key, which ADR-060 removes. A field that holds
-      one needs a rule for how it is stored. The ways to store one are known: flattened into
-      columns of the owner's table, one JSON column, or a table of its own
-      keyed by the owner.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 57 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 70 words, more than 25 for a description; sentence 6 has 48 words, more than 25 for a description; sentence 6 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-063.yaml#/decisions/ADR-063/decision]
+      A value object is a schema (ADR-060). Take a member's address, a
+      loan's fee as an amount and a currency, or a list of a member's phone
+      numbers. Each is a value with no identity that a record holds. Written
+      as loose fields of the entity, their parts lose the fact that they
+      belong together. Written as an entity, each needs a made-up key, which
+      ADR-060 removes. A field that holds one needs a rule for how it is
+      stored. The ways to store one are known. They are columns of the
+      owner's table, one JSON column, or a table of its own keyed by the
+      owner.
     decision: |
-      An entity's field may refer to a schema, '#/schemas/Address', or
-      hold a list of them, an array whose items refer to one. Its storage
-      keyword says how the value is kept in the entity's row: columns, the
-      default for one value, gives each part a column named after the path
-      to it (address_street, address_location_latitude); json gives the
-      whole value one column of the dialect's JSON type, the type-rendering
-      idiom's object row, and is the only storage for a list. In columns a
-      required part's column is NOT NULL only where every value above it
-      is required, and an optional value gets a check that it is either
-      wholly absent, every column null, or has every required part. A
-      schema kept in columns may not hold a list of schemas, itself
-      through any depth, or a reference to an entity, and an optional one
-      must have a required part that is never null, directly or through a
-      required schema part; each is refused as value_object at
-      the entity's field, and so is storage anywhere but on an entity's
-      own field holding a schema, and columns on a list. Inside a value
-      kept in columns, a schema part is flattened in its turn; there is no
-      depth limit other than a cycle. A key or a unique constraint over a
-      field kept in columns is refused by specarch generate sql, and so is
-      a part whose column another field of the entity or another value's
-      part has, and a view's field whose path ends in a value kept in
-      columns. In the interface
-      the field is a reference to the schema's component whatever its
-      storage, since storage is not interface.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; sentence 3 has 87 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 65 words, more than 25 for a description; sentence 7 has 34 words, more than 25 for a description; sentence 8 has 32 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 10 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-063.yaml#/decisions/ADR-063/why]
+      An entity's field may refer to a schema, '#/schemas/Address'. It may
+      also hold a list of them, an array whose items refer to one. Its
+      storage keyword says how the entity's row keeps the value:
+
+      - columns, the default for one value, gives each part a column named
+        after the path to it (address_street, address_location_latitude);
+      - json gives the whole value one column of the dialect's JSON type,
+        the type-rendering idiom's object row. It is the only storage for a
+        list.
+
+      In columns, a required part's column is NOT NULL only where every
+      value above it is required. An optional value gets a check that it is
+      either wholly absent, with every column null, or has every required
+      part.
+
+      Each of these is refused as value_object at the entity's field:
+
+      - a schema kept in columns that holds a list of schemas, itself
+        through any depth, or a reference to an entity;
+      - an optional schema kept in columns with no required part that is
+        never null, directly or through a required schema part;
+      - storage anywhere but on an entity's own field that holds a schema;
+      - columns on a list.
+
+      Inside a value kept in columns, a schema part is flattened in its
+      turn. There is no depth limit other than a cycle.
+
+      specarch generate sql refuses a key or a unique constraint over a
+      field kept in columns. It also refuses a part whose column another
+      field of the entity or another value's part has. It also refuses a
+      view's field whose path ends in a value kept in columns.
+
+      In the interface, the field is a reference to the schema's component
+      whatever its storage, since storage is not interface.
     why: |
       This is how the two ORMs that model a value object say it. Jakarta
-      Persistence's @Embeddable class is stored in the columns of the
-      owning entity's table (Jakarta Persistence 3.1, section 2.5),
-      and a collection of them in a collection table keyed by the owner
-      (@ElementCollection and @CollectionTable). EF Core's complex types, which it
-      recommends over owned types for a value object because they have no
-      hidden key, are stored in the container's table with columns named
-      Navigation_Property, prefixed by the full path when nested, or with
-      ToJson in one JSON column; an optional one must have a required
-      property, because EF needs a column that is never null to tell a
-      null value from one whose parts are all null; and a collection of
-      them is JSON only, never a table of its own. The reason both default
-      to the owner's row is that a value object has no life apart from
-      its owner: it is read and written with the row, needs no join, and
-      in columns each part keeps its own type, width, NOT NULL and check,
-      which the engine enforces and can index. JSON is for a shape that
-      holds a list or is read whole, at the cost of the engine checking
-      only that the text is JSON; the generated service checks the parts
-      against the schema, as it does a request body. A list in a table of
-      its own needs a key for each row, the owner's key and a position,
-      which is an identity, and a value with an identity is what an entity
-      says; so a list that must be queried or constrained row by row is an
-      entity related to its owner, and a list of values is JSON, as EF Core
-      decided. The default is columns, chosen per field with one keyword,
-      rather than only one way, because both ways are in use and the
-      choice is the design's: it decides what the engine can check. The
-      absence rule is EF Core's for the same reason, and the check makes
-      the engine hold it, since a row with an address's city and no street
-      would otherwise be stored. A cycle has no fixed set of columns, and a
-      reference to an entity inside a value is a relation, which a value
-      cannot hold in columns (EF Core's complex types have no
-      navigations); both stay possible as JSON or as a relation of the
-      entity. A column name is the path in snake case, after EF Core's
-      convention and the same function that names every other column, so
-      a reader of the table sees which value a column belongs to.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-063.yaml#/decisions/ADR-063/consequences]
+      Persistence keeps an @Embeddable class in the columns of the owning
+      entity's table (Jakarta Persistence 3.1, section 2.5). It keeps a
+      collection of them in a collection table keyed by the owner
+      (@ElementCollection and @CollectionTable).
+
+      EF Core recommends its complex types over owned types for a value
+      object, because they have no hidden key. EF Core keeps them in the
+      container's table, with columns named Navigation_Property, prefixed by
+      the full path when nested. With ToJson, it keeps them in one JSON
+      column. An optional one must have a required property. EF needs a
+      column that is never null to tell a null value from one whose parts
+      are all null. A collection of them is JSON only, never a table of its
+      own.
+
+      Both default to the owner's row, because a value object has no life
+      apart from its owner. It is read and written with the row, and it
+      needs no join. In columns, each part keeps its own type, width, NOT
+      NULL and check, which the engine enforces and can index. JSON is for a
+      shape that holds a list or is read whole. Its cost is that the engine
+      checks only that the text is JSON. The generated service checks the
+      parts against the schema, as it does a request body.
+
+      A list in a table of its own needs a key for each row: the owner's key
+      and a position. That is an identity, and a value with an identity is
+      what an entity says. So a list that must be queried or constrained row
+      by row is an entity related to its owner. A list of values is JSON, as
+      EF Core decided.
+
+      The default is columns, chosen per field with one keyword, and not
+      only one way. Both ways are in use, and the choice is the design's,
+      because it decides what the engine can check. The absence rule is EF
+      Core's for the same reason. The check makes the engine hold it, since
+      otherwise a row with an address's city and no street would be stored.
+
+      A cycle has no fixed set of columns. A reference to an entity inside a
+      value is a relation, which a value cannot hold in columns (EF Core's
+      complex types have no navigations). Both stay possible as JSON or as a
+      relation of the entity.
+
+      A column name is the path in snake case, after EF Core's convention.
+      The same function names every other column. So a reader of the table
+      sees which value a column belongs to.
     consequences: |
-      A schema part added later is a column added by the next migration,
-      since specarch generate sql writes the parts out before it renders
-      or compares a table. For the same reason a part removed from a
-      schema, or a field moved from columns to json, is a dropped column,
-      which the differ writes only as a destructive contract step; moving
-      the data over is a migration written by hand. The database reader cannot tell a value object
-      from columns that share a prefix or from a JSON column; reading them
-      back is merge's, with the tree that names the schema. A required
-      part a value can lack is a derived case, and go-dxlib reads, checks
-      and stores a value as its storage says (ADR-078); a form draws a
-      value as a nested section and a list as a repeating group (ADR-079).
+      A schema part added later is a column that the next migration adds.
+      The reason is that specarch generate sql writes the parts out before
+      it renders or compares a table. For the same reason, a part removed
+      from a schema, or a field moved from columns to json, is a dropped
+      column. The differ writes it only as a destructive contract step. A
+      person writes by hand the migration that moves the data over.
+
+      The database reader cannot tell a value object from columns that share
+      a prefix or from a JSON column. Merge reads them back, with the tree
+      that names the schema. A required part that a value can lack is a
+      derived case. go-dxlib reads, checks and stores a value as its storage
+      says (ADR-078). A form draws a value as a nested section and a list as
+      a repeating group (ADR-079).
     satisfies: [SA-1, SA-48, SA-50]

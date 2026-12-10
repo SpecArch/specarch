@@ -4,41 +4,44 @@ decisions:
     title: A specification that names no output folder for a document has no such document, and is passed over with a warning
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-073.yaml#/decisions/ADR-073/context]
     context: |
-      document takes several folders, and the checks run each document
-      target over SpecArch's own specification and every example at once.
-      An example need not configure every document: one written from
-      sources configures only the documents an owner reads while
-      questions are open. document stopped with exit 2 at the first
-      specification whose implementation files named no output folder for
-      the target, so one such example ended the run for every other
-      specification, and the loop that runs the targets in turn stopped
-      there with them.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-073.yaml#/decisions/ADR-073/decision]
+      document takes several folders. The checks run each document target
+      over SpecArch's own specification and every example at once. An
+      example need not configure every document. One written from sources
+      configures only the documents that an owner reads while questions are
+      open.
+
+      document stopped with exit 2 at the first specification whose
+      implementation files named no output folder for the target. So one
+      such example ended the run for every other specification. The loop
+      that runs the targets in turn stopped there with them.
     decision: |
-      Without `--out`, a specification whose implementation files name no
-      output folder for the target is passed over: document prints a
-      warning of rule output_folder, in validate's line, at the targets of
-      the first implementation file that has them (or at that file, or at
-      the root file when it has none) saying it has no such document, and
-      writes or checks the others. When every specification given is
-      passed over, nothing was made and document exits 2 as before. Two
-      implementation files of one specification that name different
-      output folders still stop it with exit 2.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-073.yaml#/decisions/ADR-073/why]
+      Without `--out`, document passes over a specification whose
+      implementation files name no output folder for the target. It prints a
+      warning of rule output_folder, in validate's line, that says that the
+      specification has no such document. The warning is at the targets of
+      the first implementation file that has them. When no file has them, it
+      is at that file, or at the root file when there is no implementation
+      file. document writes or checks the others.
+
+      When document passes over every specification given, nothing was made,
+      and document exits 2 as before. Two implementation files of one
+      specification that name different output folders still stop it with
+      exit 2.
     why: |
-      The targets an implementation file names are how a specification
-      says which documents it has, so one that names none for a target has
-      chosen not to have it; that is not an error in it, and it is no
-      reason to stop the documents of the others. SpecArch reads what it
-      is given and puts each problem at the entry rather than refusing
-      the run (docs/principles.md), so the missing folder is a warning at
-      the targets where a folder would be named. A run in which every
-      specification is passed over has made nothing at all, and exit 0
-      there would read as a check that passed; it stays an error. Two
-      folders that disagree leave the output's place ambiguous, which is
-      an error, not a choice.
+      The targets that an implementation file names are how a specification
+      says which documents it has. So one that names none for a target has
+      chosen not to have it. That is not an error in it, and it is no reason
+      to stop the documents of the others.
+
+      SpecArch reads what it is given and puts each problem at the entry. It
+      does not refuse the run (docs/principles.md). So the missing folder is
+      a warning at the targets where a folder would be named.
+
+      A run in which document passes over every specification has made
+      nothing at all. Exit 0 there would read as a check that passed, so it
+      stays an error. Two folders that disagree leave the output's place
+      ambiguous. That is an error, not a choice.
     consequences: |
       `document <target> --check spec examples` runs through for every
       target, warns for the lending desk at testplan, deployment and

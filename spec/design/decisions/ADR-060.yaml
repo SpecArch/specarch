@@ -4,63 +4,67 @@ decisions:
     title: Data passed around but not stored is a schema under schemas, after OpenAPI's components.schemas, with no key and no table, and an entity may not relate to one
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-060.yaml#/decisions/ADR-060/context]
     context: |
-      Step 7 of docs/meta-model-0.2.md. A diagnostic, a request summary or
-      a token's claims as a body is passed around and never stored, and
-      has no identity. Meta-model 0.1 can name an object only as an
-      entity, which needs a primary key and becomes a table, so such data
-      was written as an entity with a made-up key. The SQL generator gave
-      it a table nobody uses, and a reader could not tell it from a
-      stored record. Inline objects carry it once, but not when two
-      operations or a message share it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-060.yaml#/decisions/ADR-060/decision]
+      Step 7 of docs/meta-model-0.2.md. A diagnostic, a request summary or a
+      token's claims as a body is passed around and never stored, and has no
+      identity. Meta-model 0.1 can name an object only as an entity. An
+      entity needs a primary key and becomes a table. So such data was
+      written as an entity with a made-up key. The SQL generator gave it a
+      table that nobody uses, and a reader could not tell it from a stored
+      record. Inline objects carry it once, but not when two operations or a
+      message share it.
     decision: |
-      schemas holds named object schemas keyed by PascalCase name, each
-      with type object, properties and required, and the rationale keys
-      every element has; it has no primaryKey, relations, constraints,
+      schemas holds named object schemas keyed by PascalCase name. Each has
+      type object, properties and required, and the rationale keys that
+      every element has. It has no primaryKey, relations, constraints,
       states, validity, audit or deletion. A request body, a response, a
-      message's payload and another schema's property may refer to one
-      as '#/schemas/Name'. A relation whose target is a schema is
-      refused (value_object), and so is a schema named like an entity or a
-      view, since all three become schemas of one interface. An entity's
-      field may hold a schema, stored as ADR-063 says. A derived case reads a request body's
-      required properties through a schema as it does through an entity.
-      specarch generate sql writes nothing for a schema; specarch generate
+      message's payload and another schema's property may refer to one as
+      '#/schemas/Name'.
+
+      A relation whose target is a schema is refused (value_object). A
+      schema named like an entity or a view is also refused, since all three
+      become schemas of one interface. An entity's field may hold a schema,
+      stored as ADR-063 says. A derived case reads a request body's required
+      properties through a schema as it does through an entity.
+
+      specarch generate sql writes nothing for a schema. specarch generate
       openapi writes it under components.schemas. specarch extract openapi
       writes a component schema of type object as an entity only when the
-      document treats it as a resource: an operation's 201 response
-      answers it, or a path with a parameter answers it as it is. Every
-      other one is a schema, with no question about its key, and inside
-      an entity a reference to one is written in place.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-060.yaml#/decisions/ADR-060/why]
+      document treats it as a resource. That is when an operation's 201
+      response answers it, or when a path with a parameter answers it as it
+      is. Every other one is a schema, with no question about its key.
+      Inside an entity, the reader writes a reference to one in place.
     why: |
-      The name schemas, and the shape of an object schema, are OpenAPI's:
-      components.schemas is where an OpenAPI document keeps the named
-      shapes its operations share, and JSON Schema's properties and
-      required are the field subset every entity already uses, so a
-      schema reads as the component it becomes and a generator writes it
-      unchanged. OpenAPI puts stored and unstored shapes in one namespace,
-      and so does the generated document, which is why a schema may not
-      share an entity's or a view's name. OpenAPI does not say what is
-      stored; that is the design's, and keeping a schema apart from an
-      entity is what lets generate sql leave it out and a reader see that
-      it has no identity. An entity may not relate to a schema because a
-      relation is a foreign key to a record, and a schema has no record
-      to point at; a field may hold one, since the value is then a part of
-      the entity's record and stored with it. Keeping the rule narrow costs
-      nothing: a schema may still refer to an entity, as a response
-      carrying a record does. OpenAPI never says which fields identify a
-      record, so the reader takes what the document does say: 201
-      Created means the request created a resource (RFC 9110, 15.3.2),
-      and a path parameter that selects what a response answers names
-      one record of it; a component the document creates or addresses
-      that way has an identity, and its key is asked for. A component
-      the document only passes, such as a refusal's body, has none to
-      ask for, so asking for a key would invite the made-up key this
-      decision removes. The owner chose this rule over writing every
-      component as a schema and letting merge turn it into an entity,
-      which would move every extracted tree and merge's join.
+      The name schemas, and the shape of an object schema, are OpenAPI's.
+      components.schemas is where an OpenAPI document keeps the named shapes
+      that its operations share. JSON Schema's properties and required are
+      the field subset that every entity already uses. So a schema reads as
+      the component it becomes, and a generator writes it unchanged.
+
+      OpenAPI puts stored and unstored shapes in one namespace, and so does
+      the generated document. That is why a schema may not share an entity's
+      or a view's name. OpenAPI does not say what is stored. That is the
+      design's job. Because a schema stays apart from an entity, generate
+      sql can leave it out, and a reader can see that it has no identity.
+
+      An entity may not relate to a schema. A relation is a foreign key to a
+      record, and a schema has no record to point at. A field may hold one,
+      since the value is then a part of the entity's record and stored with
+      it. The narrow rule costs nothing. A schema may still refer to an
+      entity, as a response that carries a record does.
+
+      OpenAPI never says which fields identify a record. So the reader takes
+      what the document does say. 201 Created means that the request created
+      a resource (RFC 9110, 15.3.2). A path parameter that selects what a
+      response answers names one record of it. A component that the document
+      creates or addresses that way has an identity, and the reader asks for
+      its key. A component that the document only passes, such as a
+      refusal's body, has no key to ask for. A question about its key would
+      invite the made-up key that this decision removes.
+
+      The owner chose this rule over another one: write every component as a
+      schema and let merge turn it into an entity. That rule would move
+      every extracted tree and merge's join.
     consequences: |
       Data with a made-up key can be rewritten as a schema without a
       version change, since schemas is an addition to the 0.1 design

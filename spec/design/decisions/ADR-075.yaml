@@ -4,164 +4,229 @@ decisions:
     title: Source code is read by a parser of its own language for what no running system prints, every guess is a question at its file and line, and a parsed tree merges with a printed one as a second citation
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-075.yaml#/decisions/ADR-075/context]
     context: |
-      The readers of extract read what the running system produces or
-      holds: a catalogue dump, a route table and a permission table its
-      own printers write, an OpenAPI document, a file-system router's
-      folders, Markdown and BPMN. ADR-044 and ADR-050 chose a printer the
-      project keeps over a reader of Go, because only the running router
-      shows a route registered in a loop, behind a setting or by a
-      library, and only the running check knows where its grants are
-      read. The owner asks for readers of source code itself, per
-      language: Go, Swift, JavaScript and TypeScript, and Dart with
-      Flutter, and the frameworks on them (Next.js, Nuxt and Vue). Much
-      of what a system is lives only in its source: where an operation
-      is declared, the parameters a handler reads and the problems it
-      answers, the screens of a phone or desktop application and how one
-      leads to the next, the calls a client makes, the settings the code
-      reads. No printer can say these, since none of them is a table the
+      The readers of extract read what the running system produces or holds:
+
+      - a catalogue dump, and a route table and a permission table that
+        its own printers write;
+      - an OpenAPI document;
+      - a file-system router's folders;
+      - Markdown and BPMN.
+
+      ADR-044 and ADR-050 chose a printer that the project keeps over a
+      reader of Go. Only the running router shows a route registered in a
+      loop, behind a setting or by a library. Only the running check knows
+      where its grants are read.
+
+      The owner asks for readers of source code itself, per language. The
+      languages are Go, Swift, JavaScript and TypeScript, and Dart with
+      Flutter, and the frameworks on them (Next.js, Nuxt and Vue). Much of
+      what a system is lives only in its source:
+
+      - where an operation is declared;
+      - the parameters that a handler reads and the problems that it
+        answers;
+      - the screens of a phone or desktop application, and how one leads
+        to the next;
+      - the calls that a client makes;
+      - the settings that the code reads.
+
+      No printer can say these, since none of them is a table that the
       running system holds. A parser reads syntax, and syntax is not
-      behaviour: a path built from a variable, a route registered in a
-      loop, a check behind a helper and a type from a package not read
-      are each a guess. docs/reading-code.md sets out, per language and
-      surface, what is read from source and what stays with a printer.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 68 words, more than 25 for a description; sentence 4 is in the passive voice ("is read by"); put who acts first; sentence 5 has 57 words, more than 25 for a description; sentence 6 has 45 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 106 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; sentence 12 has 62 words, more than 25 for a description; sentence 13 has 32 words, more than 25 for a description; sentence 14 has 63 words, more than 25 for a description; sentence 17 has 37 words, more than 25 for a description; sentence 18 has 63 words, more than 25 for a description; sentence 18 is in the passive voice ("is asked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-075.yaml#/decisions/ADR-075/decision]
+      behaviour. Each of these is a guess:
+
+      - a path built from a variable;
+      - a route registered in a loop;
+      - a check behind a helper;
+      - a type from a package not read.
+
+      docs/reading-code.md sets out, per language and surface, what is read
+      from source and what stays with a printer.
     decision: |
-      A surface the running system can print stays with its printer: the
-      routes it registers, the grants its check reads, the tables after
-      every migration. A parsed reader adds to it, and is the source
-      only where nothing can print the surface: declarations' places,
-      handler bodies, screens and navigation, client calls, settings
-      read, models declared in code. Where a project has no printer yet,
-      a parsed reader's routes and grants are written, and each carries a
-      must question asking whether the running system registers or
-      grants it, which a printed tree answers in the merge.
+      A surface that the running system can print stays with its printer.
+      Such surfaces are the routes that it registers, the grants that its
+      check reads, and the tables after every migration. A parsed reader
+      adds to it. A parsed reader is the source only where nothing can print
+      the surface:
 
-      Each language is read by its own parser, never by a grammar of
-      SpecArch's: Go by go/parser from the standard library, inside
-      specarch; Swift by SwiftSyntax, TypeScript and JavaScript by the
-      TypeScript compiler, Vue single-file components by
-      @vue/compiler-sfc, and Dart by the analyzer package, each in a
-      small program in that language kept in this repository under
-      readers/, pinned with its lockfile, its licence and SBOM scan
-      recorded. Such a program writes a code-facts dump, a JSON object in
-      a format SpecArch defines: the version of the format, the language,
-      the parser's name and version, the folder read, the commit that last
-      changed it, and every fact as its kind, its file, line and column,
-      and its literal values, sorted by file, line and column. Like a
-      route table it is run in a committed folder by a script that
-      refuses changes not committed, it is committed beside the code, it
-      is stale once that folder changes, and a dump from another parser
-      version than the release pins is refused. The specarch extract
-      verb, in Go, turns facts into elements, so the rules below are kept
-      in one place.
+      - the places of declarations;
+      - handler bodies;
+      - screens and navigation;
+      - client calls;
+      - the settings read;
+      - models declared in code.
 
-      A reader reads only the tracked files of the folder at the commit,
-      never a module cache, node_modules or a package cache, so a type, a
-      constant or a function declared outside them is not known, and what
-      it would give is a question. A fact is written only where the
-      syntax says it as a literal, or through a call the reader's table of
-      idioms for that library knows; anything else the reader meets on a
-      surface it reads (a path, a method, a permission or a destination
-      computed, a registration in a loop or behind a condition, a call
-      through a helper the table does not know, a spread, a dynamic
-      import) is written as a question at that file and line: must when it
-      concerns a route, a permission, a role, a gate on a setting, an
-      entity's key or a personal or credential field, should otherwise.
-      Every element of a parsed tree is origin stated and cites its
+      Where a project has no printer yet, the parsed reader's routes and
+      grants are written. Each carries a must question that asks whether the
+      running system registers or grants it. A printed tree answers it in
+      the merge.
+
+      Each language has its own parser, never a grammar of SpecArch's:
+
+      - Go by go/parser from the standard library, inside specarch;
+      - Swift by SwiftSyntax;
+      - TypeScript and JavaScript by the TypeScript compiler;
+      - Vue single-file components by @vue/compiler-sfc;
+      - Dart by the analyzer package.
+
+      All but Go run in a small program in that language. The program is
+      kept in this repository under readers/, pinned with its lockfile, with
+      its licence and SBOM scan recorded.
+
+      Such a program writes a code-facts dump. That is a JSON object in a
+      format that SpecArch defines. It holds the version of the format, the
+      language, the parser's name and version, the folder read, and the
+      commit that last changed it. It also holds every fact as its kind, its
+      file, line and column, and its literal values, sorted by file, line
+      and column.
+
+      Like a route table, a script runs it in a committed folder and refuses
+      changes not committed. The dump is committed beside the code, and it
+      is stale once that folder changes. A dump from a parser version other
+      than the one that the release pins is refused. The specarch extract
+      verb, in Go, turns facts into elements. So the rules below are kept in
+      one place.
+
+      A reader reads only the tracked files of the folder at the commit. It
+      never reads a module cache, node_modules or a package cache. So it
+      does not know a type, a constant or a function declared outside them,
+      and what that would give is a question.
+
+      A fact is written only where the syntax says it as a literal. It is
+      also written through a call that the reader's table of idioms for that
+      library knows. The reader can meet anything else on a surface that it
+      reads:
+
+      - a path, a method, a permission or a destination that is computed;
+      - a registration in a loop or behind a condition;
+      - a call through a helper that the table does not know;
+      - a spread, or a dynamic import.
+
+      The reader writes each of these as a question at that file and line.
+      It is a must question when it concerns a route, a permission, a role
+      or a gate on a setting. It is also a must question for an entity's
+      key, or a personal or credential field. Otherwise it is a should
+      question.
+
+      Every element of a parsed tree is origin stated. It cites its
       declaration as the clause path:line under the code source, whose
-      outline lists the files read, so the problems file places each
-      note on that line. A file of a library the reader knows that
-      produces nothing on a surface prints a line, so it shows in the
-      coverage.
+      outline lists the files read. So the problems file places each note on
+      that line. A file of a known library that produces nothing on a
+      surface prints a line, so it shows in the coverage.
 
-      A code source written by a reader says how it was read:
-      reading: printed for a dump the running system made, such as a route
-      table, a permission table, a catalogue dump or an OpenAPI document
-      dxlib emitted, reading: parsed for a parsed reader, a key of a code
-      source in the 0.1 design schema that no other kind of source takes. specarch merge joins an element both give into one element
-      with both citations, and leaves a key they give different values out
-      with a must question citing both, as it does now. Between a printed
-      and a parsed tree of one surface it also writes: an element only the
-      parsed tree has, a must question (declared at path:line, not in the
-      running system: code that is never reached, or reached only under a
-      setting); an element only the printed tree has, a could question
-      citing the dump (registered by code the reader does not follow). A
-      question of the parsed tree that asks whether the running system
-      has an element is left out once the printed tree gives it. A parsed
-      reader asks that question as a must question blocking the element
-      alone, the one shape merge reads as it. These rows compare
-      operations, entities and roles; a role both trees give grants what
-      the printed tree grants, since that is what the check reads, and a
-      grant only one side makes is asked the same way. A gate on a
-      setting is asked by every reader in the same words, so merge joins
-      a printed and a parsed tree's gate on one check into one question
-      with both citations, asks a gate only the source has as a must
-      question saying the printer does not declare it, and adds a could
-      question to a gate only the printer declares. The other surfaces
-      join these rows with their readers' steps. A source two trees read, one
-      printed and one parsed, is merged with no reading, since it was
-      read both ways.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 57 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 10 has 44 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; sentence 12 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-075.yaml#/decisions/ADR-075/why]
+      A code source that a reader writes says how it was read:
+
+      - reading: printed for a dump that the running system made. Examples
+        are a route table, a permission table, a catalogue dump or an
+        OpenAPI document that dxlib emitted;
+      - reading: parsed for a parsed reader.
+
+      reading is a key of a code source in the 0.1 design schema that no
+      other kind of source takes.
+
+      specarch merge joins an element that both give into one element with
+      both citations. It leaves out a key that they give different values,
+      with a must question that cites both, as it does now. Between a
+      printed and a parsed tree of one surface, it also writes these:
+
+      - for an element that only the parsed tree has, a must question:
+        declared at path:line, not in the running system. That is code that
+        is never reached, or reached only under a setting;
+      - for an element that only the printed tree has, a could question
+        that cites the dump: registered by code that the reader does not
+        follow.
+
+      A question of the parsed tree that asks whether the running system has
+      an element is left out once the printed tree gives it. A parsed reader
+      asks that question as a must question that blocks the element alone.
+      Merge reads that one shape as such a question.
+
+      These rows compare operations, entities and roles. A role that both
+      trees give grants what the printed tree grants, since that is what the
+      check reads. Merge asks the same way about a grant that only one side
+      makes.
+
+      Every reader asks about a gate on a setting in the same words. So
+      merge joins a printed and a parsed tree's gate on one check into one
+      question with both citations. It asks about a gate that only the
+      source has as a must question that says that the printer does not
+      declare it. It adds a could question to a gate that only the printer
+      declares.
+
+      The other surfaces join these rows with their readers' steps. Merge
+      writes a source that two trees read, one printed and one parsed, with
+      no reading, since it was read both ways.
     why: |
-      A printer stays first because ADR-044 and ADR-050 still hold: a
+      A printer stays first, because ADR-044 and ADR-050 still hold. A
       parser sees one way of writing a registration and misses a loop, a
-      library and a setting, and the owner chose the printer for exactly
-      that. The parsed reader is added, not substituted, and the merge
-      turns every place they differ into a question rather than letting
-      one quietly win, which is the compiler principle of
-      docs/principles.md applied to two readings of one system.
+      library and a setting. The owner chose the printer for exactly that.
+      The parsed reader is added, not substituted. The merge turns every
+      place where they differ into a question, and does not let one quietly
+      win. This is the compiler principle of docs/principles.md, applied to
+      two readings of one system.
 
-      The language's own parser, because it is the one its compiler and
-      tools use, so it accepts what the language accepts and nothing
-      else; a grammar of SpecArch's, or a generic one such as tree-sitter,
-      lags the language and differs from it at the edges, and a
-      difference there is a fact read wrong without a word. tree-sitter
-      was weighed and left: its grammars are separate projects that
-      follow each language at their own pace, its Go bindings need cgo,
-      which ends specarch's single static binary and its cross builds,
-      and it gives no types, which the TypeScript compiler does for a
-      project's own declarations. None of SwiftSyntax, the TypeScript
-      compiler or the Dart analyzer can be embedded in a Go program, so
-      each runs in its own toolchain, which a project in that language
-      has already. A committed dump rather than running that toolchain
-      inside extract, because every printed source of extract is a
-      committed dump with a commit and a staleness check already built and
-      tested, CI then needs no Node, Swift or Dart, and a changed fact
-      shows in review as a diff. The parser's version in the dump and a
-      pinned version, because the same file can parse differently under
-      two versions, and byte-identical output (SA-44) holds only for one.
-      Refusing such a dump whole, as a stale dump is refused, is not a
-      definition left unread: the dump is not the definition but a
-      reading of it, made again in one command, and facts from an
-      unknown parser would be values no one can trace.
+      The language's own parser is used, because its compiler and tools use
+      it. So it accepts what the language accepts and nothing else. A
+      grammar of SpecArch's, or a generic one such as tree-sitter, lags the
+      language and differs from it at the edges. A difference there is a
+      fact read wrong without a word.
 
-      Tracked files only, because the existing rule says only what a
-      commit names is read, and a module cache or node_modules is not in
-      any commit: its content depends on the machine. A literal or a
-      known idiom only, because anything else is a guess, and a guess
-      written as a value is the confident, wrong model docs/extraction.md
-      warns about; a question at the file and line costs the owner one
-      answer and is never wrong. path:line as the clause, because a
-      citation's clause falls under the longest outline clause it starts
-      with followed by a colon, so the file stays the outline entry and
-      gaps still counts per file, and a citation without the commit and
-      the line goes stale while still looking precise (SA-44). The key reading on the source, because merge has to know
-      which tree saw the running system: a route only the parsed tree has
-      is either dead or switched by a setting, and a route only the
-      printed tree has is one the parser missed, and the two call for
-      different questions.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-075.yaml#/decisions/ADR-075/consequences]
+      tree-sitter was weighed and left, for three reasons:
+
+      - its grammars are separate projects that follow each language at
+        their own pace;
+      - its Go bindings need cgo, which ends specarch's single static
+        binary and its cross builds;
+      - it gives no types, which the TypeScript compiler does for a
+        project's own declarations.
+
+      None of SwiftSyntax, the TypeScript compiler or the Dart analyzer can
+      be embedded in a Go program. So each runs in its own toolchain, which
+      a project in that language has already.
+
+      A committed dump is used, and extract does not run that toolchain
+      itself. Every printed source of extract is already a committed dump,
+      with a commit and a staleness check built and tested. CI then needs no
+      Node, Swift or Dart, and a changed fact shows in review as a diff.
+
+      The dump holds the parser's version, and the release pins a version.
+      The same file can parse differently under two versions, and
+      byte-identical output (SA-44) holds only for one. extract refuses such
+      a dump whole, as it refuses a stale dump. That is not a definition
+      left unread. The dump is not the definition but a reading of it, made
+      again in one command. Facts from an unknown parser would be values
+      that nobody can trace.
+
+      Tracked files only, because the existing rule says that only what a
+      commit names is read. A module cache or node_modules is not in any
+      commit, and its content depends on the machine.
+
+      A literal or a known idiom only, because anything else is a guess. A
+      guess written as a value is the confident, wrong model that
+      docs/extraction.md warns about. A question at the file and line costs
+      the owner one answer and is never wrong.
+
+      path:line is the clause, because a citation's clause falls under the
+      longest outline clause that it starts with, followed by a colon. So
+      the file stays the outline entry, and gaps still counts per file. A
+      citation without the commit and the line goes stale while it still
+      looks precise (SA-44).
+
+      The key reading is on the source, because merge has to know which tree
+      saw the running system. A route that only the parsed tree has is
+      either dead or switched by a setting. A route that only the printed
+      tree has is one that the parser missed. The two call for different
+      questions.
     consequences: |
       Every language after Go adds a program under readers/ in its own
-      language, with its own lockfile and scan, and a script under tools/
-      to run it; the project runs it after each change, as it runs its
-      route printer. The code-facts format grows one kind of fact at a
-      time with the steps of docs/extraction.md, each kind with its
-      conformance cases. A project that keeps nothing but source can be
-      extracted at all, at the cost of a must question on each route and
-      grant until a printer answers it. The design schema holds reading on
-      a code source, checked in both validator builds by the schema they
-      share.
+      language, with its own lockfile and scan. It also adds a script under
+      tools/ to run it. The project runs it after each change, as it runs
+      its route printer.
+
+      The code-facts format grows one kind of fact at a time with the steps
+      of docs/extraction.md, each kind with its conformance cases. A project
+      that keeps nothing but source can be extracted at all. The cost is a
+      must question on each route and grant until a printer answers it. The
+      design schema holds reading on a code source. Both validator builds
+      check it through the schema that they share.
     satisfies: [SA-44, SA-45]

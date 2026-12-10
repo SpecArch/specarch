@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 385 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 361 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -16842,92 +16842,104 @@ both documents, kept current by CI.
 
 Status: accepted, 2026-10-20.
 
-Context: ADR-145 lets an operation travel in a handshake's envelope and fixes
-the bytes per stack; the one stack that makes them is dxlib, whose
-services serve every operation as a POST at /<operationId> with its
-parameters in one JSON body (the dxlib dialect, ADR-031). The
-TypeScript screens called the standard dialect only, the operation's
-method and path, and refused a page that called an encrypted
-operation, so a web front end of a dxlib service could not be
-generated at all: its encrypted operations needed the envelope, and
-its plain ones answered at another URL. The plug-in could not even
-tell the dialect, since specarch handed it only the implementation
-files that name the ui target, and the dialect is the service's
-file's.
+Context: ADR-145 lets an operation travel in a handshake's envelope, and fixes
+the bytes per stack. The one stack that makes them is dxlib. Its
+services serve every operation as a POST at /<operationId>, with its
+parameters in one JSON body (the dxlib dialect, ADR-031).
 
-Decision: specarch generate tells every plug-in the dialect the API is served
-in: apiDialect in its request is dxlib when an implementation
-file's openapi target names that dialect, and left out otherwise.
-specarch-gen-ui-typescript then calls every operation as the
-dialect serves it. In the standard dialect a call is the
-operation's method at its path, as before. In the dxlib dialect it
-is a POST at /<operationId> whose JSON body holds the path's
-parameters, under the snake-case name the dialect gives them, the
-query and the body; a list reads the paginated-list idiom's dxlib
-names, its page counted from 0, its sort a list of a field and a
-direction, a filter a member of the filter object and its records
-under a dotted name such as list.rows.
+The TypeScript screens called the standard dialect only, the
+operation's method and path. They refused a page that called an
+encrypted operation. So a web front end of a dxlib service could not
+be generated at all. Its encrypted operations needed the envelope, and
+its plain ones answered at another URL.
+
+The plug-in could not even tell the dialect. specarch handed it only
+the implementation files that name the ui target, and the dialect is
+the service's file's.
+
+Decision: specarch generate tells every plug-in the dialect that the API is
+served in. apiDialect in its request is dxlib when an implementation
+file's openapi target names that dialect. It is left out otherwise.
+
+specarch-gen-ui-typescript then calls every operation as the dialect
+serves it. In the standard dialect, a call is the operation's method
+at its path, as before. In the dxlib dialect, it is a POST at
+/<operationId>. Its JSON body holds the path's parameters, under the
+snake-case name that the dialect gives them, the query and the body.
+
+A list reads the paginated-list idiom's dxlib names. Its page is
+counted from 0. Its sort is a list of a field and a direction. A
+filter is a member of the filter object. Its records are under a
+dotted name such as list.rows.
 
 A call to an operation that names a handshake travels in dxlib's
-pre-key envelope. The screens' transport module establishes the
-handshake through its establishedBy operation on the first such
-call, an Ed25519 and two X25519 key pairs made by the Web Crypto
-API with a0, a1 and a2 sent and b0, b1, b2 and i read back, seals
-each request as dxlib's datablock under the first shared key with
-AES-256-CBC and the client's signature, opens the answer under the
-second and the service's signature, and hands the page a Response
-of the status and body inside the envelope, so a page reads an
-encrypted answer as it reads a plain one. When dxlib answers plain
-with REFRESH_PREKEY, because the handshake is missing, expired or
-used up, the module establishes a new one and sends the request
-once more. The module imports nothing, so its tests run on Node.
+pre-key envelope. The screens' transport module does these:
+
+- it establishes the handshake through its establishedBy operation
+  on the first such call. The Web Crypto API makes an Ed25519 key pair
+  and two X25519 key pairs. The module sends a0, a1 and a2, and reads
+  b0, b1, b2 and i back;
+- it seals each request as dxlib's datablock under the first shared
+  key, with AES-256-CBC and the client's signature;
+- it opens the answer under the second shared key and the service's
+  signature;
+- it hands the page a Response of the status and body inside the
+  envelope. So a page reads an encrypted answer as it reads a plain
+  one.
+
+dxlib answers plain with REFRESH_PREKEY when the handshake is missing,
+expired or used up. The module then establishes a new one, and sends
+the request once more. The module imports nothing, so its tests run on
+Node.
 
 The screens stream a file where a page takes one (ADR-146). A task
-page whose submit streams an upload shows a file picker and sends
-the file picked as the request's body, a Blob the browser reads as
-it sends it, of the media type the design gives the body, refusing a
-file above maxRequestBytes before it is sent; since the file is what
-such a page takes, the validator lets that task show no field. An
-action, on a list's row or on a view, whose operation streams a
-download saves the file it answers under the name its
-Content-Disposition gives; asked for in an envelope, the request is
-sealed and the bytes come back plain. A page that loads from, reads
-or submits a stream anywhere else is an error at the page.
+page whose submit streams an upload shows a file picker. It sends the
+file picked as the request's body, a Blob that the browser reads as it
+sends it. The Blob has the media type that the design gives the body.
+The page refuses a file above maxRequestBytes before it is sent. The
+file is what such a page takes, so the validator lets that task show
+no field.
 
-The generator reports as an error at the page a call in a
-handshake's envelope when no implementation file serves the dxlib
-dialect, or when the handshake's primitives are not dxlib's three,
-since the module makes dxlib's bytes only; and a server route that
-pages a list the service answers whole, under the dxlib dialect,
-since that route reads the standard names. The SwiftUI generator
-calls the standard dialect only, so a service in the dxlib dialect
-is an error at the root for it; the plain JavaScript screens call
-both (ADR-164).
+An action, on a list's row or on a view, whose operation streams a
+download saves the file that it answers. It saves it under the name
+that its Content-Disposition gives. When the request goes in an
+envelope, it is sealed, and the bytes come back plain. A page that
+loads from, reads or submits a stream anywhere else is an error at the
+page.
+
+The generator reports these as an error at the page:
+
+- a call in a handshake's envelope when no implementation file
+  serves the dxlib dialect;
+- a call in a handshake's envelope when the handshake's primitives
+  are not dxlib's three, since the module makes dxlib's bytes only;
+- a server route that pages a list that the service answers whole,
+  under the dxlib dialect, since that route reads the standard names.
+
+The SwiftUI generator calls the standard dialect only. So a service in
+the dxlib dialect is an error at the root for it. The plain JavaScript
+screens call both (ADR-164).
 
 Consequences: A dxlib service gets a web front end from the same specification as
-its server and its Go client, and the three agree on the envelope by
-construction; the round trip in internal/gendxlib drives the
-module, as the generator writes it, against a generated dxlib
-service on Node. A page in the browser holds its private keys in
-memory only, as non-exported CryptoKeys for the agreement and the
-signature, and loses the handshake on a reload, when the next
-encrypted call establishes a new one. The session is still read at
-its path as a plain GET, which a dxlib service may not serve; that
-is the session operation's own matter, read by settings.session.
+its server and its Go client. The three agree on the envelope by
+construction. The round trip in internal/gendxlib drives the module,
+as the generator writes it, against a generated dxlib service on Node.
+
+A page in the browser holds its private keys in memory only, as
+non-exported CryptoKeys for the agreement and the signature. It loses
+the handshake on a reload. The next encrypted call then establishes a
+new one.
+
+The session is still read at its path as a plain GET, which a dxlib
+service may not serve. That is the session operation's own matter,
+read by settings.session.
+
 A download is gathered in the browser before it is saved, since no
-portable way streams a fetch to a file on disk, so it is held up to
-the operation's maxResponseBytes; the transport's download answers
-the bytes as a stream, for a page that writes them elsewhere.
+portable way streams a fetch to a file on disk. So it is held up to
+the operation's maxResponseBytes. The transport's download answers the
+bytes as a stream, for a page that writes them elsewhere.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-161.yaml#/decisions/ADR-161/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 4 has 71 words, more than 25 for a description; sentence 6 has 97 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 10 has 65 words, more than 25 for a description; sentence 11 has 41 words, more than 25 for a description; sentence 13 has 62 words, more than 25 for a description; sentence 14 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-161.yaml#/decisions/ADR-161/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-161.yaml#/decisions/ADR-161/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-161.yaml#/decisions/ADR-161/why]
-
-**Insight:** The dialect is a fact of the service, declared once on its openapi target; reading it from there through the request keeps one place to say it, where a ui setting would be a second that could disagree. The Web Crypto API carries X25519, Ed25519 and AES-CBC in every current browser and in Node, so the browser needs no cryptographic library, which would be a dependency to scan, pin and keep for code the platform already ships. The transport answers a Response rather than a value of its own so that every page kind keeps reading the status and the body the way it read them before, and an encrypted call changes no page's code. Renewing once on REFRESH_PREKEY, and not more, follows dxlib's own word for the case: the client is told to establish a new handshake, and a second refusal right after one is a fault worth showing rather than a loop.
+**Insight:** The dialect is a fact of the service, declared once on its openapi target. A read of it from there through the request keeps one place to say it. A ui setting would be a second place, which could disagree. The Web Crypto API carries X25519, Ed25519 and AES-CBC in every current browser and in Node. So the browser needs no cryptographic library. A library would be a dependency to scan, pin and keep, for code that the platform already ships. The transport answers a Response, and not a value of its own. So every page kind keeps the way in which it read the status and the body before. An encrypted call changes no page's code. The module renews once on REFRESH_PREKEY, and not more. That follows dxlib's own word for the case: the client is told to establish a new handshake. A second refusal right after one is a fault worth a display, and not a loop.
 
 **Note:** From RFC 7748, Elliptic Curves for Security, 2016: X25519 and X448 are Diffie-Hellman functions over Curve25519 and Curve448: each party sends its public key and both compute the same shared secret. <https://www.rfc-editor.org/rfc/rfc7748>
 
@@ -16937,67 +16949,70 @@ the bytes as a stream, for a page that writes them elsewhere.
 
 Status: accepted, 2026-10-20.
 
-Context: An upload stream's body is the file (ADR-146), so the values that
-say what the file is, such as the record it belongs to, its name or
-its tags, cannot travel in it. dxlib reads them from the request's
-X-Var header, one JSON object beside the streamed body, and checks
-each against the type the endpoint declares, of any of its types: a
-list, an object, a JSON value, a nullable number. The meta-model had
-no word for a parameter carried that way, so extract go left such
-parameters out with a note, the dxlib dialect and the go-dxlib
-target refused an upload that declared any, and a client could not
-send them.
+Context: An upload stream's body is the file (ADR-146). So the values that say
+what the file is cannot travel in it. Examples are the record that it
+belongs to, its name, or its tags.
 
-Decision: stream takes a second key, parameters, beside direction upload only:
-a schema of type object with its properties, or a $ref to a schema
-or an entity, as a request body's is. Its properties are the
-upload's parameters, sent together as one JSON object in one header
-of the request beside the file. The design names no header: which
-one is the stack's, as the bytes of an envelope are (ADR-145). For
-dxlib it is X-Var.
+dxlib reads them from the request's X-Var header, one JSON object
+beside the streamed body. It checks each against the type that the
+endpoint declares, of any of its types: a list, an object, a JSON
+value, a nullable number.
 
-The validator refuses parameters beside a download, a schema that
-is not an object, and a property that shares a name with a path or
-query parameter of the operation. A task page that submits to such
-an upload shows the parameters as its fields and the file beside
-them; the fields a page may show and must show are the parameters'.
+The meta-model had no word for a parameter carried that way. So
+extract go left such parameters out with a note. The dxlib dialect and
+the go-dxlib target refused an upload that declared any. A client
+could not send them.
 
-In the dxlib dialect an upload's parameters are written as
-x-dxlib-parameters, the object dxlib's own document gives the
-parameters of a raw body, with the operation's path and query
-parameters folded in, since dxlib reads every parameter of an upload
-from X-Var as the dialect folds them into the body of any other
-operation (ADR-031). generate go-dxlib reads them in the handler as
-it reads a body's, through the parameter values dxlib fills from the
-header, and the client it writes sends them as X-Var. extract go
-writes the parameters a registration of EndPointTypeHTTPUploadStream
-declares as stream.parameters. The TypeScript screens send a task's
-fields in X-Var in the dxlib dialect; in the standard dialect, which
-names no header, a page that submits to an upload with parameters is
-an error at the page. The plain openapi target writes them inside
-x-specarch-stream, and the technical specification lists them in a
-table under the upload.
+Decision: stream takes a second key, parameters, beside direction upload only.
+It is a schema of type object with its properties, or a $ref to a
+schema or an entity, as a request body's is. Its properties are the
+upload's parameters. They are sent together as one JSON object in one
+header of the request, beside the file. The design names no header.
+Which one it is is the stack's, as the bytes of an envelope are
+(ADR-145). For dxlib, it is X-Var.
+
+The validator refuses these:
+
+- parameters beside a download;
+- a schema that is not an object;
+- a property that shares a name with a path or query parameter of
+  the operation.
+
+A task page that submits to such an upload shows the parameters as its
+fields, and the file beside them. The fields that a page may show and
+must show are the parameters'.
+
+In the dxlib dialect, an upload's parameters are written as
+x-dxlib-parameters. That is the object that dxlib's own document gives
+the parameters of a raw body. The operation's path and query
+parameters are folded in. dxlib reads every parameter of an upload
+from X-Var, as the dialect folds them into the body of any other
+operation (ADR-031).
+
+generate go-dxlib reads them in the handler as it reads a body's,
+through the parameter values that dxlib fills from the header. The
+client that it writes sends them as X-Var. extract go writes the
+parameters that a registration of EndPointTypeHTTPUploadStream
+declares as stream.parameters.
+
+The TypeScript screens send a task's fields in X-Var in the dxlib
+dialect. The standard dialect names no header. In it, a page that
+submits to an upload with parameters is an error at the page. The
+plain openapi target writes them inside x-specarch-stream. The
+technical specification lists them in a table under the upload.
 
 An endpoint that reads a raw body whole, not as a stream, with
-parameters in X-Var stays outside this word: extract go leaves its
-parameters out with the note it writes today.
+parameters in X-Var, stays outside this word. extract go leaves its
+parameters out with the note that it writes today.
 
-Consequences: A file goes up with the values that describe it, typed as the
-design gives them, and a reader of the specification sees them
-beside the upload. A stack other than dxlib that serves an upload
-with parameters names its header in its own generator; until one
-does, the standard dialect's targets report such an upload rather
-than drop its parameters.
+Consequences: A file goes up with the values that describe it, typed as the design
+gives them. A reader of the specification sees them beside the upload.
+A stack other than dxlib that serves an upload with parameters names
+its header in its own generator. Until one does, the standard
+dialect's targets report such an upload, and do not drop its
+parameters.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-162.yaml#/decisions/ADR-162/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 7 has 55 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 36 words, more than 25 for a description; sentence 12 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-162.yaml#/decisions/ADR-162/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-162.yaml#/decisions/ADR-162/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-162.yaml#/decisions/ADR-162/why]
-
-**Insight:** OpenAPI 3 can describe a JSON object in one header: a parameter in header whose content holds an application/json schema. The design cannot use it as it is, since that parameter must carry the header's name, which is the stack's; so the design keeps the schema under stream and the dialect writes the name. A query string would carry the values in the URL, where they are logged and bounded in length, and flattens a list, an object or a null into text that each stack parses its own way, so the types the design gives would not survive. A multipart body would carry them typed, but makes the request a different content type that dxlib reads whole rather than streams, which is what stream exists to avoid. Path and query parameters stay what they are in the standard dialect; the dxlib dialect folds them in because dxlib reads nothing else on an upload, the same fold it makes for every other body.
+**Insight:** OpenAPI 3 can describe a JSON object in one header: a parameter in header whose content holds an application/json schema. The design cannot use it as it is, since that parameter must carry the header's name, which is the stack's. So the design keeps the schema under stream, and the dialect writes the name. A query string would carry the values in the URL, where they are logged and bounded in length. It flattens a list, an object or a null into text that each stack parses its own way. So the types that the design gives would not survive. A multipart body would carry them typed. But it makes the request a different content type that dxlib reads whole, and does not stream. That is what stream exists to avoid. Path and query parameters stay what they are in the standard dialect. The dxlib dialect folds them in, because dxlib reads nothing else on an upload. That is the same fold that it makes for every other body.
 
 **Note:** From OpenAPI Specification, 3.1.0: A parameter in header may give its schema under content, one media type such as application/json, for a value that is a structure rather than a scalar. <https://spec.openapis.org/oas/v3.1.0>
 
@@ -17007,231 +17022,256 @@ than drop its parameters.
 
 Status: accepted, 2026-10-20.
 
-Context: dxlib has two more envelope types beside the pre-key one (ADR-145):
-an endpoint of type EndPointTypeHTTPEndToEndEncryptionV3 hands its
-JSON body to a hook the service sets, OnE2EEV3Unpack, which answers
-the request's header and body as two length-prefixed elements and a
-state of its own, and hands the answer's status, header and body to
-OnE2EEV3Pack, which answers the bytes dxlib writes as JSON with the
-inner status. V4 is the same with little-endian length prefixes
-inside the process. When the unpack hook refuses, dxlib answers a
-plain 422 whose reason is REFRESH_SESSION. dxlib fixes nothing else:
-not the exchange, the cipher, the session store nor the bytes on the
-wire. extract go asked a must question at every such operation, and
-no generator served either type, so a service built on them could
-not be read back or regenerated.
+Context: dxlib has two more envelope types beside the pre-key one (ADR-145). An
+endpoint of type EndPointTypeHTTPEndToEndEncryptionV3 hands its JSON
+body to a hook that the service sets, OnE2EEV3Unpack. The hook answers
+the request's header and body as two length-prefixed elements, and a
+state of its own. dxlib hands the answer's status, header and body to
+OnE2EEV3Pack. That hook answers the bytes that dxlib writes as JSON,
+with the inner status. V4 is the same, with little-endian length
+prefixes inside the process.
 
-Decision: The design does not change: a handshake declares its key agreement,
-signature, cipher, establishing operation, lifetime and uses, and an
-operation names the handshake it travels in. Which of dxlib's types
-serves a handshake is the stack's, so the implementation file says
-it: the openapi target's settings.envelopes maps a handshake's name
-to v2, v3 or v4. A handshake it does not name is v2, so every
-specification written before generates as it did. A name that is
-not a handshake of the specification, or a value other than those
-three, is an error at the implementation file.
+When the unpack hook refuses, dxlib answers a plain 422 whose reason
+is REFRESH_SESSION. dxlib fixes nothing else: not the exchange, the
+cipher, the session store, nor the bytes on the wire.
 
-Over V3 and V4, specarch's envelope is the one dxlib's V2 carries:
-the request is {i, d}, the index of a handshake and the hex envelope
-dxlib's datablock packs under the first shared key with the client's
-Ed25519 signature, and the answer is {d} under the second shared key
-and the service's signature. So a handshake served in V3 or V4 takes
-the same primitives as one in V2, x25519, ed25519 and aes-256-cbc,
-and is established the same way, by its establishedBy operation, a
-plain JSON call of a0, a1 and a2 answered with i, b0, b1 and b2;
-dxlib's own bootstrap path through the hook, an unpack that answers
-no element, is never used. The hooks keep the handshake in the same
-store, so lifetime and uses hold as they do under V2. A client
-cannot tell the three apart but by the reason of the plain refusal,
-REFRESH_PREKEY or REFRESH_SESSION: the TypeScript screens'
-transport establishes a new handshake on either, and the Go client
-answers either as it came, for its caller to call Handshake again.
+extract go asked a must question at every such operation, and no
+generator served either type. So a service built on them could not be
+read back or generated again.
+
+Decision: The design does not change. A handshake declares its key agreement,
+signature, cipher, establishing operation, lifetime and uses. An
+operation names the handshake that it travels in.
+
+Which of dxlib's types serves a handshake is the stack's. So the
+implementation file says it. The openapi target's settings.envelopes
+maps a handshake's name to v2, v3 or v4. A handshake that it does not
+name is v2. So every specification written before generates as it did.
+A name that is not a handshake of the specification, or a value other
+than those three, is an error at the implementation file.
+
+Over V3 and V4, specarch's envelope is the one that dxlib's V2
+carries. The request is {i, d}: the index of a handshake, and the hex
+envelope. dxlib's datablock packs the envelope under the first shared
+key, with the client's Ed25519 signature. The answer is {d}, under the
+second shared key and the service's signature.
+
+So a handshake served in V3 or V4 takes the same primitives as one in
+V2: x25519, ed25519 and aes-256-cbc. It is established the same way,
+by its establishedBy operation. That is a plain JSON call of a0, a1
+and a2, answered with i, b0, b1 and b2. dxlib's own bootstrap path
+through the hook, an unpack that answers no element, is never used.
+The hooks keep the handshake in the same store. So lifetime and uses
+hold as they do under V2.
+
+A client can tell the three apart only by the reason of the plain
+refusal: REFRESH_PREKEY or REFRESH_SESSION. The TypeScript screens'
+transport establishes a new handshake on either. The Go client answers
+either as it came, so that its caller calls Handshake again.
 
 The dxlib dialect writes EndPointTypeHTTPEndToEndEncryptionV3 or V4
-for an operation under such a handshake. A download stream under
-one is an error at the operation: dxlib's only download type in an
+for an operation under such a handshake. A download stream under one
+is an error at the operation. dxlib's only download type in an
 envelope is EndPointTypeHTTPDownloadStreamV2, the pre-key one.
-specarch generate hands the setting to every plug-in as
-apiEnvelopes, beside apiDialect (ADR-161), since the file that holds
-the openapi target need not be one the go-dxlib target reads.
+
+specarch generate hands the setting to every plug-in as apiEnvelopes,
+beside apiDialect (ADR-161). The file that holds the openapi target
+need not be one that the go-dxlib target reads.
+
 generate go-dxlib sets OnE2EEV3Unpack and OnE2EEV3Pack, or the V4
-pair, to hooks that read {i, d} from the body, open it as the V2
-hook opens it, hand the shared key and the service's signing key to
-the pack hook in the state, and seal the answer as {d}; the V4 hooks
-convert the elements to and from the little-endian framing.
+pair, to hooks that do these:
+
+- read {i, d} from the body, and open it as the V2 hook opens it;
+- hand the shared key and the service's signing key to the pack hook
+  in the state;
+- seal the answer as {d}.
+
+The V4 hooks convert the elements to and from the little-endian
+framing.
 
 extract go reads an endpoint of type V3 or V4 as travelling in the
-handshake session when the module sets the matching unpack hook to
-a function of the module that opens dxlib's datablock
-(datablock.UnpackLVPayload, followed through the functions it calls
-up to three deep) and the pack hook to one that seals with it
-(datablock.PackLVPayload): the datablock fixes x25519, ed25519 and
-aes-256-cbc, inferred, and the establishing operation is found by
-a0, a1 and a2 as for preKey, with the same should question on the
-lifetime and uses. That the type is V3 or V4 is not held in the
-design; it is a could question at the handshake naming the setting
-that serves it. A module that sets no such hook, or one that does
-not open the datablock, keeps the must question, now saying which
-of the two the reader did not find.
+handshake session when the module sets two hooks:
+
+- the matching unpack hook, to a function of the module that opens
+  dxlib's datablock. That is datablock.UnpackLVPayload, followed
+  through the functions that it calls, up to three deep;
+- the pack hook, to one that seals with it
+  (datablock.PackLVPayload).
+
+The datablock fixes x25519, ed25519 and aes-256-cbc, inferred. The
+reader finds the establishing operation by a0, a1 and a2, as for
+preKey, with the same should question on the lifetime and uses. The
+design does not hold that the type is V3 or V4. That is a could
+question at the handshake that names the setting that serves it. A
+module that sets no such hook, or one that does not open the
+datablock, keeps the must question. The question now says which of the
+two the reader did not find.
 
 Consequences: A service on dxlib's persistent-session types is read into a
-specification and regenerated to a service and a client that call
-each other, with the same round trip as the pre-key envelope, and a
+specification. It is generated again to a service and a client that
+call each other, with the same round trip as the pre-key envelope. A
 handshake moves between V2, V3 and V4 by one line of the
-implementation file without touching the design. A service whose V3
-or V4 hooks make their own bytes, another cipher or a bootstrap
-through the hook is still read as a question, since the reader can
-say nothing of an envelope it does not recognise.
+implementation file, with no change to the design.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-163.yaml#/decisions/ADR-163/context]
+Some services' V3 or V4 hooks make their own bytes, use another
+cipher, or bootstrap through the hook. Such a service is still read as
+a question, since the reader can say nothing of an envelope that it
+does not recognise.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 5 has 53 words, more than 25 for a description; sentence 6 has 62 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 11 has 29 words, more than 25 for a description; sentence 12 has 61 words, more than 25 for a description; sentence 13 has 88 words, more than 25 for a description; sentence 13 is in the passive voice ("is found by"); put who acts first; sentence 14 has 27 words, more than 25 for a description; sentence 15 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-163.yaml#/decisions/ADR-163/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-163.yaml#/decisions/ADR-163/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-163.yaml#/decisions/ADR-163/why]
-
-**Insight:** ADR-145 puts the bytes on the wire in the stack, and the three types differ only there: a client of each runs the same exchange, seals and opens the same way and renews on a refusal. A word in the design for the type would make the design name a library's internals and give two ways to say one handshake. specarch defines no new envelope over the hooks: reusing the datablock keeps one cryptographic construction to implement in each client and to audit, which the round trip already proves against dxlib and the browser, where a second would add a format with nothing the design could say about the difference. The establishing operation stays a plain call, as ADR-145 requires, so a handshake is established one way whatever type serves it.
+**Insight:** ADR-145 puts the bytes on the wire in the stack, and the three types differ only there. A client of each runs the same exchange, seals and opens the same way, and renews on a refusal. A word in the design for the type would make the design name a library's internals. It would give two ways to say one handshake. specarch defines no new envelope over the hooks. A reuse of the datablock keeps one cryptographic construction to implement in each client and to audit. The round trip already proves it against dxlib and the browser. A second would add a format, and the design could say nothing about the difference. The establishing operation stays a plain call, as ADR-145 requires. So a handshake is established one way, whatever type serves it.
 
 ### ADR-164: The plain JavaScript screens call the service through one transport module, the TypeScript screens' transport in plain JavaScript, in either dialect, with the pre-key handshake and the streams
 
 Status: accepted, 2026-10-20.
 
-Context: ADR-161 gave the TypeScript screens the dxlib dialect, dxlib's
-pre-key envelope and the streams, and left the plain JavaScript
-screens on the standard dialect: specarch-gen-ui refused a service
-in the dxlib dialect at the root, and a page that loads from,
-submits to or runs an operation that travels in a handshake's
-envelope or streams a file at the page. Each of its pages called
-fetch itself, with the operation's path written into the page as a
-template literal, so the call knew nothing of the dialect, and a
-service whose operations are encrypted had no plain web front end
-at all.
+Context: ADR-161 gave the TypeScript screens the dxlib dialect, dxlib's pre-key
+envelope and the streams. It left the plain JavaScript screens on the
+standard dialect. specarch-gen-ui refused a service in the dxlib
+dialect at the root. It refused a page that loads from, submits to or
+runs an operation that travels in a handshake's envelope. It also
+refused a page that streams a file.
 
-Decision: specarch-gen-ui writes transport.js beside the pages: the TypeScript
-screens' transport (ADR-161) in plain JavaScript, with the same
-createTransport, call and upload, the same bytes of dxlib's
-envelope through the Web Crypto API, the same renewal on
-REFRESH_PREKEY and REFRESH_SESSION, and save for a download. It
-imports nothing. service.js makes the one transport of the screens
-from what the generator was told: the dialect, from apiDialect in
-the plug-in request, and each handshake a page's call travels in
-with the operation that establishes it.
+Each of its pages called fetch itself, with the operation's path
+written into the page as a template literal. So the call knew nothing
+of the dialect. A service whose operations are encrypted had no plain
+web front end at all.
+
+Decision: specarch-gen-ui writes transport.js beside the pages. It is the
+TypeScript screens' transport (ADR-161) in plain JavaScript. It has
+the same createTransport, call and upload. It makes the same bytes of
+dxlib's envelope through the Web Crypto API, and does the same renewal
+on REFRESH_PREKEY and REFRESH_SESSION. It adds save for a download. It
+imports nothing.
+
+service.js makes the one transport of the screens from what the
+generator was told. That is the dialect, from apiDialect in the
+plug-in request. It is also each handshake that a page's call travels
+in, with the operation that establishes it.
 
 Every call of a page goes through it: a list's page and its row
-actions, a picker's list, a form's record and its submit, a view's
-record and its actions. A call is described once in the page's
-module as the operation, its method, its path with the {parameters}
-left in, and the handshake, the stream, the upload's media type and
-in the dxlib dialect each path parameter's snake-case name, where it
-applies; the page hands the transport the parameters by name, and
-the transport fills the path in the standard dialect or puts them
-in the body in the dxlib dialect. In the dxlib dialect a list and a
-picker read the paginated-list idiom's dxlib names, the page counted
-from 0, a filter a member of the filter object, the records under a
-dotted name such as list.rows; those names are dxlib's own, taken as
-the idiom writes them and not mapped by info.wireNames, as the
-TypeScript screens take them.
+actions, and a picker's list. So do a form's record and its submit,
+and a view's record and its actions. A call is described once in the
+page's module. The description has these, where they apply:
 
-A task page whose submit streams an upload shows a file input of
-the body's media type, labelled by the request body's description,
-and sends the file chosen as the request's body, refusing one above
-maxRequestBytes before it is sent; its fields are the stream's
-parameters and travel in X-Var in the dxlib dialect (ADR-162), an
-error at the page in the standard dialect, which names no header. An
-action, on a list's row or on a view, whose operation streams a
-download saves the file it answers. A page that loads from, reads or
-submits a stream anywhere else is an error at the page, and so is a
-call in a handshake's envelope when no implementation file serves
-the dxlib dialect, or whose handshake's primitives are not dxlib's
-three, as for the TypeScript screens.
+- the operation and its method;
+- its path, with the {parameters} left in;
+- the handshake, the stream, and the upload's media type;
+- in the dxlib dialect, each path parameter's snake-case name.
 
-Consequences: A service in the dxlib dialect, its operations encrypted or not, gets
-plain web screens as it gets TypeScript ones, and the round trip in
+The page hands the transport the parameters by name. The transport
+fills the path in the standard dialect, or puts them in the body in
+the dxlib dialect.
+
+In the dxlib dialect, a list and a picker read the paginated-list
+idiom's dxlib names. The page is counted from 0. A filter is a member
+of the filter object. The records are under a dotted name such as
+list.rows. Those names are dxlib's own, taken as the idiom writes
+them. info.wireNames does not map them, as the TypeScript screens take
+them.
+
+A task page whose submit streams an upload shows a file input of the
+body's media type, labelled by the request body's description. It
+sends the file chosen as the request's body. It refuses one above
+maxRequestBytes before it is sent. Its fields are the stream's
+parameters. They travel in X-Var in the dxlib dialect (ADR-162). They
+are an error at the page in the standard dialect, which names no
+header.
+
+An action, on a list's row or on a view, whose operation streams a
+download saves the file that it answers. These are errors at the page,
+as for the TypeScript screens:
+
+- a page that loads from, reads or submits a stream anywhere else;
+- a call in a handshake's envelope when no implementation file
+  serves the dxlib dialect;
+- a call whose handshake's primitives are not dxlib's three.
+
+Consequences: A service in the dxlib dialect, with its operations encrypted or not,
+gets plain web screens as it gets TypeScript ones. The round trip in
 internal/gendxlib drives transport.js, as the generator writes it,
-against the generated vault on Node beside transport.ts. Every
-plain JavaScript page changes shape once, the standard dialect's too:
-its calls name an operation and a path in place of fetch with a
-template, and the screens gain transport.js and service.js. The
-transport is written twice, in TypeScript and in JavaScript; the
-round trip runs the same tests against both, so they cannot drift
-in what they send. The SwiftUI screens stay on the standard dialect.
+against the generated vault on Node, beside transport.ts.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-164.yaml#/decisions/ADR-164/context]
+Every plain JavaScript page changes shape once, the standard dialect's
+too. Its calls name an operation and a path, in place of fetch with a
+template. The screens gain transport.js and service.js.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 72 words, more than 25 for a description; sentence 6 has 59 words, more than 25 for a description; sentence 7 has 68 words, more than 25 for a description; sentence 9 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-164.yaml#/decisions/ADR-164/decision]
+The transport is written twice, in TypeScript and in JavaScript. The
+round trip runs the same tests against both, so they cannot drift in
+what they send. The SwiftUI screens stay on the standard dialect.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-164.yaml#/decisions/ADR-164/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-164.yaml#/decisions/ADR-164/why]
-
-**Insight:** One module for every call, rather than the envelope inside each page's fetch, keeps the bytes of the envelope in one place a test can reach, as transport.ts does for the TypeScript screens; a page that calls fetch itself would need a second copy per runtime file. The module is the TypeScript one with its types taken out, rather than a design of its own, so the two web stacks agree on the envelope by construction and a fix to one is the same edit to the other. The plain JavaScript screens need no build step, so the module cannot be compiled from transport.ts at generation time without a TypeScript compiler, a dependency the plug-in does not have. The path stays a template with its {parameters} because the dxlib dialect sends the parameters in the body by name, which a path already filled in no longer says.
+**Insight:** One module for every call, and not the envelope inside each page's fetch. It keeps the bytes of the envelope in one place that a test can reach, as transport.ts does for the TypeScript screens. A page that calls fetch itself would need a second copy per runtime file. The module is the TypeScript one with its types taken out, and not a design of its own. So the two web stacks agree on the envelope by construction, and a fix to one is the same edit to the other. The plain JavaScript screens need no build step. So the module cannot be compiled from transport.ts at generation time without a TypeScript compiler, a dependency that the plug-in does not have. The path stays a template with its {parameters}. The dxlib dialect sends the parameters in the body by name. A path already filled in no longer says them.
 
 ### ADR-165: The user manual writes a section per command, from the commands the design already holds, info gains program, the name typed before a command's words, and a command gains remedies, what the person does after each status it fails with
 
 Status: accepted, 2026-10-20.
 
 Context: ADR-160 wrote the user manual from the flows, menus, pages, roles and
-problem types, and left a command-line tool's commands out of it.
-The design already says most of what a person needs to run a
-command: commands, keyed by the words typed after the program's
-name, each with its summary, description, permission, arguments in
-order, options, the files it reads and writes, what it prints and
-every exit status with what it means. Two things have no home: the
-program's name, so no command can be written as a person types it,
-and what a person does after a command exits with a status other
-than 0, the command's answer to a problem type's remedy.
+problem types. It left a command-line tool's commands out of it.
 
-Decision: info gains program, the name a person types to run the system's
-command-line interface; a command gains remedies, keyed by an exit
-status its exitCodes lists, what the person who ran it does next, in
-their words. Both are optional plain text with no reference in them.
-A remedy keyed by status 0, which is success, or by a status the
-command's exitCodes does not list is an error at that remedy,
-exit_code, the same in both builds.
+The design already says most of what a person needs to run a command.
+The keys of commands are the words typed after the program's name.
+Each command has its summary, description and permission, its
+arguments in order, and its options. It has the files that it reads
+and writes, what it prints, and every exit status with what it means.
 
-specarch document manual gains a Commands section after the pages,
-a section per command in the order of their words: its summary and
-description; its usage line, the program's name, the command's
-words, each argument in angle brackets, square brackets around one
-that may be left out and ... after one that is repeatable, and each
-option, a boolean one as the switch alone; who runs it, anyone for
-the permission public, otherwise the roles a person holds that grant
-its permission; whether it is deprecated or switched by a setting;
-a table of its arguments and one of its options, an option's enum
-values named; what it reads and writes, or that it writes no file;
-what it prints on standard output and on standard error; and a table
-of its exit statuses in number order, each with what it means and
-its remedy. A specification with no commands gets the section as one
-sentence naming commands, and one with commands and no program
-writes each command by its words alone and says that info.program
-names the program; either way the section opens with the notation of
-the usage lines. A file's path is written as one code span, its fence
-longer than any run of backticks in the path, as CommonMark reads a
-code span. The manual reads commands, so a question blocking
-them makes it a draft and their problems are marked in it.
+Two things have no home. One is the program's name, so no command can
+be written as a person types it. The other is what a person does after
+a command exits with a status other than 0. That is the command's
+answer to a problem type's remedy.
 
-Consequences: An existing specification reads as before: both keys are optional
-and no rule refuses their absence. Every manual gains the Commands
-section, a sentence where the specification has no commands, and
-its opening line counts the commands beside the tasks and pages.
-SpecArch's own specification names its program and gives its
-commands their remedies, and its implementation file names an output
-folder for the manual, so docs/manual.md is SpecArch's command-line
-manual, kept current by CI; its sections for roles, menus, flows and
-pages are each one sentence, since SpecArch has none. What is still
-not written: an example of a command line with what it answers, and
-a command's shorter option names.
+Decision: info gains program, the name that a person types to run the system's
+command-line interface. A command gains remedies, keyed by an exit
+status that its exitCodes lists. A remedy is what the person who ran
+it does next, in their words. Both are optional plain text, with no
+reference in them. A remedy keyed by status 0, which is success, is an
+error at that remedy. So is one keyed by a status that the command's
+exitCodes does not list. The rule is exit_code, the same in both
+builds.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 51 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/context]
+specarch document manual gains a Commands section after the pages. It
+has a section per command, in the order of their words. Each section
+holds these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 96 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/decision]
+- its summary and description;
+- its usage line: the program's name and the command's words. Each
+  argument is in angle brackets, with square brackets around one that
+  may be left out, and ... after one that is repeatable. Each option
+  follows, and a boolean one is the switch alone;
+- who runs it: anyone for the permission public, otherwise the roles
+  that a person holds that grant its permission;
+- whether it is deprecated, or switched by a setting;
+- a table of its arguments, and one of its options, with an option's
+  enum values named;
+- what it reads and writes, or that it writes no file;
+- what it prints on standard output and on standard error;
+- a table of its exit statuses in number order, each with what it
+  means and its remedy.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/consequences]
+A specification with no commands gets the section as one sentence that
+names commands. One with commands and no program writes each command
+by its words alone, and says that info.program names the program.
+Either way, the section opens with the notation of the usage lines.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/why]
+A file's path is written as one code span. Its fence is longer than
+any run of backticks in the path, as CommonMark reads a code span. The
+manual reads commands. So a question that blocks them makes it a
+draft, and their problems are marked in it.
 
-**Insight:** program under info rather than on commands or in an implementation file, because the name a person types is part of the interface, the same in every stack, and one name holds for the whole specification; commands keeps its keys the words after it, as it did. remedies as a mapping beside exitCodes rather than an object in place of each exitCodes string, because every specification with commands writes exitCodes as strings, and retyping it would turn each into an error; a mapping keyed by status keeps the strings and gives the rule something to check. Plain text, optional, with no reference, as a problem type's remedy is (ADR-160): it is advice to a person, nothing generates from it, and a status's meaning often already says what to do. Status 0 refused, because a remedy for success would read as a failure in the manual. Commands sorted by their words, because a reader looks a command up by name; the technical specification keeps the design's order. The program's name taken from the specification, not from the binary a stack builds, because the manual is written before any is built. Compiler test: a specification with commands and no program still gets every command, by its words, and the sentence naming the key. Acceptance test: a person reads the usage line, the options and what to do after a failure before the program exists, and a remark on one names the command and the key to change.
+Consequences: An existing specification reads as before. Both keys are optional, and
+no rule refuses their absence. Every manual gains the Commands
+section, a sentence where the specification has no commands. Its
+opening line counts the commands beside the tasks and pages.
+
+SpecArch's own specification names its program and gives its commands
+their remedies. Its implementation file names an output folder for the
+manual. So docs/manual.md is SpecArch's command-line manual, kept
+current by CI. Its sections for roles, menus, flows and pages are each
+one sentence, since SpecArch has none.
+
+Two things are still not written: an example of a command line with
+what it answers, and a command's shorter option names.
+
+**Insight:** program goes under info, and not on commands or in an implementation file. The name that a person types is part of the interface, the same in every stack. One name holds for the whole specification. commands keeps its keys the words after it, as it did. remedies is a mapping beside exitCodes, and not an object in place of each exitCodes string. Every specification with commands writes exitCodes as strings. A change of its type would turn each into an error. A mapping keyed by status keeps the strings, and gives the rule something to check. Plain text, optional, with no reference, as a problem type's remedy is (ADR-160). It is advice to a person, and nothing generates from it. A status's meaning often already says what to do. Status 0 is refused, because a remedy for success would read as a failure in the manual. The manual sorts commands by their words, because a reader looks a command up by name. The technical specification keeps the design's order. The program's name comes from the specification, not from the binary that a stack builds, because the manual is written before any is built. Compiler test: a specification with commands and no program still gets every command, by its words, and the sentence that names the key. Acceptance test: a person reads the usage line, the options, and what to do after a failure, before the program exists. A remark on one names the command and the key to change.
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4.12: The operation process uses the system in its intended environment and supports its users. <https://www.iso.org/standard/63712.html>
 
@@ -17239,51 +17279,51 @@ a command's shorter option names.
 
 Status: accepted, 2026-10-20.
 
-Context: ADR-026 gave a job retries with a limit and what follows the last
-try, deadLetter or discard, and ADR-160 wrote the jobs into the
-operations guide. For deadLetter the guide could say only that the
-item is kept apart for a person: the design had no word for which
-person, where the item is, or what they do with it. An operator
-who finds a kept item on the daily checklist had nothing to follow.
+Context: ADR-026 gave a job retries, with a limit and what follows the last
+try: deadLetter or discard. ADR-160 wrote the jobs into the operations
+guide.
 
-Decision: A job gains deadLetter, what becomes of an item it keeps apart: role,
-the role whose people handle a kept item; description, where a kept
-item is, what is kept with it and how a person finds it, in the
-design's words; and steps, what the person does, in order, each
-with a name, an action and a check, as a monitor's response is
-written: look at the item, then try it again or discard it. All
-three are required when deadLetter is written. A role that is not a
-role of the specification, or a deadLetter on a job whose retries do
-not say deadLetter, is an error at that key, job, the same in both
-builds.
+For deadLetter, the guide could say only that the item is kept apart
+for a person. The design had no word for which person, where the item
+is, or what they do with it. An operator who finds a kept item on the
+daily checklist had nothing to follow.
 
-specarch document operations writes the role in the job's row of
-the jobs table, kept apart for that role, and, after the table, a
-part per job that keeps an item apart: the description, the role
-that handles it and the steps as a table. A job that keeps an item
-apart with no deadLetter gets its part as one sentence naming
-deadLetter. The daily checklist row of a job with a deadLetter
-sends the reader to that part; a job without one keeps the plain
-row.
+Decision: A job gains deadLetter, what becomes of an item that it keeps apart.
+It has three keys:
 
-Consequences: An existing specification reads as before: deadLetter is optional,
-and a job that keeps an item apart without it gets a sentence, not
-an error or a warning. The library lending example's nightly job
-says what the desk does with a loan it could not mark, kept current
-by CI. What is still not written: the store a stack keeps a kept
-item in, such as a queue or a table, which belongs in an
-implementation file's deployment as a monitor's tool does, and a
-test case derived from the steps.
+- role: the role whose people handle a kept item;
+- description: where a kept item is, what is kept with it, and how a
+  person finds it, in the design's words;
+- steps: what the person does, in order, each with a name, an action
+  and a check, as a monitor's response is written. The person looks at
+  the item, then tries it again or discards it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-166.yaml#/decisions/ADR-166/context]
+All three are required when deadLetter is written. Two things are
+errors at that key, under the rule job, the same in both builds. One
+is a role that is not a role of the specification. The other is a
+deadLetter on a job whose retries do not say deadLetter.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-166.yaml#/decisions/ADR-166/decision]
+specarch document operations writes the role in the job's row of the
+jobs table: kept apart for that role. After the table, it writes a
+part per job that keeps an item apart. The part has the description,
+the role that handles it, and the steps as a table. A job that keeps
+an item apart with no deadLetter gets its part as one sentence that
+names deadLetter.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-166.yaml#/decisions/ADR-166/consequences]
+The daily checklist row of a job with a deadLetter sends the reader to
+that part. A job without one keeps the plain row.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-166.yaml#/decisions/ADR-166/why]
+Consequences: An existing specification reads as before. deadLetter is optional. A
+job that keeps an item apart without it gets a sentence, not an error
+or a warning. The library lending example's nightly job says what the
+desk does with a loan that it could not mark, kept current by CI.
 
-**Insight:** deadLetter on the job rather than inside retries, because retries says how often and what follows, and the handling is a person's work with its own role and steps; keeping retries to limit and then leaves every existing retries as it is. The same word as the value of then, so a reader finds the handling under the name the retries gave it. The place in words rather than a queue or table name, because the design holds nothing stack-specific (docs/conventions.md) and a person reads where to look before any stack is chosen. steps rather than plain text, unlike a problem type's remedy, because trying an item again or discarding it changes data on the live system, and a check after each step is what tells the operator it worked, as a monitor's response and a rollback do. Required role, description and steps, because a deadLetter with any of them missing leaves the operator where the sentence does, and the schema says which is missing. A deadLetter on a job that discards refused, because the guide would describe kept items that never exist. Compiler test: a job that keeps items apart with no deadLetter still gets its part, as one sentence naming the key. Acceptance test: an operator reads where a kept item is and what to do with it before the system runs, and a remark on a step names the job and the key to change.
+Two things are still not written. One is the store that a stack keeps
+a kept item in, such as a queue or a table. That belongs in an
+implementation file's deployment, as a monitor's tool does. The other
+is a test case derived from the steps.
+
+**Insight:** deadLetter is on the job, and not inside retries. retries says how often and what follows. The handling is a person's work, with its own role and steps. With retries kept to limit and then, every existing retries stays as it is. It is the same word as the value of then, so a reader finds the handling under the name that the retries gave it. The place is in words, and not a queue or table name. The design holds nothing stack-specific (docs/conventions.md). A person reads where to look before any stack is chosen. steps, and not plain text, unlike a problem type's remedy. A retry of an item, or a discard of it, changes data on the live system. A check after each step is what tells the operator that it worked, as a monitor's response and a rollback do. role, description and steps are required. A deadLetter with any of them missing leaves the operator where the sentence does, and the schema says which is missing. A deadLetter on a job that discards is refused, because the guide would describe kept items that never exist. Compiler test: a job that keeps items apart with no deadLetter still gets its part, as one sentence that names the key. Acceptance test: an operator reads where a kept item is, and what to do with it, before the system runs. A remark on a step names the job and the key to change.
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4.12: The operation process uses the system in its intended environment and supports its users. <https://www.iso.org/standard/63712.html>
 

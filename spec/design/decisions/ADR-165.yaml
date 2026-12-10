@@ -4,84 +4,99 @@ decisions:
     title: The user manual writes a section per command, from the commands the design already holds, info gains program, the name typed before a command's words, and a command gains remedies, what the person does after each status it fails with
     status: accepted
     date: "2026-10-20"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 51 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/context]
     context: |
       ADR-160 wrote the user manual from the flows, menus, pages, roles and
-      problem types, and left a command-line tool's commands out of it.
-      The design already says most of what a person needs to run a
-      command: commands, keyed by the words typed after the program's
-      name, each with its summary, description, permission, arguments in
-      order, options, the files it reads and writes, what it prints and
-      every exit status with what it means. Two things have no home: the
-      program's name, so no command can be written as a person types it,
-      and what a person does after a command exits with a status other
-      than 0, the command's answer to a problem type's remedy.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 96 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/decision]
-    decision: |
-      info gains program, the name a person types to run the system's
-      command-line interface; a command gains remedies, keyed by an exit
-      status its exitCodes lists, what the person who ran it does next, in
-      their words. Both are optional plain text with no reference in them.
-      A remedy keyed by status 0, which is success, or by a status the
-      command's exitCodes does not list is an error at that remedy,
-      exit_code, the same in both builds.
+      problem types. It left a command-line tool's commands out of it.
 
-      specarch document manual gains a Commands section after the pages,
-      a section per command in the order of their words: its summary and
-      description; its usage line, the program's name, the command's
-      words, each argument in angle brackets, square brackets around one
-      that may be left out and ... after one that is repeatable, and each
-      option, a boolean one as the switch alone; who runs it, anyone for
-      the permission public, otherwise the roles a person holds that grant
-      its permission; whether it is deprecated or switched by a setting;
-      a table of its arguments and one of its options, an option's enum
-      values named; what it reads and writes, or that it writes no file;
-      what it prints on standard output and on standard error; and a table
-      of its exit statuses in number order, each with what it means and
-      its remedy. A specification with no commands gets the section as one
-      sentence naming commands, and one with commands and no program
-      writes each command by its words alone and says that info.program
-      names the program; either way the section opens with the notation of
-      the usage lines. A file's path is written as one code span, its fence
-      longer than any run of backticks in the path, as CommonMark reads a
-      code span. The manual reads commands, so a question blocking
-      them makes it a draft and their problems are marked in it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/consequences]
+      The design already says most of what a person needs to run a command.
+      The keys of commands are the words typed after the program's name.
+      Each command has its summary, description and permission, its
+      arguments in order, and its options. It has the files that it reads
+      and writes, what it prints, and every exit status with what it means.
+
+      Two things have no home. One is the program's name, so no command can
+      be written as a person types it. The other is what a person does after
+      a command exits with a status other than 0. That is the command's
+      answer to a problem type's remedy.
+    decision: |
+      info gains program, the name that a person types to run the system's
+      command-line interface. A command gains remedies, keyed by an exit
+      status that its exitCodes lists. A remedy is what the person who ran
+      it does next, in their words. Both are optional plain text, with no
+      reference in them. A remedy keyed by status 0, which is success, is an
+      error at that remedy. So is one keyed by a status that the command's
+      exitCodes does not list. The rule is exit_code, the same in both
+      builds.
+
+      specarch document manual gains a Commands section after the pages. It
+      has a section per command, in the order of their words. Each section
+      holds these:
+
+      - its summary and description;
+      - its usage line: the program's name and the command's words. Each
+        argument is in angle brackets, with square brackets around one that
+        may be left out, and ... after one that is repeatable. Each option
+        follows, and a boolean one is the switch alone;
+      - who runs it: anyone for the permission public, otherwise the roles
+        that a person holds that grant its permission;
+      - whether it is deprecated, or switched by a setting;
+      - a table of its arguments, and one of its options, with an option's
+        enum values named;
+      - what it reads and writes, or that it writes no file;
+      - what it prints on standard output and on standard error;
+      - a table of its exit statuses in number order, each with what it
+        means and its remedy.
+
+      A specification with no commands gets the section as one sentence that
+      names commands. One with commands and no program writes each command
+      by its words alone, and says that info.program names the program.
+      Either way, the section opens with the notation of the usage lines.
+
+      A file's path is written as one code span. Its fence is longer than
+      any run of backticks in the path, as CommonMark reads a code span. The
+      manual reads commands. So a question that blocks them makes it a
+      draft, and their problems are marked in it.
     consequences: |
-      An existing specification reads as before: both keys are optional
-      and no rule refuses their absence. Every manual gains the Commands
-      section, a sentence where the specification has no commands, and
-      its opening line counts the commands beside the tasks and pages.
-      SpecArch's own specification names its program and gives its
-      commands their remedies, and its implementation file names an output
-      folder for the manual, so docs/manual.md is SpecArch's command-line
-      manual, kept current by CI; its sections for roles, menus, flows and
-      pages are each one sentence, since SpecArch has none. What is still
-      not written: an example of a command line with what it answers, and
-      a command's shorter option names.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-165.yaml#/decisions/ADR-165/why]
+      An existing specification reads as before. Both keys are optional, and
+      no rule refuses their absence. Every manual gains the Commands
+      section, a sentence where the specification has no commands. Its
+      opening line counts the commands beside the tasks and pages.
+
+      SpecArch's own specification names its program and gives its commands
+      their remedies. Its implementation file names an output folder for the
+      manual. So docs/manual.md is SpecArch's command-line manual, kept
+      current by CI. Its sections for roles, menus, flows and pages are each
+      one sentence, since SpecArch has none.
+
+      Two things are still not written: an example of a command line with
+      what it answers, and a command's shorter option names.
     why: |
-      program under info rather than on commands or in an implementation
-      file, because the name a person types is part of the interface, the
-      same in every stack, and one name holds for the whole specification;
-      commands keeps its keys the words after it, as it did. remedies as
-      a mapping beside exitCodes rather than an object in place of each
-      exitCodes string, because every specification with commands writes
-      exitCodes as strings, and retyping it would turn each into an error;
-      a mapping keyed by status keeps the strings and gives the rule
-      something to check. Plain text, optional, with no reference, as a
-      problem type's remedy is (ADR-160): it is advice to a person,
-      nothing generates from it, and a status's meaning often already
-      says what to do. Status 0 refused, because a remedy for success
-      would read as a failure in the manual. Commands sorted by their
-      words, because a reader looks a command up by name; the technical
-      specification keeps the design's order. The program's name taken
-      from the specification, not from the binary a stack builds, because
-      the manual is written before any is built. Compiler test: a
-      specification with commands and no program still gets every
-      command, by its words, and the sentence naming the key. Acceptance
-      test: a person reads the usage line, the options and what to do
-      after a failure before the program exists, and a remark on one
+      program goes under info, and not on commands or in an implementation
+      file. The name that a person types is part of the interface, the same
+      in every stack. One name holds for the whole specification. commands
+      keeps its keys the words after it, as it did.
+
+      remedies is a mapping beside exitCodes, and not an object in place of
+      each exitCodes string. Every specification with commands writes
+      exitCodes as strings. A change of its type would turn each into an
+      error. A mapping keyed by status keeps the strings, and gives the rule
+      something to check.
+
+      Plain text, optional, with no reference, as a problem type's remedy is
+      (ADR-160). It is advice to a person, and nothing generates from it. A
+      status's meaning often already says what to do. Status 0 is refused,
+      because a remedy for success would read as a failure in the manual.
+
+      The manual sorts commands by their words, because a reader looks a
+      command up by name. The technical specification keeps the design's
+      order. The program's name comes from the specification, not from the
+      binary that a stack builds, because the manual is written before any
+      is built.
+
+      Compiler test: a specification with commands and no program still gets
+      every command, by its words, and the sentence that names the key.
+      Acceptance test: a person reads the usage line, the options, and what
+      to do after a failure, before the program exists. A remark on one
       names the command and the key to change.
     satisfies: [SA-90]
     cites:

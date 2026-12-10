@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 6 stakeholders, 10 needs and 153 require
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 778 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 649 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -66,16 +66,16 @@ What the stakeholders said they need, before it was shaped into requirements, an
 | SA-154 | functional | should | accepted | A specification shall name its delivery mode, scrum or waterfall, in info.deliveryMode. The validator shall warn at a missing mode and at a record of the other mode. |
 | SA-155 | functional | should | accepted | A scrum specification shall keep each cycle as a record in records/cycles/. The validator shall check the queue of each cycle and the checks before it closes. |
 | SA-156 | functional | should | accepted | A waterfall specification shall keep each gate sign-off in records/gate-signoffs/, with the digest of each locked file. The validator shall warn at a locked file that changed without approval. |
-| SA-31 | functional | should | accepted | specarch generate tests shall write, through the plug-in for an implementation file's stack, one test per design test and one per worked example, in Go, in Swift with Swift Testing, or in Dart with package:test or flutter_test, setting up the fixture, making the call and checking the expected outcome through a harness the project writes, so that the generated tests are the same on every project of that language. |
-| SA-120 | functional | should | proposed | specarch generate tests, given a module and the estate it belongs to, shall write one integration test per call the module makes into another module of the estate, pinning both modules by name and version, with the golden path and the red paths the called operation's contract implies, in the test language of the calling module's implementation file, the tests of the calls into one module in one file of their own. |
-| SA-29 | functional | must | accepted | A specification shall be able to declare the dependencies an operation calls with a time limit per call, an idempotency key on an operation, the validity of an entity's records, how a session ends, and a guard on a data change, and specarch validate shall check each against the design and derive the red cases each implies. |
-| SA-28 | functional | should | accepted | specarch derive shall write a draft test for every derived case that no test covers, and shall never overwrite a test or write one for a subject an open must or should question holds up. |
-| SA-111 | functional | should | proposed | specarch derive shall draft the fixture, input and expected outcome of a derived case wherever the design fixes them, shall add them on request to a test that has none, and the test plan shall say how many tests the tests target writes with their bodies. |
-| SA-27 | functional | should | accepted | A design test may carry its fixture, input and expected outcome as structured data in the design's own vocabulary, and the validator shall check that data against the design. |
-| SA-21 | functional | must | accepted | specarch validate shall rank every test case it derives as critical, frequent or other, from the harm of the requirements its subject satisfies and from how often users get its field wrong, and shall warn only for the critical and frequent cases no test covers. |
-| SA-22 | functional | must | accepted | specarch document shall list in the test plan, under Derived cases left out, every derived case of rank other that no test covers, with its subject and the reason it was left out, and shall show each requirement's harm in the traceability matrix once a requirement names one. |
-| SA-128 | functional | should | proposed | specarch generate tests --package <environment> shall write a test package of one specification for one of its environments - every test, and every chosen derived case no test covers drafted as derive drafts it, each as a request to the environment's servers with what its answer must show, or with the reason it cannot run from outside - holding back a test an open must or should question holds up until it is answered, and holding no credential; specarch run shall run the package against the environment, signing each role in with headers it is given and putting a case's records in place through a program it is given, and write the results as JUnit XML that specarch log test-run maps back to each test, or to a derived case's subject. |
-| SA-131 | functional | should | proposed | specarch extract tests shall read existing test scripts and test sheets, complete or not - Gherkin feature files and CSV, TSV or Excel sheets - into tests inferred from them, each citing where it was read, with one must question for the subject each exercises and one for each given, step or expected result the script leaves out, and specarch merge shall keep those tests and the questions that block only them, so that once the questions are decided and their answers written, each test joins the test package. |
+| SA-31 | functional | should | accepted | specarch generate tests shall write one test for each design test and one for each worked example. It writes them through the plug-in for an implementation file's stack. The tests are in Go, in Swift with Swift Testing, or in Dart with package:test or flutter_test. Each test sets up the fixture, makes the call and checks the expected outcome through a harness that the project writes. So the generated tests are the same on every project of that language. |
+| SA-120 | functional | should | proposed | Take a module and the estate it belongs to. specarch generate tests shall write one integration test for each call that the module makes into another module of the estate. Each test pins both modules by name and version. It has the golden path and the red paths that the called operation's contract implies. It is in the test language of the calling module's implementation file. The tests of the calls into one module go in one file of their own. |
+| SA-29 | functional | must | accepted | A specification shall be able to declare the dependencies that an operation calls, with a time limit for each call. It shall be able to declare an idempotency key on an operation, and the validity of an entity's records. It shall be able to declare how a session ends, and a guard on a data change. specarch validate shall check each against the design and derive the red cases that each implies. |
+| SA-28 | functional | should | accepted | specarch derive shall write a draft test for every derived case that no test covers. It shall never overwrite a test. It shall never write a test for a subject that an open must or should question holds up. |
+| SA-111 | functional | should | proposed | specarch derive shall draft the fixture, input and expected outcome of a derived case wherever the design fixes them. On request, it shall add them to a test that has none. The test plan shall say how many tests the tests target writes with their bodies. |
+| SA-27 | functional | should | accepted | A design test may carry its fixture, input and expected outcome as structured data, in the design's own vocabulary. The validator shall check that data against the design. |
+| SA-21 | functional | must | accepted | specarch validate shall rank every test case it derives as critical, frequent or other. It ranks a case from the harm of the requirements that its subject satisfies, and from how often users get its field wrong. It shall warn only for the critical and frequent cases that no test covers. |
+| SA-22 | functional | must | accepted | specarch document shall list in the test plan, under Derived cases left out, every derived case of rank other that no test covers. It gives the case's subject and the reason it was left out. Once a requirement names a harm, the traceability matrix shall show each requirement's harm. |
+| SA-128 | functional | should | proposed | specarch generate tests --package <environment> shall write a test package of one specification for one of its environments. The package holds every test, and every chosen derived case that no test covers, drafted as derive drafts it. Each case is a request to the environment's servers with what its answer must show, or the reason it cannot run from outside. The package holds back a test that an open must or should question holds up, until the question is answered. It holds no credential. specarch run shall run the package against the environment. It signs each role in with headers that it is given. It puts a case's records in place through a program that it is given. It writes the results as JUnit XML. specarch log test-run maps the results back to each test, or to a derived case's subject. |
+| SA-131 | functional | should | proposed | specarch extract tests shall read existing test scripts and test sheets, complete or not. They are Gherkin feature files, and CSV, TSV or Excel sheets. It reads them into tests inferred from them, and each test cites where it was read. It writes one must question for the subject that each test exercises. It writes one more for each given, step or expected result that the script leaves out. specarch merge shall keep those tests and the questions that block only them. So once the questions are decided and their answers written, each test joins the test package. |
 | SA-33 | functional | must | accepted | A specification shall be able to say how sensitive a field is, that it is encrypted at rest and how it is still found, and that an entity is audited or deleted softly, and specarch validate shall check each against the design and derive the cases a soft delete implies. |
 | SA-34 | functional | must | accepted | A specification shall be able to say that an operation answers a page of an entity's records with the fields it searches, filters and sorts by and its page size, the limits a client keeps to, and the catalogue of problem types its refusals answer with, and specarch validate shall check each against the design and derive the cases each implies. |
 | SA-35 | functional | must | accepted | A specification shall be able to declare the jobs the system runs on its own, with what starts each, the role it acts as, what it reads, writes, calls and publishes, and how it retries, and the menus that lead to its pages; specarch validate shall check each against the design, and a job shall be a subject of tests with the cases it implies. |
@@ -131,8 +131,8 @@ What the stakeholders said they need, before it was shaped into requirements, an
 | SA-115 | functional | should | proposed | specarch generate ui shall write, through specarch-gen-ui-vue-htm, the screens of a specification for the web with no build step, on Vue's runtime-only build with htm, from an implementation file in JavaScript whose ui target is platform web and framework vue-htm, so that the menus, pages and actions a project kept as data files, its pages and its vendor manifest follow the specification, are compared by generate --check, and load under a content security policy with neither unsafe-eval nor unsafe-inline. |
 | SA-134 | functional | should | accepted | specarch document shall write every document target in English or in Indonesian, named with --language en or id, keeping the technical terms practitioners say in English, with English the default. |
 | SA-150 | functional | should | accepted | A specification shall describe scenarios, each one case told as an ordered sequence of steps across the operations, requirements, entity changes and tests its design defines, for one stakeholder and under one topic, with alternative and failure branches as steps under a condition; specarch validate shall check every name a scenario gives and warn of a requirement of priority must that no scenario names, and the requirements, technical specification and traceability documents shall show the scenarios by topic with a sequence diagram and trace requirements to scenarios and back. |
-| SA-146 | functional | must | accepted | specarch validate shall warn, in both builds, at the element to change and in the problems file, about seven design weaknesses a specification shows before code exists - object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only - and a specification shall be able to say what they read - the security controls a requirement asks for (separationOfDuties, auditTrail), that an entity's records are appendOnly, that a field is hashed at rest, and how long a secret setting's value is used (rotation). |
-| SA-147 | functional | must | accepted | The problems file's SARIF log shall tag each design security rule it lists under tool.driver.rules with properties.tags [security], under a rule id that stays the same from release to release, so a tool reading the log beside its findings in the code groups and cites them. |
+| SA-146 | functional | must | accepted | specarch validate shall warn, in both builds, about seven design weaknesses that a specification shows before code exists. It shall warn at the element to change and in the problems file. The seven are object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only. A specification shall be able to say what these rules read. It can name the security controls that a requirement asks for (separationOfDuties, auditTrail). It can say that an entity's records are appendOnly, and that a field is hashed at rest. It can say how long a secret setting's value is used (rotation). |
+| SA-147 | functional | must | accepted | The problems file's SARIF log shall list each design security rule under tool.driver.rules, tagged with properties.tags [security]. The rule id shall stay the same from release to release. So a tool that reads the log beside its findings in the code groups and cites them. |
 | SA-7 | functional | must | accepted | specarch document and specarch generate shall write only into the folder the target owns, and with --check shall fail when the committed output differs. |
 | SA-8 | functional | must | accepted | Every generated file shall name its source specification, version and meta-model, and a hand-written Markdown document shall change only between its markers. |
 | SA-26 | functional | should | accepted | specarch document shall write the change and defect register and the release notes from the records beside a specification, kept current with --check like the other documents. |
@@ -151,12 +151,12 @@ What the stakeholders said they need, before it was shaped into requirements, an
 | SA-121 | functional | should | proposed | specarch generate deploy shall write, through specarch-gen-deploy, each deployment of an implementation file as a Compose file, Kubernetes manifests or a cloud-init file per host, as the deploy target's settings name the form, from the specification's environments, configuration, migrations, release and rollback and the deployment's servers, links and values; shall write the release, the rollback and each migration as a runbook; shall write, for a Compose deployment named under fresh, the script that builds an environment from nothing, loads the migrations and the seed, runs the implementation's test suite there and tears it down; and shall reference every secret where the form reads it from the host, never writing a value for it. |
 | SA-148 | functional | should | accepted | specarch document brd shall write brd.md, the business requirements document in the order of the business requirements specification of ISO/IEC/IEEE 29148, and specarch document books shall write four books from the same documents the Markdown targets write - business-requirements, requirements-specification, technical-specification and test-document, as PDF or Word (ADR-249) - each with front matter taken from the specification and its records, a table of contents, bookmarks, ids that link to the entry describing them, the problems and gaps marked at their entries and gathered in one list, tagged structure and real text on A4 pages, the same bytes for the same input; an incomplete or invalid specification shall still get all four books. |
 | SA-149 | functional | should | accepted | specarch document shall write every Markdown document as Markdown, Word (.docx) or PDF, and the books as PDF or Word, chosen with one option, --format md, docx, pdf, several of them or all, or by the formats the target's entry under targets lists; the Word and PDF forms shall be rendered from the Markdown and carry its text, ids, links, tables, table of contents and the marks of every problem and gap with one list of them, and every format shall be the same bytes for the same input, so --check and approve compare each. |
-| SA-32 | functional | must | accepted | SpecArch shall ship versioned idioms that say how each recurring implementation concern is done per stack, apply them to every implementation file by default, let a file exclude or override one with the reason, and check the result, starting with the type rendering of every field on Go and on PostgreSQL, SQL Server, Oracle and MariaDB. |
-| SA-135 | functional | must | proposed | A specification shall state its intent in the requirements stage, every key optional, with problem (one per specification), goals with measure, baseline, target, by, priority, status and measuredBy, outOfScope with until and the needs it rules out, and qualityGoals with rank, a quality characteristic of ISO/IEC 25010 and the quality requirements that make it concrete; a need shall name the goals it serves under goals and a decision the quality goals it weighed under weighs, and specarch validate shall report a reference to a stakeholder, monitor, need, requirement, goal or quality goal that does not exist as the error of that kind at the entry, and a goal's by or an out-of-scope entry's until that names no planned or released release as record_ref. |
-| SA-136 | functional | must | proposed | specarch validate shall warn, at the entry and in the problems file, problem_missing when a specification on meta-model 1.0.0 or later has requirements and no problem and no must question blocks it, goal_unmeasured at an accepted goal without measure or target, goal_unserved at an accepted goal no accepted need names, need_without_goal at an accepted need naming no goal once any goal exists, scope_conflict at an accepted requirement's need that an out-of-scope entry rules out, and quality_goal_rank at quality goals that share a rank; on the lean profile problem_missing shall not be warned but asked as the first question of specarch gaps --next. |
-| SA-137 | functional | must | proposed | specarch document intent shall write intent.md with the problem, the goals with their measures, what is out of scope and the quality goals in rank order; the techspec's chapter 1, Introduction and goals, shall open with the intent parts in the shape of arc42 section 1 and the traceability matrix shall gain a goal column, both only when the specification states intent; and document progress shall add, per goal, the baseline, the target, the latest value a monitor read and the share of its requirements met. |
-| SA-138 | functional | must | proposed | specarch gaps --next shall put the intent first, so that a specification with requirements and no problem, and then an accepted goal with no measure or target, is asked for that before any open question, on every profile, with the key to write, and the exit status shall stay that of the open questions and errors alone. |
-| SA-139 | functional | must | proposed | specarch init shall take --problem, --goal and --out-of-scope, the last two repeatable, and write problem.statement, a GOAL-n and an OUT-n for each with status proposed for the goals; when standard input is a terminal and none of them is given, init shall ask the three questions there, an empty answer skipping one, so the analyst answers in sentences and the keys are written for them. |
+| SA-32 | functional | must | accepted | SpecArch shall ship versioned idioms that say how each recurring implementation concern is done on each stack. It shall apply them to every implementation file by default. It shall let a file exclude or override one, with the reason, and check the result. The first idiom is the type rendering of every field on Go and on PostgreSQL, SQL Server, Oracle and MariaDB. |
+| SA-135 | functional | must | proposed | A specification shall state its intent in the requirements stage, with every key optional. The intent has a problem (one per specification). It has goals with measure, baseline, target, by, priority, status and measuredBy. It has outOfScope with until and the needs that each entry rules out. It has qualityGoals with rank, a quality characteristic of ISO/IEC 25010, and the quality requirements that make it concrete. A need shall name the goals it serves under goals. A decision shall name the quality goals it weighed under weighs. specarch validate shall report a reference that does not exist as the error of its kind, at the entry. The reference can be to a stakeholder, monitor, need, requirement, goal or quality goal. It shall report a goal's by, or an out-of-scope entry's until, that names no planned or released release as record_ref. |
+| SA-136 | functional | must | proposed | specarch validate shall warn at the entry and in the problems file. It shall warn problem_missing when a specification on meta-model 1.0.0 or later has requirements and no problem, and no must question blocks it. It shall warn goal_unmeasured at an accepted goal without measure or target. It shall warn goal_unserved at an accepted goal that no accepted need names. It shall warn need_without_goal at an accepted need that names no goal, once any goal exists. It shall warn scope_conflict at an accepted requirement's need that an out-of-scope entry rules out. It shall warn quality_goal_rank at quality goals that share a rank. On the lean profile, problem_missing shall not be warned. It shall be asked as the first question of specarch gaps --next instead. |
+| SA-137 | functional | must | proposed | specarch document intent shall write intent.md. It holds the problem, the goals with their measures, what is out of scope, and the quality goals in rank order. The techspec's chapter 1, Introduction and goals, shall open with the intent parts in the shape of arc42 section 1. The traceability matrix shall gain a goal column. Both of these changes happen only when the specification states intent. document progress shall add, for each goal, the baseline, the target, the latest value that a monitor read, and the share of its requirements met. |
+| SA-138 | functional | must | proposed | specarch gaps --next shall put the intent first, on every profile. First, it shall ask for the problem of a specification that has requirements and no problem. Then it shall ask for the measure or target of an accepted goal that has none. It shall ask for these before any open question, with the key to write. The exit status shall stay that of the open questions and errors alone. |
+| SA-139 | functional | must | proposed | specarch init shall take --problem, --goal and --out-of-scope; the last two can be repeated. It shall write problem.statement, and a GOAL-n and an OUT-n for each given value, with status proposed for the goals. When standard input is a terminal and none of them is given, init shall ask the three questions there. An empty answer skips a question. So the analyst answers in sentences, and init writes the keys for them. |
 | SA-11 | functional | must | accepted | A specification shall be a folder tree with one root file, specarch.yaml, and one folder per life-cycle stage it keeps, in which a file holds one or a few objects of one kind. |
 | SA-12 | functional | must | accepted | A specification shall be able to hold every stage of the life cycle, from stakeholders and needs through requirements, design, implementation, tests, deployment, commissioning and operation, each optional until the project reaches it. |
 | SA-23 | functional | must | accepted | The validator shall check the records kept beside a specification (change requests, defects, releases, incidents, commissioning runs and approvals) against their schema and against the specification they point into, without the specification pointing back at them. |
@@ -199,23 +199,23 @@ What the stakeholders said they need, before it was shaped into requirements, an
 | SA-2 | functional | must | accepted | Every reference inside a specification shall resolve to an object of the right kind in the same specification, wherever its file is in the tree. |
 | SA-3 | functional | must | accepted | Every check constraint, condition of a unique constraint and formula shall parse and type-check in the fixed expression language. |
 | SA-4 | functional | must | accepted | Every worked example's formula, evaluated on its inputs with exact arithmetic, shall give its expected value. |
-| SA-5 | functional | must | accepted | Access shall be fail-closed; every permission used is declared, and every declared permission is granted by a role or is public. |
-| SA-6 | interface | must | accepted | Every problem shall be reported, one line each, with file, line, YAML path and rule; the exit status is 0 when valid, 1 when invalid, 2 on a usage or read error. |
+| SA-5 | functional | must | accepted | Access shall be fail-closed. Every permission used is declared, and a role grants every declared permission, or the permission is public. |
+| SA-6 | interface | must | accepted | Every problem shall be reported, one line each, with file, line, YAML path and rule. The exit status is 0 when valid, 1 when invalid, and 2 on a usage or read error. |
 | SA-9 | constraint | must | accepted | A specification and its implementations shall be separate files; a specification holds no stack-specific key and an implementation file adds no design. |
 | SA-10 | functional | must | accepted | An implementation file's implements and pointers shall resolve in the specification it names, at the same version. |
-| SA-51 | interface | must | accepted | specarch shall list every problem of a specification, valid or not, in one problems file and its SARIF 2.1.0 form, each error, warning and open question with a stable id, file, line and column, JSON pointer, rule, a message saying how to fix it, and notes at the sources it came from and the entries it blocks, and every file specarch writes shall mark the entry a problem touches. |
-| SA-74 | interface | must | accepted | specarch model shall print, in both builds, one JSON document in RFC 8785's canonical form that holds, for every specification of the folders given, the merged document, every node's file, line and column, every resolved reference with the keyword that made it, the layout problems, and each implementation file and estate, so that a program reads a specification as specarch does without a loader of its own. |
-| SA-95 | functional | must | accepted | specarch shall read every file by the version its version line declares, 1.0.0 and any later 1.0 patch, and every earlier version beside it (0.3, 0.2 and 0.1 of the meta-model, 0.1 of the other formats), each earlier version with a warning naming specarch upgrade; a version line it does not read shall be an error at the line, the file read as 1.0.0 so that every other problem is still listed; and a key meta-model 1.0.0 renamed shall be read under its old spelling as its replacement, with a warning, until 2.0.0. |
-| SA-100 | functional | must | proposed | specarch try shall evaluate one algorithm's formula, in both builds, on each of its worked examples or on inputs given on the command line, with the specification's definition of the algorithm or a proposed one read from a file in its place, and print for each evaluation its inputs, every operation and call of the formula with the value it gave, in the order they were computed, the result and, for an example, the expected value and whether it holds. |
-| SA-126 | functional | must | proposed | The validator shall warn, in both builds, at a binding of an implementation file whose framework no element of the design needs, unless an idiom of the file's stacks approves the framework under technologies or the binding is decided in an accepted decision that satisfies a requirement and names under alternatives the simpler option it rejected; the warning shall name what would justify the binding. |
+| SA-51 | interface | must | accepted | specarch shall list every problem of a specification, valid or not, in one problems file and its SARIF 2.1.0 form. Each error, warning and open question has a stable id, file, line and column, JSON pointer and rule. Each has a message that says how to fix it. Each has notes at the sources it came from and at the entries it blocks. Every file that specarch writes shall mark the entry that a problem touches. |
+| SA-74 | interface | must | accepted | specarch model shall print, in both builds, one JSON document in RFC 8785's canonical form. For every specification of the folders given, it holds the merged document and every node's file, line and column. It also holds every resolved reference with the keyword that made it, and the layout problems. It also holds each implementation file and estate. So a program reads a specification as specarch does, without a loader of its own. |
+| SA-95 | functional | must | accepted | specarch shall read every file by the version that its version line declares: 1.0.0 and any later 1.0 patch. It shall also read every earlier version beside it: 0.3, 0.2 and 0.1 of the meta-model, and 0.1 of the other formats. Each earlier version gets a warning that names specarch upgrade. A version line that specarch does not read shall be an error at the line. The file is then read as 1.0.0, so that every other problem is still listed. A key that meta-model 1.0.0 renamed shall be read under its old spelling as its replacement, with a warning, until 2.0.0. |
+| SA-100 | functional | must | proposed | specarch try shall evaluate one algorithm's formula, in both builds. It evaluates the formula on each of its worked examples, or on inputs given on the command line. It uses the specification's definition of the algorithm, or a proposed one read from a file in its place. For each evaluation, it shall print the inputs. It shall print every operation and call of the formula with the value it gave, in the order they were computed. It shall also print the result and, for an example, the expected value and whether it holds. |
+| SA-126 | functional | must | proposed | The validator shall warn, in both builds, at a binding of an implementation file whose framework no element of the design needs. It shall not warn when an idiom of the file's stacks approves the framework under technologies. It shall not warn when an accepted decision decides the binding, satisfies a requirement, and names under alternatives the simpler option that it rejected. The warning shall name what would justify the binding. |
 | SA-152 | functional | should | accepted | The validator shall warn once at each text of a specification that breaks a measurable rule of its writing standard, Simplified Technical English by default. |
 | SA-153 | functional | should | accepted | The validator shall check the text of a specification against Bahasa Indonesia Teknik Sederhana when info.writingStandard names bits. |
-| SA-140 | functional | must | proposed | A specification shall keep beside it, as records in records/work-packages/, each work package of the delivery - its ID, its release, a title, the requirements it holds by ID (its only content), the packages it comes after, the person or team it is assigned to, its status (proposed, planned, ready, in-progress, done, withdrawn), its effort in the change record's shape and why - and specarch validate shall report, in both builds, a requirement that is not one of the specification or is named by pointer, a release with no record and a package with no record as record_ref at the entry, and a chain of after links that comes back to its package as work_package_cycle, an error at each link on the cycle naming the chain. |
-| SA-141 | functional | must | proposed | specarch validate shall warn, at the work-package record and in the problems file, in both builds and never at a withdrawn package, work_package_order at a requirement whose satisfying element names an element that only packages outside the package's after chain build, work_package_overlap at a requirement two packages hold, work_package_release at a requirement whose release is not the package's, work_package_unconfigured at a requirement that adds a setting with no default that no deployment of an implementation file gives a value once any deployment gives one, work_package_not_ready at a package marked ready whose requirement is not accepted or has no acceptance criteria, whose satisfying element an open question blocks, or which warns work_package_order, and work_package_unverified at a package marked done with a golden or red test of its requirements that has no passed result in the test-run records. |
-| SA-142 | functional | must | proposed | specarch document progress shall list, once a work-package record exists, each package with its release, status, assignee, the packages it comes after, its requirements, its effort and what blocks it, and the accepted requirements of a planned release that no package holds as unplanned; and specarch document testplan shall group the design tests by the work package whose requirements they verify, so a package is tested as it lands. |
-| SA-143 | functional | must | proposed | specarch plan shall propose work packages for the accepted requirements of a planned release (or of the release --release names, with the accepted requirements that name no release) that no package not withdrawn holds, grouping requirements met by a common design element, merging groups that need each other and ordering the rest by the reference graph so a package comes after the packages that build what its elements need, and write each as a work-package record with status proposed under the next free ID; and specarch plan --next shall print the first package by ID that is planned or ready, whose after packages are done or withdrawn and that neither work_package_not_ready nor work_package_order would warn of, or each candidate with what it waits on when none can start. |
-| SA-144 | functional | must | proposed | specarch plan --brief shall print one page for a work package that a programmer or an agent can work from alone - whether it can start and why not, its requirements with their acceptance criteria, the design elements that meet them, the tests that verify them, the goals its requirements' needs serve, the out-of-scope entries that rule out one of those needs and the others by ID, the quality goals in rank order, and for DevOps the settings, migrations, jobs, processes and monitors it adds or reaches. |
-| SA-145 | functional | must | proposed | specarch plan --export shall write every work package for a tracker as CSV (quoted as RFC 4180 quotes, with LF line breaks, a list of IDs in one cell separated by commas) or JSON on standard output, and specarch plan --import shall read such a file back and write into each record only what the tracker owns - status, assignedTo and effort - warning, with both values, at a field the specification owns (title, release, after, requirements) that the file changes, at a status or hours that are not valid, at a row naming no package, and at a column it does not read. |
+| SA-140 | functional | must | proposed | A specification shall keep each work package of the delivery beside it, as a record in records/work-packages/. A record holds its ID, its release, a title and the requirements it holds by ID (its only content). It also holds the packages it comes after and the person or team it is assigned to. It also holds its status (proposed, planned, ready, in-progress, done, withdrawn), its effort in the change record's shape, and why. specarch validate shall report record_ref at the entry, in both builds, in four cases. The first case is a requirement that is not one of the specification. The second is a requirement that the record names with a pointer. The third is a release with no record, and the fourth is a package with no record. validate shall report a chain of after links that comes back to its package as work_package_cycle. This is an error at each link on the cycle, and it names the chain. |
+| SA-141 | functional | must | proposed | specarch validate shall warn at the work-package record and in the problems file, in both builds, and never at a withdrawn package. It shall warn work_package_order at a requirement whose satisfying element names an element that only packages outside the package's after chain build. It shall warn work_package_overlap at a requirement that two packages hold. It shall warn work_package_release at a requirement whose release is not the package's. It shall warn work_package_unconfigured at a requirement that adds a setting with no default, when no deployment of an implementation file gives it a value. This warning applies once any deployment gives a value. It shall warn work_package_not_ready at a package marked ready in three cases. In the first, its requirement is not accepted or has no acceptance criteria. In the second, an open question blocks its satisfying element. In the third, the package warns work_package_order. It shall warn work_package_unverified at a package marked done with a golden or red test of its requirements. That test has no passed result in the test-run records. |
+| SA-142 | functional | must | proposed | Once a work-package record exists, specarch document progress shall list each package. It shall give its release, status, assignee, the packages it comes after, its requirements, its effort and what blocks it. It shall also list as unplanned the accepted requirements of a planned release that no package holds. specarch document testplan shall group the design tests by the work package whose requirements they verify. So a package is tested as it lands. |
+| SA-143 | functional | must | proposed | specarch plan shall propose work packages for the accepted requirements that no package which is not withdrawn holds. These are the accepted requirements of a planned release. With --release, they are the requirements of the release it names, with the accepted requirements that name no release. plan shall group requirements that a common design element meets, and merge groups that need each other. It shall order the rest by the reference graph, so a package comes after the packages that build what its elements need. It shall write each as a work-package record with status proposed, under the next free ID. specarch plan --next shall print the first package by ID that can start. That package is planned or ready, its after packages are done or withdrawn, and neither work_package_not_ready nor work_package_order would warn of it. When none can start, plan --next shall print each candidate with what it waits on. |
+| SA-144 | functional | must | proposed | specarch plan --brief shall print one page for a work package, so a programmer or an agent can work from it alone. The page says whether the package can start and why not. It gives its requirements with their acceptance criteria, the design elements that meet them and the tests that verify them. It gives the goals that its requirements' needs serve. It gives the out-of-scope entries that rule out one of those needs, and the others by ID. It gives the quality goals in rank order. For DevOps, it gives the settings, migrations, jobs, processes and monitors that the package adds or reaches. |
+| SA-145 | functional | must | proposed | specarch plan --export shall write every work package for a tracker on standard output, as CSV or JSON. The CSV is quoted as RFC 4180 quotes, with LF line breaks, and a list of IDs is in one cell, separated by commas. specarch plan --import shall read such a file back. It shall write into each record only what the tracker owns: status, assignedTo and effort. It shall warn, with both values, at a field that the specification owns (title, release, after, requirements) that the file changes. It shall also warn at a status or hours that are not valid. It shall also warn at a row that names no package, and at a column that it does not read. |
 
 ### SA-154
 
@@ -283,76 +283,48 @@ Acceptance criteria:
 
 ### SA-31
 
-specarch generate tests shall write, through the plug-in for an implementation file's stack, one test per design test and one per worked example, in Go, in Swift with Swift Testing, or in Dart with package:test or flutter_test, setting up the fixture, making the call and checking the expected outcome through a harness the project writes, so that the generated tests are the same on every project of that language.
+specarch generate tests shall write one test for each design test and one for each worked example. It writes them through the plug-in for an implementation file's stack. The tests are in Go, in Swift with Swift Testing, or in Dart with package:test or flutter_test. Each test sets up the fixture, makes the call and checks the expected outcome through a harness that the project writes. So the generated tests are the same on every project of that language.
 
 Kind: functional; priority: should; status: accepted; verified by test; refines NEED-9.
 
 Acceptance criteria:
 
 - generate looks up specarch-gen-<target>-<stack> for an implementation file in Go before specarch-gen-<target>, and falls back to the second when the first is not on PATH.
-- The tests generated from the library lending example compile beside a harness that does nothing and an empty body for each test the design gives no call for, in Go, in Swift and in Dart for both frameworks, and a worked example's expected decimal is compared as a decimal.
+- The tests generated from the library lending example compile in Go, in Swift, and in Dart for both frameworks. They compile beside a harness that does nothing. A test that the design gives no call for has an empty body. A worked example's expected decimal is compared as a decimal.
 - The Go, Swift and Dart tests generated from one specification hold the same tests, calls and checks.
-- A Swift or Dart implementation file whose testing framework is not one the plug-in writes for is refused by name, and nothing is written.
+- Take a Swift or Dart implementation file whose testing framework is not one that the plug-in writes for. The plug-in refuses it by name, and nothing is written.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/why]
-
-**Insight:** A test the specification implies is worth most when it runs; what differs between two projects in one language (how a caller signs in, how a record is stored, how a request is sent) is the harness, so the generated file needs nothing but it.
+**Insight:** A test that the specification implies is worth most when it runs. The harness is what differs between two projects in one language. It says how a caller signs in, how a record is stored and how a request is sent. So the generated file needs nothing but the harness.
 
 ### SA-120
 
-specarch generate tests, given a module and the estate it belongs to, shall write one integration test per call the module makes into another module of the estate, pinning both modules by name and version, with the golden path and the red paths the called operation's contract implies, in the test language of the calling module's implementation file, the tests of the calls into one module in one file of their own.
+Take a module and the estate it belongs to. specarch generate tests shall write one integration test for each call that the module makes into another module of the estate. Each test pins both modules by name and version. It has the golden path and the red paths that the called operation's contract implies. It is in the test language of the calling module's implementation file. The tests of the calls into one module go in one file of their own.
 
 Kind: functional; priority: should; status: proposed; verified by test; refines NEED-9.
 
 Acceptance criteria:
 
-- generate tests --estate <estate> <module> writes one test per operation of another module the module calls through a calls entry, a list page or a picker, naming every place that calls it, the calling and the called module with their versions, the dependency, the method and path and the caller's time limit.
-- Each test runs the golden path with the operation's permission and the called module's golden input, the harness filling every required value that input does not give, checking the success status and every field the answer requires, and the red paths the called operation implies, each with the status it declares or else a refusal - denied without the permission, each required query, header or body field left out, each other answer it declares, the called module failing and the called module not answering within the time limit.
+- generate tests --estate <estate> <module> writes one test for each operation of another module that the module calls. The call can go through a calls entry, a list page or a picker. Each test names every place that calls the operation. It also names the calling and the called module with their versions, the dependency, the method and path, and the caller's time limit.
+- Each test runs the golden path with the operation's permission and the called module's golden input. The harness fills every required value that the input does not give. The golden path checks the success status and every field that the answer requires. Each test also runs the red paths that the called operation implies. Each red path expects the status that the operation declares, or else a refusal. The red paths are these: denied without the permission, and each required query, header or body field left out. They are also each other answer that the operation declares, the called module failing, and the called module not answering within the time limit.
 - A change in one called module's contract changes only the file of the calls into that module.
-- A call into a module the run does not give is named in the generated design tests' file with its place and module, and the rest is written.
+- Take a call into a module that the run does not give. The generated design tests' file names that call with its place and module, and the rest is written.
 - The Go, Swift and Dart integration tests of one module hold the same tests and checks.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 87 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-120/why]
-
-**Insight:** What breaks at the system integration test of an estate is most often a call between two modules owned by different teams; the two designs already say the request, the answers, the permission and the time limit, so a test of each call needs nothing but a harness that runs the two modules (ADR-226).
+**Insight:** At the system integration test of an estate, what breaks most often is a call between two modules owned by different teams. The two designs already say the request, the answers, the permission and the time limit. So a test of each call needs nothing but a harness that runs the two modules (ADR-226).
 
 ### SA-29
 
-A specification shall be able to declare the dependencies an operation calls with a time limit per call, an idempotency key on an operation, the validity of an entity's records, how a session ends, and a guard on a data change, and specarch validate shall check each against the design and derive the red cases each implies.
+A specification shall be able to declare the dependencies that an operation calls, with a time limit for each call. It shall be able to declare an idempotency key on an operation, and the validity of an entity's records. It shall be able to declare how a session ends, and a guard on a data change. specarch validate shall check each against the design and derive the red cases that each implies.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-9.
 
 Acceptance criteria:
 
-- A calls entry naming no declared dependency, an idempotency key naming no header parameter or sitting on a GET, a validity naming a field that is not a date, a timeout of zero, and a guard naming no entity are each reported under their rule.
-- A guard's writes on a PUT of its entity by its key or on a DELETE by its key, a delete beside a transition the entry triggers, a set of a field the entity lacks, of its key or of its state field, and a value that is neither given nor a literal of the field's type are each reported under guard.
-- An operation that calls a dependency gets the cases dependency fails and dependency times out, one with an idempotency key the repeated and reused cases, one taking a record of an entity with validity the expired case, one with a guard the concurrent write case, and every non-public subject the expired session case once a session is declared.
+- Each of these is reported under its rule. The first is a calls entry that names no declared dependency. The second is an idempotency key that names no header parameter or sits on a GET. The others are a validity that names a field that is not a date, a timeout of zero, and a guard that names no entity.
+- Each of these is reported under guard. The first is a guard's writes on a PUT of its entity by its key, or on a DELETE by its key. The second is a delete beside a transition that the entry triggers. The third is a set of a field that the entity lacks, of its key or of its state field. The fourth is a value that is neither given nor a literal of the field's type.
+- An operation that calls a dependency gets the cases dependency fails and dependency times out. One with an idempotency key gets the repeated and reused cases. One that takes a record of an entity with validity gets the expired case. One with a guard gets the concurrent write case. Once a session is declared, every non-public subject gets the expired session case.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/acceptance/2]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-29/why]
-
-**Insight:** The red paths a specification could not express, a dependency down or slow, a retry, expired data, an expired session, two writers on one record, are the ones a tester forgets and a live system meets; once the design says them, the tests follow from it like every other case.
+**Insight:** Some red paths a specification could not express: a dependency down or slow, a retry, expired data, an expired session, two writers on one record. A tester forgets these, and a live system meets them. Once the design says them, the tests follow from it like every other case.
 
 **Note:** From RFC 9110, HTTP Semantics, 2022, clause 9.2.2: A request method is idempotent if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request; PUT, DELETE and the safe methods are idempotent. <https://www.rfc-editor.org/rfc/rfc9110>
 
@@ -360,7 +332,7 @@ Acceptance criteria:
 
 ### SA-28
 
-specarch derive shall write a draft test for every derived case that no test covers, and shall never overwrite a test or write one for a subject an open must or should question holds up.
+specarch derive shall write a draft test for every derived case that no test covers. It shall never overwrite a test. It shall never write a test for a subject that an open must or should question holds up.
 
 Kind: functional; priority: should; status: accepted; verified by test; refines NEED-9.
 
@@ -369,78 +341,52 @@ Acceptance criteria:
 - A specification with uncovered chosen cases gets one test folder per case, each marked origin inferred, and validates afterwards.
 - A test folder that exists is kept as it is.
 - A subject a must question blocks gets no test, and derive names it.
-- Two subjects of different kinds that give the same name get drafts of different names, and a draft whose name is still taken is not written; derive names it and exits 1.
+- Two subjects of different kinds that give the same name get drafts of different names. A draft whose name is still taken is not written; derive names it and exits 1.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-28/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-28/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-28/why]
-
-**Insight:** The tests a specification implies are only worth listing if writing them out is cheap; a draft the author completes is cheaper than a warning the author copies.
+**Insight:** The tests that a specification implies are only worth listing if writing them out is cheap. A draft that the author completes is cheaper than a warning that the author copies.
 
 ### SA-111
 
-specarch derive shall draft the fixture, input and expected outcome of a derived case wherever the design fixes them, shall add them on request to a test that has none, and the test plan shall say how many tests the tests target writes with their bodies.
+specarch derive shall draft the fixture, input and expected outcome of a derived case wherever the design fixes them. On request, it shall add them to a test that has none. The test plan shall say how many tests the tests target writes with their bodies.
 
 Kind: functional; priority: should; status: proposed; verified by test; refines NEED-9.
 
 Acceptance criteria:
 
-- A draft of an operation's case carries a caller, a valid value of every required parameter and body field, the records those values name and the status the case answers, when the operation declares that status: the success status, 403 denied, 404 not found, 401 not signed in, 400 or 422 for a missing field or a value of the wrong form or past a limit; a value test_data would refuse is never written.
-- derive --fill adds that data at the end of each test that has none of fixture, input and expect, leaves a test of several cases whose data differ as it is and names it with the reason, and leaves a test with an input/ or expected/ folder as it is.
-- The test plan says how many of the tests that apply are generated with their bodies and counts them by kind of subject.
+- A draft of an operation's case carries a caller, and a valid value of every required parameter and body field. It carries the records that those values name. It carries the status that the case answers, when the operation declares that status. The status is the success status, 403 denied, 404 not found, or 401 not signed in. It is 400 or 422 for a missing field, or for a value of the wrong form or past a limit. A value that test_data would refuse is never written.
+- derive --fill adds that data at the end of each test that has none of fixture, input and expect. It leaves a test of several cases whose data differ as it is, and names it with the reason. It leaves a test with an input/ or expected/ folder as it is.
+- The test plan says how many of the tests that apply the tests target writes with their bodies, and counts them by kind of subject.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-111/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-111/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-111/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-111/why]
-
-**Insight:** A generated test whose body is written by hand is a test nobody runs until someone writes it; most of a call is already in the design, and saying how many bodies are owed shows what is left (ADR-213).
+**Insight:** A generated test whose body someone must write by hand is a test that nobody runs until someone writes it. Most of a call is already in the design. Saying how many bodies are owed shows what is left (ADR-213).
 
 ### SA-27
 
-A design test may carry its fixture, input and expected outcome as structured data in the design's own vocabulary, and the validator shall check that data against the design.
+A design test may carry its fixture, input and expected outcome as structured data, in the design's own vocabulary. The validator shall check that data against the design.
 
 Kind: functional; priority: should; status: accepted; verified by test; refines NEED-9.
 
 Acceptance criteria:
 
-- A fixture naming a field the entity does not have, a value of the wrong type, or a record a check constraint refuses is reported as test_data.
+- A fixture that names a field the entity does not have is reported as test_data. So is a value of the wrong type, and a record that a check constraint refuses.
 - An input naming a parameter the operation does not have, or an expected status that is not one of its responses, is reported as test_data.
 - A test with input and an input/ folder beside it is reported as test_data.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-27/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-27/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-27/why]
-
-**Insight:** A generator can only write a test from data it can read, and data checked against the design cannot describe a record that could never exist.
+**Insight:** A generator can only write a test from data that it can read. Data checked against the design cannot describe a record that could never exist.
 
 ### SA-21
 
-specarch validate shall rank every test case it derives as critical, frequent or other, from the harm of the requirements its subject satisfies and from how often users get its field wrong, and shall warn only for the critical and frequent cases no test covers.
+specarch validate shall rank every test case it derives as critical, frequent or other. It ranks a case from the harm of the requirements that its subject satisfies, and from how often users get its field wrong. It shall warn only for the critical and frequent cases that no test covers.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-9.
 
 Acceptance criteria:
 
-- An operation that satisfies no requirement with harm gets no warning for the boundary cases of its fields, and still gets one for a missing required field and for a caller without the permission.
+- Take an operation that satisfies no requirement with harm. It gets no warning for the boundary cases of its fields. It still gets one for a missing required field, and for a caller without the permission.
 - The same operation, once it satisfies a requirement with harm, gets a warning for every derived case no test covers.
 - A field with mistakes rare loses the warnings for its cases, and a field with mistakes frequent gains them.
 - A failing channel is warned about whatever the harm of the operation.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-21/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-21/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 1 is in the passive voice ("is chosen by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-21/why]
-
-**Insight:** Every case a design implies cannot be tested on every project, so the sample is chosen by risk, and the risk is read from the specification rather than from a tester's memory.
+**Insight:** A project cannot test every case that a design implies, so it chooses the sample by risk. The risk is read from the specification, not from a tester's memory.
 
 **Note:** From ISO/IEC/IEEE 29119-1, Software and systems engineering, Software testing, Part 1, General concepts, 2022, clause 4.1.6: Exhaustive testing is not possible in practice, so the tests run are a sample of all the tests that could be run.
 
@@ -450,74 +396,48 @@ Acceptance criteria:
 
 ### SA-22
 
-specarch document shall list in the test plan, under Derived cases left out, every derived case of rank other that no test covers, with its subject and the reason it was left out, and shall show each requirement's harm in the traceability matrix once a requirement names one.
+specarch document shall list in the test plan, under Derived cases left out, every derived case of rank other that no test covers. It gives the case's subject and the reason it was left out. Once a requirement names a harm, the traceability matrix shall show each requirement's harm.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-9, NEED-3.
 
 Acceptance criteria:
 
-- The test plan of a specification with an uncovered boundary case on a subject with no harm has a row for that case, and the row is gone once a test covers it.
+- Take a specification with an uncovered boundary case on a subject with no harm. Its test plan has a row for that case. The row is gone once a test covers the case.
 - The traceability matrix of a specification with a requirement that names a harm has a Harm column, and one without has none.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-22/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-22/acceptance/0]
 
 **Insight:** A case left out is a decision, and a decision the reader cannot see is one nobody can question.
 
 ### SA-128
 
-specarch generate tests --package <environment> shall write a test package of one specification for one of its environments - every test, and every chosen derived case no test covers drafted as derive drafts it, each as a request to the environment's servers with what its answer must show, or with the reason it cannot run from outside - holding back a test an open must or should question holds up until it is answered, and holding no credential; specarch run shall run the package against the environment, signing each role in with headers it is given and putting a case's records in place through a program it is given, and write the results as JUnit XML that specarch log test-run maps back to each test, or to a derived case's subject.
+specarch generate tests --package <environment> shall write a test package of one specification for one of its environments. The package holds every test, and every chosen derived case that no test covers, drafted as derive drafts it. Each case is a request to the environment's servers with what its answer must show, or the reason it cannot run from outside. The package holds back a test that an open must or should question holds up, until the question is answered. It holds no credential. specarch run shall run the package against the environment. It signs each role in with headers that it is given. It puts a case's records in place through a program that it is given. It writes the results as JUnit XML. specarch log test-run maps the results back to each test, or to a derived case's subject.
 
 Kind: functional; priority: should; status: proposed; verified by test; refines NEED-9, NEED-10.
 
 Acceptance criteria:
 
-- generate tests --package with an environment of the specification, --out and --unapproved writes specarch-test-package.yaml with the generated header, the environment's servers that answer requests and one case per test and per chosen derived case no test covers, a derived case marked derived with its subject's element, and lists a test a must question blocks under held, naming the question.
-- A case whose test gives no request, is about a command or a page, or expects only the state after is in the package with the reason it cannot run from outside, and no case holds a credential.
-- run with the package, --base-url of a fixture service, --callers and --results writes JUnit XML with one testcase per case, named as the case, passed when the answer has the status and the body fields expected, failed naming the status or field that differs, and skipped with the reason for a case the package marks so, a role --callers does not give, or records with no --setup; it exits 0 when no case failed or errored and 1 otherwise.
+- generate tests --package with an environment of the specification, --out and --unapproved writes specarch-test-package.yaml. The file has the generated header and the environment's servers that answer requests. It has one case for each test, and for each chosen derived case that no test covers. A derived case is marked derived, with its subject's element. A test that a must question blocks is listed under held, with the question named.
+- Some cases cannot run from outside. Such a case has a test that gives no request, is about a command or a page, or expects only the state after. It is in the package with the reason it cannot run. No case holds a credential.
+- run takes the package, --base-url of a fixture service, --callers and --results. It writes JUnit XML with one testcase for each case, named as the case. A testcase is passed when the answer has the status and the body fields expected. It is failed when they differ, and it names the status or field that differs. It is skipped, with the reason, in three cases. These are a case that the package marks so, a role that --callers does not give, and records with no --setup. run exits 0 when no case failed or errored, and 1 otherwise.
 - log test-run on that JUnit XML maps each testcase to its test, and each derived case to its subject's element, with no unmapped result.
-- generate tests --package refuses another target, no --out and an environment the specification does not have with status 2; run refuses a package with several servers and neither --base-url nor --server, naming them, with status 2.
+- generate tests --package refuses with status 2 another target, no --out, and an environment that the specification does not have. run refuses with status 2 a package with several servers and neither --base-url nor --server, and names the servers.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 129 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/acceptance/2]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/acceptance/4]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 1 is in the passive voice ("is run by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-128/why]
-
-**Insight:** The tests a specification implies are only worth what a run of them in the customer's environment shows, and that environment is run by people who have neither the specification nor the project's harness; a package that holds the cases as data, run by the program that made it, needs nothing on their host but that program, and its results come back as a file the specification's own test-run record maps case by case (ADR-233).
+**Insight:** The tests that a specification implies are only worth what a run of them in the customer's environment shows. The people who run that environment have neither the specification nor the project's harness. The package holds the cases as data, and the program that made it runs it. So it needs nothing on their host but that program. Its results come back as a file that the specification's own test-run record maps case by case (ADR-233).
 
 **Note:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 8: Actual results, test results and the test execution log are dynamic test documentation items: what was run, when, and with what outcome. <https://www.iso.org/standard/79429.html>
 
 ### SA-131
 
-specarch extract tests shall read existing test scripts and test sheets, complete or not - Gherkin feature files and CSV, TSV or Excel sheets - into tests inferred from them, each citing where it was read, with one must question for the subject each exercises and one for each given, step or expected result the script leaves out, and specarch merge shall keep those tests and the questions that block only them, so that once the questions are decided and their answers written, each test joins the test package.
+specarch extract tests shall read existing test scripts and test sheets, complete or not. They are Gherkin feature files, and CSV, TSV or Excel sheets. It reads them into tests inferred from them, and each test cites where it was read. It writes one must question for the subject that each test exercises. It writes one more for each given, step or expected result that the script leaves out. specarch merge shall keep those tests and the questions that block only them. So once the questions are decided and their answers written, each test joins the test package.
 
 Kind: functional; priority: should; status: proposed; verified by test; refines NEED-8, NEED-9.
 
 Acceptance criteria:
 
-- extract tests on a feature file with a Background, a scenario with every step, one with no Then and a Scenario Outline of two examples, and a sheet with a row missing its test data and a row with nothing but its ID and title writes one test per scenario, example and row, each origin inferred with why and a citation of its line or range, and one must question per test for its subject plus one per given, step or expected result left out, each blocking that test or that key; the tree passes validate.
-- merge of a design tree and that tree keeps each read test whole under tests/ with the questions that block only it, and a line counts them.
-- After decide answers each question of a read test and the answer's keys are written, generate tests --package lists the test among the cases instead of under held, and run passes it against a service that answers as the test expects.
+- Take a feature file with a Background, a scenario with every step, one with no Then, and a Scenario Outline of two examples. Take a sheet with a row that misses its test data, and a row with nothing but its ID and title. extract tests writes one test for each scenario, example and row. Each origin is inferred, with why and a citation of its line or range. It writes one must question for each test, for its subject. It writes one more for each given, step or expected result left out, and each blocks that test or that key. The tree passes validate.
+- merge of a design tree and that tree keeps each read test whole under tests/, with the questions that block only it. A line counts them.
+- decide answers each question of a read test, and the answer's keys are written. After that, generate tests --package lists the test among the cases instead of under held. run passes it against a service that answers as the test expects.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 87 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 96 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/acceptance/2]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-131/why]
-
-**Insight:** A team that already has test scripts has the test cases a stakeholder wrote down, often with a step or a result missing; reading them into the specification, with a question for each missing part instead of a guess, puts that knowledge where the derived cases are, and the test joins the package once a person settles what is missing (ADR-235).
+**Insight:** A team that already has test scripts has the test cases that a stakeholder wrote down, often with a step or a result missing. specarch reads them into the specification, with a question for each missing part instead of a guess. This puts that knowledge where the derived cases are. The test joins the package once a person settles what is missing (ADR-235).
 
 **Note:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 8: Actual results, test results and the test execution log are dynamic test documentation items: what was run, when, and with what outcome. <https://www.iso.org/standard/79429.html>
 
@@ -2151,58 +2071,38 @@ Acceptance criteria:
 
 ### SA-146
 
-specarch validate shall warn, in both builds, at the element to change and in the problems file, about seven design weaknesses a specification shows before code exists - object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only - and a specification shall be able to say what they read - the security controls a requirement asks for (separationOfDuties, auditTrail), that an entity's records are appendOnly, that a field is hashed at rest, and how long a secret setting's value is used (rotation).
+specarch validate shall warn, in both builds, about seven design weaknesses that a specification shows before code exists. It shall warn at the element to change and in the problems file. The seven are object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only. A specification shall be able to say what these rules read. It can name the security controls that a requirement asks for (separationOfDuties, auditTrail). It can say that an entity's records are appendOnly, and that a field is hashed at rest. It can say how long a secret setting's value is used (rotation).
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-1, NEED-6.
 
 Acceptance criteria:
 
-- An operation that reaches one record by its key with permission signedIn and no row policy on its entity is warned object_unscoped at its permission; the same operation with a permission a role grants, or a row policy on the entity, is not.
-- A path parameter named loanId of type integer, and a response carrying an entity's integer primary key, are warned internal_key_exposed; the same with a uuid key is not.
+- An operation that reaches one record by its key, with permission signedIn and no row policy on its entity, is warned object_unscoped at its permission. The same operation with a permission that a role grants, or with a row policy on the entity, is not.
+- A path parameter named loanId of type integer is warned internal_key_exposed. A response that carries an entity's integer primary key is warned internal_key_exposed too. The same with a uuid key is not.
 - A 403 on an operation that reaches one record by its key with permission signedIn is warned refusal_reveals_record; a 404 in its place is not.
-- A query parameter sort or filter of type string with no enum, and a request body property sql, are warned query_from_caller; a sort parameter with an enum and a body property order are not.
-- A requirement whose controls list separationOfDuties with no set satisfying it, and a permission that satisfies such a requirement and no satisfying set names, are warned duties_unseparated; a set satisfying the requirement and naming the permission quiets both.
+- A query parameter sort or filter of type string with no enum is warned query_from_caller, and so is a request body property sql. A sort parameter with an enum and a body property order are not.
+- Two things are warned duties_unseparated. The first is a requirement whose controls list separationOfDuties with no set that satisfies it. The second is a permission that satisfies such a requirement and that no satisfying set names. A set that satisfies the requirement and names the permission quiets both.
 - An entity's password field with no atRest, and a secret setting with no rotation, are warned secret_unprotected; atRest hashed and rotation P90D quiet them.
-- A requirement whose controls list auditTrail with no entity satisfying it, an entity that satisfies it without appendOnly, an appendOnly entity that an operation deletes, and an appendOnly entity with transitions or that a command's guard names, are warned audit_not_append_only; an appendOnly entity that nothing changes quiets them.
+- Four things are warned audit_not_append_only. The first is a requirement whose controls list auditTrail with no entity that satisfies it. The second is an entity that satisfies it without appendOnly. The third is an appendOnly entity that an operation deletes. The fourth is an appendOnly entity with transitions, or one that a command's guard names. An appendOnly entity that nothing changes quiets them.
 - A hashed field in a primary key, a unique constraint, or a list's searchable, filterable or sortable is reported as at_rest or list_of.
 - Both validator builds print the same lines for each case.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/4]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/acceptance/6]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-146/why]
-
-**Insight:** A weakness written into the design is built into every stack the design is generated for, and costs least to change while it is still a line of the specification; a warning at that line, naming what to change, makes the security decision visible to the person who writes it and to the reviewer (ADR-247).
+**Insight:** A weakness written into the design is built into every stack that the design is generated for. It costs least to change while it is still a line of the specification. A warning at that line names what to change. So the security decision is visible to the person who writes it and to the reviewer (ADR-247).
 
 **Note:** From OWASP API Security Top 10, 2023, clause API1:2023: Broken object level authorisation is the most common and most damaging API weakness: an endpoint that takes an object's identifier must check that the caller may act on that object. <https://owasp.org/API-Security/editions/2023/en/0x11-t10/>
 
 ### SA-147
 
-The problems file's SARIF log shall tag each design security rule it lists under tool.driver.rules with properties.tags [security], under a rule id that stays the same from release to release, so a tool reading the log beside its findings in the code groups and cites them.
+The problems file's SARIF log shall list each design security rule under tool.driver.rules, tagged with properties.tags [security]. The rule id shall stay the same from release to release. So a tool that reads the log beside its findings in the code groups and cites them.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-1, NEED-6.
 
 Acceptance criteria:
 
-- specarch document problems over a specification that warns a design security rule writes that rule under tool.driver.rules with properties.tags holding security, and a rule that is not a security rule with no properties.
+- Take a specification that warns a design security rule. specarch document problems writes that rule under tool.driver.rules, with properties.tags that hold security. It writes a rule that is not a security rule with no properties.
 - The rule ids are the names of the Rule enum, so a second run and a later release write the same ids.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-147/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-147/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/design-security.yaml#/requirements/SA-147/why]
-
-**Insight:** SARIF readers group results by a rule's tags, and a tool that traces a finding from the specification into the code needs a name it can cite across releases (ADR-247, ADR-156).
+**Insight:** SARIF readers group results by a rule's tags. A tool that traces a finding from the specification into the code needs a name that it can cite across releases (ADR-247, ADR-156).
 
 ### SA-7
 
@@ -2650,51 +2550,33 @@ Acceptance criteria:
 
 ### SA-32
 
-SpecArch shall ship versioned idioms that say how each recurring implementation concern is done per stack, apply them to every implementation file by default, let a file exclude or override one with the reason, and check the result, starting with the type rendering of every field on Go and on PostgreSQL, SQL Server, Oracle and MariaDB.
+SpecArch shall ship versioned idioms that say how each recurring implementation concern is done on each stack. It shall apply them to every implementation file by default. It shall let a file exclude or override one, with the reason, and check the result. The first idiom is the type rendering of every field on Go and on PostgreSQL, SQL Server, Oracle and MariaDB.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-2.
 
 Acceptance criteria:
 
-- An idiom key naming no idiom, an exclusion or override without why, an override naming an unknown part or defining one it does not list, rendering a stack that is not the file's, or changing a shipped contract statement is each reported under its rule in both builds; an override copied from an older version is warned about.
-- A field that no row of the type rendering matches for a stack of the implementation file, such as a decimal wider than Oracle holds, is reported as idiom_contract.
+- Both builds report each of these under its rule: an idiom key that names no idiom, and an exclusion or override without why. They also report an override that names an unknown part, or defines a part that it does not list. They also report an override that renders a stack that is not the file's, or changes a shipped contract statement. An override copied from an older version is warned about.
+- Take a field that no row of the type rendering matches for a stack of the implementation file. An example is a decimal wider than Oracle holds. It is reported as idiom_contract.
 - An override that replaces the Oracle text rows for MAX_STRING_SIZE = EXTENDED validates without a diagnostic.
-- The shipped set holds the fifteen idioms of the first set and ui-components, each statement marked with what checks it, and every one passes the idiom schema and cites only the sources it declares.
-- A ui target's framework, given or by its platform's default, is a stack of its implementation file, so specarch idioms lists ui-components for a TypeScript file whose ui target is nextjs-carbon and not for one on plain-javascript, and an override rendering nextjs-carbon in a file on plain-javascript is reported as idiom_stack in both builds.
+- The shipped set holds the fifteen idioms of the first set and ui-components. Each statement is marked with what checks it. Every idiom passes the idiom schema and cites only the sources that it declares.
+- A ui target's framework, given or by its platform's default, is a stack of its implementation file. So specarch idioms lists ui-components for a TypeScript file whose ui target is nextjs-carbon, and not for one on plain-javascript. An override that renders nextjs-carbon in a file on plain-javascript is reported as idiom_stack in both builds.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/acceptance/4]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/idioms.yaml#/requirements/SA-32/why]
-
-**Insight:** How a decimal, a text column or a missing value is held on a stack is decided once and read by every generator and every agent; without the table each implementation file restates it in prose, each a little differently.
+**Insight:** How a stack holds a decimal, a text column or a missing value is decided once, and every generator and every agent reads it. Without the table, each implementation file restates it in prose, each a little differently.
 
 ### SA-135
 
-A specification shall state its intent in the requirements stage, every key optional, with problem (one per specification), goals with measure, baseline, target, by, priority, status and measuredBy, outOfScope with until and the needs it rules out, and qualityGoals with rank, a quality characteristic of ISO/IEC 25010 and the quality requirements that make it concrete; a need shall name the goals it serves under goals and a decision the quality goals it weighed under weighs, and specarch validate shall report a reference to a stakeholder, monitor, need, requirement, goal or quality goal that does not exist as the error of that kind at the entry, and a goal's by or an out-of-scope entry's until that names no planned or released release as record_ref.
+A specification shall state its intent in the requirements stage, with every key optional. The intent has a problem (one per specification). It has goals with measure, baseline, target, by, priority, status and measuredBy. It has outOfScope with until and the needs that each entry rules out. It has qualityGoals with rank, a quality characteristic of ISO/IEC 25010, and the quality requirements that make it concrete. A need shall name the goals it serves under goals. A decision shall name the quality goals it weighed under weighs. specarch validate shall report a reference that does not exist as the error of its kind, at the entry. The reference can be to a stakeholder, monitor, need, requirement, goal or quality goal. It shall report a goal's by, or an out-of-scope entry's until, that names no planned or released release as record_ref.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-1, NEED-6.
 
 Acceptance criteria:
 
 - A specification with problem, goals, outOfScope and qualityGoals whose references resolve validates with no error, and one without any of them reads as before.
-- A problem stakeholder, a goal's measuredBy, an out-of-scope entry's needs, a quality goal's requirements, a need's goals and a decision's weighs that name nothing are the errors stakeholder, monitor, need, requirement, goal and quality_goal at the entry, each with the closest name when there is one.
+- Each of these is an error at the entry when it names nothing. A problem stakeholder is the error stakeholder, and a goal's measuredBy is monitor. An out-of-scope entry's needs is need, and a quality goal's requirements is requirement. A need's goals is goal, and a decision's weighs is quality_goal. Each error gives the closest name when there is one.
 - Both validator builds print the same lines for the same specification.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 123 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-135/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-135/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-135/why]
-
-**Insight:** A product requirements document is written beside a full specification only for what the specification has no home for, the problem, the measured goals, the boundary and the order of qualities (ADR-242); giving them keys in the requirements stage makes one source instead of two that drift.
+**Insight:** A product requirements document is written beside a full specification only for what the specification has no home for. That is the problem, the measured goals, the boundary and the order of qualities (ADR-242). Keys for them in the requirements stage make one source instead of two that drift.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 9.3: The business requirements specification states the business purpose, the scope, the goals and the problem the system addresses, before the stakeholder and system requirements. <https://www.iso.org/standard/72089.html>
 
@@ -2702,51 +2584,35 @@ Acceptance criteria:
 
 ### SA-136
 
-specarch validate shall warn, at the entry and in the problems file, problem_missing when a specification on meta-model 1.0.0 or later has requirements and no problem and no must question blocks it, goal_unmeasured at an accepted goal without measure or target, goal_unserved at an accepted goal no accepted need names, need_without_goal at an accepted need naming no goal once any goal exists, scope_conflict at an accepted requirement's need that an out-of-scope entry rules out, and quality_goal_rank at quality goals that share a rank; on the lean profile problem_missing shall not be warned but asked as the first question of specarch gaps --next.
+specarch validate shall warn at the entry and in the problems file. It shall warn problem_missing when a specification on meta-model 1.0.0 or later has requirements and no problem, and no must question blocks it. It shall warn goal_unmeasured at an accepted goal without measure or target. It shall warn goal_unserved at an accepted goal that no accepted need names. It shall warn need_without_goal at an accepted need that names no goal, once any goal exists. It shall warn scope_conflict at an accepted requirement's need that an out-of-scope entry rules out. It shall warn quality_goal_rank at quality goals that share a rank. On the lean profile, problem_missing shall not be warned. It shall be asked as the first question of specarch gaps --next instead.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-1, NEED-8.
 
 Acceptance criteria:
 
-- validate on a full-profile specification with requirements and no problem warns problem_missing at /requirements, at the line of the requirements, with its mark in the file above the requirements key, and exits 0; a must question that blocks the problem holds it, and a file on a meta-model before 1.0.0 is not warned; on the lean profile it prints no problem_missing and the profile warning says the problem is asked by gaps --next.
+- validate on a full-profile specification with requirements and no problem warns problem_missing at /requirements. The warning is at the line of the requirements, with its mark in the file above the requirements key, and validate exits 0. A must question that blocks the problem holds the warning. A file on a meta-model before 1.0.0 is not warned. On the lean profile, validate prints no problem_missing, and the profile warning says that gaps --next asks for the problem.
 - validate on a specification with each of the other five gaps warns that rule at that entry and exits 0.
 - A specification with no goals is never warned need_without_goal, so an upgrade brings at most problem_missing.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 102 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-136/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; sentence 1 is in the passive voice ("is asked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-136/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-136/why]
-
-**Insight:** Every later answer rests on the problem and the measured goals, so their absence is shown first; a compiler for specifications never refuses to read a specification for missing intent, so each is a warning, and on a small tool's lean specification a warning that shows on every run teaches people to skip warnings, so there it is a question (the owner's decision 3 of ADR-242).
+**Insight:** Every later answer rests on the problem and the measured goals, so their absence is shown first. A compiler for specifications never refuses to read a specification for missing intent, so each finding is a warning. On a small tool's lean specification, a warning that shows on every run teaches people to skip warnings. So there it is a question (the owner's decision 3 of ADR-242).
 
 ### SA-137
 
-specarch document intent shall write intent.md with the problem, the goals with their measures, what is out of scope and the quality goals in rank order; the techspec's chapter 1, Introduction and goals, shall open with the intent parts in the shape of arc42 section 1 and the traceability matrix shall gain a goal column, both only when the specification states intent; and document progress shall add, per goal, the baseline, the target, the latest value a monitor read and the share of its requirements met.
+specarch document intent shall write intent.md. It holds the problem, the goals with their measures, what is out of scope, and the quality goals in rank order. The techspec's chapter 1, Introduction and goals, shall open with the intent parts in the shape of arc42 section 1. The traceability matrix shall gain a goal column. Both of these changes happen only when the specification states intent. document progress shall add, for each goal, the baseline, the target, the latest value that a monitor read, and the share of its requirements met.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-3, NEED-6.
 
 Acceptance criteria:
 
-- document intent on a specification with intent writes intent.md with one section per part, the goals with measure, baseline, target and by, the quality goals in rank order; on one without intent it writes the page saying what is missing and the key to add.
-- The techspec of a specification with intent opens its chapter 1, Introduction and goals, with the intent parts, and its traceability matrix has a Goals column naming the goals each requirement's needs serve; the outputs of a specification without intent are as before.
-- document progress lists each goal with its baseline, its target, the latest reading (none recorded, since no record holds a monitor's reading yet) and how many of the requirements that serve it are met.
+- document intent on a specification with intent writes intent.md with one section for each part. It gives the goals with measure, baseline, target and by, and the quality goals in rank order. On a specification without intent, it writes the page that says what is missing and the key to add.
+- The techspec of a specification with intent opens its chapter 1, Introduction and goals, with the intent parts. Its traceability matrix has a Goals column that names the goals that each requirement's needs serve. The outputs of a specification without intent are as before.
+- document progress lists each goal with its baseline, its target and the latest reading. The reading is none recorded, since no record holds a monitor's reading yet. It also lists how many of the requirements that serve the goal are met.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/acceptance/2]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-137/why]
-
-**Insight:** The intent is the first thing a reviewer and an agent read, so it is one page of its own, and it is the chapter arc42 opens with; a goal column shows which goal a requirement serves without a second document.
+**Insight:** The intent is the first thing that a reviewer and an agent read, so it is one page of its own. It is also the chapter that arc42 opens with. A goal column shows which goal a requirement serves, without a second document.
 
 ### SA-138
 
-specarch gaps --next shall put the intent first, so that a specification with requirements and no problem, and then an accepted goal with no measure or target, is asked for that before any open question, on every profile, with the key to write, and the exit status shall stay that of the open questions and errors alone.
+specarch gaps --next shall put the intent first, on every profile. First, it shall ask for the problem of a specification that has requirements and no problem. Then it shall ask for the measure or target of an accepted goal that has none. It shall ask for these before any open question, with the key to write. The exit status shall stay that of the open questions and errors alone.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-8.
 
@@ -2756,15 +2622,11 @@ Acceptance criteria:
 - gaps --next on a specification with a problem and an accepted goal with no target prints that goal's question first.
 - gaps --next --json gives the intent question under intent, null when there is none, beside the open question it gave before.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-138/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-138/why]
-
-**Insight:** Every other answer rests on the problem and the goals; a missing problem is a gap and not a refusal, so it never changes whether gaps fails a run.
+**Insight:** Every other answer rests on the problem and the goals. A missing problem is a gap and not a refusal, so it never changes whether gaps fails a run.
 
 ### SA-139
 
-specarch init shall take --problem, --goal and --out-of-scope, the last two repeatable, and write problem.statement, a GOAL-n and an OUT-n for each with status proposed for the goals; when standard input is a terminal and none of them is given, init shall ask the three questions there, an empty answer skipping one, so the analyst answers in sentences and the keys are written for them.
+specarch init shall take --problem, --goal and --out-of-scope; the last two can be repeated. It shall write problem.statement, and a GOAL-n and an OUT-n for each given value, with status proposed for the goals. When standard input is a terminal and none of them is given, init shall ask the three questions there. An empty answer skips a question. So the analyst answers in sentences, and init writes the keys for them.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-8.
 
@@ -2774,11 +2636,7 @@ Acceptance criteria:
 - init with none of the three and standard input not a terminal writes the specification as before and asks nothing.
 - An empty --problem, --goal or --out-of-scope is a usage error.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-139/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/intent.yaml#/requirements/SA-139/why]
-
-**Insight:** The owner chose flags with prompts on a terminal (2026-11-05), so scripts and agents keep working unchanged and a person at the terminal is asked in plain words.
+**Insight:** The owner chose flags with prompts on a terminal (2026-11-05). So scripts and agents keep working unchanged, and a person at the terminal is asked in plain words.
 
 ### SA-11
 
@@ -3819,13 +3677,9 @@ Kind: functional; priority: must; status: accepted; verified by test; refines NE
 
 Acceptance criteria:
 
-- A misspelt relation target, enum, operation, page, algorithm, decision, requirement, need, stakeholder, source or environment is reported with its own rule, naming the file and line of the reference.
+- A misspelt reference is reported with its own rule, and the report names the file and line of the reference. This holds for a relation target, enum, operation, page, algorithm, decision, requirement, need, stakeholder, source or environment.
 - A name defined in two files of the specification is reported with both files.
-- An operation, command or page's enabledBy that is not a setting of configuration, or names one that is not boolean, is reported as setting; a valid one derives the case disabled by <setting>, the element refused with the setting off.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-2/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-2/acceptance/2]
+- Take an enabledBy of an operation, command or page. It is reported as setting when it is not a setting of configuration, or names one that is not boolean. A valid one derives the case disabled by <setting>: the element refused with the setting off.
 
 ### SA-3
 
@@ -3837,9 +3691,7 @@ Acceptance criteria:
 
 - An expression outside the subset is refused with a message naming the construct.
 - An expression that mixes types without a written conversion is refused with the conversion to write.
-- A unique constraint's where is an expression over the entity's fields that gives true or false, like a check; a where on a check constraint is refused.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-3/acceptance/2]
+- A unique constraint's where is an expression over the entity's fields that gives true or false, like a check. A where on a check constraint is refused.
 
 ### SA-4
 
@@ -3853,7 +3705,7 @@ Acceptance criteria:
 
 ### SA-5
 
-Access shall be fail-closed; every permission used is declared, and every declared permission is granted by a role or is public.
+Access shall be fail-closed. Every permission used is declared, and a role grants every declared permission, or the permission is public.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-1.
 
@@ -3861,15 +3713,11 @@ Acceptance criteria:
 
 - An operation, command or page without a permission is a schema error.
 - A permission no role grants is reported, also when it has no description; only a must question that blocks the permission itself covers it.
-- A separation-of-duties set names two or more declared permissions, none of them public, and a cardinality from 2 to the number it names; a role that grants that many of the set is refused (separation_of_duties), and the techspec lists, for each set, the combinations of roles that together reach it, as roles never to be given to one person.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is granted by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-5/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-5/acceptance/2]
+- A separation-of-duties set names two or more declared permissions, none of them public. It also names a cardinality from 2 to the number of permissions it names. A role that grants that many of the set is refused (separation_of_duties). For each set, the techspec lists the combinations of roles that together reach it, as roles never to be given to one person.
 
 ### SA-6
 
-Every problem shall be reported, one line each, with file, line, YAML path and rule; the exit status is 0 when valid, 1 when invalid, 2 on a usage or read error.
+Every problem shall be reported, one line each, with file, line, YAML path and rule. The exit status is 0 when valid, 1 when invalid, and 2 on a usage or read error.
 
 Kind: interface; priority: must; status: accepted; verified by test; refines NEED-1.
 
@@ -3877,8 +3725,6 @@ Acceptance criteria:
 
 - A run on a folder with three problems in two files prints three lines and exits 1.
 - A run with no arguments prints how to use the command and exits 2.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-6/statement]
 
 **Note:** From The go command, Go documentation, 1.26: The Go tools print one problem per line as file:line, which editors and CI already parse. <https://go.dev/doc/>
 
@@ -3906,145 +3752,85 @@ Acceptance criteria:
 
 ### SA-51
 
-specarch shall list every problem of a specification, valid or not, in one problems file and its SARIF 2.1.0 form, each error, warning and open question with a stable id, file, line and column, JSON pointer, rule, a message saying how to fix it, and notes at the sources it came from and the entries it blocks, and every file specarch writes shall mark the entry a problem touches.
+specarch shall list every problem of a specification, valid or not, in one problems file and its SARIF 2.1.0 form. Each error, warning and open question has a stable id, file, line and column, JSON pointer and rule. Each has a message that says how to fix it. Each has notes at the sources it came from and at the entries it blocks. Every file that specarch writes shall mark the entry that a problem touches.
 
 Kind: interface; priority: must; status: accepted; verified by test; refines NEED-1, NEED-8.
 
 Acceptance criteria:
 
-- specarch document problems on a specification with an error, a warning and a must question writes problems.txt with one line each in the form file:line:column: severity: pointer: rule: message [id], sorted by file and line, the question followed by a note at each source it cites and each entry it blocks, and exits 1.
-- The same run writes problems.sarif, a SARIF 2.1.0 log with the same results, the question as kind open and level none, and each id as a partial fingerprint; a second run writes the same bytes.
+- Take a specification with an error, a warning and a must question. specarch document problems writes problems.txt with one line for each, sorted by file and line. Each line has the form file:line:column: severity: pointer: rule: message [id]. A note follows the question at each source it cites and at each entry it blocks. The command exits 1.
+- The same run writes problems.sarif, a SARIF 2.1.0 log with the same results. The question has kind open and level none, and each id is a partial fingerprint. A second run writes the same bytes.
 - A specification with no problem gets a problems file that says so.
-- A fragment with one entry that does not parse reports one yaml_syntax error at that entry's line and pointer, keeps its other entries, and reports no reference to the broken entry's name; an implementation file with a broken entry still names the problems file's folder.
+- Take a fragment with one entry that does not parse. specarch reports one yaml_syntax error at that entry's line and pointer, and keeps the other entries. It reports no reference to the broken entry's name. An implementation file with a broken entry still names the problems file's folder.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-51/why]
-
-**Insight:** People fix a specification the way they fix code, from a compiler's list of problems, one place at a time; a tool that refuses an invalid specification, or lists errors and questions in different places, hides what the author has to fix.
+**Insight:** People fix a specification the way they fix code: from a compiler's list of problems, one place at a time. Some tools refuse an invalid specification, or list errors and questions in different places. Such a tool hides what the author has to fix.
 
 **Note:** From Static Analysis Results Interchange Format (SARIF) Version 2.1.0, 2020, clause result: A result names its rule, its kind and level, its locations, and partial fingerprints that recognise it in a later run. <https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html>
 
 ### SA-74
 
-specarch model shall print, in both builds, one JSON document in RFC 8785's canonical form that holds, for every specification of the folders given, the merged document, every node's file, line and column, every resolved reference with the keyword that made it, the layout problems, and each implementation file and estate, so that a program reads a specification as specarch does without a loader of its own.
+specarch model shall print, in both builds, one JSON document in RFC 8785's canonical form. For every specification of the folders given, it holds the merged document and every node's file, line and column. It also holds every resolved reference with the keyword that made it, and the layout problems. It also holds each implementation file and estate. So a program reads a specification as specarch does, without a loader of its own.
 
 Kind: interface; priority: must; status: accepted; verified by test; refines NEED-3, NEED-7.
 
 Acceptance criteria:
 
-- specarch model on a folder with a valid specification prints one JSON document whose positions name, for every entry the problems file could name, the file, line and column the problems file would report, and whose references list every satisfies, verifies, $ref, target, permission, emits, calls, decidedIn and implements link with its from, to and through; the Go build and the Swift build print the same bytes.
-- A folder with a layout problem is printed with that problem in the problems file's form and exit status 0; a folder with no specification, or one that cannot be read, is exit status 2 and the reason on standard error.
+- specarch model on a folder with a valid specification prints one JSON document. Its positions give the file, line and column that the problems file would report, for every entry that the problems file could name. Its references list every link with its from, to and through. The links are satisfies, verifies, $ref, target, permission, emits, calls, decidedIn and implements. The Go build and the Swift build print the same bytes.
+- A folder with a layout problem is printed with that problem in the problems file's form, and exit status 0. A folder with no specification, or one that cannot be read, gives exit status 2 and the reason on standard error.
 - The validator's errors, warnings and open questions are not in the document; the problems file is their one list.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-74/why]
-
-**Insight:** An editor or any other program that draws from a specification would otherwise load the files itself, a second loader in another language that drifts from the first; one command in both builds, printing one byte form, gives it what specarch reads and lets the conformance suite hold the two builds to the same document.
+**Insight:** Without the command, an editor or any other program that draws from a specification loads the files itself. That is a second loader in another language, and it drifts from the first. One command in both builds prints one byte form. It gives the program what specarch reads, and the conformance suite holds the two builds to the same document.
 
 ### SA-95
 
-specarch shall read every file by the version its version line declares, 1.0.0 and any later 1.0 patch, and every earlier version beside it (0.3, 0.2 and 0.1 of the meta-model, 0.1 of the other formats), each earlier version with a warning naming specarch upgrade; a version line it does not read shall be an error at the line, the file read as 1.0.0 so that every other problem is still listed; and a key meta-model 1.0.0 renamed shall be read under its old spelling as its replacement, with a warning, until 2.0.0.
+specarch shall read every file by the version that its version line declares: 1.0.0 and any later 1.0 patch. It shall also read every earlier version beside it: 0.3, 0.2 and 0.1 of the meta-model, and 0.1 of the other formats. Each earlier version gets a warning that names specarch upgrade. A version line that specarch does not read shall be an error at the line. The file is then read as 1.0.0, so that every other problem is still listed. A key that meta-model 1.0.0 renamed shall be read under its old spelling as its replacement, with a warning, until 2.0.0.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-1, NEED-7.
 
 Acceptance criteria:
 
-- A specification that says specarch "1.0.0", or a later 1.0 patch such as "1.0.4", validates with the output the same file gives on "0.3" less the version warning, in both builds.
-- A specification that says "1.2.0", "1.0" or what is no version is reported with meta_model_version at the line, naming the versions read, the three-part spelling for a short one, and that a later specarch reads a later one, with every other problem of the file still listed.
-- A file on 1.0 that gives a role's rows or the handover's source is warned with meta_model_deprecated at the key, naming rowPolicies or sourceDelivery and specarch upgrade, and is read as the new key; one that gives both spellings in one object is an error at the old key.
+- Take a specification that says specarch "1.0.0", or a later 1.0 patch such as "1.0.4". It validates with the output that the same file gives on "0.3", less the version warning, in both builds.
+- A specification that says "1.2.0", "1.0" or what is no version is reported with meta_model_version at the line. The report names the versions read, and the three-part spelling for a short one. It also says that a later specarch reads a later one. Every other problem of the file is still listed.
+- Take a file on 1.0 that gives a role's rows or the handover's source. It is warned with meta_model_deprecated at the key, and the warning names rowPolicies or sourceDelivery and specarch upgrade. The file is read as the new key. A file that gives both spellings in one object is an error at the old key.
 - A file on 0.3 or earlier is checked against the 0.3 schema and keeps its rules and its output, the rows rule named row_policies.
-- specarch upgrade, in both builds, moves a specification and every file it is read from to 1.0.0, editing only the version lines, the editor hints and the renamed keys and leaving every other byte as it was; with --dry-run it prints each change and writes nothing; it lists each step left to the author, an error the move brings, a key given under both spellings or a file the parser cannot read, as a problem line and exits 1, and a second run changes nothing.
-- An implementation file, a record, an idiom and an estate say their own format's version, 1.0.0 or a later 1.0 patch, or 0.1 beside it, each checked against its version's schema; a version line of theirs the program does not read is an error at the line, and the file is still read as 1.0.0; specarch version names every format's versions.
+- specarch upgrade, in both builds, moves a specification and every file it is read from to 1.0.0. It edits only the version lines, the editor hints and the renamed keys, and leaves every other byte as it was. With --dry-run, it prints each change and writes nothing. It lists each step left to the author as a problem line, and exits 1. Such a step is an error that the move brings, a key given under both spellings, or a file that the parser cannot read. A second run changes nothing.
+- An implementation file, a record, an idiom and an estate say their own format's version: 1.0.0 or a later 1.0 patch, or 0.1 beside it. Each is checked against its version's schema. A version line of theirs that the program does not read is an error at the line, and the file is still read as 1.0.0. specarch version names every format's versions.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 93 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/2]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 85 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/4]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/acceptance/5]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-95/why]
-
-**Insight:** A file's version line is its promise of which rules it is written against (ADR-055); reading every version side by side keeps every specification that exists valid while the format moves on, and an author learns from one warning what moves the file and with which command (ADR-186).
+**Insight:** A file's version line is its promise of which rules it is written against (ADR-055). Reading every version side by side keeps every existing specification valid while the format moves on. An author learns from one warning what moves the file, and with which command (ADR-186).
 
 ### SA-100
 
-specarch try shall evaluate one algorithm's formula, in both builds, on each of its worked examples or on inputs given on the command line, with the specification's definition of the algorithm or a proposed one read from a file in its place, and print for each evaluation its inputs, every operation and call of the formula with the value it gave, in the order they were computed, the result and, for an example, the expected value and whether it holds.
+specarch try shall evaluate one algorithm's formula, in both builds. It evaluates the formula on each of its worked examples, or on inputs given on the command line. It uses the specification's definition of the algorithm, or a proposed one read from a file in its place. For each evaluation, it shall print the inputs. It shall print every operation and call of the formula with the value it gave, in the order they were computed. It shall also print the result and, for an example, the expected value and whether it holds.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-1, NEED-10.
 
 Acceptance criteria:
 
-- specarch try on the library lending example's lateFee prints a summary line, then each of its four examples with its inputs, each sub-expression of the formula that was computed with its value, decimals at the scale the formula gives them, the result and the expected value, all four passing, and exits 0; the Go build and the Swift build print the same lines.
-- An example whose expected value the formula does not give is printed as failing with the result beside the expected value, and an example the formula cannot compute is printed with the steps computed before the failure and the reason; either exits 1.
+- specarch try on the library lending example's lateFee prints a summary line, then each of its four examples. For each example, it prints its inputs, and each sub-expression of the formula that was computed, with its value. Decimals are at the scale that the formula gives them. It prints the result and the expected value. All four examples pass, and the command exits 0. The Go build and the Swift build print the same lines.
+- An example whose expected value the formula does not give is printed as failing, with the result beside the expected value. An example that the formula cannot compute is printed with the steps computed before the failure, and the reason. Either exits 1.
 - The operand of && or || that is not read and the branch of ?: that is not taken are not printed.
-- --example prints one example by its name, and the validator's lines of the examples it does not evaluate are printed and exit 1; --inputs evaluates the inputs written as an example's inputs are and prints the result with no expected value; an input given there that does not fit its field is printed with the reason and exits 1.
-- --file reads the algorithm from a fragment file in place of the specification's, each key it gives taking the place of the specification's key and the others kept, so a proposed formula is tried on the examples the specification holds; the specification's files are not changed.
-- An algorithm the specification does not have is refused, naming the ones it has, and exits 1; a usage error, a folder or file that cannot be read, or --example with --inputs exits 2.
+- --example prints one example by its name. The validator's lines of the examples that it does not evaluate are printed, and the command exits 1. --inputs evaluates the inputs, written as an example's inputs are, and prints the result with no expected value. An input given there that does not fit its field is printed with the reason, and the command exits 1.
+- --file reads the algorithm from a fragment file in place of the specification's. Each key that it gives takes the place of the specification's key, and the others are kept. So a proposed formula is tried on the examples that the specification holds. The specification's files are not changed.
+- An algorithm that the specification does not have is refused, the refusal names the ones it has, and the command exits 1. A usage error, a folder or file that cannot be read, or --example with --inputs exits 2.
 - With --json the Go build prints the evaluations as data beside the lines.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/4]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/acceptance/5]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-100/why]
-
-**Insight:** A reader decides on a rule faster and more accurately from its result on a case they recognise than from its formula; validate says only that an example does not hold, so the result of a passing example, the steps that gave a wrong one and the effect of a proposed formula on the examples were worked out by hand, which is the cost the goal names (ADR-195).
+**Insight:** A reader decides on a rule faster and more accurately from its result on a case they recognise than from its formula. validate says only that an example does not hold. So a person worked out three things by hand. They are the result of a passing example, the steps that gave a wrong one, and the effect of a proposed formula on the examples. That is the cost that the goal names (ADR-195).
 
 ### SA-126
 
-The validator shall warn, in both builds, at a binding of an implementation file whose framework no element of the design needs, unless an idiom of the file's stacks approves the framework under technologies or the binding is decided in an accepted decision that satisfies a requirement and names under alternatives the simpler option it rejected; the warning shall name what would justify the binding.
+The validator shall warn, in both builds, at a binding of an implementation file whose framework no element of the design needs. It shall not warn when an idiom of the file's stacks approves the framework under technologies. It shall not warn when an accepted decision decides the binding, satisfies a requirement, and names under alternatives the simpler option that it rejected. The warning shall name what would justify the binding.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-1, NEED-6.
 
 Acceptance criteria:
 
-- A messaging binding on a Kafka client in an implementation file of a design with no channel and no dependency of kind messageBroker, with no decision and no idiom approving it, is warned about as technology_unjustified at the binding, the message saying what the design lacks and the three ways to justify it.
-- The same binding decided in an accepted decision that satisfies no requirement and names no alternative is warned about at decidedIn, naming the decision and both gaps.
-- The same binding decided in an accepted decision that satisfies a requirement and names under alternatives a simpler option with why it was not taken is not warned about.
-- The same binding with a project idiom of concern technologies in the file's idioms folder, for the file's stack, naming the client under technologies, is not warned about, whatever the design reads.
-- A binding whose kind the design has elements of, or whose framework is the standard library, is never warned about; a decidedIn naming no decision is reported by origin_decision alone.
+- Take a messaging binding on a Kafka client in an implementation file. The design has no channel and no dependency of kind messageBroker, and no decision and no idiom approves the binding. It is warned about as technology_unjustified at the binding. The message says what the design lacks and gives the three ways to justify the binding.
+- Take the same binding, decided in an accepted decision that satisfies no requirement and names no alternative. It is warned about at decidedIn, and the warning names the decision and both gaps.
+- Take the same binding, decided in an accepted decision that satisfies a requirement. The decision names under alternatives a simpler option, with why it was not taken. The binding is not warned about.
+- Take the same binding with a project idiom of concern technologies in the file's idioms folder, for the file's stack. The idiom names the client under technologies. The binding is not warned about, whatever the design reads.
+- A binding is never warned about when the design has elements of its kind, or when its framework is the standard library. Only the rule origin_decision reports a decidedIn that names no decision.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/2]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 1 is in the passive voice ("is reported by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/acceptance/4]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/validator.yaml#/requirements/SA-126/why]
-
-**Insight:** A broker, a framework or a protocol that nothing in the design needs is the technology choice that costs a delivery most, and the one a reviewer sees last, when it is already built; a warning at the binding makes the decision to adopt it visible where it is written, and names what would make it traceable to a requirement, a rejected simpler option or the organisation's baseline (ADR-231).
+**Insight:** A broker, a framework or a protocol that nothing in the design needs is the technology choice that costs a delivery most. It is also the one that a reviewer sees last, when it is already built. A warning at the binding makes the decision to adopt it visible where it is written. It names what would make the decision traceable: a requirement, a rejected simpler option or the organisation's baseline (ADR-231).
 
 ### SA-152
 
@@ -4082,32 +3868,24 @@ Acceptance criteria:
 
 ### SA-140
 
-A specification shall keep beside it, as records in records/work-packages/, each work package of the delivery - its ID, its release, a title, the requirements it holds by ID (its only content), the packages it comes after, the person or team it is assigned to, its status (proposed, planned, ready, in-progress, done, withdrawn), its effort in the change record's shape and why - and specarch validate shall report, in both builds, a requirement that is not one of the specification or is named by pointer, a release with no record and a package with no record as record_ref at the entry, and a chain of after links that comes back to its package as work_package_cycle, an error at each link on the cycle naming the chain.
+A specification shall keep each work package of the delivery beside it, as a record in records/work-packages/. A record holds its ID, its release, a title and the requirements it holds by ID (its only content). It also holds the packages it comes after and the person or team it is assigned to. It also holds its status (proposed, planned, ready, in-progress, done, withdrawn), its effort in the change record's shape, and why. specarch validate shall report record_ref at the entry, in both builds, in four cases. The first case is a requirement that is not one of the specification. The second is a requirement that the record names with a pointer. The third is a release with no record, and the fourth is a package with no record. validate shall report a chain of after links that comes back to its package as work_package_cycle. This is an error at each link on the cycle, and it names the chain.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-5, NEED-10.
 
 Acceptance criteria:
 
 - A work-package record whose requirements, release and after resolve validates with no error, and a specification with no work-package record reads as before.
-- Two packages that come after each other are each reported work_package_cycle at their after link, a package after itself at its own, and validate exits 1.
-- A requirement that is not one of the specification, a requirement named by pointer, a release with no record and a package with no record are record_ref at the entry.
+- Two packages that come after each other are each reported work_package_cycle at their after link. A package after itself is reported at its own after link, and validate exits 1.
+- Four things are record_ref at the entry. The first two are a requirement that is not one of the specification, and a requirement named with a pointer. The other two are a release with no record, and a package with no record.
 - Both validator builds print the same lines for the same records.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 124 words, more than 25 for a description; sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/acceptance/2]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-140/why]
-
-**Insight:** A work package describes the delivery, not the system, so it is a record beside the release records; naming requirements only keeps one way to say which design elements and tests it covers, the satisfy and verify links (ADR-242, ADR-245).
+**Insight:** A work package describes the delivery, not the system, so it is a record beside the release records. It names requirements only. This keeps one way to say which design elements and tests it covers: the satisfy and verify links (ADR-242, ADR-245).
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.3.1: The project planning process defines the work of the project and divides it into packages of activities and tasks that can be estimated, scheduled and assigned. <https://www.iso.org/standard/63712.html>
 
 ### SA-141
 
-specarch validate shall warn, at the work-package record and in the problems file, in both builds and never at a withdrawn package, work_package_order at a requirement whose satisfying element names an element that only packages outside the package's after chain build, work_package_overlap at a requirement two packages hold, work_package_release at a requirement whose release is not the package's, work_package_unconfigured at a requirement that adds a setting with no default that no deployment of an implementation file gives a value once any deployment gives one, work_package_not_ready at a package marked ready whose requirement is not accepted or has no acceptance criteria, whose satisfying element an open question blocks, or which warns work_package_order, and work_package_unverified at a package marked done with a golden or red test of its requirements that has no passed result in the test-run records.
+specarch validate shall warn at the work-package record and in the problems file, in both builds, and never at a withdrawn package. It shall warn work_package_order at a requirement whose satisfying element names an element that only packages outside the package's after chain build. It shall warn work_package_overlap at a requirement that two packages hold. It shall warn work_package_release at a requirement whose release is not the package's. It shall warn work_package_unconfigured at a requirement that adds a setting with no default, when no deployment of an implementation file gives it a value. This warning applies once any deployment gives a value. It shall warn work_package_not_ready at a package marked ready in three cases. In the first, its requirement is not accepted or has no acceptance criteria. In the second, an open question blocks its satisfying element. In the third, the package warns work_package_order. It shall warn work_package_unverified at a package marked done with a golden or red test of its requirements. That test has no passed result in the test-run records.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-5, NEED-10.
 
@@ -4117,103 +3895,67 @@ Acceptance criteria:
 - A done package whose tests all passed, a setting with a default or a secret, and a withdrawn package are not warned.
 - Both validator builds print the same lines for the same records.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 136 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-141/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-141/why]
-
-**Insight:** Ready is QA's entry criterion and done its exit criterion, so both are checked, not just written; the order, overlap, release and configuration checks show a plan that cannot be followed before anyone starts on it, and each is a warning because a plan is never refused (ADR-242, ADR-245).
+**Insight:** Ready is QA's entry criterion and done its exit criterion, so both are checked, not just written. The order, overlap, release and configuration checks show a plan that cannot be followed, before anyone starts on it. Each is a warning, because a plan is never refused (ADR-242, ADR-245).
 
 ### SA-142
 
-specarch document progress shall list, once a work-package record exists, each package with its release, status, assignee, the packages it comes after, its requirements, its effort and what blocks it, and the accepted requirements of a planned release that no package holds as unplanned; and specarch document testplan shall group the design tests by the work package whose requirements they verify, so a package is tested as it lands.
+Once a work-package record exists, specarch document progress shall list each package. It shall give its release, status, assignee, the packages it comes after, its requirements, its effort and what blocks it. It shall also list as unplanned the accepted requirements of a planned release that no package holds. specarch document testplan shall group the design tests by the work package whose requirements they verify. So a package is tested as it lands.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-5, NEED-10.
 
 Acceptance criteria:
 
-- document progress on a specification with work-package records writes a Work packages section with one row per package and the unplanned requirements named; without such a record it writes no such section.
-- document testplan on a specification with work-package records writes a Tests by work package section with each package's requirements and the tests that verify them, and the tests no package covers; without such a record it writes no such section.
+- document progress on a specification with work-package records writes a Work packages section. It has one row for each package, and it names the unplanned requirements. Without such a record, it writes no such section.
+- document testplan on a specification with work-package records writes a Tests by work package section. It gives each package's requirements and the tests that verify them, and the tests that no package covers. Without such a record, it writes no such section.
 - A package that comes after a withdrawn package is not blocked by it.
 - With --audience external, neither section names a requirement the document for everyone withholds.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-142/why]
-
-**Insight:** The project manager reads per package what is done, in progress or blocked and by what, and QA tests each package as it lands; a specification without work packages keeps the documents it had (ADR-242, ADR-245).
+**Insight:** The project manager reads, for each package, what is done, in progress or blocked, and by what. QA tests each package as it lands. A specification without work packages keeps the documents it had (ADR-242, ADR-245).
 
 ### SA-143
 
-specarch plan shall propose work packages for the accepted requirements of a planned release (or of the release --release names, with the accepted requirements that name no release) that no package not withdrawn holds, grouping requirements met by a common design element, merging groups that need each other and ordering the rest by the reference graph so a package comes after the packages that build what its elements need, and write each as a work-package record with status proposed under the next free ID; and specarch plan --next shall print the first package by ID that is planned or ready, whose after packages are done or withdrawn and that neither work_package_not_ready nor work_package_order would warn of, or each candidate with what it waits on when none can start.
+specarch plan shall propose work packages for the accepted requirements that no package which is not withdrawn holds. These are the accepted requirements of a planned release. With --release, they are the requirements of the release it names, with the accepted requirements that name no release. plan shall group requirements that a common design element meets, and merge groups that need each other. It shall order the rest by the reference graph, so a package comes after the packages that build what its elements need. It shall write each as a work-package record with status proposed, under the next free ID. specarch plan --next shall print the first package by ID that can start. That package is planned or ready, its after packages are done or withdrawn, and neither work_package_not_ready nor work_package_order would warn of it. When none can start, plan --next shall print each candidate with what it waits on.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-5, NEED-10.
 
 Acceptance criteria:
 
-- plan on a specification whose planned release has accepted requirements no package holds writes one proposed record per group, a package after the package that builds the entity its path names, and the records it writes validate with no work-package warning but work_package_unconfigured.
+- Take a specification whose planned release has accepted requirements that no package holds. plan writes one proposed record for each group. A package comes after the package that builds the entity that its path names. The records that plan writes validate with no work-package warning other than work_package_unconfigured.
 - Two groups whose elements name each other are proposed as one package, and no proposal names a release other than its requirements'.
 - A requirement that is proposed, rejected or held by a package not withdrawn is not planned, and the ones left out are named.
-- plan --next prints the first planned or ready package that can start with its brief command, and, when none can, each candidate with what it waits on, and exits 1.
+- plan --next prints the first planned or ready package that can start, with its brief command. When none can, it prints each candidate with what it waits on, and exits 1.
 - With --dry-run nothing is written and each record is listed as would write.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 128 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/acceptance/3]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-143/why]
-
-**Insight:** A project manager starts from the requirements and the design, not from an empty tracker, and the order is already in the reference graph the diagrams draw; proposing from it and checking readiness with the validator's own rules answers who takes what next, and whether they can start now (ADR-242, ADR-246).
+**Insight:** A project manager starts from the requirements and the design, not from an empty tracker. The order is already in the reference graph that the diagrams draw. plan proposes from it and checks readiness with the validator's own rules. This answers who takes what next, and whether they can start now (ADR-242, ADR-246).
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.3.1: The project planning process defines the work of the project and divides it into packages of activities and tasks that can be estimated, scheduled and assigned. <https://www.iso.org/standard/63712.html>
 
 ### SA-144
 
-specarch plan --brief shall print one page for a work package that a programmer or an agent can work from alone - whether it can start and why not, its requirements with their acceptance criteria, the design elements that meet them, the tests that verify them, the goals its requirements' needs serve, the out-of-scope entries that rule out one of those needs and the others by ID, the quality goals in rank order, and for DevOps the settings, migrations, jobs, processes and monitors it adds or reaches.
+specarch plan --brief shall print one page for a work package, so a programmer or an agent can work from it alone. The page says whether the package can start and why not. It gives its requirements with their acceptance criteria, the design elements that meet them and the tests that verify them. It gives the goals that its requirements' needs serve. It gives the out-of-scope entries that rule out one of those needs, and the others by ID. It gives the quality goals in rank order. For DevOps, it gives the settings, migrations, jobs, processes and monitors that the package adds or reaches.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-5, NEED-10.
 
 Acceptance criteria:
 
-- plan --brief on a package prints each section, naming the elements, tests, goals, out-of-scope entries, quality goals and operation changes the specification links to its requirements, and exits 0.
+- plan --brief on a package prints each section and exits 0. It names the elements, tests, goals, out-of-scope entries, quality goals and operation changes that the specification links to its requirements.
 - plan --brief on an ID with no work-package record names the packages there are and exits 1.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-144/why]
-
-**Insight:** Whoever takes a package should not have to walk the satisfy, verify and needs links by hand, and the same page serves a person and an agent; DevOps sees what a package changes in operation before it lands (ADR-242, ADR-246).
+**Insight:** Whoever takes a package should not have to walk the satisfy, verify and needs links by hand. The same page serves a person and an agent. DevOps sees what a package changes in operation before it lands (ADR-242, ADR-246).
 
 ### SA-145
 
-specarch plan --export shall write every work package for a tracker as CSV (quoted as RFC 4180 quotes, with LF line breaks, a list of IDs in one cell separated by commas) or JSON on standard output, and specarch plan --import shall read such a file back and write into each record only what the tracker owns - status, assignedTo and effort - warning, with both values, at a field the specification owns (title, release, after, requirements) that the file changes, at a status or hours that are not valid, at a row naming no package, and at a column it does not read.
+specarch plan --export shall write every work package for a tracker on standard output, as CSV or JSON. The CSV is quoted as RFC 4180 quotes, with LF line breaks, and a list of IDs is in one cell, separated by commas. specarch plan --import shall read such a file back. It shall write into each record only what the tracker owns: status, assignedTo and effort. It shall warn, with both values, at a field that the specification owns (title, release, after, requirements) that the file changes. It shall also warn at a status or hours that are not valid. It shall also warn at a row that names no package, and at a column that it does not read.
 
 Kind: functional; priority: must; status: proposed; verified by test; refines NEED-5, NEED-10.
 
 Acceptance criteria:
 
-- plan --export csv and --export json write one row or object per package with the columns id, title, release, status, assignedTo, estimatedHours, spentHours, after and requirements.
-- plan --import of a file changing a package's status, assignee and hours writes them into the record, its other keys and comments kept (a line comment on a changed value too), and a file changing its release or after is warned with both values and leaves them as they were.
-- A row naming no package, a status not of a work package and hours that are not a positive finite number (NaN and infinity included) are warned and nothing of them is written.
+- plan --export csv and --export json write one row or object for each package. The columns are id, title, release, status, assignedTo, estimatedHours, spentHours, after and requirements.
+- Take a file that changes a package's status, assignee and hours. plan --import writes them into the record, and keeps its other keys and comments (a line comment on a changed value too). A file that changes the release or after is warned with both values, and plan --import leaves them as they were.
+- plan --import warns at three things and writes nothing of them. They are a row that names no package, and a status that is not one of a work package. The third is hours that are not a positive finite number (NaN and infinity included).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 102 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/acceptance/2]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/work-packages.yaml#/requirements/SA-145/why]
-
-**Insight:** The project manager keeps the tracker they already use; each side wins on its own fields and a change on the wrong side is said, never taken silently, so the plan does not drift (ADR-242, ADR-246).
+**Insight:** The project manager keeps the tracker they already use. Each side wins on its own fields. A change on the wrong side is said, never taken silently, so the plan does not drift (ADR-242, ADR-246).
 
 **Note:** From RFC 4180, Common Format and MIME Type for Comma-Separated Values (CSV) Files, 2005: Fields containing line breaks (CRLF), double quotes, and commas should be enclosed in double-quotes. <https://www.rfc-editor.org/rfc/rfc4180>
 

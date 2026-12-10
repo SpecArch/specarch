@@ -4,39 +4,49 @@ decisions:
     title: extract swift, javascript and dart read the client, signature, application, caller and audience checks and the event writers the implementation file names, where each finds its permission checks, and write and ask about them in the words extract go uses
     status: accepted
     date: "2026-10-21"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/context]
     context: |
-      Roadmap 5, caller context. ADR-154 and ADR-159 named the gates
-      that read no permission under the http binding, clientChecks with
+      Roadmap 5, caller context. ADR-154 and ADR-159 named the gates that
+      read no permission under the http binding. They are clientChecks with
       clientArgument, signatureChecks, applicationChecks, callerChecks,
-      audienceChecks and eventWriters, and only extract go read them; the
-      swift, javascript and dart readers read permissionChecks only, so
-      the same estate written in another language read its client,
-      caller and audience checks as nothing and its operations as open
-      to any caller.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 118 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/decision]
+      audienceChecks and eventWriters. Only extract go read them.
+
+      The swift, javascript and dart readers read permissionChecks only. So
+      the same estate written in another language read its client, caller
+      and audience checks as nothing. It read its operations as open to any
+      caller.
     decision: |
       The swift, javascript and dart readers read the six lists as extract
-      go does and find a gate where each finds a permission check, matched
-      the same way: for swift, a middleware a group is given, made by the
-      check's function; for javascript, middleware of the route, of a
-      mount above it or of an earlier use on the same router, called with
-      its argument or named without a call, and a call in the handler; for
-      dart, a check wrapping the handler, the wrappers nested one in
-      another followed to the handler, a call in the handler, and a call
-      in a dart_frog _middleware.dart above the route or in its onRequest
-      in the branch of its method. The names an argument gives are a
-      string or a list of strings: an array literal in swift and
-      javascript, a list literal in dart, and in javascript a const the
-      permission is read through too. A gate is never read as a
-      permission check. What is written and asked follows ADR-154 and
-      ADR-159 word for word: callers and via from literals, the questions
-      for declarations, the names from a setting, the through, the
-      audience, the strings after the named argument and two checks of
-      one kind in turn; the four readers share the one code that writes
-      them. The question for a client or caller check whose argument
-      gives literals cites each call of it at its own line with the names
-      that call passes.
+      go does. Each finds a gate where it finds a permission check, matched
+      the same way:
+
+      - swift: a middleware that a group is given, made by the check's
+        function;
+      - javascript: middleware of the route, of a mount above it, or of an
+        earlier use on the same router. It is called with its argument, or
+        named without a call. Also a call in the handler;
+      - dart: a check that wraps the handler, with the wrappers nested one
+        in another followed to the handler, and a call in the handler. Also
+        a call in a dart_frog _middleware.dart above the route, or in its
+        onRequest in the branch of its method.
+
+      The names that an argument gives are a string or a list of strings.
+      That is an array literal in swift and javascript, and a list literal
+      in dart. In javascript, it can also be a const that the permission is
+      read through too. A gate is never read as a permission check.
+
+      What is written and asked follows ADR-154 and ADR-159 word for word:
+
+      - callers and via from literals;
+      - the questions for declarations;
+      - the names from a setting;
+      - the through and the audience;
+      - the strings after the named argument;
+      - two checks of one kind in turn.
+
+      The four readers share the one code that writes them. Take the
+      question for a client or caller check whose argument gives literals.
+      It cites each call of it at its own line, with the names that call
+      passes.
     consequences: |
       An implementation file without the gate keys reads as before in
       every reader. The Txn-Token header read is asked in every reader
@@ -45,23 +55,26 @@ decisions:
       literals. The cases extract-swift-caller-checks,
       extract-javascript-caller-checks and extract-dart-caller-checks hold
       the readings.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/why]
     why: |
-      One meaning per key: a check named under clientChecks admits only
-      clients whatever the language it is written in, so each reader
-      reads it and writes the same callers and the same questions, and a
+      One meaning per key. A check named under clientChecks admits only
+      clients, whatever the language that it is written in. So each reader
+      reads it, and writes the same callers and the same questions. A
       specification extracted from a service in Swift, TypeScript or Dart
-      shows who may call it as one in Go does. Found where the permission
-      checks are found, because a project writes its gates the way it
-      writes its permission checks, and a reader that looked elsewhere
-      would read one and miss the other. Shared code for the writing,
-      because two copies of the same questions drift apart in wording, and
-      the merge joins questions by their words. A citation is read as
-      what that line says, so one line cited for the names of every call
-      would send the reader to a line that does not pass them.
-      Compiler test: a gate named in part or twice is a must question at
-      the paths in every reader, and every name read is written or asked
-      at its entry. Acceptance test: the first techspec of a service in any
-      of the four languages shows who may call each route and which
+      shows who may call it, as one in Go does.
+
+      The gates are found where the permission checks are found. A project
+      writes its gates the way it writes its permission checks. A reader
+      that looked elsewhere would read one and miss the other.
+
+      Shared code writes them, because two copies of the same questions
+      drift apart in wording, and the merge joins questions by their words.
+      A citation is read as what that line says. One line cited for the
+      names of every call would send the reader to a line that does not pass
+      them.
+
+      Compiler test: a gate named in part or twice is a must question at the
+      paths in every reader. Every name read is written or asked at its
+      entry. Acceptance test: the first techspec of a service in any of the
+      four languages shows who may call each route. It also shows which
       question names the clients still to declare.
     satisfies: [SA-89]

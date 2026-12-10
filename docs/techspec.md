@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 361 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 350 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -17331,100 +17331,119 @@ is a test case derived from the steps.
 
 Status: accepted, 2026-10-21.
 
-Context: ADR-158 wrote the guarded scripts for PostgreSQL only, and the
-roadmap's target 8 named another dialect as not built. MariaDB is the
-dialect closest to that path among the four specarch-gen-sql writes:
-open source, widely run, with transactions, locking reads and a
-procedural block a script can run without creating anything. The
-steps and their promises stay those of ADR-158; what differs is how
-MariaDB and its client take a value, report a refusal and convert a
-value.
+Context: ADR-158 wrote the guarded scripts for PostgreSQL only. The roadmap's
+target 8 named another dialect as not built. MariaDB is the dialect
+closest to that path among the four that specarch-gen-sql writes. It
+is open source and widely run. It has transactions, locking reads, and
+a procedural block that a script can run without the creation of
+anything.
+
+The steps and their promises stay those of ADR-158. What differs is
+how MariaDB and its client take a value, report a refusal and convert
+a value.
 
 Decision: A scripts target whose dialect is mariadb gets one script per guarded
-entry, derived as ADR-158 says, against the tables specarch-gen-sql
-writes for mariadb, with the precondition written as that generator
-writes a MariaDB check constraint. Each script is:
-- a SET SESSION that adds STRICT_ALL_TABLES to the session's
-  sql_mode, keeping the rest of it;
-- one compound statement, BEGIN NOT ATOMIC ... END between DELIMITER
-  lines, so the file runs through the mariadb client only; inside it
-  an exit handler rolls back and raises the error again, the
-  transaction, and a labelled inner block the already-applied step
-  leaves;
-- every value a user variable named after its column (@id), set by
-  the operator as mariadb --init-command="SET @id = '...'" <database>
-  < script.sql, with @apply = true to commit. A variable that is not
-  set is refused by name, except that of a column that may be null,
-  which left out sets the column to NULL; before anything is read,
-  each variable's text is checked against its column's form, by a
-  pattern that ends in \z: a whole number for an integer column (no sign for an
-  unsigned one), a decimal with at most the column's scale of
-  digits after the point, a number for DOUBLE, true or false
-  (or 1 or 0) for BOOLEAN, a date or time of day that CAST also
-  reads, hexadecimal for a binary column, a uuid's 36 characters for
-  a uuid field, and for a date-time field the type-rendering idiom's
-  UTC text with nine fractional digits. Text of any other column is
-  taken as it is; @apply must be true, false, 1 or 0 when set;
-- the value cast as the column holds it: a whole number or a
-  decimal through DECIMAL(65,s) with the column's scale, DOUBLE,
-  DATE, TIME(6), UNHEX for binary, a boolean as LOWER(@v) IN
-  ('true', '1'), and CHAR without a length for text;
-- the five steps of ADR-158, with SELECT COUNT(*) ... FOR UPDATE as
-  the locking count, ROW_COUNT() for the count written, <=> for
-  IS NOT DISTINCT FROM, a text column compared with its value
-  converted to utf8mb4 under utf8mb4_nopad_bin, and an audit instant written as
-  DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z');
-- a refusal raised by SIGNAL SQLSTATE '45000' with the message ADR-158
-  gives, its values joined by CONCAT; a notice is a row the client
-  prints under the column message.
-gensql.Column carries the format of the field a column holds, so an
-audit column is known as an instant whatever type the dialect gives
-it. SQL Server and Oracle stay an error at the target. The
-type-rendering idiom, from version 1.4.1, names the same expression,
-in parentheses, as currentTime on MariaDB, so a date-time column
-filled by its generatedDefault holds the instant in the form the
-scripts write and every other value of the column has (BUG-044); a
-test of the scripts' package keeps the two equal. When the last
-migration's snapshot on MariaDB is of a type-rendering version
-before 1.4.1, generate sql writes, for each field still holding
-generatedDefault currentTime, ALTER TABLE ... ALTER COLUMN ... SET
-DEFAULT with that expression in the next expand migration, and warns
-at the field that the rows written before keep the engine's own form
-and are converted in a migration a person writes (BUG-051). A
-project whose type-rendering is still before 1.4.1, or whose
+entry, derived as ADR-158 says. The script works against the tables
+that specarch-gen-sql writes for mariadb. The precondition is written
+as that generator writes a MariaDB check constraint. Each script is
+this:
+
+- A SET SESSION that adds STRICT_ALL_TABLES to the session's
+  sql_mode, and keeps the rest of it.
+- One compound statement, BEGIN NOT ATOMIC ... END, between
+  DELIMITER lines. So the file runs through the mariadb client only.
+  Inside it is an exit handler that rolls back and raises the error
+  again. The transaction is inside it, and a labelled inner block that
+  the already-applied step leaves.
+- Every value is a user variable named after its column (@id). The
+  operator sets it as mariadb --init-command="SET @id = '...'"
+  <database> < script.sql, with @apply = true to commit. The script
+  refuses a variable that is not set, by name. The exception is that
+  of a column that may be null. When it is left out, it sets the
+  column to NULL. Before anything is read, each variable's text is
+  checked against its column's form, by a pattern that ends in \z.
+- The value is cast as the column holds it. A whole number or a
+  decimal goes through DECIMAL(65,s) with the column's scale. The
+  other casts are DOUBLE, DATE, TIME(6), and UNHEX for binary. A
+  boolean is LOWER(@v) IN ('true', '1'). Text is CHAR without a
+  length.
+- The five steps of ADR-158. SELECT COUNT(*) ... FOR UPDATE is the
+  locking count. ROW_COUNT() is the count written. <=> stands for IS
+  NOT DISTINCT FROM. A text column is compared with its value
+  converted to utf8mb4 under utf8mb4_nopad_bin. An audit instant is
+  written as DATE_FORMAT(UTC_TIMESTAMP(6),
+  '%Y-%m-%dT%H:%i:%s.%f000Z').
+- SIGNAL SQLSTATE '45000' raises a refusal, with the message that
+  ADR-158 gives, and CONCAT joins its values. A notice is a row that
+  the client prints under the column message.
+
+The form that each variable's text must have is this:
+
+- a whole number for an integer column, with no sign for an unsigned
+  one;
+- a decimal with at most the column's scale of digits after the
+  point;
+- a number for DOUBLE;
+- true or false (or 1 or 0) for BOOLEAN;
+- a date or time of day that CAST also reads;
+- hexadecimal for a binary column;
+- a uuid's 36 characters for a uuid field;
+- for a date-time field, the type-rendering idiom's UTC text with
+  nine fractional digits.
+
+Text of any other column is taken as it is. @apply must be true,
+false, 1 or 0 when set.
+
+gensql.Column carries the format of the field that a column holds. So
+an audit column is known as an instant, whatever type the dialect
+gives it. SQL Server and Oracle stay an error at the target.
+
+From version 1.4.1, the type-rendering idiom names the same
+expression, in parentheses, as currentTime on MariaDB. So a date-time
+column filled by its generatedDefault holds the instant in the form
+that the scripts write. Every other value of the column has that form
+too (BUG-044). A test of the scripts' package keeps the two equal.
+
+Take a last migration whose snapshot on MariaDB is of a type-rendering
+version before 1.4.1. For each field that still holds generatedDefault
+currentTime, generate sql writes ALTER TABLE ... ALTER COLUMN ... SET
+DEFAULT with that expression in the next expand migration. It warns at
+the field that the rows written before keep the engine's own form. A
+person converts them in a migration that the person writes (BUG-051).
+A project whose type-rendering is still before 1.4.1, or whose
 override names CURRENT_TIMESTAMP, gets no such step.
 
-Consequences: The scripts run through the mariadb client, not through a driver or
-another client that does not read DELIMITER.
-Compiler test: generate-scripts-mariadb writes the six scripts of
-the PostgreSQL case for MariaDB, with the same warnings. Acceptance
-test: the scripts were run by hand on MariaDB 11.4 against the
-tables specarch-gen-sql writes: an unset variable, a malformed uuid,
-a fractional unsigned key and a fractional integer were refused
-before reading; a dry run rolled back; an applied run committed; a
-second run reported the record already changed or was refused by
-the count; a title too long and a state outside the check were
-refused and rolled back; a title changed only in case was written,
-and one changed only by a trailing space was a change; a value with
-a trailing newline, for an integer, a uuid key or an unsigned key,
-was refused before reading, with NO_BACKSLASH_ESCAPES set in the
-session too. Compiler test: generate-sql-generated-default-mariadb-upgrade
-writes the SET DEFAULT step from a 1.4.0 snapshot, with the warning;
-tried on MariaDB 11.4.4, a row inserted before it kept
-2026-10-20 21:19:07 and one inserted after it filled
-2026-10-20T21:19:08.005756000Z.
+Consequences: The scripts run through the mariadb client. They do not run through a
+driver, or another client that does not read DELIMITER.
+
+Compiler test: generate-scripts-mariadb writes the six scripts of the
+PostgreSQL case for MariaDB, with the same warnings.
+
+Acceptance test: a person ran the scripts by hand on MariaDB 11.4,
+against the tables that specarch-gen-sql writes. The results were
+these:
+
+- an unset variable, a malformed uuid, a fractional unsigned key and
+  a fractional integer were refused before the read;
+- a dry run rolled back, and an applied run committed;
+- a second run reported the record already changed, or the count
+  refused it;
+- a title too long and a state outside the check were refused and
+  rolled back;
+- a title changed only in case was written, and one changed only by
+  a trailing space was a change;
+- a value with a trailing newline, for an integer, a uuid key or an
+  unsigned key, was refused before the read. That held with
+  NO_BACKSLASH_ESCAPES set in the session too.
+
+Compiler test: generate-sql-generated-default-mariadb-upgrade writes
+the SET DEFAULT step from a 1.4.0 snapshot, with the warning. This was
+tried on MariaDB 11.4.4. A row inserted before it kept 2026-10-20
+21:19:07. One inserted after it filled 2026-10-20T21:19:08.005756000Z.
 
 Shipped in 0.7.3.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-167.yaml#/decisions/ADR-167/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 8 has 123 words, more than 25 for a description; sentence 8 is in the passive voice ("is refused by"); put who acts first; sentence 10 has 40 words, more than 25 for a description; sentence 12 has 36 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; sentence 16 has 52 words, more than 25 for a description; sentence 17 has 26 words, more than 25 for a description; sentence 19 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-167.yaml#/decisions/ADR-167/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; sentence 5 has 44 words, more than 25 for a description; sentence 8 has 87 words, more than 25 for a description; sentence 9 has 42 words, more than 25 for a description; sentence 10 has 35 words, more than 25 for a description; sentence 12 has 57 words, more than 25 for a description; sentence 13 has 33 words, more than 25 for a description; sentence 17 has 40 words, more than 25 for a description; sentence 18 has 47 words, more than 25 for a description; sentence 19 has 29 words, more than 25 for a description; sentence 20 has 64 words, more than 25 for a description; sentence 21 has 39 words, more than 25 for a description; sentence 23 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-167.yaml#/decisions/ADR-167/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 118 words, more than 25 for a description; sentence 3 is in the passive voice ("were run by"); put who acts first; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-167.yaml#/decisions/ADR-167/consequences]
-
-**Insight:** The mariadb client has no variables of its own and no conditional lines, so the values come in as user variables and every decision is made inside one compound statement. MariaDB runs a compound statement outside a stored program only as BEGIN NOT ATOMIC, and one that starts with a label is refused, so the label is on the inner block. --init-command rather than a SET followed by SOURCE: tried on MariaDB 11.4, a SOURCE after a SET on one -e line does not parse, and an error inside a SOURCEd file does not stop the client, which went on to the next statement and exited 0; a file read on standard input stops at the first error with exit status 1. The checks before the casts stand in for what PostgreSQL's casts do on their own. MariaDB's CAST converts what it can and warns: 123.7 cast to UNSIGNED is 123 and to DECIMAL(65,0) is 124, a date that does not exist is NULL, and text that is no number is 0, so a key given wrong would name another record. A pattern the text must match refuses it by name instead, before anything is read, and once the text matches, the cast is exact. A decimal key is held to its column's scale for the same reason ADR-158 casts a PostgreSQL key without its scale. Text is cast without a length so a key too long matches no record; a value too long is refused only by a strict session (without one MariaDB cuts it and warns), and STRICT_TRANS_TABLES is the default but a server may run without it, so the script adds STRICT_ALL_TABLES itself, as a statement of its own before the compound statement, so the whole of it runs under the strict mode; tried on MariaDB 11.4 with the session's mode emptied first, the title too long was still refused. The same statement takes NO_BACKSLASH_ESCAPES out of the session's mode, so the backslash in a pattern and in a message reads alike on every server; the rest of the session's mode is kept, so the precondition reads as the check constraints do. A pattern ends in \z, not $: MariaDB's REGEXP is PCRE2, where $ also matches before a final newline, so a value pasted with one would pass, be stored with it, or be cut by the cast. Tried on MariaDB 11.4, '5' followed by a newline matched '^[0-9]+$' and not '^[0-9]+\z'. Text is compared byte for byte in the already-applied step and the postcondition, since PostgreSQL compares text exactly and a column MariaDB makes without a collation takes the server's, which is case- and accent-insensitive and pads trailing spaces: under it 'the hobbit' equals 'The Hobbit', and a change of case alone would be reported as already made. utf8mb4_nopad_bin compares code points and counts trailing spaces; the value is converted to utf8mb4, which holds every character set a column may have, so the collation fits whatever the column's character set is. A key and a from state are still matched under the column's own collation, as the table's unique and check constraints match them. The locking count holds: tried on MariaDB 11.4, a second session's UPDATE of a row counted with COUNT(*) ... FOR UPDATE waited until it timed out. Under MariaDB's default repeatable read a locking read and an UPDATE read the latest committed row, not the snapshot, and the rows counted are locked, so the change writes what was counted and the postcondition still refuses a short count. ROW_COUNT() counts rows changed rather than rows matched; every change the design derives writes a value the record did not hold (the state leaves a from state, the soft-delete flag turns true, a PUT whose values all match ends at the already-applied step), so the two agree. The audit instant is written in the idiom's text form, whose byte order is time order; MariaDB keeps microseconds, so the last three of the nine digits are zeros. The snapshot of the last migration keeps a generated default by its name, so the differ, which compares the snapshot with the schema now, sees no change when the idiom names a new expression for the same name; without a step of its own the next run rewrites the snapshot at the new version and nothing on disk shows the column still fills CURRENT_TIMESTAMP. The step is keyed on the snapshot's type-rendering version rather than on a rendered expression kept in the snapshot, because a snapshot written before 1.4.1 holds no expression to compare, and this is the one default whose expression changed. Setting the default only adds: it rewrites no row. The rows already written are not converted by the generator: their text is in the session's time zone, which the row does not record, so only a person who knows the zone the writers ran in can turn them into UTC; the warning says so at the field.
+**Insight:** The mariadb client has no variables of its own and no conditional lines. So the values come in as user variables, and every decision is made inside one compound statement. MariaDB runs a compound statement outside a stored program only as BEGIN NOT ATOMIC. It refuses one that starts with a label, so the label is on the inner block. --init-command, and not a SET followed by SOURCE. This was tried on MariaDB 11.4. A SOURCE after a SET on one -e line does not parse. An error inside a SOURCEd file does not stop the client, which went on to the next statement and exited 0. A file read on standard input stops at the first error, with exit status 1. The checks before the casts stand in for what PostgreSQL's casts do on their own. MariaDB's CAST converts what it can, and warns. 123.7 cast to UNSIGNED is 123, and to DECIMAL(65,0) is 124. A date that does not exist is NULL. Text that is no number is 0. So a key given wrong would name another record. A pattern that the text must match refuses it by name instead, before anything is read. Once the text matches, the cast is exact. A decimal key is held to its column's scale, for the same reason that ADR-158 casts a PostgreSQL key without its scale. Text is cast without a length, so a key too long matches no record. Only a strict session refuses a value too long. Without one, MariaDB cuts it and warns. STRICT_TRANS_TABLES is the default, but a server may run without it. So the script adds STRICT_ALL_TABLES itself, as a statement of its own before the compound statement. Thus the whole of it runs under the strict mode. This was tried on MariaDB 11.4 with the session's mode emptied first, and the title too long was still refused. The same statement takes NO_BACKSLASH_ESCAPES out of the session's mode. So the backslash in a pattern and in a message reads alike on every server. The rest of the session's mode is kept, so the precondition reads as the check constraints do. A pattern ends in \z, not $. MariaDB's REGEXP is PCRE2, where $ also matches before a final newline. So a value pasted with one would pass, and be stored with it or be cut by the cast. This was tried on MariaDB 11.4: '5' followed by a newline matched '^[0-9]+$' and not '^[0-9]+\z'. Text is compared byte for byte in the already-applied step and the postcondition, since PostgreSQL compares text exactly. A column that MariaDB makes without a collation takes the server's. That collation is case- and accent-insensitive, and pads trailing spaces. Under it, 'the hobbit' equals 'The Hobbit', and a change of case alone would be reported as already made. utf8mb4_nopad_bin compares code points, and counts trailing spaces. The value is converted to utf8mb4, which holds every character set that a column may have. So the collation fits whatever the column's character set is. A key and a from state are still matched under the column's own collation, as the table's unique and check constraints match them. The locking count holds. This was tried on MariaDB 11.4: a second session's UPDATE of a row counted with COUNT(*) ... FOR UPDATE waited until it timed out. Under MariaDB's default repeatable read, a locking read and an UPDATE read the latest committed row, not the snapshot. The rows counted are locked. So the change writes what was counted, and the postcondition still refuses a short count. ROW_COUNT() counts rows changed, and not rows matched. Every change that the design derives writes a value that the record did not hold. The state leaves a from state, and the soft-delete flag turns true. A PUT whose values all match ends at the already-applied step. So the two agree. The audit instant is written in the idiom's text form, whose byte order is time order. MariaDB keeps microseconds, so the last three of the nine digits are zeros. The snapshot of the last migration keeps a generated default by its name. The differ compares the snapshot with the schema now. So it sees no change when the idiom names a new expression for the same name. Without a step of its own, the next run writes the snapshot again at the new version. Nothing on disk shows that the column still fills CURRENT_TIMESTAMP. The step is keyed on the snapshot's type-rendering version, and not on a rendered expression kept in the snapshot. A snapshot written before 1.4.1 holds no expression to compare. This is the one default whose expression changed. The new default only adds, and it rewrites no row. The generator does not convert the rows already written. Their text is in the session's time zone, which the row does not record. So only a person who knows the zone that the writers ran in can turn them into UTC. The warning says so at the field.
 
 **Note:** From MariaDB Server documentation, Using Compound Statements Outside of Stored Programs: Compound statements can also be used outside of stored programs. BEGIN must use the BEGIN NOT ATOMIC syntax. A compound statement might not start with a label. <https://mariadb.com/kb/en/using-compound-statements-outside-of-stored-programs/>
 
@@ -17434,120 +17453,165 @@ Shipped in 0.7.3.
 
 Status: accepted, 2026-10-21.
 
-Context: Target 8 of the roadmap. ADR-158 derives what a guarded change
-writes by keyword only: a transition its entry triggers, a PUT of the
-entity by one path parameter, a DELETE by one path parameter. Every
-other guarded entry (a PATCH, a POST that changes records already
-there, a command no transition names) is a warning at its guard and
-its script is written by hand, since the guard says the entity, the
-precondition and the count but not what the change writes. The
-corrections an operator runs on a live system are mostly of that
-kind: clear a field on the records that hold some state, put a value
-back on one record, delete the records left over by a job.
+Context: Target 8 of the roadmap. ADR-158 derives what a guarded change writes
+by keyword only. The keywords are a transition that its entry
+triggers, a PUT of the entity by one path parameter, and a DELETE by
+one path parameter.
 
-Decision: A guard takes writes, one of:
-- set: the fields the change sets, each with its value, one
-  expression in SpecArch's subset of CEL: given, the value the
-  operator gives when running the change, or a literal of the
-  field's type: a string in double quotes (for an enum field, one of
-  its values), a whole number, a number with a point (for a decimal
-  field, with no more digits after the point than its scale, and no
-  exponent), true or false, or null for a field that is not required
-  or whose type allows null. A field with no literal (a date, a time,
-  a timestamp, a duration, bytes, an object) takes given.
-- delete: true: the change deletes the records, or sets their
+Every other guarded entry is a warning at its guard, and its script is
+left to the project to write. Such entries are a PATCH, a POST that
+changes records already there, and a command that no transition names.
+The guard says the entity, the precondition and the count, but not
+what the change writes.
+
+The corrections that an operator runs on a live system are mostly of
+that kind. Examples are these:
+
+- clear a field on the records that hold some state;
+- put a value back on one record;
+- delete the records left over by a job.
+
+Decision: A guard takes writes, one of these:
+
+- set: the fields that the change sets, each with its value. The
+  value is one expression in SpecArch's subset of CEL. It is given,
+  the value that the operator gives when the change runs, or a literal
+  of the field's type.
+- delete: true. The change deletes the records, or sets their
   soft-delete flag when the entity is deleted softly.
-Both validators check it with the rule guard, at the entry it is
+
+A literal of the field's type is one of these:
+
+- a string in double quotes, which for an enum field is one of its
+  values;
+- a whole number;
+- a number with a point. For a decimal field, it has no more digits
+  after the point than its scale, and no exponent;
+- true or false;
+- null, for a field that is not required, or whose type allows null.
+
+A field with no literal takes given. Those fields are a date, a time,
+a timestamp, a duration, bytes and an object.
+
+Both validators check it with the rule guard, at the entry that it is
 wrong in:
-- writes on a PUT whose request body is the guard's entity on a path
-  with one parameter, or on a DELETE on a path with one parameter, is
-  an error: the keyword already says what the change writes;
+
+- writes on two keyed entries is an error. One is a PUT whose
+  request body is the guard's entity, on a path with one parameter.
+  The other is a DELETE on a path with one parameter. The keyword
+  already says what the change writes.
 - delete on an entry that triggers a transition of the entity is an
-  error: the transition moves the records the delete removes;
-- set naming a field the entity lacks, a field of its primary key, or
-  its stateField is an error: the key names the records the change
-  writes, and a state is moved by a transition, whose from states
-  the script checks;
+  error. The transition moves the records that the delete removes.
+- set that names a field that the entity lacks, a field of its
+  primary key, or its stateField is an error. The key names the
+  records that the change writes. A transition moves a state, and the
+  script checks the transition's from states.
 - a value that is not given or a literal of the field's type is an
   error, which says why.
-A transition the entry triggers still moves the state field, and set
-adds its fields to that change. specarch-gen-scripts reads writes
-when no keyword says the change, keyed as ADR-158 says: on a path
-with one parameter the change writes the record by its key and
-recordsChanged must be 1; on a command or a path with no parameter
-it writes every record for which the precondition holds. A value
-given is a variable named after its column, as a PUT's is, and a
-literal is written into the script as the specification writes it.
-A set with no key also leaves out the records that already hold
-every value it writes, so its count is of the records it would
-change. What writes leaves a warning at the guard is what no word
-says: a POST that makes a record, a PUT that sets a field stored
-encrypted or no column a caller may set, transitions of one trigger
-with two to states, a transition back to the state it leaves, a
-keyed change whose recordsChanged is not 1, and an entity whose key
-is not one field; writes setting a field stored encrypted is a
-warning too, since a script cannot encrypt the value it writes.
+
+A transition that the entry triggers still moves the state field, and
+set adds its fields to that change.
+
+specarch-gen-scripts reads writes when no keyword says the change. It
+keys it as ADR-158 says. On a path with one parameter, the change
+writes the record by its key, and recordsChanged must be 1. On a
+command, or a path with no parameter, it writes every record for which
+the precondition holds.
+
+A value given is a variable named after its column, as a PUT's is. A
+literal is written into the script as the specification writes it. A
+set with no key also leaves out the records that already hold every
+value that it writes. So its count is of the records that it would
+change.
+
+writes leaves a warning at the guard for what no word says:
+
+- a POST that makes a record;
+- a PUT that sets a field stored encrypted, or no column that a
+  caller may set;
+- transitions of one trigger with two to states;
+- a transition back to the state that it leaves;
+- a keyed change whose recordsChanged is not 1;
+- an entity whose key is not one field.
+
+writes that sets a field stored encrypted is a warning too, since a
+script cannot encrypt the value that it writes.
 
 Consequences: The conformance cases generate-scripts and generate-scripts-mariadb
-carry a keyed set of a given value and a literal (amendLoan), a set
-of null and a set of a string on many records (clear notes, label
-returned), a set beside a transition (mark overdue) and a delete of
-many records deleted softly (purge returned); validate-guard-writes
-shows each error in both builds. The scripts were run by hand
-against PostgreSQL 16 and MariaDB 11.4.4: a dry run, an applied run,
-a second keyed run reported as already applied, a change of case
-alone applied, a value left out set to NULL, a record whose note was
-null labelled, and a second run of a set or a transition on many
-records refused by its count with nothing changed. A change the
-design does not say stays a warning at its guard, which names writes
-where writes would say the change.
+carry these:
+
+- a keyed set of a given value and a literal (amendLoan);
+- a set of null and a set of a string on many records (clear notes,
+  label returned);
+- a set beside a transition (mark overdue);
+- a delete of many records deleted softly (purge returned).
+
+validate-guard-writes shows each error in both builds.
+
+A person ran the scripts by hand against PostgreSQL 16 and MariaDB
+11.4.4. The runs were these:
+
+- a dry run, and an applied run;
+- a second keyed run, reported as already applied;
+- a change of case alone, applied;
+- a value left out, set to NULL;
+- a record whose note was null, labelled;
+- a second run of a set or a transition on many records, refused by
+  its count with nothing changed.
+
+A change that the design does not say stays a warning at its guard.
+The warning names writes where writes would say the change.
 
 Shipped in 0.7.3.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 48 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-168.yaml#/decisions/ADR-168/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 89 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 8 is in the passive voice ("is moved by"); put who acts first; sentence 11 has 50 words, more than 25 for a description; sentence 12 has 27 words, more than 25 for a description; sentence 13 has 27 words, more than 25 for a description; sentence 14 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-168.yaml#/decisions/ADR-168/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 4 has 61 words, more than 25 for a description; sentence 5 has 56 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 53 words, more than 25 for a description; sentence 7 is in the passive voice ("is refused by"); put who acts first; sentence 8 has 58 words, more than 25 for a description; sentence 10 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-168.yaml#/decisions/ADR-168/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; sentence 2 has 66 words, more than 25 for a description; sentence 2 is in the passive voice ("were run by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-168.yaml#/decisions/ADR-168/consequences]
-
-**Insight:** One way to say one thing: a PUT by its key and a DELETE by its key already say what they write, so writes on them would be a second way that could disagree with the first, and an error keeps one. A transition is said on the entity, where every caller reads it, so writes cannot move the state field around it; it can set other fields beside it, which a transition does not say. The values are kept to given and literals because a guarded script must change nothing when it is run again (ADR-158). A record that already holds every value a set writes is one the change has made, so the script can say so and stop; a value worked out from the record when the change runs (renewals + 1, a field copied from another) gives a different value on each run, so a record changed cannot be told from one not yet changed. A literal is written as the specification writes it, so a decimal keeps its digits rather than passing through a double, and a decimal with more digits than its scale is refused at the guard, since the column would round it and the check that the record holds what was written would then refuse every run. A string is not taken for a date or a timestamp: the subset's comparison does not take one for the other either, and on MariaDB a date-time field is text in the type-rendering idiom's form, which a literal would have to repeat. Without a key a set has no record to find already changed, so the condition leaves out the records that hold every value written: a second run finds none and is refused by the count, as a transition of many records is when none is left in a from state, and nothing changes. The comparison treats two nulls as equal (IS NOT DISTINCT FROM on PostgreSQL, <=> on MariaDB, with text byte for byte as ADR-167 compares it), so a record whose field is null is counted as not yet holding a string: with = the comparison would be null and the record would be left out of the change without a word. A delete with no key needs nothing more: the records it deleted no longer meet its condition, or carry the soft-delete flag the condition excludes. A POST that makes a record has no record to count before the change or to find already made, so it stays the project's own script; the warning at its guard says that a POST that changes records already there says what it writes with writes.
+**Insight:** One way to say one thing. A PUT by its key and a DELETE by its key already say what they write. writes on them would be a second way that could disagree with the first. An error keeps one. A transition is said on the entity, where every caller reads it. So writes cannot move the state field around it. It can set other fields beside it, which a transition does not say. The values are kept to given and literals, because a guarded script must change nothing when it is run again (ADR-158). A record that already holds every value that a set writes is one that the change has made. So the script can say so and stop. A value worked out from the record when the change runs (renewals + 1, a field copied from another) gives a different value on each run. Then a record changed cannot be told from one not yet changed. A literal is written as the specification writes it. So a decimal keeps its digits, and does not pass through a double. A decimal with more digits than its scale is refused at the guard. The column would round it, and the check that the record holds what was written would then refuse every run. A string is not taken for a date or a timestamp. The subset's comparison does not take one for the other either. On MariaDB, a date-time field is text in the type-rendering idiom's form, which a literal would have to repeat. Without a key, a set has no record to find already changed. So the condition leaves out the records that hold every value written. A second run finds none, and the count refuses it. The count refuses a transition of many records in the same way when none is left in a from state. Nothing changes. The comparison treats two nulls as equal: IS NOT DISTINCT FROM on PostgreSQL, and <=> on MariaDB, with text byte for byte as ADR-167 compares it. So a record whose field is null is counted as not yet holding a string. With =, the comparison would be null, and the record would be left out of the change without a word. A delete with no key needs nothing more. The records that it deleted no longer meet its condition, or carry the soft-delete flag that the condition excludes. A POST that makes a record has no record to count before the change, or to find already made. So it stays the project's own script. The warning at its guard says that a POST that changes records already there says what it writes with writes.
 
 ### ADR-169: extract swift, javascript and dart read the client, signature, application, caller and audience checks and the event writers the implementation file names, where each finds its permission checks, and write and ask about them in the words extract go uses
 
 Status: accepted, 2026-10-21.
 
-Context: Roadmap 5, caller context. ADR-154 and ADR-159 named the gates
-that read no permission under the http binding, clientChecks with
+Context: Roadmap 5, caller context. ADR-154 and ADR-159 named the gates that
+read no permission under the http binding. They are clientChecks with
 clientArgument, signatureChecks, applicationChecks, callerChecks,
-audienceChecks and eventWriters, and only extract go read them; the
-swift, javascript and dart readers read permissionChecks only, so
-the same estate written in another language read its client,
-caller and audience checks as nothing and its operations as open
-to any caller.
+audienceChecks and eventWriters. Only extract go read them.
+
+The swift, javascript and dart readers read permissionChecks only. So
+the same estate written in another language read its client, caller
+and audience checks as nothing. It read its operations as open to any
+caller.
 
 Decision: The swift, javascript and dart readers read the six lists as extract
-go does and find a gate where each finds a permission check, matched
-the same way: for swift, a middleware a group is given, made by the
-check's function; for javascript, middleware of the route, of a
-mount above it or of an earlier use on the same router, called with
-its argument or named without a call, and a call in the handler; for
-dart, a check wrapping the handler, the wrappers nested one in
-another followed to the handler, a call in the handler, and a call
-in a dart_frog _middleware.dart above the route or in its onRequest
-in the branch of its method. The names an argument gives are a
-string or a list of strings: an array literal in swift and
-javascript, a list literal in dart, and in javascript a const the
-permission is read through too. A gate is never read as a
-permission check. What is written and asked follows ADR-154 and
-ADR-159 word for word: callers and via from literals, the questions
-for declarations, the names from a setting, the through, the
-audience, the strings after the named argument and two checks of
-one kind in turn; the four readers share the one code that writes
-them. The question for a client or caller check whose argument
-gives literals cites each call of it at its own line with the names
-that call passes.
+go does. Each finds a gate where it finds a permission check, matched
+the same way:
+
+- swift: a middleware that a group is given, made by the check's
+  function;
+- javascript: middleware of the route, of a mount above it, or of an
+  earlier use on the same router. It is called with its argument, or
+  named without a call. Also a call in the handler;
+- dart: a check that wraps the handler, with the wrappers nested one
+  in another followed to the handler, and a call in the handler. Also
+  a call in a dart_frog _middleware.dart above the route, or in its
+  onRequest in the branch of its method.
+
+The names that an argument gives are a string or a list of strings.
+That is an array literal in swift and javascript, and a list literal
+in dart. In javascript, it can also be a const that the permission is
+read through too. A gate is never read as a permission check.
+
+What is written and asked follows ADR-154 and ADR-159 word for word:
+
+- callers and via from literals;
+- the questions for declarations;
+- the names from a setting;
+- the through and the audience;
+- the strings after the named argument;
+- two checks of one kind in turn.
+
+The four readers share the one code that writes them. Take the
+question for a client or caller check whose argument gives literals.
+It cites each call of it at its own line, with the names that call
+passes.
 
 Consequences: An implementation file without the gate keys reads as before in
 every reader. The Txn-Token header read is asked in every reader
@@ -17557,13 +17621,7 @@ literals. The cases extract-swift-caller-checks,
 extract-javascript-caller-checks and extract-dart-caller-checks hold
 the readings.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 118 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-169.yaml#/decisions/ADR-169/why]
-
-**Insight:** One meaning per key: a check named under clientChecks admits only clients whatever the language it is written in, so each reader reads it and writes the same callers and the same questions, and a specification extracted from a service in Swift, TypeScript or Dart shows who may call it as one in Go does. Found where the permission checks are found, because a project writes its gates the way it writes its permission checks, and a reader that looked elsewhere would read one and miss the other. Shared code for the writing, because two copies of the same questions drift apart in wording, and the merge joins questions by their words. A citation is read as what that line says, so one line cited for the names of every call would send the reader to a line that does not pass them. Compiler test: a gate named in part or twice is a must question at the paths in every reader, and every name read is written or asked at its entry. Acceptance test: the first techspec of a service in any of the four languages shows who may call each route and which question names the clients still to declare.
+**Insight:** One meaning per key. A check named under clientChecks admits only clients, whatever the language that it is written in. So each reader reads it, and writes the same callers and the same questions. A specification extracted from a service in Swift, TypeScript or Dart shows who may call it, as one in Go does. The gates are found where the permission checks are found. A project writes its gates the way it writes its permission checks. A reader that looked elsewhere would read one and miss the other. Shared code writes them, because two copies of the same questions drift apart in wording, and the merge joins questions by their words. A citation is read as what that line says. One line cited for the names of every call would send the reader to a line that does not pass them. Compiler test: a gate named in part or twice is a must question at the paths in every reader. Every name read is written or asked at its entry. Acceptance test: the first techspec of a service in any of the four languages shows who may call each route. It also shows which question names the clients still to declare.
 
 ### ADR-170: A rule of the permission table may name through, the one client its row holds through, and extract permissions writes it on the role's grant as it writes a grant's
 

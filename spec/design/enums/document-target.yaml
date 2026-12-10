@@ -2,14 +2,14 @@
 enums:
   DocumentFormat:
     type: string
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/document-target.yaml#/enums/DocumentFormat/description]
     description: |
-      The form a document is written in (ADR-249): the Markdown the
-      document targets write, and the Word and PDF forms rendered from it,
-      each a book of the document with front matter, a table of contents
-      and its Problems and gaps list. A document target writes md, docx
-      and pdf, md when none is named; the books target pdf and docx, pdf
-      when none is named; html and problems write their own files only.
+      The form a document is written in (ADR-249). The document targets
+      write Markdown. The Word and PDF forms are rendered from that
+      Markdown. Each of them is a book of the document, with front matter, a
+      table of contents and its Problems and gaps list. A document target
+      writes md, docx and pdf, and md when none is named. The books target
+      writes pdf and docx, and pdf when none is named. The html and problems
+      targets write their own files only.
     enum: [md, docx, pdf]
     valueDescriptions:
       md: "<target>.md, the Markdown document: the source form every other is rendered from"
@@ -22,18 +22,20 @@ enums:
         says: "A WordprocessingML package holds the main document part and the parts it is related to, each reached through a relationship of its own type."
   DocumentTarget:
     type: string
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 90 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/document-target.yaml#/enums/DocumentTarget/description]
     description: |
-      The documents `specarch document` writes from a specification: the
-      intent, one per
-      stage of the life cycle, the open questions, the problems, the
-      comparison of the old documents with the refined specification, and
-      from the records beside the specification the change register, the
-      release notes, the communication history, the timeline, the test runs with their failure trend and the progress report, and for the people who use and run the system the
-      user manual and the operations guide (ADR-160), the business
-      requirements document, and the four books made from them (ADR-248).
-      Every document written as Markdown can also be written as Word or
-      PDF, and the books as PDF or Word (DocumentFormat, ADR-249).
+      The documents that `specarch document` writes from a specification.
+      From the specification itself, it writes the intent, one document per
+      stage of the life cycle, the open questions and the problems. It also
+      writes the comparison of the old documents with the refined
+      specification. From the records beside the specification, it writes
+      the change register, the release notes, the communication history and
+      the timeline. It also writes the test runs with their failure trend,
+      and the progress report. For the people who use and run the system, it
+      writes the user manual and the operations guide (ADR-160). It also
+      writes the business requirements document, and the four books made
+      from the documents (ADR-248). Every document written as Markdown can
+      also be written as Word or PDF, and the books as PDF or Word
+      (DocumentFormat, ADR-249).
     enum: [intent, techspec, requirements, testplan, traceability, deployment, commissioning, handover, questions, problems, comparison, changes, releases, communications, timeline, testruns, progress, html, manual, operations, brd, books]
     valueDescriptions:
       intent: "intent.md, about one page read before anything else: the problem the system solves, the goals with their measures, what is out of scope and the quality goals in rank order, in the shape of section 1 of arc42; a part the specification does not state says so and names the key (ADR-244)"

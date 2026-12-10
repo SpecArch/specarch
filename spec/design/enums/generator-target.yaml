@@ -2,12 +2,11 @@
 enums:
   GeneratorTarget:
     type: string
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 2 is in the passive voice ("is produced by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/generator-target.yaml#/enums/GeneratorTarget/description]
     description: |
-      The code and data targets `specarch generate` is designed for. None is
-      built into the program yet: each is produced by the plug-in
-      `specarch-gen-<target>` when one is on PATH, and a plug-in may offer a
-      target this list does not name.
+      The code and data targets that `specarch generate` is designed for.
+      None is built into the program yet. The plug-in
+      `specarch-gen-<target>` produces each target, when one is on PATH. A
+      plug-in may also offer a target that this list does not name.
     enum: [openapi, sql, ui, tests, scripts]
     valueDescriptions:
       openapi: OpenAPI 3.1 document

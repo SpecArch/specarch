@@ -6,13 +6,7 @@ Version 1.8.4-dev of the specification: 10 needs, 153 requirements, and 1 gap. E
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 1797 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 is in the passive voice ("be granted by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/permission-granted.yaml#/algorithms/permissionGranted/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/separation-of-duties.yaml#/algorithms/separationOfDuties/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/worked-example-holds.yaml#/algorithms/workedExampleHolds/description]
+**Problems:** 1780 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 123 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 121 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/approve.yaml#/commands/approve/description]
 
@@ -2029,34 +2023,6 @@ Version 1.8.4-dev of the specification: 10 needs, 153 requirements, and 1 gap. E
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/5/why]
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/diagnostic.yaml#/entities/Diagnostic/properties/column/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/diagnostic.yaml#/entities/Diagnostic/properties/id/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/Problem/properties/id/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/Problem/properties/column/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/Problem/properties/message/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/ProblemNote/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/ProblemNote/properties/file/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/document-target.yaml#/enums/DocumentFormat/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 90 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/document-target.yaml#/enums/DocumentTarget/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 2 is in the passive voice ("is produced by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/generator-target.yaml#/enums/GeneratorTarget/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@operation/monitors/monitors.yaml#/monitors/main-stays-green/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-8/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-9/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-10/statement]
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/statement]
 

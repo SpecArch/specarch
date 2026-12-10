@@ -246,6 +246,18 @@ implementation file that names the targets (`specarch help generate`), and
 approval needs the documents the implementation file configures to be
 current.
 
+## Official languages
+
+The official languages of SpecArch are Simplified Technical English
+(`ste`) and Bahasa Indonesia Teknik Sederhana (`bits`). English text follows
+`ste`, and Indonesian text follows `bits`. The setting
+`info.writingStandard` in a specification's root file selects them: `ste`
+(the default), `bits`, the list `[ste, bits]` for a project with text in
+both languages, or `none`. `specarch validate` warns at each text that
+breaks a rule of the standard. SpecArch's own specification sets
+`[ste, bits]`. The rules are in `docs/conventions.md`, "The writing
+standard".
+
 ## The format
 
 A specification is a folder. Its root file is `specarch.yaml`, which names

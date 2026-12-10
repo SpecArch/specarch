@@ -21,6 +21,21 @@ Rules for agents here. The umbrella `MyOwnApps/CLAUDE.md` and
 - Commits and pushes follow `agentq policy specarch`. Contributions from
   outside are the owner's decision; never merge one.
 
+## Official languages
+
+- The official languages of SpecArch are Simplified Technical English
+  (`ste`) and Bahasa Indonesia Teknik Sederhana (`bits`). English text
+  follows `ste`; Indonesian text follows `bits`
+  (`standards/bahasa-indonesia-teknik-sederhana/`). The rules are in
+  `docs/conventions.md`, "The writing standard".
+- The setting that selects them is `info.writingStandard` in a
+  specification's root file. SpecArch's own `spec/specarch.yaml` sets
+  `writingStandard: [ste, bits]`, so each text is checked by the standard
+  of its language.
+- `specarch validate spec` must report no `writing_standard` finding on
+  SpecArch's own specification. Write each new or changed text in short
+  active sentences, one idea each, and keep every id, number and name.
+
 ## History
 
 - Every item appends to `history/YYYY-MM-DD.md` (that day) in the same

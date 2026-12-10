@@ -6,17 +6,9 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 1812 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 1786 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/sources/ietf-oauth-transaction-tokens/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/sources/ietf-oauth-identity-chaining/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/sources/spec-kit/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/sources/agent-skills/description]
 
 ## 1. Introduction and goals
 
@@ -29,15 +21,11 @@ Owners: specarch-maintainers.
 
 ### Problem
 
-The specification of a system is scattered over documents that disagree with each other and drift from the code, so the people who build it guess at what was meant, a reviewer cannot see why a choice was made or what it rests on, and the people who use the system first see it at acceptance, where every change is the most expensive.
+The specification of a system is scattered over documents that disagree with each other and drift from the code. So the people who build the system guess at what was meant. A reviewer cannot see why a choice was made or what it rests on. And the people who use the system first see it at acceptance, where every change is the most expensive.
 
 Who it hurts: specification-author, implementer, reviewer.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/problem/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 1 is in the passive voice ("is judged by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/problem/why]
-
-**Insight:** Every part of SpecArch is judged by one question, whether it makes a human decision faster, more accurate or traceable (docs/principles.md, Goal); the problem is what that question answers.
+**Insight:** One question judges every part of SpecArch: whether it makes a human decision faster, more accurate or traceable (docs/principles.md, Goal). The problem is what that question answers.
 
 ### Goals
 
@@ -56,17 +44,13 @@ What the system will not do, decided on purpose, so a question or a change reque
 
 | Entry | Statement | Until | Rules out |
 |---|---|---|---|
-| OUT-1 | SpecArch does not run, host or deploy the system it specifies; it writes the documents, the code and the checks, and the project's own pipeline runs them. | not planned |   |
+| OUT-1 | SpecArch does not run, host or deploy the system it specifies. It writes the documents, the code and the checks, and the project's own pipeline runs them. | not planned |   |
 | OUT-2 | SpecArch does not track who does what by when; that stays in the team's tracker, and the specification holds the scope and the order only. | not planned |   |
 | OUT-3 | SpecArch has no graphical editor; a specification is YAML text, reviewed in version control. | not planned |   |
 
-**Problem on OUT-1:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/outOfScope/OUT-1/statement]
-
 **Insight on OUT-1:** Running the system would tie SpecArch to one host and one stack, against writing a design once and building it in more than one language.
 
-**Problem on OUT-2:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/outOfScope/OUT-2/why]
-
-**Insight on OUT-2:** The delivery changes when a person is ill or an agent finishes early while the system does not (ADR-242), so the tracker keeps what changes with it.
+**Insight on OUT-2:** The delivery changes when a person is ill or an agent finishes early, while the system does not (ADR-242). So the tracker keeps what changes with it.
 
 **Insight on OUT-3:** A text file shows every change as a diff a reviewer reads and a merge resolves, which a drawing tool's file does not.
 
@@ -226,20 +210,16 @@ erDiagram
 One problem found in one file. Printed as one line, the problem line
 of ADR-065: `file:line:column: severity: /yaml/path: rule: message [id]`.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/diagnostic.yaml#/entities/Diagnostic/properties/column/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/diagnostic.yaml#/entities/Diagnostic/properties/id/description]
-
 | Field | Type | Required | Limits | Description |
 |---|---|---|---|---|
 | file | string | yes |   | The file's path as given. |
 | severity | Severity | yes |   |   |
 | line | int32 | yes | at least 1 | Line of the YAML node the problem is at; for an expression, the line inside the expression. |
-| column | int32 | yes | at least 1 | From 1, in Unicode characters: for an expression, the column inside the expression; otherwise the column of the node the path names when the problem is on its line (its value, or else its key), and else of the first character on the line that is not a space. |
+| column | int32 | yes | at least 1 | The column, from 1, in Unicode characters. For an expression, it is the column inside the expression. Otherwise it is the column of the node that the path names (its value, or else its key), if the problem is on that line. Else it is the column of the first character on the line that is not a space. |
 | path | string | yes |   | JSON pointer to the node, such as `/entities/Loan/relations/member/target`; `/` for the whole file. |
 | rule | Rule | yes |   |   |
 | message | string | yes | at least 1 character | What is wrong and how to fix it, in one plain sentence. |
-| id | string | yes | at least 1 character | `<rule>@<file>#<path>`, the file relative to the specification's folder, or to the file's own folder for a file checked on its own, with `.<tag>` after the rule, eight hex digits of the FNV-1a hash of the message, when one rule reports several diagnostics at one path of one file, and `-2`, `-3` and on after the tag when the message repeats as well. It names what is wrong, not where it is printed, so it stays while lines move (ADR-065). |
+| id | string | yes | at least 1 character | `<rule>@<file>#<path>`. The file is relative to the specification's folder, or to the file's own folder for a file checked on its own. When one rule reports several diagnostics at one path of one file, `.<tag>` follows the rule. The tag is eight hex digits of the FNV-1a hash of the message. When the message repeats as well, `-2`, `-3` and on follow the tag. The id names what is wrong, not where it is printed, so it stays while lines move (ADR-065). |
 
 Primary key: file, id.
 
@@ -278,40 +258,30 @@ problems file lists it (ADR-065). Printed as one line:
 `file:line:column: severity: pointer: rule: message [id]`, followed
 by its notes.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/Problem/properties/id/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/Problem/properties/column/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/Problem/properties/message/description]
-
 | Field | Type | Required | Limits | Description |
 |---|---|---|---|---|
-| id | string | yes | at least 1 character | A question's own id, such as `Q-4`; for an error or a warning `<rule>@<file>#<pointer>`, the file relative to the specification's folder, with `.<tag>` after the rule, eight hex digits of the FNV-1a hash of the message, when one rule reports several problems at one pointer. |
+| id | string | yes | at least 1 character | A question's own id, such as `Q-4`. For an error or a warning, `<rule>@<file>#<pointer>`, with the file relative to the specification's folder. When one rule reports several problems at one pointer, `.<tag>` follows the rule. The tag is eight hex digits of the FNV-1a hash of the message. |
 | severity | ProblemSeverity | yes |   |   |
 | file | string | yes |   | The fragment the entry is in, relative to the folder the problems file is in. |
 | line | int32 | yes | at least 1 | The line of the entry, from 1. |
-| column | int32 | yes | at least 1 | From 1, in Unicode characters: for an expression, the column inside the expression; otherwise the column of the node the pointer names when the problem is on its line, and else of the first character on the line that is not a space. For an error or a warning, the column of its diagnostic. |
+| column | int32 | yes | at least 1 | The column, from 1, in Unicode characters. For an expression, it is the column inside the expression. Otherwise it is the column of the node that the pointer names, if the problem is on that line. Else it is the column of the first character on the line that is not a space. For an error or a warning, it is the column of its diagnostic. |
 | path | string | yes |   | JSON pointer to the entry, such as `/entities/Loan/relations/member/target`; `/` for the whole file. |
 | rule | string | yes | at least 1 character | The Rule of an error or a warning, and `open_question` for a question. |
-| message | string | yes | at least 1 character | What is wrong and how to fix it, in one plain sentence; for a question, its priority and kind, the question, who decides and how it is answered. |
+| message | string | yes | at least 1 character | What is wrong and how to fix it, in one plain sentence. For a question, its priority and kind, the question, who decides and how it is answered. |
 
 Primary key: id.
 
 ### ProblemNote
 
 A place that helps with a problem, printed after it as
-`file:line:column: note: text`: a source the entry or the question
-cites, or an entry a question blocks.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/ProblemNote/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities/problem.yaml#/entities/ProblemNote/properties/file/description]
+`file:line:column: note: text`. It is a source that the entry or the
+question cites, or an entry that a question blocks.
 
 | Field | Type | Required | Limits | Description |
 |---|---|---|---|---|
 | problem | string | yes | at least 1 character | The id of the problem it belongs to. |
 | position | int32 | yes | at least 1 | Its place among the problem's notes, from 1. |
-| file | string | yes |   | The cited file when the source's url is beside the specification and the clause is `path:line`, otherwise the fragment holding the citation or the blocked entry; relative to the folder the problems file is in. |
+| file | string | yes |   | The cited file, when the source's url is beside the specification and the clause is `path:line`. Otherwise, the fragment that holds the citation or the blocked entry. The path is relative to the folder that the problems file is in. |
 | line | int32 | yes | at least 1 |   |
 | column | int32 | yes | at least 1 |   |
 | message | string | yes | at least 1 character | `source <key>, clause <clause>: <says>` for a citation; `blocks <pointer>` for a blocked entry, with the keys missing there. |
@@ -581,15 +551,9 @@ Primary key: path.
 | Severity | error | the file is invalid |
 | Severity | warning | printed, but the file stays valid; missing test scenarios, change-log phrases, traceability gaps and elements without origin |
 
-**Problem on DocumentFormat:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/document-target.yaml#/enums/DocumentFormat/description]
-
 **Note on DocumentFormat:** From ISO/IEC 29500-1, Office Open XML File Formats, Fundamentals and Markup Language Reference, 2016, clause 11.3: A WordprocessingML package holds the main document part and the parts it is related to, each reached through a relationship of its own type. <https://www.iso.org/standard/71691.html>
 
-**Problem on DocumentTarget:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 90 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/document-target.yaml#/enums/DocumentTarget/description]
-
 **Note on DocumentTarget:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 7.2 and 8.3: A test plan and test case specifications are the test documentation items of a project. <https://www.iso.org/standard/79429.html>
-
-**Problem on GeneratorTarget:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 2 is in the passive voice ("is produced by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/enums/generator-target.yaml#/enums/GeneratorTarget/description]
 
 ### Components: SpecArch toolchain in Go
 
@@ -6135,11 +6099,9 @@ A release is a tagged commit of this repository; nothing is uploaded anywhere, s
 | Step | Action | Check |
 |---|---|---|
 | 1. Check the tree | Run the implementation's build, test, validate and document --check tasks on the commit to release. | Every task exits 0. |
-| 2. Point the editor hints | An editor hint names the newest tag that serves the schema it points at. When a schema changed since the last tag, point every hint, and the schema line extract writes, at the tag about to be made, in a commit before it; when no schema changed, the hints stay at the tag they name. | The schemas at the tag every hint names are the same files as on the commit to release. |
+| 2. Point the editor hints | An editor hint names the newest tag that serves the schema it points at. If a schema changed since the last tag, make a commit before the tag. In that commit, point every hint at the tag about to be made. Point the schema line that extract writes at that tag too. If no schema changed, keep the hints at the tag they name. | The schemas at the tag every hint names are the same files as on the commit to release. |
 | 3. Tag the commit | Tag the commit with the program version, as the version command prints it. | The tag's name equals the output of specarch version. |
 | 4. Announce | Write the release in the history file of the day, with the tag. | The history file names the tag. |
-
-**Problem on step 2, Point the editor hints:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/release.yaml#/release/steps/1/action]
 
 ### Rollback
 
@@ -6199,9 +6161,7 @@ What is watched on the live system, and the objective each must meet.
 |---|---|---|---|---|
 | main-stays-green | ci-runner | The continuous-integration run on every change to main, both the Go and the Swift job. | Every run on main passes both jobs; a failed run is fixed or reverted before the next change lands. | SA-1, SA-7 |
 
-**Problem on main-stays-green:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@operation/monitors/monitors.yaml#/monitors/main-stays-green/why]
-
-**Insight on main-stays-green:** The documents and both builds are only trusted while CI keeps them current, so a red run on main is the one thing that must never stay.
+**Insight on main-stays-green:** People trust the documents and both builds only while CI keeps them current. So a red run on main is the one thing that must never stay.
 
 ### Implementation: SpecArch toolchain in Go
 
@@ -6787,12 +6747,10 @@ if open.what names an object that no longer exists: error, never an empty block
 
 ### Algorithm permissionGranted
 
-Fail-closed access. A permission an operation, command, page, action or
-role names must be declared. A declared permission must be granted by
-at least one role, unless it is `public`. An operation with no
+Fail-closed access. A permission an operation, command, page, action
+or role names must be declared. At least one role must grant a
+declared permission, unless the permission is `public`. An operation with no
 permission at all is already a schema error.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 is in the passive voice ("be granted by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/permission-granted.yaml#/algorithms/permissionGranted/description]
 
 Inputs: `declared` (bool), `name` (string), `grantingRoles` (int32). Output: bool.
 
@@ -6853,14 +6811,12 @@ for each operationId seen more than once:
 ### Algorithm separationOfDuties
 
 Static separation of duty, after ANSI INCITS 359. A set names two or
-more declared permissions, none of them `public`, and a cardinality
-from 2 to the number of permissions it names, 2 when left out. A role
-passes a set when it grants fewer of the set's permissions than the
-cardinality. One person holding two roles that each grant part of a
-set is data, not design; the techspec lists those combinations of
-roles instead.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/separation-of-duties.yaml#/algorithms/separationOfDuties/description]
+more declared permissions, none of them `public`. It also names a
+cardinality from 2 to the number of permissions it names. The
+cardinality is 2 when left out. A role passes a set when it grants
+fewer of the set's permissions than the cardinality. One person
+holding two roles that each grant part of a set is data, not design;
+the techspec lists those combinations of roles instead.
 
 Inputs: `grantedOfSet` (int32), `cardinality` (int32). Output: bool.
 
@@ -6894,12 +6850,11 @@ for each set s in separationOfDuties:
 
 A worked example holds when the formula, evaluated on the example's
 inputs with exact decimal arithmetic, gives the expected value. The
-type checker has already made sure a decimal result has no more places
-than the output's scale, so the comparison is exact and by value:
-"3.50" equals "3.5". Where the design wants rounding, the formula says
-so with round(x, places), which rounds half away from zero.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/worked-example-holds.yaml#/algorithms/workedExampleHolds/description]
+type checker has already made sure that a decimal result has no more
+places than the output's scale. So the comparison is exact and by
+value: "3.50" equals "3.5". Where the design wants rounding, the
+formula says so with round(x, places), which rounds half away from
+zero.
 
 Inputs: `computed` (decimal(38, 6)), `expected` (decimal(38, 6)). Output: bool.
 
@@ -24288,15 +24243,9 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | NEED-5 | I want the whole life of the system in one place, from the first requirement to the day it is accepted. | reviewer, operator | accepted |
 | NEED-6 | I want to see why something is the way it is, and which standard asks for it. | reviewer | accepted |
 | NEED-7 | I want one tool to learn and install, not one program per task. | specification-author, ci-job | accepted |
-| NEED-8 | I want to build a specification from the documents and code that exist, without inventing what they do not say, and to see at every step what is still missing and what can already be made. | specification-author, reviewer | accepted |
-| NEED-9 | I want the tests a specification implies, with the ones that matter most written first and the rest listed with the reason they were left out. | specification-author, implementer | accepted |
-| NEED-10 | I want to show what a specification builds long before it is finished, and to take a remark from someone looking at the result back into the specification, knowing what it reaches, and out again in the next build. | reviewer, specification-author | accepted |
-
-**Problem on NEED-8:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-8/statement]
-
-**Problem on NEED-9:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-9/statement]
-
-**Problem on NEED-10:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-10/statement]
+| NEED-8 | I want to build a specification from the documents and code that exist, without inventing what they do not say. At every step, I want to see what is still missing and what can already be made. | specification-author, reviewer | accepted |
+| NEED-9 | I want the tests that a specification implies, with the ones that matter most written first. The rest are listed with the reason they were left out. | specification-author, implementer | accepted |
+| NEED-10 | I want to show what a specification builds long before it is finished. I want to take a remark from someone who looks at the result back into the specification, and know what the remark reaches. Then I want the remark to go out again in the next build. | reviewer, specification-author | accepted |
 
 ### Requirements
 

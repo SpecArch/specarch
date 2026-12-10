@@ -1,15 +1,14 @@
 # yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
 algorithms:
   separationOfDuties:
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/algorithms/separation-of-duties.yaml#/algorithms/separationOfDuties/description]
     description: |
       Static separation of duty, after ANSI INCITS 359. A set names two or
-      more declared permissions, none of them `public`, and a cardinality
-      from 2 to the number of permissions it names, 2 when left out. A role
-      passes a set when it grants fewer of the set's permissions than the
-      cardinality. One person holding two roles that each grant part of a
-      set is data, not design; the techspec lists those combinations of
-      roles instead.
+      more declared permissions, none of them `public`. It also names a
+      cardinality from 2 to the number of permissions it names. The
+      cardinality is 2 when left out. A role passes a set when it grants
+      fewer of the set's permissions than the cardinality. One person
+      holding two roles that each grant part of a set is data, not design;
+      the techspec lists those combinations of roles instead.
     inputs:
       grantedOfSet: { type: integer, format: int32, minimum: 0 }
       cardinality: { type: integer, format: int32, minimum: 2 }

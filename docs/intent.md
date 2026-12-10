@@ -6,13 +6,7 @@ Version 1.8.4-dev of the specification: why the system is built and what counts 
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 779 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-8/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-9/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/needs/needs.yaml#/needs/NEED-10/statement]
+**Problems:** 772 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/derived-tests.yaml#/requirements/SA-31/statement]
 
@@ -1560,15 +1554,11 @@ Version 1.8.4-dev of the specification: why the system is built and what counts 
 
 ## 1. Problem
 
-The specification of a system is scattered over documents that disagree with each other and drift from the code, so the people who build it guess at what was meant, a reviewer cannot see why a choice was made or what it rests on, and the people who use the system first see it at acceptance, where every change is the most expensive.
+The specification of a system is scattered over documents that disagree with each other and drift from the code. So the people who build the system guess at what was meant. A reviewer cannot see why a choice was made or what it rests on. And the people who use the system first see it at acceptance, where every change is the most expensive.
 
 Who it hurts: specification-author, implementer, reviewer.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/problem/statement]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 1 is in the passive voice ("is judged by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/problem/why]
-
-**Insight:** Every part of SpecArch is judged by one question, whether it makes a human decision faster, more accurate or traceable (docs/principles.md, Goal); the problem is what that question answers.
+**Insight:** One question judges every part of SpecArch: whether it makes a human decision faster, more accurate or traceable (docs/principles.md, Goal). The problem is what that question answers.
 
 ## 2. Goals
 
@@ -1587,17 +1577,13 @@ What the system will not do, decided on purpose, so a question or a change reque
 
 | Entry | Statement | Until | Rules out |
 |---|---|---|---|
-| OUT-1 | SpecArch does not run, host or deploy the system it specifies; it writes the documents, the code and the checks, and the project's own pipeline runs them. | not planned |   |
+| OUT-1 | SpecArch does not run, host or deploy the system it specifies. It writes the documents, the code and the checks, and the project's own pipeline runs them. | not planned |   |
 | OUT-2 | SpecArch does not track who does what by when; that stays in the team's tracker, and the specification holds the scope and the order only. | not planned |   |
 | OUT-3 | SpecArch has no graphical editor; a specification is YAML text, reviewed in version control. | not planned |   |
 
-**Problem on OUT-1:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/outOfScope/OUT-1/statement]
-
 **Insight on OUT-1:** Running the system would tie SpecArch to one host and one stack, against writing a design once and building it in more than one language.
 
-**Problem on OUT-2:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/intent/intent.yaml#/outOfScope/OUT-2/why]
-
-**Insight on OUT-2:** The delivery changes when a person is ill or an agent finishes early while the system does not (ADR-242), so the tracker keeps what changes with it.
+**Insight on OUT-2:** The delivery changes when a person is ill or an agent finishes early, while the system does not (ADR-242). So the tracker keeps what changes with it.
 
 **Insight on OUT-3:** A text file shows every change as a diff a reviewer reads and a merge resolves, which a drawing tool's file does not.
 

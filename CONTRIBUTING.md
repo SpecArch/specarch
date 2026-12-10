@@ -146,6 +146,14 @@ reports are in `sbom/v1.1.0/` and `sbom/v1.2.0/`.
 
 ## Style
 
+The official languages of SpecArch are Simplified Technical English
+(`ste`) for English text and Bahasa Indonesia Teknik Sederhana (`bits`)
+for Indonesian text. A specification selects them with
+`info.writingStandard`: `ste`, `bits`, the list `[ste, bits]`, or `none`.
+SpecArch's own specification sets `[ste, bits]`, and `specarch validate
+spec` must report no `writing_standard` finding on it. The rules are in
+`docs/conventions.md`, "The writing standard".
+
 Prose is plain and direct. Documentation explains the decision as well as the
 rule. Identifiers in YAML follow `docs/conventions.md`. Commit messages say
 what changed and why, in the imperative, without tool trailers.

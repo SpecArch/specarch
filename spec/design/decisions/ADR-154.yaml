@@ -4,73 +4,89 @@ decisions:
     title: extract go asks for the callers of a route a client check or a signature check guards, each named under the implementation file's http binding, and lists the claims where golang-jwt mints a token; it writes no callers, client or token of its own
     status: accepted
     date: "2026-10-20"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 34 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/context]
     context: |
-      Step 5 of docs/meta-model-0.3.md, the readers. Steps 3 and 4 give
-      a route's callers, the clients with their proof and the tokens
-      (ADR-096, ADR-097, ADR-110). callers is the explicit list of who
-      may call, people and clients by name, with no word for every
-      client, so a reader cannot write callers clients where a client
-      check guards a route. A check that admits
-      only a client, a check that verifies a signature and a call that
-      mints a token are each written the project's own way: syntax finds
-      the call and not the client names, the algorithm, the parts signed
-      or the token's lifetime and checks.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/decision]
+      Step 5 of docs/meta-model-0.3.md, the readers. Steps 3 and 4 give a
+      route's callers, the clients with their proof, and the tokens
+      (ADR-096, ADR-097, ADR-110).
+
+      callers is the explicit list of who may call, people and clients by
+      name, with no word for every client. So a reader cannot write callers
+      clients where a client check guards a route.
+
+      The project writes three things its own way. They are a check that
+      admits only a client, a check that verifies a signature, and a call
+      that mints a token. Syntax finds the call. It does not find the client
+      names, the algorithm, the parts signed, or the token's lifetime and
+      checks.
     decision: |
-      The implementation file's http binding names the project's gates
-      that read no permission, beside permissionChecks: clientChecks, a
-      check that admits only a client, and signatureChecks, a check that
-      verifies a request's signature, each by package and function and
-      with no argument. extract go finds them where it finds a permission
-      check (wrapping a handler, among a route's or a group's middleware,
-      applied with Use or With, or called in the handler) and also as
-      middleware named without a call. Each check prints a line counting
-      the operations it guards and is one must question, decided by the
-      system owner and citing its first call, blocking the callers of each
-      of them: for a client check, which clients call them and whether
-      people do; for a signature check, which client signs, with which
-      algorithm and over which parts of the request. The reader writes no
-      callers, so the operation reads as people's until the question is
-      answered, and declares no client. A call of golang-jwt's
-      NewWithClaims is a must question blocking the tokens that lists the
-      keys of the MapClaims literal it is given, or the one the same
-      function assigns to the name it is given; claims of any other shape
-      are named as not read.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/consequences]
+      The implementation file's http binding names the project's gates that
+      read no permission, beside permissionChecks:
+
+      - clientChecks: a check that admits only a client;
+      - signatureChecks: a check that verifies a request's signature.
+
+      Each names a package and a function, with no argument.
+
+      extract go finds them where it finds a permission check. That is a
+      check that wraps a handler, or one among a route's or a group's
+      middleware. It is also one applied with Use or With, or one called in
+      the handler. It also finds them as middleware named without a call.
+
+      Each check prints a line that counts the operations that it guards.
+      Each is one must question, decided by the system owner, that cites its
+      first call. The question blocks the callers of each of them. For a
+      client check, it asks which clients call them, and whether people do.
+      For a signature check, it asks which client signs, with which
+      algorithm, and over which parts of the request.
+
+      The reader writes no callers. So the operation reads as people's until
+      the question is answered. It declares no client.
+
+      A call of golang-jwt's NewWithClaims is a must question that blocks
+      the tokens. It lists the keys of the MapClaims literal that the call
+      is given. For a name, it lists the keys of the literal that the same
+      function assigns to the name. Claims of any other shape are named as
+      not read.
     consequences: |
-      An implementation file without the two keys reads as before. A
-      route a gate guards keeps the permission its permission check
-      reads, so the permissions matrix is unchanged, and the gate's
-      question holds the operation's derived tests until the owner names
-      its callers. extract router reads a route table that carries no
-      middleware, and the seeds reader reads dxlib_module's tables, which
-      hold no client; neither has a gate or a client to find, so both
-      stay as they are. The checks of the application, the immediate
-      caller and the audience, the event writers, and an argument on
-      clientChecks that names the clients, are ADR-159's.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/why]
+      An implementation file without the two keys reads as before. A route
+      that a gate guards keeps the permission that its permission check
+      reads. So the permissions matrix is unchanged. The gate's question
+      holds the operation's derived tests until the owner names its callers.
+
+      extract router reads a route table that carries no middleware. The
+      seeds reader reads dxlib_module's tables, which hold no client.
+      Neither has a gate or a client to find, so both stay as they are.
+
+      These are ADR-159's: the checks of the application, the immediate
+      caller and the audience, and the event writers. So is an argument on
+      clientChecks that names the clients.
     why: |
-      A question rather than callers written from the code, because the
-      compiler principle never guesses: a client list the code does not
-      hold would be a callers line saying more than the source, and
-      callers has no word for every client, which would fail open for a
-      client added later (ADR-110). One question per check rather than
-      per operation, as for a bypassed check (ADR-114): it is one decision
-      about one check, and blocking each operation's callers puts the
-      mark at each entry. A binding rather than recognising an API key
-      or a signature header by name, because the test is a comparison
-      written the project's way; the person who names the permission
-      check names these beside it, as a fact of the stack. golang-jwt
-      alone, because it is the library a Go service mints with by
-      default and its MapClaims literal names the claims by syntax; a
-      struct of claims would need the reader to follow the type's tags,
-      which waits for a source that needs it. Compiler test: a gate
-      named in part, or a function named as two kinds of check, is a must
-      question at the paths and the routes are read with their
-      permissions; every gate found is a problem at
-      each operation it guards. Acceptance test: a reviewer of the first
-      techspec sees, at the route, that a client reaches it and which
-      question names the clients, and the change asked for is the
-      callers line.
+      A question, and not callers written from the code, because the
+      compiler principle never guesses. A client list that the code does not
+      hold would be a callers line that says more than the source. callers
+      has no word for every client, which would fail open for a client added
+      later (ADR-110).
+
+      One question per check, and not per operation, as for a bypassed check
+      (ADR-114). It is one decision about one check. The block on each
+      operation's callers puts the mark at each entry.
+
+      A binding, and not a recognition of an API key or a signature header
+      by name. The test is a comparison written the project's way. The
+      person who names the permission check names these beside it, as a fact
+      of the stack.
+
+      golang-jwt alone, because it is the library that a Go service mints
+      with by default. Its MapClaims literal names the claims by syntax. A
+      struct of claims would need the reader to follow the type's tags. That
+      waits for a source that needs it.
+
+      Compiler test: a gate named in part, or a function named as two kinds
+      of check, is a must question at the paths. The routes are read with
+      their permissions. Every gate found is a problem at each operation
+      that it guards.
+
+      Acceptance test: a reviewer of the first techspec sees at the route
+      that a client reaches it. The reviewer also sees which question names
+      the clients. The change asked for is the callers line.
     satisfies: [SA-44]

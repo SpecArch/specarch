@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 429 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 409 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -15912,86 +15912,97 @@ calls an encrypted operation is an error at the page.
 
 Status: accepted, 2026-10-20.
 
-Context: dxlib serves very large files: an upload endpoint hands the handler
-the request body as it arrives, from the first byte to the last, and
-a download endpoint writes the response body the same way, with the
-file's media type, length and name in the headers, and neither is
-ever held whole in memory. The reader wrote an upload's body as a
-binary string from its content type and a download as a JSON
-response, so nothing told a client, a generator or a reader of the
-technical specification that the body is a file streamed through,
-how large it may be, or that the download answers no JSON at all.
-OpenAPI describes a binary body as a string of format binary under
-its media type and has no word for streaming, since to the document
-a body is a body however it is read.
+Context: dxlib serves very large files. An upload endpoint hands the handler
+the request body as it arrives, from the first byte to the last. A
+download endpoint writes the response body the same way, with the
+file's media type, length and name in the headers. Neither is ever
+held whole in memory.
 
-Decision: stream is an operation keyword with one key, direction: upload says
-the request body is the file, download says the success response's
-body is. OpenAPI's own words keep saying what the body is: an
-upload's requestBody has one media type whose schema is a string of
-format binary, and a download's every 2xx response has one such
-media type; stream adds that the body is passed through as it
-arrives and bounded as a file. The largest upload is
-limits.maxRequestBytes, as for any body; the largest download is
-limits.maxResponseBytes, a limit added for it, the largest answer a
-client must be ready for, allowed only beside a download stream.
+The reader wrote an upload's body as a binary string from its content
+type, and a download as a JSON response. So nothing told a client, a
+generator or a reader of the technical specification three things.
+They are that the body is a file streamed through, how large it may
+be, and that the download answers no JSON at all.
 
-The validator refuses, as stream, an upload on a method other than
-post or put, an upload without that request body or with another, a
-download without a success response or whose success response
-carries another body, and maxResponseBytes beside no download. The
-technical specification says of such an operation that it streams
-the file in or out, with its media type and bound, in place of a
-field table and JSON responses.
+OpenAPI describes a binary body as a string of format binary under its
+media type. It has no word for streaming, since to the document a body
+is a body, however it is read.
 
-For dxlib, extract go writes EndPointTypeHTTPUploadStream as an
-upload stream, EndPointTypeHTTPDownloadStream as a download stream,
-and EndPointTypeHTTPDownloadStreamV2 as a download stream under the
-pre-key handshake (ADR-145); a download's success response is
-written as application/octet-stream, the type dxlib's own sender
-sets, with a schema of a binary string, in place of what the
-registration's data template or the handler's JSON answer declares,
-which is left unread and is a should question when either declares
-one. generate openapi in the
-dxlib dialect writes the upload type with a requestBody of the
-binary string as application/octet-stream, the one type dxlib
-streams an upload as, with a warning at the operation when the
-design names another, and the download type with its success
-response described but carrying no content, since dxlib's reader
-takes a response's content only as a JSON object. generate go-dxlib
-writes
-an upload helper that hands the body to the service's own code as a
-reader held to maxRequestBytes, since dxlib caps a streamed upload
-only by the declared Content-Length and a chunked upload declares
-none, and a download helper that writes the headers, the status the
-design gives the file and the bytes from a reader as dxlib's own
-sender does, refusing a file
-above maxResponseBytes before a byte is sent and abandoning the
-response on a failed copy so a client never keeps a short file as a
-whole one; the client it writes uploads from a stream with the
-media type the design gives the file, and downloads to a stream. The
-tests target leaves a stream's call to the harness, the
-ui targets report an error at a page that submits to or loads from
-a stream, and the plain openapi target writes x-specarch-stream.
+Decision: stream is an operation keyword with one key, direction. upload says
+that the request body is the file. download says that the success
+response's body is.
+
+OpenAPI's own words keep saying what the body is. An upload's
+requestBody has one media type, whose schema is a string of format
+binary. A download's every 2xx response has one such media type.
+stream adds that the body is passed through as it arrives, and bounded
+as a file.
+
+The largest upload is limits.maxRequestBytes, as for any body. The
+largest download is limits.maxResponseBytes, a limit added for it. It
+is the largest answer that a client must be ready for. It is allowed
+only beside a download stream.
+
+The validator refuses these as stream:
+
+- an upload on a method other than post or put;
+- an upload without that request body, or with another;
+- a download without a success response, or whose success response
+  carries another body;
+- maxResponseBytes beside no download.
+
+The technical specification says of such an operation that it streams
+the file in or out, with its media type and bound. That is in place of
+a field table and JSON responses.
+
+For dxlib, extract go writes these:
+
+- EndPointTypeHTTPUploadStream as an upload stream;
+- EndPointTypeHTTPDownloadStream as a download stream;
+- EndPointTypeHTTPDownloadStreamV2 as a download stream under the
+  pre-key handshake (ADR-145).
+
+A download's success response is written as application/octet-stream,
+the type that dxlib's own sender sets, with a schema of a binary
+string. That is in place of what the registration's data template or
+the handler's JSON answer declares. That declaration is left unread.
+It is a should question when either declares one.
+
+generate openapi in the dxlib dialect writes the upload type with a
+requestBody of the binary string as application/octet-stream. That is
+the one type that dxlib streams an upload as. A warning at the
+operation says so when the design names another. It writes the
+download type with its success response described but with no content.
+dxlib's reader takes a response's content only as a JSON object.
+
+generate go-dxlib writes these:
+
+- an upload helper that hands the body to the service's own code as
+  a reader held to maxRequestBytes. dxlib caps a streamed upload only
+  by the declared Content-Length, and a chunked upload declares none;
+- a download helper that writes the headers, the status that the
+  design gives the file, and the bytes from a reader. It does so as
+  dxlib's own sender does. It refuses a file above maxResponseBytes
+  before a byte is sent. It abandons the response on a failed copy, so
+  that a client never keeps a short file as a whole one;
+- a client that uploads from a stream with the media type that the
+  design gives the file, and downloads to a stream.
+
+The tests target leaves a stream's call to the harness. The ui targets
+report an error at a page that submits to or loads from a stream. The
+plain openapi target writes x-specarch-stream.
 
 Consequences: A reader of the specification tells a file endpoint from a JSON one
-without opening the code, a client knows which bodies to stream and
-how large they may be, and a generated service streams a file
-larger than memory in both directions, which the round trip's test
-exercises with a generated client against a generated server. A
-body of format binary without stream is still allowed: a small
-image read whole is one, and the two differ in how the body is
-handled, which is what stream says.
+without a look at the code. A client knows which bodies to stream, and
+how large they may be. A generated service streams a file larger than
+memory in both directions. The round trip's test exercises that with a
+generated client against a generated server.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-146.yaml#/decisions/ADR-146/context]
+A body of format binary without stream is still allowed. A small image
+read whole is one. The two differ in how the body is handled, which is
+what stream says.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 51 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 6 has 74 words, more than 25 for a description; sentence 7 has 63 words, more than 25 for a description; sentence 8 has 116 words, more than 25 for a description; sentence 9 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-146.yaml#/decisions/ADR-146/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-146.yaml#/decisions/ADR-146/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-146.yaml#/decisions/ADR-146/why]
-
-**Insight:** OpenAPI's media type and binary string already say what the body is, so stream says only what they cannot: the direction and that the body is passed through, bounded as a file. Repeating the media type under stream would be a second way to say it, which the one way rule refuses; so the validator checks stream against the body rather than letting stream carry its own. The bound of a download goes under limits beside the bound of a request because both are sizes a client plans for, and a new key beside stream for one of them would split one idea in two places. The reader writes the download's media type as octet-stream from dxlib's own sender rather than asking, because the registration's data template is a JSON object dxlib never sends on a stream, and a stream is bytes unless the handler names another type; when the registration declares a template anyway the two sources disagree, which is a question.
+**Insight:** OpenAPI's media type and binary string already say what the body is. So stream says only what they cannot: the direction, and that the body is passed through, bounded as a file. The media type repeated under stream would be a second way to say it, which the one way rule refuses. So the validator checks stream against the body, and stream does not carry its own. The bound of a download goes under limits, beside the bound of a request. Both are sizes that a client plans for. A new key beside stream for one of them would split one idea in two places. The reader writes the download's media type as octet-stream from dxlib's own sender, and does not ask. The registration's data template is a JSON object that dxlib never sends on a stream. A stream is bytes, unless the handler names another type. When the registration declares a template anyway, the two sources disagree, which is a question.
 
 **Note:** From RFC 9110, HTTP Semantics, 2022: A representation's media type is given by Content-Type and its size by Content-Length; a message body may be of any length, transferred as it is produced. <https://www.rfc-editor.org/rfc/rfc9110>
 
@@ -15999,293 +16010,347 @@ handled, which is what stream says.
 
 Status: accepted, 2026-10-20.
 
-Context: Roadmap target 4 names SwiftUI the default for the iPhone and had
-no generator for it. The Next.js and Carbon generator (ADR-067 to
-ADR-074, ADR-079, ADR-093) writes each page as a schema of data a
-component reads, the components once, the strings once, and the
-theme through the design-tokens idiom, and reads the design through
-the ui-components idiom's names so a project renders through its
-own library by an override. The owner asked for the SwiftUI target
-as the same pages, lists, forms, views, navigation, strings and
-theme, as a plug-in named specarch-gen-ui-swiftui, an idiom a
-project overrides as for Carbon. specarch generate found a plug-in
-by the implementation file's language only, so a Swift file would
-find specarch-gen-ui-swift, and the TypeScript generator's analysis
-of the pages, three thousand lines of what a page holds and what is
-refused, was written into that generator.
+Context: Roadmap target 4 names SwiftUI the default for the iPhone, and had no
+generator for it. The Next.js and Carbon generator (ADR-067 to
+ADR-074, ADR-079, ADR-093) does these:
 
-Decision: The analysis of the pages moves to internal/genscreens: the task,
-list, form and view pages as members keyed by the ui-components
-idiom's names for the generator's framework, with the routes their
-events lead to, their hooks and permission; the session, the menu,
-the translations, the theme's colours, the marks and the refusal of
-a file built by hand. A generator gives a profile (its name,
-platform, framework, language, where its rules run, whether its
-screens compare decimals exactly, and how a server of its own pages
-a list) and writes the members in its stack; the TypeScript output
-is unchanged. specarch generate looks a plug-in up by the target's
-framework first, specarch-gen-<target>-<framework>, the framework
-given under the target or the platform's default, then by the
-language, then the plain name; a framework is a stack of the file
-as a dialect is (ADR-023), so the owner's name holds and a language
-may have a plug-in per framework. specarch-gen-ui-swiftui writes,
-for a ui target of platform iphone and framework swiftui in a Swift
-implementation file, into a Swift package the project writes the
-Package.swift of, under the module the target's settings.module
-names (Screens when none): per page Pages/<Page>Schema.swift, one
-literal of the part's schema type whose labels are the idiom's
-names, nested values as .init, dictionaries as Swift dictionaries
-and rules as Rule literals, and Pages/<Page>View.swift, a view that
-hands the schema and its texts to the component behind the guard
-with the routes its events lead to; once per package the components
-under Screens/ on SwiftUI and Foundation alone, Routes.swift with
-one Route enum of every page written and the view each case opens,
-Application.swift with the service, the session and the menu,
-Strings.swift with every text in every language, Theme.swift
-through the design-tokens idiom's swiftui rendering, and a derived
-test per guarded page and for the menu under Tests/<module>Tests in
-Swift Testing. The page sign-in was asked for from is kept by the
-router, not a query, so returnTo is a route; a message crosses a
-navigation in the router too. A form's hooks are read from
-<Page>Hooks, a type the project writes beside the page, one static
-member per field named as the field, so a missing hook fails the
-build. The language chosen is kept under a key in
-the app's defaults. The server routes of settings.server are refused
-for swiftui, since an app calls the service directly, and a schema
-built by hand is compared byte for byte, the object-literal
-comparison being TypeScript's; both are said in docs/ui-swiftui.md.
-Both idioms render swiftui: ui-components names the SwiftUI
-components and the same keys, and design-tokens names a Color per
-part. The example's sign-in and second-factor screens are written by
-hand in a Swift package first, committed alone, and the generator
-reproduces them but for the header; CI builds and tests the package
-on the macOS job, with no simulator.
+- it writes each page as a schema of data that a component reads;
+- it writes the components once, and the strings once;
+- it writes the theme through the design-tokens idiom;
+- it reads the design through the ui-components idiom's names, so
+  that a project renders through its own library by an override.
 
-Consequences: One specification drives three front ends, plain JavaScript,
-Next.js and SwiftUI, with the same pages read once; a rule the
-analysis gains reaches both generators that read pages as data, and
-a message names the generator that reports it. The TypeScript
-generator's goldens hold byte for byte. A Swift project renders
-through its own components by overriding the idiom's swiftui parts,
-as a TypeScript project overrides nextjs-carbon's. The app wrapper
-around the generated package (the App, its navigation stack, its
-tint and where it sets the service's URL) stays the project's, as
-the Next.js layout does.
+The owner asked for the SwiftUI target as the same pages, lists,
+forms, views, navigation, strings and theme. It is a plug-in named
+specarch-gen-ui-swiftui, with an idiom that a project overrides as for
+Carbon.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 54 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-147.yaml#/decisions/ADR-147/context]
+specarch generate found a plug-in by the implementation file's
+language only. So a Swift file would find specarch-gen-ui-swift. The
+TypeScript generator's analysis of the pages, three thousand lines of
+what a page holds and what is refused, was written into that
+generator.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 57 words, more than 25 for a description; sentence 4 has 156 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 5 is in the passive voice ("is kept by"); put who acts first; sentence 6 has 31 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 10 has 39 words, more than 25 for a description; sentence 10 is in the passive voice ("are written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-147.yaml#/decisions/ADR-147/decision]
+Decision: The analysis of the pages moves to internal/genscreens. It holds
+these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-147.yaml#/decisions/ADR-147/consequences]
+- the task, list, form and view pages, as members keyed by the
+  ui-components idiom's names for the generator's framework;
+- the routes that their events lead to, their hooks and permission;
+- the session, the menu, the translations, the theme's colours, the
+  marks, and the refusal of a file built by hand.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-147.yaml#/decisions/ADR-147/why]
+A generator gives a profile and writes the members in its stack. The
+profile is its name, platform, framework and language, where its rules
+run, and whether its screens compare decimals exactly. It also says
+how a server of its own pages a list. The TypeScript output is
+unchanged.
 
-**Insight:** The owner named the plug-in for the framework, and a framework is what decides the components (ADR-023, Q1 of docs/ui-nextjs-carbon.md); a lookup by the language alone would have forced specarch-gen-ui-swift and bound every Swift front end to one framework. Reading the pages once keeps the two generators from drifting apart in what they accept and refuse, which three thousand duplicated lines would have done on the first change. A typed Swift literal is Swift's satisfies: the compiler checks the data against the component's type, and .init in a nested value lets the literal stay data with no type name a project's override would have to supply. A router that keeps the page sign-in was asked for from needs no open-redirect check, since an app's routes are an enum. A package with no dependency needs no scan, builds on a Mac without a simulator, and is what a SwiftUI project adds as a local package.
+specarch generate looks a plug-in up in this order:
+
+1. by the target's framework, specarch-gen-<target>-<framework>, with
+the framework given under the target or the platform's default;
+2. by the language;
+3. by the plain name.
+
+A framework is a stack of the file, as a dialect is (ADR-023). So the
+owner's name holds, and a language may have a plug-in per framework.
+
+specarch-gen-ui-swiftui writes for a ui target of platform iphone and
+framework swiftui in a Swift implementation file. It writes into a
+Swift package whose Package.swift the project writes. It writes under
+the module that the target's settings.module names (Screens when
+none). Per page, it writes these:
+
+- Pages/<Page>Schema.swift: one literal of the part's schema type
+  whose labels are the idiom's names. Nested values are .init,
+  dictionaries are Swift dictionaries, and rules are Rule literals;
+- Pages/<Page>View.swift: a view that hands the schema and its texts
+  to the component behind the guard, with the routes that its events
+  lead to.
+
+Once per package, it writes these:
+
+- the components under Screens/, on SwiftUI and Foundation alone;
+- Routes.swift, with one Route enum of every page written, and the
+  view that each case opens;
+- Application.swift, with the service, the session and the menu;
+- Strings.swift, with every text in every language;
+- Theme.swift, through the design-tokens idiom's swiftui rendering;
+- a derived test per guarded page and for the menu, under
+  Tests/<module>Tests, in Swift Testing.
+
+The router keeps the page that sign-in was asked for from, not a
+query. So returnTo is a route. A message crosses a navigation in the
+router too.
+
+A form's hooks are read from <Page>Hooks, a type that the project
+writes beside the page. It has one static member per field, named as
+the field. So a missing hook fails the build. The language chosen is
+kept under a key in the app's defaults.
+
+The server routes of settings.server are refused for swiftui, since an
+app calls the service directly. A schema built by hand is compared
+byte for byte, since the object-literal comparison is TypeScript's.
+docs/ui-swiftui.md says both.
+
+Both idioms render swiftui. ui-components names the SwiftUI components
+and the same keys. design-tokens names a Color per part.
+
+The example's sign-in and second-factor screens are hand-written in a
+Swift package first, and committed alone. The generator reproduces
+them, all but the header. CI builds and tests the package on the macOS
+job, with no simulator.
+
+Consequences: One specification drives three front ends, plain JavaScript, Next.js
+and SwiftUI, with the same pages read once. A rule that the analysis
+gains reaches both generators that read pages as data. A message names
+the generator that reports it. The TypeScript generator's goldens hold
+byte for byte.
+
+A Swift project renders through its own components by an override of
+the idiom's swiftui parts, as a TypeScript project overrides
+nextjs-carbon's. The app wrapper around the generated package stays
+the project's, as the Next.js layout does. That wrapper is the App,
+its navigation stack, its tint, and where it sets the service's URL.
+
+**Insight:** The owner named the plug-in for the framework. A framework is what decides the components (ADR-023, Q1 of docs/ui-nextjs-carbon.md). A lookup by the language alone would have forced specarch-gen-ui-swift, and bound every Swift front end to one framework. The pages are read once. That keeps the two generators from drift in what they accept and refuse. Three thousand duplicated lines would have drifted on the first change. A typed Swift literal is Swift's satisfies. The compiler checks the data against the component's type. .init in a nested value lets the literal stay data, with no type name that a project's override would have to supply. A router that keeps the page that sign-in was asked for from needs no open-redirect check, since an app's routes are an enum. A package with no dependency needs no scan, and builds on a Mac without a simulator. It is what a SwiftUI project adds as a local package.
 
 ### ADR-152: The plain JavaScript screens address a page as its file with its route's parameters in the query, carry a message to the page they open for one load, and hold a view's sections in its HTML
 
 Status: accepted, 2026-10-20.
 
-Context: specarch-gen-ui wrote list pages only (ADR-040): an action that
-opens a page, a selected row, a menu and a view were reported and
-left out, and an action whose operation takes the reason its
-confirmation asks for was left out too. The plain JavaScript stack
-has no router and no build step: the screens are files a static
-server hands out, so nothing reads a path such as
-/members/{memberId} and finds its page. Pages talk through the
-event bus, which lives in one page's module and ends when another
-page loads. The html document shows each screen's HTML without
-its scripts, to show at the user acceptance test what a page holds
-before any service answers. The browser's own confirm cannot take
-a reason.
+Context: specarch-gen-ui wrote list pages only (ADR-040). An action that opens
+a page, a selected row, a menu and a view were reported and left out.
+An action whose operation takes the reason that its confirmation asks
+for was left out too.
 
-Decision: A page is the file name.html, and its route's parameters travel in
-the query by their names: /members/{memberId} is
-member-view.html?memberId=... pages.js declares every page the
-screens write, and every page another stakeholder owns, once, with
-its file and parameters, as events.js declares the events, and
-offers href, which writes a page's address, go, which opens it with
-a message, and arrived, which a page reads once when it opens. The
-message travels in the browser's session storage for that one
-load; where storage is off the page opens without it. A link's
-parameters come from the fields its with names, then the record's
-field of that name, then, on a view, its own route's parameter. A
-list's action that opens a page whose route takes no parameter is
-one link above the table; one that gives a row's fields is a link
-on each row, and onSelect makes the first column a link. Every page
-carries the menu from menus. A view's sections, labels and the
-places of its values are in its HTML, a value's parts and a list's
-item template inside its place, and view.js fills them from the
-record its source reads by the route's parameters. Every
-confirmation is one dialog, ask.js, which asks for the reason when
-the action sends one. A when, a hiddenWhen and later a check are
-written as JavaScript functions of the record, of the operators
-whose meaning the browser shares: comparisons, &&, ||, ! and size;
-a field compared with null counts as null when the record leaves
-it out. A link to a page not written is reported where it stands
-and left out, as is a menu entry for one; anything the screens
-cannot do, an expression they cannot evaluate, a parameter nothing
-gives, is an error at its entry, and the rest of the page is still
-written, marked.
+The plain JavaScript stack has no router and no build step. The
+screens are files that a static server hands out. So nothing reads a
+path such as /members/{memberId} and finds its page. Pages talk
+through the event bus, which lives in one page's module and ends when
+another page loads.
 
-Consequences: A plain JavaScript project serves the folder as it is, with no
-rewrite rule, and a page's address is still one a person can
-bookmark and share. A permission is not checked by the screens: a
-page or an action the caller may not use is refused by the service,
-and the page shows that refusal as its failed state, as the lists
-already did. The menu comes in the order of the menus' and entries'
-names, since a plug-in receives every object with its keys sorted;
-the hand-built reference keeps the order it was written in, and
-the check against it leaves the menu out. The lists now ask every
-confirmation through ask.js rather than the browser's confirm, and
-show the message a page that opened them left. An action whose
-when the browser cannot evaluate is left out, not offered on every
-row.
+The html document shows each screen's HTML without its scripts. It
+shows at the user acceptance test what a page holds before any service
+answers. The browser's own confirm cannot take a reason.
+
+Decision: A page is the file name.html. Its route's parameters travel in the
+query by their names: /members/{memberId} is
+member-view.html?memberId=...
+
+pages.js declares once, with its file and parameters, every page that
+the screens write and every page that another stakeholder owns. It
+does so as events.js declares the events. It offers three functions:
+
+- href, which writes a page's address;
+- go, which opens it with a message;
+- arrived, which a page reads once when it opens.
+
+The message travels in the browser's session storage for that one
+load. Where storage is off, the page opens without it.
+
+A link's parameters come first from the fields that its with names.
+Then they come from the record's field of that name, and then, on a
+view, from its own route's parameter. A list's action that opens a
+page whose route takes no parameter is one link above the table. One
+that gives a row's fields is a link on each row. onSelect makes the
+first column a link. Every page carries the menu from menus.
+
+A view's sections, labels and the places of its values are in its
+HTML. A value's parts and a list's item template are inside its place.
+view.js fills them from the record that its source reads by the
+route's parameters.
+
+Every confirmation is one dialog, ask.js, which asks for the reason
+when the action sends one.
+
+A when, a hiddenWhen, and later a check, are written as JavaScript
+functions of the record. They use only the operators whose meaning the
+browser shares: comparisons, &&, ||, ! and size. A field compared with
+null counts as null when the record leaves it out.
+
+A link to a page not written is reported where it stands, and left
+out, as is a menu entry for one. Anything that the screens cannot do
+is an error at its entry, and the rest of the page is still written,
+marked. Examples are an expression that they cannot evaluate, and a
+parameter that nothing gives.
+
+Consequences: A plain JavaScript project serves the folder as it is, with no rewrite
+rule. A page's address is still one that a person can bookmark and
+share.
+
+The screens do not check a permission. The service refuses a page or
+an action that the caller may not use. The page shows that refusal as
+its failed state, as the lists already did.
+
+The menu comes in the order of the menus' and entries' names, since a
+plug-in receives every object with its keys sorted. The hand-built
+reference keeps the order in which it was written. The check against
+it leaves the menu out.
+
+The lists now ask every confirmation through ask.js, and not through
+the browser's confirm. They show the message that a page that opened
+them left. An action whose when the browser cannot evaluate is left
+out, and not offered on every row.
 
 Shipped in 0.7.2.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-152.yaml#/decisions/ADR-152/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 11 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-152.yaml#/decisions/ADR-152/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 2 is in the passive voice ("is refused by"); put who acts first; sentence 3 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-152.yaml#/decisions/ADR-152/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-152.yaml#/decisions/ADR-152/why]
-
-**Insight:** The query keeps the stack's rule of no server and no build step, and names each parameter as the route does, so a link reads as the design wrote it. One declaration of the pages, as of the events, keeps a page's name and parameters in one place a reader can check. Session storage, not the query, carries the message, so a reload or a shared address does not repeat "The member is registered.". The sections in the HTML keep the screens readable without their scripts, which is what the html document shows a reviewer before any service exists (docs/acceptance.md), and keep the module to the behaviour. Expressions as functions keep the generated code free of an evaluator, and the operators allowed are the ones whose result is the same in the browser and in the specification's language.
+**Insight:** The query keeps the stack's rule of no server and no build step. It names each parameter as the route does, so a link reads as the design wrote it. One declaration of the pages, as of the events, keeps a page's name and parameters in one place that a reader can check. Session storage, and not the query, carries the message. So a reload or a shared address does not repeat "The member is registered.". The sections in the HTML keep the screens readable without their scripts. That is what the html document shows a reviewer before any service exists (docs/acceptance.md). It also keeps the module to the behaviour. Expressions as functions keep the generated code free of an evaluator. The operators allowed are the ones whose result is the same in the browser and in the specification's language.
 
 ### ADR-153: The plain JavaScript forms hold their fields as native controls in the HTML, checked by the browser, and one form.js adds what HTML cannot say
 
 Status: accepted, 2026-10-20.
 
-Context: Forms and task pages were reported and left out by specarch-gen-ui.
-The Next.js target draws its forms through a component library a
-project overrides (ADR-069), which plain JavaScript has none of. The
-browser checks required, lengths, ranges and types itself and shows
-its own message, but it cannot check a rule across fields, compare
-two entries, read a JSON Schema pattern as JSON Schema does (HTML
-anchors a pattern and reads it with the v flag), ask for a part of a
-value only once the value is given, or fill a list from the service.
+Context: specarch-gen-ui reported forms and task pages, and left them out. The
+Next.js target draws its forms through a component library that a
+project overrides (ADR-069). Plain JavaScript has no such library.
 
-Decision: A form's fields are native controls in its HTML, each with the
-attributes the browser checks from the property's keywords and the
-request body's required; a pattern is written as data-pattern and
-checked with the u flag, unanchored. A value of a schema is a
-fieldset of its parts, in the order of their names, whose required
-parts are asked for once any part is given when the value itself may
-be left out; a list of values and a form's child rows are rows a
-person adds from a template and removes, up to their maximum. The
-module hands form.js, written once, what it sends, the checks and
-conditions as functions of the record (ADR-152), the pickers, the
-record a form loads and the child rows loaded with it, what follows
-each success and each refusal. A check's or a refusal's message is
-the field's own validity message, so the browser shows it beside the
-field and the form is not sent while one stands; each control's
-message is the first of its pattern, its second entry and its checks
-that it breaks. A hidden field is disabled, so it is neither checked
-nor sent: the record is read again once the conditions are applied,
-and a field entered twice is hidden and disabled with its second
-entry; a second entry is not asked for while the record locks its
-field.
-A picker keeps the value a loaded record gives it, as an option of
-its own while its list is not read or does not hold it, so the order
-of the two reads does not lose it. An empty field is null
-in the record the rules read and is left out of what is sent. A
-form's onSubmitted follows every success its operation answers,
-a workflow trigger's 202 among them; a task's are by status. A
-success's page takes its route's parameters from the answer, then
-the fields sent, the record loaded, and the page's own address. A
-picker reads one page of its list at the list's largest page size,
-and through the service's search when the list searches; otherwise
-it offers that page, with a warning at the picker.
+The browser checks required, lengths, ranges and types itself, and
+shows its own message. But it cannot do these:
 
-Consequences: The forms read and work without a script for what HTML checks, and
-the html document shows each form with all its fields. A message
-the browser writes, for a field left empty or too long, is in the
-browser's language, not the page's; the generator's own words, for
-a pattern and a second entry, are in English. A list's minimum
-count of rows is the service's to refuse. A check that names no
-field has nowhere to show its message, so it is refused; the
-validator does not ask for one, since the Next.js target shows it
-above the form. A check, a refusal's field or a picker's fill that
-names a field the page does not draw as one control (a field left
-out, or one that holds a value) has no control to show its message
-or take its value, so it is an error at that name and left out; a
-refusal's message is still shown with the page's. A field drawn as a
-list, a long text, a box or read-only is not entered twice, and a
-field the request body requires is not shown read-only, since it
-would not be sent; each is an error at the field, and the field is
-drawn once. The settings of the Next.js target, hooks and
-layouts, have no counterpart here: a form's sections sit as one
-page.
+- check a rule across fields;
+- compare two entries;
+- read a JSON Schema pattern as JSON Schema does. HTML anchors a
+  pattern, and reads it with the v flag;
+- ask for a part of a value only once the value is given;
+- fill a list from the service.
+
+Decision: A form's fields are native controls in its HTML. Each has the
+attributes that the browser checks from the property's keywords and
+the request body's required. A pattern is written as data-pattern, and
+checked with the u flag, unanchored.
+
+A value of a schema is a fieldset of its parts, in the order of their
+names. When the value itself may be left out, its required parts are
+asked for once any part is given. A list of values and a form's child
+rows are rows that a person adds from a template and removes, up to
+their maximum.
+
+The module hands form.js, written once, these:
+
+- what it sends;
+- the checks and conditions, as functions of the record (ADR-152);
+- the pickers;
+- the record that a form loads, and the child rows loaded with it;
+- what follows each success and each refusal.
+
+A check's or a refusal's message is the field's own validity message.
+So the browser shows it beside the field, and the form is not sent
+while one stands. Each control's message is the first that it breaks
+of its pattern, its second entry and its checks.
+
+A hidden field is disabled, so it is neither checked nor sent. The
+record is read again once the conditions are applied. A field entered
+twice is hidden and disabled with its second entry. A second entry is
+not asked for while the record locks its field.
+
+A picker keeps the value that a loaded record gives it. It keeps it as
+an option of its own while its list is not read or does not hold it.
+So the order of the two reads does not lose it. An empty field is null
+in the record that the rules read, and is left out of what is sent.
+
+A form's onSubmitted follows every success that its operation answers,
+a workflow trigger's 202 among them. A task's are by status. A
+success's page takes its route's parameters from these, in order: the
+answer, the fields sent, the record loaded, and the page's own
+address.
+
+A picker reads one page of its list at the list's largest page size.
+It reads through the service's search when the list searches.
+Otherwise it offers that page, with a warning at the picker.
+
+Consequences: The forms read and work without a script for what HTML checks. The
+html document shows each form with all its fields.
+
+A message that the browser writes, for a field left empty or too long,
+is in the browser's language, not the page's. The generator's own
+words, for a pattern and a second entry, are in English. A list's
+minimum count of rows is the service's to refuse.
+
+A check that names no field has nowhere to show its message, so it is
+refused. The validator does not ask for one, since the Next.js target
+shows it above the form.
+
+A check, a refusal's field or a picker's fill can name a field that
+the page does not draw as one control. That is a field left out, or
+one that holds a value. It has no control to show its message or take
+its value. So it is an error at that name, and left out. A refusal's
+message is still shown with the page's.
+
+A field drawn as a list, a long text, a box or read-only is not
+entered twice. A field that the request body requires is not shown
+read-only, since it would not be sent. Each is an error at the field,
+and the field is drawn once.
+
+The settings of the Next.js target, hooks and layouts, have no
+counterpart here. A form's sections sit as one page.
 
 Shipped in 0.7.2.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 62 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/why]
-
-**Insight:** Native controls are what the stack's rule of no package asks for, and they carry the browser's own accessibility: the label, the focus order of the sections, the message beside the field. One form.js keeps each page's module to data, as view.js does for views and events.js for events, so a reader checks one engine once. Reading a pattern as JSON Schema does keeps the browser and the service in agreement on what passes, which the HTML attribute would not.
+**Insight:** Native controls are what the stack's rule of no package asks for. They carry the browser's own accessibility: the label, the focus order of the sections, and the message beside the field. One form.js keeps each page's module to data, as view.js does for views and events.js for events. So a reader checks one engine once. A pattern read as JSON Schema reads it keeps the browser and the service in agreement on what passes. The HTML attribute would not.
 
 ### ADR-154: extract go asks for the callers of a route a client check or a signature check guards, each named under the implementation file's http binding, and lists the claims where golang-jwt mints a token; it writes no callers, client or token of its own
 
 Status: accepted, 2026-10-20.
 
-Context: Step 5 of docs/meta-model-0.3.md, the readers. Steps 3 and 4 give
-a route's callers, the clients with their proof and the tokens
-(ADR-096, ADR-097, ADR-110). callers is the explicit list of who
-may call, people and clients by name, with no word for every
-client, so a reader cannot write callers clients where a client
-check guards a route. A check that admits
-only a client, a check that verifies a signature and a call that
-mints a token are each written the project's own way: syntax finds
-the call and not the client names, the algorithm, the parts signed
-or the token's lifetime and checks.
+Context: Step 5 of docs/meta-model-0.3.md, the readers. Steps 3 and 4 give a
+route's callers, the clients with their proof, and the tokens
+(ADR-096, ADR-097, ADR-110).
 
-Decision: The implementation file's http binding names the project's gates
-that read no permission, beside permissionChecks: clientChecks, a
-check that admits only a client, and signatureChecks, a check that
-verifies a request's signature, each by package and function and
-with no argument. extract go finds them where it finds a permission
-check (wrapping a handler, among a route's or a group's middleware,
-applied with Use or With, or called in the handler) and also as
-middleware named without a call. Each check prints a line counting
-the operations it guards and is one must question, decided by the
-system owner and citing its first call, blocking the callers of each
-of them: for a client check, which clients call them and whether
-people do; for a signature check, which client signs, with which
-algorithm and over which parts of the request. The reader writes no
-callers, so the operation reads as people's until the question is
-answered, and declares no client. A call of golang-jwt's
-NewWithClaims is a must question blocking the tokens that lists the
-keys of the MapClaims literal it is given, or the one the same
-function assigns to the name it is given; claims of any other shape
-are named as not read.
+callers is the explicit list of who may call, people and clients by
+name, with no word for every client. So a reader cannot write callers
+clients where a client check guards a route.
 
-Consequences: An implementation file without the two keys reads as before. A
-route a gate guards keeps the permission its permission check
-reads, so the permissions matrix is unchanged, and the gate's
-question holds the operation's derived tests until the owner names
-its callers. extract router reads a route table that carries no
-middleware, and the seeds reader reads dxlib_module's tables, which
-hold no client; neither has a gate or a client to find, so both
-stay as they are. The checks of the application, the immediate
-caller and the audience, the event writers, and an argument on
-clientChecks that names the clients, are ADR-159's.
+The project writes three things its own way. They are a check that
+admits only a client, a check that verifies a signature, and a call
+that mints a token. Syntax finds the call. It does not find the client
+names, the algorithm, the parts signed, or the token's lifetime and
+checks.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 34 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/context]
+Decision: The implementation file's http binding names the project's gates that
+read no permission, beside permissionChecks:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/decision]
+- clientChecks: a check that admits only a client;
+- signatureChecks: a check that verifies a request's signature.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/consequences]
+Each names a package and a function, with no argument.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-154.yaml#/decisions/ADR-154/why]
+extract go finds them where it finds a permission check. That is a
+check that wraps a handler, or one among a route's or a group's
+middleware. It is also one applied with Use or With, or one called in
+the handler. It also finds them as middleware named without a call.
 
-**Insight:** A question rather than callers written from the code, because the compiler principle never guesses: a client list the code does not hold would be a callers line saying more than the source, and callers has no word for every client, which would fail open for a client added later (ADR-110). One question per check rather than per operation, as for a bypassed check (ADR-114): it is one decision about one check, and blocking each operation's callers puts the mark at each entry. A binding rather than recognising an API key or a signature header by name, because the test is a comparison written the project's way; the person who names the permission check names these beside it, as a fact of the stack. golang-jwt alone, because it is the library a Go service mints with by default and its MapClaims literal names the claims by syntax; a struct of claims would need the reader to follow the type's tags, which waits for a source that needs it. Compiler test: a gate named in part, or a function named as two kinds of check, is a must question at the paths and the routes are read with their permissions; every gate found is a problem at each operation it guards. Acceptance test: a reviewer of the first techspec sees, at the route, that a client reaches it and which question names the clients, and the change asked for is the callers line.
+Each check prints a line that counts the operations that it guards.
+Each is one must question, decided by the system owner, that cites its
+first call. The question blocks the callers of each of them. For a
+client check, it asks which clients call them, and whether people do.
+For a signature check, it asks which client signs, with which
+algorithm, and over which parts of the request.
+
+The reader writes no callers. So the operation reads as people's until
+the question is answered. It declares no client.
+
+A call of golang-jwt's NewWithClaims is a must question that blocks
+the tokens. It lists the keys of the MapClaims literal that the call
+is given. For a name, it lists the keys of the literal that the same
+function assigns to the name. Claims of any other shape are named as
+not read.
+
+Consequences: An implementation file without the two keys reads as before. A route
+that a gate guards keeps the permission that its permission check
+reads. So the permissions matrix is unchanged. The gate's question
+holds the operation's derived tests until the owner names its callers.
+
+extract router reads a route table that carries no middleware. The
+seeds reader reads dxlib_module's tables, which hold no client.
+Neither has a gate or a client to find, so both stay as they are.
+
+These are ADR-159's: the checks of the application, the immediate
+caller and the audience, and the event writers. So is an argument on
+clientChecks that names the clients.
+
+**Insight:** A question, and not callers written from the code, because the compiler principle never guesses. A client list that the code does not hold would be a callers line that says more than the source. callers has no word for every client, which would fail open for a client added later (ADR-110). One question per check, and not per operation, as for a bypassed check (ADR-114). It is one decision about one check. The block on each operation's callers puts the mark at each entry. A binding, and not a recognition of an API key or a signature header by name. The test is a comparison written the project's way. The person who names the permission check names these beside it, as a fact of the stack. golang-jwt alone, because it is the library that a Go service mints with by default. Its MapClaims literal names the claims by syntax. A struct of claims would need the reader to follow the type's tags. That waits for a source that needs it. Compiler test: a gate named in part, or a function named as two kinds of check, is a must question at the paths. The routes are read with their permissions. Every gate found is a problem at each operation that it guards. Acceptance test: a reviewer of the first techspec sees at the route that a client reaches it. The reviewer also sees which question names the clients. The change asked for is the callers line.
 
 ### ADR-155: specarch decide writes the decision as a file of its own under the next ID, takes the question out of its file as text, prints the entries to write rather than writing them, and asks for a source when the specification tracks origin
 

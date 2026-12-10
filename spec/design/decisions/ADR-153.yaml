@@ -4,79 +4,99 @@ decisions:
     title: The plain JavaScript forms hold their fields as native controls in the HTML, checked by the browser, and one form.js adds what HTML cannot say
     status: accepted
     date: "2026-10-20"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 65 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/context]
     context: |
-      Forms and task pages were reported and left out by specarch-gen-ui.
-      The Next.js target draws its forms through a component library a
-      project overrides (ADR-069), which plain JavaScript has none of. The
-      browser checks required, lengths, ranges and types itself and shows
-      its own message, but it cannot check a rule across fields, compare
-      two entries, read a JSON Schema pattern as JSON Schema does (HTML
-      anchors a pattern and reads it with the v flag), ask for a part of a
-      value only once the value is given, or fill a list from the service.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/decision]
+      specarch-gen-ui reported forms and task pages, and left them out. The
+      Next.js target draws its forms through a component library that a
+      project overrides (ADR-069). Plain JavaScript has no such library.
+
+      The browser checks required, lengths, ranges and types itself, and
+      shows its own message. But it cannot do these:
+
+      - check a rule across fields;
+      - compare two entries;
+      - read a JSON Schema pattern as JSON Schema does. HTML anchors a
+        pattern, and reads it with the v flag;
+      - ask for a part of a value only once the value is given;
+      - fill a list from the service.
     decision: |
-      A form's fields are native controls in its HTML, each with the
-      attributes the browser checks from the property's keywords and the
-      request body's required; a pattern is written as data-pattern and
-      checked with the u flag, unanchored. A value of a schema is a
-      fieldset of its parts, in the order of their names, whose required
-      parts are asked for once any part is given when the value itself may
-      be left out; a list of values and a form's child rows are rows a
-      person adds from a template and removes, up to their maximum. The
-      module hands form.js, written once, what it sends, the checks and
-      conditions as functions of the record (ADR-152), the pickers, the
-      record a form loads and the child rows loaded with it, what follows
-      each success and each refusal. A check's or a refusal's message is
-      the field's own validity message, so the browser shows it beside the
-      field and the form is not sent while one stands; each control's
-      message is the first of its pattern, its second entry and its checks
-      that it breaks. A hidden field is disabled, so it is neither checked
-      nor sent: the record is read again once the conditions are applied,
-      and a field entered twice is hidden and disabled with its second
-      entry; a second entry is not asked for while the record locks its
-      field.
-      A picker keeps the value a loaded record gives it, as an option of
-      its own while its list is not read or does not hold it, so the order
-      of the two reads does not lose it. An empty field is null
-      in the record the rules read and is left out of what is sent. A
-      form's onSubmitted follows every success its operation answers,
-      a workflow trigger's 202 among them; a task's are by status. A
-      success's page takes its route's parameters from the answer, then
-      the fields sent, the record loaded, and the page's own address. A
-      picker reads one page of its list at the list's largest page size,
-      and through the service's search when the list searches; otherwise
-      it offers that page, with a warning at the picker.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 62 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/consequences]
+      A form's fields are native controls in its HTML. Each has the
+      attributes that the browser checks from the property's keywords and
+      the request body's required. A pattern is written as data-pattern, and
+      checked with the u flag, unanchored.
+
+      A value of a schema is a fieldset of its parts, in the order of their
+      names. When the value itself may be left out, its required parts are
+      asked for once any part is given. A list of values and a form's child
+      rows are rows that a person adds from a template and removes, up to
+      their maximum.
+
+      The module hands form.js, written once, these:
+
+      - what it sends;
+      - the checks and conditions, as functions of the record (ADR-152);
+      - the pickers;
+      - the record that a form loads, and the child rows loaded with it;
+      - what follows each success and each refusal.
+
+      A check's or a refusal's message is the field's own validity message.
+      So the browser shows it beside the field, and the form is not sent
+      while one stands. Each control's message is the first that it breaks
+      of its pattern, its second entry and its checks.
+
+      A hidden field is disabled, so it is neither checked nor sent. The
+      record is read again once the conditions are applied. A field entered
+      twice is hidden and disabled with its second entry. A second entry is
+      not asked for while the record locks its field.
+
+      A picker keeps the value that a loaded record gives it. It keeps it as
+      an option of its own while its list is not read or does not hold it.
+      So the order of the two reads does not lose it. An empty field is null
+      in the record that the rules read, and is left out of what is sent.
+
+      A form's onSubmitted follows every success that its operation answers,
+      a workflow trigger's 202 among them. A task's are by status. A
+      success's page takes its route's parameters from these, in order: the
+      answer, the fields sent, the record loaded, and the page's own
+      address.
+
+      A picker reads one page of its list at the list's largest page size.
+      It reads through the service's search when the list searches.
+      Otherwise it offers that page, with a warning at the picker.
     consequences: |
-      The forms read and work without a script for what HTML checks, and
-      the html document shows each form with all its fields. A message
-      the browser writes, for a field left empty or too long, is in the
-      browser's language, not the page's; the generator's own words, for
-      a pattern and a second entry, are in English. A list's minimum
-      count of rows is the service's to refuse. A check that names no
-      field has nowhere to show its message, so it is refused; the
-      validator does not ask for one, since the Next.js target shows it
-      above the form. A check, a refusal's field or a picker's fill that
-      names a field the page does not draw as one control (a field left
-      out, or one that holds a value) has no control to show its message
-      or take its value, so it is an error at that name and left out; a
-      refusal's message is still shown with the page's. A field drawn as a
-      list, a long text, a box or read-only is not entered twice, and a
-      field the request body requires is not shown read-only, since it
-      would not be sent; each is an error at the field, and the field is
-      drawn once. The settings of the Next.js target, hooks and
-      layouts, have no counterpart here: a form's sections sit as one
-      page.
+      The forms read and work without a script for what HTML checks. The
+      html document shows each form with all its fields.
+
+      A message that the browser writes, for a field left empty or too long,
+      is in the browser's language, not the page's. The generator's own
+      words, for a pattern and a second entry, are in English. A list's
+      minimum count of rows is the service's to refuse.
+
+      A check that names no field has nowhere to show its message, so it is
+      refused. The validator does not ask for one, since the Next.js target
+      shows it above the form.
+
+      A check, a refusal's field or a picker's fill can name a field that
+      the page does not draw as one control. That is a field left out, or
+      one that holds a value. It has no control to show its message or take
+      its value. So it is an error at that name, and left out. A refusal's
+      message is still shown with the page's.
+
+      A field drawn as a list, a long text, a box or read-only is not
+      entered twice. A field that the request body requires is not shown
+      read-only, since it would not be sent. Each is an error at the field,
+      and the field is drawn once.
+
+      The settings of the Next.js target, hooks and layouts, have no
+      counterpart here. A form's sections sit as one page.
 
       Shipped in 0.7.2.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-153.yaml#/decisions/ADR-153/why]
     why: |
-      Native controls are what the stack's rule of no package asks for, and
-      they carry the browser's own accessibility: the label, the focus
-      order of the sections, the message beside the field. One form.js
-      keeps each page's module to data, as view.js does for views and
-      events.js for events, so a reader checks one engine once. Reading a
-      pattern as JSON Schema does keeps the browser and the service in
-      agreement on what passes, which the HTML attribute would not.
+      Native controls are what the stack's rule of no package asks for. They
+      carry the browser's own accessibility: the label, the focus order of
+      the sections, and the message beside the field.
+
+      One form.js keeps each page's module to data, as view.js does for
+      views and events.js for events. So a reader checks one engine once. A
+      pattern read as JSON Schema reads it keeps the browser and the service
+      in agreement on what passes. The HTML attribute would not.
     satisfies: [SA-81]

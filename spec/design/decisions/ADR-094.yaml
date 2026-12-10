@@ -4,58 +4,72 @@ decisions:
     title: Meta-model 0.3 is built around the caller in five steps, and the version moves with the first, which reserves the name caller
     status: accepted
     date: "2026-10-13"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-094.yaml#/decisions/ADR-094/context]
     context: |
-      Specifying a running identity service from its sources found three
-      things the meta-model cannot say: a route open only to named
-      machine clients or closed to everyone, a signed request as a gate,
-      and the claims and lifetimes of the tokens the service issues. The
-      library example carries a fourth in words, in its member role's
+      A running identity service was specified from its sources. That found
+      three things that the meta-model cannot say:
+
+      - a route open only to named machine clients, or closed to everyone;
+      - a signed request as a gate;
+      - the claims and lifetimes of the tokens that the service issues.
+
+      The library example carries a fourth in words, in its member role's
       why: a member sees only loans whose memberId is their own. 0.2 left
-      all four out together because each needs the caller as something
+      all four out together, because each needs the caller as something that
       an expression can name (ADR-052).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; sentence 5 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-094.yaml#/decisions/ADR-094/decision]
     decision: |
-      docs/meta-model-0.3.md is the plan. The caller is one declared
-      record, and a role's rows rule, machine clients with a proof and
-      the gates callers and nobody, and token formats are built on it in
-      five steps: the caller and rows in both validator builds, row
-      security in generate sql, clients and gates, tokens, then the
-      readers. Step 1 reserves the name caller wherever an expression's
-      names come from, which refuses a 0.2 file that has a field,
-      property or input of that name once it says 0.3, so the version
-      moves with step 1 and the trees in this repository move with it; a
-      file that stays on 0.2 is read with the meta_model_version warning
-      until 1.0. Every later keyword is an addition. Left out of 0.3:
-      seed data per profile, which two extractions and merge compare;
-      data held in a cache and tables kept but unused, which are the
-      implementation file's; more than one deliverable per
-      specification, which is a second implementation file; the roles or
-      the client in an expression; a route both people and clients call;
-      a shorthand for a tenant scope; and rows rules on a view's own
-      fields.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-094.yaml#/decisions/ADR-094/consequences]
+      docs/meta-model-0.3.md is the plan. The caller is one declared record.
+      Four things are built on it: a role's rows rule, machine clients with
+      a proof, the gates callers and nobody, and token formats. They come in
+      five steps:
+
+      - the caller and rows in both validator builds;
+      - row security in generate sql;
+      - clients and gates;
+      - tokens;
+      - the readers.
+
+      Step 1 reserves the name caller wherever an expression's names come
+      from. That refuses a 0.2 file that has a field, property or input of
+      that name, once it says 0.3. So the version moves with step 1, and the
+      trees in this repository move with it. A file that stays on 0.2 is
+      read with the meta_model_version warning until 1.0. Every later
+      keyword is an addition.
+
+      These are left out of 0.3:
+
+      - seed data per profile, which two extractions and merge compare;
+      - data held in a cache, and tables kept but unused, which are the
+        implementation file's;
+      - more than one deliverable per specification, which is a second
+        implementation file;
+      - the roles or the client in an expression;
+      - a route that both people and clients call;
+      - a shorthand for a tenant scope;
+      - rows rules on a view's own fields.
     consequences: |
-      A rule that names the caller can be written as soon as step 1
-      lands, and the library's member rule moves from a why into the
-      role. The migration of this repository's trees is one version line
-      per root file, since none has a field named caller. A 0.2 file
-      keeps validating with one warning. The three concepts share one
-      name and one expression form, so a generator that learns to render
-      caller.<property> once renders it for rows, token checks and
-      whatever comes after.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-094.yaml#/decisions/ADR-094/why]
+      A rule that names the caller can be written as soon as step 1 lands.
+      The library's member rule moves from a why into the role. The
+      migration of this repository's trees is one version line per root
+      file, since none has a field named caller. A 0.2 file keeps validating
+      with one warning.
+
+      The three concepts share one name and one expression form. So a
+      generator that learns to render caller.<property> once renders it for
+      rows, token checks and whatever comes after.
     why: |
-      Semantic Versioning moves a version for what breaks its users, and
-      the reserved name is the only change here that makes a valid file
-      invalid, as the missing-test rule was in 0.2. It comes first rather
-      than last because every other step writes caller.<property>, and a
-      step that adds an expression form no file may yet use would be
-      building on a version that does not exist. The migration is cheap
-      enough to run first: a version line, not a derived test per
-      subject. The concepts stay together for the reason ADR-052 gave:
-      designing the caller three times would give three ways to name it.
-      Each candidate left out is left out with the reason the plan
-      records, and each is taken only when a real system asks, which is
-      the roadmap's rule for the meta-model.
+      Semantic Versioning moves a version for what breaks its users. The
+      reserved name is the only change here that makes a valid file invalid,
+      as the missing-test rule was in 0.2.
+
+      It comes first and not last, because every other step writes
+      caller.<property>. A step that adds an expression form that no file
+      may yet use would build on a version that does not exist. The
+      migration is cheap enough to run first: a version line, not a derived
+      test per subject.
+
+      The concepts stay together for the reason that ADR-052 gave: three
+      designs of the caller would give three ways to name it. The plan
+      records the reason for each candidate left out. Each is taken only
+      when a real system asks, which is the roadmap's rule for the
+      meta-model.
     satisfies: [SA-1, SA-3, SA-5]

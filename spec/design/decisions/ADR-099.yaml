@@ -4,88 +4,97 @@ decisions:
     title: A specification names how its roles go on the wire with one rule, info.roleNames upper_snake, which the validator, the two readers of grants and the generators apply through one function
     status: accepted
     date: "2026-10-14"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/context]
     context: |
       Point 4 of docs/estate.md, build item 2. A role's name is kebab-case
-      in a specification, and the token's roles claim and the permission
-      table of the systems the estate holds write it in upper snake case
+      in a specification. The token's roles claim, and the permission table
+      of the systems that the estate holds, write it in upper snake case
       (DESK_SUPERVISOR). extract permissions and extract go left out every
-      grant whose role is not kebab-case, so a module whose roles are all
+      grant whose role is not kebab-case. So a module whose roles are all
       upper snake came out with no role at all. A property had the same
-      split, settled by info.wireNames (ADR-062).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 is in the passive voice ("is written by"); put who acts first; sentence 7 has 36 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; sentence 10 has 30 words, more than 25 for a description; sentence 12 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/decision]
+      split, which info.wireNames settled (ADR-062).
     decision: |
-      info.roleNames takes one value, upper_snake; left out, every role
-      goes on the wire as written. Under it every role goes on the wire as
-      its kebab-case name with each hyphen an underscore and each letter in
-      upper case: desk-supervisor is DESK_SUPERVISOR, level-2-clerk is
-      LEVEL_2_CLERK. The mapping is one function in each build
-      (internal/wirename's Role, and roleWireName in WireNames.swift).
-      The validator refuses two roles that go on the wire under one name,
-      as wire_name, the rule that already holds for properties, reported
-      at the second in the order the roles are written.
+      info.roleNames takes one value, upper_snake. When it is left out,
+      every role goes on the wire as written. Under it, every role goes on
+      the wire as its kebab-case name, with each hyphen an underscore and
+      each letter in upper case. desk-supervisor is DESK_SUPERVISOR, and
+      level-2-clerk is LEVEL_2_CLERK. The mapping is one function in each
+      build (internal/wirename's Role, and roleWireName in WireNames.swift).
+      The validator refuses two roles that go on the wire under one name, as
+      wire_name. That rule already holds for properties. The error is at the
+      second role, in the order that the roles are written.
+
       extract permissions and extract go read a source's roles in upper
-      snake case when the source names no role in kebab-case and at least
-      one in upper snake case (capitals, digits and underscores, a capital
-      first). The tree then says info.roleNames upper_snake, each such
-      role is written by its kebab-case name, and every citation keeps the
-      source's own name. A name the mapping would not give back (two
-      underscores in a row, an underscore last) prints a line and is a
-      could question, left out as before, and so is a name in another
-      form. A source that names roles both ways is read as before: its
-      kebab-case roles are read, and each upper snake one prints a line
-      that says the source names its roles both ways. merge writes the
-      rule when a tree names it.
+      snake case under two conditions. The source names no role in
+      kebab-case, and it names at least one in upper snake case (capitals,
+      digits and underscores, with a capital first). The tree then says
+      info.roleNames upper_snake. The tree writes each such role by its
+      kebab-case name, and every citation keeps the source's own name.
+
+      A name that the mapping would not give back (two underscores in a row,
+      an underscore last) prints a line and is a could question. It is left
+      out as before, and so is a name in another form. A source that names
+      roles both ways is read as before. Its kebab-case roles are read. Each
+      upper snake one prints a line that says that the source names its
+      roles both ways. merge writes the rule when a tree names it.
+
       generate go-dxlib writes each role's name id in the wire form, since
-      dxlib_module's role table holds the name the token carries, and says
-      so in the comment above the roles. The techspec's Permissions
-      section says how a role goes on the wire and lists each role with its
-      wire name. The OpenAPI document and the UI's session carry no role:
-      an operation names the permission it needs, and the session the
-      permissions its holder has, so neither writes a role's wire form.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 53 words, more than 25 for a description; sentence 6 has 54 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; sentence 9 is in the passive voice ("is written by"); put who acts first; sentence 10 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/why]
+      dxlib_module's role table holds the name that the token carries. It
+      says so in the comment above the roles. The techspec's Permissions
+      section says how a role goes on the wire, and lists each role with its
+      wire name.
+
+      The OpenAPI document and the UI's session carry no role. An operation
+      names the permission that it needs, and the session names the
+      permissions that its holder has. So neither writes a role's wire form.
     why: |
-      One rule rather than a name per role, for the reason of ADR-062: a
-      system names its roles one way throughout, and a wire name on every
-      role would be a second way to say the same thing on each. One value
-      only, since no source has shown another convention, and kebab-case
-      named explicitly would be a second way to say what leaving the key
-      out says.
+      One rule, and not a name per role, for the reason of ADR-062. A system
+      names its roles one way throughout. A wire name on every role would be
+      a second way to say the same thing on each. One value only, since no
+      source has shown another convention. A value kebab-case would be a
+      second way to say what leaving the key out says.
+
       The mapping is one to one on kebab-case names, so two valid roles
-      never meet; the rule matters for a name the schema refuses, such as
-      desk_staff beside desk-staff, which the validator still reads, and
-      would give the token one role where the specification holds two. A
-      roles claim holds each role as a string (RFC 9068, section 2.2.3.1,
-      after SCIM's roles attribute), and a check compares the strings, so
-      two roles meeting on the wire are one role to every check, and the validator refuses it rather than let a
-      generator pick one. The error is reported at the second role, as a
-      property's is, so it is not hidden as an echo of the schema error
-      at a name the schema refused when that name comes first; when the
-      refused name comes second, its schema error is the one shown, and
-      renaming it settles both.
-      A reader reads the upper snake form only when no role of the source
-      is kebab-case, because a source that writes both has no one rule
-      that gives back every name; reading it as kebab-case keeps today's
-      result for the roles it already read, and a line says why the others
-      are left out. The round trip is the reason ADR-062 gives for
-      properties: a reader that renamed a role whose name does not come
-      back the same would generate a seed or a token check that differs
-      from the source it read.
+      never meet. The rule matters for a name that the schema refuses, such
+      as desk_staff beside desk-staff. The validator still reads that name,
+      and it would give the token one role where the specification holds
+      two.
+
+      A roles claim holds each role as a string (RFC 9068, section 2.2.3.1,
+      after SCIM's roles attribute). A check compares the strings. So two
+      roles that meet on the wire are one role to every check. The validator
+      refuses that, and does not let a generator pick one.
+
+      The error is reported at the second role, as a property's is. So it
+      does not hide as an echo of the schema error at a name that the schema
+      refused, when that name comes first. When the refused name comes
+      second, its schema error is the one shown, and a rename settles both.
+
+      A reader reads the upper snake form only when no role of the source is
+      kebab-case. A source that writes both has no one rule that gives back
+      every name. A kebab-case reading keeps today's result for the roles
+      that it already read. A line says why the others are left out.
+
+      The round trip is the reason that ADR-062 gives for properties. Take a
+      role whose name does not come back the same. A reader that renamed it
+      would generate a seed or a token check that differs from the source
+      that it read.
+
       Only a reader of grants (the permission table, a seed) sees roles as
-      the wire writes them; a workflow file or a document names roles its
-      own way, so merge takes the rule from the tree that states it.
-      The token claims of meta-model 0.3 carry roles in this form too,
-      since a claim is a property under the one rule (ADR-097); no claim
-      is written by this build.
-      Compiler test: a role the rule cannot map is still a line and a
-      question, never dropped, and a collision is an error at the role.
+      the wire writes them. A workflow file or a document names roles its
+      own way. So merge takes the rule from the tree that states it.
+
+      The token claims of meta-model 0.3 carry roles in this form too, since
+      a claim is a property under the one rule (ADR-097). This build writes
+      no claim.
+
+      Compiler test: a role that the rule cannot map is still a line and a
+      question, never dropped. A collision is an error at the role.
       Acceptance test: one key in info answers it for a whole system.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/consequences]
     consequences: |
       A module whose permission table and seeds write DESK_SUPERVISOR is
       extracted with its roles, info.roleNames upper_snake, and no line for
-      them. A table with kebab-case roles, the lending desk's among them,
-      extracts byte for byte as before. A specification that names its
-      roles in upper snake case keeps its roles' names in kebab-case, and
-      its generated dxlib seed and techspec show the wire form.
+      them. A table with kebab-case roles extracts byte for byte as before.
+      The lending desk's table is one of them. A specification that names
+      its roles in upper snake case keeps its roles' names in kebab-case.
+      Its generated dxlib seed and techspec show the wire form.
     satisfies: [SA-62]

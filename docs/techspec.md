@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 631 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 584 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -11829,206 +11829,214 @@ in later steps. Vue's script joins this program.
 
 Status: accepted, 2026-10-09.
 
-Context: Step 19 of docs/extraction.md reads the content of the Next.js
-files the pages reader (ADR-084) reads by their place: a route
-file's methods, server actions, middleware's matcher and checks,
-generateStaticParams, and page.schema.ts beyond its JSON5 subset.
+Context: Step 19 of docs/extraction.md reads the content of the Next.js files
+that the pages reader (ADR-084) reads by their place:
+
+- a route file's methods;
+- server actions;
+- middleware's matcher and checks;
+- generateStaticParams;
+- page.schema.ts beyond its JSON5 subset.
+
 The pages reader asks a must question for each of these "until the
-JavaScript reader reads it". The JavaScript reader (ADR-089) reads
-a code-facts dump, and Express routes, not file-system routes. Two
-shapes were open: extract javascript learning the folders as
-routes, writing a second tree that merge would join with the pages
-tree, or extract pages reading the dump for its files' content and
-writing one tree. merge joins operations by method and path, but
-it does not know that an operation in one tree answers the pages
-tree's question on a route file's methods, which blocks the whole
-paths section. Next.js gives a server action no route of its own:
-it posts the action to the page that shows the form, naming the
-action in a header.
+JavaScript reader reads it". The JavaScript reader (ADR-089) reads a
+code-facts dump, and Express routes, not file-system routes.
 
-Decision: extract pages takes --facts, a dump of a committed folder that
-holds the router's folder, and with it --implementation. The
-folders still give the pages and the route files, as before; the
-dump gives the methods a route file's code serves (exports by a
-method's name, or the req.method an API route compares or switches
-on), the permission a named check gives a handler, the branch of
-its method or a middleware whose literal matcher surely selects
-the route, the body a validation schema checks, an operation per
-server action a page's form gives as its action at the page's
-route with a must question on that path, and the page schema as
-the compiler reads it with its consts resolved. Without --facts the
-reader is what it was. The dump's reader and the pages reader ask
-their questions in one list under one numbering.
+Two shapes were open. In one, extract javascript learns the folders as
+routes and writes a second tree, which merge joins with the pages
+tree. In the other, extract pages reads the dump for its files'
+content and writes one tree. merge joins operations by method and
+path. But it does not know that an operation in one tree answers the
+pages tree's question on a route file's methods. That question blocks
+the whole paths section.
 
-Consequences: A Next.js site is read by extract pages by its folders alone, as
-before, or with its dump for the content. Nuxt's
-server routes and Vue files are read with the Vue reader (step
-20). A server action's body, given as FormData, is not read; a
-form's fields on a page are read by javascript's React reader, not
-here.
+Next.js gives a server action no route of its own. It posts the action
+to the page that shows the form, and names the action in a header.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-090.yaml#/decisions/ADR-090/context]
+Decision: extract pages takes --facts, a dump of a committed folder that holds
+the router's folder, and with it --implementation. The folders still
+give the pages and the route files, as before. The dump gives these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 102 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-090.yaml#/decisions/ADR-090/decision]
+- the methods that a route file's code serves: exports by a method's
+  name, or the req.method that an API route compares or switches on;
+- the permission that a named check gives a handler, the branch of
+  its method, or a middleware whose literal matcher surely selects the
+  route;
+- the body that a validation schema checks;
+- an operation per server action that a page's form gives as its
+  action, at the page's route, with a must question on that path;
+- the page schema as the compiler reads it, with its consts
+  resolved.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 1 is in the passive voice ("is answered by"); put who acts first; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 has 52 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-090.yaml#/decisions/ADR-090/why]
+Without --facts, the reader is what it was. The dump's reader and the
+pages reader ask their questions in one list under one numbering.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is read by"); put who acts first; sentence 3 is in the passive voice ("are read by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-090.yaml#/decisions/ADR-090/consequences]
+Consequences: extract pages reads a Next.js site by its folders alone, as before, or
+with its dump for the content. The Vue reader (step 20) reads Nuxt's
+server routes and Vue files. A server action's body, given as
+FormData, is not read. javascript's React reader reads a form's fields
+on a page. This step does not.
 
-**Insight:** One tree keeps each question where its answer is: the route file's question on its methods is answered by the same reader that asked it, so it is left out when the code says the methods and kept, citing the handler, when it does not. A second tree would leave the question open beside the operations that answer it until merge learned the rule, and would need the folder rules twice, in two readers that could drift. The folders stay the source of the routes because the router reads them; the code is read only for what a folder cannot say, which keeps the dump's role the same as for javascript: facts of syntax, rules in Go. A server action has no route, and writing it with none is not possible in an operation; posting to the page that shows the form is what Next.js does, so that path is written with a must question, never as a silent fact. A middleware check is applied only to the routes its matcher surely selects, since a page's parameter may or may not take a matcher's literal segment; those it may select are asked, in one question that also asks each one's permission, since merge keeps one of two questions on the same key. What follows an if on req.method, and a switch's default branch, run for every other method, so those methods are asked rather than read as absent. A page holds no values of its route's parameters, so generateStaticParams' values print a line on a page and go into the question on a route file's parameters. The dump is read fast, with no build, so the operations, checks and bodies show early, and every guess is a question at its line.
+**Insight:** One tree keeps each question where its answer is. The same reader that asks the route file's question on its methods answers it. So the question is left out when the code says the methods. It is kept, with a citation of the handler, when the code does not. A second tree would leave the question open beside the operations that answer it, until merge learned the rule. It would also need the folder rules twice, in two readers that could drift. The folders stay the source of the routes, because the router reads them. The code is read only for what a folder cannot say. That keeps the dump's role the same as for javascript: facts of syntax, and rules in Go. A server action has no route, and an operation cannot have no route. Next.js posts it to the page that shows the form. So that path is written with a must question, never as a silent fact. A middleware check is applied only to the routes that its matcher surely selects. A page's parameter may or may not take a matcher's literal segment. The routes that it may select are asked, in one question that also asks each one's permission. merge keeps one of two questions on the same key. What follows an if on req.method, and a switch's default branch, run for every other method. So those methods are asked, and not read as absent. A page holds no values of its route's parameters. So generateStaticParams' values print a line on a page, and go into the question on a route file's parameters. The dump is read fast, with no build. So the operations, checks and bodies show early, and every guess is a question at its line.
 
 ### ADR-091: Vue single-file components are split by @vue/compiler-sfc in the JavaScript reader, keeping each line where it is, and a project's UI library components are mapped under bindings.ui.components
 
 Status: accepted, 2026-10-09.
 
-Context: Step 20 of docs/extraction.md reads Vue and Nuxt: vue-router's and
-Nuxt's pages, layouts, route middleware and definePageMeta, Nitro
-handlers, v-model fields, and a mapped component library such as
-PrimeVue. A .vue file holds a template and script blocks in one
-file; the TypeScript compiler reads none of it. A component of a
-UI library binds a field through v-model or a property of its own
-(PrimeVue's Column names a column by field), and nothing in the
-syntax tells a library's input from any other component; the
-implementation file had no key that says which components bind
-what, and steps 18 and 19 left that key out. Nuxt makes
-definePageMeta, defineEventHandler, readBody and the like global,
-with no import.
+Context: Step 20 of docs/extraction.md reads Vue and Nuxt:
 
-Decision: readers/javascript pins @vue/compiler-sfc 3.5.43 exactly and splits
-each tracked .vue file with it. Its <script> and <script setup>
-blocks are given to the one TypeScript program as a file in which
-every other character is a space and every line break is kept, so
-a fact's line and column are the .vue file's own, and an import of
-a .vue file resolves to that script. The template's elements that
-are components, a heading, a form, a control or a link are written
-as facts with their attributes, their directives' expressions by
-their syntax, their text and the component they are in. The dump
-names the template parser and its version; specarch refuses
-another version, and a dump that lists a .vue file and names none.
-The implementation file gains bindings.ui.components: each a
-component's package, its name, whether it binds a field or a
-column, and the property that names the field when that is not
-v-model. extract javascript reads vue-router's routes as pages;
-extract pages with --facts reads Nuxt's pages, route middleware and
-Nitro handlers as it reads Next.js's (ADR-090). Nuxt's globals are
-matched by their names.
+- vue-router's and Nuxt's pages, layouts, route middleware and
+  definePageMeta;
+- Nitro handlers;
+- v-model fields;
+- a mapped component library such as PrimeVue.
 
-Consequences: A Vue or Nuxt project is read from a committed dump; making the
-dump needs Node and installs the Vue compiler with npm ci, and a
-Vue compiler upgrade remakes every dump that holds a .vue file.
-Dumps with no .vue file read as before. The same key can map a
-React library's components; this step reads it in Vue templates
-only. definePageMeta's keys other than title, layout and middleware
-print a line until a key maps a project's own metadata, such as a
-permission.
+A .vue file holds a template and script blocks in one file. The
+TypeScript compiler reads none of it. A component of a UI library
+binds a field through v-model or a property of its own (PrimeVue's
+Column names a column by field). Nothing in the syntax tells a
+library's input from any other component. The implementation file had
+no key that says which components bind what, and steps 18 and 19 left
+that key out. Nuxt makes definePageMeta, defineEventHandler, readBody
+and the like global, with no import.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-091.yaml#/decisions/ADR-091/context]
+Decision: readers/javascript pins @vue/compiler-sfc 3.5.43 exactly, and splits
+each tracked .vue file with it. Its <script> and <script setup> blocks
+go to the one TypeScript program as a file. In that file, every other
+character is a space, and every line break is kept. So a fact's line
+and column are the .vue file's own, and an import of a .vue file
+resolves to that script.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 7 is in the passive voice ("are matched by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-091.yaml#/decisions/ADR-091/decision]
+The template's elements that are components, a heading, a form, a
+control or a link are written as facts. Each fact holds the element's
+attributes, its directives' expressions by their syntax, its text, and
+the component that it is in. The dump names the template parser and
+its version. specarch refuses another version, and a dump that lists a
+.vue file and names none.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 3 is in the passive voice ("are written by"); put who acts first; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 5 is in the passive voice ("is checked by"); put who acts first; sentence 6 has 35 words, more than 25 for a description; sentence 6 is in the passive voice ("is matched by"); put who acts first; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-091.yaml#/decisions/ADR-091/why]
+The implementation file gains bindings.ui.components. Each entry gives
+a component's package and its name. It says whether it binds a field
+or a column, and the property that names the field when that is not
+v-model.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-091.yaml#/decisions/ADR-091/consequences]
+extract javascript reads vue-router's routes as pages. extract pages
+with --facts reads Nuxt's pages, route middleware and Nitro handlers,
+as it reads Next.js's (ADR-090). The reader matches Nuxt's globals by
+their names.
 
-**Insight:** @vue/compiler-sfc is the parser Vue's own tools split a component with, so it accepts what Vue accepts; its parts are MIT, BSD and ISC, and its SBOM scan is clean. Keeping every character's position lets the facts cite the .vue file a person opens, with no source map to carry, and lets the checker resolve the script's imports and types as it does any file. Template expressions are written by their syntax only, since the checker does not see the template; a name there is not resolved, and what it would give is a question. A component binds a field only where the project says so: guessing from a tag's name (anything with v-model) would write fields for a date picker and a tag cloud alike. The key names the component and what it binds once for every screen, as permissionChecks names a check once for every route, and it is checked by both validators. A component used with no import is matched by its name because Nuxt and a global registration supply it without one, and the implementation file is the project's own statement of which components those are. Nuxt injects its helpers with no import, so a name is all the syntax gives; a project that shadows one is read wrongly, which a test of the result shows. Middleware that a page runs gives it a permission only when every one the page runs is read and they name one permission between them; several, or one unread, are asked, since a page checks one permission and an unread middleware may check another. Every screen and route is read from one dump with no build and no browser, so a result shows early and each guess is a question at its line.
+Consequences: A Vue or Nuxt project is read from a committed dump. The dump needs
+Node, and npm ci installs the Vue compiler. A Vue compiler upgrade
+remakes every dump that holds a .vue file. Dumps with no .vue file
+read as before.
+
+The same key can map a React library's components. This step reads it
+in Vue templates only. definePageMeta's keys other than title, layout
+and middleware print a line. They do so until a key maps a project's
+own metadata, such as a permission.
+
+**Insight:** @vue/compiler-sfc is the parser that Vue's own tools split a component with. So it accepts what Vue accepts. Its parts are MIT, BSD and ISC, and its SBOM scan is clean. Every character keeps its position. So the facts cite the .vue file that a person opens, with no source map to carry. The checker resolves the script's imports and types, as it does for any file. The reader writes template expressions by their syntax only, since the checker does not see the template. A name there is not resolved, and what it would give is a question. A component binds a field only where the project says so. A guess from a tag's name (anything with v-model) would write fields for a date picker and a tag cloud alike. The key names the component and what it binds once for every screen, as permissionChecks names a check once for every route. Both validators check it. The reader matches a component used with no import by its name. Nuxt and a global registration supply it without one. The implementation file is the project's own statement of which components those are. Nuxt injects its helpers with no import, so a name is all that the syntax gives. A project that shadows one is read wrongly, and a test of the result shows that. Middleware that a page runs gives it a permission only under two conditions. Every middleware that the page runs is read, and they name one permission between them. Several permissions, or one unread middleware, are asked. A page checks one permission, and an unread middleware may check another. Every screen and route is read from one dump, with no build and no browser. So a result shows early, and each guess is a question at its line.
 
 ### ADR-092: extract dart reads a code-facts dump the analyzer package's parseString wrote, resolving no package, and turns its facts into screens, models, routes, clients and settings in Go
 
 Status: accepted, 2026-10-09.
 
 Context: Step 21 of docs/extraction.md reads Dart and Flutter, the last
-language of the plan. The analyzer package is the parser of the
-Dart SDK's own tools. A resolved unit needs pub get and the pub
-cache, which no commit holds; parseString gives syntax alone.
-Flutter declares screens through go_router, MaterialApp and
-Navigator, forms through form fields and their callbacks, models
-through json_serializable's and freezed's annotations on classes a
-code generator reads, clients through retrofit's annotations, dio
-and http, and servers through shelf_router and dart_frog's routes
-folder. In Dart 3 a switch case may be a pattern.
+language of the plan. The analyzer package is the parser of the Dart
+SDK's own tools. A resolved unit needs pub get and the pub cache,
+which no commit holds. parseString gives syntax alone.
 
-Decision: readers/dart is a Dart package that pins analyzer 14.4.0 exactly
-with pubspec.lock committed, and writes the code-facts dump of
-ADR-075 with the language dart: imports, classes with their
-annotations, fields, constructors and methods with their
-parameters, enums with their values' annotations, calls and
-instance creations with their arguments as values (a closure by its
-parameters and what it returns, an assignment by its target), the
-comparisons of a request's method and the branch of one a call is
-in, and reads of Platform.environment. specarch pins the same
-version and refuses a dump another one made. A file a code
-generator wrote is listed and not read. In Go, the screens,
-models, routes, clients and settings are read as extract.yaml
-lists; the implementation file's permissionChecks names a Dart check
-by the path of its file from the folder read, without .dart.
+Flutter declares its parts through these:
 
-Consequences: A Flutter app or a Dart server is read from a committed dump; making
-the dump needs the Dart SDK and fetches the analyzer once. An
-analyzer upgrade remakes every Dart dump. Flavour files and the
-configuration a --dart-define-from-file gives are not read yet;
-joining a client's call to its operation by method and path waits,
-as for every reader.
+- screens through go_router, MaterialApp and Navigator;
+- forms through form fields and their callbacks;
+- models through json_serializable's and freezed's annotations on
+  classes that a code generator reads;
+- clients through retrofit's annotations, dio and http;
+- servers through shelf_router and dart_frog's routes folder.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-092.yaml#/decisions/ADR-092/context]
+In Dart 3, a switch case may be a pattern.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 83 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-092.yaml#/decisions/ADR-092/decision]
+Decision: readers/dart is a Dart package that pins analyzer 14.4.0 exactly, with
+pubspec.lock committed. It writes the code-facts dump of ADR-075 with
+the language dart. The dump holds these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 4 is in the passive voice ("is named by"); put who acts first; sentence 5 has 27 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-092.yaml#/decisions/ADR-092/why]
+- imports;
+- classes with their annotations, fields, constructors, and methods
+  with their parameters;
+- enums with their values' annotations;
+- calls and instance creations with their arguments as values: a
+  closure by its parameters and what it returns, and an assignment by
+  its target;
+- the comparisons of a request's method, and the branch of one that
+  a call is in;
+- reads of Platform.environment.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-092.yaml#/decisions/ADR-092/consequences]
+specarch pins the same version and refuses a dump that another one
+made. A file that a code generator wrote is listed and not read. In
+Go, the screens, models, routes, clients and settings are read as
+extract.yaml lists. The implementation file's permissionChecks names a
+Dart check by the path of its file from the folder read, without
+.dart.
 
-**Insight:** parseString needs nothing but the file, so the dump is made from a commit with no pub get, and a package's types are known only by the names the code writes, which is what the idiom table keys on. Pinning the analyzer holds the facts to one parser, as SwiftSyntax and the TypeScript compiler are held; its tree is BSD-3-Clause and MIT and its SBOM scan is clean. A model is read from the class the generator reads, not the generator's output, because the output is generated and says so; the annotations are the statement. A field a form saves is named by the property its onSaved assigns, the one place the syntax ties a control to a model; a controller names a variable, not a property, so it is asked. A validator's empty or length test is a rule a page's field cannot hold, so it is a line for the entity's field, not a page key. A redirect is code, and only its question names it, since syntax cannot say whom it lets through. dart_frog's folder is its router, read like the other file-system routers, and its handler's comparisons say which methods it serves; what a default branch serves is asked. A check called in a switch case gives only that case's method its permission, which the branch of each call records. Every surface is read from one dump with no build, no device and no emulator, so a result shows early, and every guess is a question at its line.
+Consequences: A Flutter app or a Dart server is read from a committed dump. The dump
+needs the Dart SDK, which fetches the analyzer once. An analyzer
+upgrade remakes every Dart dump. Flavour files, and the configuration
+that a --dart-define-from-file gives, are not read yet. A join of a
+client's call to its operation by method and path waits, as for every
+reader.
+
+**Insight:** parseString needs nothing but the file. So the dump is made from a commit with no pub get. A package's types are known only by the names that the code writes, and the idiom table keys on those. The pin on the analyzer holds the facts to one parser, as SwiftSyntax and the TypeScript compiler are held. Its tree is BSD-3-Clause and MIT, and its SBOM scan is clean. A model is read from the class that the generator reads, not from the generator's output. The output is generated and says so. The annotations are the statement. A field that a form saves takes the name of the property that its onSaved assigns. That is the one place where the syntax ties a control to a model. A controller names a variable, not a property, so the reader asks about it. A validator's empty or length test is a rule that a page's field cannot hold. So it is a line for the entity's field, not a page key. A redirect is code, and only its question names it, since syntax cannot say whom it lets through. dart_frog's folder is its router, and the reader reads it like the other file-system routers. Its handler's comparisons say which methods it serves. The reader asks what a default branch serves. A check called in a switch case gives only that case's method its permission. The branch of each call records that. Every surface is read from one dump, with no build, no device and no emulator. So a result shows early, and every guess is a question at its line.
 
 ### ADR-093: generate --check compares a page's schema built by hand as a value in the object-literal subset, and a file built by hand without the generated header
 
 Status: accepted, 2026-10-11.
 
 Context: generate --check compares every file byte for byte. A project that
-brings screens built by hand wants to know, page by page, whether
-the generated schema and page match its own, and to see the
+brings screens built by hand wants to know, page by page, whether the
+generated schema and page match its own. It wants to see the
 difference without the noise of formatting (Q9 of
 docs/ui-nextjs-carbon.md). A file built by hand never carries the
-header, draft notice or problem marks every generated file starts
-with, so a byte comparison can never find it equal.
+header, draft notice or problem marks that every generated file starts
+with. So a byte comparison can never find it equal.
 
-Decision: A plug-in marks, in its answer, each file that is one object
-literal of data with comparison: object-literal; the Next.js
-generator marks every page.schema.ts. When such a file on disk
-differs, both sides are read in the subset of TypeScript that is
-also JSON5: line and block comments, import statements, one
-export const holding an object literal, optionally followed by
-satisfies and a type name; inside it objects, arrays, strings in
-double or single quotes, numbers, true, false and null, keys bare or
-quoted, trailing commas allowed. They are compared by value: the
-imports, the constant's name, the type it satisfies and the
-literal. A difference is printed one line per value, by its path in
-the literal. Anything else, such as an identifier, a function or a
-template string, makes the file not comparable, named with its
-line, never equal. A file on disk with no line that starts the
-generated header is built by hand: it matches when it equals what
-the target writes without its header, draft notice and problem
-marks, or, for an object literal, when the values are equal; a match
-prints a line and is not counted as differing. A generated file is
-compared byte for byte as before, and its value difference is
-printed below the line that says it differs.
+Decision: A plug-in marks, in its answer, each file that is one object literal
+of data, with comparison: object-literal. The Next.js generator marks
+every page.schema.ts.
 
-Consequences: A project points --out at its folder of hand-built pages and reads,
-file by file, which match and which values differ; a page it has
-not built is reported missing, as any missing file is. Reformatting
-a generated file is still reported, since generated output is
-byte-identical by rule. A plug-in that marks no file keeps the byte
-comparison everywhere, so the plain JavaScript generator and every
-other target are unchanged.
+When such a file on disk differs, specarch reads both sides in the
+subset of TypeScript that is also JSON5:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-093.yaml#/decisions/ADR-093/context]
+- line and block comments, and import statements;
+- one export const that holds an object literal, optionally followed
+  by satisfies and a type name;
+- inside it, objects, arrays, strings in double or single quotes,
+  numbers, true, false and null;
+- keys bare or quoted, with trailing commas allowed.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; sentence 3 is in the passive voice ("are compared by"); put who acts first; sentence 6 has 54 words, more than 25 for a description; sentence 6 is in the passive voice ("is built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-093.yaml#/decisions/ADR-093/decision]
+specarch compares them by value: the imports, the constant's name, the
+type that it satisfies, and the literal. It prints a difference one
+line per value, by its path in the literal. Anything else, such as an
+identifier, a function or a template string, makes the file not
+comparable. specarch names it with its line, and never calls it equal.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-093.yaml#/decisions/ADR-093/consequences]
+specarch takes a file on disk with no line that starts the generated
+header as a file built by hand. It matches when it equals what the
+target writes without its header, draft notice and problem marks. An
+object literal also matches when the values are equal. A match prints
+a line and is not counted as differing. A generated file is compared
+byte for byte, as before. Its value difference is printed below the
+line that says that it differs.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-093.yaml#/decisions/ADR-093/why]
+Consequences: A project points --out at its folder of hand-built pages. It reads,
+file by file, which match and which values differ. A page that it has
+not built is reported missing, as any missing file is.
 
-**Insight:** JSON5 is the subset because it is the part of ECMAScript object literals that is plain data, with a specification of its own, so a value comparison has a definition both sides can be held to; a parser of all TypeScript would have to decide what an expression is worth, which is not data. Refusing what lies outside the subset keeps ambiguity an error (docs/principles.md): a file that cannot be read as data is never declared equal. The plug-in says which files are data, not their names, so specarch knows no stack's file layout. The header decides between a generated file and one built by hand, because it is the one thing every generated file has and no file written by hand does; dropping it only for files without it keeps the check that generated output is current exactly as strict.
+Reformatting of a generated file is still reported, since generated
+output is byte-identical by rule. A plug-in that marks no file keeps
+the byte comparison everywhere. So the plain JavaScript generator and
+every other target are unchanged.
+
+**Insight:** JSON5 is the subset, because it is the part of ECMAScript object literals that is plain data, with a specification of its own. So a value comparison has a definition that both sides can be held to. A parser of all TypeScript would have to decide what an expression is worth, which is not data. What lies outside the subset is refused, so ambiguity stays an error (docs/principles.md). A file that cannot be read as data is never declared equal. The plug-in says which files are data, not their names, so specarch knows no stack's file layout. The header decides between a generated file and one built by hand. It is the one thing that every generated file has and no file written by hand has. specarch drops it only for files without it. So the check that generated output is current stays exactly as strict.
 
 **Note:** From The JSON5 Data Interchange Format, 1.0.0: JSON5 extends JSON with the object-literal syntax of ECMAScript 5.1: unquoted keys, single-quoted strings, trailing commas and comments. <https://spec.json5.org/>
 
@@ -12036,81 +12044,96 @@ other target are unchanged.
 
 Status: accepted, 2026-10-13.
 
-Context: Specifying a running identity service from its sources found three
-things the meta-model cannot say: a route open only to named
-machine clients or closed to everyone, a signed request as a gate,
-and the claims and lifetimes of the tokens the service issues. The
-library example carries a fourth in words, in its member role's
+Context: A running identity service was specified from its sources. That found
+three things that the meta-model cannot say:
+
+- a route open only to named machine clients, or closed to everyone;
+- a signed request as a gate;
+- the claims and lifetimes of the tokens that the service issues.
+
+The library example carries a fourth in words, in its member role's
 why: a member sees only loans whose memberId is their own. 0.2 left
-all four out together because each needs the caller as something
+all four out together, because each needs the caller as something that
 an expression can name (ADR-052).
 
-Decision: docs/meta-model-0.3.md is the plan. The caller is one declared
-record, and a role's rows rule, machine clients with a proof and
-the gates callers and nobody, and token formats are built on it in
-five steps: the caller and rows in both validator builds, row
-security in generate sql, clients and gates, tokens, then the
-readers. Step 1 reserves the name caller wherever an expression's
-names come from, which refuses a 0.2 file that has a field,
-property or input of that name once it says 0.3, so the version
-moves with step 1 and the trees in this repository move with it; a
-file that stays on 0.2 is read with the meta_model_version warning
-until 1.0. Every later keyword is an addition. Left out of 0.3:
-seed data per profile, which two extractions and merge compare;
-data held in a cache and tables kept but unused, which are the
-implementation file's; more than one deliverable per
-specification, which is a second implementation file; the roles or
-the client in an expression; a route both people and clients call;
-a shorthand for a tenant scope; and rows rules on a view's own
-fields.
+Decision: docs/meta-model-0.3.md is the plan. The caller is one declared record.
+Four things are built on it: a role's rows rule, machine clients with
+a proof, the gates callers and nobody, and token formats. They come in
+five steps:
 
-Consequences: A rule that names the caller can be written as soon as step 1
-lands, and the library's member rule moves from a why into the
-role. The migration of this repository's trees is one version line
-per root file, since none has a field named caller. A 0.2 file
-keeps validating with one warning. The three concepts share one
-name and one expression form, so a generator that learns to render
-caller.<property> once renders it for rows, token checks and
-whatever comes after.
+- the caller and rows in both validator builds;
+- row security in generate sql;
+- clients and gates;
+- tokens;
+- the readers.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-094.yaml#/decisions/ADR-094/context]
+Step 1 reserves the name caller wherever an expression's names come
+from. That refuses a 0.2 file that has a field, property or input of
+that name, once it says 0.3. So the version moves with step 1, and the
+trees in this repository move with it. A file that stays on 0.2 is
+read with the meta_model_version warning until 1.0. Every later
+keyword is an addition.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 61 words, more than 25 for a description; sentence 5 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-094.yaml#/decisions/ADR-094/decision]
+These are left out of 0.3:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-094.yaml#/decisions/ADR-094/consequences]
+- seed data per profile, which two extractions and merge compare;
+- data held in a cache, and tables kept but unused, which are the
+  implementation file's;
+- more than one deliverable per specification, which is a second
+  implementation file;
+- the roles or the client in an expression;
+- a route that both people and clients call;
+- a shorthand for a tenant scope;
+- rows rules on a view's own fields.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-094.yaml#/decisions/ADR-094/why]
+Consequences: A rule that names the caller can be written as soon as step 1 lands.
+The library's member rule moves from a why into the role. The
+migration of this repository's trees is one version line per root
+file, since none has a field named caller. A 0.2 file keeps validating
+with one warning.
 
-**Insight:** Semantic Versioning moves a version for what breaks its users, and the reserved name is the only change here that makes a valid file invalid, as the missing-test rule was in 0.2. It comes first rather than last because every other step writes caller.<property>, and a step that adds an expression form no file may yet use would be building on a version that does not exist. The migration is cheap enough to run first: a version line, not a derived test per subject. The concepts stay together for the reason ADR-052 gave: designing the caller three times would give three ways to name it. Each candidate left out is left out with the reason the plan records, and each is taken only when a real system asks, which is the roadmap's rule for the meta-model.
+The three concepts share one name and one expression form. So a
+generator that learns to render caller.<property> once renders it for
+rows, token checks and whatever comes after.
+
+**Insight:** Semantic Versioning moves a version for what breaks its users. The reserved name is the only change here that makes a valid file invalid, as the missing-test rule was in 0.2. It comes first and not last, because every other step writes caller.<property>. A step that adds an expression form that no file may yet use would build on a version that does not exist. The migration is cheap enough to run first: a version line, not a derived test per subject. The concepts stay together for the reason that ADR-052 gave: three designs of the caller would give three ways to name it. The plan records the reason for each candidate left out. Each is taken only when a real system asks, which is the roadmap's rule for the meta-model.
 
 ### ADR-095: The caller is a declared record, caller.<property> is the one field access an expression may use, and a role's rows rule limits an entity's rows after PostgreSQL's row security policies, with a record outside the rows not found
 
 Status: accepted, 2026-10-13.
 
 Context: A member sees only their own loans, and a tenant's staff see only
-their organisation's records. The meta-model names the permission a
-caller must hold and the roles that grant it, and nothing about the
-caller beyond that, so the rule could only be written in words. The
-expression subset refuses field access with a dot, lists and
-macros, so that every name in a rule is a column of the one record
-the rule is about (docs/conventions.md, Expressions).
+their organisation's records. The meta-model names the permission that
+a caller must hold and the roles that grant it. It says nothing about
+the caller beyond that. So the rule could only be written in words.
 
-Decision: caller is an object of the design stage with the properties of a
-value object. In an expression, caller.<property> names one of
-them, checked against the declared properties and typed as a field;
-a dot anywhere else, an undeclared property, and a field, property
-or input named caller are refused. A nullable property compares as
-false when it is null. A role's rows maps an entity to one bool
-expression over the entity's fields and the caller; a holder reads
-and changes only the rows it holds for, an entity with no rule is
-reached whole, and a caller with several roles reaches the union.
-A list shows only the rows, a read by key outside them answers not
-found, a write that would leave them is refused, and a job acting
-as the role sees the rows only; each is a derived case. generate
-sql writes a policy per rule on PostgreSQL and marks the entry on
-an engine without row security; generate openapi is unchanged. The
-roles a caller holds and the client they come through are not
-properties.
+The expression subset refuses field access with a dot, lists and
+macros. So every name in a rule is a column of the one record that the
+rule is about (docs/conventions.md, Expressions).
+
+Decision: caller is an object of the design stage with the properties of a value
+object. In an expression, caller.<property> names one of them. The
+validator checks it against the declared properties, and types it as a
+field. It refuses a dot anywhere else, an undeclared property, and a
+field, property or input named caller. A nullable property compares as
+false when it is null.
+
+A role's rows maps an entity to one bool expression over the entity's
+fields and the caller. A holder reads and changes only the rows that
+it holds for. An entity with no rule is reached whole. A caller with
+several roles reaches the union.
+
+Each of these is a derived case:
+
+- a list shows only the rows;
+- a read by key outside them answers not found;
+- a write that would leave them is refused;
+- a job that acts as the role sees the rows only.
+
+generate sql writes a policy per rule on PostgreSQL. It marks the
+entry on an engine without row security. generate openapi is
+unchanged. The roles that a caller holds, and the client that they
+come through, are not properties.
 
 Consequences: The library's member rule is a rule the validator checks and the
 techspec's matrix shows, and its derived cases are tests. A tenant
@@ -12119,13 +12142,7 @@ organisation's key. How the caller's values reach the query is the
 implementation file's. A rule comparing a property the caller may
 lack needs no null test to be fail-closed.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-095.yaml#/decisions/ADR-095/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-095.yaml#/decisions/ADR-095/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 48 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-095.yaml#/decisions/ADR-095/why]
-
-**Insight:** CEL has field access because its values are messages, and SpecArch refused it so that a generator renders every name without a join and the validator types every name against a declared field. The caller is one more declared record, so caller.<property> keeps both guarantees, and CEL's own form is taken rather than a prefix on flat names, which would be a second naming idiom. The rule sits on the role because it says who reaches which rows, as PostgreSQL's CREATE POLICY is granted TO a role, and its permissive policies, combined with OR, are the one widely used model for several roles on one table; the permission stays what may be done. Not found rather than forbidden for a record outside the rows, because answering forbidden tells the caller the record exists, which the OWASP Authorization Cheat Sheet and the object-level authorisation failure of the OWASP API Security Top 10 warn against. The engine without row security gets a mark and not a silent drop, because a rule dropped is a rule the specification claims and the schema does not keep. Roles and clients stay out of expressions because no rule needs them and taking them would bring sets into the language.
+**Insight:** CEL has field access, because its values are messages. SpecArch refused it for two reasons: a generator renders every name without a join, and the validator types every name against a declared field. The caller is one more declared record. So caller.<property> keeps both guarantees. CEL's own form is taken, and not a prefix on flat names, which would be a second naming idiom. The rule sits on the role, because it says who reaches which rows. PostgreSQL's CREATE POLICY is granted TO a role in the same way. Its permissive policies, combined with OR, are the one widely used model for several roles on one table. The permission stays what may be done. A record outside the rows answers not found, not forbidden. A forbidden answer tells the caller that the record exists. The OWASP Authorization Cheat Sheet, and the object-level authorisation failure of the OWASP API Security Top 10, warn against that. The engine without row security gets a mark and not a silent drop. A dropped rule is a rule that the specification claims and the schema does not keep. Roles and clients stay out of expressions, because no rule needs them. They would bring sets into the language.
 
 **Note:** From Common Expression Language, language definition, 2024: Field selection with a dot reads a field of a message or a key of a map. <https://github.com/google/cel-spec/blob/master/doc/langdef.md>
 
@@ -12137,48 +12154,58 @@ lack needs no null test to be fail-closed.
 
 Status: accepted, 2026-10-13.
 
-Context: An identity service serves routes open only to named machine
-clients by client identity, routes that also require a signed
-request header, and a route deliberately closed to everyone. Each
-had to be written as a permission with prose, which loses the
-default-deny caller list and the signature, and the closed route
-needed a placeholder role because a permission no role grants is a
+Context: An identity service serves three kinds of route:
+
+- routes open only to named machine clients, by client identity;
+- routes that also require a signed request header;
+- a route that is closed to everyone on purpose.
+
+Each had to be written as a permission with prose. That loses the
+default-deny caller list and the signature. The closed route needed a
+placeholder role, because a permission that no role grants is a
 fail-closed error.
 
-Decision: clients is an object of the design stage keyed by kebab-case name:
-a program that calls the system, with the roles it holds and a
-proof, how it proves its identity on each request: signedRequest
-with an algorithm RFC 9421 registers and the covered components it
-signs, mutualTls, or a token format. An operation or command may
-say callers clients, which refuses every person's session and
-admits only a declared client holding a granting role; left out,
-it admits people and refuses clients. The validator refuses a
-callers clients operation whose permission no client's role grants,
-a proof with an unregistered algorithm or a covered component that
-is not a request part, and a client naming an undeclared role. The
-permission nobody is reserved beside public: a route with it is
-served and refuses every caller, no role is asked to grant it, and
-nobody with enabledBy is an error. Derived cases: refused for a
-signed-in person, refused with a bad signature, refused for every
-caller.
+Decision: clients is an object of the design stage keyed by kebab-case name. A
+client is a program that calls the system, with the roles that it
+holds and a proof. The proof is how it proves its identity on each
+request:
+
+- signedRequest, with an algorithm that RFC 9421 registers and the
+  covered components that it signs;
+- mutualTls;
+- a token format.
+
+An operation or command may say callers clients. That refuses every
+person's session. It admits only a declared client that holds a
+granting role. When it is left out, the operation admits people and
+refuses clients.
+
+The validator refuses these:
+
+- a callers clients operation whose permission no client's role
+  grants;
+- a proof with an unregistered algorithm, or with a covered
+  component that is not a request part;
+- a client that names an undeclared role.
+
+The permission nobody is reserved beside public. A route with it is
+served and refuses every caller. No role is asked to grant it. nobody
+with enabledBy is an error.
+
+The derived cases are refused for a signed-in person, refused with a
+bad signature, and refused for every caller.
 
 Consequences: A machine route's caller list is the clients whose roles grant its
-permission, read from the specification, and the signature it
-needs is on the client. A route closed by intent and a permission
-forgotten in the roles are told apart by the word, so the
-fail-closed error keeps its meaning. A route both people and
-clients call is two operations with one handler. The key a client
-signs with is a secret and is never in a specification.
+permission, read from the specification. The client holds the
+signature that the route needs. The word tells a route closed by
+intent from a permission forgotten in the roles. So the fail-closed
+error keeps its meaning.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-096.yaml#/decisions/ADR-096/context]
+A route that both people and clients call is two operations with one
+handler. The key that a client signs with is a secret, and it is never
+in a specification.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-096.yaml#/decisions/ADR-096/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-096.yaml#/decisions/ADR-096/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-096.yaml#/decisions/ADR-096/why]
-
-**Insight:** A client holds roles rather than being named on the operation so that what may be done is said once, through permissions, and the fail-closed rule stays one rule; the default-deny list the handoff asked for is then the clients holding a granting role, with callers clients keeping people out. RFC 9421 is taken for the signed request because it is the published form of signing named parts of an HTTP message, with a registry of algorithms and the covered-component names, so a specification does not invent a signature scheme; the algorithm is design because the client cannot sign without knowing it, the interface boundary's test. A closed route is written with a reserved permission rather than a switch on the operation because public already says the open end of the same scale, and a second keyword would be a second way to say who may call. It stays served, in the OpenAPI document and the techspec, because a client that still calls it should get the declared problem document and not a 404 that looks like a wrong path.
+**Insight:** A client holds roles, and the operation does not name it. So what may be done is said once, through permissions, and the fail-closed rule stays one rule. The default-deny list that the handoff asked for is then the clients that hold a granting role. callers clients keeps people out. RFC 9421 is taken for the signed request. It is the published form of signing named parts of an HTTP message, with a registry of algorithms and the covered-component names. So a specification does not invent a signature scheme. The algorithm is design, because the client cannot sign without it. That is the test of the interface boundary. A closed route is written with a reserved permission, and not with a switch on the operation. public already says the open end of the same scale. A second keyword would be a second way to say who may call. The route stays served, in the OpenAPI document and the techspec. A client that still calls it should get the declared problem document. It should not get a 404 that looks like a wrong path.
 
 **Note:** From RFC 9421, HTTP Message Signatures, 2024: A signature covers named components of an HTTP message, such as @method, @path and a header field, using an algorithm from the HTTP Signature Algorithms registry. <https://www.rfc-editor.org/rfc/rfc9421>
 
@@ -12187,47 +12214,50 @@ signs with is a secret and is never in a specification.
 Status: accepted, 2026-10-13.
 
 Context: An identity service issues access, refresh, step-up, delegated and
-machine tokens, each with its own claims and lifetime, and the
-claims were only in prose, so a requirement such as the actor
-claim never equals the subject could not be checked against the
-binding. The caller's properties need a declared source.
+machine tokens, each with its own claims and lifetime. The claims were
+only in prose. So a requirement such as "the actor claim never equals
+the subject" could not be checked against the binding. The caller's
+properties need a declared source.
 
-Decision: tokens is an object of the design stage keyed by camelCase name.
-Each has a format, jwt or opaque; a lifetime; for a JWT a
-signature naming an algorithm of RFC 7518, with none refused;
-claims as JSON Schema properties, camelCase like every property
-and on the wire as info.wireNames says, the registered claims of
-RFC 7519 written as the RFC names them and carrying its types
-without being retyped; and checks, bool expressions over the
-claims, each a derived red case wherever the token is accepted. A
-claim fills the caller property of the same name, null when the
-token carried has no such claim; a claim and a caller property of
-one name and different types are refused. Exactly one token is the
-default, which every operation accepts unless it names another
-with token; an operation naming an undeclared token, two defaults
-and a check over an undeclared claim are refused. Every operation
-accepting a token derives denied with expired <token>. generate
-openapi writes the bearer scheme the default token gives. A
-specification with a session and no tokens writes none of this,
-and the session fills the caller's properties at sign-in.
+Decision: tokens is an object of the design stage keyed by camelCase name. Each
+token has these:
 
-Consequences: A claim's rule is checked where the token is accepted, and the
-caller's properties have a declared origin per token without a
-mapping between the two. Refresh, step-up and machine tokens are
-formats like any other, told apart by lifetime, claims and the
-operations that accept them; a token exchange is an operation
-whose response is the token. The signing key is a secret and is
-never in a specification.
+- a format, jwt or opaque;
+- a lifetime;
+- for a JWT, a signature that names an algorithm of RFC 7518, with
+  none refused;
+- claims as JSON Schema properties;
+- checks, bool expressions over the claims.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-097.yaml#/decisions/ADR-097/context]
+The claims are camelCase like every property, and go on the wire as
+info.wireNames says. The registered claims of RFC 7519 are written as
+the RFC names them. They carry its types and are not retyped. Each
+check is a derived red case wherever the token is accepted.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 75 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-097.yaml#/decisions/ADR-097/decision]
+A claim fills the caller property of the same name. The property is
+null when the token carried has no such claim. The validator refuses a
+claim and a caller property of one name and different types.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-097.yaml#/decisions/ADR-097/consequences]
+Exactly one token is the default. Every operation accepts it, unless
+the operation names another with token. The validator refuses an
+operation that names an undeclared token, two defaults, and a check
+over an undeclared claim. Every operation that accepts a token derives
+denied with expired <token>.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-097.yaml#/decisions/ADR-097/why]
+generate openapi writes the bearer scheme that the default token
+gives. A specification with a session and no tokens writes none of
+this. The session fills the caller's properties at sign-in.
 
-**Insight:** RFC 7519 defines the claims and their meanings, and its registered names are single lower-case words, so the one wire-name rule of info.wireNames (ADR-062), covers a token as it covers every body: a name per claim would be the second way to say a wire name that 0.2 refused. RFC 7518 names the algorithms and RFC 8725 says a verifier must refuse none and pin what it accepts, so none is refused at validation rather than left to each verifier. The algorithm is design and not stack because the verifier is often another service, the interface boundary's test. A claim fills the property of its name rather than through a mapping, because a mapping would be a second place to name the same fact and most claims are the property. One default token rather than a token on every operation, because a service accepts one token nearly everywhere and the exceptions are what is worth writing. The expired case follows the session's, so that a specification with tokens and one with a session derive the same shape of red case.
+Consequences: A claim's rule is checked where the token is accepted. The caller's
+properties have a declared origin per token, without a mapping between
+the two.
+
+Refresh, step-up and machine tokens are formats like any other. Their
+lifetime, their claims and the operations that accept them tell them
+apart. A token exchange is an operation whose response is the token.
+The signing key is a secret, and it is never in a specification.
+
+**Insight:** RFC 7519 defines the claims and their meanings. Its registered names are single lower-case words. So the one wire-name rule of info.wireNames (ADR-062) covers a token, as it covers every body. A name per claim would be the second way to say a wire name, which 0.2 refused. RFC 7518 names the algorithms. RFC 8725 says that a verifier must refuse none and pin what it accepts. So none is refused at validation, and not left to each verifier. The algorithm is design and not stack, because the verifier is often another service. That is the test of the interface boundary. A claim fills the property of its name, and not through a mapping. A mapping would be a second place to name the same fact, and most claims are the property. There is one default token, and not a token on every operation. A service accepts one token nearly everywhere, and the exceptions are what is worth writing. The expired case follows the session's. So a specification with tokens and one with a session derive the same shape of red case.
 
 **Note:** From RFC 7519, JSON Web Token (JWT), 2015: A JWT carries claims as a JSON object; the registered claim names iss, sub, aud, exp, nbf, iat and jti have defined meanings and types. <https://www.rfc-editor.org/rfc/rfc7519>
 
@@ -12238,266 +12268,291 @@ never in a specification.
 Status: accepted, 2026-10-14.
 
 Context: Every dump reader checks that the dump is committed in the code's
-repository, beside the path it was made from, so that its commit
-is a real edition and a stale dump is refused. A team that may
-only read the code of an estate of modules cannot commit there;
-the dumps it makes would live on a local branch, an edition that
-exists on one machine only. Point 1 of docs/estate.md asks for the
-dump to be committed in the team's own repository instead.
+repository, beside the path that it was made from. So its commit is a
+real edition, and a stale dump is refused.
 
-Decision: Every dump format (catalogue, route table, permission table and
-the three code-facts dumps) takes an optional key, repository: the
-folder of the code's repository from the root of the repository
-holding the dump, a slash-separated path with no . or .. part. It
-must be a gitlink there (mode 160000 in git ls-tree HEAD), and the
-commit the gitlink records is the reference. The dump's path is
-then from the code's repository's root, and its commit must be the
-last change to that path at the reference (git log -1 <reference>
--- <path>), or the dump is stale and the refusal names the dump's
-commit, that last change and the reference. The code's checkout
-must be a full clone with nothing uncommitted under the path, and
-its files under the path must be the reference's (the same tree
-object), or it is refused with the git submodule update that
-checks the reference out. A folder that is a plain folder or file
-and no gitlink, a gitlink that is not checked out and a reference
-the code's history does not hold are refused with that reason,
-before anything is read. The code source's edition is the dump's
-commit and its url the code's repository, as for a dump committed
-beside the code; no commit of the dump's own repository appears in
-the tree. A dump without repository is read as before. Every dump
-script writes the key by itself when the dump file's repository is
-not the code's, and refuses a dump file in a repository that does
-not hold the code's.
+A team that may only read the code of an estate of modules cannot
+commit there. The dumps that it makes would live on a local branch, an
+edition that exists on one machine only. Point 1 of docs/estate.md
+asks for the dump to be committed in the team's own repository
+instead.
+
+Decision: Every dump format takes an optional key, repository. The formats are
+the catalogue, the route table, the permission table and the three
+code-facts dumps. The key is the folder of the code's repository from
+the root of the repository that holds the dump. It is a
+slash-separated path with no . or .. part.
+
+It must be a gitlink there (mode 160000 in git ls-tree HEAD). The
+commit that the gitlink records is the reference. The dump's path is
+then from the code's repository's root. Its commit must be the last
+change to that path at the reference (git log -1 <reference> --
+<path>). Otherwise the dump is stale. The refusal names the dump's
+commit, that last change and the reference.
+
+The code's checkout must be a full clone, with nothing uncommitted
+under the path. Its files under the path must be the reference's (the
+same tree object). Otherwise it is refused, with the git submodule
+update that checks the reference out.
+
+These are refused with their reason, before anything is read:
+
+- a folder that is a plain folder or file, and no gitlink;
+- a gitlink that is not checked out;
+- a reference that the code's history does not hold.
+
+The code source's edition is the dump's commit, and its url is the
+code's repository, as for a dump committed beside the code. No commit
+of the dump's own repository appears in the tree. A dump without
+repository is read as before.
+
+Every dump script writes the key by itself when the dump file's
+repository is not the code's. It refuses a dump file in a repository
+that does not hold the code's repository.
 
 Consequences: An extracting team commits its dumps in its own repository, which
-holds each module as a submodule, and a change on the code side
-reaches the specification by moving the gitlink and running the
-script again, without a change request to the code's owners. Two
-machines at the same commit of the outer repository read the same
-files and write the same bytes, and the output equals the output
-of the same dump committed beside the code. A code checkout moved
-ahead without touching the path reads as before; one that changed
-the path is refused rather than read at the wrong commit.
+holds each module as a submodule. A change on the code side reaches
+the specification when the team moves the gitlink and runs the script
+again. It needs no change request to the code's owners.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-098.yaml#/decisions/ADR-098/context]
+Two machines at the same commit of the outer repository read the same
+files and write the same bytes. The output equals the output of the
+same dump committed beside the code. A code checkout moved ahead
+without a change to the path reads as before. One that changed the
+path is refused, and not read at the wrong commit.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; sentence 10 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-098.yaml#/decisions/ADR-098/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-098.yaml#/decisions/ADR-098/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-098.yaml#/decisions/ADR-098/why]
-
-**Insight:** A gitlink is git's own record of which commit of another repository a repository uses, committed with the rest of it, so it pins the code's commit as firmly as committing the dump beside the code does. A plain checkout in the folder would pin nothing: what was read would depend on where that checkout stood on the machine. The reference is the gitlink and not the checkout's HEAD for the same reason, and the readers keep reading the checkout's files only because the check makes them the reference's: refusing a checkout that differs under the path is cheaper and clearer than a second way of reading files out of git objects in every reader. The key is optional and changes nothing for a dump without it, so no 0.2 dump or specification breaks, and a problem with it is a refusal naming the dump and its reason, as every other dump check is.
+**Insight:** A gitlink is git's own record of which commit of another repository a repository uses. It is committed with the rest of it. So it pins the code's commit as firmly as a dump committed beside the code does. A plain checkout in the folder would pin nothing. What was read would depend on where that checkout stood on the machine. The reference is the gitlink, and not the checkout's HEAD, for the same reason. The readers keep reading the checkout's files, but only because the check makes them the reference's. The readers refuse a checkout that differs under the path. That is cheaper and clearer than a second way to read files out of git objects in every reader. The key is optional and changes nothing for a dump without it. So no 0.2 dump or specification breaks. A problem with it is a refusal that names the dump and its reason, as every other dump check is.
 
 ### ADR-099: A specification names how its roles go on the wire with one rule, info.roleNames upper_snake, which the validator, the two readers of grants and the generators apply through one function
 
 Status: accepted, 2026-10-14.
 
 Context: Point 4 of docs/estate.md, build item 2. A role's name is kebab-case
-in a specification, and the token's roles claim and the permission
-table of the systems the estate holds write it in upper snake case
+in a specification. The token's roles claim, and the permission table
+of the systems that the estate holds, write it in upper snake case
 (DESK_SUPERVISOR). extract permissions and extract go left out every
-grant whose role is not kebab-case, so a module whose roles are all
+grant whose role is not kebab-case. So a module whose roles are all
 upper snake came out with no role at all. A property had the same
-split, settled by info.wireNames (ADR-062).
+split, which info.wireNames settled (ADR-062).
 
-Decision: info.roleNames takes one value, upper_snake; left out, every role
-goes on the wire as written. Under it every role goes on the wire as
-its kebab-case name with each hyphen an underscore and each letter in
-upper case: desk-supervisor is DESK_SUPERVISOR, level-2-clerk is
-LEVEL_2_CLERK. The mapping is one function in each build
-(internal/wirename's Role, and roleWireName in WireNames.swift).
-The validator refuses two roles that go on the wire under one name,
-as wire_name, the rule that already holds for properties, reported
-at the second in the order the roles are written.
+Decision: info.roleNames takes one value, upper_snake. When it is left out,
+every role goes on the wire as written. Under it, every role goes on
+the wire as its kebab-case name, with each hyphen an underscore and
+each letter in upper case. desk-supervisor is DESK_SUPERVISOR, and
+level-2-clerk is LEVEL_2_CLERK. The mapping is one function in each
+build (internal/wirename's Role, and roleWireName in WireNames.swift).
+The validator refuses two roles that go on the wire under one name, as
+wire_name. That rule already holds for properties. The error is at the
+second role, in the order that the roles are written.
+
 extract permissions and extract go read a source's roles in upper
-snake case when the source names no role in kebab-case and at least
-one in upper snake case (capitals, digits and underscores, a capital
-first). The tree then says info.roleNames upper_snake, each such
-role is written by its kebab-case name, and every citation keeps the
-source's own name. A name the mapping would not give back (two
-underscores in a row, an underscore last) prints a line and is a
-could question, left out as before, and so is a name in another
-form. A source that names roles both ways is read as before: its
-kebab-case roles are read, and each upper snake one prints a line
-that says the source names its roles both ways. merge writes the
-rule when a tree names it.
+snake case under two conditions. The source names no role in
+kebab-case, and it names at least one in upper snake case (capitals,
+digits and underscores, with a capital first). The tree then says
+info.roleNames upper_snake. The tree writes each such role by its
+kebab-case name, and every citation keeps the source's own name.
+
+A name that the mapping would not give back (two underscores in a row,
+an underscore last) prints a line and is a could question. It is left
+out as before, and so is a name in another form. A source that names
+roles both ways is read as before. Its kebab-case roles are read. Each
+upper snake one prints a line that says that the source names its
+roles both ways. merge writes the rule when a tree names it.
+
 generate go-dxlib writes each role's name id in the wire form, since
-dxlib_module's role table holds the name the token carries, and says
-so in the comment above the roles. The techspec's Permissions
-section says how a role goes on the wire and lists each role with its
-wire name. The OpenAPI document and the UI's session carry no role:
-an operation names the permission it needs, and the session the
-permissions its holder has, so neither writes a role's wire form.
+dxlib_module's role table holds the name that the token carries. It
+says so in the comment above the roles. The techspec's Permissions
+section says how a role goes on the wire, and lists each role with its
+wire name.
+
+The OpenAPI document and the UI's session carry no role. An operation
+names the permission that it needs, and the session names the
+permissions that its holder has. So neither writes a role's wire form.
 
 Consequences: A module whose permission table and seeds write DESK_SUPERVISOR is
 extracted with its roles, info.roleNames upper_snake, and no line for
-them. A table with kebab-case roles, the lending desk's among them,
-extracts byte for byte as before. A specification that names its
-roles in upper snake case keeps its roles' names in kebab-case, and
-its generated dxlib seed and techspec show the wire form.
+them. A table with kebab-case roles extracts byte for byte as before.
+The lending desk's table is one of them. A specification that names
+its roles in upper snake case keeps its roles' names in kebab-case.
+Its generated dxlib seed and techspec show the wire form.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 is in the passive voice ("is written by"); put who acts first; sentence 7 has 36 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; sentence 10 has 30 words, more than 25 for a description; sentence 12 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 53 words, more than 25 for a description; sentence 6 has 54 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; sentence 9 is in the passive voice ("is written by"); put who acts first; sentence 10 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-099.yaml#/decisions/ADR-099/consequences]
-
-**Insight:** One rule rather than a name per role, for the reason of ADR-062: a system names its roles one way throughout, and a wire name on every role would be a second way to say the same thing on each. One value only, since no source has shown another convention, and kebab-case named explicitly would be a second way to say what leaving the key out says. The mapping is one to one on kebab-case names, so two valid roles never meet; the rule matters for a name the schema refuses, such as desk_staff beside desk-staff, which the validator still reads, and would give the token one role where the specification holds two. A roles claim holds each role as a string (RFC 9068, section 2.2.3.1, after SCIM's roles attribute), and a check compares the strings, so two roles meeting on the wire are one role to every check, and the validator refuses it rather than let a generator pick one. The error is reported at the second role, as a property's is, so it is not hidden as an echo of the schema error at a name the schema refused when that name comes first; when the refused name comes second, its schema error is the one shown, and renaming it settles both. A reader reads the upper snake form only when no role of the source is kebab-case, because a source that writes both has no one rule that gives back every name; reading it as kebab-case keeps today's result for the roles it already read, and a line says why the others are left out. The round trip is the reason ADR-062 gives for properties: a reader that renamed a role whose name does not come back the same would generate a seed or a token check that differs from the source it read. Only a reader of grants (the permission table, a seed) sees roles as the wire writes them; a workflow file or a document names roles its own way, so merge takes the rule from the tree that states it. The token claims of meta-model 0.3 carry roles in this form too, since a claim is a property under the one rule (ADR-097); no claim is written by this build. Compiler test: a role the rule cannot map is still a line and a question, never dropped, and a collision is an error at the role. Acceptance test: one key in info answers it for a whole system.
+**Insight:** One rule, and not a name per role, for the reason of ADR-062. A system names its roles one way throughout. A wire name on every role would be a second way to say the same thing on each. One value only, since no source has shown another convention. A value kebab-case would be a second way to say what leaving the key out says. The mapping is one to one on kebab-case names, so two valid roles never meet. The rule matters for a name that the schema refuses, such as desk_staff beside desk-staff. The validator still reads that name, and it would give the token one role where the specification holds two. A roles claim holds each role as a string (RFC 9068, section 2.2.3.1, after SCIM's roles attribute). A check compares the strings. So two roles that meet on the wire are one role to every check. The validator refuses that, and does not let a generator pick one. The error is reported at the second role, as a property's is. So it does not hide as an echo of the schema error at a name that the schema refused, when that name comes first. When the refused name comes second, its schema error is the one shown, and a rename settles both. A reader reads the upper snake form only when no role of the source is kebab-case. A source that writes both has no one rule that gives back every name. A kebab-case reading keeps today's result for the roles that it already read. A line says why the others are left out. The round trip is the reason that ADR-062 gives for properties. Take a role whose name does not come back the same. A reader that renamed it would generate a seed or a token check that differs from the source that it read. Only a reader of grants (the permission table, a seed) sees roles as the wire writes them. A workflow file or a document names roles its own way. So merge takes the rule from the tree that states it. The token claims of meta-model 0.3 carry roles in this form too, since a claim is a property under the one rule (ADR-097). This build writes no claim. Compiler test: a role that the rule cannot map is still a line and a question, never dropped. A collision is an error at the role. Acceptance test: one key in info answers it for a whole system.
 
 ### ADR-100: A permission may imply others, every check of what a role grants counts the implications, and extract permissions reads a policy of path patterns into permissions named by a fixed rule
 
 Status: accepted, 2026-10-14.
 
 Context: Point 5 of docs/estate.md, build item 3, and the owner's decision 1
-there. Some systems check a policy of rows, each a role, a path
-pattern and a method or `*`, matched by the library's path matcher,
-and name no permission anywhere. A printer that made names by a rule
-of its own had to grant a role with a `*` row two names, since
-nothing said that one permission covers another. A permission
-computed from a pattern was declined in the plan: rows overlap by
-design, so one operation would have several permissions, and a
-pattern would reach a route added later without anyone writing it,
-which is the fail-open that fail-closed access refuses.
+there. Some systems check a policy of rows, and name no permission
+anywhere. Each row is a role, a path pattern, and a method or `*`. The
+library's path matcher matches them.
 
-Decision: A permission may list `implies`: the permissions a holder of it
-holds too, transitively. The validator refuses, as `implies` at the
-entry, a name that is not declared, `public` implied (everyone holds
-it already) or implying (it would give the implied permission to
-everyone), and a permission that implies itself through the
-implications, reported at every permission on the cycle with the
-way round, the shortest one, following each list in its order. Every
-check of what a role grants counts what its permissions imply: the
-grants check, separation of duties, workflow approvals, a picker's
-list, a flow's pages, the role chosen for a derived "denied without"
-case, and merge's line for a permission no operation checks. The
-techspec's matrix and the site's write "through" and the permission
-a role holds an implied one by, and the techspec lists what each
-permission implies when one does; generate go-dxlib writes a role's
-privileges with the ones they imply after them, since the check
-reads each privilege by its name.
-The permission table gains `rules`, beside `grants` and `gates`, and
-a table without it reads as before. A rule is a role, a pattern, the
+A printer that made names by a rule of its own had to grant a role
+with a `*` row two names. Nothing said that one permission covers
+another. The plan declined a permission computed from a pattern. Rows
+overlap by design, so one operation would have several permissions. A
+pattern would also reach a route added later without anyone writing
+it. That is the fail-open that fail-closed access refuses.
+
+Decision: A permission may list `implies`: the permissions that a holder of it
+holds too, transitively. The validator refuses these, as `implies` at
+the entry:
+
+- a name that is not declared;
+- `public` implied, because everyone holds it already;
+- `public` implying, because it would give the implied permission to
+  everyone;
+- a permission that implies itself through the implications.
+
+A cycle is reported at every permission on the cycle, with the way
+round. That is the shortest one, following each list in its order.
+
+Every check of what a role grants counts what its permissions imply:
+
+- the grants check and separation of duties;
+- workflow approvals;
+- a picker's list and a flow's pages;
+- the role chosen for a derived "denied without" case;
+- merge's line for a permission that no operation checks.
+
+The techspec's matrix and the site's write "through", and the
+permission by which a role holds an implied one. The techspec lists
+what each permission implies when one does. generate go-dxlib writes a
+role's privileges with the ones that they imply after them, since the
+check reads each privilege by its name.
+
+The permission table gains `rules`, beside `grants` and `gates`. A
+table without it reads as before. A rule is a role, a pattern, the
 methods (a list of methods in capitals, or `*`) and the matcher:
-`colon`, where a segment `:name` is one segment, or `brace`, where a
-segment `{name}` is; in both `*` as the whole last segment is the
-rest of the path after the slash before it, slashes included. The
-rules give one permission per distinct pattern and method pair, the
-parameters' names aside, named by the fixed rule: the literal
-segments' words in lower case joined by dots, then `all` for `*` or
-the method in lower case; `/v1/*` with `*` is `v1.all`, and
-`/v1/items/{id}` with `DELETE` is `v1.items.delete`. Pairs that
-would share a name are each named with their parameters' words too
-(and `any` for the rest of the path); a pair whose name still meets
-another's, or has a word that does not start with a letter, prints a
-line and is a could question, left out, and so is a rule with `*`
-anywhere but as the last segment. A permission implies each one its
-pattern covers by the matcher's rule, with its methods including the
-other's, and the implications written are the fewest that give
-them all. Each role is granted the permissions of its rows. Every
-such permission is inferred, with a could question offering to
-rename them all.
-With `--routes`, extract permissions reads the route table too and
-writes its routes as extract router does, under the same code
-source, read at the later of the two tables' commits. A route that
-checks no permission takes the matching permission that every other
-matching one implies; a route two match with neither implying the
-other is a must question at its permission naming the narrowest
-matches, and so is a route no rule reaches, asking whether it is
-closed on purpose. A permission no route reaches prints a line and
-is a could question.
+
+- `colon`, where a segment `:name` is one segment;
+- `brace`, where a segment `{name}` is one segment.
+
+In both, `*` as the whole last segment is the rest of the path after
+the slash before it, slashes included.
+
+The rules give one permission per distinct pair of pattern and method,
+apart from the parameters' names. The fixed rule names it: the literal
+segments' words in lower case joined by dots, then `all` for `*`, or
+the method in lower case. `/v1/*` with `*` is `v1.all`, and
+`/v1/items/{id}` with `DELETE` is `v1.items.delete`.
+
+Pairs that would share a name are each named with their parameters'
+words too, and `any` for the rest of the path. Two kinds of pair still
+print a line and are a could question, left out. One is a pair whose
+name still meets another's. The other has a word that does not start
+with a letter. So is a rule with `*` anywhere but as the last segment.
+
+A permission implies each one that its pattern covers by the matcher's
+rule, when its methods include the other's. The implications written
+are the fewest that give them all. Each role is granted the
+permissions of its rows. Every such permission is inferred, with a
+could question that offers to rename them all.
+
+With `--routes`, extract permissions reads the route table too. It
+writes its routes as extract router does, under the same code source,
+read at the later of the two tables' commits. A route that checks no
+permission takes the matching permission that every other matching one
+implies.
+
+Two cases are a must question at the route's permission. One is a
+route that two rules match, with neither implying the other; the
+question names the narrowest matches. The other is a route that no
+rule reaches; the question asks whether it is closed on purpose. A
+permission that no route reaches prints a line and is a could
+question.
 
 Consequences: A system that checks pattern rows is extracted with its roles,
-permissions and implications and each route's one permission, and
-the questions a reviewer answers are only the ambiguous, closed and
-dead ones and the names. A specification with no implies validates,
-documents and generates byte for byte as before, the lending desk's
-among them. A tree from extract permissions --routes stands in for
-extract router on such a system, so the two are not both run on one
-route table.
+permissions and implications, and each route's one permission. A
+reviewer answers only the questions on the ambiguous, closed and dead
+routes, and on the names.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-100.yaml#/decisions/ADR-100/context]
+A specification with no implies validates, documents and generates
+byte for byte as before. The lending desk's is one of them. A tree
+from extract permissions --routes stands in for extract router on such
+a system. So the two are not both run on one route table.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 59 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 6 has 56 words, more than 25 for a description; sentence 7 has 51 words, more than 25 for a description; sentence 8 has 63 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; sentence 12 has 31 words, more than 25 for a description; sentence 13 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-100.yaml#/decisions/ADR-100/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 59 words, more than 25 for a description; sentence 8 has 28 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 10 has 42 words, more than 25 for a description; sentence 11 has 43 words, more than 25 for a description; sentence 12 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-100.yaml#/decisions/ADR-100/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-100.yaml#/decisions/ADR-100/consequences]
-
-**Insight:** implies is design, not implementation, because the client depends on it: a holder of v1.all calls a read without being told of v1.get, which is the interface boundary's test. Implications rather than one permission per route (decision 1): the matrix stays one a person reads, with few permissions whose names mean something, and a route added under a pattern changes no permission. RBAC's role hierarchy (ANSI INCITS 359) orders roles, not permissions; ordering permissions is the one thing the policy's overlapping rows say, so it is put where they say it. Every check counts implied permissions because a check that counted only the listed ones would pass a role that reaches two separated permissions through one, which is the fail-open the checks exist to refuse. Cycles are refused because a cycle makes two names one permission, which is one thing said two ways. public is refused on either side for the same reason as in separation of duties: everyone holds it, so implying it says nothing, and public implying another would open that one to everyone without anyone writing public on it. The naming rule is fixed so that two runs and two people give the same name, and it keeps the plan's rule unchanged where no names meet; the list and read-one pair every API has (`/v1/items` and `/v1/items/{id}` with GET) would meet under it, so the parameters' words are what tells them apart, which the plan did not settle. The matchers read `*` only as the last segment because both libraries the plan names do, and a rule written another way is a line, not a guess. A pattern covers another by inclusion of the paths each matches, the one relation that is the same whichever matcher wrote either; a rule that reaches only part of a route's paths does not reach it, since the route's caller would be refused for some values. The route's permission is the one every other match implies, so that the most specific rule wins only where the others agree it is narrower; anything else is an ambiguity, and an ambiguity is a question at the operation, never a pick. --routes writes the routes in the permissions tree, rather than a second tree joined by merge, because a question at the operation needs the operation, and the two tables are one surface for such a system: it names no permission in its routes. Compiler test: an ambiguous route, a closed route, a dead rule, a name that cannot be made and a pattern the matchers do not read are each a question, never dropped and never guessed. Acceptance test: a reviewer reads the matrix with the implications marked and sees in one table what each role reaches.
+**Insight:** implies is design, not implementation, because the client depends on it. A holder of v1.all calls a read without a word of v1.get. That is the test of the interface boundary. Implications, and not one permission per route (decision 1). The matrix stays one that a person reads, with few permissions whose names mean something. A route added under a pattern changes no permission. RBAC's role hierarchy (ANSI INCITS 359) orders roles, not permissions. The order of permissions is the one thing that the policy's overlapping rows say, so it is put where they say it. Every check counts implied permissions. A check that counted only the listed ones would pass a role that reaches two separated permissions through one. That is the fail-open that the checks exist to refuse. Cycles are refused, because a cycle makes two names one permission, which is one thing said two ways. public is refused on either side for the same reason as in separation of duties. Everyone holds it, so an implication of it says nothing. public that implied another would open that one to everyone, without anyone writing public on it. The naming rule is fixed, so that two runs and two people give the same name. It keeps the plan's rule unchanged where no names meet. Every API has a list and read-one pair (`/v1/items` and `/v1/items/{id}` with GET), and those would meet under it. So the parameters' words tell them apart, which the plan did not settle. The matchers read `*` only as the last segment, because both libraries that the plan names do. A rule written another way is a line, not a guess. A pattern covers another by inclusion of the paths that each matches. That is the one relation that is the same whichever matcher wrote either. A rule that reaches only part of a route's paths does not reach it, since the route's caller would be refused for some values. The route's permission is the one that every other match implies. So the most specific rule wins only where the others agree that it is narrower. Anything else is an ambiguity, and an ambiguity is a question at the operation, never a pick. --routes writes the routes in the permissions tree, and not in a second tree that merge joins. A question at the operation needs the operation. For such a system, the two tables are one surface, because it names no permission in its routes. Compiler test: an ambiguous route, a closed route and a dead rule are each a question. So are a name that cannot be made and a pattern that the matchers do not read. None is dropped, and none is guessed. Acceptance test: a reviewer reads the matrix with the implications marked, and sees in one table what each role reaches.
 
 ### ADR-105: The words a document is read by are a vocabulary, a data file per language, English shipped; a source names its language, and the small points of the documents reader go with it
 
 Status: accepted, 2026-10-14.
 
 Context: Point 3 of docs/estate.md, build item 4, and the documents half of
-point 10. extract documents found a commitment by English modal
-words and read a table of fields only under English headers; the
-yes words of a Required column, the sensitivity words, the types and
-merge's days were English too, all of it in the code. A document in
-another language gave its outline and nothing else, each table a
-could line. Two small points went with it: a leading row-number
-column made a table unreadable, and a document given to the
-customer needed givenOutside written on its source by hand.
+point 10. extract documents found a commitment by English modal words.
+It read a table of fields only under English headers. The yes words of
+a Required column, the sensitivity words, the types and merge's days
+were English too, all of it in the code. A document in another
+language gave its outline and nothing else, and each table gave a
+could line.
+
+Two small points went with it. A leading row-number column made a
+table unreadable. A document given to the customer needed givenOutside
+written on its source by hand.
 
 Decision: A vocabulary is a YAML file, `<tag>.specarch-vocabulary.yaml`
-(docs/vocabularies.md), holding for one language: the commitment
-words by priority (must, should), the frequency, time-limit,
-pronoun, linking-verb and leading words, the number words with
-their values, the units with the ISO 8601 duration each stands for,
-the separators of a time of day, the table headers (field, type,
-required, sensitivity, description and the row-number header), the
-yes words, the sensitivity words of each sensitivity and the type
-words of each type the reader writes. SpecArch ships the English
-file, embedded in the binary, and reads it when nothing is named;
-a project's file lives in its specification repository. Every key
-is written, a list may be empty. The file is checked when read: a
-key missing or unknown, a number, a duration or a tag in another
-form, a word twice in a list, and a word in two lists of one group
-(commitments, headers, sensitivities, types) are refused with the
-file and the line, exit 1. Words in different groups may meet:
-required is both a header and a yes word in English, and means one
-thing in each place.
-extract documents takes `--language <tag>` (a vocabulary SpecArch
-ships) or `--vocabulary <file>`, or both naming one language, and
-then prints a line naming the vocabulary and writes `language` on
-the source; a tag with no shipped vocabulary and no file is refused
-with the keys to write, exit 2. With neither, English is read and
-no `language` is written, so the English tree is the one written
-before, byte for byte. `language` on a source is a BCP 47 tag: the
-language subtag and the subtags after it, by the schema's pattern.
-A leading column headed with the row-number word is skipped in
-every table, and `--given-outside` writes `givenOutside: true` on
-the source.
+(docs/vocabularies.md). It holds these words for one language:
+
+- the commitment words by priority (must, should);
+- the frequency, time-limit, pronoun, linking-verb and leading
+  words;
+- the number words with their values;
+- the units, with the ISO 8601 duration that each stands for;
+- the separators of a time of day;
+- the table headers: field, type, required, sensitivity, description
+  and the row-number header;
+- the yes words;
+- the sensitivity words of each sensitivity;
+- the type words of each type that the reader writes.
+
+SpecArch ships the English file, embedded in the binary, and reads it
+when nothing is named. A project's file lives in its specification
+repository. Every key is written, and a list may be empty.
+
+The reader checks the file when it reads it. It refuses these with the
+file and the line, and exits 1:
+
+- a key missing or unknown;
+- a number, a duration or a tag in another form;
+- a word twice in a list;
+- a word in two lists of one group (commitments, headers,
+  sensitivities, types).
+
+Words in different groups may meet. In English, required is both a
+header and a yes word, and it means one thing in each place.
+
+extract documents takes `--language <tag>` (a vocabulary that SpecArch
+ships), or `--vocabulary <file>`, or both if they name one language.
+It then prints a line that names the vocabulary, and writes `language`
+on the source. A tag with no shipped vocabulary and no file is refused
+with the keys to write, and exit 2.
+
+With neither, English is read, and no `language` is written. So the
+English tree is the one written before, byte for byte. `language` on a
+source is a BCP 47 tag: the language subtag and the subtags after it,
+by the schema's pattern. In every table, a leading column headed with
+the row-number word is skipped. `--given-outside` writes
+`givenOutside: true` on the source.
+
 merge reads a requirement's number of days by the vocabulary of the
-language of the source it cites first: English when the source
-names none, the shipped one, or one given with `--vocabulary`
-(repeated, one per language). A unit counts when its duration is
-whole days, so weeks count and hours do not. A language with no
-vocabulary is said once per source, and its requirements are not
-compared.
+language of the source that it cites first. That is English when the
+source names none, the shipped one, or one given with `--vocabulary`
+(repeated, one per language). A unit counts when its duration is whole
+days. So weeks count and hours do not. A language with no vocabulary
+is said once per source, and its requirements are not compared.
 
-Consequences: A document in another language is read as fully as one in English
-once its vocabulary exists, and the second-language conformance
-case gives the same counts, priorities, fields, sensitivities and
-questions as the English handbook. Which languages SpecArch ships
-beyond English is decided when a project first supplies one. merge
-joins a requirement in another language with a check only where the
-check's name holds the subject's words, so in practice where the
-code is named in that language. The questions and lines SpecArch
-writes stay in English.
+Consequences: A document in another language is read as fully as one in English,
+once its vocabulary exists. The second-language conformance case gives
+the same counts, priorities, fields, sensitivities and questions as
+the English handbook. Which languages SpecArch ships beyond English is
+decided when a project first supplies one.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-105.yaml#/decisions/ADR-105/context]
+merge joins a requirement in another language with a check only where
+the check's name holds the subject's words. In practice, that is where
+the code is named in that language. The questions and lines that
+SpecArch writes stay in English.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 81 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-105.yaml#/decisions/ADR-105/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 7 has 40 words, more than 25 for a description; sentence 7 is in the passive voice ("is checked by"); put who acts first; sentence 8 has 29 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 10 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-105.yaml#/decisions/ADR-105/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-105.yaml#/decisions/ADR-105/consequences]
-
-**Insight:** The words are data because they are what a project changes: a wrong or missing word is one line in a file, changed without a release, which is the acceptance test. They are a file per language, and the language is on the source, because the language is a fact about the document, so it is design, and a reader of the tree has to know which words were applied to read what was found and what was not. BCP 47 is the tag every platform and the HTTP Content-Language header use; the tag here is a lookup key, so the pattern catches a typo such as english and does not check the registry, which would tie the schema to a list that grows. A word in two lists of one group is refused because it would mean both, and the reader would pick one by the order it happened to check them, which is ambiguity, an error; groups are where a word has to mean one thing, and a whole-file rule would refuse English itself. Types are in the vocabulary though the plan's list did not name them, since a table in another language writes its types in that language, and without them every field would be a could line. Units are in it because merge reads them: a key nothing reads would be a placeholder. A vocabulary is checked by the reader in Go and has no JSON Schema, so that one definition says what a vocabulary is; the validator does not read vocabularies, so the Swift build is untouched beyond the schema's new key. The matchers write a word's edges out rather than use RE2's `\b`, which knows only ASCII letters and so never matches before or after a word such as prüfen. The English run was kept byte-identical by making the English file say exactly what the code said, so a change to English is a change to the file, seen in its diff. Compiler test: a table whose headers no vocabulary matches still prints its could line and keeps the outline; the vocabulary widens what is read and refuses nothing of the document. Only the vocabulary, a tool input, is refused, at its file and line.
+**Insight:** The words are data, because they are what a project changes. A wrong or missing word is one line in a file, changed without a release, which is the acceptance test. They are a file per language, and the language is on the source. The language is a fact about the document, so it is design. A reader of the tree has to know which words were applied, to read what was found and what was not. BCP 47 is the tag that every platform and the HTTP Content-Language header use. The tag here is a lookup key. So the pattern catches a typo such as english, and does not check the registry. A check of the registry would tie the schema to a list that grows. A word in two lists of one group is refused, because it would mean both. The reader would pick one by the order in which it happened to check them. That is ambiguity, an error. Groups are where a word has to mean one thing. A whole-file rule would refuse English itself. Types are in the vocabulary, though the plan's list did not name them. A table in another language writes its types in that language. Without them, every field would be a could line. Units are in it because merge reads them. A key that nothing reads would be a placeholder. The reader in Go checks a vocabulary, and a vocabulary has no JSON Schema. So one definition says what a vocabulary is. The validator does not read vocabularies. So the Swift build is untouched beyond the schema's new key. The matchers write a word's edges out, and do not use RE2's `\b`. `\b` knows only ASCII letters, so it never matches before or after a word such as prüfen. The English run stayed byte-identical, because the English file says exactly what the code said. So a change to English is a change to the file, seen in its diff. Compiler test: a table whose headers no vocabulary matches still prints its could line and keeps the outline. The vocabulary widens what is read, and refuses nothing of the document. Only the vocabulary, a tool input, is refused, at its file and line.
 
 ### ADR-106: A client is keyed by its software_id with a kind, its client_id is a deployment value, and its version is checked once at the edge against a declared claim, after RFC 7591
 

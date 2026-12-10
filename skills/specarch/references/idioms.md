@@ -7,13 +7,15 @@ specarch idioms <paths>...
 List the idioms each implementation file uses, and how.
 
 Validates its input first and prints nothing but the errors from a
-specification that has them. Then prints, for every implementation
-file of every specification, its path and one line per idiom: every
-shipped idiom and every one of the project's own that applies to the
-file, by its stacks and by the keywords the specification uses, with
-its version and how it applies: shipped, overridden (by which file,
-copied from which version, replacing which parts), the project's own,
-or excluded; an override's or an exclusion's reason follows.
+specification that has them. Then it prints, for every implementation
+file of every specification, its path and one line per idiom. It lists
+every shipped idiom and every one of the project's own that applies to
+the file. An idiom applies by the file's stacks and by the keywords
+the specification uses. A line gives the idiom's version and how it
+applies. It is shipped, overridden, the project's own, or excluded.
+For an override, the line says by which file, copied from which
+version, and replacing which parts. An override's or an exclusion's
+reason follows.
 
 ## Arguments
 

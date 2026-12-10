@@ -2,67 +2,72 @@
 commands:
   model:
     summary: Print the specifications as one JSON document, for a program
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 160 words, more than 25 for a description; sentence 5 has 230 words, more than 25 for a description; sentence 5 is in the passive voice ("are made by"); put who acts first; sentence 7 has 41 words, more than 25 for a description; sentence 8 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/model.yaml#/commands/model/description]
     description: |
-      Reads the specifications, implementation files and estates found
-      under the paths given, as validate finds them, and prints one JSON
-      document in RFC 8785's canonical form: object members sorted by
-      their names as UTF-16 code units, no whitespace, every number as
-      ECMAScript prints a double, then a newline. It is how an editor or
-      another program reads a specification as specarch reads it, without
-      a loader of its own, and both builds print the same bytes.
+      Reads the specifications, implementation files and estates found under
+      the paths given, as validate finds them. It prints one JSON document
+      in RFC 8785's canonical form, then a newline. In that form, the names
+      of object members, as UTF-16 code units, set their order. There is no
+      whitespace, and every number is as ECMAScript prints a double. It is
+      how an editor or another program reads a specification as specarch
+      reads it, without a loader of its own. Both builds print the same
+      bytes.
 
-      The document holds `specarchModel`, the version of its shape, `1.0.0`;
-      `program`, the program version; `specifications`, one per root file,
-      sorted by it; `implementations`, the implementation files outside
-      any specification; and `estates`, each estate file with its modules.
+      The document holds `specarchModel`, the version of its shape, `1.0.0`.
+      It holds `program`, the program version. It holds `specifications`,
+      one per root file, sorted by it. It holds `implementations`, the
+      implementation files outside any specification. It holds `estates`,
+      each estate file with its modules.
 
-      A specification has its `root` file, its `name` and `version` from
-      `info` and its `metaModel` from `specarch`, each null when the file
-      gives none; the merged `document` as plain values, what the schema
-      validates; `positions`, which maps the JSON pointer of every node,
-      `/` for the whole document as the problems file writes it, to the
-      `file`, `line` and `column` where it starts: its key in a mapping, or
-      the item in a list; `references`, every reference that resolves to an
-      element of the specification, in document order, each with `from`,
-      the pointer of the entry that refers, `to`, the pointer of the element,
-      and `through`, the keyword that made it; `problems`, the problems
-      found while reading it, such as a folder that is not a stage, a
-      section in the wrong stage or a file that does not parse, in the
-      problems file's form (`file`, `line`, `column`, `severity`, `path`,
-      `rule`, `message`, `id`); and `implementations`, each implementation
-      file inside it.
+      A specification has its `root` file. It has its `name` and `version`
+      from `info` and its `metaModel` from `specarch`, each null when the
+      file gives none. It has the merged `document` as plain values, what
+      the schema validates. It has `positions`, which maps the JSON pointer
+      of every node to the `file`, `line` and `column` where it starts. The
+      pointer of the whole document is `/`, as the problems file writes it.
+      A node starts at its key in a mapping, or at the item in a list. It
+      has `references`, every reference that resolves to an element of the
+      specification, in document order. Each reference has `from`, the
+      pointer of the entry that refers. It has `to`, the pointer of the
+      element, and `through`, the keyword that made it. The specification
+      has `problems`, the problems found while reading it. Examples are a
+      folder that is not a stage, a section in the wrong stage or a file
+      that does not parse. They are in the problems file's form (`file`,
+      `line`, `column`, `severity`, `path`, `rule`, `message`, `id`). Last,
+      it has `implementations`, each implementation file inside it.
 
-      The references are made by `$ref`, when it is a pointer into the
-      specification; by `satisfies`, `verifies` and `decidedIn` wherever
-      they stand; and by the keywords that name an element by its name
-      where the meta-model puts them: a relation's `target`, a guard's or a
-      list's `entity`, a page's `entity`, a job's or a command's `reads` and
+      These keywords make the references. `$ref` makes one when it is a
+      pointer into the specification. `satisfies`, `verifies` and
+      `decidedIn` make one wherever they stand. The keywords that name an
+      element by its name make one where the meta-model puts them. A
+      relation's `target`, a guard's or a list's `entity` and a page's
+      `entity` name an entity or a view. A job's or a command's `reads` and
       `writes`, a workflow's `subject` and a test's `entity` name an entity
-      or a view; `permission` on an operation, a command, a page, a page's
-      action and a workflow's step, and a role's `permissions`, name a
-      permission; a job's `role`, an approval's `approvers`, a client's
-      `roles` and a signer's `role` name a role; `emits` on an operation, a
-      job and a workflow, and a job trigger's `consumes`, name a channel's
-      message; `calls` names a dependency; a menu's or a flow step's `page`
-      and a test's `page` name a page; a workflow's `trigger`, a workflow
-      step's `operation` and a test's `operation` name an operation by its
-      operationId; an operation's `via` names a client, and a role's
-      `through` names a permission by each key and a client by each item,
-      with `through` as the keyword of both; and `callers`, `token`,
-      `handshake`, `middlewares`, and a test's `command`, `job`,
-      `process`, `route`, `workflow`, `flow` and `requirement` name the element of
-      their section; a process's `jobs` names a job, its `configuration` a
-      setting under configuration and its `monitors` a monitor. A
-      reference that does not resolve is a problem of validate and is not
-      listed; nor is a reference into another specification.
+      or a view too. `permission` on an operation, a command, a page, a
+      page's action and a workflow's step names a permission. A role's
+      `permissions` name a permission too. A job's `role`, an approval's
+      `approvers`, a client's `roles` and a signer's `role` name a role.
+      `emits` on an operation, a job and a workflow names a channel's
+      message, and so does a job trigger's `consumes`. `calls` names a
+      dependency. A menu's or a flow step's `page` and a test's `page` name
+      a page. A workflow's `trigger`, a workflow step's `operation` and a
+      test's `operation` name an operation by its operationId. An
+      operation's `via` names a client. A role's `through` names a
+      permission by each key and a client by each item, with `through` as
+      the keyword of both. `callers`, `token`, `handshake` and `middlewares`
+      name the element of their section. A test's `command`, `job`,
+      `process`, `route`, `workflow`, `flow` and `requirement` name the
+      element of their section too. A process's `jobs` names a job, its
+      `configuration` a setting under configuration and its `monitors` a
+      monitor. A reference that does not resolve is a problem of validate
+      and is not listed. A reference into another specification is not
+      listed either.
 
-      An implementation file has its `file`, its `stack`, its `document`,
-      its `positions`, its `references`, the design pointers under
+      An implementation file has its `file`, its `stack`, its `document` and
+      its `positions`. It has its `references`: the design pointers under
       `implements` and a mapping's `design` that resolve in the
-      specification it is in, and its `problems`, what of its YAML does
-      not parse. An estate's module has its `name`, its `location` and
-      `version` as the estate writes them, and `specification`, the root
+      specification it is in. It has its `problems`, what of its YAML does
+      not parse. An estate's module has its `name`, and its `location` and
+      `version` as the estate writes them. It has `specification`, the root
       file of the specification read for it, or null.
 
       The validator's errors and warnings are not in the document: the
@@ -87,5 +92,4 @@ commands:
     remedies:
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-74]
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/model.yaml#/commands/model/why]
-    why: An editor shows a specification as specarch reads it only when it reads it through specarch; a second loader in another language would drift from the first.
+    why: An editor shows a specification as specarch reads it only when it reads it through specarch. A second loader in another language would drift from the first.

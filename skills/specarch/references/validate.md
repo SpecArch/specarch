@@ -6,14 +6,14 @@ specarch validate <paths>...
 
 Check specifications and implementation files.
 
-Checks every specification found under the paths given: a folder that
-holds `specarch.yaml` is one specification, read as a whole, including
-the implementation files under its `implementation/` folder; nothing
-under it is searched further, so a test folder's data files are never
-read as specifications. An implementation file outside any
+Checks every specification found under the paths given. A folder that
+holds `specarch.yaml` is one specification, read as a whole. That
+includes the implementation files under its `implementation/` folder.
+Nothing under it is searched further, so a test folder's data files
+are never read as specifications. An implementation file outside any
 specification is checked on its own against the specification its
 `implements` names. A file given by name must be a root file or an
-implementation file; a fragment of a tree is refused with the folder
+implementation file. A fragment of a tree is refused with the folder
 to run on instead. The records in the `records/` folder beside a
 specification's folder are checked with it.
 
@@ -21,25 +21,27 @@ Every specification is checked against the meta-model and against the
 rules JSON Schema cannot express. It reports every problem in every
 file, not only the first.
 
-Every specification found is read before any is checked, so that a
-reference into another specification (`<dependency>#/<pointer>`,
-through a dependency with `specification` and `version`) resolves in
-the one whose `info.name` the dependency names, when it is given in
-the same run: its element is checked as a local one is, and the
-dependency's version against that specification's `info.version`.
-A reference whose specification is not given, or whose element is
-blocked there by a must question, is not an error: it is counted as
-unresolved, and `gaps` lists it (ADR-112).
+Every specification found is read before any is checked. Then a
+reference into another specification can resolve when that
+specification is given in the same run. Such a reference is
+`<dependency>#/<pointer>`, through a dependency with `specification`
+and `version`. It resolves in the specification whose `info.name` the
+dependency names. Its element is checked as a local one is, and the
+dependency's version against that specification's `info.version`. A
+reference can name a specification that is not given, or an element
+that a must question blocks there. That is not an error. It is counted
+as unresolved, and `gaps` lists it (ADR-112).
 
-An estate file, `specarch-estate.yaml`, found under a folder or
-named, lists the modules' specifications by their `info.name` with
-the folder each is in and the version the estate holds; it brings
-each module's specification into the run, read once however often
-it is named, so every reference between them resolves. Each module
-is checked against its entry, as `module` at the module: its folder
-holds a specification, whose `info.name` is the key and whose
-`info.version` is the version listed, and its operations' and jobs'
-`calls` do not come back to it through the other modules' (ADR-113).
+An estate file, `specarch-estate.yaml`, is found under a folder or
+named. It lists the modules' specifications by their `info.name`, with
+the folder each is in and the version the estate holds. It brings each
+module's specification into the run, read once however often it is
+named. So every reference between them resolves. Each module is
+checked against its entry, as `module` at the module. Its folder must
+hold a specification whose `info.name` is the key and whose
+`info.version` is the version listed. Its operations' and jobs'
+`calls` must not come back to it through the other modules' `calls`
+(ADR-113).
 
 ## Arguments
 

@@ -7,28 +7,30 @@ specarch skill --out <out> [--check] [--dry-run]
 Write an agent skill for SpecArch, in the Agent Skills format, from the program's own command definitions.
 
 Writes the folder `{out}/specarch` in the Agent Skills format
-(agentskills.io), which agents read from their skills folder:
-`SKILL.md`, whose front matter names the skill and says when to use
-it and whose body is the agent guide (`specarch guide --agent` up to
-the plug-ins found) with a list of the references; and
-`references/<command>.md`, one file per command, with its synopsis,
-what it does, its arguments and options, what it reads, writes and
-prints, and each exit status with its meaning and remedy. Everything
-is made from the command definitions and the facts built into the
-program, so the skill names exactly the commands and options this
-release takes. The plug-ins found on PATH are left out, so the same
-release writes the same skill on every machine; the skill says that
-`specarch capabilities --json` lists them (ADR-214).
+(agentskills.io), which agents read from their skills folder. The
+folder holds `SKILL.md`. Its front matter names the skill and says
+when to use it. Its body is the agent guide (`specarch guide --agent`
+up to the plug-ins found) with a list of the references. The folder
+also holds `references/<command>.md`, one file per command. Each file
+gives the command's synopsis, what it does, and its arguments and
+options. It gives what the command reads, writes and prints, and each
+exit status with its meaning and remedy. Everything is made from the
+command definitions and the facts built into the program. So the skill
+names exactly the commands and options this release takes. The
+plug-ins found on PATH are left out, so the same release writes the
+same skill on every machine. The skill says that `specarch
+capabilities --json` lists them (ADR-214).
 
 Put it where the agent reads skills, such as `.agents/skills` in a
-repository or the skills folder the agent's own documentation names,
-and write it again after an upgrade. A reference in `{out}/specarch/references` the skill does
-not hold, a `.md` file, is removed, so a command a later release
-drops leaves no reference behind; no other file is removed. A
-folder `{out}/specarch` that holds files but no `SKILL.md` naming
-the skill specarch is not one this command wrote, and is refused
-with nothing written. With `--check` nothing is written: the skill
-is made in memory and compared with what is on disk.
+repository or the skills folder the agent's own documentation names.
+Write it again after an upgrade. The command removes a reference in
+`{out}/specarch/references` that the skill does not hold, when it is a
+`.md` file. So a command a later release drops leaves no reference
+behind. It removes no other file. A folder `{out}/specarch` can hold
+files but no `SKILL.md` naming the skill specarch. This command did
+not write that folder, and it refuses it with nothing written. With
+`--check` nothing is written: the skill is made in memory and compared
+with what is on disk.
 
 ## Options
 

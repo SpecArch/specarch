@@ -6,55 +6,57 @@ specarch upgrade [--dry-run] [--to <to>] <paths>...
 
 Move a specification and its files to the newest version of each format, or list what moving them changes.
 
-Reads each specification given as validate does, with every file it
-is read from: the root file, the stage files and the tests, the
-implementation files and the idioms beside them, the records beside
-the specification, an estate file named or found, and an
-implementation file outside any specification with the idioms
-beside it, named or found as validate finds it.
-In each it rewrites only what the move to 1.0.0 names, and nothing
-else: the version line of its format (`specarch`,
-`specarchImplementation`, `specarchIdiom`, `specarchRecord`,
-`specarchEstate`) to "1.0.0" when it is a string naming an earlier
-version, keeping the value's quoting; the first line's editor hint,
-`# yaml-language-server: $schema=`, to the 1.0 schema of its kind, a
-release URL of SpecArch's repository at the program's release tag
-and a relative path at the same folder; and a key 1.0.0 renamed, a
-role's `rows` to `rowPolicies` and the handover's `source` to
-`sourceDelivery`, at the key. The hint and the renamed keys move
-only in a file read as 1.0 after the move, a stage file or a test
-by its root file's version line: one the move rewrites, one
-already on 1.0, or one this program does not read, whose file it
-reads as 1.0.0. A file left on an earlier version keeps them, since
-the earlier schema refuses the new keys. It edits the text at the line and column the
-parser gives, so comments, order, quoting and blank lines stay byte
+Reads each specification given as validate does, with every file it is
+read from. These are the root file, the stage files and the tests, and
+the implementation files and the idioms beside them. They are the
+records beside the specification and an estate file named or found.
+They include an implementation file outside any specification with the
+idioms beside it, named or found as validate finds it. In each file it
+rewrites only what the move to 1.0.0 names, and nothing else.
+
+It rewrites the version line of its format to "1.0.0" when it is a
+string naming an earlier version. The version lines are `specarch`,
+`specarchImplementation`, `specarchIdiom`, `specarchRecord` and
+`specarchEstate`. The value's quoting stays. It rewrites the first
+line's editor hint, `# yaml-language-server: $schema=`, to the 1.0
+schema of its kind. That is a release URL of SpecArch's repository at
+the program's release tag, or a relative path at the same folder. It
+renames at the key each key that 1.0.0 renamed: a role's `rows` to
+`rowPolicies` and the handover's `source` to `sourceDelivery`. The
+hint and the renamed keys move only in a file read as 1.0 after the
+move. A stage file or a test takes its root file's version line. Such
+a file is one the move rewrites, or one already on 1.0. It can also be
+one this program does not read, whose file it reads as 1.0.0. A file
+left on an earlier version keeps them, since the earlier schema
+refuses the new keys. It edits the text at the line and column the
+parser gives. So comments, order, quoting and blank lines stay byte
 for byte as they were, and it never writes a file anew.
 
-What it cannot do mechanically it does not do, and lists as a step
-left to the author, one problem line each in validate's form:
-every error the specification would have on 1.0.0 that it does not
-have on its own version, such as a field, property or input named
-`caller` in a 0.1 or 0.2 file, or a test a 0.1 file lacks, which
-specarch derive writes; a role or a handover that gives both
-spellings of a renamed key; a version line the move leaves off
-1.0.0, as `meta_model_version` at the line: one missing, one that
-is not a string, such as an unquoted 0.3 the parser reads as a
-number, and a string that is neither an earlier version nor on
-1.0, such as "0.4" or "1.0"; and a file the parser cannot read, at
-the parser's position. So exit 0 means every version line read
-is on 1.0. Problems the specification has apart from
-the move are validate's, and are neither printed nor counted: an
-incomplete specification upgrades cleanly and keeps them.
+What it cannot do mechanically it does not do. It lists each as a step
+left to the author, one problem line each in validate's form. One such
+step is every error the specification would have on 1.0.0 that it does
+not have on its own version. Examples are a field, property or input
+named `caller` in a 0.1 or 0.2 file. A test a 0.1 file lacks, which
+specarch derive writes, is one too. Another is a role or a handover
+that gives both spellings of a renamed key. Another is a version line
+the move leaves off 1.0.0, as `meta_model_version` at the line. That
+is one missing, or one that is not a string, such as an unquoted 0.3
+the parser reads as a number. It is also a string that is neither an
+earlier version nor on 1.0, such as "0.4" or "1.0". The last is a file
+the parser cannot read, at the parser's position. So exit 0 means
+every version line read is on 1.0. Problems the specification has
+apart from the move are validate's, and are neither printed nor
+counted. An incomplete specification upgrades cleanly and keeps them.
 
 With --dry-run it writes nothing and prints every change it would
-make, `<file>:<line>:<column>: <old> -> <new>`, then every step left
-to the author, in file and line order. Without it, it writes the
-changes and prints the same lines. A tree already on 1.0.0 with no
+make, `<file>:<line>:<column>: <old> -> <new>`. Then it prints every
+step left to the author, in file and line order. Without it, it writes
+the changes and prints the same lines. A tree already on 1.0.0 with no
 deprecated key prints nothing and exits 0, so a second run changes
 nothing. Each module of an estate is upgraded as its own
-specification, and a module on 0.3 references one on 1.0.0 as it
-references one on 0.3. Writing a file changes the specification,
-so an approval of it no longer holds.
+specification. A module on 0.3 references one on 1.0.0 as it
+references one on 0.3. Writing a file changes the specification, so an
+approval of it no longer holds.
 
 ## Arguments
 

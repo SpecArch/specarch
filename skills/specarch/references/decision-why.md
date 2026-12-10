@@ -7,21 +7,21 @@ specarch decision why <decision> <folder>
 Print the chain of decisions a decision rests on, earliest first.
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Finds
-the decision by its ID among the specification's decisions; refuses
-when there is none of that ID, naming the ones there are. An
+specification. Then it works on what could be read (ADR-065). Finds
+the decision by its ID among the specification's decisions. When there
+is none of that ID, it refuses and names the ones there are. An
 implementation file's decisions are not walked.
 
-Prints a summary line, how many decisions the decision rests on
-through any number of `restsOn` links, then one line per decision
-of the chain, each decision after the ones it rests on and the
-decision asked about last: its ID, its title, its status and date,
-the decision that supersedes it when one does, the decisions it
-rests on, and the ideas in records/ideas/ beside the specification
-whose became names it, as "from idea" and their IDs. A decision in
-the chain is printed once, where it is first
-reached. A decision that rests on nothing prints the summary and its
-own line.
+Prints a summary line first. It says how many decisions the decision
+rests on through any number of `restsOn` links. Then it prints one
+line per decision of the chain. Each decision comes after the ones it
+rests on, and the decision asked about comes last. A line gives the
+decision's ID, its title, its status and date, and the decision that
+supersedes it when one does. It also gives the decisions it rests on.
+It gives the ideas in records/ideas/ beside the specification whose
+became names it, as "from idea" and their IDs. A decision in the chain
+is printed once, where it is first reached. A decision that rests on
+nothing prints the summary and its own line.
 
 ## Arguments
 

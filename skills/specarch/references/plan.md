@@ -7,61 +7,68 @@ specarch plan <folder> [--release <release>] [--next] [--brief <brief>] [--expor
 Propose, order and brief the work packages, and round-trip them with a tracker.
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065), and exits
-1 then. Reads the work-package records beside the specification as
-validate does (ADR-245, ADR-246).
+specification. Then it works on what could be read (ADR-065), and
+exits 1 then. Reads the work-package records beside the specification
+as validate does (ADR-245, ADR-246).
 
-With no mode it proposes packages. Per release, earliest first, it
-takes the accepted requirements of that release that no package not
-withdrawn holds: each planned release, or the one `--release` names,
-which must have a record and then takes the accepted requirements
-that name no release as well. Requirements met by a common design
-element, a decision left aside, go into one group; groups that need
-each other through the reference graph are merged; the rest are
+With no mode it proposes packages. It goes per release, earliest
+first. For each release it takes the accepted requirements of that
+release that no package not withdrawn holds. The releases are each
+planned release, or the one `--release` names. That one must have a
+record, and it then also takes the accepted requirements that name no
+release. Requirements that a common design element meets go into one
+group; a decision does not count as such an element. Groups that need
+each other through the reference graph are merged. The rest are
 ordered so a group comes after the package that builds what its
-elements need. Each is written as a record with status proposed
-under the next free WP number, with its release, a title, its
+elements need. Each is written as a record with status proposed under
+the next free WP number. The record holds its release, a title, its
 requirements, after and why. It prints the requirements it left out
-and why, then one line per package proposed: its ID, requirements,
-after and title. A release with nothing to plan says so.
+and why. Then it prints one line per package proposed: its ID,
+requirements, after and title. A release with nothing to plan says so.
 
 With `--next` it prints the first package by ID that is planned or
-ready, whose after packages are each done or withdrawn and whose
-readiness check (the reasons work_package_not_ready names and
-work_package_order) finds nothing: its title, release, status,
-assignee, requirements and after, and the brief command. When none
-can start it prints each candidate with what it waits on.
+ready and can start. Its after packages must each be done or
+withdrawn. Its readiness check must find nothing; that check is the
+reasons work_package_not_ready names, and work_package_order. It
+prints its title, release, status, assignee, requirements and after,
+and the brief command. When none can start it prints each candidate
+with what it waits on.
 
-With `--brief <package>` it prints one page in Markdown: whether the
-package can start and why not, its requirements with their acceptance
-criteria, the design elements that meet them (a decision that
-satisfies one explains it and is not listed), the tests that verify
-them, the goals the needs of its requirements serve, the out-of-scope
-entries that rule out one of those needs and the others by ID, the
-quality goals in rank order, and what it changes in operation: the
-settings, migrations, jobs, processes and monitors it builds or
-reaches.
+With `--brief <package>` it prints one page in Markdown. The page says
+whether the package can start and why not. It gives its requirements
+with their acceptance criteria. It gives the design elements that meet
+them; a decision that satisfies one explains it and is not listed. It
+gives the tests that verify them and the goals the needs of its
+requirements serve. It gives the out-of-scope entries that rule out
+one of those needs, and the others by ID. It gives the quality goals
+in rank order. It gives what it changes in operation: the settings,
+migrations, jobs, processes and monitors it builds or reaches.
 
 With `--export csv` or `--export json` it prints every package for a
-tracker: id, title, release, status, assignedTo, estimatedHours,
-spentHours, after and requirements; a CSV is quoted as RFC 4180 quotes,
-with LF line breaks, a list of IDs in one cell separated by a comma
-and a space; a JSON list is an array. Hours are written as the
-number in plain decimal form (a record's .5 as 0.5), and a JSON
-export that cannot be encoded exits 2 naming the cause.
+tracker. The fields are id, title, release, status, assignedTo,
+estimatedHours, spentHours, after and requirements. A CSV is quoted as
+RFC 4180 quotes, with LF line breaks. In a CSV, a list of IDs is in
+one cell, separated by a comma and a space. A JSON list is an array.
+Hours are written as the number in plain decimal form (a record's .5
+as 0.5). A JSON export that cannot be encoded exits 2 naming the
+cause.
 
-With `--import <file>`, a .csv or .json file as the export writes it
-(a byte order mark before a CSV's header is not part of its first
-column's name), it writes into each record what the tracker owns and the file
-changes: status, assignedTo and effort, an empty cell taking the key
-out, the record's other keys and comments kept (a comment on a key
-it changes too), hours in plain decimal form; it prints one line
-per record written with each change. It warns, one line each with the
-file and row first, at a title, release, after or requirements the
-file changes (naming both values; the record keeps its own), at a
-status that is not a work package's, at hours that are not a positive
-finite number (NaN and infinity are none), at a row with no ID, a repeated ID or an ID with no record,
-and at a column it does not read.
+With `--import <file>` it reads a .csv or .json file as the export
+writes it. A byte order mark before a CSV's header is not part of its
+first column's name. It writes into each record what the tracker owns
+and the file changes: status, assignedTo and effort. An empty cell
+takes the key out. The record's other keys and comments stay, and a
+comment on a key it changes stays too. Hours are in plain decimal
+form. It prints one line per record written with each change. It
+warns, one line each with the file and row first, in these cases:
+
+- a title, release, after or requirements the file changes, naming
+  both values; the record keeps its own;
+- a status that is not a work package's;
+- hours that are not a positive finite number (NaN and infinity are
+  none);
+- a row with no ID, a repeated ID or an ID with no record;
+- a column it does not read.
 
 ## Arguments
 
@@ -83,7 +90,7 @@ and at a column it does not read.
 
 ## Writes
 
-- `records/work-packages/WP-<n>.yaml`: Each package proposed, under the next numbers, refused when a file of that name exists; with --import, each record whose status, assignee or effort the file changes.
+- `records/work-packages/WP-<n>.yaml`: Each package proposed, under the next numbers. A file of that name already there is refused. With --import, each record whose status, assignee or effort the file changes.
 
 ## Standard output
 

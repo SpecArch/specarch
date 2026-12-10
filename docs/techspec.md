@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 1015 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 957 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -764,49 +764,46 @@ flowchart LR
 
 ### Command approve
 
-Validates its input first and approves nothing with errors. Then
-refuses while a must or should question is open, when `--by` is not a
-stakeholder of the specification, when `--by` was never heard (the
-rule unheard: no communication record names it as from or to, no
-session or test session lists it under present, no interview lists it
-among its participants and no decision names it under decidedBy,
-whether or not anything relies on it; ADR-239), when `--session` names
-no session, test session or communication record, or one held under
-two of those kinds (record_ref), or one that does not list `--by`
-(approval_session), when no document target is
-configured, and when any configured document on disk is not what the
-specification generates now, so that what was read is what is
-approved. Each document is made as `document` makes it, with the
-records beside the specification, the problem marks and, for the
-html site, its problems, diagrams and screens, so a document that
-`document` has just written is current; the questions, problems and comparison targets are the
-refinement's own documents and are not among them (ADR-157). Otherwise writes `records/approvals/<version>.yaml` beside
-the specification's folder: the record kind, the version, who
-approved, the date, the session given with `--session`, the
-documents that were current, the digest
-of the specification's files (the SHA-256 of every `.yaml` file under
-its folder, in byte order of their relative paths, each as its path,
-a zero byte, its bytes without its problem marks, and a zero byte),
-and the commit the folder is at when it is inside a git repository
-and every file under it is committed, so that `diff` between that
-commit and the working tree later shows the approver only what
-changed (ADR-224); a folder with changes not committed gets no
-commit, with a line on standard error saying so. Without `--session`
-it warns on standard error that the approval names no session, and
-still writes the record.
-A later change to any of those files voids the approval, and
-`generate` says so; a problem mark, a line that starts with
-`# specarch-problem:` (ADR-066), is not a change.
+Validates its input first and approves nothing with errors. Then it
+refuses in these cases, so that what was read is what is approved. It
+refuses while a must or should question is open. It refuses when
+`--by` is not a stakeholder of the specification. It refuses when
+`--by` was never heard, whether or not anything relies on it (the rule
+unheard; ADR-239). Never heard means that no communication record
+names it as from or to, and no session or test session lists it under
+present. It also means that no interview lists it among its
+participants and no decision names it under decidedBy. It refuses when
+`--session` names no session, test session or communication record, or
+one held under two of those kinds (record_ref). It refuses when
+`--session` names one that does not list `--by` (approval_session). It
+refuses when no document target is configured. It refuses when any
+configured document on disk is not what the specification generates
+now. Each document is made as `document` makes it. That includes the
+records beside the specification, the problem marks and, for the html
+site, its problems, diagrams and screens. So a document that
+`document` has just written is current. The questions, problems and
+comparison targets are the refinement's own documents and are not
+among them (ADR-157).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 123 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 121 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/approve.yaml#/commands/approve/description]
+Otherwise it writes `records/approvals/<version>.yaml` beside the
+specification's folder. The record holds the record kind, the version,
+who approved, the date and the session given with `--session`. It
+holds the documents that were current and the digest of the
+specification's files. The digest is the SHA-256 of every `.yaml` file
+under its folder, in byte order of their relative paths. Each file
+goes in as its path, a zero byte, its bytes without its problem marks,
+and a zero byte. The record also holds the commit the folder is at,
+when the folder is inside a git repository and every file under it is
+committed. So `diff` between that commit and the working tree later
+shows the approver only what changed (ADR-224). A folder with changes
+not committed gets no commit, with a line on standard error saying so.
+Without `--session` it warns on standard error that the approval names
+no session, and still writes the record. A later change to any of
+those files voids the approval, and `generate` says so. A problem
+mark, a line that starts with `# specarch-problem:` (ADR-066), is not
+a change.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/approve.yaml#/commands/approve/options/session/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/approve.yaml#/commands/approve/writes/0/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/approve.yaml#/commands/approve/why]
-
-**Insight:** A specification is reviewed in the form its readers use, the documents, and approval must be of exactly what was read; a digest of the files says so where a version number, which does not change while a specification is being written, cannot. The marks are left out of the digest because they record what a run of SpecArch found, not what the author wrote, and `document problems` rewrites them on every run. The record names a role, because a specification is read and copied by more people than a ticket system. A role never heard is refused, and the session is named, because an approval by a role nobody talked to is the one most likely to be overturned at acceptance, and the session says where and with whom the documents were read (ADR-239).
+**Insight:** Readers review a specification in the form they use, the documents. The approval must be of exactly what was read. A digest of the files says so. A version number cannot, since it does not change while a specification is being written. The marks are left out of the digest because they record what a run of SpecArch found, not what the author wrote. `document problems` also rewrites them on every run. The record names a role, because more people read and copy a specification than a ticket system. A role never heard is refused, and the session is named. An approval by a role nobody talked to is the one most likely to be overturned at acceptance. The session says where and with whom the documents were read (ADR-239).
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
 
@@ -816,13 +813,13 @@ A later change to any of those files voids the approval, and
 |---|---|---|---|
 | `<paths>` | string, one or more | yes | Folders holding specifications, searched as validate searches them. |
 | `--by` | string | yes | The stakeholder who read the documents and approves, by key; a role, never a person. |
-| `--session` | string |   | The session, test session or communication record in which the role read the documents, by ID; it must list the role under present, or as from or to of a communication. |
+| `--session` | string |   | The session, test session or communication record in which the role read the documents, by ID. It must list the role under present, or as from or to of a communication. |
 | `--date` | date |   | The date of the approval, as YYYY-MM-DD. Today when not given. |
 | `--dry-run` | bool |   | Check everything and write nothing; print the approval record it would write, as would write <path>. |
 
 Reads `{paths}`: The specifications and their implementation files; `<output>/<target>.md`: Every configured document, compared with what the specification generates now; `records/`: The records beside the specification: the communications, sessions and test sessions that show the role was heard, and the one --session names.
 
-Writes `records/approvals/<version>.yaml`: The approval record, beside the specification's folder, with the session --session names and the commit the folder is at when it is committed in a git repository; an earlier approval of the same version is replaced.
+Writes `records/approvals/<version>.yaml`: The approval record, beside the specification's folder, with the session --session names. When the folder is committed in a git repository, it also holds the commit the folder is at. It replaces an earlier approval of the same version.
 
 Standard output: The errors of an invalid specification, and one line per configured document that is missing or differs.
 
@@ -843,47 +840,45 @@ sequenceDiagram
 
 ### Command capabilities
 
-Without --json it prints, for a person: the program version and
-the module and revision it was built from, the formats it writes
-and reads, each command's synopsis and summary, the document
-targets and extract sources, the plug-ins found on PATH with what
-each writes and does not write, and the limits.
+Without --json it prints a listing for a person. It holds the program
+version, and the module and revision it was built from. It holds the
+formats it writes and reads, and each command's synopsis and summary.
+It holds the document targets and extract sources, and the plug-ins
+found on PATH with what each writes and does not write. It ends with
+the limits.
 
-With --json it prints one JSON object, `specarchCapabilities`
-"1.0.0": `program`, `version` and `build`; `formats`, each SpecArch
-file kind with the version it writes and the versions it reads;
-`conventions`, `workflow`, `readingProblems`, `askTheOwner` and
-`limits`, the facts the agent guide prints; `tools`; `plugins`;
-`documentTargets`, `extractSources` and `helpTopics`; `outputs`,
-the shape of the objects --json prints; and `errorCodes`, the
-stable codes of the error object.
+With --json it prints one JSON object, `specarchCapabilities` "1.0.0".
+It holds `program`, `version` and `build`. It holds `formats`, each
+SpecArch file kind with the version it writes and the versions it
+reads. It holds `conventions`, `workflow`, `readingProblems`,
+`askTheOwner` and `limits`, the facts the agent guide prints. It holds
+`tools` and `plugins`. It holds `documentTargets`, `extractSources`
+and `helpTopics`. It holds `outputs`, the shape of the objects --json
+prints. It holds `errorCodes`, the stable codes of the error object.
 
-`tools` is an MCP-compatible tool listing: one entry per command,
-and one per target a plug-in found writes (generate with the target
-fixed), each with `name`, `title`, `description` and `inputSchema`,
-a JSON Schema (draft 2020-12) object whose properties are the
-command's arguments and options under their names, and
-`annotations` (readOnlyHint, destructiveHint, idempotentHint,
-openWorldHint); then this program's own keys: `command`, the words
-to run, `positional`, the inputs given as arguments in order (every
-other input is the option of its name), `usage`, `reads`, `writes`,
-`standardOutput`, `standardError` and `exitCodes`, each with its
-meaning and remedy. A thin wrapper can offer each entry as a tool
+`tools` is an MCP-compatible tool listing. It has one entry per
+command, and one per target a plug-in found writes (generate with the
+target fixed). Each entry has `name`, `title`, `description`,
+`inputSchema` and `annotations`. `inputSchema` is a JSON Schema (draft
+2020-12) object whose properties are the command's arguments and
+options under their names. `annotations` holds readOnlyHint,
+destructiveHint, idempotentHint and openWorldHint. Then each entry has
+this program's own keys. `command` is the words to run. `positional`
+is the inputs given as arguments in order; every other input is the
+option of its name. The keys `usage`, `reads`, `writes`,
+`standardOutput`, `standardError` and `exitCodes` follow, each with
+its meaning and remedy. A thin wrapper can offer each entry as a tool
 and run `command` with the inputs and --json.
 
 Every command entry is made from the command's definition in this
-specification, built into the program, so the listing names exactly
-the commands and options the program takes. Each plug-in found on
-PATH, the first of each name in PATH order as generate runs it, is
-run with --capabilities, its standard input empty, for at most five
-seconds; one that gives no answer in its shape is listed with the
-reason and still generates.
+specification, built into the program. So the listing names exactly
+the commands and options the program takes. Each plug-in found on PATH
+is the first of each name in PATH order, as generate runs it. The
+program runs each one with --capabilities, its standard input empty,
+for at most five seconds. One that gives no answer in its shape is
+listed with the reason and still generates.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 93 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/capabilities.yaml#/commands/capabilities/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/capabilities.yaml#/commands/capabilities/why]
-
-**Insight:** A program or an agent that drives specarch learns what this install can do, with which inputs, and what each exit status means, from the install itself; a listing made from the command definitions cannot name a flag the program does not take.
+**Insight:** A program or an agent that drives specarch learns from the install itself what this install can do. It learns with which inputs, and what each exit status means. A listing made from the command definitions cannot name a flag the program does not take.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -1079,91 +1074,94 @@ sequenceDiagram
 ### Command compare
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Reads
-the implementation files given, each one of the specification's own
-(`implementation/<stack>/<name>.<stack>.specarch-implementation.yaml`)
-and named in the table and in the options by its name, the file's
-name without `.specarch-implementation.yaml`, such as `lending.go`;
-the columns follow the order they are given in. For each it reads
-what the options give it, every option taking `<name>=<value>` and
-given once per implementation at most (ADR-232):
+specification. Then it works on what could be read (ADR-065). Reads
+the implementation files given. Each must be one of the
+specification's own
+(`implementation/<stack>/<name>.<stack>.specarch-implementation.yaml`).
+The table and the options name each by its name, the file's name
+without `.specarch-implementation.yaml`, such as `lending.go`. The
+columns follow the order they are given in. For each implementation it
+reads what the options give it. Every option takes `<name>=<value>`
+and is given once per implementation at most (ADR-232).
 
 - `--test-run <name>=TR-<n>`: a test-run record of
-  `records/test-runs/`, whose results name their tests already; or
-- `--results <name>=<path>`: a JUnit XML file under `records/`,
-  each testcase mapped to its test as `specarch log test-run` maps
-  it. Not both for one implementation.
+  `records/test-runs/`, whose results name their tests already.
+- `--results <name>=<path>`: a JUnit XML file under `records/`. Each
+  testcase maps to its test as `specarch log test-run` maps it. Give
+  this or `--test-run` for one implementation, not both.
 - `--scan <name>=<path>`: the scan of its software bill of
-  materials, under `records/`: grype's JSON (`matches`) or
-  osv-scanner's (`results`). A grype finding keeps grype's
-  severity; an osv-scanner group of aliases is one finding, its
-  severity read from its highest CVSS score by the CVSS v3.1
-  qualitative scale (9.0 and above critical, 7.0 high, 4.0 medium,
-  above 0 low, 0.0, None on that scale, negligible as grype words
-  it), unknown without one.
+  materials, under `records/`. It is grype's JSON (`matches`) or
+  osv-scanner's (`results`). A grype finding keeps grype's severity.
+  An osv-scanner group of aliases is one finding. Its severity comes
+  from its highest CVSS score by the CVSS v3.1 qualitative scale. On
+  that scale, 9.0 and above is critical, 7.0 high, 4.0 medium and
+  above 0 low. 0.0, None on that scale, is negligible, as grype words
+  it. A finding without a score is unknown.
 - `--measurements <name>=<path>`: a JSON object in a file under
-  `records/` (JSON, since every YAML file there is read as a
-  record), with what only a person or a CI job measures, every key optional
-  and no other key read: `buildSeconds`, how long the build took,
-  `linesOfCode` and `deploySteps`, the steps a person takes to
-  deploy it, each a whole number from 0; and `requirements`, keyed
-  by requirement ID, each with `latency` or `throughput` or both,
-  each `{value, unit, how}`, the value a number, the unit and how
-  it was measured in words (`how` optional).
+  `records/`. It is JSON, since every YAML file there is read as a
+  record. It holds what only a person or a CI job measures. Every key
+  is optional, and no other key is read. `buildSeconds` is how long
+  the build took. `linesOfCode` and `deploySteps` follow;
+  `deploySteps` is the steps a person takes to deploy it. Each of
+  these three is a whole number from 0. `requirements` has a key per
+  requirement ID, each with `latency` or `throughput` or both. Each of
+  those is `{value, unit, how}`. The value is a number, and the unit
+  and how it was measured are in words (`how` optional).
 
-Writes one table, the summary first: per implementation the
-derived cases passed of all the case rows, the results by
-outcome, the scan findings by severity, the libraries, the build
-time, the lines of code and the deploy steps. Then the derived
-cases, one row per case that is chosen or that a test covers, with
-the tests that cover it, each cell failed when any result of those
-tests failed or errored, else passed when one passed, else skipped
-when one was skipped; the requirements a measurements file names,
-one row per requirement and quantity, with the requirement's
-statement beside the values so the reader judges each against it,
-since a requirement states its target in words; the libraries of
-the implementation files' `libraries`, one row each, with the
-version, licence and scope each file gives, or not used; the scan
-findings, one row per finding and package, with the severity and
-the version in each scan, or not found; the inputs, each with its
-SHA-256; and the gaps.
+Writes one table, the summary first. Per implementation, the summary
+gives the derived cases passed of all the case rows and the results by
+outcome. It gives the scan findings by severity, the libraries, the
+build time, the lines of code and the deploy steps. Then come the
+derived cases, one row per case that is chosen or that a test covers,
+with the tests that cover it. A cell is failed when any result of
+those tests failed or errored. Else it is passed when one passed, else
+skipped when one was skipped. Then come the requirements a
+measurements file names, one row per requirement and quantity. The
+requirement's statement is beside the values so the reader judges each
+against it, since a requirement states its target in words. Then come
+the libraries of the implementation files' `libraries`, one row each.
+A row gives the version, licence and scope each file gives, or not
+used. Then come the scan findings, one row per finding and package,
+with the severity and the version in each scan, or not found. Then
+come the inputs, each with its SHA-256, and last the gaps.
 
-A result that is missing is a gap, never a stop: no test-run and no
-results for an implementation, a case no test covers (no test), a
-case whose tests have no result in the run (not run), no scan, no
-measurements file, or one that leaves out a key or a quantity
-another gives. Each is written `gap` in its cell, with the reason,
-and listed under Gaps with the option that fills it.
+A result that is missing is a gap, never a stop. The gaps are no
+test-run and no results for an implementation, and a case no test
+covers (no test). They are a case whose tests have no result in the
+run (not run), no scan and no measurements file. A measurements file
+that leaves out a key or a quantity another gives is a gap too. Each
+is written `gap` in its cell, with the reason. Each is listed under
+Gaps with the option that fills it.
 
-Without `--out` it prints the table as Markdown on standard
-output. With `--out <folder>` it writes `comparison.md` and
-`comparison.json` there, prints their paths, and prints the entry
-to declare under `sources` in `specarch.yaml` for a decision to
-cite the comparison: kind document, its title, the SHA-256 of
-`comparison.json` as its edition, and the path of `comparison.md`
-from the specification's folder as its url. With `--json` the
-comparison is under `compare`, in the form `comparison.json`
-holds (`specarchComparison` 1.0.0).
+Without `--out` it prints the table as Markdown on standard output.
+With `--out <folder>` it writes `comparison.md` and `comparison.json`
+there and prints their paths. It also prints the entry to declare
+under `sources` in `specarch.yaml` for a decision to cite the
+comparison. The entry is kind document, with its title and the SHA-256
+of `comparison.json` as its edition. Its url is the path of
+`comparison.md` from the specification's folder. With `--json` the
+comparison is under `compare`, in the form `comparison.json` holds
+(`specarchComparison` 1.0.0).
 
-Refuses, with exit 1 and nothing written, an implementation file
-that is not one of the specification's, one given twice, an option
-whose name is no implementation given or that names one twice,
-`--test-run` and `--results` for one implementation, a test-run
-record the records do not hold, a file that is not under
-`records/`, cannot be read or is not of its format, a measurements
-file with a key it does not read or given twice, a value that is
-not a number, a number that is not a whole number from 0 where one
-is asked, or a requirement the
-specification does not have. With `--dry-run` it lists the files
-it would write and writes nothing.
+It refuses with exit 1, and writes nothing, in these cases:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; sentence 8 has 52 words, more than 25 for a description; sentence 9 has 91 words, more than 25 for a description; sentence 10 has 39 words, more than 25 for a description; sentence 11 has 131 words, more than 25 for a description; sentence 12 has 55 words, more than 25 for a description; sentence 15 has 51 words, more than 25 for a description; sentence 17 has 105 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/compare.yaml#/commands/compare/description]
+- an implementation file that is not one of the specification's, or
+  one given twice;
+- an option whose name is no implementation given, or that names one
+  twice;
+- `--test-run` and `--results` for one implementation;
+- a test-run record the records do not hold;
+- a file that is not under `records/`, cannot be read or is not of
+  its format;
+- a measurements file with a key it does not read, or with a key
+  given twice;
+- a value that is not a number, or a number that is not a whole
+  number from 0 where one is asked;
+- a requirement the specification does not have.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/compare.yaml#/commands/compare/options/measurements/description]
+With `--dry-run` it lists the files it would write and writes nothing.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/compare.yaml#/commands/compare/why]
-
-**Insight:** Choosing between two implementations of one design is a decision taken from evidence scattered over CI logs, scan reports and what people remember of the build; one table from the records, its inputs kept with their SHA-256 and every missing result marked rather than left blank, makes the choice quick to take and quick to review, and the decision cites the comparison as a source, so the evidence stays traceable from the decision to the inputs.
+**Insight:** A choice between two implementations of one design is a decision. People take it from evidence scattered over CI logs, scan reports and what people remember of the build. One table from the records makes the choice quick to take and quick to review. The table keeps its inputs with their SHA-256 and marks every missing result rather than leaving it blank. The decision cites the comparison as a source. So the evidence stays traceable from the decision to the inputs.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -1172,7 +1170,7 @@ it would write and writes nothing.
 | `--test-run` | list of string |   | An implementation's test-run record, as <name>=TR-<n>, such as lending.go=TR-3; repeatable, once per implementation. |
 | `--results` | list of string |   | An implementation's JUnit XML results file under records/, as <name>=<path>, such as lending.go=records/evidence/go-junit.xml; repeatable, once per implementation. |
 | `--scan` | list of string |   | An implementation's scan of its software bill of materials under records/, grype's or osv-scanner's JSON, as <name>=<path>; repeatable, once per implementation. |
-| `--measurements` | list of string |   | An implementation's measurements file under records/, as <name>=<path>: build time, lines of code, deploy steps and the latency and throughput per requirement; repeatable, once per implementation. |
+| `--measurements` | list of string |   | An implementation's measurements file under records/, as <name>=<path>. It holds build time, lines of code, deploy steps and the latency and throughput per requirement. Repeatable, once per implementation. |
 | `--out` | string |   | The folder to write comparison.md and comparison.json into; left out, the Markdown goes to standard output. |
 | `--dry-run` | bool |   | Check everything and write nothing; list the files it would write. |
 
@@ -1201,73 +1199,70 @@ sequenceDiagram
 ### Command decide
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Finds the
-question by its ID in the merged `questions` section; refuses when
-there is none of that ID, naming the open ones, when `--by` is not a
-stakeholder of the specification, when `--source` names a source the
-root file does not declare, when `--record` names a record that is
-not a communication record, not an answer, one that does not link
-the question or one said by another role than `--by`, since the
-decision that answers a question is decided by the role that
-answered it (ADR-220), when the specification tracks origin and
-neither `--source` nor `--record` is given, since the answer must
-then be citable, and when `stages` does not list design, where
-decisions live (ADR-155). `--source` and `--record` together are a
-usage error: a decision cites the one or the other.
+specification. Then it works on what could be read (ADR-065). Finds
+the question by its ID in the merged `questions` section. It refuses
+in these cases:
+
+- there is no question of that ID; the refusal names the open ones;
+- `--by` is not a stakeholder of the specification;
+- `--source` names a source the root file does not declare;
+- `--record` names a record that is not a communication record, or
+  not an answer;
+- `--record` names one that does not link the question, or one said
+  by another role than `--by` (ADR-220). The role that answered a
+  question decides the decision that answers it;
+- the specification tracks origin and neither `--source` nor
+  `--record` is given, since the answer must then be citable;
+- `stages` does not list design, where decisions live (ADR-155).
+
+`--source` and `--record` together are a usage error: a decision cites
+the one or the other.
 
 Writes the decision record as `design/decisions/<ID>.yaml`, a file of
-its own, under the next ID: `ADR-` and the largest number any
-decision carries plus one, at least three digits, `ADR-001` for the
-first. The record is accepted, dated `--date` or today, titled with
-the question, its context the question with its options, what it
-blocked and its Insight, its decision the answer, its consequences
-the entries the question blocked, which are to be written from the
-answer, `answers` the question's ID and `decidedBy` the stakeholder;
-with `--source` it is stated, citing that source with the answer as
-what it says; with `--record` it is stated, citing the communication
-record with the answer as what it says, which `specarch log` prints
-as the line to run after recording an answer (ADR-220). When the question blocked a decision the
-specification holds, the record rests on it: `restsOn` names each
-such decision once, in the order of `blocks`, on meta-model 1.0 and
-later, which have the key, and the consequences say so (ADR-208).
+its own, under the next ID. That ID is `ADR-` and the largest number
+any decision carries plus one, at least three digits, `ADR-001` for
+the first. The record is accepted, dated `--date` or today, and titled
+with the question. Its context is the question with its options, what
+it blocked and its Insight. Its decision is the answer. Its
+consequences are the entries the question blocked, which are to be
+written from the answer. `answers` is the question's ID and
+`decidedBy` the stakeholder. With `--source` it is stated, citing that
+source with the answer as what it says. With `--record` it is stated,
+citing the communication record with the answer as what it says
+(ADR-220). `specarch log` prints that command as the line to run after
+recording an answer. The question can block a decision the
+specification holds. Then the record rests on it: `restsOn` names each
+such decision once, in the order of `blocks`. That holds on meta-model
+1.0 and later, which have the key, and the consequences say so
+(ADR-208).
 
 Takes the question's entry out of the file that holds it by editing
-the text, as the marks are written (ADR-066): the lines from the
-entry's key to the last line of its value, with the problem marks
-above it, and the `questions` key with them when the entry was its
-only one; a file left with nothing but blank and comment lines is
-removed. An entry not written in block style, whose key does not
-start its line, is refused with the line, to be taken out by hand.
-The edited text is read again before it is written, and refused
-when it does not hold every other entry the file held.
+the text, as the marks are written (ADR-066). It takes out the lines
+from the entry's key to the last line of its value, with the problem
+marks above it. When the entry was the only one, it takes out the
+`questions` key with them. It removes a file left with nothing but
+blank and comment lines. It refuses an entry not written in block
+style, whose key does not start its line, with the line, to be taken
+out by hand. It reads the edited text again before it writes it. It
+refuses the edit when the text does not hold every other entry the
+file held.
 
 Prints one line per entry the question blocked, so that the agent
-writes them: for a pointer, the file and line of the deepest entry
-that exists, the pointer, and the keys missing there; for a stage or
-a section, its name; each ending with the origin and decision the
-entry is to carry. For a pointer into a decision it prints instead
-that the new record rests on it, that the decision keeps its own
-origin, since no decision is decided by another (origin_decision),
-or that it is superseded by the new record when the answer replaces
-it, and the keys to write only when keys of it are missing; before
-meta-model 1.0 it says to add `restsOn` after `specarch upgrade`
-(ADR-208). A must question's covering ends with the question,
-so the keys it covered are errors until they are written; `validate`
-holds the agent to it.
+writes them. For a pointer, the line gives the file and line of the
+deepest entry that exists, the pointer, and the keys missing there.
+For a stage or a section, it gives its name. Each line ends with the
+origin and decision the entry is to carry. For a pointer into a
+decision it prints other things instead. It prints that the new record
+rests on it. It also prints that the decision keeps its own origin, since no
+decision is the origin of another (origin_decision). Or it prints that
+the new record supersedes it, when the answer replaces it. It prints
+the keys to write only when keys of it are missing. Before meta-model
+1.0 it says to add `restsOn` after `specarch upgrade` (ADR-208). A
+must question's covering ends with the question. So the keys it
+covered are errors until they are written, and `validate` holds the
+agent to it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 118 words, more than 25 for a description; sentence 2 is in the passive voice ("is decided by"); put who acts first; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 96 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 7 has 65 words, more than 25 for a description; sentence 10 has 54 words, more than 25 for a description; sentence 11 has 68 words, more than 25 for a description; sentence 11 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/options/source/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/options/record/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/options/dry-run/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/writes/1/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decide.yaml#/commands/decide/why]
-
-**Insight:** An answered question is a decision with a context, a decision and consequences, and the question leaves the specification because it is no longer true that the thing is unknown; writing both by hand is the step an agent got wrong most often, the record under a taken number or the question left in. The command writes what can be derived and prints what cannot, the entries to write from the answer, rather than guessing at them. The file is edited as text so that the author's own formatting and comments stay, as the marks leave them.
+**Insight:** An answered question is a decision with a context, a decision and consequences. The question leaves the specification because it is no longer true that the thing is unknown. Writing both by hand is the step an agent got wrong most often: the record under a taken number, or the question left in. The command writes what can be derived. It prints what cannot, the entries to write from the answer, rather than guessing at them. The command edits the file as text so that the author's own formatting and comments stay, as the marks leave them.
 
 **Note:** From Documenting architecture decisions, 2011: A decision record holds the context, the decision and its consequences; a decision is superseded by a later one rather than edited. <https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions>
 
@@ -1277,14 +1272,14 @@ holds the agent to it.
 | `<folder>` | string | yes | The folder holding the specification. |
 | `--by` | string | yes | The stakeholder who decided, by key; a role, never a person. With --record, the role the record names as from. |
 | `--answer` | string | yes | The answer, as the stakeholder gave it; the record's decision. |
-| `--source` | string |   | The key of the source the answer rests on, declared in the root file; an interview for an answer given in words, a document for material provided. One of --source and --record is required when the specification tracks origin. |
-| `--record` | string |   | The communication record of the answer given, by ID, written by specarch log with type answer and the question under its links; the decision cites it. Not with --source. |
+| `--source` | string |   | The key of the source the answer rests on, declared in the root file. It is an interview for an answer given in words, and a document for material provided. One of --source and --record is required when the specification tracks origin. |
+| `--record` | string |   | The communication record of the answer given, by ID. specarch log writes it with type answer and the question under its links. The decision cites it. Not with --source. |
 | `--date` | date |   | The date of the decision, as YYYY-MM-DD. Today when not given. |
-| `--dry-run` | bool |   | Check the question and the answer and write nothing; print the blocked entries, then the decision record it would write and the question file it would edit or remove, as would write <path> and would remove <path>. |
+| `--dry-run` | bool |   | Check the question and the answer and write nothing. Print the blocked entries. Then print the decision record it would write and the question file it would edit or remove, as would write <path> and would remove <path>. |
 
 Reads `{folder}`: The specification and its implementation files.
 
-Writes `design/decisions/<ID>.yaml`: The decision record, under the next ID; refused when a file of that name exists; `the file that holds the question`: Without the question's entry, and without the questions key when the entry was its only one; removed when nothing but blank and comment lines is left.
+Writes `design/decisions/<ID>.yaml`: The decision record, under the next ID; refused when a file of that name exists; `the file that holds the question`: Without the question's entry, and without the questions key when the entry was its only one. Removed when nothing but blank and comment lines is left.
 
 Standard output: The errors of an invalid specification, then one line per entry the question blocked, with the file and line, the pointer and the keys missing there.
 
@@ -1305,27 +1300,23 @@ sequenceDiagram
 ### Command decision why
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Finds
-the decision by its ID among the specification's decisions; refuses
-when there is none of that ID, naming the ones there are. An
+specification. Then it works on what could be read (ADR-065). Finds
+the decision by its ID among the specification's decisions. When there
+is none of that ID, it refuses and names the ones there are. An
 implementation file's decisions are not walked.
 
-Prints a summary line, how many decisions the decision rests on
-through any number of `restsOn` links, then one line per decision
-of the chain, each decision after the ones it rests on and the
-decision asked about last: its ID, its title, its status and date,
-the decision that supersedes it when one does, the decisions it
-rests on, and the ideas in records/ideas/ beside the specification
-whose became names it, as "from idea" and their IDs. A decision in
-the chain is printed once, where it is first
-reached. A decision that rests on nothing prints the summary and its
-own line.
+Prints a summary line first. It says how many decisions the decision
+rests on through any number of `restsOn` links. Then it prints one
+line per decision of the chain. Each decision comes after the ones it
+rests on, and the decision asked about comes last. A line gives the
+decision's ID, its title, its status and date, and the decision that
+supersedes it when one does. It also gives the decisions it rests on.
+It gives the ideas in records/ideas/ beside the specification whose
+became names it, as "from idea" and their IDs. A decision in the chain
+is printed once, where it is first reached. A decision that rests on
+nothing prints the summary and its own line.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decision.yaml#/commands/decision why/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decision.yaml#/commands/decision why/why]
-
-**Insight:** A decision rests on earlier ones, and a reader about to change it reconstructs that chain by hand from the records; the toolchain holds the links, so it answers the question before the change, which is the cost the goal names. The chain is printed earliest first because that is the order the decisions were taken in and the order a reader needs them to follow the reasoning.
+**Insight:** A decision rests on earlier ones. A reader about to change it reconstructs that chain by hand from the records. The toolchain holds the links, so it answers the question before the change, which is the cost the goal names. The chain is printed earliest first, because that is the order the decisions were taken in. It is also the order a reader needs them in to follow the reasoning.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -1351,24 +1342,20 @@ sequenceDiagram
 ### Command decision rests
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Finds
-the decision by its ID among the specification's decisions; refuses
-when there is none of that ID, naming the ones there are. An
+specification. Then it works on what could be read (ADR-065). Finds
+the decision by its ID among the specification's decisions. When there
+is none of that ID, it refuses and names the ones there are. An
 implementation file's decisions are not walked.
 
-Prints a summary line, how many decisions rest on the decision
-through any number of `restsOn` links, then the decision's own line
-and one line per decision that rests on it, the ones resting on it
-directly first, then the ones resting on those, each line as
-`decision why` prints it, with the ideas it came from. A decision is printed once, where it is
-first reached. A decision nothing rests on prints the summary and
-its own line.
+Prints a summary line first. It says how many decisions rest on the
+decision through any number of `restsOn` links. Then it prints the
+decision's own line and one line per decision that rests on it. The
+ones resting on it directly come first, then the ones resting on
+those. Each line is as `decision why` prints it, with the ideas it
+came from. A decision is printed once, where it is first reached. A
+decision nothing rests on prints the summary and its own line.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decision.yaml#/commands/decision rests/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/decision.yaml#/commands/decision rests/why]
-
-**Insight:** Before a decision is superseded, the reader wants to know what rests on it, since each of those rests on what is about to stop holding; read from the records by hand that is the search the toolchain can do, nearest first so that the decisions to look at first come first.
+**Insight:** Before someone supersedes a decision, the reader wants to know what rests on it. Each of those rests on what is about to stop holding. By hand, that is a search through the records, and the toolchain can do it. It prints the nearest first, so that the decisions to look at first come first.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -1529,60 +1516,52 @@ sequenceDiagram
 
 ### Command diff
 
-Validates both specifications first and prints the errors of one
-that has them; a specification with errors is compared as far as it
-can be read, and the command then exits 1 (ADR-065). Then lists
-every element added, changed
-or removed between them, one line each in pointer order, as
-`<impact> <added|changed|removed> <pointer>`, with the change that
-decided the impact of a changed element of the public interface
-after it. The impact follows Semantic Versioning: an element inside
-the system is patch whatever happens to it; on the public interface
-an addition is minor, a removal major, and a change the largest of
-its changes, a change that cannot be shown safe counting as major.
-After the change list, for each workflow of the new version that
-keeps its as-is under asIs, one line per part the move from the
-as-is to the to-be reaches, as `transition <pointer>: <part>:
-<items>`, the items joined by semicolons: the parts workflow, steps,
-approvers and performers, operations, pages and tests, the same
-list the changes document writes (ADR-236).
+Validates both specifications first and prints the errors of one that
+has them. A specification with errors is compared as far as it can be
+read, and the command then exits 1 (ADR-065). Then it lists every
+element added, changed or removed between them, one line each in
+pointer order. A line is `<impact> <added|changed|removed> <pointer>`.
+For a changed element of the public interface, the change that decided
+the impact follows. The impact follows Semantic Versioning. An element
+inside the system is patch whatever happens to it. On the public
+interface an addition is minor and a removal major. A change is the
+largest of its changes, and a change that cannot be shown safe counts
+as major. After the change list come the transitions of each workflow
+of the new version that keeps its as-is under asIs. There is one line
+per part the move from the as-is to the to-be reaches, as `transition
+<pointer>: <part>: <items>`. Semicolons join the items. The parts are
+workflow, steps, approvers and performers, operations, pages and
+tests, the same list the changes document writes (ADR-236).
 
-Then it checks the release of the new version, read from the
-records beside the new folder: that its version steps from the old
-one by at least the largest impact (version), and that a change
-request or defect it includes names every element in the list
-(covered). When both folders carry the same `info.version`, as the
-approved commit and the working tree do inside one pre-release
-during a round of acceptance, the version check is left out and
-only the coverage is checked, against the release record of that
-version (ADR-224). That holds only for a version not yet released:
-when a release record beside the old folder marks that exact
-version released, the version check fails, naming the record and
-the version to step to, since a released version is never given to
-another release. It fails with no element changed as well: a
-release of only defect fixes changes no element, and this check is
-the only one that catches it keeping the shipped version; a
-released tree compared with itself fails it too, and is not a
-step of a release. A version that is not a semantic version fails the
-version check, naming the version and the folder, and the release
-is not checked further. Each failed check is one line starting
-`error:`; an
-element the records cannot be shown to name because the release
-includes an ID kept in a tracker is a line starting `warning:`.
+Then it checks the release of the new version, read from the records
+beside the new folder. Its version must step from the old one by at
+least the largest impact (version). A change request or defect it
+includes must name every element in the list (covered). Both folders
+can carry the same `info.version`, as the approved commit and the
+working tree do inside one pre-release during a round of acceptance.
+Then the version check is left out, and only the coverage is checked,
+against the release record of that version (ADR-224). That holds only
+for a version not yet released. A release record beside the old folder
+can mark that exact version released. Then the version check fails,
+naming the record and the version to step to, since a released version
+is never given to another release. It fails with no element changed as
+well. A release of only defect fixes changes no element, and this
+check is the only one that catches it keeping the shipped version. A
+released tree compared with itself fails it too, and is not a step of
+a release. A version that is not a semantic version fails the version
+check, naming the version and the folder. Then the release is not
+checked further. Each failed check is one line starting `error:`. The
+release can include an ID kept in a tracker, so the records cannot be
+shown to name an element. Such an element is a line starting
+`warning:`.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 56 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; sentence 6 has 44 words, more than 25 for a description; sentence 7 has 45 words, more than 25 for a description; sentence 8 has 48 words, more than 25 for a description; sentence 10 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/diff.yaml#/commands/diff/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/diff.yaml#/commands/diff/arguments/0/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/diff.yaml#/commands/diff/why]
-
-**Insight:** The validator sees one version at a time, so it can check what a release record says but not whether the specification changed the way the record says. Only a comparison of the two versions can tell that a release called minor removed an operation, or that an element changed with no change request behind it.
+**Insight:** The validator sees one version at a time. So it can check what a release record says, but not whether the specification changed the way the record says. Only a comparison of the two versions can tell that a release called minor removed an operation. Only a comparison can tell that an element changed with no change request behind it.
 
 **Note:** From Semantic Versioning, 2.0.0, clause rules 6 to 8: The patch version steps for fixes that keep the interface, the minor version for additions that keep it, and the major version for changes that break it. <https://semver.org/spec/v2.0.0.html>
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
-| `<old>` | string | yes | The folder of the earlier specification, normally the previous release's tag checked out on its own, or the approval record's commit checked out on its own for a second approval. |
+| `<old>` | string | yes | The folder of the earlier specification. It is normally the previous release's tag checked out on its own. For a second approval, it is the approval record's commit checked out on its own. |
 | `<new>` | string | yes | The folder of the later specification, normally the working tree. |
 
 Reads `{old}`: The earlier specification; `{new}`: The later specification; `records/ beside {new}`: The release record of the new version and the change and defect records it includes; `records/ beside {old}`: The release record of the old version, read only when both folders carry the same info.version, to tell whether that version has shipped.
@@ -4039,54 +4018,49 @@ sequenceDiagram
 
 ### Command facts
 
-Reads a committed folder of code with the reader of its language and
+Reads a committed folder of code with the reader of its language. It
 writes the code-facts dump that specarch extract of that language
-reads (docs/reading-code.md, ADR-116): the version of the format,
-the reader's name and version, the folder's path from its
-repository's root, the commit that last changed it, every tracked
-file the reader reads with the number of its syntax errors, and
-every fact the reader gives. It is what tools/code-facts/dump-*.sh
-run in a checkout, so a team with the installed binary and no
-checkout makes the same dump.
+reads (docs/reading-code.md, ADR-116). The dump holds the version of
+the format, the reader's name and version, and the folder's path from
+its repository's root. It holds the commit that last changed the
+folder. It holds every tracked file the reader reads, with the number
+of its syntax errors, and every fact the reader gives. It is what
+tools/code-facts/dump-*.sh run in a checkout. So a team with the
+installed binary and no checkout makes the same dump.
 
 The folder is read in its git repository, run without the user's or
-the system's configuration; a folder with changes not committed or
-files neither tracked nor ignored is refused, naming them, and so is
-one no commit has changed, since no commit would name what the facts
-were read from. A dump file in another repository than the code's,
-one holding the code's as a submodule, names that submodule's folder
-as its repository, so extract reads the code at the commit the
-gitlink pins; a dump file in a repository that does not hold the
-code's is refused.
+the system's configuration. A folder with changes not committed, or
+with files neither tracked nor ignored, is refused, and the refusal
+names them. A folder no commit has changed is refused too, since no
+commit would name what the facts were read from. A dump file can be in
+another repository than the code's, one holding the code's as a
+submodule. Then the dump names that submodule's folder as its
+repository, so extract reads the code at the commit the gitlink pins.
+A dump file in a repository that does not hold the code's is refused.
 
 javascript reads the tracked JavaScript, TypeScript and Vue files
-and the tsconfig.json and jsconfig.json files under the folder, not
-the .d.ts files, with the TypeScript compiler inside this binary
-(third_party/typescript-go) and its Vue reader, and reads no file
-outside them: no node_modules, no Node. swift and dart read the
-tracked .swift or .dart files with the reader of readers/swift or
-readers/dart, which this binary holds with the lock file that pins
-every dependency: it is written once into the user's cache
-(`$XDG_CACHE_HOME/specarch/readers/<language>-<hash>`, else the
-operating system's cache folder), named by a hash of its files, and
-built there with the language's toolchain (swift build, or dart pub
-get --enforce-lockfile), whose progress is printed on standard
-error. Nothing is written into the folder read.
+under the folder, and the tsconfig.json and jsconfig.json files there.
+It does not read the .d.ts files. It uses the TypeScript compiler
+inside this binary (third_party/typescript-go) and its Vue reader. It
+reads no file outside them: no node_modules, no Node. swift and dart
+read the tracked .swift or .dart files with the reader of
+readers/swift or readers/dart. This binary holds that reader with the
+lock file that pins every dependency. The reader is written once into
+the user's cache, named by a hash of its files. The cache is
+`$XDG_CACHE_HOME/specarch/readers/<language>-<hash>`, else the
+operating system's cache folder. The reader is built there with the
+language's toolchain (swift build, or dart pub get
+--enforce-lockfile), and its progress is printed on standard error.
+Nothing is written into the folder read.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 44 words, more than 25 for a description; sentence 6 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/facts.yaml#/commands/facts/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/facts.yaml#/commands/facts/options/dry-run/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/facts.yaml#/commands/facts/why]
-
-**Insight:** A team that installs the binary has no checkout of this repository, so the readers come with the binary; the JavaScript reader is the TypeScript compiler's own Go source inside it, and the Swift and Dart readers, which need their own toolchains, are built from the pinned files it carries.
+**Insight:** A team that installs the binary has no checkout of this repository, so the readers come with the binary. The JavaScript reader is the TypeScript compiler's own Go source inside it. The Swift and Dart readers need their own toolchains, so the binary builds them from the pinned files it carries.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
 | `<language>` | string | yes | The reader to run. |
 | `<folder>` | string | yes | The committed folder to read. |
 | `<dump>` | string | yes | The dump file to write, in an existing folder. |
-| `--dry-run` | bool |   | Read the folder and write nothing; print the dump it would write, and for the Swift or the Dart reader the cache folder it would write the reader into when it is not there yet, as would write <path>, without building or running that reader. |
+| `--dry-run` | bool |   | Read the folder and write nothing. Print the dump it would write. For the Swift or the Dart reader, the cache folder may not hold the reader yet. Then also print the folder it would write the reader into, as would write <path>. Do not build or run that reader. |
 
 Reads `{folder}`: The tracked files of the folder's language, at the commit that last changed it.
 
@@ -4109,92 +4083,97 @@ sequenceDiagram
 
 ### Command gaps
 
-Validates its input first, prints the problems of each estate
+Validates its input first. It prints the problems of each estate
 given, one line each as validate prints them, since no module's
-document holds them (ADR-113), and prints the open questions document
-of a specification with errors too (ADR-065), the text
-`document questions` writes, from its title: the counts by
-priority, the decisions each stakeholder must take and the material
-each must provide, a material question counted only as the second,
-the elements by origin when the specification tracks it,
-the errors, one problem line each, when it has any, the decision
-questions of what could be read grouped by stage in
-life-cycle order and within a stage by priority then ID, then the
-material questions in a group of their own, Material to provide, in
-the same order (ADR-120), each with
-who decides, or for material whom it is needed from, what it blocks (and for a blocked element, which keys
-are missing there), the name it gives for the key it blocks with
-the file and line of the element that leaves the key out, its
-options, the decision that opened it when one did, with the
-questions that decision answered, and so on back along the chain,
-its Insight and Notes; then the references into other
-specifications that are not resolved, each with where it stands,
-the specification and version it names, and what it waits on (the
-specification not given, or the must question that blocks the
-element there); then, when
-a source lists its clauses, the coverage: per such source, the
-elements each clause produced, how many clauses produced nothing,
-and the citations outside the listed clauses; then the outputs, one row per document target and per code target the
-implementation files name, each ready, a draft (the questions and
-the errors that concern it) or waiting (the errors, the questions,
-and the approval that is missing or void), the questions given per
-stage as how many and the first three by priority then ID.
+document holds them (ADR-113). Then it prints the open questions
+document, of a specification with errors too (ADR-065). That is the
+text `document questions` writes, from its title. It gives the counts
+by priority. It gives the decisions each stakeholder must take and the
+material each must provide; a material question counts only as the
+second. It gives the elements by origin when the specification tracks
+it. When the specification has errors, it gives them, one problem line
+each. Then come the decision questions of what could be read. They go
+in groups by stage in life-cycle order, and within a stage by priority
+then ID. Then come the material questions in a group of their own,
+Material to provide, in the same order (ADR-120). Each question gives
+who decides, or for material whom it is needed from. It gives what it
+blocks, and for a blocked element, which keys are missing there. It
+gives the name it gives for the key it blocks, with the file and line
+of the element that leaves the key out. It gives its options, and the
+decision that opened it when one did. With that decision come the
+questions that decision answered, and so on back along the chain. Last
+come its Insight and Notes.
 
-With `--next` it prints, after the same problem lines, for each
-specification given only the one open question to put to a person
-next (ADR-209): ranked first by priority, must, should, could; then
-by how many outputs it holds up, the documents of the outputs table
-whose sections it blocks and code generation, more first; then by
-how many entries it blocks, more first; then by stage in life-cycle
-order; then by ID as gaps orders IDs. A line names the
-specification, the question with its priority and kind, and how
-many questions are open; then the question; who decides it, or for
-material whom it is needed from; what it blocks, with the keys
-missing there; the outputs it holds up; why it is asked, the
-question's why, or what to say when none is written; its options,
-each on its line with a Consequences line under it, the text the
-question gives for it under consequences or what to explain when
-none is written (ADR-255); and the decide command that records the
-answer, with the question,
-the stakeholder, the folder and `--source` naming the interview
-source the root file declares, for material the document source,
-or saying which to declare when there is none or which to choose
-when there are several. A specification without an open question
-prints that it has none. The text ends with the rule for whoever
-puts the question: say what it is about and what it blocks,
-explain every option and its consequences before naming any by its
-number, then recommend one and why. The errors of an invalid specification are
-printed first as problem lines, and its next question is still
-ranked from what could be read. With `--json` the output object
-holds `next`, one entry per specification: `specification` (the
-root file), `openQuestions`, and `question`, null when none is
-open, with `id`, `question`, `kind`, `priority`, `decidedBy`,
-`stage`, `blocks`, `missing` (the keys missing per blocked
-pointer), `holdsUp`, `options`, `consequences` (what follows from
-each option, keyed by the option's text, only those written),
-`insight`, `certainty` and `names`
-as the question has them, `decide` (the command as arguments, the
-answer as `<answer>`) and `recommendation`, always null: the agent
-fills it with the answer it recommends and why before it puts the
-question (`specarch help asking`).
+Then come the references into other specifications that are not
+resolved. Each gives where it stands, and the specification and
+version it names. Each gives what it waits on: the specification not
+given, or the must question that blocks the element there. Then, when
+a source lists its clauses, comes the coverage. For each such source,
+it gives the elements each clause produced and how many clauses
+produced nothing. It also gives the citations outside the listed
+clauses. Then come the outputs, one row per document target and per
+code target the implementation files name. Each output is ready, a
+draft or waiting. A draft gives the questions and the errors that
+concern it. Waiting gives the errors, the questions, and the approval
+that is missing or void. The questions are given per stage as how
+many, and the first three by priority then ID.
 
-The intent comes before any open question, on every profile
-(ADR-244): a specification with requirements and no problem, as the
-validator's `problem_missing` sees it, and then the first accepted
-goal with no measure or no target, is printed in its place, naming
-the rule and the pointer, the question in plain words, who to ask
-(the owner of the system), the keys the answer is written as, and
-the open question ranked first that comes after it. With `--json`
-each entry holds `intent`, null when there is none, with `rule`,
-`pointer`, `question` and `keys`, beside `question` as before. The
-exit status stays that of the open questions and the errors alone:
-nothing refuses a specification for missing intent.
+With `--next` it prints the same problem lines. Then, for each
+specification given, it prints only the one open question to put to a
+person next (ADR-209). Priority ranks first: must, should, could. Then
+comes how many outputs it holds up, more first. These outputs are the
+documents of the outputs table whose sections it blocks, and code
+generation. Then comes how many entries it blocks, more first. Then
+comes the stage in life-cycle order, then the ID as gaps orders IDs. A
+line names the specification, the question with its priority and kind,
+and how many questions are open. Then comes the question. Then come
+who decides it, or for material whom it is needed from, and what it
+blocks, with the keys missing there. Then come the outputs it holds
+up. Then comes why it is asked: the question's why, or what to say
+when none is written. Then come its options, each on its line with a
+Consequences line under it (ADR-255). That line is the text the
+question gives for the option under consequences, or what to explain
+when none is written. Last comes the decide command that records the
+answer. It holds the question, the stakeholder, the folder and
+`--source`. `--source` names the interview source the root file
+declares, or for material the document source. When there is none, it
+says which to declare. When there are several, it says which to
+choose. A specification without an open question prints that it has
+none.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 328 words, more than 25 for a description; sentence 2 has 77 words, more than 25 for a description; sentence 3 has 137 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 7 has 93 words, more than 25 for a description; sentence 8 has 77 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/gaps.yaml#/commands/gaps/description]
+The text ends with the rule for whoever puts the question. Say what it
+is about and what it blocks. Explain every option and its consequences
+before naming any by its number. Then recommend one and why. The
+errors of an invalid specification are printed first as problem lines.
+Its next question is still ranked from what could be read. With
+`--json` the output object holds `next`, one entry per specification.
+An entry holds `specification` (the root file), `openQuestions`, and
+`question`, null when none is open. The question has `id`, `question`,
+`kind`, `priority`, `decidedBy`, `stage` and `blocks`. It has
+`missing`, the keys missing per blocked pointer, and `holdsUp` and
+`options`. It has `consequences`, what follows from each option, keyed
+by the option's text, only those written. It has `insight`,
+`certainty` and `names` as the question has them. It has `decide`, the
+command as arguments, with the answer as `<answer>`. It has
+`recommendation`, always null. The agent fills it with the answer it
+recommends and why before it puts the question (`specarch help
+asking`).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/gaps.yaml#/commands/gaps/why]
+The intent comes before any open question, on every profile (ADR-244).
+The first gap in the intent is printed in the question's place. The
+first such gap is a specification with requirements and no problem, as
+the validator's `problem_missing` sees it. The next is the first
+accepted goal with no measure or no target. The entry names the rule
+and the pointer and the question in plain words. It names who to ask
+(the owner of the system) and the keys the answer is written as. It
+names the open question ranked first that comes after it. With
+`--json` each entry holds `intent`, beside `question` as before.
+`intent` is null when there is none, and otherwise holds `rule`,
+`pointer`, `question` and `keys`. The exit status stays that of the
+open questions and the errors alone. Nothing refuses a specification
+for missing intent.
 
-**Insight:** The owner and the agent run validate after every edit, so validate counts the open questions and lists none; this verb is the list, with what each question holds up, so that the next decision is always in view. The same text is the document, because the people who decide read documents, not terminals.
+**Insight:** The owner and the agent run validate after every edit, so validate counts the open questions and lists none. This verb is the list, with what each question holds up, so that the next decision is always in view. The same text is the document, because the people who decide read documents, not terminals.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.6.3: The closure of to-be-determined and to-be-resolved items against plan is a measure of the requirements work. <https://www.iso.org/standard/72089.html>
 
@@ -4530,29 +4509,26 @@ sequenceDiagram
 
 ### Command guide
 
-Without --agent it prints the steps of the work in order, from a
-specification written first to code generated and checked, then
-each command's synopsis and summary.
+Without --agent it prints the steps of the work in order. They go from
+a specification written first to code generated and checked. Then it
+prints each command's synopsis and summary.
 
-With --agent it prints the guide for an agent, as Markdown: what
-SpecArch is; the formats it writes and reads; the workflow (pin the
-program, specification first, validate after every edit, gaps and
-decide for the open questions, document and approve, generate and
-generate --check, extract and merge for a system that exists,
-upgrade when the formats move); how to read a problem line and the
-problems file; when to stop and ask the owner; the limits (no
-promise of complete generation, hand-written islands); the
-conventions of every command (--json, --dry-run, exit statuses, no
-prompts) and the error codes of --json; every command with its exit
-statuses; then the plug-ins found on PATH. Each fact is the one
-capabilities --json lists under the same name, and the repository's
-AGENTS.md holds the same text up to the plug-ins.
+With --agent it prints the guide for an agent, as Markdown. It says
+what SpecArch is, and the formats it writes and reads. It gives the
+workflow: pin the program, specification first, validate after every
+edit, gaps and decide for the open questions. The workflow goes on:
+document and approve, generate and generate --check, extract and merge
+for a system that exists, upgrade when the formats move. It says how
+to read a problem line and the problems file, and when to stop and ask
+the owner. It gives the limits (no promise of complete generation,
+hand-written islands). It gives the conventions of every command
+(--json, --dry-run, exit statuses, no prompts) and the error codes of
+--json. It gives every command with its exit statuses, then the
+plug-ins found on PATH. Each fact is the one capabilities --json lists
+under the same name. The repository's AGENTS.md holds the same text up
+to the plug-ins.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 113 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/guide.yaml#/commands/guide/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/guide.yaml#/commands/guide/why]
-
-**Insight:** An agent that follows the order of work, and stops where the owner decides, makes a specification the owner can trust; the same text in AGENTS.md and in the program keeps the two from drifting.
+**Insight:** An agent that follows the order of work, and stops where the owner decides, makes a specification the owner can trust. The same text in AGENTS.md and in the program keeps the two from drifting.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -4576,38 +4552,32 @@ sequenceDiagram
 
 ### Command help
 
-Without a topic it prints the usage and the list of topics. A topic
-is an area, with a short guide of its own (format, extract,
-validate, generate, upgrade, gaps, asking, start, plugins,
-conventions, examples, agents, situations (one entry per situation:
-when it happens and what to run)),
-or a command's name, `idioms-diff` or `idioms diff` for the
-subcommand. A command's topic prints the command's reference made
-from its definition in this specification: the synopsis, the
-summary, each argument and option, what it prints, what it writes,
-and each exit status with what to do about it; after the area's
-guide when the command has one. The plugins topic also lists the
-plug-ins found on PATH now and what each says it writes and does
-not write.
+Without a topic it prints the usage and the list of topics. A topic is
+an area or a command's name. An area has a short guide of its own. The
+areas are format, extract, validate, generate, upgrade, gaps, asking,
+start, plugins, conventions, examples, agents and situations. The
+situations topic has one entry per situation, with when it happens and
+what to run. A topic can also be `idioms-diff` or `idioms diff` for
+the subcommand. A command's topic prints the command's reference made
+from its definition in this specification. The reference gives the
+synopsis, the summary, each argument and option, what it prints and
+what it writes. It gives each exit status with what to do about it.
+When the command has an area guide, the reference comes after it. The
+plugins topic also lists the plug-ins found on PATH now and what each
+says it writes and does not write.
 
 The text is built into the program from docs/help and from
-spec/design/commands, so an installed program explains exactly the
-commands it was built with, with no source checkout or docs folder.
-It is plain text, wrapped for an 80-column terminal, with no colour
-or terminal codes. `-h` and `--help` given as the command are help
-with no topic.
+spec/design/commands. So an installed program explains exactly the
+commands it was built with, with no source checkout or docs folder. It
+is plain text, wrapped for an 80-column terminal, with no colour or
+terminal codes. `-h` and `--help` given as the command are help with
+no topic.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/help.yaml#/commands/help/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is printed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/help.yaml#/commands/help/arguments/0/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/help.yaml#/commands/help/why]
-
-**Insight:** An installed program is often all a person or an agent has; the guide to each area and each command's reference come with it, at its own version.
+**Insight:** An installed program is often all a person or an agent has. The guide to each area and each command's reference come with it, at its own version.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
-| `<topic>` | string, one or more |   | An area or a command; the list is printed by help with no topic. |
+| `<topic>` | string, one or more |   | An area or a command. Help with no topic prints the list. |
 
 Reads `PATH`: The folders searched for specarch-gen-* plug-ins, for the plugins topic only; each is run with --capabilities.
 
@@ -4628,19 +4598,17 @@ sequenceDiagram
 ### Command idioms
 
 Validates its input first and prints nothing but the errors from a
-specification that has them. Then prints, for every implementation
-file of every specification, its path and one line per idiom: every
-shipped idiom and every one of the project's own that applies to the
-file, by its stacks and by the keywords the specification uses, with
-its version and how it applies: shipped, overridden (by which file,
-copied from which version, replacing which parts), the project's own,
-or excluded; an override's or an exclusion's reason follows.
+specification that has them. Then it prints, for every implementation
+file of every specification, its path and one line per idiom. It lists
+every shipped idiom and every one of the project's own that applies to
+the file. An idiom applies by the file's stacks and by the keywords
+the specification uses. A line gives the idiom's version and how it
+applies. It is shipped, overridden, the project's own, or excluded.
+For an override, the line says by which file, copied from which
+version, and replacing which parts. An override's or an exclusion's
+reason follows.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms/why]
-
-**Insight:** The shipped idioms apply without a word in the implementation file, so a reader needs one place that says which ones do, and where the project deviates.
+**Insight:** The shipped idioms apply without a word in the implementation file. So a reader needs one place that says which ones do, and where the project deviates.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -4664,18 +4632,14 @@ sequenceDiagram
 
 ### Command idioms diff
 
-Validates its input first, as idioms does. Then, for every
-implementation file that overrides the named idiom, prints the
+Validates its input first, as idioms does. Then it looks at every
+implementation file that overrides the named idiom. It prints the
 override's file, the version it was copied from and the version this
-program ships, and for each part it replaces and each stack the
-override renders, the shipped rendering and then the override's, as
+program ships. For each part it replaces and each stack the override
+renders, it prints the shipped rendering and then the override's, as
 YAML. With no override of the idiom, it says so.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms diff/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms diff/why]
-
-**Insight:** An override records the version it was copied from, and the validator warns when a newer one ships; this is how the project sees what changed before it moves.
+**Insight:** An override records the version it was copied from, and the validator warns when a newer one ships. This command is how the project sees what changed before it moves.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -4700,35 +4664,29 @@ sequenceDiagram
 
 ### Command init
 
-Writes `specarch.yaml` into the folder given, making the folder when
-it does not exist: the `$schema` line pinned to this release, the
-meta-model version, and `info` with the title and the version the
-format requires, `0.1.0`. The title is `--title`, or the folder's
-own name. With `--profile` the file names that profile under
-`info.profile`; without it no profile is written and the
-specification is on full (ADR-210). Nothing else is written: no
-entity, operation or stage to rename or delete, since a placeholder
-is a definition nobody made. `specarch help start` shows the next
-step, a first entity and operation that validate.
+Writes `specarch.yaml` into the folder given, and makes the folder
+when it does not exist. The file holds the `$schema` line pinned to
+this release and the meta-model version. It holds `info` with the
+title and the version the format requires, `0.1.0`. The title is
+`--title`, or the folder's own name. With `--profile` the file names
+that profile under `info.profile`. Without it no profile is written
+and the specification is on full (ADR-210). Nothing else is written:
+no entity, operation or stage to rename or delete. A placeholder is a
+definition nobody made. `specarch help start` shows the next step, a
+first entity and operation that validate.
 
-The intent comes first (ADR-244): `--problem` writes
-`problem.statement`, each `--goal` a goal `GOAL-n` with status
-`proposed`, and each `--out-of-scope` an entry `OUT-n`, so the
+The intent comes first (ADR-244). `--problem` writes
+`problem.statement`. Each `--goal` writes a goal `GOAL-n` with status
+`proposed`. Each `--out-of-scope` writes an entry `OUT-n`. So the
 analyst answers in sentences and the keys are written for them.
-When standard input is a terminal and none of the three is given,
-init asks the three questions there on standard error, an empty
-answer skipping one; on a pipe or in a script it asks nothing.
+Standard input can be a terminal while none of the three is given.
+Then init asks the three questions there on standard error, and an
+empty answer skips one. On a pipe or in a script it asks nothing.
 
-A folder that already holds `specarch.yaml` is refused and nothing
-is written: init never overwrites a specification.
+A folder that already holds `specarch.yaml` is refused and nothing is
+written: init never overwrites a specification.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/init.yaml#/commands/init/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/init.yaml#/commands/init/writes/0/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/init.yaml#/commands/init/why]
-
-**Insight:** The first minutes decide whether a small project uses SpecArch at all. Spec Kit's init writes a project skeleton in one command; this init writes only what the format requires, since every key beyond it is a decision the author has not made yet, and a placeholder would be a definition the validator reads as made. The title from the folder's name is a fact, not a guess, and is one word to change. Refusing an existing specarch.yaml, rather than merging into it, keeps the command one that cannot lose work.
+**Insight:** The first minutes decide whether a small project uses SpecArch at all. Spec Kit's init writes a project skeleton in one command. This init writes only what the format requires. Every key beyond it is a decision the author has not made yet. A placeholder would be a definition the validator reads as made. The title from the folder's name is a fact, not a guess, and is one word to change. Init refuses an existing specarch.yaml, rather than merging into it. That keeps the command one that cannot lose work.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -4742,7 +4700,7 @@ is written: init never overwrites a specification.
 
 Reads `{folder}/specarch.yaml`: Only whether it exists, to refuse overwriting it.
 
-Writes `{folder}/specarch.yaml`: The smallest specification that validates: the $schema line, specarch and info with title, version and, when --profile is given, profile, then the problem, goals and out-of-scope entries given or answered.
+Writes `{folder}/specarch.yaml`: The smallest specification that validates. It holds the $schema line, specarch, and info with title, version and, when --profile is given, profile. Then it holds the problem, goals and out-of-scope entries given or answered.
 
 Standard output: The path written, or with --dry-run would write <path> and the text.
 
@@ -5044,52 +5002,48 @@ sequenceDiagram
 ### Command mcp
 
 Runs a server of the Model Context Protocol (MCP), revision
-2025-11-25, on the stdio transport: it reads JSON-RPC 2.0 messages
-from standard input, one per line, and writes each answer on
-standard output, one per line, and nothing else there. It runs until
-standard input ends, then exits 0. An agent's client starts it in
-the folder the paths are relative to (ADR-214).
+2025-11-25, on the stdio transport. It reads JSON-RPC 2.0 messages
+from standard input, one per line. It writes each answer on standard
+output, one per line, and nothing else there. It runs until standard
+input ends, then exits 0. An agent's client starts it in the folder
+the paths are relative to (ADR-214).
 
-It answers `initialize` with the revision the client asked for when
-it is one of 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05, and
-with 2025-11-25 otherwise; the tools capability; the server's name
-and version; and short instructions naming the guide tool. It
-answers `ping`, `tools/list` and `tools/call`; takes the
-notifications and answers none; and answers any other method,
-`server/discover` among them, with the JSON-RPC error -32601, so a
-client that tries the stateless 2026-07-28 revision first falls back
-to `initialize`.
+It answers `initialize` with the revision the client asked for when it
+is one of 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05. Otherwise
+it answers with 2025-11-25. The answer also holds the tools
+capability, the server's name and version, and short instructions
+naming the guide tool. It answers `ping`, `tools/list` and
+`tools/call`. It takes the notifications and answers none. It answers
+any other method with the JSON-RPC error -32601, `server/discover`
+among them. So a client that tries the stateless 2026-07-28 revision
+first falls back to `initialize`.
 
 `tools/list` lists the tools `specarch capabilities --json` lists,
-this command's own entry left out, each with its `name`, `title`,
-`description`, `inputSchema` and `annotations`: the same entries,
-made from the same command definitions, so the server can offer no
-input the program does not take. The plug-ins on PATH are found once,
-when the server starts: a plug-in installed later is listed after
-the client starts the server again.
+with this command's own entry left out. Each has its `name`, `title`,
+`description`, `inputSchema` and `annotations`. They are the same
+entries, made from the same command definitions, so the server can
+offer no input the program does not take. The server finds the
+plug-ins on PATH once, when it starts. It lists a plug-in installed
+later after the client starts the server again.
 
 `tools/call` runs the tool's command in this program, as `specarch
-<command> <inputs> --json` would run, and answers with the JSON
-object that run prints on standard output as `structuredContent`
-and as text, and, on exit status 2, the error object of standard
-error as a second text. Exit status 0 and 1 are results, 1 being a
-command that ran and found what it reports; exit status 2 sets
-`isError`. The inputs are given in the order of the command's
-synopsis: the arguments that are not repeated, each option as
-`--<name> <value>` (a boolean only when true, a list once per
-value), then the repeated arguments. An input the tool does not
-take, a required input left out, a value of the wrong type, or an
-argument that starts with `-` is answered with `isError` and the
-reason, before anything runs; a tool that is not listed is the
-JSON-RPC error -32602. A line that is not JSON is the error -32700,
-and a message that is not a JSON-RPC 2.0 request, a batch included,
--32600.
+<command> <inputs> --json` would run. It answers with the JSON object
+that run prints on standard output, as `structuredContent` and as
+text. On exit status 2 it adds the error object of standard error as a
+second text. Exit status 0 and 1 are results; 1 is a command that ran
+and found what it reports. Exit status 2 sets `isError`. The inputs go
+in the order of the command's synopsis. First come the arguments that
+are not repeated. Then comes each option as `--<name> <value>` (a
+boolean only when true, a list once per value). Then come the repeated
+arguments. Some inputs get an answer with `isError` and the reason,
+before anything runs. They are an input the tool does not take and a
+required input left out. They are also a value of the wrong type and
+an argument that starts with `-`. A tool that is not listed is the
+JSON-RPC error -32602. A line that is not JSON is the error -32700. A
+message that is not a JSON-RPC 2.0 request, a batch included, is the
+error -32600.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 10 has 35 words, more than 25 for a description; sentence 11 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/mcp.yaml#/commands/mcp/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/mcp.yaml#/commands/mcp/why]
-
-**Insight:** An agent's client finds a tool it is given far more readily than a command it has to be told about; the server makes every command one call away, with its inputs typed, and with no copy of the listing of its own, since each entry is the one capabilities --json prints. The command runs in this program, with the same code as on the command line, so a call and a command line give the same result.
+**Insight:** An agent's client finds a tool it is given far more readily than a command it has to be told about. The server makes every command one call away, with its inputs typed. It keeps no copy of the listing of its own, since each entry is the one capabilities --json prints. The command runs in this program, with the same code as on the command line. So a call and a command line give the same result.
 
 Reads `standard input`: The JSON-RPC 2.0 messages of the client, one per line; `PATH`: The folders searched for specarch-gen-* plug-ins, for tools/list and for a generate tool; each is run with --capabilities; `the paths of each call`: What the command called reads.
 
@@ -5451,65 +5405,71 @@ sequenceDiagram
 
 ### Command model
 
-Reads the specifications, implementation files and estates found
-under the paths given, as validate finds them, and prints one JSON
-document in RFC 8785's canonical form: object members sorted by
-their names as UTF-16 code units, no whitespace, every number as
-ECMAScript prints a double, then a newline. It is how an editor or
-another program reads a specification as specarch reads it, without
-a loader of its own, and both builds print the same bytes.
+Reads the specifications, implementation files and estates found under
+the paths given, as validate finds them. It prints one JSON document
+in RFC 8785's canonical form, then a newline. In that form, the names
+of object members, as UTF-16 code units, set their order. There is no
+whitespace, and every number is as ECMAScript prints a double. It is
+how an editor or another program reads a specification as specarch
+reads it, without a loader of its own. Both builds print the same
+bytes.
 
-The document holds `specarchModel`, the version of its shape, `1.0.0`;
-`program`, the program version; `specifications`, one per root file,
-sorted by it; `implementations`, the implementation files outside
-any specification; and `estates`, each estate file with its modules.
+The document holds `specarchModel`, the version of its shape, `1.0.0`.
+It holds `program`, the program version. It holds `specifications`,
+one per root file, sorted by it. It holds `implementations`, the
+implementation files outside any specification. It holds `estates`,
+each estate file with its modules.
 
-A specification has its `root` file, its `name` and `version` from
-`info` and its `metaModel` from `specarch`, each null when the file
-gives none; the merged `document` as plain values, what the schema
-validates; `positions`, which maps the JSON pointer of every node,
-`/` for the whole document as the problems file writes it, to the
-`file`, `line` and `column` where it starts: its key in a mapping, or
-the item in a list; `references`, every reference that resolves to an
-element of the specification, in document order, each with `from`,
-the pointer of the entry that refers, `to`, the pointer of the element,
-and `through`, the keyword that made it; `problems`, the problems
-found while reading it, such as a folder that is not a stage, a
-section in the wrong stage or a file that does not parse, in the
-problems file's form (`file`, `line`, `column`, `severity`, `path`,
-`rule`, `message`, `id`); and `implementations`, each implementation
-file inside it.
+A specification has its `root` file. It has its `name` and `version`
+from `info` and its `metaModel` from `specarch`, each null when the
+file gives none. It has the merged `document` as plain values, what
+the schema validates. It has `positions`, which maps the JSON pointer
+of every node to the `file`, `line` and `column` where it starts. The
+pointer of the whole document is `/`, as the problems file writes it.
+A node starts at its key in a mapping, or at the item in a list. It
+has `references`, every reference that resolves to an element of the
+specification, in document order. Each reference has `from`, the
+pointer of the entry that refers. It has `to`, the pointer of the
+element, and `through`, the keyword that made it. The specification
+has `problems`, the problems found while reading it. Examples are a
+folder that is not a stage, a section in the wrong stage or a file
+that does not parse. They are in the problems file's form (`file`,
+`line`, `column`, `severity`, `path`, `rule`, `message`, `id`). Last,
+it has `implementations`, each implementation file inside it.
 
-The references are made by `$ref`, when it is a pointer into the
-specification; by `satisfies`, `verifies` and `decidedIn` wherever
-they stand; and by the keywords that name an element by its name
-where the meta-model puts them: a relation's `target`, a guard's or a
-list's `entity`, a page's `entity`, a job's or a command's `reads` and
+These keywords make the references. `$ref` makes one when it is a
+pointer into the specification. `satisfies`, `verifies` and
+`decidedIn` make one wherever they stand. The keywords that name an
+element by its name make one where the meta-model puts them. A
+relation's `target`, a guard's or a list's `entity` and a page's
+`entity` name an entity or a view. A job's or a command's `reads` and
 `writes`, a workflow's `subject` and a test's `entity` name an entity
-or a view; `permission` on an operation, a command, a page, a page's
-action and a workflow's step, and a role's `permissions`, name a
-permission; a job's `role`, an approval's `approvers`, a client's
-`roles` and a signer's `role` name a role; `emits` on an operation, a
-job and a workflow, and a job trigger's `consumes`, name a channel's
-message; `calls` names a dependency; a menu's or a flow step's `page`
-and a test's `page` name a page; a workflow's `trigger`, a workflow
-step's `operation` and a test's `operation` name an operation by its
-operationId; an operation's `via` names a client, and a role's
-`through` names a permission by each key and a client by each item,
-with `through` as the keyword of both; and `callers`, `token`,
-`handshake`, `middlewares`, and a test's `command`, `job`,
-`process`, `route`, `workflow`, `flow` and `requirement` name the element of
-their section; a process's `jobs` names a job, its `configuration` a
-setting under configuration and its `monitors` a monitor. A
-reference that does not resolve is a problem of validate and is not
-listed; nor is a reference into another specification.
+or a view too. `permission` on an operation, a command, a page, a
+page's action and a workflow's step names a permission. A role's
+`permissions` name a permission too. A job's `role`, an approval's
+`approvers`, a client's `roles` and a signer's `role` name a role.
+`emits` on an operation, a job and a workflow names a channel's
+message, and so does a job trigger's `consumes`. `calls` names a
+dependency. A menu's or a flow step's `page` and a test's `page` name
+a page. A workflow's `trigger`, a workflow step's `operation` and a
+test's `operation` name an operation by its operationId. An
+operation's `via` names a client. A role's `through` names a
+permission by each key and a client by each item, with `through` as
+the keyword of both. `callers`, `token`, `handshake` and `middlewares`
+name the element of their section. A test's `command`, `job`,
+`process`, `route`, `workflow`, `flow` and `requirement` name the
+element of their section too. A process's `jobs` names a job, its
+`configuration` a setting under configuration and its `monitors` a
+monitor. A reference that does not resolve is a problem of validate
+and is not listed. A reference into another specification is not
+listed either.
 
-An implementation file has its `file`, its `stack`, its `document`,
-its `positions`, its `references`, the design pointers under
+An implementation file has its `file`, its `stack`, its `document` and
+its `positions`. It has its `references`: the design pointers under
 `implements` and a mapping's `design` that resolve in the
-specification it is in, and its `problems`, what of its YAML does
-not parse. An estate's module has its `name`, its `location` and
-`version` as the estate writes them, and `specification`, the root
+specification it is in. It has its `problems`, what of its YAML does
+not parse. An estate's module has its `name`, and its `location` and
+`version` as the estate writes them. It has `specification`, the root
 file of the specification read for it, or null.
 
 The validator's errors and warnings are not in the document: the
@@ -5517,11 +5477,7 @@ problems file and its SARIF form are their one list. A specification
 that does not validate is printed all the same, with every problem
 found while reading it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 160 words, more than 25 for a description; sentence 5 has 230 words, more than 25 for a description; sentence 5 is in the passive voice ("are made by"); put who acts first; sentence 7 has 41 words, more than 25 for a description; sentence 8 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/model.yaml#/commands/model/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/model.yaml#/commands/model/why]
-
-**Insight:** An editor shows a specification as specarch reads it only when it reads it through specarch; a second loader in another language would drift from the first.
+**Insight:** An editor shows a specification as specarch reads it only when it reads it through specarch. A second loader in another language would drift from the first.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -5547,69 +5503,70 @@ sequenceDiagram
 ### Command plan
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065), and exits
-1 then. Reads the work-package records beside the specification as
-validate does (ADR-245, ADR-246).
+specification. Then it works on what could be read (ADR-065), and
+exits 1 then. Reads the work-package records beside the specification
+as validate does (ADR-245, ADR-246).
 
-With no mode it proposes packages. Per release, earliest first, it
-takes the accepted requirements of that release that no package not
-withdrawn holds: each planned release, or the one `--release` names,
-which must have a record and then takes the accepted requirements
-that name no release as well. Requirements met by a common design
-element, a decision left aside, go into one group; groups that need
-each other through the reference graph are merged; the rest are
+With no mode it proposes packages. It goes per release, earliest
+first. For each release it takes the accepted requirements of that
+release that no package not withdrawn holds. The releases are each
+planned release, or the one `--release` names. That one must have a
+record, and it then also takes the accepted requirements that name no
+release. Requirements that a common design element meets go into one
+group; a decision does not count as such an element. Groups that need
+each other through the reference graph are merged. The rest are
 ordered so a group comes after the package that builds what its
-elements need. Each is written as a record with status proposed
-under the next free WP number, with its release, a title, its
+elements need. Each is written as a record with status proposed under
+the next free WP number. The record holds its release, a title, its
 requirements, after and why. It prints the requirements it left out
-and why, then one line per package proposed: its ID, requirements,
-after and title. A release with nothing to plan says so.
+and why. Then it prints one line per package proposed: its ID,
+requirements, after and title. A release with nothing to plan says so.
 
 With `--next` it prints the first package by ID that is planned or
-ready, whose after packages are each done or withdrawn and whose
-readiness check (the reasons work_package_not_ready names and
-work_package_order) finds nothing: its title, release, status,
-assignee, requirements and after, and the brief command. When none
-can start it prints each candidate with what it waits on.
+ready and can start. Its after packages must each be done or
+withdrawn. Its readiness check must find nothing; that check is the
+reasons work_package_not_ready names, and work_package_order. It
+prints its title, release, status, assignee, requirements and after,
+and the brief command. When none can start it prints each candidate
+with what it waits on.
 
-With `--brief <package>` it prints one page in Markdown: whether the
-package can start and why not, its requirements with their acceptance
-criteria, the design elements that meet them (a decision that
-satisfies one explains it and is not listed), the tests that verify
-them, the goals the needs of its requirements serve, the out-of-scope
-entries that rule out one of those needs and the others by ID, the
-quality goals in rank order, and what it changes in operation: the
-settings, migrations, jobs, processes and monitors it builds or
-reaches.
+With `--brief <package>` it prints one page in Markdown. The page says
+whether the package can start and why not. It gives its requirements
+with their acceptance criteria. It gives the design elements that meet
+them; a decision that satisfies one explains it and is not listed. It
+gives the tests that verify them and the goals the needs of its
+requirements serve. It gives the out-of-scope entries that rule out
+one of those needs, and the others by ID. It gives the quality goals
+in rank order. It gives what it changes in operation: the settings,
+migrations, jobs, processes and monitors it builds or reaches.
 
 With `--export csv` or `--export json` it prints every package for a
-tracker: id, title, release, status, assignedTo, estimatedHours,
-spentHours, after and requirements; a CSV is quoted as RFC 4180 quotes,
-with LF line breaks, a list of IDs in one cell separated by a comma
-and a space; a JSON list is an array. Hours are written as the
-number in plain decimal form (a record's .5 as 0.5), and a JSON
-export that cannot be encoded exits 2 naming the cause.
+tracker. The fields are id, title, release, status, assignedTo,
+estimatedHours, spentHours, after and requirements. A CSV is quoted as
+RFC 4180 quotes, with LF line breaks. In a CSV, a list of IDs is in
+one cell, separated by a comma and a space. A JSON list is an array.
+Hours are written as the number in plain decimal form (a record's .5
+as 0.5). A JSON export that cannot be encoded exits 2 naming the
+cause.
 
-With `--import <file>`, a .csv or .json file as the export writes it
-(a byte order mark before a CSV's header is not part of its first
-column's name), it writes into each record what the tracker owns and the file
-changes: status, assignedTo and effort, an empty cell taking the key
-out, the record's other keys and comments kept (a comment on a key
-it changes too), hours in plain decimal form; it prints one line
-per record written with each change. It warns, one line each with the
-file and row first, at a title, release, after or requirements the
-file changes (naming both values; the record keeps its own), at a
-status that is not a work package's, at hours that are not a positive
-finite number (NaN and infinity are none), at a row with no ID, a repeated ID or an ID with no record,
-and at a column it does not read.
+With `--import <file>` it reads a .csv or .json file as the export
+writes it. A byte order mark before a CSV's header is not part of its
+first column's name. It writes into each record what the tracker owns
+and the file changes: status, assignedTo and effort. An empty cell
+takes the key out. The record's other keys and comments stay, and a
+comment on a key it changes stays too. Hours are in plain decimal
+form. It prints one line per record written with each change. It
+warns, one line each with the file and row first, in these cases:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 43 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 9 has 46 words, more than 25 for a description; sentence 11 has 90 words, more than 25 for a description; sentence 12 has 53 words, more than 25 for a description; sentence 13 has 28 words, more than 25 for a description; sentence 14 has 82 words, more than 25 for a description; sentence 15 has 75 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/plan.yaml#/commands/plan/description]
+- a title, release, after or requirements the file changes, naming
+  both values; the record keeps its own;
+- a status that is not a work package's;
+- hours that are not a positive finite number (NaN and infinity are
+  none);
+- a row with no ID, a repeated ID or an ID with no record;
+- a column it does not read.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/plan.yaml#/commands/plan/writes/0/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/plan.yaml#/commands/plan/why]
-
-**Insight:** The project manager plans with packages, the analyst answers questions, QA tests a package as it lands and DevOps reads what it changes in operation; all of it is in the specification and the records already, so the command reads it there instead of asking for a second plan. The tracker keeps what changes daily, the specification what defines the work, and a change on the wrong side is said, never taken.
+**Insight:** The project manager plans with packages, and the analyst answers questions. QA tests a package as it lands, and DevOps reads what it changes in operation. All of it is in the specification and the records already. So the command reads it there instead of asking for a second plan. The tracker keeps what changes daily, and the specification keeps what defines the work. A change on the wrong side is said, never taken.
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.3.1: The project planning process defines the work of the project and divides it into packages of activities and tasks that can be estimated, scheduled and assigned. <https://www.iso.org/standard/63712.html>
 
@@ -5625,7 +5582,7 @@ and at a column it does not read.
 
 Reads `{folder}`: The specification and its implementation files, and the records beside it: work packages, releases and test runs; `{import}`: The tracker file, for --import.
 
-Writes `records/work-packages/WP-<n>.yaml`: Each package proposed, under the next numbers, refused when a file of that name exists; with --import, each record whose status, assignee or effort the file changes.
+Writes `records/work-packages/WP-<n>.yaml`: Each package proposed, under the next numbers. A file of that name already there is refused. With --import, each record whose status, assignee or effort the file changes.
 
 Standard output: The errors of an invalid specification; then the requirements left out and one line per package proposed, or the next package or what each waits on, or the brief, or the export, or one line per record the import writes and one per warning.
 
@@ -5645,77 +5602,71 @@ sequenceDiagram
 
 ### Command run
 
-Reads a test package, the folder `specarch generate tests --package`
-wrote or its file `specarch-test-package.yaml`, and refuses with
-exit 2 a file that is not one, or one of another format version;
-it reads nothing of the specification, so the package runs where
-the specification is not (ADR-233).
+Reads a test package: the folder `specarch generate tests --package`
+wrote, or its file `specarch-test-package.yaml`. It refuses with exit
+2 a file that is not one, or one of another format version. It reads
+nothing of the specification, so the package runs where the
+specification is not (ADR-233).
 
-The requests go to `--base-url`, or to the server of the package
-that `--server` names, or to the package's one server; with several
-and neither option it refuses with exit 2, naming each server with
-its deployment and address, and so does a `--server` that names
-none. Each case runs in the package's order:
+The requests go to `--base-url`, or to the server of the package that
+`--server` names, or to the package's one server. With several servers
+and neither option, it refuses with exit 2, naming each server with
+its deployment and address. A `--server` that names none is refused
+the same way. Each case runs in the package's order.
 
-- A case the package marks skipped (no request the specification
-  gives, a command, a page, a handshake, a streamed file, a caller
-  with properties of its own, or an outcome only the state shows)
-  is reported skipped with the package's reason.
+- The package can mark a case skipped. The reasons are no request
+  the specification gives, a command, a page, a handshake or a
+  streamed file. They are also a caller with properties of its own, or
+  an outcome only the state shows. Such a case is reported skipped
+  with the package's reason.
 - A case whose caller is a role signs in with the headers the file
-  `--callers` gives that role, a YAML mapping of role to header
-  name and value, such as `librarian: { Authorization: Bearer
-  <token> }`; a role the file does not give, or no file, leaves the
-  case skipped, naming the role and the option. The headers are
-  never written anywhere.
-- A case that needs records runs the program `--setup` names first,
-  with the case's name as its one argument and on its standard
-  input a JSON object with the case, the caller and the records as
-  entity name to a list of records; exit 0 means the records are in
-  place. A program that exits otherwise errors the case, with its
-  exit status and standard error. Without `--setup` such a case is
-  skipped, naming the records and the option.
-- The request is the case's method and path, with its headers and,
-  when it has one, its JSON body and `Content-Type:
-  application/json`; `Accept: application/json` always. No answer
-  errors the case with what the client said. An answer whose status
-  is not the one expected fails the case, naming both and the start
-  of the body; a body that lacks a field expected, or holds another
-  value, fails it, naming the field and both values. Numbers compare
-  by value, and a field the case marks numeric compares by value
-  when both sides are text. Otherwise the case passes; the state
-  after and the messages emitted, which a request from outside does
-  not see, are named in its output as not checked.
+  `--callers` gives that role. The file is a YAML mapping of role to
+  header name and value, such as `librarian: { Authorization: Bearer
+  <token> }`. A role the file does not give, or no file, leaves the
+  case skipped, naming the role and the option. The headers are never
+  written anywhere.
+- A case that needs records runs the program `--setup` names first.
+  Its one argument is the case's name. Its standard input is a JSON
+  object with the case, the caller and the records, as entity name to
+  a list of records. Exit 0 means the records are in place. A program
+  that exits otherwise errors the case, with its exit status and
+  standard error. Without `--setup` such a case is skipped, naming the
+  records and the option.
+- The request is the case's method and path, with its headers. When
+  it has one, the request holds its JSON body and `Content-Type:
+  application/json`. It always holds `Accept: application/json`. No
+  answer errors the case with what the client said. An answer whose
+  status is not the one expected fails the case, naming both and the
+  start of the body. A body that lacks a field expected, or holds
+  another value, fails it, naming the field and both values. Numbers
+  compare by value. A field the case marks numeric compares by value
+  when both sides are text. Otherwise the case passes. The case's
+  output names as not checked the state after and the messages
+  emitted, which a request from outside does not see.
 
-Writes the results to `--results` as JUnit XML: one `testsuite`
-named after the specification, its version and the environment,
-with the environment, the server, the version and the digest as
-properties, and one `testcase` per case named as the case is, so
-`specarch log test-run` maps each back to its test or, for a
-derived case, to its subject's element. A failure, an error or a
-skip carries its message, and a case's output its request and the
-answer. The file holds no time, timestamp or host name, which
-Ant's JUnit schema asks for: the run's instant is `log test-run
---at`, with its offset, the host is no environment of the
-specification, and the duration of each case is in its progress
-line, so the file changes only with the outcomes and the answers. Prints one
-line per case on standard error as it ends, step N of M, with its
-outcome, its duration and its reason; one line per failed or
-errored case on standard output; then the tests the package holds
-back and the counts, with how to record the run. With `--dry-run`
-it makes no request, runs no setup program and writes nothing: it
-prints, for each case, the request it would make with the role and
-the setup it needs, or that it would skip it and why, then the
-results file it would write, and exits 0.
+Writes the results to `--results` as JUnit XML. There is one
+`testsuite`, named after the specification, its version and the
+environment. Its properties are the environment, the server, the
+version and the digest. There is one `testcase` per case, named as the
+case is. So `specarch log test-run` maps each back to its test or, for
+a derived case, to its subject's element. A failure, an error or a
+skip carries its message, and a case's output carries its request and
+the answer. The file holds no time, timestamp or host name, although
+Ant's JUnit schema asks for them. The run's instant is `log test-run
+--at`, with its offset. The host is no environment of the
+specification. The duration of each case is in its progress line. So
+the file changes only with the outcomes and the answers.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 51 words, more than 25 for a description; sentence 7 has 51 words, more than 25 for a description; sentence 12 has 39 words, more than 25 for a description; sentence 14 has 27 words, more than 25 for a description; sentence 15 has 58 words, more than 25 for a description; sentence 17 has 53 words, more than 25 for a description; sentence 18 has 49 words, more than 25 for a description; sentence 19 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/run.yaml#/commands/run/description]
+Prints one line per case on standard error as it ends: step N of M,
+with its outcome, its duration and its reason. Prints one line per
+failed or errored case on standard output. Then it prints the tests
+the package holds back and the counts, with how to record the run.
+With `--dry-run` it makes no request, runs no setup program and writes
+nothing. For each case, it prints the request it would make with the
+role and the setup it needs. Or it prints that it would skip the case
+and why. Then it prints the results file it would write, and exits 0.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/run.yaml#/commands/run/options/setup/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/run.yaml#/commands/run/options/dry-run/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 1 is in the passive voice ("is run by"); put who acts first; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/run.yaml#/commands/run/why]
-
-**Insight:** The tests a specification derives are only worth what a run of them in the customer's environment shows, and that environment is run by people who have neither the specification nor the project's harness. A package that is data, run by the same program that made it, needs nothing on their host but that program, and its results come back as a file the specification's own test-run record maps case by case.
+**Insight:** The tests a specification derives are only worth what a run of them in the customer's environment shows. People run that environment who have neither the specification nor the project's harness. A package that is data, run by the same program that made it, needs nothing on their host but that program. Its results come back as a file the specification's own test-run record maps case by case.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -5724,8 +5675,8 @@ results file it would write, and exits 0.
 | `--base-url` | string |   | The address the requests go to, such as https://staging.library.example, in place of the package's servers. |
 | `--server` | string |   | The server of the package the requests go to, by its name in the deployment. |
 | `--callers` | string |   | A YAML file of the headers that sign each role in, such as librarian: { Authorization: Bearer <token> }; kept out of the package and the results. |
-| `--setup` | string |   | A program that puts a case's records in place, run before each case that needs records with the case's name as its argument and the records as JSON on its standard input. |
-| `--dry-run` | bool |   | Make no request, run no setup program and write nothing; print what the run would do with each case, would request <method> <address> or would skip and why, and the results file it would write. |
+| `--setup` | string |   | A program that puts a case's records in place. It runs before each case that needs records, with the case's name as its argument and the records as JSON on its standard input. |
+| `--dry-run` | bool |   | Make no request, run no setup program and write nothing. Print what the run would do with each case: would request <method> <address>, or would skip and why. Print the results file it would write. |
 
 Reads `{package}`: The test package; `{callers}`: The headers that sign each role in, with --callers.
 
@@ -5750,34 +5701,32 @@ sequenceDiagram
 ### Command skill
 
 Writes the folder `{out}/specarch` in the Agent Skills format
-(agentskills.io), which agents read from their skills folder:
-`SKILL.md`, whose front matter names the skill and says when to use
-it and whose body is the agent guide (`specarch guide --agent` up to
-the plug-ins found) with a list of the references; and
-`references/<command>.md`, one file per command, with its synopsis,
-what it does, its arguments and options, what it reads, writes and
-prints, and each exit status with its meaning and remedy. Everything
-is made from the command definitions and the facts built into the
-program, so the skill names exactly the commands and options this
-release takes. The plug-ins found on PATH are left out, so the same
-release writes the same skill on every machine; the skill says that
-`specarch capabilities --json` lists them (ADR-214).
+(agentskills.io), which agents read from their skills folder. The
+folder holds `SKILL.md`. Its front matter names the skill and says
+when to use it. Its body is the agent guide (`specarch guide --agent`
+up to the plug-ins found) with a list of the references. The folder
+also holds `references/<command>.md`, one file per command. Each file
+gives the command's synopsis, what it does, and its arguments and
+options. It gives what the command reads, writes and prints, and each
+exit status with its meaning and remedy. Everything is made from the
+command definitions and the facts built into the program. So the skill
+names exactly the commands and options this release takes. The
+plug-ins found on PATH are left out, so the same release writes the
+same skill on every machine. The skill says that `specarch
+capabilities --json` lists them (ADR-214).
 
 Put it where the agent reads skills, such as `.agents/skills` in a
-repository or the skills folder the agent's own documentation names,
-and write it again after an upgrade. A reference in `{out}/specarch/references` the skill does
-not hold, a `.md` file, is removed, so a command a later release
-drops leaves no reference behind; no other file is removed. A
-folder `{out}/specarch` that holds files but no `SKILL.md` naming
-the skill specarch is not one this command wrote, and is refused
-with nothing written. With `--check` nothing is written: the skill
-is made in memory and compared with what is on disk.
+repository or the skills folder the agent's own documentation names.
+Write it again after an upgrade. The command removes a reference in
+`{out}/specarch/references` that the skill does not hold, when it is a
+`.md` file. So a command a later release drops leaves no reference
+behind. It removes no other file. A folder `{out}/specarch` can hold
+files but no `SKILL.md` naming the skill specarch. This command did
+not write that folder, and it refuses it with nothing written. With
+`--check` nothing is written: the skill is made in memory and compared
+with what is on disk.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 80 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/skill.yaml#/commands/skill/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/skill.yaml#/commands/skill/why]
-
-**Insight:** An agent learns a tool from the skills it is given before it reads a repository's instructions; a skill written by the program from its own definitions cannot name a command or an option the release does not have, and writing it again after an upgrade keeps it so. One format that many agents read stands in for a set of commands per agent, which would be one more copy per agent to keep in step.
+**Insight:** An agent learns a tool from the skills it is given before it reads a repository's instructions. The program writes the skill from its own definitions. So the skill cannot name a command or an option the release does not have, and writing it again after an upgrade keeps it so. One format that many agents read stands in for a set of commands per agent. Such a set would be one more copy per agent to keep in step.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -5808,97 +5757,96 @@ sequenceDiagram
 ### Command try
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065); the
-example_mismatch and example_error lines of the examples evaluated
-are not printed, since their evaluations say the same with their
-steps; an example not evaluated, with --example or --inputs, keeps
-its line.
-Finds the algorithm by its name in the merged `algorithms` section;
-refuses when there is none of that name, naming the ones there are,
-when it has no formula or table, when the formula does not parse or
-check or the table cannot be read (the validator's lines above say
-why), and when it has no worked example and `--inputs` is not given.
+specification. Then it works on what could be read (ADR-065). The
+example_mismatch and example_error lines of the examples evaluated are
+not printed, since their evaluations say the same with their steps. An
+example not evaluated, with --example or --inputs, keeps its line.
+Finds the algorithm by its name in the merged `algorithms` section. It
+refuses when there is none of that name, and names the ones there are.
+It refuses when the algorithm has no formula or table. It refuses when
+the formula does not parse or check, or the table cannot be read; the
+validator's lines above say why. It refuses when the algorithm has no
+worked example and `--inputs` is not given.
 
-With `--file`, the algorithm of that name is read from the file, a
-design fragment holding `algorithms`, in place of the
-specification's: each key the file gives takes the place of the
-specification's key of that name and the others are kept, so a
-proposed formula is tried on the examples the specification holds.
-An algorithm only the file holds is tried as the file gives it. The
+With `--file`, the algorithm of that name is read from the file, in
+place of the specification's. The file is a design fragment holding
+`algorithms`. Each key the file gives takes the place of the
+specification's key of that name, and the others are kept. So a
+proposed formula is tried on the examples the specification holds. An
+algorithm only the file holds is tried as the file gives it. The
 specification is validated with the file's algorithm in it, so a
-problem of the proposal is a line at the file; the specification's
-own files are not changed.
+problem of the proposal is a line at the file. The specification's own
+files are not changed.
 
 Evaluates the formula on each worked example, or on the one named by
-`--example`, or once on `--inputs`, a YAML mapping written as an
-example's `inputs` is. Each value is read as the validator reads an
-example's (ADR-004), and the evaluator is the validator's, the
-specification's `timeZone` read for date() of an instant (ADR-193).
+`--example`. Or it evaluates it once on `--inputs`, a YAML mapping
+written as an example's `inputs` is. Each value is read as the
+validator reads an example's (ADR-004). The evaluator is the
+validator's, and it reads the specification's `timeZone` for date() of
+an instant (ADR-193).
 
-Prints a summary line, the algorithm's name and how many
-evaluations pass, fail, cannot be computed and cannot be read; then
-for each evaluation a line with its number and name, or `given
-inputs`, and its outcome, followed by indented lines: the inputs in
-the order the algorithm declares them; one line per operation and
-call of the formula, in the order they were computed, the
-sub-expression written in the subset's own form and the value it
-gave (ADR-195); and the result with the expected value. A literal or
-a name is not a step; the operand of && or || not read and the
-branch of ?: not taken are not printed. A value is written as a
-worked example writes it, so it can be copied into one: a decimal in
-quotes at the scale the type check gives the sub-expression, or with
-up to 20 places when its scale is not fixed; a date, an instant and a
-duration in quotes, the duration in ISO 8601 (ADR-195). The result is written at the
-output's type; when the formula's type does not fit the output (a
-decimal of no fixed scale for an output of scale 2), the evaluation
-fails, its result is written at the formula's own type, so the value
-compared shows, and the line after it says why. An evaluation that cannot be
-computed ends with the reason after the steps computed before it;
-one whose inputs cannot be read says which and why.
+Prints a summary line first. It gives the algorithm's name and how
+many evaluations pass, fail, cannot be computed and cannot be read.
+Then for each evaluation it prints a line with its number and name, or
+`given inputs`, and its outcome. Indented lines follow. They give the
+inputs in the order the algorithm declares them. They give one line
+per operation and call of the formula, in the order they were
+computed. Each such line gives the sub-expression, written in the
+subset's own form, and the value it gave (ADR-195). Last comes the
+result with the expected value. A literal or a name is not a step. The
+operand of && or || not read and the branch of ?: not taken are not
+printed. A value is written as a worked example writes it, so it can
+be copied into one. A decimal is in quotes at the scale the type check
+gives the sub-expression. When its scale is not fixed, it has up to 20
+places. A date, an instant and a duration are in quotes, the duration
+in ISO 8601 (ADR-195). The result is written at the output's type. The
+formula's type may not fit the output, such as a decimal of no fixed
+scale for an output of scale 2. Then the evaluation fails, and its
+result is written at the formula's own type, so the value compared
+shows. The line after it says why. An evaluation that cannot be
+computed ends with the reason, after the steps computed before it. One
+whose inputs cannot be read says which and why.
 
-An algorithm given as a decision table (ADR-199) is evaluated on
-each rule's example first, `rule N`, then on each worked example;
-`--example` and `--inputs` leave the rules out. The summary counts
-the rules and the examples. Each step is a rule tested, in order,
-with its conditions as written and whether it matches: under hit
-policy first up to the rule that matches, under unique every rule.
-An evaluation no rule or, under unique, more than one rule matches
-cannot be computed and says which; a rule no inputs reach, since
-the rules before it match all it matches, cannot be computed.
+An algorithm given as a decision table (ADR-199) is evaluated on each
+rule's example first, `rule N`. Then it is evaluated on each worked
+example. `--example` and `--inputs` leave the rules out. The summary
+counts the rules and the examples. Each step is a rule tested, in
+order, with its conditions as written and whether it matches. Under
+hit policy first, the steps go up to the rule that matches. Under
+unique, they cover every rule. An evaluation that no rule matches
+cannot be computed and says which. Under unique, an evaluation that
+more than one rule matches cannot be computed either. A rule no inputs
+reach cannot be computed; the rules before it match all it matches.
 
-The name may instead be an operation's operationId, and then the
-worked examples of the mappings of its calls are evaluated, or the
-one --example names (ADR-207). A name that is both an algorithm's
-and an operation's is refused, naming both; an operation whose calls
-have no mapping example is refused, and so is one whose examples are
-all on calls through another specification's paths, which are read
-and not evaluated; --inputs and --file, which read
-an algorithm, are refused with an operation. An algorithm not found
-is refused naming the algorithms there are and, when there are any,
-the operations whose calls have mapping examples. For each call
-whose mapping has examples it prints a summary line, the operation,
-the call as the derived cases name it (the dependency and the
-operation called) and how many examples pass, fail, cannot be
-computed and cannot be read; then each example's line and indented
-lines: its inputs in the order send reads them; for each field sent,
-the steps of its expression and a line with the value sent beside
-the expected one, followed by the outcome when it does not hold, or
-the reason it cannot be computed; then the answer in the order
-receive reads it and the same for each field kept. An example whose
-values cannot be read says which and why. The example_mismatch and
-example_error lines of the examples evaluated are not printed.
+The name may instead be an operation's operationId. Then the worked
+examples of the mappings of its calls are evaluated, or the one
+--example names (ADR-207). A name that is both an algorithm's and an
+operation's is refused, naming both. An operation whose calls have no
+mapping example is refused. So is one whose examples are all on calls
+through another specification's paths, which are read and not
+evaluated. --inputs and --file read an algorithm, so they are refused
+with an operation. An algorithm not found is refused, naming the
+algorithms there are. When there are any, the refusal also names the
+operations whose calls have mapping examples.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 8 has 85 words, more than 25 for a description; sentence 10 has 57 words, more than 25 for a description; sentence 11 has 53 words, more than 25 for a description; sentence 12 has 26 words, more than 25 for a description; sentence 13 has 28 words, more than 25 for a description; sentence 15 has 31 words, more than 25 for a description; sentence 16 has 35 words, more than 25 for a description; sentence 17 has 27 words, more than 25 for a description; sentence 18 has 56 words, more than 25 for a description; sentence 20 has 108 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/try.yaml#/commands/try/description]
+For each call whose mapping has examples it prints a summary line. The
+line gives the operation and the call as the derived cases name it
+(the dependency and the operation called). It gives how many examples
+pass, fail, cannot be computed and cannot be read. Then it prints each
+example's line and indented lines. They give its inputs in the order
+send reads them. For each field sent, they give the steps of its
+expression and a line with the value sent beside the expected one. The
+outcome follows when it does not hold, or the reason it cannot be
+computed. Then they give the answer in the order receive reads it, and
+the same for each field kept. An example whose values cannot be read
+says which and why. The example_mismatch and example_error lines of
+the examples evaluated are not printed.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/try.yaml#/commands/try/arguments/0/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/try.yaml#/commands/try/why]
-
-**Insight:** A person judges a rule by its result on a case they recognise, and validate says only when an example does not hold; printing the result of every example, and the steps that gave it, puts the rule's behaviour in front of the reader, and trying a proposed formula on the examples the specification already holds tells, before the change is written, which decisions taken on those examples it breaks.
+**Insight:** A person judges a rule by its result on a case they recognise. Validate says only when an example does not hold. Printing the result of every example, and the steps that gave it, puts the rule's behaviour in front of the reader. A proposed formula can be tried on the examples the specification already holds. That tells, before the change is written, which decisions taken on those examples it breaks.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
-| `<name>` | string | yes | The name of the algorithm, as the algorithms section has it, such as lateFee, or the operationId of an operation whose calls have mapping examples, such as returnLoan. |
+| `<name>` | string | yes | The name of the algorithm, as the algorithms section has it, such as lateFee. Or the operationId of an operation whose calls have mapping examples, such as returnLoan. |
 | `<folder>` | string | yes | The folder holding the specification. |
 | `--example` | string |   | Evaluate only the worked example of this name. |
 | `--inputs` | string |   | Evaluate once on these inputs, a YAML mapping written as an example's inputs are, such as '{ daysLate: 7, dailyRate: "0.50", replacementCost: "25.00" }'; not with --example. |
@@ -5923,61 +5871,59 @@ sequenceDiagram
 
 ### Command upgrade
 
-Reads each specification given as validate does, with every file it
-is read from: the root file, the stage files and the tests, the
-implementation files and the idioms beside them, the records beside
-the specification, an estate file named or found, and an
-implementation file outside any specification with the idioms
-beside it, named or found as validate finds it.
-In each it rewrites only what the move to 1.0.0 names, and nothing
-else: the version line of its format (`specarch`,
-`specarchImplementation`, `specarchIdiom`, `specarchRecord`,
-`specarchEstate`) to "1.0.0" when it is a string naming an earlier
-version, keeping the value's quoting; the first line's editor hint,
-`# yaml-language-server: $schema=`, to the 1.0 schema of its kind, a
-release URL of SpecArch's repository at the program's release tag
-and a relative path at the same folder; and a key 1.0.0 renamed, a
-role's `rows` to `rowPolicies` and the handover's `source` to
-`sourceDelivery`, at the key. The hint and the renamed keys move
-only in a file read as 1.0 after the move, a stage file or a test
-by its root file's version line: one the move rewrites, one
-already on 1.0, or one this program does not read, whose file it
-reads as 1.0.0. A file left on an earlier version keeps them, since
-the earlier schema refuses the new keys. It edits the text at the line and column the
-parser gives, so comments, order, quoting and blank lines stay byte
+Reads each specification given as validate does, with every file it is
+read from. These are the root file, the stage files and the tests, and
+the implementation files and the idioms beside them. They are the
+records beside the specification and an estate file named or found.
+They include an implementation file outside any specification with the
+idioms beside it, named or found as validate finds it. In each file it
+rewrites only what the move to 1.0.0 names, and nothing else.
+
+It rewrites the version line of its format to "1.0.0" when it is a
+string naming an earlier version. The version lines are `specarch`,
+`specarchImplementation`, `specarchIdiom`, `specarchRecord` and
+`specarchEstate`. The value's quoting stays. It rewrites the first
+line's editor hint, `# yaml-language-server: $schema=`, to the 1.0
+schema of its kind. That is a release URL of SpecArch's repository at
+the program's release tag, or a relative path at the same folder. It
+renames at the key each key that 1.0.0 renamed: a role's `rows` to
+`rowPolicies` and the handover's `source` to `sourceDelivery`. The
+hint and the renamed keys move only in a file read as 1.0 after the
+move. A stage file or a test takes its root file's version line. Such
+a file is one the move rewrites, or one already on 1.0. It can also be
+one this program does not read, whose file it reads as 1.0.0. A file
+left on an earlier version keeps them, since the earlier schema
+refuses the new keys. It edits the text at the line and column the
+parser gives. So comments, order, quoting and blank lines stay byte
 for byte as they were, and it never writes a file anew.
 
-What it cannot do mechanically it does not do, and lists as a step
-left to the author, one problem line each in validate's form:
-every error the specification would have on 1.0.0 that it does not
-have on its own version, such as a field, property or input named
-`caller` in a 0.1 or 0.2 file, or a test a 0.1 file lacks, which
-specarch derive writes; a role or a handover that gives both
-spellings of a renamed key; a version line the move leaves off
-1.0.0, as `meta_model_version` at the line: one missing, one that
-is not a string, such as an unquoted 0.3 the parser reads as a
-number, and a string that is neither an earlier version nor on
-1.0, such as "0.4" or "1.0"; and a file the parser cannot read, at
-the parser's position. So exit 0 means every version line read
-is on 1.0. Problems the specification has apart from
-the move are validate's, and are neither printed nor counted: an
-incomplete specification upgrades cleanly and keeps them.
+What it cannot do mechanically it does not do. It lists each as a step
+left to the author, one problem line each in validate's form. One such
+step is every error the specification would have on 1.0.0 that it does
+not have on its own version. Examples are a field, property or input
+named `caller` in a 0.1 or 0.2 file. A test a 0.1 file lacks, which
+specarch derive writes, is one too. Another is a role or a handover
+that gives both spellings of a renamed key. Another is a version line
+the move leaves off 1.0.0, as `meta_model_version` at the line. That
+is one missing, or one that is not a string, such as an unquoted 0.3
+the parser reads as a number. It is also a string that is neither an
+earlier version nor on 1.0, such as "0.4" or "1.0". The last is a file
+the parser cannot read, at the parser's position. So exit 0 means
+every version line read is on 1.0. Problems the specification has
+apart from the move are validate's, and are neither printed nor
+counted. An incomplete specification upgrades cleanly and keeps them.
 
 With --dry-run it writes nothing and prints every change it would
-make, `<file>:<line>:<column>: <old> -> <new>`, then every step left
-to the author, in file and line order. Without it, it writes the
-changes and prints the same lines. A tree already on 1.0.0 with no
+make, `<file>:<line>:<column>: <old> -> <new>`. Then it prints every
+step left to the author, in file and line order. Without it, it writes
+the changes and prints the same lines. A tree already on 1.0.0 with no
 deprecated key prints nothing and exits 0, so a second run changes
 nothing. Each module of an estate is upgraded as its own
-specification, and a module on 0.3 references one on 1.0.0 as it
-references one on 0.3. Writing a file changes the specification,
-so an approval of it no longer holds.
+specification. A module on 0.3 references one on 1.0.0 as it
+references one on 0.3. Writing a file changes the specification, so an
+approval of it no longer holds.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 91 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; sentence 6 has 141 words, more than 25 for a description; sentence 12 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/upgrade.yaml#/commands/upgrade/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/upgrade.yaml#/commands/upgrade/why]
-
-**Insight:** A specification that exists keeps validating on its own version, and one command moves it, so no author rewrites a version line, a hint or a renamed key by hand, and the dry run shows every edit before any is made.
+**Insight:** A specification that exists keeps validating on its own version, and one command moves it. So no author rewrites a version line, a hint or a renamed key by hand. The dry run shows every edit before any is made.
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|
@@ -6006,14 +5952,14 @@ sequenceDiagram
 
 ### Command validate
 
-Checks every specification found under the paths given: a folder that
-holds `specarch.yaml` is one specification, read as a whole, including
-the implementation files under its `implementation/` folder; nothing
-under it is searched further, so a test folder's data files are never
-read as specifications. An implementation file outside any
+Checks every specification found under the paths given. A folder that
+holds `specarch.yaml` is one specification, read as a whole. That
+includes the implementation files under its `implementation/` folder.
+Nothing under it is searched further, so a test folder's data files
+are never read as specifications. An implementation file outside any
 specification is checked on its own against the specification its
 `implements` names. A file given by name must be a root file or an
-implementation file; a fragment of a tree is refused with the folder
+implementation file. A fragment of a tree is refused with the folder
 to run on instead. The records in the `records/` folder beside a
 specification's folder are checked with it.
 
@@ -6021,27 +5967,27 @@ Every specification is checked against the meta-model and against the
 rules JSON Schema cannot express. It reports every problem in every
 file, not only the first.
 
-Every specification found is read before any is checked, so that a
-reference into another specification (`<dependency>#/<pointer>`,
-through a dependency with `specification` and `version`) resolves in
-the one whose `info.name` the dependency names, when it is given in
-the same run: its element is checked as a local one is, and the
-dependency's version against that specification's `info.version`.
-A reference whose specification is not given, or whose element is
-blocked there by a must question, is not an error: it is counted as
-unresolved, and `gaps` lists it (ADR-112).
+Every specification found is read before any is checked. Then a
+reference into another specification can resolve when that
+specification is given in the same run. Such a reference is
+`<dependency>#/<pointer>`, through a dependency with `specification`
+and `version`. It resolves in the specification whose `info.name` the
+dependency names. Its element is checked as a local one is, and the
+dependency's version against that specification's `info.version`. A
+reference can name a specification that is not given, or an element
+that a must question blocks there. That is not an error. It is counted
+as unresolved, and `gaps` lists it (ADR-112).
 
-An estate file, `specarch-estate.yaml`, found under a folder or
-named, lists the modules' specifications by their `info.name` with
-the folder each is in and the version the estate holds; it brings
-each module's specification into the run, read once however often
-it is named, so every reference between them resolves. Each module
-is checked against its entry, as `module` at the module: its folder
-holds a specification, whose `info.name` is the key and whose
-`info.version` is the version listed, and its operations' and jobs'
-`calls` do not come back to it through the other modules' (ADR-113).
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 7 has 58 words, more than 25 for a description; sentence 8 has 31 words, more than 25 for a description; sentence 9 has 50 words, more than 25 for a description; sentence 10 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/validate.yaml#/commands/validate/description]
+An estate file, `specarch-estate.yaml`, is found under a folder or
+named. It lists the modules' specifications by their `info.name`, with
+the folder each is in and the version the estate holds. It brings each
+module's specification into the run, read once however often it is
+named. So every reference between them resolves. Each module is
+checked against its entry, as `module` at the module. Its folder must
+hold a specification whose `info.name` is the key and whose
+`info.version` is the version listed. Its operations' and jobs'
+`calls` must not come back to it through the other modules' `calls`
+(ADR-113).
 
 | Argument or option | Type | Required | Description |
 |---|---|---|---|

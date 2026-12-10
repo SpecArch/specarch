@@ -2,16 +2,17 @@
 commands:
   idioms:
     summary: List the idioms each implementation file uses, and how
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 72 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms/description]
     description: |
       Validates its input first and prints nothing but the errors from a
-      specification that has them. Then prints, for every implementation
-      file of every specification, its path and one line per idiom: every
-      shipped idiom and every one of the project's own that applies to the
-      file, by its stacks and by the keywords the specification uses, with
-      its version and how it applies: shipped, overridden (by which file,
-      copied from which version, replacing which parts), the project's own,
-      or excluded; an override's or an exclusion's reason follows.
+      specification that has them. Then it prints, for every implementation
+      file of every specification, its path and one line per idiom. It lists
+      every shipped idiom and every one of the project's own that applies to
+      the file. An idiom applies by the file's stacks and by the keywords
+      the specification uses. A line gives the idiom's version and how it
+      applies. It is shipped, overridden, the project's own, or excluded.
+      For an override, the line says by which file, copied from which
+      version, and replacing which parts. An override's or an exclusion's
+      reason follows.
     permission: public
     arguments:
       - name: paths
@@ -29,17 +30,15 @@ commands:
     remedies:
       "2": "Run specarch validate and settle its errors, or correct the path it names, then run it again."
     satisfies: [SA-32]
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms/why]
-    why: The shipped idioms apply without a word in the implementation file, so a reader needs one place that says which ones do, and where the project deviates.
+    why: The shipped idioms apply without a word in the implementation file. So a reader needs one place that says which ones do, and where the project deviates.
   idioms diff:
     summary: Print a shipped idiom's parts beside each override's
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms diff/description]
     description: |
-      Validates its input first, as idioms does. Then, for every
-      implementation file that overrides the named idiom, prints the
+      Validates its input first, as idioms does. Then it looks at every
+      implementation file that overrides the named idiom. It prints the
       override's file, the version it was copied from and the version this
-      program ships, and for each part it replaces and each stack the
-      override renders, the shipped rendering and then the override's, as
+      program ships. For each part it replaces and each stack the override
+      renders, it prints the shipped rendering and then the override's, as
       YAML. With no override of the idiom, it says so.
     permission: public
     arguments:
@@ -62,5 +61,4 @@ commands:
     remedies:
       "2": "Run specarch validate and settle its errors, or correct the idiom's name or the path it names, then run it again."
     satisfies: [SA-32]
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/idioms.yaml#/commands/idioms diff/why]
-    why: An override records the version it was copied from, and the validator warns when a newer one ships; this is how the project sees what changed before it moves.
+    why: An override records the version it was copied from, and the validator warns when a newer one ships. This command is how the project sees what changed before it moves.

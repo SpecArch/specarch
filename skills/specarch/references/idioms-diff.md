@@ -6,11 +6,11 @@ specarch idioms diff <idiom> <paths>...
 
 Print a shipped idiom's parts beside each override's.
 
-Validates its input first, as idioms does. Then, for every
-implementation file that overrides the named idiom, prints the
+Validates its input first, as idioms does. Then it looks at every
+implementation file that overrides the named idiom. It prints the
 override's file, the version it was copied from and the version this
-program ships, and for each part it replaces and each stack the
-override renders, the shipped rendering and then the override's, as
+program ships. For each part it replaces and each stack the override
+renders, it prints the shipped rendering and then the override's, as
 YAML. With no override of the idiom, it says so.
 
 ## Arguments

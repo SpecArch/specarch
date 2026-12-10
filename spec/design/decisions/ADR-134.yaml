@@ -4,110 +4,127 @@ decisions:
     title: A dependency says what it is with kind and how it is reached with protocol, after AsyncAPI, a channel names the dependencies that carry it under carriedBy, and the technical specification draws the context diagram from them
     status: accepted
     date: "2026-10-19"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/context]
     context: |
-      docs/diagrams.md, gap C. A dependency is declared once with a
+      docs/diagrams.md, gap C. A dependency is declared once, with a
       description, a time limit, and the name and version of its
-      specification when it has one. A context diagram, C4's first
-      level, would draw every dependency as the same box, with no edge
-      that says what travels over it, and could not tell a database from
-      a payment gateway or say where a channel's messages go. The
-      convention kept the context picture hand-drawn for that reason.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 6 has 90 words, more than 25 for a description; sentence 6 is in the passive voice ("is carried by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/decision]
+      specification when it has one. A context diagram, C4's first level,
+      would draw every dependency as the same box. It would have no edge
+      that says what travels over it. It could not tell a database from a
+      payment gateway, or say where a channel's messages go. The convention
+      kept the context picture hand-drawn for that reason.
     decision: |
-      A dependency gains kind, a SpecArch keyword with the values system,
-      database, messageBroker, fileStore and identityProvider, system
-      when left out; and protocol, AsyncAPI's word for the protocol of a
-      server, a lowercase string in the form of a URI scheme (https,
-      grpc, amqp, kafka, mqtt, postgresql, sftp, smtp), not an
-      enumeration. A channel gains carriedBy, SpecArch's own word: the
-      keys of the dependencies that carry the channel, the broker it
-      lives on or the system that receives its messages directly. Which
-      way a message goes is read from emits and from a job's consumes, as
-      today.
+      A dependency gains two keys:
 
-      The validator, in both builds, reports as the rule channel at the
-      entry a carriedBy entry that is no declared dependency, or one whose
-      kind is database, fileStore or identityProvider; and as the rule
-      dependency a specification on a dependency whose kind is database,
-      messageBroker or fileStore. A specification stays allowed on a
-      system and on an identityProvider.
+      - kind, a SpecArch keyword with the values system, database,
+        messageBroker, fileStore and identityProvider. It is system when
+        left out.
+      - protocol, AsyncAPI's word for the protocol of a server. It is a
+        lowercase string in the form of a URI scheme (https, grpc, amqp,
+        kafka, mqtt, postgresql, sftp, smtp), not an enumeration.
 
-      The technical specification's chapter 3 draws the context diagram
-      between the markers context: a person per role and one for anyone
-      when any operation or page is public, the system named by its
-      title, the dependencies grouped by kind with a shape per kind and
-      their protocol, an edge per dependency labelled with the operations
-      and jobs that call it, an edge to each dependency a channel is
-      carried by for every channel the system emits on and one the other
-      way for every channel a job consumes from it. A channel carried by
-      nothing is drawn at the system's boundary with no peer. The hand-drawn context picture of
-      the convention becomes a generated one.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 57 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 10 has 40 words, more than 25 for a description; sentence 11 has 26 words, more than 25 for a description; sentence 12 has 75 words, more than 25 for a description; sentence 13 has 45 words, more than 25 for a description; sentence 14 has 40 words, more than 25 for a description; sentence 15 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/why]
+      A channel gains carriedBy, SpecArch's own word. It holds the keys of
+      the dependencies that carry the channel: the broker that it lives on,
+      or the system that receives its messages directly. Which way a message
+      goes is read from emits and from a job's consumes, as today.
+
+      The validator, in both builds, reports these:
+
+      - as the rule channel at the entry: a carriedBy entry that is no
+        declared dependency, or one whose kind is database, fileStore or
+        identityProvider;
+      - as the rule dependency: a specification on a dependency whose kind
+        is database, messageBroker or fileStore.
+
+      A specification stays allowed on a system and on an identityProvider.
+
+      Chapter 3 of the technical specification draws the context diagram
+      between the markers context. It has these:
+
+      - a person per role, and one for anyone when any operation or page
+        is public;
+      - the system, named by its title;
+      - the dependencies, grouped by kind, with a shape per kind and their
+        protocol;
+      - an edge per dependency, labelled with the operations and jobs that
+        call it;
+      - for every channel that the system emits on, an edge to each
+        dependency that carries the channel;
+      - for every channel that a job consumes from a dependency, an edge
+        the other way.
+
+      A channel that nothing carries is drawn at the system's boundary, with
+      no peer. The hand-drawn context picture of the convention becomes a
+      generated one.
     why: |
       The rule for new keywords puts AsyncAPI before a word of SpecArch's
-      own, and AsyncAPI has a server's protocol, taken with its meaning.
-      AsyncAPI's channel servers was not taken, although it names the
-      same place, for two reasons. An AsyncAPI server is a host with a
-      protocol, and hosts are what a design file excludes: the design
-      schema's stackSpecificKey sends servers, hosts, ports and
-      deployments to the implementation file, where deployments[].servers
-      already means hosts, so one word would mean hosts on one side of
-      the boundary the conventions keep hard and dependencies on the
-      other. And an AsyncAPI channel with no servers is available on every
-      server, where a SpecArch channel carried by nothing is this system's
-      own; the borrowed word would have been taken with another meaning,
-      which the rule forbids. carriedBy is SpecArch's own, marked so in
-      the schema and in the origin table when built, and the origin table's
-      row for channels keeps saying no servers. AsyncAPI's action (send or
-      receive) was not taken because emits and consumes say it already,
-      and one way to say one thing is the Low IQ Tax.
-      C4's technology lost to protocol: it is a free sentence ("JSON over
-      HTTPS") nothing can check, and the link check of the deployment
-      compares a word. protocol is a string and not an enumeration because
-      AsyncAPI keeps it open and a new protocol should not wait for a
-      release of SpecArch.
+      own. AsyncAPI has a server's protocol, taken with its meaning.
 
-      kind is SpecArch's own because no standard enumerates what a
-      system calls: C4 draws a database by a tag, ArchiMate by system
-      software. The five values are the ones that change the picture or
-      a check; a payment gateway and a tax authority are both systems,
-      told apart by their descriptions, and a longer list of business
-      kinds would age with every project. identityProvider is among them
-      because the caller-context design names the token issuer at every
-      hop, and the context diagram should show where the tokens come
-      from. A specification is allowed on an identityProvider as on a
-      system because an identity provider specified on its own is a
-      system of the estate: the identity module of docs/caller-context.md
-      is the token issuer, and every other module declares it with
-      specification and version so that identity#/clients/bff and
-      identity#/roles/invoice-manager resolve, which the reference rule
-      needs; a database, a broker and a file store have no SpecArch
-      specification, so a specification on one is the error. A dependency
-      is a system someone else runs, so this system's
-      own database and broker are not dependencies; they are servers of
-      its deployment (ADR-136), and the one word database is used in both
-      places so that a reader meets one word for one thing.
+      AsyncAPI's channel servers was not taken, although it names the same
+      place. There are two reasons. First, an AsyncAPI server is a host with
+      a protocol, and hosts are what a design file excludes. The design
+      schema's stackSpecificKey sends servers, hosts, ports and deployments
+      to the implementation file. There, deployments[].servers already means
+      hosts. So one word would mean hosts on one side of the boundary that
+      the conventions keep hard, and dependencies on the other. Second, an
+      AsyncAPI channel with no servers is available on every server. A
+      SpecArch channel that nothing carries is this system's own. The
+      borrowed word would have been taken with another meaning, which the
+      rule forbids.
 
-      The keys are in the design because what a system calls, how it
-      talks to it and where its messages go are the same on every stack;
-      the host and port are a deployment's and stay in the implementation
-      file.
+      carriedBy is SpecArch's own, marked so in the schema, and in the
+      origin table when built. The origin table's row for channels keeps
+      saying no servers. AsyncAPI's action (send or receive) was not taken,
+      because emits and consumes say it already. One way to say one thing is
+      the Low IQ Tax.
 
-      The compiler test holds: a dependency of no kind, a channel of no
-      servers and a specification with no dependency at all read and
-      render as before; a wrong server is an error at the entry and the
-      diagram still draws the channel at the boundary. The acceptance
-      test holds: the context diagram is the first picture a stakeholder
-      sees, and a remark on it changes one key of one dependency.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/consequences]
+      C4's technology lost to protocol. It is a free sentence ("JSON over
+      HTTPS") that nothing can check. The link check of the deployment
+      compares a word. protocol is a string and not an enumeration, because
+      AsyncAPI keeps it open. A new protocol should not wait for a release
+      of SpecArch.
+
+      kind is SpecArch's own, because no standard enumerates what a system
+      calls. C4 draws a database by a tag, and ArchiMate by system software.
+      The five values are the ones that change the picture or a check. A
+      payment gateway and a tax authority are both systems, told apart by
+      their descriptions. A longer list of business kinds would age with
+      every project.
+
+      identityProvider is among them, because the caller-context design
+      names the token issuer at every hop. The context diagram should show
+      where the tokens come from.
+
+      A specification is allowed on an identityProvider, as on a system. An
+      identity provider specified on its own is a system of the estate. The
+      identity module of docs/caller-context.md is the token issuer. Every
+      other module declares it with specification and version, so that
+      identity#/clients/bff and identity#/roles/invoice-manager resolve. The
+      reference rule needs that. A database, a broker and a file store have
+      no SpecArch specification, so a specification on one is the error.
+
+      A dependency is a system that someone else runs. So this system's own
+      database and broker are not dependencies. They are servers of its
+      deployment (ADR-136). The one word database is used in both places, so
+      that a reader meets one word for one thing.
+
+      The keys are in the design. What a system calls, how it talks to it,
+      and where its messages go are the same on every stack. The host and
+      port are a deployment's, and stay in the implementation file.
+
+      The compiler test holds. A dependency of no kind, a channel of no
+      servers, and a specification with no dependency at all read and render
+      as before. A wrong server is an error at the entry, and the diagram
+      still draws the channel at the boundary. The acceptance test holds.
+      The context diagram is the first picture that a stakeholder sees. A
+      remark on it changes one key of one dependency.
     consequences: |
-      The design schema, the fragment schemas and the Swift embed gain
-      kind and protocol on a dependency and carriedBy on a channel; the
-      rule channel is new and dependency grows, in both builds, with
-      cases; document techspec gains the context marker; the
-      library-lending example's dependencies and channels are keyed and
-      its hand-drawn picture replaced; the convention's diagram table and
+      The design schema, the fragment schemas and the Swift embed gain kind
+      and protocol on a dependency, and carriedBy on a channel. The rule
+      channel is new and dependency grows, in both builds, with cases.
+      document techspec gains the context marker.
+
+      The library-lending example's dependencies and channels are keyed, and
+      its hand-drawn picture is replaced. The convention's diagram table and
       origin table change when the item is built. The caller-context's
       clients join the diagram when they are built (ADR-135).
     satisfies: [SA-29, SA-16]

@@ -4,56 +4,61 @@ decisions:
     title: A role carries no kind; the context diagram draws a person per role and a system per client of kind service, which clients and callers already say
     status: accepted
     date: "2026-10-19"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/context]
     context: |
-      docs/diagrams.md, gap D. The gap proposed kind, person or system,
-      on a role, so that a context diagram draws people and calling
-      systems apart, a role without it being a person. A calling service
-      with a role is a fact the caller-context design already placed: a
-      client of kind service holds roles of its own, and an operation
-      that serves one lists it under callers, with people the reserved
-      word for anyone signed in (ADR-106, ADR-110).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/decision]
+      docs/diagrams.md, gap D. The gap proposed kind, person or system, on a
+      role. A context diagram would then draw people and calling systems
+      apart, and a role without it would be a person.
+
+      A calling service with a role is a fact that the caller-context design
+      already placed. A client of kind service holds roles of its own. An
+      operation that serves one lists it under callers, with people the
+      reserved word for anyone signed in (ADR-106, ADR-110).
     decision: |
       No keyword is added. The context diagram (ADR-134) draws one person
-      per role and, once the clients section exists, one system per
-      client of kind service, labelled with the roles it holds, leaving a
-      role only clients hold out of the people; an application client is
-      drawn on the person's edge as the way they reach the system, not as
-      a node. A role a job acts as, the job's role, is left out of the
-      people too, whatever else holds it; the job gets no node, since it
-      is the system's own work, and appears on the edges, where the
-      operations and jobs that call a dependency, emit on a channel or
-      consume from one label them. Until the caller-context's first two
-      build items land, every role no job acts as is drawn as a person,
-      which is what every specification means today.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/why]
-    why: |
-      A role is what its holders may do, a set of grants; who holds it is
-      not the role's business, and clients with callers say it where the
-      fact belongs. A kind on the role would say one fact in two places,
-      which the Low IQ Tax forbids, and would break on the common case of
-      a role both kinds hold: the invoice-reader role the reporting
-      service and an auditor both hold would need two roles, one per
-      kind, with one list of grants kept twice. The alternative that
-      lost, the key as proposed with person as its default, would also
-      have let a specification mark a role as a system while no client
-      holds it, a claim nothing could check. A job's role is left out of
-      the people because it is the grants the system gives its own work,
-      and nobody holds it; a person who needs the same grants holds a
-      role of their own, so a role both a job and a person use is not
-      told apart and is drawn as the job's.
+      per role. Once the clients section exists, it draws one system per
+      client of kind service, labelled with the roles that it holds. A role
+      that only clients hold is left out of the people. An application
+      client is drawn on the person's edge, as the way in which they reach
+      the system, and not as a node.
 
-      The compiler test holds: nothing changes in what is read, and a
+      A role that a job acts as, the job's role, is left out of the people
+      too, whatever else holds it. The job gets no node, since it is the
+      system's own work. It shows on the edges, where the operations and
+      jobs that call a dependency, emit on a channel or consume from one
+      label them.
+
+      Until the caller-context's first two build items land, every role that
+      no job acts as is drawn as a person. That is what every specification
+      means today.
+    why: |
+      A role is what its holders may do, a set of grants. Who holds it is
+      not the role's business. clients, with callers, say it where the fact
+      belongs.
+
+      A kind on the role would say one fact in two places, which the Low IQ
+      Tax forbids. It would also break on the common case of a role that
+      both kinds hold. Take the invoice-reader role that the reporting
+      service and an auditor both hold. It would need two roles, one per
+      kind, with one list of grants kept twice.
+
+      The alternative that lost was the key as proposed, with person as its
+      default. It would also have let a specification mark a role as a
+      system while no client holds it. Nothing could check that claim.
+
+      A job's role is left out of the people, because it is the grants that
+      the system gives its own work, and nobody holds it. A person who needs
+      the same grants holds a role of their own. So a role that both a job
+      and a person use is not told apart, and is drawn as the job's.
+
+      The compiler test holds. Nothing changes in what is read. A
       specification with no clients draws every role as a person. The
-      acceptance test holds: the picture tells a person from a system
-      the day clients are written, and a remark on it ("the reporting
-      service is a system, not a person") is a client entry, which the
+      acceptance test holds. The picture tells a person from a system on the
+      day when clients are written. A remark on it ("the reporting service
+      is a system, not a person") is a client entry, which the
       caller-context design already asks for.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/consequences]
     consequences: |
-      The context diagram reads clients when the section exists; the
-      build item for this gap is the caller-context's build items 1 and 2
-      (docs/caller-context.md, Building), not a new one. The gap's
-      proposal is recorded here so that it is not raised again.
+      The context diagram reads clients when the section exists. The build
+      item for this gap is the caller-context's build items 1 and 2
+      (docs/caller-context.md, Building), not a new one. The gap's proposal
+      is recorded here, so that it is not raised again.
     satisfies: [SA-16]

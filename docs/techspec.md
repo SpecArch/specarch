@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 489 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 465 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -14565,347 +14565,369 @@ warning until its success is written or asked.
 Status: accepted, 2026-10-19.
 
 Context: A web framework runs a chain of functions before an endpoint's
-handler: a session check, a permission check, a tenant, a rate
-limit, an audit line. They decide whether a caller must sign in and
-what a refused request is answered, and many endpoints share one
-chain. The specification had no place for them. extract go named an
-endpoint's middlewares only in the citation of its registration and
-in the question on an endpoint that checks no privilege, read a
-setting that switches one off, and, for the routers, read a
-permission from a check the implementation file names. The
-technical specification and every other document said nothing of
-them, so a reader of the specification could not tell which
-operations need a session, and an owner could not review the chain.
+handler. Examples are a session check, a permission check, a tenant, a
+rate limit, and an audit line. They decide whether a caller must sign
+in, and what the answer to a refused request is. Many endpoints share
+one chain.
+
+The specification had no place for them. extract go named an
+endpoint's middlewares only in two places: the citation of its
+registration, and the question on an endpoint that checks no
+privilege. It read a setting that switches one off. For the routers,
+it read a permission from a check that the implementation file names.
+The technical specification and every other document said nothing of
+them. So a reader of the specification could not tell which operations
+need a session, and an owner could not review the chain.
 
 Decision: The design gains middlewares, a section of named elements of the
-design stage, keyed by kebab-case name: each declares what the step
-checks or does (description) and the refusals it answers in place of
-the handler (refusals), each a status from 400 to 599, the problem
-type under errors that it names and the condition, with the usual
-origin, cites, why and audience. An operation gains middlewares, the
-names of the ones it runs in the order they run; an empty list says
-it runs none. Which function of the code each middleware is belongs
-to the implementation file, under bindings.http.middlewares, a map
-from the middleware's name to its package and function.
+design stage, keyed by kebab-case name. Each declares these:
 
-The validator, in both builds, reports a name an operation lists
-that is not declared (middleware), checks each refusal's problem as
-a response's is (problem: declared, of its own status, and named
-once the catalogue exists), and, once the specification declares its
-middlewares, warns of an operation with no middlewares key
-(middleware_missing). A must question that blocks the operation, or
-its middlewares key, holds the warning.
+- what the step checks or does (description);
+- the refusals that it answers in place of the handler (refusals).
+  Each refusal is a status from 400 to 599, the problem type under
+  errors that it names, and the condition;
+- the usual origin, cites, why and audience.
 
-extract go declares every middleware an endpoint's chain names, by
-its function's name in kebab-case, with its doc comment as its
-description and each refusal its body answers through its request,
-as a handler's are read, and lists each operation's middlewares in
-order. A chain is followed as the parameter list is (ADR-130), and
-through a helper whose one statement returns its variadic
-parameter. A chain lists a middleware as often as it runs, so one
-that runs twice, before and after another, is named twice. What it
-cannot read is a question: a chain not followed, or one with an
-expression that names no function, on the operation's middlewares,
-with no list written, since part of a chain is not the chain; a middleware outside the module or
-one a call makes, on its description and refusals; a function with
-no doc comment, on its description; a refusal not a literal; two
-functions of one name. extract openapi reads x-dxlib-middlewares the
-same way, by the last name of the function the runtime gives, none
-when the key is absent, and asks what each middleware does, which
-the source's tree answers in the merge; an operation without
+An operation gains middlewares, the names of the ones that it runs, in
+the order in which they run. An empty list says that it runs none.
+Which function of the code each middleware is belongs to the
+implementation file. It is under bindings.http.middlewares, a map from
+the middleware's name to its package and function.
+
+The validator, in both builds, reports these:
+
+- a name that an operation lists and that is not declared
+  (middleware);
+- each refusal's problem, checked as a response's is: declared, of
+  its own status, and named once the catalogue exists;
+- once the specification declares its middlewares, a warning of an
+  operation with no middlewares key (middleware_missing).
+
+A must question that blocks the operation, or its middlewares key,
+holds the warning.
+
+extract go declares every middleware that an endpoint's chain names,
+by its function's name in kebab-case. Its doc comment is its
+description. Its refusals are each refusal that its body answers
+through its request, read as a handler's are. extract go lists each
+operation's middlewares in order.
+
+It follows a chain as it follows the parameter list (ADR-130). It also
+follows a helper whose one statement returns its variadic parameter. A
+chain lists a middleware as often as it runs. So one that runs twice,
+before and after another, is named twice.
+
+What it cannot read is a question:
+
+- a chain not followed, or one with an expression that names no
+  function: on the operation's middlewares. No list is written, since
+  part of a chain is not the chain;
+- a middleware outside the module, or one that a call makes: on its
+  description and refusals;
+- a function with no doc comment: on its description;
+- a refusal that is not a literal;
+- two functions of one name.
+
+extract openapi reads x-dxlib-middlewares the same way, by the last
+name of the function that the runtime gives. It reads none when the
+key is absent. It asks what each middleware does, and the source's
+tree answers that in the merge. Take an operation without
 x-dxlib-endpoint-type in a document whose dxlib operations run
-middlewares says nothing of its own, so its middlewares are a must
-question. The permission each reader
-already reads from a check stays as it was.
+middlewares. It says nothing of its own, so its middlewares are a must
+question. The permission that each reader already reads from a check
+stays as it was.
 
-The technical specification names each operation's middlewares in
-its table of operations, once any operation names them, and in its
-runtime view with their refusals, and lists every middleware under
-the cross-cutting concepts with what it does, its refusals and the
-operations that run it. The HTML page links each name to its
+Once any operation names them, the technical specification names each
+operation's middlewares in its table of operations. It also names them
+in its runtime view with their refusals. It lists every middleware
+under the cross-cutting concepts, with what it does, its refusals and
+the operations that run it. The HTML page links each name to its
 element.
 
 Consequences: The design schema, its fragment schemas and the Swift embed gain
-middlewares, and the implementation schema gains
-bindings.http.middlewares; every list of sections in both builds and
-the documents lists middlewares. The dxlib cases of extract go and
-extract openapi write the chain, and new cases cover the reader, the
-validator and the technical specification. The notice board's two
-readings merge with the source's description answering the
-document's question, and no key the trees disagree on. A generator
-does not yet write the chain from the design; it reads the binding
-when one does.
+middlewares. The implementation schema gains
+bindings.http.middlewares. Every list of sections in both builds and
+the documents lists middlewares.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-131.yaml#/decisions/ADR-131/context]
+The dxlib cases of extract go and extract openapi write the chain. New
+cases cover the reader, the validator and the technical specification.
+The notice board's two readings merge with the source's description
+that answers the document's question, and no key that the trees
+disagree on. A generator does not yet write the chain from the design.
+It reads the binding when one does.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 6 has 43 words, more than 25 for a description; sentence 9 has 71 words, more than 25 for a description; sentence 10 has 61 words, more than 25 for a description; sentence 12 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-131.yaml#/decisions/ADR-131/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; sentence 7 has 40 words, more than 25 for a description; sentence 9 has 39 words, more than 25 for a description; sentence 9 is in the passive voice ("is named by"); put who acts first; sentence 10 has 41 words, more than 25 for a description; sentence 10 is in the passive voice ("is kept by"); put who acts first; sentence 11 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-131.yaml#/decisions/ADR-131/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-131.yaml#/decisions/ADR-131/consequences]
-
-**Insight:** The owner asked for the chain to be visible in the specification, per operation and in order, with what each step checks and refuses, each declared once and referenced. The split between design and implementation is the owner's choice (2026-10-19): what a step checks and refuses is what a reviewer and a test need and is the same on every stack, while the function that does it, and how a framework chains it, is one stack's binding, as the permission checks are (ADR-081). x-middleware stays a stack-specific extension key: an extension that names a function is the binding, and the design's middlewares names none. The word middleware is kept because it is the one the people who write and read these systems use, in Go, Node and .NET alike, and the alternatives either name something else here (guard is the precondition of a data change) or a single kind of step (check, filter). A middleware is declared once because one chain serves many operations, and one way to say one thing is the Low IQ Tax; the order is the operation's, since one middleware may run before another on one operation and after it on another. The refusals are checked as responses are because a refusal is a response the handler does not write, and a client branches on its problem type the same way. The warning on an operation with no middlewares follows the rule of the problem catalogue: once a specification starts to say it, every operation says it, and [] is the way to say none, so that silence never stands for none. A specification that declares no middleware is read as before. A middleware is named by its function's last name because both the source and the runtime's name give it, so the two readings meet in the merge; a closure has no name of its own, so it is asked. The compiler test holds: nothing is refused or left unread, a chain not followed is a question at the operation, a middleware not found is kept by its name with a question, and every gap is a problem at the element. The acceptance test holds: an owner sees each operation's chain early, in the technical specification, and a remark on it changes one list or one middleware.
+**Insight:** The owner asked for the chain to be visible in the specification, per operation and in order. The owner asked for what each step checks and refuses, each declared once and referenced. The split between design and implementation is the owner's choice (2026-10-19). What a step checks and refuses is what a reviewer and a test need, and it is the same on every stack. The function that does it, and how a framework chains it, is one stack's binding, as the permission checks are (ADR-081). x-middleware stays a stack-specific extension key. An extension that names a function is the binding, and the design's middlewares names none. The word middleware is kept. The people who write and read these systems use it, in Go, Node and .NET alike. The other words name something else here, or a single kind of step. guard is the precondition of a data change. check and filter are single kinds of step. A middleware is declared once, because one chain serves many operations, and one way to say one thing is the Low IQ Tax. The order is the operation's, since one middleware may run before another on one operation and after it on another. The refusals are checked as responses are, because a refusal is a response that the handler does not write. A client branches on its problem type the same way. The warning on an operation with no middlewares follows the rule of the problem catalogue. Once a specification starts to say it, every operation says it, and [] is the way to say none. So silence never stands for none. A specification that declares no middleware is read as before. The reader names a middleware after its function's last name. Both the source and the runtime's name give it, so the two readings meet in the merge. A closure has no name of its own, so it is asked. The compiler test holds. Nothing is refused or left unread. A chain not followed is a question at the operation. A middleware not found is kept with its name and a question. Every gap is a problem at the element. The acceptance test holds. An owner sees each operation's chain early, in the technical specification. A remark on it changes one list or one middleware.
 
 ### ADR-132: merge keeps a schema or a view named like an entity beside it and asks whether they are one element, and the validator holds the one-namespace error while that question is open
 
 Status: accepted, 2026-10-19.
 
 Context: A service's OpenAPI document declares a component schema that no
-operation creates and no path with a parameter answers, so extract
-openapi writes it under schemas, a shape with no identity it saw
+operation creates and no path with a parameter answers. So extract
+openapi writes it under schemas, a shape with no identity that it saw
 (ADR-060). The service's database holds a table of the same name,
 which extract database writes under entities. Each tree passes
-validate on its own. merge joined the trees section by section, so
-the merged tree held /schemas/Note beside /entities/Note, and
-validate refused it: a schema, an entity and a view are one
-namespace, since each becomes a schema of its own in the interface
-(value_object). merge asked no question and reported no
-disagreement, so the one place that says what is wrong was the
-error on a tree the readers wrote, which no one edits by hand, and
-the extraction stopped there. The usual case is a document left
-from a service template that documents a schema which happens to
-share a name with one of the module's tables; whether the shape is
-the record is exactly what the merge cannot tell.
+validate on its own.
 
-Decision: A name one tree gives to a schema and another to an entity or a
-view, or one to a view and another to an entity, is kept in both
-entries, each as its trees give it, and merge asks one must
-question per schema or view so named: whether the name is one
-element or two, with an option that makes the schema or the view
-the entity it is named like, where what refers to the one refers to
-the other, and an option that gives it another name; the why names
-the trees that give it each way, and the question cites both
-entries and blocks the schema or the view, the entry the validator
-reports. A schema named like a view is asked the same way, at the
-schema. A line names the question. The validator, in both builds,
-covers the value_object or view error that says the two are one
-namespace when a must question blocks the schema or the view it is
-reported at; this extends the list of ADR-017, and a should
-question covers nothing, as before.
+merge joined the trees section by section. So the merged tree held
+/schemas/Note beside /entities/Note, and validate refused it. A
+schema, an entity and a view are one namespace, since each becomes a
+schema of its own in the interface (value_object). merge asked no
+question and reported no disagreement. So the one place that says what
+is wrong was the error on a tree that the readers wrote, which no one
+edits by hand. The extraction stopped there.
+
+The usual case is a document left from a service template. It
+documents a schema whose name happens to be the name of one of the
+module's tables. Whether the shape is the record is exactly what the
+merge cannot tell.
+
+Decision: Take a name that one tree gives to a schema and another to an entity
+or a view. Or one tree gives it to a view, and another to an entity.
+It is kept in both entries, each as its trees give it. merge asks one
+must question per schema or view so named: is the name one element or
+two? The question has two options:
+
+- one makes the schema or the view the entity that it is named like,
+  where what refers to the one refers to the other;
+- one gives it another name.
+
+The why names the trees that give it each way. The question cites both
+entries, and blocks the schema or the view, the entry that the
+validator reports. A schema named like a view is asked the same way,
+at the schema. A line names the question.
+
+The validator, in both builds, covers the value_object or view error
+that says that the two are one namespace. It covers it when a must
+question blocks the schema or the view that it is reported at. This
+extends the list of ADR-017. A should question covers nothing, as
+before.
 
 Consequences: merge-schema-named-as-entity covers the merge, and
-validate-question-covers-namespace both builds of the validator. A
-merged tree with such a name validates with the question counted
-and no error; gaps lists the question with what it holds up, and
-the OpenAPI generator, which writes both entries as components,
-waits with every other generator on the open must question. A
-specification with no such question is checked as before.
+validate-question-covers-namespace covers both builds of the
+validator. A merged tree with such a name validates, with the question
+counted and no error. gaps lists the question with what it holds up.
+The OpenAPI generator writes both entries as components. It waits,
+with every other generator, on the open must question. A specification
+with no such question is checked as before.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-132.yaml#/decisions/ADR-132/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 119 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-132.yaml#/decisions/ADR-132/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; sentence 8 has 67 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; sentence 10 has 55 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-132.yaml#/decisions/ADR-132/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-132.yaml#/decisions/ADR-132/consequences]
-
-**Insight:** Neither entry is left out, because what refers to the schema, a list that carries it or a response, would then point at nothing, and the entity is the record the code side has: leaving either out drops a definition, which the compiler principle forbids. The schema is not joined into the entity, because the merge does not know that the shape is the record; the owner chose, in ADR-060, that merge never turns a schema into an entity, and a template's schema that happens to share a table's name is the common case. Neither is renamed, because a name the merge makes up is a placeholder, and the next merge of the same sources would make it again. So the merge asks, as it does for every disagreement (ADR-045): the two trees say two things of one name. The validator holds the error while the question is open, because the merged tree must pass validate for gaps and the documents to read it, and the question is the one place that can say the standing of the name is not known, as a question on a permission no role grants is (ADR-017). The collision is a wrong value only once the owner has said the two are two; until then it is a gap, what the name means. With no must question blocking the entry the error is reported as before, so a specification written by hand is held to the one namespace. The question blocks the schema or the view and not the entity, because the entity is what the operations list and the pages show, and a question on it would hold up every one of them while only the schema's or the view's standing is in doubt; and because the error is reported there, so the question sits where the reader of the problems file is sent. The compiler test holds: both definitions are read and written, the problem is in the problems file as the question and marked at the schema or the view, and no entry is refused. The acceptance test holds: the first merge of a document and a database with a shared name validates and the techspec shows both entries with the question beside them, and the owner's answer is one decision, after which the schema is removed or renamed, or made the entity, at the one entry the question names.
+**Insight:** Neither entry is left out. Without the schema, what refers to it, a list that carries it or a response, would point at nothing. The entity is the record that the code side has. An omission of either drops a definition, which the compiler principle forbids. The schema is not joined into the entity, because the merge does not know that the shape is the record. The owner chose in ADR-060 that merge never turns a schema into an entity. A template's schema whose name happens to be a table's name is the common case. Neither is renamed, because a name that the merge makes up is a placeholder. The next merge of the same sources would make it again. So the merge asks, as it does for every disagreement (ADR-045): the two trees say two things of one name. The validator holds the error while the question is open. The merged tree must pass validate for gaps and the documents to read it. The question is the one place that can say that the standing of the name is not known. A question on a permission that no role grants is the same (ADR-017). The collision is a wrong value only once the owner has said that the two are two. Until then, it is a gap: what the name means. With no must question that blocks the entry, the error is reported as before. So a specification written by hand is held to the one namespace. The question blocks the schema or the view, and not the entity. The entity is what the operations list and the pages show. A question on it would hold up every one of them, while only the schema's or the view's standing is in doubt. Also, the error is reported there. So the question sits where the reader of the problems file is sent. The compiler test holds. Both definitions are read and written. The problem is in the problems file as the question, and marked at the schema or the view. No entry is refused. The acceptance test holds. The first merge of a document and a database with a shared name validates. The techspec shows both entries with the question beside them. The owner's answer is one decision. After it, the schema is removed or renamed, or made the entity, at the one entry that the question names.
 
 ### ADR-133: A layout entry says which packages it depends on under dependsOn, CycloneDX's word, which extract go fills from the imports and the component diagram draws
 
 Status: accepted, 2026-10-19.
 
 Context: docs/diagrams.md, gap A. An implementation file's layout lists the
-packages of one implementation with the design objects each
-implements, and nothing says which package calls which. A
-component diagram drawn from it, C4's third level, has one box per
-package and no arrow, so a reviewer of the architecture sees the
-parts and not the structure, and an editor that draws the diagram
-from the specification has nothing to draw the edges from.
+packages of one implementation, with the design objects that each
+implements. Nothing says which package calls which. A component
+diagram drawn from it, C4's third level, has one box per package and
+no arrow. So a reviewer of the architecture sees the parts and not the
+structure. An editor that draws the diagram from the specification has
+nothing to draw the edges from.
 
-Decision: A layout entry gains dependsOn, a list of keys of the same layout:
-the packages this one calls, imports or links against. The
-validator, in both builds, reports as the rule depends_on at the
-entry a name that is no key of the layout and an entry that names
-itself; a cycle is not reported. The rule is its own, not layout,
-which already means the file tree: one rule name keeps one meaning. An entry without the key says nothing of
-its dependencies, and the schema does not require it.
+Decision: A layout entry gains dependsOn, a list of keys of the same layout: the
+packages that this one calls, imports or links against.
 
-extract go --implementation fills it for each package from the
-imports of its files that name another package of the same module,
-by that package's layout key, and nothing outside the module. The
-other readers fill it when their code-facts dumps carry imports.
+The validator, in both builds, reports two things as the rule
+depends_on at the entry. They are a name that is no key of the layout,
+and an entry that names itself. A cycle is not reported. The rule is
+its own, not layout, which already means the file tree. One rule name
+keeps one meaning. An entry without the key says nothing of its
+dependencies, and the schema does not require it.
 
-The technical specification's chapter 5 draws, per implementation
-file, the component diagram between the markers components
-<stack>: a flowchart with a node per layout entry, labelled with its
-key and the count of design objects it implements, an edge per
-dependsOn, and the libraries drawn apart.
+extract go --implementation fills it for each package. It uses the
+imports of its files that name another package of the same module, by
+that package's layout key, and nothing outside the module. The other
+readers fill it when their code-facts dumps carry imports.
 
-Consequences: The implementation schema gains dependsOn on a layout entry; the
-rule depends_on is new in both builds, with a case; extract go's
-implementation output gains the key with a case; document techspec
-gains the components marker; SpecArch's own Go implementation file
-is filled by its own reader. The origin table of docs/conventions.md
+Chapter 5 of the technical specification draws, per implementation
+file, the component diagram between the markers components <stack>.
+That is a flowchart with these:
+
+- a node per layout entry, labelled with its key and the count of
+  design objects that it implements;
+- an edge per dependsOn;
+- the libraries, drawn apart.
+
+Consequences: The implementation schema gains dependsOn on a layout entry. The rule
+depends_on is new in both builds, with a case. extract go's
+implementation output gains the key, with a case. document techspec
+gains the components marker. SpecArch's own reader fills SpecArch's
+own Go implementation file. The origin table of docs/conventions.md
 gains the row when the item is built.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-133.yaml#/decisions/ADR-133/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 7 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-133.yaml#/decisions/ADR-133/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-133.yaml#/decisions/ADR-133/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 1 is in the passive voice ("is filled by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-133.yaml#/decisions/ADR-133/consequences]
-
-**Insight:** The word is CycloneDX's, taken with its exact meaning: in a software bill of materials each component names under dependsOn the components it depends on, which is this edge. C4 writes the verb of a relationship in prose and the Structurizr DSL has no keyword for it, so there was no word to take there; imports is Go's and Python's word and not Java's or Swift's; uses is UML's usage dependency, close but not the same, and a borrowed word is never redefined. The key is in the implementation file because what a package depends on is one stack's structure, as the layout itself is; a design that said it would say something of a stack it does not know. A cycle is not an error because Go forbids one and Java, Swift and TypeScript allow one, and the file describes the code as it is. The reader fills it from the imports because an import is what the code says and nothing more, which is the readers' test. The compiler test holds: a name not in the layout is an error at the entry and the diagram still draws every other edge, and an implementation file without the key reads, validates and renders as before. The acceptance test holds: the arrows are the first thing a reviewer of an architecture asks for, they are shown the day the reader fills them, and a wrong arrow is one entry's list to change.
+**Insight:** The word is CycloneDX's, taken with its exact meaning. In a software bill of materials, each component names under dependsOn the components that it depends on, which is this edge. C4 writes the verb of a relationship in prose, and the Structurizr DSL has no keyword for it. So there was no word to take there. imports is Go's and Python's word, and not Java's or Swift's. uses is UML's usage dependency, close but not the same. A borrowed word is never redefined. The key is in the implementation file, because what a package depends on is one stack's structure, as the layout itself is. A design that said it would say something of a stack that it does not know. A cycle is not an error, because Go forbids one, and Java, Swift and TypeScript allow one. The file describes the code as it is. The reader fills it from the imports, because an import is what the code says and nothing more, which is the readers' test. The compiler test holds. A name not in the layout is an error at the entry, and the diagram still draws every other edge. An implementation file without the key reads, validates and renders as before. The acceptance test holds. The arrows are the first thing that a reviewer of an architecture asks for. They are shown on the day when the reader fills them. A wrong arrow is one entry's list to change.
 
 ### ADR-134: A dependency says what it is with kind and how it is reached with protocol, after AsyncAPI, a channel names the dependencies that carry it under carriedBy, and the technical specification draws the context diagram from them
 
 Status: accepted, 2026-10-19.
 
-Context: docs/diagrams.md, gap C. A dependency is declared once with a
+Context: docs/diagrams.md, gap C. A dependency is declared once, with a
 description, a time limit, and the name and version of its
-specification when it has one. A context diagram, C4's first
-level, would draw every dependency as the same box, with no edge
-that says what travels over it, and could not tell a database from
-a payment gateway or say where a channel's messages go. The
-convention kept the context picture hand-drawn for that reason.
+specification when it has one. A context diagram, C4's first level,
+would draw every dependency as the same box. It would have no edge
+that says what travels over it. It could not tell a database from a
+payment gateway, or say where a channel's messages go. The convention
+kept the context picture hand-drawn for that reason.
 
-Decision: A dependency gains kind, a SpecArch keyword with the values system,
-database, messageBroker, fileStore and identityProvider, system
-when left out; and protocol, AsyncAPI's word for the protocol of a
-server, a lowercase string in the form of a URI scheme (https,
-grpc, amqp, kafka, mqtt, postgresql, sftp, smtp), not an
-enumeration. A channel gains carriedBy, SpecArch's own word: the
-keys of the dependencies that carry the channel, the broker it
-lives on or the system that receives its messages directly. Which
-way a message goes is read from emits and from a job's consumes, as
-today.
+Decision: A dependency gains two keys:
 
-The validator, in both builds, reports as the rule channel at the
-entry a carriedBy entry that is no declared dependency, or one whose
-kind is database, fileStore or identityProvider; and as the rule
-dependency a specification on a dependency whose kind is database,
-messageBroker or fileStore. A specification stays allowed on a
-system and on an identityProvider.
+- kind, a SpecArch keyword with the values system, database,
+  messageBroker, fileStore and identityProvider. It is system when
+  left out.
+- protocol, AsyncAPI's word for the protocol of a server. It is a
+  lowercase string in the form of a URI scheme (https, grpc, amqp,
+  kafka, mqtt, postgresql, sftp, smtp), not an enumeration.
 
-The technical specification's chapter 3 draws the context diagram
-between the markers context: a person per role and one for anyone
-when any operation or page is public, the system named by its
-title, the dependencies grouped by kind with a shape per kind and
-their protocol, an edge per dependency labelled with the operations
-and jobs that call it, an edge to each dependency a channel is
-carried by for every channel the system emits on and one the other
-way for every channel a job consumes from it. A channel carried by
-nothing is drawn at the system's boundary with no peer. The hand-drawn context picture of
-the convention becomes a generated one.
+A channel gains carriedBy, SpecArch's own word. It holds the keys of
+the dependencies that carry the channel: the broker that it lives on,
+or the system that receives its messages directly. Which way a message
+goes is read from emits and from a job's consumes, as today.
 
-Consequences: The design schema, the fragment schemas and the Swift embed gain
-kind and protocol on a dependency and carriedBy on a channel; the
-rule channel is new and dependency grows, in both builds, with
-cases; document techspec gains the context marker; the
-library-lending example's dependencies and channels are keyed and
-its hand-drawn picture replaced; the convention's diagram table and
+The validator, in both builds, reports these:
+
+- as the rule channel at the entry: a carriedBy entry that is no
+  declared dependency, or one whose kind is database, fileStore or
+  identityProvider;
+- as the rule dependency: a specification on a dependency whose kind
+  is database, messageBroker or fileStore.
+
+A specification stays allowed on a system and on an identityProvider.
+
+Chapter 3 of the technical specification draws the context diagram
+between the markers context. It has these:
+
+- a person per role, and one for anyone when any operation or page
+  is public;
+- the system, named by its title;
+- the dependencies, grouped by kind, with a shape per kind and their
+  protocol;
+- an edge per dependency, labelled with the operations and jobs that
+  call it;
+- for every channel that the system emits on, an edge to each
+  dependency that carries the channel;
+- for every channel that a job consumes from a dependency, an edge
+  the other way.
+
+A channel that nothing carries is drawn at the system's boundary, with
+no peer. The hand-drawn context picture of the convention becomes a
+generated one.
+
+Consequences: The design schema, the fragment schemas and the Swift embed gain kind
+and protocol on a dependency, and carriedBy on a channel. The rule
+channel is new and dependency grows, in both builds, with cases.
+document techspec gains the context marker.
+
+The library-lending example's dependencies and channels are keyed, and
+its hand-drawn picture is replaced. The convention's diagram table and
 origin table change when the item is built. The caller-context's
 clients join the diagram when they are built (ADR-135).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 6 has 90 words, more than 25 for a description; sentence 6 is in the passive voice ("is carried by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 57 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 10 has 40 words, more than 25 for a description; sentence 11 has 26 words, more than 25 for a description; sentence 12 has 75 words, more than 25 for a description; sentence 13 has 45 words, more than 25 for a description; sentence 14 has 40 words, more than 25 for a description; sentence 15 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-134.yaml#/decisions/ADR-134/consequences]
-
-**Insight:** The rule for new keywords puts AsyncAPI before a word of SpecArch's own, and AsyncAPI has a server's protocol, taken with its meaning. AsyncAPI's channel servers was not taken, although it names the same place, for two reasons. An AsyncAPI server is a host with a protocol, and hosts are what a design file excludes: the design schema's stackSpecificKey sends servers, hosts, ports and deployments to the implementation file, where deployments[].servers already means hosts, so one word would mean hosts on one side of the boundary the conventions keep hard and dependencies on the other. And an AsyncAPI channel with no servers is available on every server, where a SpecArch channel carried by nothing is this system's own; the borrowed word would have been taken with another meaning, which the rule forbids. carriedBy is SpecArch's own, marked so in the schema and in the origin table when built, and the origin table's row for channels keeps saying no servers. AsyncAPI's action (send or receive) was not taken because emits and consumes say it already, and one way to say one thing is the Low IQ Tax. C4's technology lost to protocol: it is a free sentence ("JSON over HTTPS") nothing can check, and the link check of the deployment compares a word. protocol is a string and not an enumeration because AsyncAPI keeps it open and a new protocol should not wait for a release of SpecArch. kind is SpecArch's own because no standard enumerates what a system calls: C4 draws a database by a tag, ArchiMate by system software. The five values are the ones that change the picture or a check; a payment gateway and a tax authority are both systems, told apart by their descriptions, and a longer list of business kinds would age with every project. identityProvider is among them because the caller-context design names the token issuer at every hop, and the context diagram should show where the tokens come from. A specification is allowed on an identityProvider as on a system because an identity provider specified on its own is a system of the estate: the identity module of docs/caller-context.md is the token issuer, and every other module declares it with specification and version so that identity#/clients/bff and identity#/roles/invoice-manager resolve, which the reference rule needs; a database, a broker and a file store have no SpecArch specification, so a specification on one is the error. A dependency is a system someone else runs, so this system's own database and broker are not dependencies; they are servers of its deployment (ADR-136), and the one word database is used in both places so that a reader meets one word for one thing. The keys are in the design because what a system calls, how it talks to it and where its messages go are the same on every stack; the host and port are a deployment's and stay in the implementation file. The compiler test holds: a dependency of no kind, a channel of no servers and a specification with no dependency at all read and render as before; a wrong server is an error at the entry and the diagram still draws the channel at the boundary. The acceptance test holds: the context diagram is the first picture a stakeholder sees, and a remark on it changes one key of one dependency.
+**Insight:** The rule for new keywords puts AsyncAPI before a word of SpecArch's own. AsyncAPI has a server's protocol, taken with its meaning. AsyncAPI's channel servers was not taken, although it names the same place. There are two reasons. First, an AsyncAPI server is a host with a protocol, and hosts are what a design file excludes. The design schema's stackSpecificKey sends servers, hosts, ports and deployments to the implementation file. There, deployments[].servers already means hosts. So one word would mean hosts on one side of the boundary that the conventions keep hard, and dependencies on the other. Second, an AsyncAPI channel with no servers is available on every server. A SpecArch channel that nothing carries is this system's own. The borrowed word would have been taken with another meaning, which the rule forbids. carriedBy is SpecArch's own, marked so in the schema, and in the origin table when built. The origin table's row for channels keeps saying no servers. AsyncAPI's action (send or receive) was not taken, because emits and consumes say it already. One way to say one thing is the Low IQ Tax. C4's technology lost to protocol. It is a free sentence ("JSON over HTTPS") that nothing can check. The link check of the deployment compares a word. protocol is a string and not an enumeration, because AsyncAPI keeps it open. A new protocol should not wait for a release of SpecArch. kind is SpecArch's own, because no standard enumerates what a system calls. C4 draws a database by a tag, and ArchiMate by system software. The five values are the ones that change the picture or a check. A payment gateway and a tax authority are both systems, told apart by their descriptions. A longer list of business kinds would age with every project. identityProvider is among them, because the caller-context design names the token issuer at every hop. The context diagram should show where the tokens come from. A specification is allowed on an identityProvider, as on a system. An identity provider specified on its own is a system of the estate. The identity module of docs/caller-context.md is the token issuer. Every other module declares it with specification and version, so that identity#/clients/bff and identity#/roles/invoice-manager resolve. The reference rule needs that. A database, a broker and a file store have no SpecArch specification, so a specification on one is the error. A dependency is a system that someone else runs. So this system's own database and broker are not dependencies. They are servers of its deployment (ADR-136). The one word database is used in both places, so that a reader meets one word for one thing. The keys are in the design. What a system calls, how it talks to it, and where its messages go are the same on every stack. The host and port are a deployment's, and stay in the implementation file. The compiler test holds. A dependency of no kind, a channel of no servers, and a specification with no dependency at all read and render as before. A wrong server is an error at the entry, and the diagram still draws the channel at the boundary. The acceptance test holds. The context diagram is the first picture that a stakeholder sees. A remark on it changes one key of one dependency.
 
 ### ADR-135: A role carries no kind; the context diagram draws a person per role and a system per client of kind service, which clients and callers already say
 
 Status: accepted, 2026-10-19.
 
-Context: docs/diagrams.md, gap D. The gap proposed kind, person or system,
-on a role, so that a context diagram draws people and calling
-systems apart, a role without it being a person. A calling service
-with a role is a fact the caller-context design already placed: a
-client of kind service holds roles of its own, and an operation
-that serves one lists it under callers, with people the reserved
-word for anyone signed in (ADR-106, ADR-110).
+Context: docs/diagrams.md, gap D. The gap proposed kind, person or system, on a
+role. A context diagram would then draw people and calling systems
+apart, and a role without it would be a person.
+
+A calling service with a role is a fact that the caller-context design
+already placed. A client of kind service holds roles of its own. An
+operation that serves one lists it under callers, with people the
+reserved word for anyone signed in (ADR-106, ADR-110).
 
 Decision: No keyword is added. The context diagram (ADR-134) draws one person
-per role and, once the clients section exists, one system per
-client of kind service, labelled with the roles it holds, leaving a
-role only clients hold out of the people; an application client is
-drawn on the person's edge as the way they reach the system, not as
-a node. A role a job acts as, the job's role, is left out of the
-people too, whatever else holds it; the job gets no node, since it
-is the system's own work, and appears on the edges, where the
-operations and jobs that call a dependency, emit on a channel or
-consume from one label them. Until the caller-context's first two
-build items land, every role no job acts as is drawn as a person,
-which is what every specification means today.
+per role. Once the clients section exists, it draws one system per
+client of kind service, labelled with the roles that it holds. A role
+that only clients hold is left out of the people. An application
+client is drawn on the person's edge, as the way in which they reach
+the system, and not as a node.
 
-Consequences: The context diagram reads clients when the section exists; the
-build item for this gap is the caller-context's build items 1 and 2
-(docs/caller-context.md, Building), not a new one. The gap's
-proposal is recorded here so that it is not raised again.
+A role that a job acts as, the job's role, is left out of the people
+too, whatever else holds it. The job gets no node, since it is the
+system's own work. It shows on the edges, where the operations and
+jobs that call a dependency, emit on a channel or consume from one
+label them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/context]
+Until the caller-context's first two build items land, every role that
+no job acts as is drawn as a person. That is what every specification
+means today.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/decision]
+Consequences: The context diagram reads clients when the section exists. The build
+item for this gap is the caller-context's build items 1 and 2
+(docs/caller-context.md, Building), not a new one. The gap's proposal
+is recorded here, so that it is not raised again.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-135.yaml#/decisions/ADR-135/consequences]
-
-**Insight:** A role is what its holders may do, a set of grants; who holds it is not the role's business, and clients with callers say it where the fact belongs. A kind on the role would say one fact in two places, which the Low IQ Tax forbids, and would break on the common case of a role both kinds hold: the invoice-reader role the reporting service and an auditor both hold would need two roles, one per kind, with one list of grants kept twice. The alternative that lost, the key as proposed with person as its default, would also have let a specification mark a role as a system while no client holds it, a claim nothing could check. A job's role is left out of the people because it is the grants the system gives its own work, and nobody holds it; a person who needs the same grants holds a role of their own, so a role both a job and a person use is not told apart and is drawn as the job's. The compiler test holds: nothing changes in what is read, and a specification with no clients draws every role as a person. The acceptance test holds: the picture tells a person from a system the day clients are written, and a remark on it ("the reporting service is a system, not a person") is a client entry, which the caller-context design already asks for.
+**Insight:** A role is what its holders may do, a set of grants. Who holds it is not the role's business. clients, with callers, say it where the fact belongs. A kind on the role would say one fact in two places, which the Low IQ Tax forbids. It would also break on the common case of a role that both kinds hold. Take the invoice-reader role that the reporting service and an auditor both hold. It would need two roles, one per kind, with one list of grants kept twice. The alternative that lost was the key as proposed, with person as its default. It would also have let a specification mark a role as a system while no client holds it. Nothing could check that claim. A job's role is left out of the people, because it is the grants that the system gives its own work, and nobody holds it. A person who needs the same grants holds a role of their own. So a role that both a job and a person use is not told apart, and is drawn as the job's. The compiler test holds. Nothing changes in what is read. A specification with no clients draws every role as a person. The acceptance test holds. The picture tells a person from a system on the day when clients are written. A remark on it ("the reporting service is a system, not a person") is a client entry, which the caller-context design already asks for.
 
 ### ADR-136: A server of a deployment has a name, a kind, what of the implementation it runs, or the dependency it is in that environment, and the deployment guide and technical specification draw the deployment diagram from them
 
 Status: accepted, 2026-10-19.
 
 Context: docs/diagrams.md, gap E. An implementation file's deployments say
-where each environment runs as a list of servers, each a URL and a
-sentence. A deployment diagram, C4's deployment view, drawn from it
-shows hosts with nothing on them: nothing says which package or
-target runs on which server, that a server is the database, or
-that a server is where a dependency is reached in this environment,
-and nothing can refer to a server, since it has no name.
+where each environment runs, as a list of servers. Each server is a
+URL and a sentence. A deployment diagram drawn from it, C4's
+deployment view, shows hosts with nothing on them. Nothing says these:
 
-Decision: A server gains name, a kebab-case name unique within its
-deployment, optional, and what the other keys refer to; kind, with
-the values service, database, messageBroker, proxy and fileStore,
-service when left out; runs, with packages, keys of layout, and
-targets, keys of targets, what of this implementation runs there;
-and dependency, the key of a dependency of the design this server
-is in this environment. Such a server's kind is the dependency's
-own, one of ADR-134's five, system and identityProvider among them,
-and it is drawn as that dependency in the dependency's shape; it
-runs nothing of ours, and the server's own kind keeps its five
-values, since kind or runs written on such a server is the error.
+- which package or target runs on which server;
+- that a server is the database;
+- that a server is where a dependency is reached in this
+  environment.
 
-The validator, in both builds, reports as the rule server at the
-entry a name used twice in one deployment, a package or target the
-file does not have, packages on a server whose kind is not service,
-kind or runs on a server that names a dependency, and a dependency
-that is not declared.
+Nothing can refer to a server, since it has no name.
 
-The deployment guide and the technical specification's chapter 7
+Decision: A server gains four keys:
+
+- name: a kebab-case name, unique within its deployment, and
+  optional. The other keys refer to it.
+- kind: the values service, database, messageBroker, proxy and
+  fileStore. It is service when left out.
+- runs: packages, keys of layout, and targets, keys of targets. It
+  says what of this implementation runs there.
+- dependency: the key of a dependency of the design that this server
+  is in this environment.
+
+A server with dependency has the dependency's own kind, one of
+ADR-134's five, system and identityProvider among them. It is drawn as
+that dependency, in the dependency's shape. It runs nothing of ours.
+The server's own kind keeps its five values, since kind or runs
+written on such a server is the error.
+
+The validator, in both builds, reports these as the rule server at the
+entry:
+
+- a name used twice in one deployment;
+- a package or target that the file does not have;
+- packages on a server whose kind is not service;
+- kind or runs on a server that names a dependency;
+- a dependency that is not declared.
+
+The deployment guide and chapter 7 of the technical specification
 draw, per deployment, the deployment diagram between the markers
-deployment <deployment>: a node per server with its name, kind,
-host and what it runs, in the kind's shape, a server that is a
-dependency drawn as that dependency, and the environment named on
-the subgraph; with the network keys (ADR-137) the servers sit in
-their zones and the edges are the links, and without them the
-diagram has no edges and says so under it.
+deployment <deployment>. It has these:
 
-Consequences: The implementation schema's server object gains name, kind, runs
-and dependency, with the schema version unchanged since every key
-is optional; the rule server is new in both builds, with cases;
-document deployment and document techspec gain the deployment
-marker; the library-lending example's three deployments are named
-and placed, and its hand-drawn deployment picture is replaced; the
-convention's hand-drawn deployment row becomes a generated one and
-the origin table gains the rows, when the item is built.
+- a node per server, with its name, kind, host and what it runs, in
+  the kind's shape;
+- a server that is a dependency, drawn as that dependency;
+- the environment, named on the subgraph.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-136.yaml#/decisions/ADR-136/context]
+With the network keys (ADR-137), the servers sit in their zones, and
+the edges are the links. Without them, the diagram has no edges, and
+says so under it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 66 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-136.yaml#/decisions/ADR-136/decision]
+Consequences: The implementation schema's server object gains name, kind, runs and
+dependency. The schema version stays the same, since every key is
+optional. The rule server is new in both builds, with cases. document
+deployment and document techspec gain the deployment marker.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 56 words, more than 25 for a description; sentence 9 has 27 words, more than 25 for a description; sentence 10 has 32 words, more than 25 for a description; sentence 11 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-136.yaml#/decisions/ADR-136/why]
+The library-lending example's three deployments are named and placed,
+and its hand-drawn deployment picture is replaced. When the item is
+built, the convention's hand-drawn deployment row becomes a generated
+one, and the origin table gains the rows.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-136.yaml#/decisions/ADR-136/consequences]
-
-**Insight:** The keys are in the implementation file because where one stack's build runs is that implementation's choice, beside build, method and infrastructure, which ADR-129 placed there for the same reason. name is optional so that every file reads as before, and a name chosen by a person rather than derived from the URL's host because two servers can share a host and a host name is not a name. The kinds are the dependency's words (ADR-134) where the thing is the same, so that a reader meets one word for a database whether this system or another runs it; service rather than system because a server of this kind runs part of this system, never another. ArchiMate's node, device and system software lost: they tell physical from logical, which a deployment that names a URL has no need of. C4's deployment node and infrastructure node lost as keywords because C4 tells them apart by whether something of ours runs there, which runs says; C4's container instance lost as a word because it names the thing placed, not the placing. runs holds two lists because the names come from two sections of the file, so one list would need a prefix to tell the sql target from a package of the same name. A target may run on any kind of server, since a proxy serves a ui target's pages as a service does, while packages run only on a service. dependency on a server is how the network's links reach a dependency and how the diagram shows the real host behind one in each environment; the setting that hands the code the address stays what it is, and the validator does not compare the two, because the value the code reads and the host differ legitimately. One diagram per deployment rather than one for all because the environments table already shows the promotion order and three deployments in one picture overrun a page. The compiler test holds: a deployment with no named server reads and renders as before, a wrong name is an error at the entry, and the diagram still draws every other server. The acceptance test holds: a deployment diagram is what an operator and a customer's engineer ask for first, and a remark on it changes one server's runs.
+**Insight:** The keys are in the implementation file, because where one stack's build runs is that implementation's choice. It is beside build, method and infrastructure, which ADR-129 placed there for the same reason. name is optional, so that every file reads as before. A person chooses the name, and the URL's host does not give it. Two servers can share a host, and a host name is not a name. The kinds are the dependency's words (ADR-134) where the thing is the same. So a reader meets one word for a database, whether this system or another runs it. service, and not system, because a server of this kind runs part of this system, never another. ArchiMate's node, device and system software lost. They tell physical from logical, and a deployment that names a URL has no need of that. C4's deployment node and infrastructure node lost as keywords. C4 tells them apart by whether something of ours runs there, and runs says that. C4's container instance lost as a word, because it names the thing placed, not the placing. runs holds two lists, because the names come from two sections of the file. One list would need a prefix to tell the sql target from a package of the same name. A target may run on any kind of server, since a proxy serves a ui target's pages as a service does. Packages run only on a service. dependency on a server is how the network's links reach a dependency. It is also how the diagram shows the real host behind one in each environment. The setting that hands the code the address stays what it is. The validator does not compare the two, because the value that the code reads and the host can differ for good reasons. One diagram per deployment, and not one for all. The environments table already shows the promotion order. Three deployments in one picture overrun a page. The compiler test holds. A deployment with no named server reads and renders as before. A wrong name is an error at the entry, and the diagram still draws every other server. The acceptance test holds. A deployment diagram is what an operator and a customer's engineer ask for first. A remark on it changes one server's runs.
 
 ### ADR-137: A server says its zone and what it listens on, a deployment lists its allowed links as firewall rules, the validator checks every declared call has a link, and the documents draw the network diagram from them
 

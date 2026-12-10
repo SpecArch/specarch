@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 441 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 429 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -15472,355 +15472,437 @@ element.
 
 Status: accepted, 2026-10-19.
 
-Context: docs/gateway.md, ask 3. Read with the 0.7.0 build, a Go module
-whose router registers Match with a package-level var holding a
-literal list of net/http method constants and a path from a
-package-level const, and a GET with a constant path, gives must
-questions for them, "the reader does not read as a literal" and
-"not a literal list", where a literal list and path are read; and
-gin's NoRoute handler gives nothing, no question, no line, and is
-not counted among the registrations. ADR-075 reads a literal or a
-known idiom and asks about the rest; it never drops a registration
-the table knows.
+Context: docs/gateway.md, ask 3. The 0.7.0 build read a Go module whose router
+registers Match with two names. One is a package-level var that holds
+a literal list of net/http method constants. The other is a path from
+a package-level const. It also read a GET with a constant path. It
+gave must questions for them where a literal list and path are read.
+The questions were "the reader does not read as a literal" and "not a
+literal list".
 
-Decision: A package-level const of a string type is read as the literal it
-names, in the same package through any of its files and in another
-package of the module through its import, as a handler is found
-today, and so is a constant written as literals and constants joined
-by +. A package-level var is read as a literal list only when the
-syntax shows it never changes: its value is a composite literal of
-string literals, string constants or net/http method constants, and
-no statement of the module assigns to the name, in its own package
-or in another through the import, appends to it or takes its
-address, by the test the reader applies to a name a call bound
-once. Any other name stays the must question it is, and the
-question says what stopped the reader: the second assignment and
-its line, or the value that is not a list. The rule holds wherever
-a literal path or method list is read: Match, gin's and echo's
-method calls, gorilla/mux's Methods, chi's Method, a ServeMux
-pattern and a group's prefix.
+gin's NoRoute handler gave nothing: no question, no line. It was not
+counted among the registrations. ADR-075 reads a literal or a known
+idiom, and asks about the rest. It never drops a registration that the
+table knows.
 
-gin's NoRoute and NoMethod, chi's NotFound and MethodNotAllowed,
-gorilla/mux's NotFoundHandler and MethodNotAllowedHandler, echo's
-HTTPErrorHandler and a ServeMux pattern of / alone with no method
-are each a must question citing the call, or the assignment where the
-library's fallback is a field, on a router a name holds or a struct
-of the module keeps in a field, asking what the handler answers or
-forwards and by which claim, and are counted as registrations; one
-in a loop or behind a condition asks the question every
-registration there asks. The
-question blocks gateways, the section of ADR-141, which the gateway
-table answers in the merge (ADR-142), and is written in the design
-folder's questions file beside the tree's other design questions,
-where question_stage wants a question about that stage. A route whose path ends in a catch-all is
-the same must question, naming the prefix and the methods, in place
-of a line. gorilla/mux has two catch-alls, and both take the
-question: a route variable whose pattern can match a slash
-({rest:.*}), which the reader finds by parsing the pattern as Go's
-regexp package parses it and reading it for a slash anywhere in it:
-a literal holding one, a class whose ranges cover it, or any
-character, since a pattern can match a slash only in a string of
-its own shape ({file:.+\.png} matches a/b.png and not a/b), so no
-one sample string finds them all; each variable is closed at its
-matching brace by counting depth, as gorilla/mux reads it, so a
-pattern holding braces ({rest:.{1,}}, {id:[0-9]{3}}) stays whole;
-and PathPrefix given a handler that is no router. PathPrefix given
-a router of the module mounts it under no prefix, as a ServeMux
-pattern of / does, since gorilla/mux hands the whole path on, and
-Methods or another matcher on that mount is a line, since the
-meta-model holds no match on a mount. A gateway table
-answers the question in the merge (ADR-142); an answer that the
-handler answers a problem document is a decision that closes it
-with nothing written.
+Decision: A package-level const of a string type is read as the literal that it
+names. It is read in the same package through any of its files. It is
+read in another package of the module through its import, as a handler
+is found today. So is a constant written as literals and constants
+joined by +.
 
-Consequences: internal/extract resolves constants and lists assigned once and
-asks at fallbacks and catch-alls; the walk paragraph of
+A package-level var is read as a literal list only when the syntax
+shows that it never changes:
+
+- its value is a composite literal of string literals, string
+  constants or net/http method constants;
+- no statement of the module assigns to the name, appends to it or
+  takes its address. That holds in its own package, and in another
+  through the import.
+
+The test is the one that the reader applies to a name that a call
+bound once. Any other name stays the must question that it is. The
+question says what stopped the reader: the second assignment and its
+line, or the value that is not a list.
+
+The rule holds wherever a literal path or method list is read. Those
+places are Match, gin's and echo's method calls, and gorilla/mux's
+Methods. They are also chi's Method, a ServeMux pattern, and a group's
+prefix.
+
+These fallbacks are each a must question, and are counted as
+registrations:
+
+- gin's NoRoute and NoMethod;
+- chi's NotFound and MethodNotAllowed;
+- gorilla/mux's NotFoundHandler and MethodNotAllowedHandler;
+- echo's HTTPErrorHandler;
+- a ServeMux pattern of / alone, with no method.
+
+The question cites the call, or the assignment where the library's
+fallback is a field. That holds on a router that a name holds, or that
+a struct of the module keeps in a field. It asks what the handler
+answers or forwards, and by which claim. One in a loop or behind a
+condition asks the question that every registration there asks.
+
+The question blocks gateways, the section of ADR-141, which the
+gateway table answers in the merge (ADR-142). It is written in the
+design folder's questions file, beside the tree's other design
+questions, where question_stage wants a question about that stage.
+
+A route whose path ends in a catch-all is the same must question, in
+place of a line. It names the prefix and the methods. gorilla/mux has
+two catch-alls, and both take the question.
+
+The first is a route variable whose pattern can match a slash
+({rest:.*}). The reader parses the pattern as Go's regexp package
+parses it. It looks for a slash anywhere in it: a literal that holds
+one, a class whose ranges cover it, or any character. A pattern can
+match a slash only in a string of its own shape. {file:.+\.png}
+matches a/b.png and not a/b. So no one sample string finds them all.
+Each variable is closed at its matching brace by a count of depth, as
+gorilla/mux reads it. So a pattern that holds braces ({rest:.{1,}},
+{id:[0-9]{3}}) stays whole.
+
+The second is PathPrefix given a handler that is no router. PathPrefix
+given a router of the module mounts it under no prefix, as a ServeMux
+pattern of / does, since gorilla/mux hands the whole path on. Methods
+or another matcher on that mount is a line, since the meta-model holds
+no match on a mount.
+
+A gateway table answers the question in the merge (ADR-142). An answer
+that the handler answers a problem document is a decision that closes
+it, with nothing written.
+
+Consequences: internal/extract resolves constants and lists assigned once, and asks
+at fallbacks and catch-alls. These say so: the walk paragraph of
 spec/design/commands/extract.yaml, the Go table of
-docs/reading-code.md and step 15 of docs/extraction.md say so; a
-test with the fixture listed in BUG-028; BUG-028 and
-BUG-029 move to BUG_HISTORY.md with the fixing commit.
+docs/reading-code.md, and step 15 of docs/extraction.md. A test uses
+the fixture listed in BUG-028. BUG-028 and BUG-029 move to
+BUG_HISTORY.md with the fixing commit.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-143.yaml#/decisions/ADR-143/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 72 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 88 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 8 has 117 words, more than 25 for a description; sentence 9 has 45 words, more than 25 for a description; sentence 10 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-143.yaml#/decisions/ADR-143/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 67 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-143.yaml#/decisions/ADR-143/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-143.yaml#/decisions/ADR-143/consequences]
-
-**Insight:** Go gives a constant one value at compile time, so the syntax gives it as surely as a literal's, and the reader's own question already calls it a literal it does not read; a handler in another package is found through the import today, so a constant is found the same way. Go has no constant lists, so a method list named by a package-level name is always a var, which the reader may read only when nothing in the module can change it, and syntax can show that for a whole module, every file of it read, where it cannot for a value from outside the module. A name that fails the test stays a question, since a value assigned twice is a guess, and the question names the line so the owner sees why. A fallback handler is where a gateway lives in each library, and where a plain 404 lives too; the reader cannot tell which, and ADR-075 forbids dropping a registration the table knows on a surface it reads, so a must question is the one record, and blocking gateways is right because a handler that takes every unmatched request is the shape of a gateway or of nothing. The catch-all is the other way the same thing is written, so it takes the same question in place of a line that said only that the meta-model does not hold it. These are reader changes and no meta-model change, built first: they need no decision on the element, and a specification with a question at its fallback handler is better than one that does not know it has one. The readers' test holds: a constant and a list assigned once are what the code says; the question writes nothing.
+**Insight:** Go gives a constant one value at compile time. So the syntax gives it as surely as a literal's. The reader's own question already calls it a literal that it does not read. A handler in another package is found through the import today, so a constant is found the same way. Go has no constant lists. So a method list named by a package-level name is always a var. The reader may read it only when nothing in the module can change it. Syntax can show that for a whole module, with every file of it read. It cannot show it for a value from outside the module. A name that fails the test stays a question, since a value assigned twice is a guess. The question names the line, so that the owner sees why. A fallback handler is where a gateway lives in each library, and where a plain 404 lives too. The reader cannot tell which. ADR-075 forbids the reader to drop a registration that the table knows on a surface that it reads. So a must question is the one record. It blocks gateways, and that is right, because a handler that takes every unmatched request is the shape of a gateway or of nothing. The catch-all is the other way to write the same thing. So it takes the same question, in place of a line that said only that the meta-model does not hold it. These are reader changes and no meta-model change, built first. They need no decision on the element. A specification with a question at its fallback handler is better than one that does not know that it has one. The readers' test holds. A constant and a list assigned once are what the code says. The question writes nothing.
 
 ### ADR-144: An operation's handler is followed into the code and recorded under its mapping as steps with their source, drawn as a flowchart, checked against the code and against the operation
 
 Status: accepted, 2026-10-19.
 
-Context: The readers wrote what an endpoint declares and the refusals its
-handler answers, and nothing of what the handler does between the
-two: which tables it reads and writes, which functions and systems
-it calls, where it branches and loops, and what each path ends in.
-A reviewer who wanted to know had to open the code, and a
-specification read from the code could not say whether the code
-did what the registration declared. The owner asked for the
-handler's logic in the specification as a flowchart with the source
-beside it, cited to the commit, kept in a form SpecArch can validate
-and diff, with the code checked against the operation as it is
-read, and for every node to carry a stable id and its lines, so
-that an editor can open a node's code from the chart.
+Context: The readers wrote what an endpoint declares and the refusals that its
+handler answers. They wrote nothing of what the handler does between
+the two:
 
-Decision: The record is implementation, not design: what a handler does on
-one stack is one implementation's, as the function it is. It goes
-under the operation's mapping in an implementation file, beside
-the mapping's target, as handler: the commit the code was read at,
-the depth followed, and functions, the handler first and then each
-function of the same code its steps reach, once each. A function
-holds its name as the code qualifies it, its file and first and
-last line, its steps and its source, the lines from the first to
-the last with each line's trailing spaces and tabs dropped, and
-the first line's indentation dropped from every line, since a
-function literal written inside a function begins indented and a
-YAML block cannot begin with a tab; the validator drops the same
-before it compares. A step
-is one kind of thing the code does, in plain words (text), with the
-lines it is on: input (a parameter, the body, a header read),
-branch (with then and otherwise), choice (with cases), loop (with
-body), database (the table and whether it reads or writes, and
-whether it is in a transaction), transaction, call (the function
-followed, or why the call stopped), external (a call of another
-system, with the dependency its host names), response (its status
-and the problem a refusal names), return and statement (a defer, a
-go statement, a panic, a break, a continue, a goto or a
-fallthrough). A break leaves the innermost loop, switch or select,
-or the statement its label names, as Go's own rule has it, and the
-step says which; a labelled loop or choice carries its label, so
-the chart draws the exit to the right statement, and a label on a
-block or an if is a goto's target alone, not the inner loop's. A
-case that falls through leads into the next case, in the chart and
-in the checks, not past the switch. A function literal is a
-function of its own, one call deeper, reached by a call step whose
-reached key says whether it is called where it is written, passed
-to a call or defined for later: its returns are its own, so a
-closure passed to a sort or a transaction helper does not end the
-handler's chart. A literal defined for later runs nothing where it
-is written, so the checks count what it does at the call of the
-name it is assigned to, which is a call step of that literal; a
-literal passed to a call counts as run by it, since a sort, a
-transaction helper or an error group runs it before returning,
-and a literal a go statement or a timer runs later is the named
-exception, left as it is. It is read with the names of the
-function it is written in, since a closure sees them. Steps nest as the
-code does rather than naming each other, so the record reads like
-the code, a diff of it is a diff of lines, and nobody invents node
-ids; each step's id is s and its number in the order written, the
-handler's steps first, which the flowchart's node carries.
+- which tables it reads and writes;
+- which functions and systems it calls;
+- where it branches and loops;
+- what each path ends in.
 
-specarch extract go reads the record for every operation whose
-handler is a function literal, a function of the same package or
-one of another package of the module, from the handler's body: an
-assignment, a declaration, a call statement, a return, an if, a
-for, a switch, a select, a defer, a go statement, a break and a
-continue each give their steps, a call's arguments before the
-call. A call of a function of the module is followed to three
-calls deep from the handler and at most forty functions a record;
-a call of a method is followed when the receiver's type is known
-by syntax, a parameter's, a receiver's, a composite literal's, a
-module function's result or a package-level var's declared type.
-A call not followed says why on its step: a function value, an
-interface's method, a method of a value whose type syntax does not
-give, a function outside the module, a fourth call deep. A call
-into the standard library is no step, since it is the language and
-not the system's logic, and a method of a value of a type outside
-the module is none either. A dxlib table's methods are database
-steps, their access told by the method's name; database/sql's
-calls with a literal statement are too, the table read from the
-statement; dxlib's request methods and net/http's, gin's and
-echo's request and response calls are input and response steps. The
-record is written with --implementation-out, which go now takes as
-database does, into the fragment with each operation's mapping;
-an operation whose handler was not followed gets its mapping with
-the target alone and why.
+A reviewer who wanted to know had to open the code. A specification
+read from the code could not say whether the code did what the
+registration declared.
 
-Given --implementation, the file's handler records are compared
-with the ones read: one line counts the handlers unchanged,
-changed, not recorded and recorded for an operation the source no
-longer registers, and each changed handler lists, per function,
-its lines now and before and the step lines added and removed,
-marked + and -, by a longest common subsequence of the steps
+The owner asked for the handler's logic in the specification as a
+flowchart, with the source beside it, cited to the commit. It must be
+kept in a form that SpecArch can validate and diff. The code must be
+checked against the operation as it is read. Every node must carry a
+stable id and its lines, so that an editor can open a node's code from
+the chart.
+
+Decision: The record is implementation, not design. What a handler does on one
+stack is one implementation's, as the function that it is. It goes
+under the operation's mapping in an implementation file, beside the
+mapping's target, as handler. The handler holds these:
+
+- the commit that the code was read at;
+- the depth followed;
+- functions: the handler first, and then each function of the same
+  code that its steps reach, once each.
+
+A function holds its name as the code qualifies it, its file, and its
+first and last line. It holds its steps and its source. The source is
+the lines from the first to the last, with each line's trailing spaces
+and tabs dropped. The first line's indentation is dropped from every
+line. A function literal written inside a function begins indented,
+and a YAML block cannot begin with a tab. The validator drops the same
+before it compares.
+
+A step is one kind of thing that the code does, in plain words (text),
+with the lines that it is on. The kinds are these:
+
+- input: a parameter, the body, or a header read;
+- branch: with then and otherwise;
+- choice: with cases;
+- loop: with body;
+- database: the table, whether it reads or writes, and whether it is
+  in a transaction;
+- transaction;
+- call: the function followed, or why the call stopped;
+- external: a call of another system, with the dependency that its
+  host names;
+- response: its status, and the problem that a refusal names;
+- return;
+- statement: a defer, a go statement, a panic, a break, a continue,
+  a goto or a fallthrough.
+
+A break leaves the innermost loop, switch or select, or the statement
+that its label names, as Go's own rule has it. The step says which. A
+labelled loop or choice carries its label, so the chart draws the exit
+to the right statement. A label on a block or an if is a goto's target
+alone, not the inner loop's. A case that falls through leads into the
+next case, in the chart and in the checks, not past the switch.
+
+A function literal is a function of its own, one call deeper. A call
+step reaches it. Its reached key says whether it is called where it is
+written, passed to a call, or defined for later. Its returns are its
+own. So a closure passed to a sort or a transaction helper does not
+end the handler's chart.
+
+A literal defined for later runs nothing where it is written. So the
+checks count what it does at the call of the name that it is assigned
+to. That call is a call step of that literal. A literal passed to a
+call counts as run by that call. A sort, a transaction helper or an
+error group runs it before it returns. A literal that a go statement
+or a timer runs later is the named exception, left as it is. It is
+read with the names of the function that it is written in, since a
+closure sees them.
+
+Steps nest as the code does, and do not name each other. So the record
+reads like the code, a diff of it is a diff of lines, and nobody
+invents node ids. Each step's id is s and its number in the order
+written, with the handler's steps first. The flowchart's node carries
+it.
+
+specarch extract go reads the record for every operation whose handler
+it finds. The handler is a function literal, a function of the same
+package, or one of another package of the module. It reads it from the
+handler's body. Each of these gives its steps: an assignment, a
+declaration, a call statement, a return, an if and a for. So do a
+switch, a select, a defer, a go statement, a break and a continue. A
+call's arguments come before the call.
+
+A call of a function of the module is followed to three calls deep
+from the handler, and to at most forty functions a record. A call of a
+method is followed when syntax gives the receiver's type. That type is
+a parameter's, a receiver's, a composite literal's, a module
+function's result, or a package-level var's declared type.
+
+A call not followed says why on its step:
+
+- a function value;
+- an interface's method;
+- a method of a value whose type syntax does not give;
+- a function outside the module;
+- a fourth call deep.
+
+A call into the standard library is no step, since it is the language
+and not the system's logic. A method of a value of a type outside the
+module is none either. A dxlib table's methods are database steps, and
+the method's name tells their access. database/sql's calls with a
+literal statement are too, with the table read from the statement.
+dxlib's request methods, and net/http's, gin's and echo's request and
+response calls, are input and response steps.
+
+The record is written with --implementation-out, which go now takes as
+database does. It goes into the fragment with each operation's
+mapping. An operation whose handler was not followed gets its mapping
+with the target alone and why.
+
+Given --implementation, the file's handler records are compared with
+the ones read. One line counts four kinds of handler: unchanged,
+changed, not recorded, and recorded for an operation that the source
+no longer registers. Each changed handler lists, per function, its
+lines now and before, and the step lines added and removed, marked +
+and -. They come from a longest common subsequence of the steps,
 flattened to kind and text.
 
-The validator, in both builds, warns handler_source when a record
-no longer matches the code: the source it holds for a function is
-not what the cited file holds at the function's lines, with the
-first line that differs, or the lines it has moved to; the file is
-not under the folder the code source names under url; or the
-record cites no source with a folder. The working tree is read,
-from the specification's root through the source's url, since
-neither build runs git; the commit the record names says what the
-source was taken from.
+The validator, in both builds, warns handler_source when a record no
+longer matches the code:
 
-The technical specification writes, in each operation's runtime
-view after its sequence diagram, what the handler does: the
-handler, the commit and depth, and per function a Mermaid
-flowchart whose nodes are the steps by id, shaped by kind, with yes
-and no edges on a branch, an edge per case on a choice, a way back
-on a loop and one to the loop's end for a break, then the function's
-source in a Go code block, and the calls not followed with why.
+- the source that it holds for a function is not what the cited file
+  holds at the function's lines. The warning gives the first line that
+  differs, or the lines that it has moved to;
+- the file is not under the folder that the code source names under
+  url;
+- the record cites no source with a folder.
 
-While the handler is read, its code is checked against the
-operation, and each fault is a should question on the operation
-with a new key, certainty: certain when the code as written cannot
-work or disagrees with the registration, suspected when a run or a
-person must confirm it. The checks: a parameter the registration
-declares that no function followed reads; a response declared that
-no function followed and no middleware of the chain answers, dxlib's
-own 400 and 422 on a declared parameter excepted; a status answered
-that the registration does not declare; a path that returns, or
-reaches the handler's end, with no response written, where in a
-dxlib handler a returned error counts as answered since dxlib's
-getters refuse a failed read themselves; a result dropped with the
-blank identifier that is an error of a module function (certain) or
-the last of several results of any call (suspected), and a call
-statement that drops a module function's error; a table written
-after the response was written in the same block; a handler that
-writes a table and runs no middleware and checks no permission
-while other operations do; two writes with no transaction begun;
-code after a return or a panic in the same block, and a constant
-condition; a handler whose body does nothing, a TODO, FIXME, XXX or
-HACK note, a panic that says the code is not built, and a response
-of fixed values from a function that reads nothing. A fault in a
-function several handlers reach is one question naming every
-operation that reaches it. The problems file and the SARIF log
-carry the certainty; the questions document and the technical
+The working tree is read, from the specification's root through the
+source's url, since neither build runs git. The commit that the record
+names says what the source was taken from.
+
+The technical specification writes what the handler does in each
+operation's runtime view, after its sequence diagram. It gives the
+handler, the commit and the depth. Per function, it gives these:
+
+- a Mermaid flowchart whose nodes are the steps by id, shaped by
+  kind;
+- yes and no edges on a branch, and an edge per case on a choice;
+- a way back on a loop, and an edge to the loop's end for a break;
+- then the function's source in a Go code block;
+- the calls not followed, with why.
+
+While the handler is read, its code is checked against the operation.
+Each fault is a should question on the operation, with a new key,
+certainty. certain is when the code as written cannot work, or
+disagrees with the registration. suspected is when a run or a person
+must confirm it. The checks are these:
+
+- a parameter that the registration declares and that no function
+  followed reads;
+- a response declared that no function followed and no middleware of
+  the chain answers. dxlib's own 400 and 422 on a declared parameter
+  are excepted;
+- a status answered that the registration does not declare;
+- a path that returns, or reaches the handler's end, with no
+  response written. In a dxlib handler, a returned error counts as
+  answered, since dxlib's getters refuse a failed read themselves;
+- a result dropped with the blank identifier: an error of a module
+  function (certain), or the last of several results of any call
+  (suspected);
+- a call statement that drops a module function's error;
+- a table written after the response was written, in the same block;
+- a handler that writes a table, runs no middleware and checks no
+  permission, while other operations do;
+- two writes with no transaction begun;
+- code after a return or a panic in the same block, and a constant
+  condition;
+- a handler whose body does nothing, a TODO, FIXME, XXX or HACK
+  note, and a panic that says that the code is not built;
+- a response of fixed values from a function that reads nothing.
+
+A fault in a function that several handlers reach is one question that
+names every operation that reaches it. The problems file and the SARIF
+log carry the certainty. The questions document and the technical
 specification show it in the question's label.
 
 Consequences: The implementation schema gains handler, function and step under a
-mapping, and the design schema certainty under a question; the
-fragment schemas and the Swift embed are regenerated. extract go
-takes --implementation-out and writes the records; given
---implementation it compares them. Both validator builds gain
-handler_source and leave a mapping's handler out of the design-key
-check. The technical specification draws the charts. Every Go
-extraction case gains the questions its stub handlers deserve. A
-record is as long as the code it holds, so an implementation file
-with many handlers is long; the fragment is written apart so that
-an owner puts in what they want. JavaScript and TypeScript can
-follow with the same record: the step kinds name nothing of Go.
+mapping. The design schema gains certainty under a question. The
+fragment schemas and the Swift embed are regenerated. extract go takes
+--implementation-out and writes the records. Given --implementation,
+it compares them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-144.yaml#/decisions/ADR-144/context]
+Both validator builds gain handler_source, and leave a mapping's
+handler out of the design-key check. The technical specification draws
+the charts. Every Go extraction case gains the questions that its stub
+handlers deserve.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 74 words, more than 25 for a description; sentence 4 has 105 words, more than 25 for a description; sentence 5 has 62 words, more than 25 for a description; sentence 7 has 59 words, more than 25 for a description; sentence 8 has 80 words, more than 25 for a description; sentence 10 has 53 words, more than 25 for a description; sentence 11 has 70 words, more than 25 for a description; sentence 12 has 56 words, more than 25 for a description; sentence 12 is in the passive voice ("is known by"); put who acts first; sentence 13 has 35 words, more than 25 for a description; sentence 14 has 34 words, more than 25 for a description; sentence 15 has 45 words, more than 25 for a description; sentence 16 has 36 words, more than 25 for a description; sentence 17 has 65 words, more than 25 for a description; sentence 18 has 68 words, more than 25 for a description; sentence 19 has 30 words, more than 25 for a description; sentence 20 has 85 words, more than 25 for a description; sentence 21 has 50 words, more than 25 for a description; sentence 22 has 198 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-144.yaml#/decisions/ADR-144/decision]
+A record is as long as the code that it holds. So an implementation
+file with many handlers is long. The fragment is written apart, so
+that an owner puts in what they want. JavaScript and TypeScript can
+follow with the same record, since the step kinds name nothing of Go.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 66 words, more than 25 for a description; sentence 7 has 60 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 9 has 37 words, more than 25 for a description; sentence 10 has 38 words, more than 25 for a description; sentence 11 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-144.yaml#/decisions/ADR-144/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-144.yaml#/decisions/ADR-144/consequences]
-
-**Insight:** The owner's request, 2026-10-19, with the note from the editor's diagram design that every node needs a stable id and its lines. The record sits in the implementation file because the owner asked that the existing implementation record be extended, not a parallel structure, and because what a handler does on one stack is not design: the design says what the operation answers, the implementation says how this code gets there. Nested steps were chosen over a node-and-edge graph because they read like the code they came from, which is the Low IQ Tax, and because a diff of nested steps is a diff of lines, which the extraction prints and a reviewer reads without a graph tool. Ids are numbered in document order because steps have no names of their own; the id is stable while the code before it is, and the step's lines say where it is whatever its number. The source is kept in the record because the owner asked for the code beside the chart, so that a reader checks one against the other, and because a record that holds its source can be checked against the code by both validator builds without git: the standard library's parser is in the Go build alone, and git is in neither, so the check compares lines. Trailing spaces and tabs are dropped because YAML cannot write a line that ends in them in a readable block, and formatted Go has none. The faults are questions, not a new kind of problem, because the owner asked that the existing mechanism be extended: a question is the one licence for a specification to be unsure, it blocks the operation it is about, it reaches the problems file, the questions document and the technical specification already, and an owner answers it with a decision. Certainty is a key of its own rather than a word in the text or a priority, since a reader and a tool must tell a fault from a suspicion without reading the sentence, and priority already says what the answer unblocks. The checks are the ones syntax decides from what the reader already holds; a nil or empty value used without a check needs types, which the reader does not have, and is left out rather than guessed. The compiler test holds: a handler not followed gets its mapping with why, a call not followed is a step that says why, nothing is refused, and every fault is a question at the operation with its certainty. The acceptance test holds: an owner sees each handler's chart and its faults in the technical specification as soon as the code is read, and a change to the code shows as a short diff of steps at the next extraction and as one warning in validate until the record is renewed.
+**Insight:** The owner's request, 2026-10-19, with the note from the editor's diagram design that every node needs a stable id and its lines. The record sits in the implementation file for two reasons. The owner asked that the existing implementation record be extended, not a parallel structure. Also, what a handler does on one stack is not design. The design says what the operation answers. The implementation says how this code gets there. Nested steps were chosen over a node-and-edge graph. They read like the code that they came from, which is the Low IQ Tax. A diff of nested steps is a diff of lines, which the extraction prints, and a reviewer reads it without a graph tool. Ids are numbered in document order, because steps have no names of their own. The id is stable while the code before it is. The step's lines say where it is, whatever its number. The source is kept in the record. The owner asked for the code beside the chart, so that a reader checks one against the other. Also, a record that holds its source can be checked against the code by both validator builds, without git. The standard library's parser is in the Go build alone, and git is in neither. So the check compares lines. Trailing spaces and tabs are dropped, because YAML cannot write a line that ends in them in a readable block. Formatted Go has none. The faults are questions, not a new kind of problem, because the owner asked that the existing mechanism be extended. A question is the one licence for a specification to be unsure. It blocks the operation that it is about. It reaches the problems file, the questions document and the technical specification already. An owner answers it with a decision. Certainty is a key of its own, and not a word in the text or a priority. A reader and a tool must tell a fault from a suspicion without a read of the sentence. Priority already says what the answer unblocks. The checks are the ones that syntax decides from what the reader already holds. A nil or empty value used without a check needs types, which the reader does not have. It is left out, and not guessed. The compiler test holds. A handler not followed gets its mapping with why. A call not followed is a step that says why. Nothing is refused. Every fault is a question at the operation, with its certainty. The acceptance test holds. An owner sees each handler's chart and its faults in the technical specification as soon as the code is read. A change to the code shows as a short diff of steps at the next extraction. It shows as one warning in validate until the record is renewed.
 
 ### ADR-145: A handshake is declared once with its key agreement, signature, cipher, establishing operation, lifetime and uses, and an operation names the one whose envelope its request and response travel in
 
 Status: accepted, 2026-10-20.
 
 Context: Services on dxlib register most endpoints with an end-to-end
-encryption type: a client first calls a pre-key operation with its
-Ed25519 and two X25519 public keys, receives the service's and an
-index, derives two shared secrets, and from then on sends each
-request as one JSON member holding the index and one holding a hex
-envelope, an AES-256-CBC encryption of the length-prefixed header
-and body signed with its Ed25519 key, and reads each answer from
-the same kind of envelope under the second secret and the service's
-key. A browser or a mobile app does exactly that before it may call
-anything. The specification had no word for it: an operation read
-from such a service showed a JSON body and JSON responses, so a
-client built from it would have sent plain JSON to an endpoint that
-refuses it, the technical specification showed a field table where
-an envelope travels, and docs/dxlib-lessons.md had set the session
-key mechanism aside as implementation. What a client must do to
-call an operation is the interface, which is design; which bytes
-the envelope is made of belongs to the stack.
+encryption type. A client does these things:
 
-Decision: handshakes is a section of the design keyed by camelCase name. Each
-declares the key agreement both sides run (keyAgreement, x25519 or
-x448, RFC 7748), the signature each puts on what it sends
-(signature, ed25519 or ed448, RFC 8032), the cipher the envelope is
-encrypted with (cipher, by its OpenSSL name: aes-256-cbc,
-aes-256-gcm or chacha20-poly1305), the operation a client calls to
-perform the exchange (establishedBy, an operationId), how long one
-is accepted (lifetime, a duration; left out, it does not expire by
-time) and how many envelopes one carries (uses; left out, any
-number within its lifetime). An operation names under handshake the
-handshake whose envelope its request travels in; its response
-travels in the same envelope unless the operation streams a
-download (ADR-146), which leaves the envelope and answers the bytes
-plain. The establishing operation travels in no envelope: it is
-called before one exists. An upload stream cannot name a handshake:
-its request body is the file, and the envelope carries a JSON body.
+- it first calls a pre-key operation with its Ed25519 public key and
+  two X25519 public keys;
+- it receives the service's keys and an index, and derives two
+  shared secrets;
+- from then on, it sends each request as two JSON members: one holds
+  the index, and one holds a hex envelope;
+- it reads each answer from the same kind of envelope, under the
+  second secret and the service's key.
 
-The validator refuses, as handshake, an operation naming a
-handshake that is not declared, an establishedBy that names no
-operation or one that itself names a handshake, and a handshake on
-an upload stream. Every operation that names a handshake derives
-the red case expired handshake <name>, as an operation accepting a
-token derives its expired case: a caller whose handshake has
-expired, or has carried its uses envelopes, is refused and
-establishes a new one. The technical specification lists each
-handshake with what a client does, in order, and says of each
-operation which handshake it travels in.
+The envelope is an AES-256-CBC encryption of the length-prefixed
+header and body, signed with its Ed25519 key. A browser or a mobile
+app does exactly that before it may call anything.
 
-The bytes on the wire are the stack's. For dxlib they are fixed by
-the library: an endpoint whose type is EndPointTypeHTTPEndToEndEncryptionV2
-carries the pre-key envelope, a request of {i, d} and a response of
-{d}, the envelope dxlib's datablock packs; the exchange is
-dxlib_module's pre-login, a request of a0, a1 and a2 answered with
-i, b0, b1 and b2. extract go writes such an endpoint under a
-handshake named preKey with keyAgreement x25519, signature ed25519
-and cipher aes-256-cbc, inferred from the type, and asks as a must
-question which operation establishes it unless a registration of
-the module declares exactly the parameters a0, a1 and a2, which it
-then names; the lifetime is the service's configuration, so it is
-left out with a should question. EndPointTypeHTTPDownloadStreamV2
-is the same handshake on a download stream. The V1 type dxlib
-itself refuses as not implemented, so it is a line and a could
-question; the V3 and V4 types are envelopes whose exchange, cipher
-and session store the host supplies and dxlib does not read, so
-each is a must question on the operation's handshake, as is a type
-the reader cannot read. generate openapi in the dxlib dialect
-writes the V2 type for a handshake of those three primitives, the
-DownloadStreamV2 type when the operation also streams a download,
-and an error at the operation for any other primitives, since no
-dxlib type carries them. generate go-dxlib writes the exchange's
-handler for the establishing operation, whose body must declare
-a0, a1 and a2 and whose success must declare i, b0, b1 and b2, the
-hooks dxlib calls to open and seal an envelope over a store of
-handshakes the service supplies (an in-memory store is written
-beside it), and a client that performs the exchange and the
-encrypted call, so a generated client and a generated server agree
-by construction. The other generators refuse an operation that
-names a handshake rather than write a plain call: the tests target
-says so in the test and leaves the call to the harness, the
-TypeScript screens seal dxlib's envelope in the browser (ADR-161) and
-the other ui targets report an error at the page, and the plain
-openapi target writes x-specarch-handshake.
+The specification had no word for it. An operation read from such a
+service showed a JSON body and JSON responses. So a client built from
+it would have sent plain JSON to an endpoint that refuses it. The
+technical specification showed a field table where an envelope
+travels. docs/dxlib-lessons.md had set the session key mechanism aside
+as implementation.
+
+What a client must do to call an operation is the interface, which is
+design. Which bytes the envelope is made of belongs to the stack.
+
+Decision: handshakes is a section of the design, keyed by camelCase name. Each
+declares these:
+
+- keyAgreement: the key agreement that both sides run, x25519 or
+  x448 (RFC 7748);
+- signature: the signature that each puts on what it sends, ed25519
+  or ed448 (RFC 8032);
+- cipher: the cipher that the envelope is encrypted with, by its
+  OpenSSL name: aes-256-cbc, aes-256-gcm or chacha20-poly1305;
+- establishedBy: the operation that a client calls to perform the
+  exchange, an operationId;
+- lifetime: how long one is accepted, a duration. When it is left
+  out, it does not expire by time;
+- uses: how many envelopes one carries. When it is left out, any
+  number within its lifetime.
+
+An operation names under handshake the handshake whose envelope its
+request travels in. Its response travels in the same envelope, unless
+the operation streams a download (ADR-146). A download leaves the
+envelope and answers the bytes plain. The establishing operation
+travels in no envelope, since it is called before one exists. An
+upload stream cannot name a handshake. Its request body is the file,
+and the envelope carries a JSON body.
+
+The validator refuses these as handshake:
+
+- an operation that names a handshake that is not declared;
+- an establishedBy that names no operation, or one that itself names
+  a handshake;
+- a handshake on an upload stream.
+
+Every operation that names a handshake derives the red case expired
+handshake <name>, as an operation that accepts a token derives its
+expired case. A caller whose handshake has expired, or has carried its
+uses envelopes, is refused, and establishes a new one. The technical
+specification lists each handshake with what a client does, in order.
+It says of each operation which handshake it travels in.
+
+The bytes on the wire are the stack's. For dxlib, the library fixes
+them. An endpoint whose type is EndPointTypeHTTPEndToEndEncryptionV2
+carries the pre-key envelope. That is a request of {i, d} and a
+response of {d}, the envelope that dxlib's datablock packs. The
+exchange is dxlib_module's pre-login, a request of a0, a1 and a2
+answered with i, b0, b1 and b2.
+
+extract go writes such an endpoint under a handshake named preKey. It
+has keyAgreement x25519, signature ed25519 and cipher aes-256-cbc,
+inferred from the type. A must question asks which operation
+establishes it. The question is not asked when a registration of the
+module declares exactly the parameters a0, a1 and a2. The reader then
+names that one. The lifetime is the service's configuration, so it is
+left out with a should question.
+
+EndPointTypeHTTPDownloadStreamV2 is the same handshake on a download
+stream. dxlib itself refuses the V1 type as not implemented, so it is
+a line and a could question. The V3 and V4 types are envelopes whose
+exchange, cipher and session store the host supplies, and dxlib does
+not read. So each is a must question on the operation's handshake, as
+is a type that the reader cannot read.
+
+generate openapi in the dxlib dialect writes the V2 type for a
+handshake of those three primitives. It writes the DownloadStreamV2
+type when the operation also streams a download. It writes an error at
+the operation for any other primitives, since no dxlib type carries
+them.
+
+generate go-dxlib writes these:
+
+- the exchange's handler for the establishing operation. Its body
+  must declare a0, a1 and a2, and its success must declare i, b0, b1
+  and b2;
+- the hooks that dxlib calls to open and seal an envelope, over a
+  store of handshakes that the service supplies. An in-memory store is
+  written beside it;
+- a client that performs the exchange and the encrypted call.
+
+So a generated client and a generated server agree by construction.
+
+The other generators refuse an operation that names a handshake, and
+do not write a plain call:
+
+- the tests target says so in the test, and leaves the call to the
+  harness;
+- the TypeScript screens seal dxlib's envelope in the browser
+  (ADR-161);
+- the other ui targets report an error at the page;
+- the plain openapi target writes x-specarch-handshake.
 
 Consequences: A client built from the specification knows which operations it may
-call plain, which only through an envelope and which operation gives
-it the envelope; a reviewer sees the same in the technical
-specification; and a service read from dxlib keeps its encryption in
-its specification instead of losing it to a JSON body. A handshake
-is a fact of the interface boundary like a token, so a service that
-moves from dxlib to another stack keeps the same declaration and
-changes only how the stack makes the bytes. The TypeScript screens
-perform dxlib's handshake in the browser (ADR-161); the plain
-JavaScript and SwiftUI screens do not, and a page of theirs that
+call plain, which only through an envelope, and which operation gives
+it the envelope. A reviewer sees the same in the technical
+specification. A service read from dxlib keeps its encryption in its
+specification, and does not lose it to a JSON body.
+
+A handshake is a fact of the interface boundary, like a token. So a
+service that moves from dxlib to another stack keeps the same
+declaration. It changes only how the stack makes the bytes. The
+TypeScript screens perform dxlib's handshake in the browser (ADR-161).
+The plain JavaScript and SwiftUI screens do not. A page of theirs that
 calls an encrypted operation is an error at the page.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 88 words, more than 25 for a description; sentence 3 has 60 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-145.yaml#/decisions/ADR-145/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 86 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; sentence 7 has 42 words, more than 25 for a description; sentence 10 has 52 words, more than 25 for a description; sentence 10 is in the passive voice ("are fixed by"); put who acts first; sentence 11 has 66 words, more than 25 for a description; sentence 13 has 57 words, more than 25 for a description; sentence 14 has 43 words, more than 25 for a description; sentence 15 has 75 words, more than 25 for a description; sentence 16 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-145.yaml#/decisions/ADR-145/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-145.yaml#/decisions/ADR-145/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 1 is in the passive voice ("are named by"); put who acts first; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-145.yaml#/decisions/ADR-145/why]
-
-**Insight:** The primitives are named by the standards that define them, RFC 7748 for the curves and RFC 8032 for the signatures, and by OpenSSL's names for the ciphers, which every library spells the same, so that a client on any stack reads the declaration without a dictionary. The declaration stops at what a client must do and leaves the byte layout to the stack, because the layout is dxlib's datablock today and would be another library's tomorrow, while the exchange, the keys and the cipher are what both ends must agree on; writing the layout in the design would be the stack-specific key the design refuses. A handshake is declared once and named by operations, as middlewares are, because a service encrypts nearly everything the same way and the exceptions are what is worth writing. The establishing operation is an operation like any other, with its body and responses, so that a client sees its parameters where it sees every other, and the generator checks them against the exchange it writes rather than inventing a second declaration. uses is declared rather than assumed single, because dxlib's own code lets a pre-key serve until its time runs out while a consumer may delete it after one envelope, and the client must know which. The reader infers the primitives from the endpoint type because dxlib fixes them for that type, as it fixes a parameter type's JSON schema, and asks for what the type does not fix.
+**Insight:** The primitives take the names of the standards that define them: RFC 7748 for the curves, and RFC 8032 for the signatures. The ciphers take OpenSSL's names, which every library spells the same. So a client on any stack reads the declaration without a dictionary. The declaration stops at what a client must do, and leaves the byte layout to the stack. The layout is dxlib's datablock today, and would be another library's tomorrow. The exchange, the keys and the cipher are what both ends must agree on. The layout written in the design would be the stack-specific key that the design refuses. A handshake is declared once and named by operations, as middlewares are. A service encrypts nearly everything the same way, and the exceptions are what is worth a word. The establishing operation is an operation like any other, with its body and responses. So a client sees its parameters where it sees every other. The generator checks them against the exchange that it writes, and does not invent a second declaration. uses is declared, and not assumed single. dxlib's own code lets a pre-key serve until its time runs out, while a consumer may delete it after one envelope. The client must know which. The reader infers the primitives from the endpoint type, because dxlib fixes them for that type, as it fixes a parameter type's JSON schema. It asks for what the type does not fix.
 
 **Note:** From RFC 7748, Elliptic Curves for Security, 2016: X25519 and X448 are Diffie-Hellman functions over Curve25519 and Curve448: each party sends its public key and both compute the same shared secret. <https://www.rfc-editor.org/rfc/rfc7748>
 

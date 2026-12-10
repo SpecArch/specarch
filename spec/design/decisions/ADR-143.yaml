@@ -4,104 +4,122 @@ decisions:
     title: extract go reads a package-level string constant as the literal it names and a package-level list assigned once as a literal list, and asks a must question at every fallback handler and catch-all route in place of silence or a line
     status: accepted
     date: "2026-10-19"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-143.yaml#/decisions/ADR-143/context]
     context: |
-      docs/gateway.md, ask 3. Read with the 0.7.0 build, a Go module
-      whose router registers Match with a package-level var holding a
-      literal list of net/http method constants and a path from a
-      package-level const, and a GET with a constant path, gives must
-      questions for them, "the reader does not read as a literal" and
-      "not a literal list", where a literal list and path are read; and
-      gin's NoRoute handler gives nothing, no question, no line, and is
-      not counted among the registrations. ADR-075 reads a literal or a
-      known idiom and asks about the rest; it never drops a registration
-      the table knows.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 72 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 88 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 8 has 117 words, more than 25 for a description; sentence 9 has 45 words, more than 25 for a description; sentence 10 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-143.yaml#/decisions/ADR-143/decision]
-    decision: |
-      A package-level const of a string type is read as the literal it
-      names, in the same package through any of its files and in another
-      package of the module through its import, as a handler is found
-      today, and so is a constant written as literals and constants joined
-      by +. A package-level var is read as a literal list only when the
-      syntax shows it never changes: its value is a composite literal of
-      string literals, string constants or net/http method constants, and
-      no statement of the module assigns to the name, in its own package
-      or in another through the import, appends to it or takes its
-      address, by the test the reader applies to a name a call bound
-      once. Any other name stays the must question it is, and the
-      question says what stopped the reader: the second assignment and
-      its line, or the value that is not a list. The rule holds wherever
-      a literal path or method list is read: Match, gin's and echo's
-      method calls, gorilla/mux's Methods, chi's Method, a ServeMux
-      pattern and a group's prefix.
+      docs/gateway.md, ask 3. The 0.7.0 build read a Go module whose router
+      registers Match with two names. One is a package-level var that holds
+      a literal list of net/http method constants. The other is a path from
+      a package-level const. It also read a GET with a constant path. It
+      gave must questions for them where a literal list and path are read.
+      The questions were "the reader does not read as a literal" and "not a
+      literal list".
 
-      gin's NoRoute and NoMethod, chi's NotFound and MethodNotAllowed,
-      gorilla/mux's NotFoundHandler and MethodNotAllowedHandler, echo's
-      HTTPErrorHandler and a ServeMux pattern of / alone with no method
-      are each a must question citing the call, or the assignment where the
-      library's fallback is a field, on a router a name holds or a struct
-      of the module keeps in a field, asking what the handler answers or
-      forwards and by which claim, and are counted as registrations; one
-      in a loop or behind a condition asks the question every
-      registration there asks. The
-      question blocks gateways, the section of ADR-141, which the gateway
-      table answers in the merge (ADR-142), and is written in the design
-      folder's questions file beside the tree's other design questions,
-      where question_stage wants a question about that stage. A route whose path ends in a catch-all is
-      the same must question, naming the prefix and the methods, in place
-      of a line. gorilla/mux has two catch-alls, and both take the
-      question: a route variable whose pattern can match a slash
-      ({rest:.*}), which the reader finds by parsing the pattern as Go's
-      regexp package parses it and reading it for a slash anywhere in it:
-      a literal holding one, a class whose ranges cover it, or any
-      character, since a pattern can match a slash only in a string of
-      its own shape ({file:.+\.png} matches a/b.png and not a/b), so no
-      one sample string finds them all; each variable is closed at its
-      matching brace by counting depth, as gorilla/mux reads it, so a
-      pattern holding braces ({rest:.{1,}}, {id:[0-9]{3}}) stays whole;
-      and PathPrefix given a handler that is no router. PathPrefix given
-      a router of the module mounts it under no prefix, as a ServeMux
-      pattern of / does, since gorilla/mux hands the whole path on, and
-      Methods or another matcher on that mount is a line, since the
-      meta-model holds no match on a mount. A gateway table
-      answers the question in the merge (ADR-142); an answer that the
-      handler answers a problem document is a decision that closes it
-      with nothing written.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 67 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-143.yaml#/decisions/ADR-143/why]
+      gin's NoRoute handler gave nothing: no question, no line. It was not
+      counted among the registrations. ADR-075 reads a literal or a known
+      idiom, and asks about the rest. It never drops a registration that the
+      table knows.
+    decision: |
+      A package-level const of a string type is read as the literal that it
+      names. It is read in the same package through any of its files. It is
+      read in another package of the module through its import, as a handler
+      is found today. So is a constant written as literals and constants
+      joined by +.
+
+      A package-level var is read as a literal list only when the syntax
+      shows that it never changes:
+
+      - its value is a composite literal of string literals, string
+        constants or net/http method constants;
+      - no statement of the module assigns to the name, appends to it or
+        takes its address. That holds in its own package, and in another
+        through the import.
+
+      The test is the one that the reader applies to a name that a call
+      bound once. Any other name stays the must question that it is. The
+      question says what stopped the reader: the second assignment and its
+      line, or the value that is not a list.
+
+      The rule holds wherever a literal path or method list is read. Those
+      places are Match, gin's and echo's method calls, and gorilla/mux's
+      Methods. They are also chi's Method, a ServeMux pattern, and a group's
+      prefix.
+
+      These fallbacks are each a must question, and are counted as
+      registrations:
+
+      - gin's NoRoute and NoMethod;
+      - chi's NotFound and MethodNotAllowed;
+      - gorilla/mux's NotFoundHandler and MethodNotAllowedHandler;
+      - echo's HTTPErrorHandler;
+      - a ServeMux pattern of / alone, with no method.
+
+      The question cites the call, or the assignment where the library's
+      fallback is a field. That holds on a router that a name holds, or that
+      a struct of the module keeps in a field. It asks what the handler
+      answers or forwards, and by which claim. One in a loop or behind a
+      condition asks the question that every registration there asks.
+
+      The question blocks gateways, the section of ADR-141, which the
+      gateway table answers in the merge (ADR-142). It is written in the
+      design folder's questions file, beside the tree's other design
+      questions, where question_stage wants a question about that stage.
+
+      A route whose path ends in a catch-all is the same must question, in
+      place of a line. It names the prefix and the methods. gorilla/mux has
+      two catch-alls, and both take the question.
+
+      The first is a route variable whose pattern can match a slash
+      ({rest:.*}). The reader parses the pattern as Go's regexp package
+      parses it. It looks for a slash anywhere in it: a literal that holds
+      one, a class whose ranges cover it, or any character. A pattern can
+      match a slash only in a string of its own shape. {file:.+\.png}
+      matches a/b.png and not a/b. So no one sample string finds them all.
+      Each variable is closed at its matching brace by a count of depth, as
+      gorilla/mux reads it. So a pattern that holds braces ({rest:.{1,}},
+      {id:[0-9]{3}}) stays whole.
+
+      The second is PathPrefix given a handler that is no router. PathPrefix
+      given a router of the module mounts it under no prefix, as a ServeMux
+      pattern of / does, since gorilla/mux hands the whole path on. Methods
+      or another matcher on that mount is a line, since the meta-model holds
+      no match on a mount.
+
+      A gateway table answers the question in the merge (ADR-142). An answer
+      that the handler answers a problem document is a decision that closes
+      it, with nothing written.
     why: |
-      Go gives a constant one value at compile time, so the syntax gives
-      it as surely as a literal's, and the reader's own question already
-      calls it a literal it does not read; a handler in another package is
-      found through the import today, so a constant is found the same
-      way. Go has no constant lists, so a method list named by a
-      package-level name is always a var, which the reader may read only
-      when nothing in the module can change it, and syntax can show that
-      for a whole module, every file of it read, where it cannot for a
-      value from outside the module. A name that fails the test stays a question, since a value
-      assigned twice is a guess, and the question names the line so the
+      Go gives a constant one value at compile time. So the syntax gives it
+      as surely as a literal's. The reader's own question already calls it a
+      literal that it does not read. A handler in another package is found
+      through the import today, so a constant is found the same way.
+
+      Go has no constant lists. So a method list named by a package-level
+      name is always a var. The reader may read it only when nothing in the
+      module can change it. Syntax can show that for a whole module, with
+      every file of it read. It cannot show it for a value from outside the
+      module. A name that fails the test stays a question, since a value
+      assigned twice is a guess. The question names the line, so that the
       owner sees why.
 
-      A fallback handler is where a gateway lives in each library, and
-      where a plain 404 lives too; the reader cannot tell which, and
-      ADR-075 forbids dropping a registration the table knows on a
-      surface it reads, so a must question is the one record, and
-      blocking gateways is right because a handler that takes every
+      A fallback handler is where a gateway lives in each library, and where
+      a plain 404 lives too. The reader cannot tell which. ADR-075 forbids
+      the reader to drop a registration that the table knows on a surface
+      that it reads. So a must question is the one record. It blocks
+      gateways, and that is right, because a handler that takes every
       unmatched request is the shape of a gateway or of nothing. The
-      catch-all is the other way the same thing is written, so it takes
-      the same question in place of a line that said only that the
-      meta-model does not hold it.
+      catch-all is the other way to write the same thing. So it takes the
+      same question, in place of a line that said only that the meta-model
+      does not hold it.
 
-      These are reader changes and no meta-model change, built first:
-      they need no decision on the element, and a specification with a
-      question at its fallback handler is better than one that does not
-      know it has one. The readers' test holds: a constant and a list
-      assigned once are what the code says; the question writes nothing.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-143.yaml#/decisions/ADR-143/consequences]
+      These are reader changes and no meta-model change, built first. They
+      need no decision on the element. A specification with a question at
+      its fallback handler is better than one that does not know that it has
+      one. The readers' test holds. A constant and a list assigned once are
+      what the code says. The question writes nothing.
     consequences: |
-      internal/extract resolves constants and lists assigned once and
-      asks at fallbacks and catch-alls; the walk paragraph of
+      internal/extract resolves constants and lists assigned once, and asks
+      at fallbacks and catch-alls. These say so: the walk paragraph of
       spec/design/commands/extract.yaml, the Go table of
-      docs/reading-code.md and step 15 of docs/extraction.md say so; a
-      test with the fixture listed in BUG-028; BUG-028 and
-      BUG-029 move to BUG_HISTORY.md with the fixing commit.
+      docs/reading-code.md, and step 15 of docs/extraction.md. A test uses
+      the fixture listed in BUG-028. BUG-028 and BUG-029 move to
+      BUG_HISTORY.md with the fixing commit.
     satisfies: [SA-79]

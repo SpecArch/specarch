@@ -4,62 +4,67 @@ decisions:
     title: generate bpmn writes a lane set with the system's lane and one per approver role, and gives every shape of the SVG the id its BPMN element already has
     status: accepted
     date: "2026-10-19"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/context]
     context: |
       docs/diagrams.md, point H. generate bpmn lays a workflow's steps on
-      one row and gives the SVG's shapes no identity (ADR-085), so a
-      viewer cannot map a click to a step, and a reader cannot see which
-      role approves which step without reading the labels.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/decision]
+      one row, and gives the SVG's shapes no identity (ADR-085). So a viewer
+      cannot map a click to a step. A reader cannot see which role approves
+      which step without a read of the labels.
     decision: |
-      The process gains a lane set: a first lane named after the system,
-      holding the start event, the service tasks, the gateways and the
-      end events, and one lane per role that approves, in the order of
-      the roles' first approval, each holding the approvals that role
-      makes; an approval with several approvers sits in the lane of its
-      first-listed role and keeps every role as a potential owner. The
-      lane set is written for every workflow. The layout stays
-      deterministic: a row per lane, the steps left to right, the same
-      workflow the same bytes.
+      The process gains a lane set:
 
-      The BPMN XML already gives every element a stable id derived from
-      the step's name (start, step-<step>, deadline-<step>,
-      decision-<step>, end-done, end-refused, flow-<n>, and the
-      interface's operation-<operationId> and message-<name>); no id is
-      renamed. The SVG, which lacks them, wraps each shape in a group
-      whose id is that element's id, with data-step naming the step as
-      the specification spells it and data-role on a lane. The lanes are
-      the one addition, with a prefix no other element uses: lanes for
-      the lane set, lane for the system's lane and lane-<role> for a
-      role's. extract workflows reads the lane set past, from the
-      potential owners as today, so the round trip holds.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/why]
+      - a first lane, named after the system, that holds the start event,
+        the service tasks, the gateways and the end events;
+      - one lane per role that approves, in the order of the roles' first
+        approval, each holding the approvals that the role makes.
+
+      An approval with several approvers sits in the lane of its
+      first-listed role, and keeps every role as a potential owner. The lane
+      set is written for every workflow. The layout stays deterministic: a
+      row per lane, the steps left to right, and the same bytes for the same
+      workflow.
+
+      The BPMN XML already gives every element a stable id derived from the
+      step's name. The ids are start, step-<step>, deadline-<step>,
+      decision-<step>, end-done, end-refused, flow-<n>, and the interface's
+      operation-<operationId> and message-<name>. No id is renamed.
+
+      The SVG lacks them. It wraps each shape in a group whose id is that
+      element's id. data-step names the step as the specification spells it,
+      and data-role is on a lane. The lanes are the one addition, with a
+      prefix that no other element uses. The ids are lanes for the lane set,
+      lane for the system's lane, and lane-<role> for a role's. extract
+      workflows reads past the lane set, and reads the potential owners as
+      today. So the round trip holds.
     why: |
       A lane is BPMN's own way to say who does a step, and the people who
-      read a process diagram expect it. BPMN puts a flow node in exactly
-      one lane, so an approval of several roles needs a rule; its first
-      role was chosen over a lane per set of roles because a BPMN lane is
-      one participant's. The lane set is written always, and not only
-      when a workflow has several approver roles, because one layout is
-      one thing a viewer learns, and a one-role workflow with the
-      system's lane and the role's lane is still plain. The existing ids
-      are kept because they are already derived from the step names,
-      stable across runs and across the XML and the SVG, so a click in a
-      viewer and an element in a modeller name the same step, and a
-      rename would break every file that cites one. The lane ids take a
-      prefix of their own because BPMN forbids two elements one id, and
-      the system's lane carries no suffix while a role's always does, so
-      no role name can collide with it.
+      read a process diagram expect it. BPMN puts a flow node in exactly one
+      lane. So an approval of several roles needs a rule. Its first role was
+      chosen over a lane per set of roles, because a BPMN lane is one
+      participant's.
 
-      The compiler test holds: every workflow is still written, and a
-      step name that cannot be an id is written with a problem at it, as
-      every other mark is. The acceptance test holds: the picture shows
-      who approves what the day it is drawn, and a viewer can open the
-      step a click lands on.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/consequences]
+      The lane set is written always, and not only when a workflow has
+      several approver roles. One layout is one thing that a viewer learns.
+      A one-role workflow with the system's lane and the role's lane is
+      still plain.
+
+      The existing ids are kept. They are already derived from the step
+      names, and stable across runs and across the XML and the SVG. So a
+      click in a viewer and an element in a modeller name the same step. A
+      rename would break every file that cites one.
+
+      The lane ids take a prefix of their own, because BPMN forbids one id
+      on two elements. The system's lane carries no suffix, and a role's
+      always does. So no role name can collide with it.
+
+      The compiler test holds. Every workflow is still written. A step name
+      that cannot be an id is written with a problem at it, as every other
+      mark is. The acceptance test holds. The picture shows who approves
+      what on the day when it is drawn. A viewer can open the step that a
+      click lands on.
     consequences: |
-      specarch-gen-bpmn writes the lane set with its ids, the SVG the
-      groups with the ids the XML already has; the goldens of generate-bpmn and
-      extract-workflows-reads-generated-bpmn are regenerated; the
-      workflow reader is unchanged except that lanes are read past.
+      specarch-gen-bpmn writes the lane set with its ids. The SVG writes the
+      groups with the ids that the XML already has. The goldens of
+      generate-bpmn and extract-workflows-reads-generated-bpmn are
+      regenerated. The workflow reader is unchanged, except that it reads
+      past the lanes.
     satisfies: [SA-58]

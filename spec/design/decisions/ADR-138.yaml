@@ -4,65 +4,81 @@ decisions:
     title: specarch model prints the merged document with every node's file, line and column, the resolved references and the layout problems as one JSON document in RFC 8785's canonical form, in both builds
     status: accepted
     date: "2026-10-19"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 4 is in the passive voice ("are resolved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/context]
     context: |
       docs/diagrams.md, point G. An editor that shows a specification as
-      SpecArch reads it needs the merged document, where every node came
-      from, what refers to what, and the layout problems. With no command
-      that prints them it would load the files itself, a second loader
-      in another language that drifts from the first. The Go build keeps
-      the file of every node and the line and column of every value, the
-      Swift build keeps the same for its validator, and the references
-      are resolved by the validator's rules and kept by nothing.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 111 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/decision]
+      SpecArch reads it needs these:
+
+      - the merged document;
+      - where every node came from;
+      - what refers to what;
+      - the layout problems.
+
+      With no command that prints them, it would load the files itself. That
+      would be a second loader in another language, which drifts from the
+      first.
+
+      The Go build keeps the file of every node, and the line and column of
+      every value. The Swift build keeps the same for its validator. The
+      validator's rules resolve the references, and nothing keeps them.
     decision: |
       specarch model <folder>... prints one JSON document on standard
-      output, in both builds: specarchModel, the shape's version, and
-      program; specifications, one per root file found, each with its
-      root, name, version and metaModel, the merged document as plain
-      values, positions, a map from every node's JSON pointer to its
-      file, line and column as the problems file reports them,
-      references, a list of every resolved reference as from, to and
-      through (the keyword that made it), problems, the layout problems
-      found while reading in the problems file's form, and
-      implementations, each with its file, stack, document and positions;
-      and estates, each with its modules, their locations and versions,
-      and the specification each resolved to. The bytes are RFC 8785's
-      canonical form. The command's design is spec/design/commands/model.yaml.
-      An unreadable folder or one with no specification is exit status 2;
-      a specification with layout problems is printed with them, status
-      0.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/why]
-    why: |
-      One command in both builds, because the editor's Swift build reads
-      the model through the Swift specarch and the conformance suite
-      compares the two builds byte for byte, which RFC 8785 makes
-      possible: a standard's rule for one byte form needs no rule of
-      SpecArch's own, and an indented form lost because the document is
-      for a program, not a reader; jq is there for a reader. One list of
-      references serves both directions: a usages lookup is the list
-      filtered by its target, one pass in an editor, and a second list
-      would say one fact twice. The validator's errors and warnings are
-      not repeated because the problems file and its SARIF form are their
-      one list (ADR-065), which an editor already reads; a reference that
-      does not resolve is among them, so it is absent here. The layout
-      problems are included because they are found while reading, before
-      any rule runs, and the model is the editor's way to show them.
+      output, in both builds. It holds these:
 
-      The model carries no rule's result at all: a held entry is the
-      questions rule's finding and is in the problems file with the rest.
-      The compiler test holds: a specification that does not validate is
-      still printed, with every layout problem in it, so the editor shows
-      what SpecArch could read. The
-      acceptance test holds: an editor shows the specification the day
-      the model exists, and what it shows is what validate checks, so a
-      remark made in the editor lands on the entry validate would name.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/consequences]
+      - specarchModel, the shape's version, and program;
+      - specifications, one per root file found;
+      - estates, each with its modules, their locations and versions, and
+        the specification that each resolved to.
+
+      Each specification has these:
+
+      - its root, name, version and metaModel;
+      - the merged document, as plain values;
+      - positions: a map from every node's JSON pointer to its file, line
+        and column, as the problems file reports them;
+      - references: a list of every resolved reference, as from, to and
+        through (the keyword that made it);
+      - problems: the layout problems found while reading, in the problems
+        file's form;
+      - implementations: each with its file, stack, document and
+        positions.
+
+      The bytes are RFC 8785's canonical form. The command's design is
+      spec/design/commands/model.yaml. An unreadable folder, or one with no
+      specification, is exit status 2. A specification with layout problems
+      is printed with them, with status 0.
+    why: |
+      One command in both builds. The editor's Swift build reads the model
+      through the Swift specarch. The conformance suite compares the two
+      builds byte for byte, and RFC 8785 makes that possible. A standard's
+      rule for one byte form needs no rule of SpecArch's own. An indented
+      form lost, because the document is for a program, not a reader. jq is
+      there for a reader.
+
+      One list of references serves both directions. A usages lookup is the
+      list filtered by its target, one pass in an editor. A second list
+      would say one fact twice.
+
+      The validator's errors and warnings are not repeated. The problems
+      file and its SARIF form are their one list (ADR-065), and an editor
+      already reads them. A reference that does not resolve is among them,
+      so it is absent here. The layout problems are included, because they
+      are found while reading, before any rule runs. The model is the
+      editor's way to show them.
+
+      The model carries no rule's result at all. A held entry is the
+      questions rule's finding, and is in the problems file with the rest.
+
+      The compiler test holds. A specification that does not validate is
+      still printed, with every layout problem in it. So the editor shows
+      what SpecArch could read. The acceptance test holds. An editor shows
+      the specification on the day when the model exists. What it shows is
+      what validate checks. So a remark made in the editor lands on the
+      entry that validate would name.
     consequences: |
       A new command in both builds, with its design under
-      spec/design/commands and the case model-writes-json; the readers
-      give up their positions and the validator its resolved references
-      through one collector in each build; RFC 8785 is implemented in
-      both. The command list of the technical specification and the
-      README grow by one when the item is built.
+      spec/design/commands and the case model-writes-json. The readers give
+      up their positions, and the validator its resolved references, through
+      one collector in each build. RFC 8785 is implemented in both. When the
+      item is built, the command list of the technical specification and the
+      README grow by one.
     satisfies: [SA-74]

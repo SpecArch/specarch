@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 465 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 441 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -14933,441 +14933,540 @@ one, and the origin table gains the rows.
 
 Status: accepted, 2026-10-19.
 
-Context: docs/diagrams.md, gap F. A network diagram shows zones, the ports
-each host listens on and which host may reach which, and a firewall
-check needs the same three facts. The implementation file holds
-them as sentences under infrastructure (network, ports, services,
-ADR-129), which a reader can follow and nothing can check, and the
-convention keeps the picture hand-drawn. The owner may decide it
-stays so; this record is the form it takes if not.
+Context: docs/diagrams.md, gap F. A network diagram shows three facts: the
+zones, the ports that each host listens on, and which host may reach
+which. A firewall check needs the same three facts.
 
-Decision: A server gains zone, IEC 62443-3-2's word, the kebab-case name of
-the network zone it is in, and listens, a list of what it accepts,
-each a port from 1 to 65535 and a protocol in the dependency's form
-(ADR-134). A deployment gains links, each from, a named server of
-the deployment, to, a named server of the deployment, a
-dependency's host among them, port, one the target listens on, and
-a description when the reason is not plain. The URL's port does not
-count as a listen, and a link in the other direction is another
-link.
+The implementation file holds them as sentences under infrastructure
+(network, ports, services, ADR-129). A reader can follow them, and
+nothing can check them. The convention keeps the picture hand-drawn.
+The owner may decide that it stays so. This record is the form that it
+takes if not.
 
-A package says it runs a job under implements, with the pointer
-#/jobs/<name>, so the implementation schema's designRef admits
-jobs beside the design objects it names today; the server that
-runs the package runs the job.
+Decision: A server gains two keys:
 
-The validator, in both builds, reports as the rule link at the
-entry a from or to that is no named server of the deployment, a
-link from a server to itself, and a port the target does not listen
-on; and as the warning link_missing at the server, a server that
-runs a package implementing an operation or a job that calls a
-dependency, or that emits on or consumes from a channel carried by
-a dependency, with no link from it to a server that is that
-dependency in this deployment, and one that runs a package
-implementing an entity or a job that reads or writes one with no
-link to the deployment's database server that runs the sql target,
-when the deployment has one. A must question that blocks
-the deployment or its links holds the warning.
+- zone, IEC 62443-3-2's word: the kebab-case name of the network
+  zone that it is in;
+- listens: a list of what it accepts, each a port from 1 to 65535
+  and a protocol in the dependency's form (ADR-134).
 
-The deployment guide, the handover document and the technical
-specification's chapter 7 draw, per deployment with a zone or a
-link, the network diagram between the markers network
-<deployment>: a subgraph per zone, a node per server, an edge per
-link labelled with the port and the target's protocol, and the
-deployment's dependencies without a server in it drawn apart as
-unreached. The handover document derives its network and ports
-paragraphs from the links and listens when a deployment has them
-and prints the infrastructure sentences after them; a deployment
-with links may leave network and ports out.
+A deployment gains links. Each link has these:
 
-Consequences: The implementation schema's server object gains zone and listens,
-the deployment object gains links, and designRef admits jobs, so
-that implements can name a job and the resolver of implements in
-both builds reads it; the rules link and
-link_missing are new in both builds, with cases; document
-deployment, handover and techspec gain the network marker; the
-library-lending example's production gets zones and links; the
-convention's table of diagrams gains the network row, a new one
-beside the deployment row ADR-136 moves, and the origin table gains
-the rows, when the item is built. If the
-owner keeps the picture hand-drawn, this record is marked
-deprecated and nothing of it is built.
+- from: a named server of the deployment;
+- to: a named server of the deployment, a dependency's host among
+  them;
+- port: one that the target listens on;
+- description: when the reason is not plain.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/context]
+The URL's port does not count as a listen. A link in the other
+direction is another link.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 128 words, more than 25 for a description; sentence 7 has 62 words, more than 25 for a description; sentence 8 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/decision]
+A package says that it runs a job under implements, with the pointer
+#/jobs/<name>. So the implementation schema's designRef admits jobs,
+beside the design objects that it names today. The server that runs
+the package runs the job.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; sentence 6 has 70 words, more than 25 for a description; sentence 7 has 75 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; sentence 12 has 42 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/why]
+The validator, in both builds, reports these as the rule link at the
+entry:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 94 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/consequences]
+- a from or to that is no named server of the deployment;
+- a link from a server to itself;
+- a port that the target does not listen on.
 
-**Insight:** zone is IEC 62443-3-2's word with its meaning, a grouping of assets that share security requirements; its conduit lost because a conduit joins zones and the check needs the host and the port. A link takes the form of a firewall rule from NIST SP 800-41, source, destination and service, because that is what the people who configure a firewall read and what the check compares. listens is SpecArch's own: Compose and Kubernetes each have a word for a published port, neither the same. The URL's port does not count because the check should compare what the file says and not what a URL implies. The missing link is a warning, not an error, because a deployment is written in order and the links are its to-do list, as the handover's checks and monitors are (ADR-129); it is derived from calls and channels because those are the connections the design declares, and nothing else has to have a path. A job is placed through implements, as an operation is, because a job is code that calls, reads and writes like an operation, and a worker server that runs only jobs is the host the check would otherwise not see; a key of its own on the server (jobs beside packages) lost because runs names what of the implementation is on the server, and the job is in a package. The database link is derived from the packages that implement an entity and the jobs that read or write one, because those are the code that reaches the store; a gateway package, one that only emits, or a worker that reaches only a dependency needs no link to the database, and a check that asked for one would make an operator open a path nothing uses, the opposite of what a firewall check is for. The infrastructure sentences stay because the customer's engineers read them and they say what the keys cannot (bandwidth, DNS, the backup store); the documents print the keys first so that the two are not read as rivals. The smallest form was chosen, three keys and one list, over a model of networks, subnets and addresses, because the picture and the check need no more and a deployment that moves a host should change one line. The recommendation to take it rests on the check: it is the one check in this file a reviewer cannot do by reading, and the hand-drawn network picture is the first to drift when a host moves. Taking it later costs nothing, since the server keys of ADR-136 do not change. The compiler test holds: a deployment with no zone, listen or link reads and renders as before; a wrong link is an error at the entry, a missing one a warning at the server, and the diagram still draws every other link. The acceptance test holds: an operator sees the zones and ports the day the deployment is written, and a link the firewall team refuses is one line to remove.
+It reports the warning link_missing at the server in two cases:
+
+- A server runs a package that implements an operation or a job that
+  calls a dependency. Or the operation or job emits on or consumes
+  from a channel that a dependency carries. The server has no link to
+  a server that is that dependency in this deployment.
+- A server runs a package that implements an entity, or a job that
+  reads or writes one. It has no link to the deployment's database
+  server that runs the sql target, when the deployment has one.
+
+A must question that blocks the deployment or its links holds the
+warning.
+
+The deployment guide, the handover document and chapter 7 of the
+technical specification draw the network diagram. They draw it per
+deployment with a zone or a link, between the markers network
+<deployment>. It has these:
+
+- a subgraph per zone;
+- a node per server;
+- an edge per link, labelled with the port and the target's
+  protocol;
+- the deployment's dependencies without a server in it, drawn apart
+  as unreached.
+
+When a deployment has links and listens, the handover document derives
+its network and ports paragraphs from them. It prints the
+infrastructure sentences after them. A deployment with links may leave
+network and ports out.
+
+Consequences: The implementation schema's server object gains zone and listens. The
+deployment object gains links. designRef admits jobs, so that
+implements can name a job, and the resolver of implements in both
+builds reads it. The rules link and link_missing are new in both
+builds, with cases. document deployment, handover and techspec gain
+the network marker. The library-lending example's production gets
+zones and links.
+
+When the item is built, the convention's table of diagrams gains the
+network row. It is a new row, beside the deployment row that ADR-136
+moves. The origin table gains the rows then too. If the owner keeps
+the picture hand-drawn, this record is marked deprecated, and nothing
+of it is built.
+
+**Insight:** zone is IEC 62443-3-2's word with its meaning: a grouping of assets that share security requirements. Its conduit lost, because a conduit joins zones, and the check needs the host and the port. A link takes the form of a firewall rule from NIST SP 800-41: source, destination and service. That is what the people who configure a firewall read, and what the check compares. listens is SpecArch's own. Compose and Kubernetes each have a word for a published port, and the two words differ. The URL's port does not count, because the check should compare what the file says, and not what a URL implies. The missing link is a warning, not an error. A deployment is written in order, and the links are its to-do list, as the handover's checks and monitors are (ADR-129). It is derived from calls and channels, because those are the connections that the design declares. Nothing else has to have a path. A job is placed through implements, as an operation is. A job is code that calls, reads and writes like an operation. A worker server that runs only jobs is the host that the check would otherwise not see. A key of its own on the server (jobs beside packages) lost. runs names what of the implementation is on the server, and the job is in a package. The database link is derived from the packages that implement an entity, and the jobs that read or write one. Those are the code that reaches the store. A gateway package, one that only emits, or a worker that reaches only a dependency needs no link to the database. A check that asked for one would make an operator open a path that nothing uses. That is the opposite of what a firewall check is for. The infrastructure sentences stay. The customer's engineers read them, and they say what the keys cannot (bandwidth, DNS, the backup store). The documents print the keys first, so that the two are not read as rivals. The smallest form was chosen: three keys and one list. A model of networks, subnets and addresses lost. The picture and the check need no more. A deployment that moves a host should change one line. The recommendation to take it rests on the check. It is the one check in this file that a reviewer cannot do by reading. The hand-drawn network picture is the first to drift when a host moves. A later decision to take it costs nothing, since the server keys of ADR-136 do not change. The compiler test holds. A deployment with no zone, listen or link reads and renders as before. A wrong link is an error at the entry, and a missing one is a warning at the server. The diagram still draws every other link. The acceptance test holds. An operator sees the zones and ports on the day when the deployment is written. A link that the firewall team refuses is one line to remove.
 
 ### ADR-138: specarch model prints the merged document with every node's file, line and column, the resolved references and the layout problems as one JSON document in RFC 8785's canonical form, in both builds
 
 Status: accepted, 2026-10-19.
 
 Context: docs/diagrams.md, point G. An editor that shows a specification as
-SpecArch reads it needs the merged document, where every node came
-from, what refers to what, and the layout problems. With no command
-that prints them it would load the files itself, a second loader
-in another language that drifts from the first. The Go build keeps
-the file of every node and the line and column of every value, the
-Swift build keeps the same for its validator, and the references
-are resolved by the validator's rules and kept by nothing.
+SpecArch reads it needs these:
+
+- the merged document;
+- where every node came from;
+- what refers to what;
+- the layout problems.
+
+With no command that prints them, it would load the files itself. That
+would be a second loader in another language, which drifts from the
+first.
+
+The Go build keeps the file of every node, and the line and column of
+every value. The Swift build keeps the same for its validator. The
+validator's rules resolve the references, and nothing keeps them.
 
 Decision: specarch model <folder>... prints one JSON document on standard
-output, in both builds: specarchModel, the shape's version, and
-program; specifications, one per root file found, each with its
-root, name, version and metaModel, the merged document as plain
-values, positions, a map from every node's JSON pointer to its
-file, line and column as the problems file reports them,
-references, a list of every resolved reference as from, to and
-through (the keyword that made it), problems, the layout problems
-found while reading in the problems file's form, and
-implementations, each with its file, stack, document and positions;
-and estates, each with its modules, their locations and versions,
-and the specification each resolved to. The bytes are RFC 8785's
-canonical form. The command's design is spec/design/commands/model.yaml.
-An unreadable folder or one with no specification is exit status 2;
-a specification with layout problems is printed with them, status
-0.
+output, in both builds. It holds these:
+
+- specarchModel, the shape's version, and program;
+- specifications, one per root file found;
+- estates, each with its modules, their locations and versions, and
+  the specification that each resolved to.
+
+Each specification has these:
+
+- its root, name, version and metaModel;
+- the merged document, as plain values;
+- positions: a map from every node's JSON pointer to its file, line
+  and column, as the problems file reports them;
+- references: a list of every resolved reference, as from, to and
+  through (the keyword that made it);
+- problems: the layout problems found while reading, in the problems
+  file's form;
+- implementations: each with its file, stack, document and
+  positions.
+
+The bytes are RFC 8785's canonical form. The command's design is
+spec/design/commands/model.yaml. An unreadable folder, or one with no
+specification, is exit status 2. A specification with layout problems
+is printed with them, with status 0.
 
 Consequences: A new command in both builds, with its design under
-spec/design/commands and the case model-writes-json; the readers
-give up their positions and the validator its resolved references
-through one collector in each build; RFC 8785 is implemented in
-both. The command list of the technical specification and the
-README grow by one when the item is built.
+spec/design/commands and the case model-writes-json. The readers give
+up their positions, and the validator its resolved references, through
+one collector in each build. RFC 8785 is implemented in both. When the
+item is built, the command list of the technical specification and the
+README grow by one.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 4 is in the passive voice ("are resolved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 111 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-138.yaml#/decisions/ADR-138/consequences]
-
-**Insight:** One command in both builds, because the editor's Swift build reads the model through the Swift specarch and the conformance suite compares the two builds byte for byte, which RFC 8785 makes possible: a standard's rule for one byte form needs no rule of SpecArch's own, and an indented form lost because the document is for a program, not a reader; jq is there for a reader. One list of references serves both directions: a usages lookup is the list filtered by its target, one pass in an editor, and a second list would say one fact twice. The validator's errors and warnings are not repeated because the problems file and its SARIF form are their one list (ADR-065), which an editor already reads; a reference that does not resolve is among them, so it is absent here. The layout problems are included because they are found while reading, before any rule runs, and the model is the editor's way to show them. The model carries no rule's result at all: a held entry is the questions rule's finding and is in the problems file with the rest. The compiler test holds: a specification that does not validate is still printed, with every layout problem in it, so the editor shows what SpecArch could read. The acceptance test holds: an editor shows the specification the day the model exists, and what it shows is what validate checks, so a remark made in the editor lands on the entry validate would name.
+**Insight:** One command in both builds. The editor's Swift build reads the model through the Swift specarch. The conformance suite compares the two builds byte for byte, and RFC 8785 makes that possible. A standard's rule for one byte form needs no rule of SpecArch's own. An indented form lost, because the document is for a program, not a reader. jq is there for a reader. One list of references serves both directions. A usages lookup is the list filtered by its target, one pass in an editor. A second list would say one fact twice. The validator's errors and warnings are not repeated. The problems file and its SARIF form are their one list (ADR-065), and an editor already reads them. A reference that does not resolve is among them, so it is absent here. The layout problems are included, because they are found while reading, before any rule runs. The model is the editor's way to show them. The model carries no rule's result at all. A held entry is the questions rule's finding, and is in the problems file with the rest. The compiler test holds. A specification that does not validate is still printed, with every layout problem in it. So the editor shows what SpecArch could read. The acceptance test holds. An editor shows the specification on the day when the model exists. What it shows is what validate checks. So a remark made in the editor lands on the entry that validate would name.
 
 ### ADR-139: generate bpmn writes a lane set with the system's lane and one per approver role, and gives every shape of the SVG the id its BPMN element already has
 
 Status: accepted, 2026-10-19.
 
 Context: docs/diagrams.md, point H. generate bpmn lays a workflow's steps on
-one row and gives the SVG's shapes no identity (ADR-085), so a
-viewer cannot map a click to a step, and a reader cannot see which
-role approves which step without reading the labels.
+one row, and gives the SVG's shapes no identity (ADR-085). So a viewer
+cannot map a click to a step. A reader cannot see which role approves
+which step without a read of the labels.
 
-Decision: The process gains a lane set: a first lane named after the system,
-holding the start event, the service tasks, the gateways and the
-end events, and one lane per role that approves, in the order of
-the roles' first approval, each holding the approvals that role
-makes; an approval with several approvers sits in the lane of its
-first-listed role and keeps every role as a potential owner. The
-lane set is written for every workflow. The layout stays
-deterministic: a row per lane, the steps left to right, the same
-workflow the same bytes.
+Decision: The process gains a lane set:
 
-The BPMN XML already gives every element a stable id derived from
-the step's name (start, step-<step>, deadline-<step>,
-decision-<step>, end-done, end-refused, flow-<n>, and the
-interface's operation-<operationId> and message-<name>); no id is
-renamed. The SVG, which lacks them, wraps each shape in a group
-whose id is that element's id, with data-step naming the step as
-the specification spells it and data-role on a lane. The lanes are
-the one addition, with a prefix no other element uses: lanes for
-the lane set, lane for the system's lane and lane-<role> for a
-role's. extract workflows reads the lane set past, from the
-potential owners as today, so the round trip holds.
+- a first lane, named after the system, that holds the start event,
+  the service tasks, the gateways and the end events;
+- one lane per role that approves, in the order of the roles' first
+  approval, each holding the approvals that the role makes.
 
-Consequences: specarch-gen-bpmn writes the lane set with its ids, the SVG the
-groups with the ids the XML already has; the goldens of generate-bpmn and
-extract-workflows-reads-generated-bpmn are regenerated; the
-workflow reader is unchanged except that lanes are read past.
+An approval with several approvers sits in the lane of its
+first-listed role, and keeps every role as a potential owner. The lane
+set is written for every workflow. The layout stays deterministic: a
+row per lane, the steps left to right, and the same bytes for the same
+workflow.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/context]
+The BPMN XML already gives every element a stable id derived from the
+step's name. The ids are start, step-<step>, deadline-<step>,
+decision-<step>, end-done, end-refused, flow-<n>, and the interface's
+operation-<operationId> and message-<name>. No id is renamed.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/decision]
+The SVG lacks them. It wraps each shape in a group whose id is that
+element's id. data-step names the step as the specification spells it,
+and data-role is on a lane. The lanes are the one addition, with a
+prefix that no other element uses. The ids are lanes for the lane set,
+lane for the system's lane, and lane-<role> for a role's. extract
+workflows reads past the lane set, and reads the potential owners as
+today. So the round trip holds.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/why]
+Consequences: specarch-gen-bpmn writes the lane set with its ids. The SVG writes the
+groups with the ids that the XML already has. The goldens of
+generate-bpmn and extract-workflows-reads-generated-bpmn are
+regenerated. The workflow reader is unchanged, except that it reads
+past the lanes.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-139.yaml#/decisions/ADR-139/consequences]
-
-**Insight:** A lane is BPMN's own way to say who does a step, and the people who read a process diagram expect it. BPMN puts a flow node in exactly one lane, so an approval of several roles needs a rule; its first role was chosen over a lane per set of roles because a BPMN lane is one participant's. The lane set is written always, and not only when a workflow has several approver roles, because one layout is one thing a viewer learns, and a one-role workflow with the system's lane and the role's lane is still plain. The existing ids are kept because they are already derived from the step names, stable across runs and across the XML and the SVG, so a click in a viewer and an element in a modeller name the same step, and a rename would break every file that cites one. The lane ids take a prefix of their own because BPMN forbids two elements one id, and the system's lane carries no suffix while a role's always does, so no role name can collide with it. The compiler test holds: every workflow is still written, and a step name that cannot be an id is written with a problem at it, as every other mark is. The acceptance test holds: the picture shows who approves what the day it is drawn, and a viewer can open the step a click lands on.
+**Insight:** A lane is BPMN's own way to say who does a step, and the people who read a process diagram expect it. BPMN puts a flow node in exactly one lane. So an approval of several roles needs a rule. Its first role was chosen over a lane per set of roles, because a BPMN lane is one participant's. The lane set is written always, and not only when a workflow has several approver roles. One layout is one thing that a viewer learns. A one-role workflow with the system's lane and the role's lane is still plain. The existing ids are kept. They are already derived from the step names, and stable across runs and across the XML and the SVG. So a click in a viewer and an element in a modeller name the same step. A rename would break every file that cites one. The lane ids take a prefix of their own, because BPMN forbids one id on two elements. The system's lane carries no suffix, and a role's always does. So no role name can collide with it. The compiler test holds. Every workflow is still written. A step name that cannot be an id is written with a problem at it, as every other mark is. The acceptance test holds. The picture shows who approves what on the day when it is drawn. A viewer can open the step that a click lands on.
 
 ### ADR-140: Where a dxlib registration declares nothing, the Go reader takes the body from the struct the handler decodes and the responses from the maps it answers
 
 Status: accepted, 2026-10-19.
 
-Context: extract go reads the parameters and the responses a dxlib endpoint
-declares where NewEndPoint registers it (ADR-130). Many services on
-dxlib pass nil for both on every registration. Their handlers decode
-the body themselves, json.Unmarshal(aepr.RequestBodyAsBytes, &req),
-check the fields they need with an if that refuses, and answer each
-outcome with aepr.WriteResponseAsJSON(status, header,
-utils.JSON{...}). For such a service the reader wrote every body as
-any object with a must question, and every operation's responses as
-the refusals alone, so the specification held no request or
-response schema the code gives plainly.
+Context: extract go reads the parameters and the responses that a dxlib
+endpoint declares where NewEndPoint registers it (ADR-130). Many
+services on dxlib pass nil for both on every registration. Their
+handlers do three things:
 
-Decision: When the registration's parameter list is read and empty, the
-endpoint's body is JSON and the handler decodes the request's
-RequestBodyAsBytes, through json.Unmarshal or a json.NewDecoder over
-bytes.NewReader or bytes.NewBuffer of it, into a variable it declares
-with its type (var x T, x := T{}, x := &T{}, x := new(T)), the body
-is written from T by encoding/json's rules with the field writer of
-a router's handler body: its json names, its types and widths, a
-pointer as nullable, a slice as items, a map as additionalProperties,
-a struct of the module in place, a field tagged "-" left out. A field
-without omitempty or omitzero is required.
+- they decode the body themselves,
+  json.Unmarshal(aepr.RequestBodyAsBytes, &req);
+- they check the fields that they need with an if that refuses;
+- they answer each outcome with aepr.WriteResponseAsJSON(status,
+  header, utils.JSON{...}).
 
-An if of the handler's body itself, not one nested in another
-statement, that checks the variable's field and whose block refuses
-through the request by a statement of its own, a return of, a call
-to, or an assignment or declaration from one of the problem calls
-or WriteResponseAsJSON of a literal status from 400, writes what it
-checks; so does an else if of its
-chain when every branch before it refuses too. Such a check x.F == "" as
-required with minLength 1, x.F == nil as required, len(x.F) == 0 as
-required with minLength or minItems 1, len(x.F) against a literal as
-minLength, maxLength, minItems or maxItems, x.F against a literal
-number as minimum, maximum, exclusiveMinimum or exclusiveMaximum,
-x.F != "a" && x.F != "b" as an enum, and a switch of the body on x.F
-whose cases are strings and whose default refuses as an enum. Each
-part of an || is a check of its own. Any other check that names a
-field of the variable and refuses, such as x.A && x.B or x.F != "",
-which tests that the field is there and not what it holds, is a
-should question at its line on the body's schema, as is a check of
-one of these shapes on a field of another type. A refusing check
-nested in another statement of the body, under an if, in an else
-after a branch that does not refuse, in a case, a loop or a
-closure, is a should question at its line that names where it
-sits, when it names a field of the variable or sits under a
-condition or in a loop over a field that does, such as a parse of
-x.F under x.F != "" or a check of each item of a range over x.F. A
-block that refuses only inside a statement of its own does not
-refuse. A check that names no field of the variable, such as
-err != nil, and sits under no condition that does, is not a check
+For such a service, the reader wrote every body as any object with a
+must question. It wrote every operation's responses as the refusals
+alone. So the specification held no request or response schema,
+although the code gives them plainly.
+
+Decision: These conditions together make the reader write the body from the
+handler:
+
+- the registration's parameter list is read and empty;
+- the endpoint's body is JSON;
+- the handler decodes the request's RequestBodyAsBytes, through
+  json.Unmarshal, or a json.NewDecoder over bytes.NewReader or
+  bytes.NewBuffer of it;
+- it decodes into a variable that it declares with its type (var x
+  T, x := T{}, x := &T{}, x := new(T)).
+
+Then the body is written from T by encoding/json's rules, with the
+field writer of a router's handler body. That keeps its json names,
+and its types and widths. A pointer is nullable, a slice is items, and
+a map is additionalProperties. A struct of the module is written in
+place. A field tagged "-" is left out. A field without omitempty or
+omitzero is required.
+
+Take an if of the handler's body itself, not one nested in another
+statement. It checks the variable's field. Its block refuses through
+the request by a statement of its own. That statement is a return of,
+a call to, or an assignment or declaration from a refusing call. The
+refusing calls are the problem calls, and WriteResponseAsJSON of a
+literal status from 400. Such an if writes what it checks. So does an
+else if of its chain, when every branch before it refuses too. Such a
+check writes these:
+
+- x.F == "": required, with minLength 1;
+- x.F == nil: required;
+- len(x.F) == 0: required, with minLength or minItems 1;
+- len(x.F) against a literal: minLength, maxLength, minItems or
+  maxItems;
+- x.F against a literal number: minimum, maximum, exclusiveMinimum
+  or exclusiveMaximum;
+- x.F != "a" && x.F != "b": an enum;
+- a switch of the body on x.F whose cases are strings and whose
+  default refuses: an enum.
+
+Each part of an || is a check of its own.
+
+Any other check that names a field of the variable and refuses is a
+should question at its line on the body's schema. Examples are x.A &&
+x.B, and x.F != "", which tests that the field is there and not what
+it holds. A check of one of these shapes on a field of another type is
+the same.
+
+Take a refusing check nested in another statement of the body. That is
+a check under an if, in an else after a branch that does not refuse,
+in a case, a loop or a closure. It is a should question at its line
+that names where it sits, in two cases. One is when it names a field
+of the variable. The other is when it sits under a condition, or in a
+loop over a field, that does. Examples are a parse of x.F under x.F !=
+"", and a check of each item of a range over x.F.
+
+A block that refuses only inside a statement of its own does not
+refuse. Take a check that names no field of the variable, such as err
+!= nil, and that sits under no condition that does. It is not a check
 of the body.
 
-A decode the reader cannot write from is the must question on the
-body's fields, saying why: a list, which dxlib's own pre-processing
-refuses with 422 because it reads a JSON body into an object; a map
-that names no field; Request.Body, which dxlib has already read to
-its end into RequestBodyAsBytes for a JSON endpoint; a variable of no
-type the handler declares. A body decoded twice is a should question.
+A decode that the reader cannot write from is the must question on the
+body's fields, with the reason:
+
+- a list, which dxlib's own pre-processing refuses with 422, because
+  it reads a JSON body into an object;
+- a map that names no field;
+- Request.Body, which dxlib has already read to its end into
+  RequestBodyAsBytes for a JSON endpoint;
+- a variable of no type that the handler declares.
+
+A body decoded twice is a should question.
 
 When the registration's responses are read, each
 WriteResponseAsJSON(status, header, body) call on the request is a
 response under its status. A literal map (utils.JSON, or a map of
-strings to any value) gives an object whose keys are its properties,
-each required, since the handler always writes it, and of the type
-its value gives: a string, number or boolean literal, a nested
-literal map, a list of literal maps that name one set of keys, a
-composite literal's type, a name the handler declares with its type,
-or a field of such a name. An integer literal is Go's int, whose
-width is asked as every int's is. dxlib's own keys, status,
-status_code, reason and reason_message, which it adds when the map
-lacks them, are not written. A status that is not a literal, a body
-that is not a literal map, a key that is not a literal, a value whose
-type the handler does not declare, and one status answered with
-bodies that name other fields are each a must question at the place
-they block; a header prints a line, as a declared one does. Nothing
-is written for a response the reader cannot read.
+strings to any value) gives an object whose keys are its properties.
+Each is required, since the handler always writes it. Each has the
+type that its value gives. The value can be one of these:
+
+- a string, number or boolean literal;
+- a nested literal map;
+- a list of literal maps that name one set of keys;
+- a composite literal's type;
+- a name that the handler declares with its type, or a field of such
+  a name.
+
+An integer literal is Go's int, whose width is asked as every int's
+is. dxlib adds its own keys, status, status_code, reason and
+reason_message, when the map lacks them. They are not written.
+
+Each of these is a must question at the place that it blocks:
+
+- a status that is not a literal;
+- a body that is not a literal map;
+- a key that is not a literal;
+- a value whose type the handler does not declare;
+- one status answered with bodies that name other fields.
+
+A header prints a line, as a declared one does. Nothing is written for
+a response that the reader cannot read.
 
 The registration wins. When it declares parameters and the handler
-decodes a struct too, the declared body is written, and when the
-struct's json names are not the declared names a must question says
-the two sources disagree, naming both places. When it declares a
-response at a status the handler answers too, the declared response
-is written, and a literal map whose keys are not the declared
-template's names is a must question of the same kind. A status the
-handler answers that the registration does not declare is written
-beside the declared ones, as a refusal the handler answers is.
-Responses the registration declares in a form not read are asked
-about already, and the handler's answers are not added to them.
+decodes a struct too, the declared body is written. When the struct's
+json names are not the declared names, a must question says that the
+two sources disagree, and names both places. When it declares a
+response at a status that the handler answers too, the declared
+response is written. A literal map whose keys are not the declared
+template's names is a must question of the same kind.
+
+Take a status that the handler answers and that the registration does
+not declare. It is written beside the declared ones, as a refusal that
+the handler answers is. Responses that the registration declares in a
+form not read are asked about already. The handler's answers are not
+added to them.
 
 Consequences: extract-go-dxlib-handler-shapes covers the shapes. The body question
 of extract-go-dxlib-declared's POST /loans/import now says that its
 handler decodes Request.Body, which dxlib has already read. A service
-whose handlers answer literal maps gets success responses, so its
-operations' questions ask for the responses' descriptions rather
-than for the success itself. Its POST /tasks/assign covers the
-checks nested under a presence test and the envelope keys,
-POST /tasks/label a refusal kept in err and returned, a check in a
-loop over a field and an answer of envelope keys alone, and
-POST /tasks/restore a registration and a handler that agree. The router reader's rule for required
-is unchanged.
+whose handlers answer literal maps gets success responses. So its
+operations' questions ask for the responses' descriptions, and not for
+the success itself.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 26 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-140.yaml#/decisions/ADR-140/context]
+Its endpoints cover these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 98 words, more than 25 for a description; sentence 3 has 75 words, more than 25 for a description; sentence 4 has 69 words, more than 25 for a description; sentence 6 has 56 words, more than 25 for a description; sentence 7 has 84 words, more than 25 for a description; sentence 9 has 27 words, more than 25 for a description; sentence 10 has 64 words, more than 25 for a description; sentence 13 has 75 words, more than 25 for a description; sentence 16 has 61 words, more than 25 for a description; sentence 19 has 38 words, more than 25 for a description; sentence 20 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-140.yaml#/decisions/ADR-140/decision]
+- POST /tasks/assign: the checks nested under a presence test, and
+  the envelope keys;
+- POST /tasks/label: a refusal kept in err and returned, a check in
+  a loop over a field, and an answer of envelope keys alone;
+- POST /tasks/restore: a registration and a handler that agree.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 59 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 42 words, more than 25 for a description; sentence 8 has 59 words, more than 25 for a description; sentence 9 has 30 words, more than 25 for a description; sentence 11 has 32 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 12 is in the passive voice ("is kept by"); put who acts first; sentence 13 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-140.yaml#/decisions/ADR-140/why]
+The router reader's rule for required is unchanged.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-140.yaml#/decisions/ADR-140/consequences]
-
-**Insight:** The registration is what dxlib reads and checks, so where it says something it is the stronger source; where it says nothing, the handler is the only place the code says what the endpoint takes and answers, and a decode into a declared struct and a literal map answer are as plain in syntax as a literal parameter list. Required follows omitempty, while a router's body takes required from a validator's tag alone. encoding/json enforces neither when it decodes, and a dxlib handler has no validator: the tag is the one place the author says a field may be left out, and the checks that refuse are what enforces the rest. A field the author wants optional is marked so in the code, and an owner reviewing the extracted body can drop a required name with one change. dxlib's envelope keys are left out because its emitter leaves them out of a data template; writing them would make the Go reading and the emitted document disagree in the merge on every response. The keys left out print a not-held line, so a handler that means one as a field of its own data is asked about, and an answer of envelope keys alone is no body of its own, as a nil body is. Only checks of the decoded variable's fields that refuse are read, because those are the ones that hold the field to a value before the handler goes on; a check that branches without refusing says nothing of what the body may hold. Only the checks of the handler's body itself are rules: a check under another condition holds the field only when that condition holds, and most often that is an optional field checked only when it is there, so writing it as a rule of the whole body would make the field required or bounded where the code is not. Reading a refusal as the block's only when a statement of the block makes it keeps a refusal under an inner condition from turning the outer one into a rule. x.F != "" that refuses is not an enum of "", which no handler means, but a test that the field is there. One that refuses in a shape the reader does not write is asked about rather than passed over, since it holds the body to a rule the schema would otherwise not show. The compiler test holds: nothing is refused or dropped; a decode or an answer the reader cannot write from is a question at the operation, a value it cannot type is kept by its name with a question, and a disagreement keeps the declared form and asks. The acceptance test holds: a dxlib service shows its bodies and its success responses at the first extraction, and a remark on a field changes one field.
+**Insight:** The registration is what dxlib reads and checks. So where it says something, it is the stronger source. Where it says nothing, the handler is the only place where the code says what the endpoint takes and answers. A decode into a declared struct and a literal map answer are as plain in syntax as a literal parameter list. Required follows omitempty, while a router's body takes required from a validator's tag alone. encoding/json enforces neither when it decodes, and a dxlib handler has no validator. The tag is the one place where the author says that a field may be left out. The checks that refuse enforce the rest. A field that the author wants optional is marked so in the code. An owner who reviews the extracted body can drop a required name with one change. dxlib's envelope keys are left out, because its emitter leaves them out of a data template. If the reader wrote them, the Go reading and the emitted document would disagree in the merge on every response. The keys left out print a not-held line. So a handler that means one as a field of its own data is asked about. An answer of envelope keys alone is no body of its own, as a nil body is. Only checks of the decoded variable's fields that refuse are read. Those are the ones that hold the field to a value before the handler goes on. A check that branches without a refusal says nothing of what the body may hold. Only the checks of the handler's body itself are rules. A check under another condition holds the field only when that condition holds. Most often, that is an optional field checked only when it is there. As a rule of the whole body, it would make the field required or bounded where the code does not. A refusal is read as the block's only when a statement of the block makes it. That keeps a refusal under an inner condition from turning the outer one into a rule. x.F != "" that refuses is not an enum of "", which no handler means. It is a test that the field is there. A check that refuses in a shape that the reader does not write is asked about, and not passed over. It holds the body to a rule that the schema would otherwise not show. The compiler test holds. Nothing is refused or dropped. A decode or an answer that the reader cannot write from is a question at the operation. A value that it cannot type is kept with its name and a question. A disagreement keeps the declared form and asks. The acceptance test holds. A dxlib service shows its bodies and its success responses at the first extraction. A remark on a field changes one field.
 
 ### ADR-141: A gateway that forwards by a token claim is a design element of its own under gateways, after RFC 9110's gateway, with the token it verifies, the claim it reads, the dependency each value selects, its own refusals and no permission, and its forwards fix the token's audience
 
 Status: accepted, 2026-10-19.
 
 Context: docs/gateway.md, ask 1. A service in front of an estate's services
-registers routes only for its health and its metrics, and forwards
-every other request, whatever its method and path, to the service
-the bearer token's audience names, after verifying the token's
-signature against the issuer's keys. The meta-model could not hold
-it: an entry under paths is one method on one path with a
-permission and a handler, a path parameter holds one segment, and
-the readers set a catch-all aside with a line, so the behaviour the
-service exists for was missing from its specification, and the
-table of services was listed by gaps as a surface not read.
+registers routes only for its health and its metrics. It forwards
+every other request, whatever its method and path, to the service that
+the bearer token's audience names. It first verifies the token's
+signature against the issuer's keys.
 
-Decision: The design gains gateways, a section keyed by a camelCase name,
-each a description; token, the key under tokens of the token the
-gateway verifies, with the word and meaning an operation's token
-has; claim, the name of a claim that token declares, whose value
-selects the service; forwards, a list of rows, each a value, the
-claim's value, and a dependency, the key of a dependency of kind
-system or identityProvider the request is forwarded to as received;
-calls, the dependencies called besides the forwards, the identity
-provider whose keys it fetches among them; middlewares, as an
-operation's; and refusals, what the gateway answers itself, in a
-middleware's form. A gateway names no permission and the schema has
-no key for one. It forwards every request no operation under paths
-answers; a path it must not forward is an operation that answers
-it, closed with nobody when nobody may reach it. A claim whose
-value is a list selects a service when exactly one of its values is
-a forward's, and is refused when two are.
+The meta-model could not hold it. An entry under paths is one method
+on one path, with a permission and a handler. A path parameter holds
+one segment. The readers set a catch-all aside with a line. So the
+behaviour that the service exists for was missing from its
+specification. gaps listed the table of services as a surface not
+read.
 
-The validator, in both builds, reports as the rule gateway at the
-entry a token not declared, a claim the token does not declare, an
-empty forwards, a value twice, a dependency not declared or of kind
-database, messageBroker or fileStore, a forward's dependency under
-calls, and, when the claim is aud, the token marked default or named
-by an operation. token_audience (ADR-109) treats the aud of a token
-a gateway forwards by aud as fixed by the forwards and refuses const
-or enum on it. ADR-097's one default is counted among the tokens no
-gateway forwards by aud: a specification whose every token is
-forwarded, as a gateway module with only its health and its metrics
-is, declares no default, its operations accept no token, as those of
-a specification with no tokens do, and generate openapi writes no
-bearer scheme for it; a gateway module whose own operations accept a
-token declares and defaults that token as ADR-097 has it.
-middleware, middleware_missing, dependency and problem
-reach a gateway as they reach an operation; link_missing (ADR-137)
-gains the gateway's forwards and calls, and the implementation
-schema's designRef admits gateways so a package implements one and
-the server that runs the package runs it. In the umbrella run, a
-token a gateway forwards by aud is left out of the refusal of two
-modules accepting one aud value, and gateway reports a forward
-whose value is none of the aud values the module its dependency's
-specification names accepts, when that module is given; a module
-not given leaves the forward unresolved, no error.
+Decision: The design gains gateways, a section keyed by a camelCase name. Each
+gateway has these:
 
-The derived cases, with the gateway a subject of tests: forwarded
-to <dependency> per forward; refused with no token, refused with a
-bad signature, denied with expired <token>; refused with an unknown
-<claim>; refused with a <claim> naming two forwarded services; and
-dependency fails <name> and dependency times out <name> for every
-dependency forwarded to or called. The technical specification's
-chapter 3 draws the gateway's edges in the context diagram, chapter
-6 gains a section per gateway with a sequence diagram of one
-forwarded request, the test plan lists its cases, and generate
-openapi writes nothing for it and prints a line naming it.
+- description;
+- token: the key under tokens of the token that the gateway
+  verifies, with the word and meaning that an operation's token has;
+- claim: the name of a claim that the token declares, whose value
+  selects the service;
+- forwards: a list of rows. Each row has a value, the claim's value,
+  and a dependency. That is the key of a dependency of kind system or
+  identityProvider that the request is forwarded to as received;
+- calls: the dependencies called besides the forwards, the identity
+  provider whose keys it fetches among them;
+- middlewares: as an operation's;
+- refusals: what the gateway answers itself, in a middleware's form.
+
+A gateway names no permission, and the schema has no key for one. It
+forwards every request that no operation under paths answers. A path
+that it must not forward is an operation that answers it, closed with
+nobody when nobody may reach it. A claim whose value is a list selects
+a service when exactly one of its values is a forward's. It is refused
+when two are.
+
+The validator, in both builds, reports these as the rule gateway at
+the entry:
+
+- a token not declared;
+- a claim that the token does not declare;
+- an empty forwards;
+- a value twice;
+- a dependency not declared, or of kind database, messageBroker or
+  fileStore;
+- a forward's dependency under calls;
+- when the claim is aud: the token marked default, or named by an
+  operation.
+
+token_audience (ADR-109) treats the aud of a token that a gateway
+forwards by aud as fixed by the forwards. It refuses const or enum on
+it.
+
+ADR-097's one default is counted among the tokens that no gateway
+forwards by aud. Take a specification whose every token is forwarded,
+as a gateway module with only its health and its metrics is. It
+declares no default. Its operations accept no token, as those of a
+specification with no tokens do. generate openapi writes no bearer
+scheme for it. A gateway module whose own operations accept a token
+declares and defaults that token as ADR-097 has it.
+
+middleware, middleware_missing, dependency and problem reach a gateway
+as they reach an operation. link_missing (ADR-137) gains the gateway's
+forwards and calls. The implementation schema's designRef admits
+gateways. So a package implements one, and the server that runs the
+package runs it.
+
+The umbrella run refuses two modules that accept one aud value. In
+that refusal, it leaves out a token that a gateway forwards by aud.
+gateway reports a forward whose value is none of the aud values that
+its dependency's module accepts, when that module is given. A module
+not given leaves the forward unresolved, with no error.
+
+The derived cases, with the gateway a subject of tests, are these:
+
+- forwarded to <dependency>, per forward;
+- refused with no token, refused with a bad signature, and denied
+  with expired <token>;
+- refused with an unknown <claim>;
+- refused with a <claim> naming two forwarded services;
+- dependency fails <name> and dependency times out <name>, for every
+  dependency forwarded to or called.
+
+Chapter 3 of the technical specification draws the gateway's edges in
+the context diagram. Chapter 6 gains a section per gateway, with a
+sequence diagram of one forwarded request. The test plan lists its
+cases. generate openapi writes nothing for it, and prints a line that
+names it.
 
 Consequences: The design schema, its fragment schema and the Swift embed gain
-gateways; the implementation schema's designRef admits gateways;
-the rule gateway is new, token_audience and link_missing grow, in
-both builds, with cases; derive gains the cases and the rank table
-a row; document techspec draws the edges and the section, the test
-plan the rows, generate openapi the line; the convention's section
-and origin rows are added; the library estate gains a gateway
-module. The forward table's reader is ADR-142, the Go reader's
-fixes ADR-143.
+gateways. The implementation schema's designRef admits gateways. The
+rule gateway is new, and token_audience and link_missing grow, in both
+builds, with cases. derive gains the cases, and the rank table a row.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 3 is in the passive voice ("was listed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-141.yaml#/decisions/ADR-141/context]
+document techspec draws the edges and the section. The test plan gains
+the rows, and generate openapi the line. The convention's section and
+origin rows are added. The library estate gains a gateway module.
+ADR-142 is the forward table's reader, and ADR-143 the Go reader's
+fixes.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 110 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 7 has 76 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 9 has 59 words, more than 25 for a description; sentence 10 has 57 words, more than 25 for a description; sentence 11 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-141.yaml#/decisions/ADR-141/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 58 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; sentence 7 has 63 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 9 has 58 words, more than 25 for a description; sentence 10 has 43 words, more than 25 for a description; sentence 11 has 45 words, more than 25 for a description; sentence 12 has 48 words, more than 25 for a description; sentence 14 has 27 words, more than 25 for a description; sentence 15 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-141.yaml#/decisions/ADR-141/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-141.yaml#/decisions/ADR-141/consequences]
-
-**Insight:** The word is RFC 9110's, section 3.7: a gateway, also a reverse proxy, is an intermediary that acts as an origin server for the outbound connection and forwards received requests inbound to another server or servers; upstream was not taken because the RFC gives it a direction that changes with the message, backend because it is a product's word, and proxy because ADR-136 gives it to a server in front of a service. claim is RFC 7519's. A section of its own rather than a catch-all operation under paths because OpenAPI has no catch-all, a path parameter holds one segment, and an operation must name a permission the gateway does not check. The table is design because a client must know which audience to ask the issuer for (RFC 8707's resource parameter) and what a wrong one is answered with; where each service is in an environment is a deployment's fact, a server with dependency per deployment (ADR-136), and the setting the code reads is declared as every setting is. The issuer is said by iss with const on the token, RFC 8414's issuer identifier, and the algorithm by the token's signature (ADR-097, RFC 8725 section 3.1), so no issuer or keys key is added; where the keys are, the issuer's jwks_uri, is a deployment's fact. The identity provider is what the gateway calls, so the context diagram and the link check see it with no special case. No permission, and still fail-closed (SA-5): the gateway decides nothing and answers no request of its own, the service it forwards to checks the permission of every path as it would without the gateway, and the gate is a token the issuer signed for a service the table holds; a request without one is refused, and the derived cases make that a test. The caller-context's rule that every hop's route has a permission is about a hop with routes of its own; a gateway has none, and it is no hop of the delegation chain either, since it presents nothing of its own. The forwards fix the audience because RFC 7519, section 4.1.3, is met the way a gateway meets it: the principal processing the token identifies itself with a value in aud, and the gateway identifies itself with every value in its table on the services' behalf, while each service still checks that aud names itself (RFC 9068, section 4). Writing the enum on the claim beside the table would say one list twice and give the validator a disagreement to report, which the Low IQ Tax forbids; const or enum on that aud is refused as aud on a Txn-Token is (ADR-109). The one-default rule leaves the forwarded token out because ADR-097's reason for it, that a service accepts one token nearly everywhere, does not hold for a gateway whose own operations accept none, and a second token declared only to carry default would be a placeholder. The umbrella's one-audience refusal would otherwise refuse every gateway, since its forwards are the audiences of the modules it fronts; leaving its token out and checking that each value is an audience the module accepts turns the false refusal into the check a reader cannot do by eye. The refusals are written and not derived because the statuses are the project's choice, 404 or 403 for an unknown audience. A prefix or a method list is left out because paths already carves the space and no system asked for a partial gateway; the shape admits them. The compiler test holds: a file with no gateways, and a token with no gateway, read and render as before; a wrong row is an error at the row and the section still draws the other forwards. The acceptance test holds: the gateway's section is the first page the services' teams read, and a remark on it changes one row. The element stacks on 0.3's step 4 (tokens) and the diagram keywords' items 2 and 4, so its build item follows them.
+**Insight:** The word is RFC 9110's, section 3.7. A gateway, also a reverse proxy, is an intermediary that acts as an origin server for the outbound connection. It forwards received requests inbound to another server or servers. Three words were not taken: - upstream, because the RFC gives it a direction that changes with the message; - backend, because it is a product's word; - proxy, because ADR-136 gives it to a server in front of a service. claim is RFC 7519's. A section of its own, and not a catch-all operation under paths. OpenAPI has no catch-all, and a path parameter holds one segment. An operation must name a permission, and the gateway does not check one. The table is design, because a client must know which audience to ask the issuer for (RFC 8707's resource parameter). It must also know the answer to a wrong one. Where each service is in an environment is a deployment's fact: a server with dependency per deployment (ADR-136). The setting that the code reads is declared as every setting is. The issuer is said by iss with const on the token, RFC 8414's issuer identifier. The algorithm is said by the token's signature (ADR-097, RFC 8725 section 3.1). So no issuer or keys key is added. Where the keys are, the issuer's jwks_uri, is a deployment's fact. The identity provider is what the gateway calls. So the context diagram and the link check see it with no special case. No permission, and still fail-closed (SA-5). The gateway decides nothing, and answers no request of its own. The service that it forwards to checks the permission of every path, as it would without the gateway. The gate is a token that the issuer signed for a service that the table holds. A request without one is refused, and the derived cases make that a test. The caller-context's rule that every hop's route has a permission is about a hop with routes of its own. A gateway has none. It is no hop of the delegation chain either, since it presents nothing of its own. The forwards fix the audience, because a gateway meets RFC 7519, section 4.1.3, this way. The principal that processes the token identifies itself with a value in aud. The gateway identifies itself with every value in its table on the services' behalf. Each service still checks that aud names itself (RFC 9068, section 4). An enum on the claim beside the table would say one list twice. It would give the validator a disagreement to report, which the Low IQ Tax forbids. const or enum on that aud is refused, as aud on a Txn-Token is (ADR-109). The one-default rule leaves the forwarded token out. ADR-097's reason for it is that a service accepts one token nearly everywhere. That does not hold for a gateway whose own operations accept none. A second token declared only to carry default would be a placeholder. Otherwise, the umbrella's one-audience refusal would refuse every gateway, since its forwards are the audiences of the modules that it fronts. Its token is left out, and each value is checked to be an audience that the module accepts. That turns the false refusal into the check that a reader cannot do by eye. The refusals are written and not derived, because the statuses are the project's choice, 404 or 403 for an unknown audience. A prefix or a method list is left out. paths already carves the space, and no system asked for a partial gateway. The shape admits them. The compiler test holds. A file with no gateways, and a token with no gateway, read and render as before. A wrong row is an error at the row, and the section still draws the other forwards. The acceptance test holds. The gateway's section is the first page that the services' teams read. A remark on it changes one row. The element stacks on 0.3's step 4 (tokens) and the diagram keywords' items 2 and 4. So its build item follows them.
 
 ### ADR-142: A gateway's table of services is printed by the project in SpecArch's gateway table format and read by extract gateway, as the route, permission and workflow tables are, never from the project's own file, and check compares it
 
 Status: accepted, 2026-10-19.
 
-Context: docs/gateway.md, ask 2. The gateway loads its table, a value of the
-claim to the setting that holds the service's address, from a file
-of its own format, so extract outline is all that reads it and gaps
-lists it as a surface not read. A reader of the table was asked
-for, of the file directly or of a dump the project writes.
+Context: docs/gateway.md, ask 2. The gateway loads its table from a file of its
+own format. The table maps a value of the claim to the setting that
+holds the service's address. So extract outline is all that reads it,
+and gaps lists it as a surface not read. A reader of the table was
+asked for, of the file directly or of a dump that the project writes.
 
-Decision: SpecArch defines the gateway table, gatewayTable 1, wrapped by
-tools/gateways/dump-gateway.sh around the project's printer with the
-folder's path, the commit and, for a submodule, the repository
-(ADR-098): the gateway's name, the claim it reads, the environment
-the addresses were resolved in or null, and one row per forward
-with the claim's value, the project's name for the service or null,
-the setting the address is read from or null, and the address as
-resolved or null; any other key, or one missing, is refused.
+Decision: SpecArch defines the gateway table, gatewayTable 1.
+tools/gateways/dump-gateway.sh wraps the project's printer, and adds
+the folder's path, the commit and, for a submodule, the repository
+(ADR-098). The table holds these:
 
-extract gateway reads it into a tree: the gateway, stated, citing
-the dump and each row, with its claim and forwards; its description
-and its token must questions, the token's blocking it, its refusals
-a should question. Each row's dependency is named by the row's name
-in camelCase, else by a fixed rule from the value, the host's first
-label of a URI and the value itself otherwise, with a could question
-to rename it; kind system; protocol from the URL's scheme, or a
-should question when there is no URL; description and timeout must
-questions; two rows naming one dependency a must question at the
-gateway. A row's setting is a setting under configuration, named by
-extract go's camelCase rule for an environment variable, secret
-false, a string of format uri, described as the forwarded service's
-address, with a should question to confirm it is no secret, must
-when its name holds secret, token, key or password. With
---implementation-out and an environment, the reader writes an
-implementation fragment holding that deployment's servers, one per
-row with an address, name, url and dependency (ADR-136); without an
-environment the addresses are not written and a line says so.
+- the gateway's name;
+- the claim that it reads;
+- the environment that the addresses were resolved in, or null;
+- one row per forward. A row has the claim's value, and the
+  project's name for the service or null. It has the setting that the
+  address is read from or null, and the address as resolved or null.
 
-merge leaves the Go reader's question at a fallback handler
-(ADR-143), which blocks gateways once the element exists, out when
-a table's gateway answers it, by the rule for a question whose
-every blocked key another tree gives, one gateway to one question
-over the whole merge, every tree's fallback handler's question
-before any tree's catch-all route's, each pass over the trees in
-the order given; a question no
-gateway is left for stays open. check compares
-a specification with its gateway table: forward_not_served at a
-forward the table does not hold, forward_not_specified at a table
-row the specification does not hold, forward_differs at a forward
-whose value the table sends to another dependency (a report when
-the row names none, since a name made from the value is a guess),
-claim_differs at the gateway,
-each an error the allowlist may name.
+Any other key, or one missing, is refused.
 
-Consequences: tools/gateways/dump-gateway.sh, the source gateway of specarch
-extract with --implementation-out, the reader's paragraph in
-spec/design/commands/extract.yaml, merge's answer of the fallback
-question, check's three differences, a dump for the library
-estate's gateway and a CI step that extracts it twice. Built after
-ADR-141, since the tree it writes needs the element.
+extract gateway reads it into a tree. The gateway is stated, and cites
+the dump and each row, with its claim and forwards. Its description
+and its token are must questions, and the token's question blocks it.
+Its refusals are a should question.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-142.yaml#/decisions/ADR-142/context]
+The reader names each row's dependency after the row's name, in
+camelCase. Without a name, a fixed rule names it from the value: the
+host's first label of a URI, and the value itself otherwise. A could
+question asks to rename it. The dependency has these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 84 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 70 words, more than 25 for a description; sentence 3 is in the passive voice ("is named by"); put who acts first; sentence 4 has 51 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 75 words, more than 25 for a description; sentence 7 has 67 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-142.yaml#/decisions/ADR-142/decision]
+- kind system;
+- protocol from the URL's scheme, or a should question when there is
+  no URL;
+- description and timeout as must questions.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 3 is in the passive voice ("is derived by"); put who acts first; sentence 4 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-142.yaml#/decisions/ADR-142/why]
+Two rows that name one dependency are a must question at the gateway.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-142.yaml#/decisions/ADR-142/consequences]
+A row's setting is a setting under configuration, named by extract
+go's camelCase rule for an environment variable. It is secret false, a
+string of format uri, described as the forwarded service's address. A
+should question asks to confirm that it is no secret. The question is
+must when its name holds secret, token, key or password.
 
-**Insight:** A reader of the project's own file would put the rules of extract in a second place and read one project's format, which the readers' test forbids and ADR-118 declined for the workflow table; a printer that writes what the gateway loads gives a table that is what runs, which is ADR-044's reason for the route table. The alternative of a second route table version with a catch-all row lost: a route table's row is one operation with one permission, every reader of it would need a second shape for one row, and a forward is not a route. The reader writes what the table says and asks the rest: the table shows a lookup, not a verifier, so the token is a must question (the rule of docs/caller-context.md, The readers); a timeout and a description are not in a table; a name is derived by a fixed rule with the could question the permission table's names carry. The address is a deployment's fact, so it is written only where a deployment can hold it, the fragment of ADR-121 for the environment the printer names, and never into the design. The setting is written because the table names it and the code reads it, as extract go writes an environment variable. The readers' test holds: nothing is written that the table does not say. The compiler test holds: a refused table says why, and a tree with its must questions validates. The acceptance test holds: the owner sees the gateway's forwards the day the dump exists, and check says the day a row drifts.
+With --implementation-out and an environment, the reader writes an
+implementation fragment that holds that deployment's servers. There is
+one per row with an address, with name, url and dependency (ADR-136).
+Without an environment, the addresses are not written, and a line says
+so.
+
+merge leaves out the Go reader's question at a fallback handler
+(ADR-143) when a table's gateway answers it. The question blocks
+gateways once the element exists. The rule is the rule for a question
+whose every blocked key another tree gives. The details are these:
+
+- one gateway answers one question over the whole merge;
+- every tree's fallback handler's question comes before any tree's
+  catch-all route's;
+- each pass goes over the trees in the order given.
+
+A question that no gateway is left for stays open.
+
+check compares a specification with its gateway table:
+
+- forward_not_served at a forward that the table does not hold;
+- forward_not_specified at a table row that the specification does
+  not hold;
+- forward_differs at a forward whose value the table sends to
+  another dependency. It is a report when the row names none, since a
+  name made from the value is a guess;
+- claim_differs at the gateway.
+
+Each is an error that the allowlist may name.
+
+Consequences: The item holds these:
+
+- tools/gateways/dump-gateway.sh;
+- the source gateway of specarch extract, with --implementation-out;
+- the reader's paragraph in spec/design/commands/extract.yaml;
+- merge's answer of the fallback question;
+- check's three differences;
+- a dump for the library estate's gateway, and a CI step that
+  extracts it twice.
+
+It is built after ADR-141, since the tree that it writes needs the
+element.
+
+**Insight:** A reader of the project's own file would put the rules of extract in a second place, and read one project's format. The readers' test forbids that, and ADR-118 declined it for the workflow table. A printer that writes what the gateway loads gives a table that is what runs. That is ADR-044's reason for the route table. The alternative of a second route table version with a catch-all row lost. A route table's row is one operation with one permission. Every reader of it would need a second shape for one row, and a forward is not a route. The reader writes what the table says, and asks the rest. The table shows a lookup, not a verifier. So the token is a must question (the rule of docs/caller-context.md, The readers). A timeout and a description are not in a table. A fixed rule derives a name, with the could question that the permission table's names carry. The address is a deployment's fact. So it is written only where a deployment can hold it, and never into the design. That place is the fragment of ADR-121, for the environment that the printer names. The setting is written, because the table names it and the code reads it, as extract go writes an environment variable. The readers' test holds. Nothing is written that the table does not say. The compiler test holds. A refused table says why, and a tree with its must questions validates. The acceptance test holds. The owner sees the gateway's forwards on the day when the dump exists. check says it on the day when a row drifts.
 
 ### ADR-143: extract go reads a package-level string constant as the literal it names and a package-level list assigned once as a literal list, and asks a must question at every fallback handler and catch-all route in place of silence or a line
 

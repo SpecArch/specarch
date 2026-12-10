@@ -4,116 +4,141 @@ decisions:
     title: A server says its zone and what it listens on, a deployment lists its allowed links as firewall rules, the validator checks every declared call has a link, and the documents draw the network diagram from them
     status: accepted
     date: "2026-10-19"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/context]
     context: |
-      docs/diagrams.md, gap F. A network diagram shows zones, the ports
-      each host listens on and which host may reach which, and a firewall
-      check needs the same three facts. The implementation file holds
-      them as sentences under infrastructure (network, ports, services,
-      ADR-129), which a reader can follow and nothing can check, and the
-      convention keeps the picture hand-drawn. The owner may decide it
-      stays so; this record is the form it takes if not.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 128 words, more than 25 for a description; sentence 7 has 62 words, more than 25 for a description; sentence 8 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/decision]
+      docs/diagrams.md, gap F. A network diagram shows three facts: the
+      zones, the ports that each host listens on, and which host may reach
+      which. A firewall check needs the same three facts.
+
+      The implementation file holds them as sentences under infrastructure
+      (network, ports, services, ADR-129). A reader can follow them, and
+      nothing can check them. The convention keeps the picture hand-drawn.
+      The owner may decide that it stays so. This record is the form that it
+      takes if not.
     decision: |
-      A server gains zone, IEC 62443-3-2's word, the kebab-case name of
-      the network zone it is in, and listens, a list of what it accepts,
-      each a port from 1 to 65535 and a protocol in the dependency's form
-      (ADR-134). A deployment gains links, each from, a named server of
-      the deployment, to, a named server of the deployment, a
-      dependency's host among them, port, one the target listens on, and
-      a description when the reason is not plain. The URL's port does not
-      count as a listen, and a link in the other direction is another
-      link.
+      A server gains two keys:
 
-      A package says it runs a job under implements, with the pointer
-      #/jobs/<name>, so the implementation schema's designRef admits
-      jobs beside the design objects it names today; the server that
-      runs the package runs the job.
+      - zone, IEC 62443-3-2's word: the kebab-case name of the network
+        zone that it is in;
+      - listens: a list of what it accepts, each a port from 1 to 65535
+        and a protocol in the dependency's form (ADR-134).
 
-      The validator, in both builds, reports as the rule link at the
-      entry a from or to that is no named server of the deployment, a
-      link from a server to itself, and a port the target does not listen
-      on; and as the warning link_missing at the server, a server that
-      runs a package implementing an operation or a job that calls a
-      dependency, or that emits on or consumes from a channel carried by
-      a dependency, with no link from it to a server that is that
-      dependency in this deployment, and one that runs a package
-      implementing an entity or a job that reads or writes one with no
-      link to the deployment's database server that runs the sql target,
-      when the deployment has one. A must question that blocks
-      the deployment or its links holds the warning.
+      A deployment gains links. Each link has these:
 
-      The deployment guide, the handover document and the technical
-      specification's chapter 7 draw, per deployment with a zone or a
-      link, the network diagram between the markers network
-      <deployment>: a subgraph per zone, a node per server, an edge per
-      link labelled with the port and the target's protocol, and the
-      deployment's dependencies without a server in it drawn apart as
-      unreached. The handover document derives its network and ports
-      paragraphs from the links and listens when a deployment has them
-      and prints the infrastructure sentences after them; a deployment
-      with links may leave network and ports out.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; sentence 6 has 70 words, more than 25 for a description; sentence 7 has 75 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; sentence 12 has 42 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/why]
+      - from: a named server of the deployment;
+      - to: a named server of the deployment, a dependency's host among
+        them;
+      - port: one that the target listens on;
+      - description: when the reason is not plain.
+
+      The URL's port does not count as a listen. A link in the other
+      direction is another link.
+
+      A package says that it runs a job under implements, with the pointer
+      #/jobs/<name>. So the implementation schema's designRef admits jobs,
+      beside the design objects that it names today. The server that runs
+      the package runs the job.
+
+      The validator, in both builds, reports these as the rule link at the
+      entry:
+
+      - a from or to that is no named server of the deployment;
+      - a link from a server to itself;
+      - a port that the target does not listen on.
+
+      It reports the warning link_missing at the server in two cases:
+
+      - A server runs a package that implements an operation or a job that
+        calls a dependency. Or the operation or job emits on or consumes
+        from a channel that a dependency carries. The server has no link to
+        a server that is that dependency in this deployment.
+      - A server runs a package that implements an entity, or a job that
+        reads or writes one. It has no link to the deployment's database
+        server that runs the sql target, when the deployment has one.
+
+      A must question that blocks the deployment or its links holds the
+      warning.
+
+      The deployment guide, the handover document and chapter 7 of the
+      technical specification draw the network diagram. They draw it per
+      deployment with a zone or a link, between the markers network
+      <deployment>. It has these:
+
+      - a subgraph per zone;
+      - a node per server;
+      - an edge per link, labelled with the port and the target's
+        protocol;
+      - the deployment's dependencies without a server in it, drawn apart
+        as unreached.
+
+      When a deployment has links and listens, the handover document derives
+      its network and ports paragraphs from them. It prints the
+      infrastructure sentences after them. A deployment with links may leave
+      network and ports out.
     why: |
-      zone is IEC 62443-3-2's word with its meaning, a grouping of assets
-      that share security requirements; its conduit lost because a
-      conduit joins zones and the check needs the host and the port. A
-      link takes the form of a firewall rule from NIST SP 800-41, source,
-      destination and service, because that is what the people who
-      configure a firewall read and what the check compares. listens is
-      SpecArch's own: Compose and Kubernetes each have a word for a
-      published port, neither the same. The URL's port does not count
-      because the check should compare what the file says and not what a
-      URL implies.
+      zone is IEC 62443-3-2's word with its meaning: a grouping of assets
+      that share security requirements. Its conduit lost, because a conduit
+      joins zones, and the check needs the host and the port.
 
-      The missing link is a warning, not an error, because a deployment
-      is written in order and the links are its to-do list, as the
-      handover's checks and monitors are (ADR-129); it is derived from
-      calls and channels because those are the connections the design
-      declares, and nothing else has to have a path. A job is placed
-      through implements, as an operation is, because a job is code that
-      calls, reads and writes like an operation, and a worker server that
-      runs only jobs is the host the check would otherwise not see; a
-      key of its own on the server (jobs beside packages) lost because
-      runs names what of the implementation is on the server, and the
-      job is in a package. The database link is
-      derived from the packages that implement an entity and the jobs
-      that read or write one, because those are the code that reaches the
-      store; a gateway package, one that only emits, or a worker that
-      reaches only a dependency needs no link to the database, and a
-      check that asked for one would make an operator open a path nothing
-      uses, the opposite of what a firewall check is for. The infrastructure sentences stay because the customer's
-      engineers read them and they say what the keys cannot (bandwidth,
-      DNS, the backup store); the documents print the keys first so that
-      the two are not read as rivals.
+      A link takes the form of a firewall rule from NIST SP 800-41: source,
+      destination and service. That is what the people who configure a
+      firewall read, and what the check compares. listens is SpecArch's own.
+      Compose and Kubernetes each have a word for a published port, and the
+      two words differ. The URL's port does not count, because the check
+      should compare what the file says, and not what a URL implies.
 
-      The smallest form was chosen, three keys and one list, over a
-      model of networks, subnets and addresses, because the picture and
-      the check need no more and a deployment that moves a host should
-      change one line. The recommendation to take it rests on the check:
-      it is the one check in this file a reviewer cannot do by reading,
-      and the hand-drawn network picture is the first to drift when a
-      host moves. Taking it later costs nothing, since the server keys of
-      ADR-136 do not change.
+      The missing link is a warning, not an error. A deployment is written
+      in order, and the links are its to-do list, as the handover's checks
+      and monitors are (ADR-129). It is derived from calls and channels,
+      because those are the connections that the design declares. Nothing
+      else has to have a path.
 
-      The compiler test holds: a deployment with no zone, listen or link
-      reads and renders as before; a wrong link is an error at the entry,
-      a missing one a warning at the server, and the diagram still draws
-      every other link. The acceptance test holds: an operator sees the
-      zones and ports the day the deployment is written, and a link the
-      firewall team refuses is one line to remove.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 94 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-137.yaml#/decisions/ADR-137/consequences]
+      A job is placed through implements, as an operation is. A job is code
+      that calls, reads and writes like an operation. A worker server that
+      runs only jobs is the host that the check would otherwise not see. A
+      key of its own on the server (jobs beside packages) lost. runs names
+      what of the implementation is on the server, and the job is in a
+      package.
+
+      The database link is derived from the packages that implement an
+      entity, and the jobs that read or write one. Those are the code that
+      reaches the store. A gateway package, one that only emits, or a worker
+      that reaches only a dependency needs no link to the database. A check
+      that asked for one would make an operator open a path that nothing
+      uses. That is the opposite of what a firewall check is for.
+
+      The infrastructure sentences stay. The customer's engineers read them,
+      and they say what the keys cannot (bandwidth, DNS, the backup store).
+      The documents print the keys first, so that the two are not read as
+      rivals.
+
+      The smallest form was chosen: three keys and one list. A model of
+      networks, subnets and addresses lost. The picture and the check need
+      no more. A deployment that moves a host should change one line.
+
+      The recommendation to take it rests on the check. It is the one check
+      in this file that a reviewer cannot do by reading. The hand-drawn
+      network picture is the first to drift when a host moves. A later
+      decision to take it costs nothing, since the server keys of ADR-136 do
+      not change.
+
+      The compiler test holds. A deployment with no zone, listen or link
+      reads and renders as before. A wrong link is an error at the entry,
+      and a missing one is a warning at the server. The diagram still draws
+      every other link. The acceptance test holds. An operator sees the
+      zones and ports on the day when the deployment is written. A link that
+      the firewall team refuses is one line to remove.
     consequences: |
-      The implementation schema's server object gains zone and listens,
-      the deployment object gains links, and designRef admits jobs, so
-      that implements can name a job and the resolver of implements in
-      both builds reads it; the rules link and
-      link_missing are new in both builds, with cases; document
-      deployment, handover and techspec gain the network marker; the
-      library-lending example's production gets zones and links; the
-      convention's table of diagrams gains the network row, a new one
-      beside the deployment row ADR-136 moves, and the origin table gains
-      the rows, when the item is built. If the
-      owner keeps the picture hand-drawn, this record is marked
-      deprecated and nothing of it is built.
+      The implementation schema's server object gains zone and listens. The
+      deployment object gains links. designRef admits jobs, so that
+      implements can name a job, and the resolver of implements in both
+      builds reads it. The rules link and link_missing are new in both
+      builds, with cases. document deployment, handover and techspec gain
+      the network marker. The library-lending example's production gets
+      zones and links.
+
+      When the item is built, the convention's table of diagrams gains the
+      network row. It is a new row, beside the deployment row that ADR-136
+      moves. The origin table gains the rows then too. If the owner keeps
+      the picture hand-drawn, this record is marked deprecated, and nothing
+      of it is built.
     satisfies: [SA-73, SA-16]

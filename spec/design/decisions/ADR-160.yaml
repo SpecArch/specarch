@@ -4,93 +4,117 @@ decisions:
     title: The user manual is written from the flows, menus, pages, roles and errors, and the operations guide from the endpoints, jobs, channels, dependencies, monitors, procedures and deployments; a problem type gains remedy and a monitor gains response
     status: accepted
     date: "2026-10-20"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 36 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/context]
     context: |
       ADR-016 left the manual and the operations guide unbuilt until the
       specification could say what they need. It can now say most of it.
-      A flow is a task: who does it and each page on the way with what
-      the person does there. A menu says how a page is reached, a page
-      what it shows, which fields a person fills in, the actions offered
-      and the message shown for each problem, and the roles who may open
-      it. The operations side has the endpoints with their permissions,
-      the jobs with their schedules and retries, the channels with what
-      carries them, the dependencies with their protocol and time limit,
-      the monitors with their objectives, the backup, restore, release
-      and rollback procedures, the settings, and in the implementation
-      files the hosts of each environment. Two sentences have no home:
-      what a person does after the system refuses them, and what the
-      operator does when a monitor's objective is missed.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 3 has 104 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 94 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/decision]
+
+      A flow is a task: who does it, and each page on the way, with what the
+      person does there. A menu says how a page is reached. A page says what
+      it shows, which fields a person fills in, and the actions offered. It
+      says the message shown for each problem, and the roles who may open
+      it.
+
+      The operations side has these:
+
+      - the endpoints, with their permissions;
+      - the jobs, with their schedules and retries;
+      - the channels, with what carries them;
+      - the dependencies, with their protocol and time limit;
+      - the monitors, with their objectives;
+      - the backup, restore, release and rollback procedures;
+      - the settings;
+      - in the implementation files, the hosts of each environment.
+
+      Two sentences have no home. One is what a person does after the system
+      refuses them. The other is what the operator does when a monitor's
+      objective is missed.
     decision: |
-      A problem type gains remedy, what the person who meets the problem
-      does next, in their words; a monitor gains response, the steps the
-      operator takes when the objective is missed, in the shape of a
-      procedure's steps. Both are optional plain text with no reference
-      in them.
-      specarch document manual writes manual.md: who uses the system,
-      the roles holding a permission some page needs, each with the pages
-      it opens; the menus as the way to every page; a section per flow
-      with its steps as numbered instructions written from the page, the
-      event and the action; and a section per page with what it is for,
-      who opens it, the fields to fill in or the columns shown, the
-      actions with their confirmation, and for each problem the page
-      names its message, the problem's condition and its remedy, with a
-      default message given as the answer to any other problem. A role a
-      job acts as or a client holds is a program, not a person, and is
-      left out of who uses the system, unless a flow names it as its
-      actor.
-      specarch document operations writes operations.md: the
-      environments and the hosts each implementation file deploys there;
-      a checklist of what to look at on the live system, one row per
-      monitor, job and dependency; the monitors with their responses;
-      the jobs with their triggers, roles, retries and what becomes of
-      an item after the last try; the channels with what carries them,
-      which operations, jobs and workflows publish each message and which
-      jobs consume it; the dependencies with
-      what calls them; the endpoints with their permissions; the
-      settings; and the backup, restore and rollback steps.
+      A problem type gains remedy: what the person who meets the problem
+      does next, in their words. A monitor gains response: the steps that
+      the operator takes when the objective is missed, in the shape of a
+      procedure's steps. Both are optional plain text, with no reference in
+      them.
+
+      specarch document manual writes manual.md. It holds these:
+
+      - who uses the system: the roles that hold a permission that some
+        page needs, each with the pages that it opens;
+      - the menus, as the way to every page;
+      - a section per flow, with its steps as numbered instructions
+        written from the page, the event and the action;
+      - a section per page, with what it is for and who opens it. It has
+        the fields to fill in or the columns shown, and the actions with
+        their confirmation.
+
+      For each problem that the page names, the page's section gives its
+      message, the problem's condition and its remedy. A default message is
+      given as the answer to any other problem. A role that a job acts as or
+      that a client holds is a program, not a person. It is left out of who
+      uses the system, unless a flow names it as its actor.
+
+      specarch document operations writes operations.md. It holds these:
+
+      - the environments, and the hosts that each implementation file
+        deploys there;
+      - a checklist of what to look at on the live system, one row per
+        monitor, job and dependency;
+      - the monitors, with their responses;
+      - the jobs, with their triggers, roles, retries, and what becomes of
+        an item after the last try;
+      - the channels, with what carries them, which operations, jobs and
+        workflows publish each message, and which jobs consume it;
+      - the dependencies, with what calls them;
+      - the endpoints, with their permissions;
+      - the settings;
+      - the backup, restore and rollback steps.
+
       Both are written for every specification whose implementation file
-      names an output folder for them, and a section the specification
-      has nothing for is one sentence saying so, naming the key that
-      fills it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 5 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/consequences]
+      names an output folder for them. A section that the specification has
+      nothing for is one sentence that says so, and names the key that fills
+      it.
     consequences: |
-      An existing specification reads as before: the new keys are
-      optional and no rule refuses their absence. Every document target
-      of the design is built, the manual and the operations guide among
-      them. What a person does with an item a job keeps apart is in the
-      operations guide through ADR-166. A command-line tool's commands are
-      in the manual through ADR-165. The
-      sections that make the manual or the guide a draft, and whose
-      problems they carry, are the ones each shows: the manual reads jobs
-      and clients only to tell a program's role from a person's, and the
-      guide reads workflows only to name a message's publisher, so a
-      question or a problem on a job, a client or a workflow neither
-      makes them a draft nor is marked in them; it is marked in the
-      technical specification. The library
-      lending example gains remedies, a monitor's response and both
-      documents, kept current by CI.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/why]
+      An existing specification reads as before. The new keys are optional,
+      and no rule refuses their absence. Every document target of the design
+      is built, the manual and the operations guide among them. What a
+      person does with an item that a job keeps apart is in the operations
+      guide through ADR-166. A command-line tool's commands are in the
+      manual through ADR-165.
+
+      The sections that make the manual or the guide a draft, and whose
+      problems they carry, are the ones that each shows. The manual reads
+      jobs and clients only to tell a program's role from a person's. The
+      guide reads workflows only to name a message's publisher. So a
+      question or a problem on a job, a client or a workflow neither makes
+      them a draft nor is marked in them. It is marked in the technical
+      specification.
+
+      The library lending example gains remedies, a monitor's response, and
+      both documents, kept current by CI.
     why: |
-      remedy and response as plain text rather than a structure, because
-      both are advice to a person and nothing checks or generates from
-      them; a key with references would need a rule in both validators
-      for no gain in either document. Optional rather than required with
-      a warning, because a condition often already says what to do, and a
-      warning on every problem type and monitor of every specification
-      would bury the problems that matter. Written always rather than
-      passed over with a warning as the handover is, because the target
-      is asked for by name under targets, a missing section said in a
-      sentence is the early result an owner looks at and asks to change,
-      and a handover is passed over only because a vendor-run system has
-      no customer to receive one. Programs left out of who uses the
-      system, because a manual addresses people, and jobs and clients
-      are in the operations guide and the technical specification.
-      Compiler test: an incomplete specification gets both documents,
-      with each gap named at its section, and the errors marked as in
-      every document. Acceptance test: a page reviewer reads the manual
-      before any screen is built, and a remark on a step or a message
-      names the page and the key to change.
+      remedy and response are plain text, and not a structure. Both are
+      advice to a person, and nothing checks or generates from them. A key
+      with references would need a rule in both validators, for no gain in
+      either document.
+
+      They are optional, and not required with a warning. A condition often
+      already says what to do. A warning on every problem type and monitor
+      of every specification would bury the problems that matter.
+
+      Both documents are written always. They are not passed over with a
+      warning, as the handover is. The target is asked for by name under
+      targets. A missing section said in a sentence is the early result that
+      an owner looks at and asks to change. A handover is passed over only
+      because a vendor-run system has no customer to receive one.
+
+      Programs are left out of who uses the system, because a manual
+      addresses people. Jobs and clients are in the operations guide and the
+      technical specification.
+
+      Compiler test: an incomplete specification gets both documents, with
+      each gap named at its section, and the errors marked as in every
+      document. Acceptance test: a page reviewer reads the manual before any
+      screen is built. A remark on a step or a message names the page and
+      the key to change.
     satisfies: [SA-90]
     cites:
       - source: iso-12207

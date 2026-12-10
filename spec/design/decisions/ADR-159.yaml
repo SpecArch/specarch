@@ -4,92 +4,117 @@ decisions:
     title: extract go reads the checks of the clients, the application, the immediate caller and the audience, and the event writers, each named under the implementation file's http binding with the argument that carries the names; literal clients and services are written as callers and via, and everything else is asked; extract permissions reads a grant's client and through
     status: accepted
     date: "2026-10-20"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/context]
     context: |
       Item 5 of docs/caller-context.md, the readers. A service written the
-      estate's way checks the application the person signed in through,
-      the immediate caller's workload identity and a token's aud in
-      middleware of its own, writes a security event when it refuses, and
-      a policy library's rows name a client as a grant's subject or as
-      the one client a grant holds through. ADR-154 named clientChecks a
-      check that admits only a client, asked as callers. The design named
-      the application check clientChecks too, which a literal "admin-web"
-      in the code cannot tell apart: whether that name is an application
-      or a service is the client's kind, which the identity module holds
-      and the code does not.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 5 has 58 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; sentence 7 has 33 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 11 has 125 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/decision]
+      estate's way checks three things in middleware of its own:
+
+      - the application that the person signed in through;
+      - the immediate caller's workload identity;
+      - a token's aud.
+
+      It writes a security event when it refuses. A policy library's rows
+      name a client as a grant's subject, or as the one client that a grant
+      holds through.
+
+      ADR-154 named clientChecks a check that admits only a client, asked as
+      callers. The design named the application check clientChecks too. A
+      literal "admin-web" in the code cannot tell the two apart. Whether
+      that name is an application or a service is the client's kind. The
+      identity module holds that, and the code does not.
     decision: |
-      The http binding names applicationChecks, callerChecks and
-      audienceChecks, each item a package, a function and the argument
-      that carries the names (applicationArgument, callerArgument,
-      audienceArgument), eventWriters, and an optional clientArgument on
-      clientChecks. An argument gives the names as a string or a list of
-      strings; anything else is read as where the code reads them, such
-      as a setting, and named. String literals the call passes after that
-      argument are one must question at the blocks of the operations it
-      guards, asking whether they are names too or something else, such
-      as a reason; they are written nowhere. extract go
-      finds each where it finds a permission check. A client check whose
-      argument gives literals writes them as the callers of each
-      operation it guards, a caller check as its via, each with one must
-      question per check asking for the clients' declarations, which
-      holds the errors of the names not yet declared; given otherwise,
-      each is one must question naming where the code reads them. Two or
-      more literal checks of one kind on a route run in turn, so the
-      operation's callers or via are the names every one lists; where
-      their lists differ, that set is written, or none when it is empty,
-      with a must question at callers or via naming each check's list. An
-      application check is one must question for the through of every
-      role granting the operations' permission, naming any operation that
-      checks the same permission without it, since the reader writes no
-      role. An audience check is one must question at the tokens, with
-      the literal as the const to write or the setting whose value per
-      environment the deployments give, since the reader writes no
-      token. An event writer is named and nothing is written. A handler
-      reading the Txn-Token header is a must question for the
-      operation's transaction token and its via. extract permissions
-      reads a grant's client as a role named after the client, held by
-      the client declared as a service, with a must question for its
-      proof and a could question to rename the role; where a role of the
-      table has the client's name, the client's role takes the name with
-      -client added, so neither holds the other's grants, with a must
-      question at that role and the client's roles asking whether the
-      client was meant to hold the table's role; and a grant's
-      through as the role's through, the client declared as an
-      application; two rows that disagree on the narrowing, a name used
-      as subject and as through, what each client is and which token
-      carries the application are must questions.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/consequences]
+      The http binding names these:
+
+      - applicationChecks, callerChecks and audienceChecks. Each item is a
+        package, a function, and the argument that carries the names
+        (applicationArgument, callerArgument, audienceArgument);
+      - eventWriters;
+      - an optional clientArgument on clientChecks.
+
+      An argument gives the names as a string or a list of strings. Anything
+      else is read as where the code reads them, such as a setting, and
+      named. String literals that the call passes after that argument are
+      one must question at the blocks of the operations that it guards. The
+      question asks whether they are names too, or something else, such as a
+      reason. They are written nowhere. extract go finds each where it finds
+      a permission check.
+
+      A client check whose argument gives literals writes them as the
+      callers of each operation that it guards. A caller check writes them
+      as its via. Each has one must question per check that asks for the
+      clients' declarations. That question holds the errors of the names not
+      yet declared. When the names are given otherwise, each check is one
+      must question that names where the code reads them.
+
+      Two or more literal checks of one kind on a route run in turn. So the
+      operation's callers or via are the names that every one lists. Where
+      their lists differ, that set is written, or none when it is empty. A
+      must question at callers or via names each check's list.
+
+      An application check is one must question for the through of every
+      role that grants the operations' permission. It names any operation
+      that checks the same permission without it, since the reader writes no
+      role.
+
+      An audience check is one must question at the tokens. It gives the
+      literal as the const to write, or the setting whose value per
+      environment the deployments give. The reader writes no token.
+
+      An event writer is named, and nothing is written. A handler that reads
+      the Txn-Token header is a must question for the operation's
+      transaction token and its via.
+
+      extract permissions reads a grant's client as a role named after the
+      client. The client, declared as a service, holds it. A must question
+      asks for its proof, and a could question asks to rename the role.
+
+      A role of the table may have the client's name. Then the client's role
+      takes the name with -client added, so that neither holds the other's
+      grants. A must question at that role and the client's roles asks
+      whether the client was meant to hold the table's role.
+
+      It reads a grant's through as the role's through, with the client
+      declared as an application. These are must questions:
+
+      - two rows that disagree on the narrowing;
+      - a name used as subject and as through;
+      - what each client is;
+      - which token carries the application.
     consequences: |
-      An implementation file without the new keys reads as before, and
-      so does a client check without clientArgument. The swift,
-      javascript and dart readers read permissionChecks only, as they do
-      for ADR-154's gates; the new checks join that gap and are left to
-      build. A pattern row of the rules with through is left to build:
-      the rows that carry it are named grants. The lending desk's sources
-      are unchanged; the cases extract-go-caller-checks and
+      An implementation file without the new keys reads as before. So does a
+      client check without clientArgument. The swift, javascript and dart
+      readers read permissionChecks only, as they do for ADR-154's gates.
+      The new checks join that gap, and are left to build.
+
+      A pattern row of the rules with through is left to build. The rows
+      that carry it are named grants. The lending desk's sources are
+      unchanged. The cases extract-go-caller-checks and
       extract-permissions-client-through hold the new readings.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/why]
     why: |
-      applicationChecks beside clientChecks rather than one key, because
-      one word must mean one thing and the two checks write different
-      keys, through on a role and callers on an operation; ADR-154's
-      meaning of clientChecks is kept, and the argument is added to it,
-      as its consequences said. Literals written where the reader writes
-      the element they belong to, callers and via on the operation, and
-      asked where it writes none, roles and tokens, because a reader
-      writes nothing the code does not say and never invents an element
-      to hang a literal on. The questions hold the errors of the names
-      written before they are declared, because the compiler principle
-      keeps the tree readable with every gap marked once at its entry.
-      Two gates in sequence written as their common names, and strings
-      after the names asked rather than read, because a list silently
-      replaced by another drops a definition and a reason read as a name
-      admits a caller nobody wrote. A client kept apart from a role of
-      its name, because read as one the client would hold every grant of
-      the role, a grant the table never gives it.
-      Compiler test: a check named in part or twice is a must question
-      at the paths, and every name read is written or asked at its entry.
-      Acceptance test: the first techspec shows who may call each route
-      and which question names the clients still to declare.
+      applicationChecks beside clientChecks, and not one key. One word must
+      mean one thing, and the two checks write different keys: through on a
+      role, and callers on an operation. ADR-154's meaning of clientChecks
+      is kept, and the argument is added to it, as its consequences said.
+
+      Literals are written where the reader writes the element that they
+      belong to: callers and via on the operation. They are asked where it
+      writes none: roles and tokens. A reader writes nothing that the code
+      does not say. It never invents an element to hang a literal on.
+
+      The questions hold the errors of the names written before they are
+      declared. The compiler principle keeps the tree readable, with every
+      gap marked once at its entry.
+
+      Two gates in sequence are written as their common names. Strings after
+      the names are asked, and not read. A list replaced in silence by
+      another drops a definition. A reason read as a name admits a caller
+      that nobody wrote.
+
+      A client is kept apart from a role of its name. Read as one, the
+      client would hold every grant of the role, and the table never gives
+      it that grant.
+
+      Compiler test: a check named in part or twice is a must question at
+      the paths. Every name read is written or asked at its entry.
+      Acceptance test: the first techspec shows who may call each route, and
+      which question names the clients still to declare.
     satisfies: [SA-89]

@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 409 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 385 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -16356,70 +16356,75 @@ clientChecks that names the clients.
 
 Status: accepted, 2026-10-20.
 
-Context: Answering an open question was two edits by hand: a decision record
-under the next free number, with the question's ID under answers,
-and the question taken out of whichever file holds it, since the
-validator refuses an accepted decision that answers a question still
-present. The design of refinement planned a command for it that
-prints the elements the question blocked so the agent edits them.
-Four things had to be settled: where the record goes, how the
-question leaves its file, what the command writes into the blocked
-entries, and what origin the record carries in a specification that
-tracks origin.
+Context: The answer to an open question was two edits by hand. One was a
+decision record under the next free number, with the question's ID
+under answers. The other took the question out of whichever file holds
+it. The validator refuses an accepted decision that answers a question
+that is still present.
 
-Decision: The record is always a file of its own, design/decisions/<ID>.yaml,
-which the loader reads as any fragment of the design stage; the
-command refuses a specification whose stages do not list design,
-saying to list it, rather than editing the root file's stages. The
-ID is ADR- and the largest number any decision carries plus one, at
-least three digits. The title is the question's text, the context
-the question with its options, what it blocked and its Insight, the
-decision the answer, the consequences the entries that are to be
-written from it, so that a reader of the decisions sees what was
-asked and what was settled without the question, which is gone.
+The design of refinement planned a command for it. The command prints
+the elements that the question blocked, so that the agent edits them.
+Four things had to be settled:
+
+- where the record goes;
+- how the question leaves its file;
+- what the command writes into the blocked entries;
+- what origin the record carries in a specification that tracks
+  origin.
+
+Decision: The record is always a file of its own, design/decisions/<ID>.yaml.
+The loader reads it as any fragment of the design stage. The command
+refuses a specification whose stages do not list design, and says to
+list it. It does not edit the root file's stages.
+
+The ID is ADR- and the largest number that any decision carries, plus
+one, with at least three digits. The record holds these:
+
+- the title: the question's text;
+- the context: the question with its options, what it blocked, and
+  its Insight;
+- the decision: the answer;
+- the consequences: the entries that are to be written from it.
+
+So a reader of the decisions sees what was asked and what was settled
+without the question, which is gone.
 
 The question's entry leaves its file by an edit of the text, as the
-marks are written: from the problem marks above its key to the last
-line of its value, found by indentation, and the questions key with
-it when the entry was the only one; a file left with only blank and
-comment lines is removed. An entry whose key does not start its line
-is refused with the line. The edited text is parsed again and the
-file is written only when it holds every other entry it held.
+marks are written. The edit takes the lines from the problem marks
+above its key to the last line of its value, found by indentation. It
+takes the questions key with it when the entry was the only one. A
+file left with only blank and comment lines is removed. An entry whose
+key does not start its line is refused, with the line. The edited text
+is parsed again. The file is written only when it holds every other
+entry that it held.
 
-The command writes nothing into the entries the question blocked.
+The command writes nothing into the entries that the question blocked.
 It prints each with the file and line of the deepest entry that
-exists, the pointer and the keys missing there, and what the entry
-is to carry: origin decided and decidedIn the new ID. From that run
-on, the keys a must question covered are errors at their entries
-until they are written.
+exists. It prints the pointer and the keys missing there. It prints
+what the entry is to carry: origin decided, and decidedIn the new ID.
+From that run on, the keys that a must question covered are errors at
+their entries until they are written.
 
-With --source the record is stated and cites that source with the
-answer as what it says; the source must be declared in the root
-file. When the specification tracks origin, --source is required,
-since every element of such a specification says where it came
-from and the record would otherwise be the one without.
+With --source, the record is stated, and cites that source with the
+answer as what it says. The source must be declared in the root file.
+When the specification tracks origin, --source is required. Every
+element of such a specification says where it came from, and the
+record would otherwise be the one without.
 
-Consequences: An agent or a dispatcher answers a question with one command and
-gets back the list of what to write; the record and the question
-never disagree, and the number is never taken. A specification's
-hand-written questions files keep their formatting and comments. A
-decision written by the command reads as any other decision and is
+Consequences: An agent or a dispatcher answers a question with one command, and gets
+back the list of what to write. The record and the question never
+disagree, and the number is never taken. A specification's
+hand-written questions files keep their formatting and comments.
+
+A decision written by the command reads as any other decision, and is
 edited like one: a better title, a fuller context. A specification
 that keeps its decisions in one file gets its first command-written
-decision in a file beside it, which the loader merges as it merges
-any fragment.
+decision in a file beside it. The loader merges it as it merges any
+fragment.
 
 Shipped in 0.7.2.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-155.yaml#/decisions/ADR-155/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 58 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; sentence 10 has 26 words, more than 25 for a description; sentence 11 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-155.yaml#/decisions/ADR-155/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-155.yaml#/decisions/ADR-155/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-155.yaml#/decisions/ADR-155/why]
-
-**Insight:** A file of its own is the one layout that needs no knowledge of how the specification keeps its decisions: appending to the file that holds the last one would have to find the end of its decisions mapping in text, which a mapping that is not last in its file, or one written in flow style, defeats. Text editing is chosen over re-encoding the questions file for the reason the marks are: a file written out again by a YAML encoder loses the author's comments, quoting and line breaks, and the refinement is done on files people edit. The command does not write the blocked entries because the answer is prose and the entry is data: what a loan period of 21 days becomes in the entity is the agent's reading of the answer, which the validator then checks; the command would have to guess, and a guess in the specification is a placeholder. The origin rule follows the design: an answer given in words is a source of kind interview with its date, and a decision in a specification that tracks origin without one would be a warning the command itself caused.
+**Insight:** A file of its own is the one layout that needs no knowledge of how the specification keeps its decisions. An append to the file that holds the last one would have to find the end of its decisions mapping in text. A mapping that is not last in its file, or one written in flow style, defeats that. Text edits are chosen over a re-encode of the questions file, for the same reason as the marks. A YAML encoder that writes a file out again loses the author's comments, quoting and line breaks. The refinement is done on files that people edit. The command does not write the blocked entries, because the answer is prose and the entry is data. What a loan period of 21 days becomes in the entity is the agent's reading of the answer, which the validator then checks. The command would have to guess, and a guess in the specification is a placeholder. The origin rule follows the design. An answer given in words is a source of kind interview, with its date. A decision without one, in a specification that tracks origin, would be a warning that the command itself caused.
 
 **Note:** From Documenting architecture decisions, 2011: A decision record states the context, the decision and the consequences. <https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions>
 
@@ -16427,48 +16432,49 @@ Shipped in 0.7.2.
 
 Status: accepted, 2026-10-20.
 
-Context: The design of refinement has a dispatcher read the open questions of
-a specification, put each to the person who decides it, with the
-options, and feed the answer back. The machine form it reads is
-problems.sarif (ADR-065), which carried a question's priority, kind,
-certainty, decider, options and blocked entries as properties of
-its result, but the question's own text only inside the message,
-with the priority, the decider and the way to answer around it, and
-nothing named the folder the specification is in, which specarch
-decide needs. A dispatcher that parses a message, or opens the
-specification to find its folder, is one that reads the text, and
-one that reads a key a later release renames breaks without a word.
+Context: In the design of refinement, a dispatcher reads the open questions of
+a specification. It puts each to the person who decides it, with the
+options, and feeds the answer back. The machine form that it reads is
+problems.sarif (ADR-065).
 
-Decision: A question's result carries, under properties, the question as one
-paragraph (question), its priority, kind (questionKind), certainty,
-decider (decidedBy), options, blocked entries (blocks) and its
-Insight (why); the run carries, under properties, the
-specification's folder relative to the log (specification), its
-title and its version. The result's message, locations, related
-locations and the partial fingerprint specarchId/v1 stay as they
-were. These keys are the interface: a later release adds a key and
-never renames or takes one away, and the fingerprint is how a
-question is known again between runs. docs/refinement.md writes
-the interface down, with what the agent queue's side reads and
-runs.
+That form carried a question's priority, kind, certainty, decider,
+options and blocked entries as properties of its result. But it
+carried the question's own text only inside the message, with the
+priority, the decider and the way to answer around it. Nothing named
+the folder that the specification is in, which specarch decide needs.
 
-Consequences: A dispatcher reads the log, takes every result of kind open, puts
-question and options to decidedBy, and runs specarch decide with
-the fingerprint as the question's ID, decidedBy, the answer and
-the folder from the run's properties, all from the log alone. Every
-committed problems.sarif gains the new keys.
+A dispatcher that parses a message, or opens the specification to find
+its folder, reads the text. One that reads a key that a later release
+renames breaks without a word.
+
+Decision: A question's result carries these under properties:
+
+- the question as one paragraph (question);
+- its priority, kind (questionKind) and certainty;
+- the decider (decidedBy);
+- options;
+- the blocked entries (blocks);
+- its Insight (why).
+
+The run carries these under properties: the specification's folder
+relative to the log (specification), its title, and its version. The
+result's message, locations, related locations and the partial
+fingerprint specarchId/v1 stay as they were.
+
+These keys are the interface. A later release adds a key, and never
+renames or takes one away. The fingerprint is how a question is known
+again between runs. docs/refinement.md writes the interface down, with
+what the agent queue's side reads and runs.
+
+Consequences: A dispatcher reads the log, and takes every result of kind open. It
+puts question and options to decidedBy. It runs specarch decide with
+the fingerprint as the question's ID, decidedBy, the answer, and the
+folder from the run's properties. It gets all of these from the log
+alone. Every committed problems.sarif gains the new keys.
 
 Shipped in 0.7.2.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-156.yaml#/decisions/ADR-156/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-156.yaml#/decisions/ADR-156/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-156.yaml#/decisions/ADR-156/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 70 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-156.yaml#/decisions/ADR-156/why]
-
-**Insight:** SARIF's property bag is the standard's own place for what a tool knows beyond the result, so the fields go there rather than into a second file of SpecArch's own, which ADR-065 refused; the folder goes on the run, since it is one fact about every result, and is relative to the log for the reason the locations are, that an absolute path differs between machines and breaks byte-identical runs. The keys are promised stable because the dispatcher is another program, released on its own, and a key it reads is a contract.
+**Insight:** SARIF's property bag is the standard's own place for what a tool knows beyond the result. So the fields go there, and not into a second file of SpecArch's own, which ADR-065 refused. The folder goes on the run, since it is one fact about every result. It is relative to the log for the same reason as the locations. An absolute path differs between machines, and breaks byte-identical runs. The keys are promised stable, because the dispatcher is another program, released on its own. A key that it reads is a contract.
 
 **Note:** From Static Analysis Results Interchange Format (SARIF) Version 2.1.0, 2020: A property bag holds properties a tool wants to convey beyond those the standard defines, and a run may carry one as a result may. <https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html>
 
@@ -16476,64 +16482,66 @@ Shipped in 0.7.2.
 
 Status: accepted, 2026-10-20.
 
-Context: Before approving, a reviewer wants to see what the refinement
-changed against the old documents: what was kept, clarified, added
-or corrected, and what of the old documents was dropped. The design
-of refinement planned a document target for it with four groups
-and no format of its own, since origin, the citations and the
-decisions already hold the facts, and the outline a source lists as
+Context: Before an approval, a reviewer wants to see what the refinement
+changed against the old documents. That is what was kept, clarified,
+added or corrected, and what of the old documents was dropped.
+
+The design of refinement planned a document target for it, with four
+groups and no format of its own. Origin, the citations and the
+decisions already hold the facts. The outline that a source lists as
 its clauses already lets gaps show which clauses produced nothing.
-Three things had to be settled: how an added element is told from a
-corrected one, which elements the document compares, and whether
-it is a draft while questions are open.
 
-Decision: The document target comparison writes comparison.md with four
-numbered groups. Kept: every element with origin stated, under each
-source it cites, with the clause and what the source says. Clarified:
-every element with origin inferred, with its why. Added or
-corrected: every element with origin decided, with its decision and
-the decision's why; it is corrected when it cites a source other
-than an interview, since that source said something at that place,
-and added otherwise. Dropped: for every source that lists its
-clauses, the clauses that no element cites; a clause only a
-question cites is named as asked about, not dropped, and a
-decision's citation makes no clause produced, since the decisions
-are not compared. A stated element whose citation names no source
-is listed under Kept under a heading of its own, with the
-validator's error at it. Elements without an origin are listed
-after the four groups. The elements
-compared are the named elements of every section but decisions and
-questions, which are the refinement's own record. Problems are
-marked at the element's row, as in every document; an element
-that is in two tables of Kept, citing two sources or a named and
-a nameless one, is marked once, under the first.
+Three things had to be settled:
 
-The comparison is a refinement document, like the questions
-document and the problems files: it is read while questions are
-open, so it is never a draft, it is not a row of the outputs table,
-and it is not among the documents an approval is of.
+- how an added element is told from a corrected one;
+- which elements the document compares;
+- whether it is a draft while questions are open.
 
-Consequences: A reviewer reads one document to see what changed and what was left
-behind, and a clause of the manual nobody read shows up before
-approval rather than after. A decided element that cites the old
-document shows as a correction of it; one that cites only the
-interview, or nothing, as an addition. A specification that lists
-no outline gets a Dropped section that says to list one. The
-coverage section of the questions document keeps showing which
-elements each clause produced; the comparison shows the clauses
-that produced nothing, which is what a reviewer looks for.
+Decision: The document target comparison writes comparison.md with four numbered
+groups:
+
+1. Kept: every element with origin stated, under each source that it
+cites, with the clause and what the source says.
+2. Clarified: every element with origin inferred, with its why.
+3. Added or corrected: every element with origin decided, with its
+decision and the decision's why. It is corrected when it cites a
+source other than an interview, since that source said something at
+that place. It is added otherwise.
+4. Dropped: for every source that lists its clauses, the clauses that
+no element cites.
+
+A clause that only a question cites is named as asked about, not
+dropped. A decision's citation makes no clause produced, since the
+decisions are not compared. A stated element whose citation names no
+source is listed under Kept, under a heading of its own, with the
+validator's error at it. Elements without an origin are listed after
+the four groups.
+
+The elements compared are the named elements of every section but
+decisions and questions, which are the refinement's own record.
+Problems are marked at the element's row, as in every document. An
+element can be in two tables of Kept, when it cites two sources, or a
+named source and a nameless one. It is marked once, under the first.
+
+The comparison is a refinement document, like the questions document
+and the problems files. It is read while questions are open. So it is
+never a draft, and it is not a row of the outputs table. It is not
+among the documents that an approval is of.
+
+Consequences: A reviewer reads one document to see what changed, and what was left
+behind. A clause of the manual that nobody read shows up before
+approval, and not after. A decided element that cites the old document
+shows as a correction of it. One that cites only the interview, or
+nothing, shows as an addition. A specification that lists no outline
+gets a Dropped section that says to list one.
+
+The coverage section of the questions document keeps showing which
+elements each clause produced. The comparison shows the clauses that
+produced nothing, which is what a reviewer looks for.
 
 Shipped in 0.7.2.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 38 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 9 has 36 words, more than 25 for a description; sentence 10 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/why]
-
-**Insight:** Whether a decided element corrects the old document or adds to it cannot be read from the decision's prose without reading it, so the rule rests on a fact the specification holds: a citation of the old document at that element means the document said something there. The interview is set apart because an answer given in words is the decision's own ground, not an old document. The decisions and the questions are left out because the document compares the system's elements with the sources, and a decision stated by an interview would otherwise read as kept from the interview. The comparison is never a draft because a draft notice says the document is not what will be approved, and this document is never approved: it is the account of the refinement, read while it is going on, and listing it among the outputs would put it beside the documents that are.
+**Insight:** Whether a decided element corrects the old document or adds to it cannot be read from the decision's prose without a full read of it. So the rule rests on a fact that the specification holds. A citation of the old document at that element means that the document said something there. The interview is set apart, because an answer given in words is the decision's own ground, not an old document. The decisions and the questions are left out, because the document compares the system's elements with the sources. Otherwise, a decision stated by an interview would read as kept from the interview. The comparison is never a draft. A draft notice says that the document is not what will be approved, and this document is never approved. It is the account of the refinement, read while it goes on. A place among the outputs would put it beside the documents that are approved.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
 
@@ -16541,175 +16549,200 @@ Shipped in 0.7.2.
 
 Status: accepted, 2026-10-20.
 
-Context: Target 8 of the roadmap. A data change run by hand against a live
-system (a correction, a backfill, a record moved on by an operator)
-is safer emitted than typed: the emitted script refuses when the
-system is not in the state it expects, shows what it would do before
-it does it, checks that it changed exactly as many records as it
-should, and changes nothing when it is run a second time. The guard
-on an operation or a command says the entity, the precondition that
-must hold on each record at the moment of the change, and the exact
-number of records changed. It does not say what the change writes:
-that is said elsewhere in the design, or nowhere.
+Context: Target 8 of the roadmap. Some data changes run by hand against a live
+system. Examples are a correction, a backfill, and a record moved on
+by an operator. Such a change is safer emitted than typed. The emitted
+script does these:
 
-Decision: The target is scripts, the plug-in specarch-gen-scripts. It writes
-one script per operation or command that has a guard, named after
-the operationId or the command's words in kebab case, as a psql
-script for PostgreSQL, or for MariaDB as ADR-167 says; another
+- it refuses when the system is not in the state that it expects;
+- it shows what it would do before it does it;
+- it checks that it changed exactly as many records as it should;
+- it changes nothing when it is run a second time.
+
+The guard on an operation or a command says three things. They are the
+entity, the precondition that must hold on each record at the moment
+of the change, and the exact number of records changed. It does not
+say what the change writes. That is said elsewhere in the design, or
+nowhere.
+
+Decision: The target is scripts, the plug-in specarch-gen-scripts. It writes one
+script per operation or command that has a guard. The script is named
+after the operationId, or the command's words, in kebab case. It is a
+psql script for PostgreSQL, or for MariaDB as ADR-167 says. Another
 dialect is an error at the target.
-It reads the tables and columns through specarch-gen-sql's model
-(gensql.Schema) and writes the precondition as specarch-gen-sql
-writes a check constraint, so the script names only columns the
-migrations create. The change is derived by keyword, or said by the
-guard's writes (ADR-168) when no keyword says it:
-- the guard's entity has transitions whose trigger is the entry: the
-  change sets the stateField to their to, on the records in one of
-  their from states; every transition with that trigger must have
-  one to, and it must not be one of the from states, since a record
-  moved to the state it was in cannot be told from one not yet
-  moved and a second run would move it again;
-- a PUT whose request body is the guard's entity, on a path with one
-  parameter: the change sets every column a caller may set, by the
-  key;
-- a DELETE on a path with one parameter: the change deletes the
-  record by the key, or sets its soft-delete flag when the entity
-  is deleted softly.
-A path with one parameter means the record is the one with the key
-the operator gives; the entity's key must be one field, and
-recordsChanged must be 1. A transition triggered by a command, or
-by an operation on a path with no parameter, changes every record
-in a from state for which the precondition holds, and their number
-must be recordsChanged. Every other guarded entry (a POST, a PATCH
-or a command no transition names whose guard has no writes, a
-transition back to the state it leaves, a PUT that sets a field stored encrypted or sets no column
-a caller may set) is a warning at its guard, and its
-script is left to be written by hand. An entity another stakeholder
-owns gets no script.
 
-Each value the script needs is a psql variable named after its
-column (-v id=...), passed into the change with set_config and read
-back with current_setting, since psql does not substitute a
-variable inside the dollar-quoted body of a DO block; a variable
-that is not set is refused by name before anything is read, except
-the variable of a column that may be null, which left out sets the
-column to NULL and is shown in brackets in the script's usage
-line. A
-change's audit columns are set too: a timestamp to now(), any other
-from its variable. The script runs in one transaction:
-1. already applied: when the record by the key already holds what
-   the change writes (the to state, the values put, the soft-delete
-   flag), it says so and changes nothing;
-2. precondition: it counts, locking them, the records the change
-   would write (the key, the from states, the precondition, and not
-   softly deleted) and refuses unless their number is
-   recordsChanged;
-3. the change, with the same conditions in its WHERE, so a record
-   another writer moved between the count and the change is not
-   written;
-4. postcondition: the number of records the change wrote is
-   recordsChanged exactly, and a record changed by the key holds
-   what was written, or it refuses;
-5. it commits only when the variable apply is true; otherwise it
-   says how many records would change and rolls back.
+It reads the tables and columns through specarch-gen-sql's model
+(gensql.Schema). It writes the precondition as specarch-gen-sql writes
+a check constraint. So the script names only columns that the
+migrations create. The generator derives the change by keyword. When
+no keyword says it, the guard's writes says it (ADR-168). The keywords
+are these:
+
+- The guard's entity has transitions whose trigger is the entry. The
+  change sets the stateField to their to, on the records in one of
+  their from states. Every transition with that trigger must have one
+  to, and it must not be one of the from states. A record moved to the
+  state that it was in cannot be told from one not yet moved. A second
+  run would move it again.
+- A PUT whose request body is the guard's entity, on a path with one
+  parameter. The change sets every column that a caller may set, by
+  the key.
+- A DELETE on a path with one parameter. The change deletes the
+  record by the key, or sets its soft-delete flag when the entity is
+  deleted softly.
+
+A path with one parameter means that the record is the one with the
+key that the operator gives. The entity's key must be one field, and
+recordsChanged must be 1.
+
+Take a transition triggered by a command, or by an operation on a path
+with no parameter. It changes every record in a from state for which
+the precondition holds. Their number must be recordsChanged.
+
+Every other guarded entry is a warning at its guard, and its script is
+left to the project to write. These are such entries:
+
+- a POST, a PATCH or a command that no transition names, whose guard
+  has no writes;
+- a transition back to the state that it leaves;
+- a PUT that sets a field stored encrypted, or that sets no column
+  that a caller may set.
+
+An entity that another stakeholder owns gets no script.
+
+Each value that the script needs is a psql variable named after its
+column (-v id=...). It is passed into the change with set_config, and
+read back with current_setting. psql does not substitute a variable
+inside the dollar-quoted body of a DO block. The script refuses a
+variable that is not set, by name, before it reads anything. The
+exception is the variable of a column that may be null. When it is
+left out, it sets the column to NULL, and it is shown in brackets in
+the script's usage line.
+
+A change's audit columns are set too: a timestamp to now(), and any
+other from its variable. The script runs in one transaction:
+
+1. Already applied: when the record by the key already holds what the
+change writes, it says so and changes nothing. That is the to state,
+the values put, or the soft-delete flag.
+2. Precondition: it counts the records that the change would write,
+and locks them. Those are the records by the key, in the from states,
+for which the precondition holds, and that are not softly deleted. It
+refuses unless their number is recordsChanged.
+3. The change, with the same conditions in its WHERE. So a record that
+another writer moved between the count and the change is not written.
+4. Postcondition: the number of records that the change wrote is
+recordsChanged exactly, and a record changed by the key holds what was
+written. Otherwise it refuses.
+5. It commits only when the variable apply is true. Otherwise it says
+how many records would change, and rolls back.
+
 A refusal raises an exception that names the entry, the entity, the
-condition and both counts; psql stops on it and the transaction
-is rolled back.
+condition and both counts. psql stops on it, and the transaction is
+rolled back.
 
 Consequences: The scripts target in an implementation file takes the dialect
-setting as the sql target does. No example carries a guard yet, so
-the conformance cases are the scripts' only fixtures, and the
-scripts are run against a real PostgreSQL only by hand; a project
-with guards on its live data changes decides whether CI runs them in
-a disposable database. A change the design does not say stays a
-warning at its guard; the guard's writes says one (ADR-168).
+setting, as the sql target does. No example carries a guard yet. So
+the conformance cases are the scripts' only fixtures. The scripts are
+run against a real PostgreSQL only by hand. A project with guards on
+its live data changes decides whether CI runs them in a disposable
+database. A change that the design does not say stays a warning at its
+guard. The guard's writes says one (ADR-168).
 
 Shipped in 0.7.2.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 70 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 is in the passive voice ("is derived by"); put who acts first; sentence 5 has 72 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; sentence 9 has 34 words, more than 25 for a description; sentence 10 has 59 words, more than 25 for a description; sentence 10 is in the passive voice ("be written by"); put who acts first; sentence 12 has 83 words, more than 25 for a description; sentence 12 is in the passive voice ("is refused by"); put who acts first; sentence 15 has 29 words, more than 25 for a description; sentence 16 has 29 words, more than 25 for a description; sentence 20 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 is in the passive voice ("be edited by"); put who acts first; sentence 4 has 65 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 8 has 61 words, more than 25 for a description; sentence 8 is in the passive voice ("is refused by"); put who acts first; sentence 9 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/consequences]
-
-**Insight:** Keywords only, as for the sqlc queries (ADR-123): a transition says which state a trigger moves a record to, a PUT with an entity body and a key says the record is replaced, and a DELETE with a key says it goes. A POST or a PATCH says no more than that a record is made or partly changed with values the caller sends, and a command no transition names says nothing of what it writes, so guessing would put a meaning in the specification nobody wrote; the warning at the guard keeps that visible and the script the project's. A placeholder in a generated file would be edited by hand and break generate --check, so there is none. The precondition and the count are checked inside the change, not only before it, because the guard's promise is that the checks run with the change: under PostgreSQL's read committed isolation an UPDATE or DELETE re-evaluates its WHERE on a row another writer changed, so a record that no longer holds the precondition is skipped and the count comes out short, which the postcondition refuses. The count before the change locks the records (FOR UPDATE) so the refusal names the state found rather than a short count. Dry run by default because the safe mistake is forgetting to apply: the dry run runs every check against the live data and rolls back, so it shows exactly what an applied run would do. A second run finds the record by the key already changed and says so. A hard delete leaves no record to find, and a key whose record was deleted cannot be told from a key that never named one, so its second run is refused by the count (none found, one expected) and exits non-zero, as a change of many records is when it finds none left in a from state; either way nothing changes. psql rather than a program because a database administrator can read every statement the script runs before running it, and psql is what is at hand on a host that runs PostgreSQL. The variables are named after columns because the script is about the table, which the operator reads.
+**Insight:** Keywords only, as for the sqlc queries (ADR-123). A transition says which state a trigger moves a record to. A PUT with an entity body and a key says that the record is replaced. A DELETE with a key says that it goes. A POST or a PATCH says only that a record is made or partly changed with values that the caller sends. A command that no transition names says nothing of what it writes. A guess would put a meaning in the specification that nobody wrote. The warning at the guard keeps that visible, and the script the project's. A person would edit a placeholder in a generated file by hand, and that would break generate --check. So there is none. The precondition and the count are checked inside the change, not only before it. The guard's promise is that the checks run with the change. Under PostgreSQL's read committed isolation, an UPDATE or DELETE evaluates its WHERE again on a row that another writer changed. So a record that no longer holds the precondition is skipped, and the count comes out short. The postcondition refuses that. The count before the change locks the records (FOR UPDATE). So the refusal names the state found, and not a short count. A dry run is the default, because the safe mistake is to forget to apply. The dry run runs every check against the live data, and rolls back. So it shows exactly what an applied run would do. A second run finds the record by the key already changed, and says so. A hard delete leaves no record to find. A key whose record was deleted cannot be told from a key that never named one. So the count refuses its second run (none found, one expected), and it exits non-zero. A change of many records does the same when it finds none left in a from state. Either way, nothing changes. psql, and not a program, because a database administrator can read every statement that the script runs before a run. psql is what is at hand on a host that runs PostgreSQL. The variables are named after columns, because the script is about the table, which the operator reads.
 
 ### ADR-159: extract go reads the checks of the clients, the application, the immediate caller and the audience, and the event writers, each named under the implementation file's http binding with the argument that carries the names; literal clients and services are written as callers and via, and everything else is asked; extract permissions reads a grant's client and through
 
 Status: accepted, 2026-10-20.
 
 Context: Item 5 of docs/caller-context.md, the readers. A service written the
-estate's way checks the application the person signed in through,
-the immediate caller's workload identity and a token's aud in
-middleware of its own, writes a security event when it refuses, and
-a policy library's rows name a client as a grant's subject or as
-the one client a grant holds through. ADR-154 named clientChecks a
-check that admits only a client, asked as callers. The design named
-the application check clientChecks too, which a literal "admin-web"
-in the code cannot tell apart: whether that name is an application
-or a service is the client's kind, which the identity module holds
-and the code does not.
+estate's way checks three things in middleware of its own:
 
-Decision: The http binding names applicationChecks, callerChecks and
-audienceChecks, each item a package, a function and the argument
-that carries the names (applicationArgument, callerArgument,
-audienceArgument), eventWriters, and an optional clientArgument on
-clientChecks. An argument gives the names as a string or a list of
-strings; anything else is read as where the code reads them, such
-as a setting, and named. String literals the call passes after that
-argument are one must question at the blocks of the operations it
-guards, asking whether they are names too or something else, such
-as a reason; they are written nowhere. extract go
-finds each where it finds a permission check. A client check whose
-argument gives literals writes them as the callers of each
-operation it guards, a caller check as its via, each with one must
-question per check asking for the clients' declarations, which
-holds the errors of the names not yet declared; given otherwise,
-each is one must question naming where the code reads them. Two or
-more literal checks of one kind on a route run in turn, so the
-operation's callers or via are the names every one lists; where
-their lists differ, that set is written, or none when it is empty,
-with a must question at callers or via naming each check's list. An
-application check is one must question for the through of every
-role granting the operations' permission, naming any operation that
-checks the same permission without it, since the reader writes no
-role. An audience check is one must question at the tokens, with
-the literal as the const to write or the setting whose value per
-environment the deployments give, since the reader writes no
-token. An event writer is named and nothing is written. A handler
-reading the Txn-Token header is a must question for the
-operation's transaction token and its via. extract permissions
-reads a grant's client as a role named after the client, held by
-the client declared as a service, with a must question for its
-proof and a could question to rename the role; where a role of the
-table has the client's name, the client's role takes the name with
--client added, so neither holds the other's grants, with a must
-question at that role and the client's roles asking whether the
-client was meant to hold the table's role; and a grant's
-through as the role's through, the client declared as an
-application; two rows that disagree on the narrowing, a name used
-as subject and as through, what each client is and which token
-carries the application are must questions.
+- the application that the person signed in through;
+- the immediate caller's workload identity;
+- a token's aud.
 
-Consequences: An implementation file without the new keys reads as before, and
-so does a client check without clientArgument. The swift,
-javascript and dart readers read permissionChecks only, as they do
-for ADR-154's gates; the new checks join that gap and are left to
-build. A pattern row of the rules with through is left to build:
-the rows that carry it are named grants. The lending desk's sources
-are unchanged; the cases extract-go-caller-checks and
+It writes a security event when it refuses. A policy library's rows
+name a client as a grant's subject, or as the one client that a grant
+holds through.
+
+ADR-154 named clientChecks a check that admits only a client, asked as
+callers. The design named the application check clientChecks too. A
+literal "admin-web" in the code cannot tell the two apart. Whether
+that name is an application or a service is the client's kind. The
+identity module holds that, and the code does not.
+
+Decision: The http binding names these:
+
+- applicationChecks, callerChecks and audienceChecks. Each item is a
+  package, a function, and the argument that carries the names
+  (applicationArgument, callerArgument, audienceArgument);
+- eventWriters;
+- an optional clientArgument on clientChecks.
+
+An argument gives the names as a string or a list of strings. Anything
+else is read as where the code reads them, such as a setting, and
+named. String literals that the call passes after that argument are
+one must question at the blocks of the operations that it guards. The
+question asks whether they are names too, or something else, such as a
+reason. They are written nowhere. extract go finds each where it finds
+a permission check.
+
+A client check whose argument gives literals writes them as the
+callers of each operation that it guards. A caller check writes them
+as its via. Each has one must question per check that asks for the
+clients' declarations. That question holds the errors of the names not
+yet declared. When the names are given otherwise, each check is one
+must question that names where the code reads them.
+
+Two or more literal checks of one kind on a route run in turn. So the
+operation's callers or via are the names that every one lists. Where
+their lists differ, that set is written, or none when it is empty. A
+must question at callers or via names each check's list.
+
+An application check is one must question for the through of every
+role that grants the operations' permission. It names any operation
+that checks the same permission without it, since the reader writes no
+role.
+
+An audience check is one must question at the tokens. It gives the
+literal as the const to write, or the setting whose value per
+environment the deployments give. The reader writes no token.
+
+An event writer is named, and nothing is written. A handler that reads
+the Txn-Token header is a must question for the operation's
+transaction token and its via.
+
+extract permissions reads a grant's client as a role named after the
+client. The client, declared as a service, holds it. A must question
+asks for its proof, and a could question asks to rename the role.
+
+A role of the table may have the client's name. Then the client's role
+takes the name with -client added, so that neither holds the other's
+grants. A must question at that role and the client's roles asks
+whether the client was meant to hold the table's role.
+
+It reads a grant's through as the role's through, with the client
+declared as an application. These are must questions:
+
+- two rows that disagree on the narrowing;
+- a name used as subject and as through;
+- what each client is;
+- which token carries the application.
+
+Consequences: An implementation file without the new keys reads as before. So does a
+client check without clientArgument. The swift, javascript and dart
+readers read permissionChecks only, as they do for ADR-154's gates.
+The new checks join that gap, and are left to build.
+
+A pattern row of the rules with through is left to build. The rows
+that carry it are named grants. The lending desk's sources are
+unchanged. The cases extract-go-caller-checks and
 extract-permissions-client-through hold the new readings.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 5 has 58 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; sentence 7 has 33 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 11 has 125 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-159.yaml#/decisions/ADR-159/why]
-
-**Insight:** applicationChecks beside clientChecks rather than one key, because one word must mean one thing and the two checks write different keys, through on a role and callers on an operation; ADR-154's meaning of clientChecks is kept, and the argument is added to it, as its consequences said. Literals written where the reader writes the element they belong to, callers and via on the operation, and asked where it writes none, roles and tokens, because a reader writes nothing the code does not say and never invents an element to hang a literal on. The questions hold the errors of the names written before they are declared, because the compiler principle keeps the tree readable with every gap marked once at its entry. Two gates in sequence written as their common names, and strings after the names asked rather than read, because a list silently replaced by another drops a definition and a reason read as a name admits a caller nobody wrote. A client kept apart from a role of its name, because read as one the client would hold every grant of the role, a grant the table never gives it. Compiler test: a check named in part or twice is a must question at the paths, and every name read is written or asked at its entry. Acceptance test: the first techspec shows who may call each route and which question names the clients still to declare.
+**Insight:** applicationChecks beside clientChecks, and not one key. One word must mean one thing, and the two checks write different keys: through on a role, and callers on an operation. ADR-154's meaning of clientChecks is kept, and the argument is added to it, as its consequences said. Literals are written where the reader writes the element that they belong to: callers and via on the operation. They are asked where it writes none: roles and tokens. A reader writes nothing that the code does not say. It never invents an element to hang a literal on. The questions hold the errors of the names written before they are declared. The compiler principle keeps the tree readable, with every gap marked once at its entry. Two gates in sequence are written as their common names. Strings after the names are asked, and not read. A list replaced in silence by another drops a definition. A reason read as a name admits a caller that nobody wrote. A client is kept apart from a role of its name. Read as one, the client would hold every grant of the role, and the table never gives it that grant. Compiler test: a check named in part or twice is a must question at the paths. Every name read is written or asked at its entry. Acceptance test: the first techspec shows who may call each route, and which question names the clients still to declare.
 
 ### ADR-160: The user manual is written from the flows, menus, pages, roles and errors, and the operations guide from the endpoints, jobs, channels, dependencies, monitors, procedures and deployments; a problem type gains remedy and a monitor gains response
 
@@ -16717,76 +16750,91 @@ Status: accepted, 2026-10-20.
 
 Context: ADR-016 left the manual and the operations guide unbuilt until the
 specification could say what they need. It can now say most of it.
-A flow is a task: who does it and each page on the way with what
-the person does there. A menu says how a page is reached, a page
-what it shows, which fields a person fills in, the actions offered
-and the message shown for each problem, and the roles who may open
-it. The operations side has the endpoints with their permissions,
-the jobs with their schedules and retries, the channels with what
-carries them, the dependencies with their protocol and time limit,
-the monitors with their objectives, the backup, restore, release
-and rollback procedures, the settings, and in the implementation
-files the hosts of each environment. Two sentences have no home:
-what a person does after the system refuses them, and what the
-operator does when a monitor's objective is missed.
 
-Decision: A problem type gains remedy, what the person who meets the problem
-does next, in their words; a monitor gains response, the steps the
-operator takes when the objective is missed, in the shape of a
-procedure's steps. Both are optional plain text with no reference
-in them.
-specarch document manual writes manual.md: who uses the system,
-the roles holding a permission some page needs, each with the pages
-it opens; the menus as the way to every page; a section per flow
-with its steps as numbered instructions written from the page, the
-event and the action; and a section per page with what it is for,
-who opens it, the fields to fill in or the columns shown, the
-actions with their confirmation, and for each problem the page
-names its message, the problem's condition and its remedy, with a
-default message given as the answer to any other problem. A role a
-job acts as or a client holds is a program, not a person, and is
-left out of who uses the system, unless a flow names it as its
-actor.
-specarch document operations writes operations.md: the
-environments and the hosts each implementation file deploys there;
-a checklist of what to look at on the live system, one row per
-monitor, job and dependency; the monitors with their responses;
-the jobs with their triggers, roles, retries and what becomes of
-an item after the last try; the channels with what carries them,
-which operations, jobs and workflows publish each message and which
-jobs consume it; the dependencies with
-what calls them; the endpoints with their permissions; the
-settings; and the backup, restore and rollback steps.
+A flow is a task: who does it, and each page on the way, with what the
+person does there. A menu says how a page is reached. A page says what
+it shows, which fields a person fills in, and the actions offered. It
+says the message shown for each problem, and the roles who may open
+it.
+
+The operations side has these:
+
+- the endpoints, with their permissions;
+- the jobs, with their schedules and retries;
+- the channels, with what carries them;
+- the dependencies, with their protocol and time limit;
+- the monitors, with their objectives;
+- the backup, restore, release and rollback procedures;
+- the settings;
+- in the implementation files, the hosts of each environment.
+
+Two sentences have no home. One is what a person does after the system
+refuses them. The other is what the operator does when a monitor's
+objective is missed.
+
+Decision: A problem type gains remedy: what the person who meets the problem
+does next, in their words. A monitor gains response: the steps that
+the operator takes when the objective is missed, in the shape of a
+procedure's steps. Both are optional plain text, with no reference in
+them.
+
+specarch document manual writes manual.md. It holds these:
+
+- who uses the system: the roles that hold a permission that some
+  page needs, each with the pages that it opens;
+- the menus, as the way to every page;
+- a section per flow, with its steps as numbered instructions
+  written from the page, the event and the action;
+- a section per page, with what it is for and who opens it. It has
+  the fields to fill in or the columns shown, and the actions with
+  their confirmation.
+
+For each problem that the page names, the page's section gives its
+message, the problem's condition and its remedy. A default message is
+given as the answer to any other problem. A role that a job acts as or
+that a client holds is a program, not a person. It is left out of who
+uses the system, unless a flow names it as its actor.
+
+specarch document operations writes operations.md. It holds these:
+
+- the environments, and the hosts that each implementation file
+  deploys there;
+- a checklist of what to look at on the live system, one row per
+  monitor, job and dependency;
+- the monitors, with their responses;
+- the jobs, with their triggers, roles, retries, and what becomes of
+  an item after the last try;
+- the channels, with what carries them, which operations, jobs and
+  workflows publish each message, and which jobs consume it;
+- the dependencies, with what calls them;
+- the endpoints, with their permissions;
+- the settings;
+- the backup, restore and rollback steps.
+
 Both are written for every specification whose implementation file
-names an output folder for them, and a section the specification
-has nothing for is one sentence saying so, naming the key that
-fills it.
+names an output folder for them. A section that the specification has
+nothing for is one sentence that says so, and names the key that fills
+it.
 
-Consequences: An existing specification reads as before: the new keys are
-optional and no rule refuses their absence. Every document target
-of the design is built, the manual and the operations guide among
-them. What a person does with an item a job keeps apart is in the
-operations guide through ADR-166. A command-line tool's commands are
-in the manual through ADR-165. The
-sections that make the manual or the guide a draft, and whose
-problems they carry, are the ones each shows: the manual reads jobs
-and clients only to tell a program's role from a person's, and the
-guide reads workflows only to name a message's publisher, so a
-question or a problem on a job, a client or a workflow neither
-makes them a draft nor is marked in them; it is marked in the
-technical specification. The library
-lending example gains remedies, a monitor's response and both
-documents, kept current by CI.
+Consequences: An existing specification reads as before. The new keys are optional,
+and no rule refuses their absence. Every document target of the design
+is built, the manual and the operations guide among them. What a
+person does with an item that a job keeps apart is in the operations
+guide through ADR-166. A command-line tool's commands are in the
+manual through ADR-165.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 36 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/context]
+The sections that make the manual or the guide a draft, and whose
+problems they carry, are the ones that each shows. The manual reads
+jobs and clients only to tell a program's role from a person's. The
+guide reads workflows only to name a message's publisher. So a
+question or a problem on a job, a client or a workflow neither makes
+them a draft nor is marked in them. It is marked in the technical
+specification.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 3 has 104 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 94 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/decision]
+The library lending example gains remedies, a monitor's response, and
+both documents, kept current by CI.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 5 has 78 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-160.yaml#/decisions/ADR-160/why]
-
-**Insight:** remedy and response as plain text rather than a structure, because both are advice to a person and nothing checks or generates from them; a key with references would need a rule in both validators for no gain in either document. Optional rather than required with a warning, because a condition often already says what to do, and a warning on every problem type and monitor of every specification would bury the problems that matter. Written always rather than passed over with a warning as the handover is, because the target is asked for by name under targets, a missing section said in a sentence is the early result an owner looks at and asks to change, and a handover is passed over only because a vendor-run system has no customer to receive one. Programs left out of who uses the system, because a manual addresses people, and jobs and clients are in the operations guide and the technical specification. Compiler test: an incomplete specification gets both documents, with each gap named at its section, and the errors marked as in every document. Acceptance test: a page reviewer reads the manual before any screen is built, and a remark on a step or a message names the page and the key to change.
+**Insight:** remedy and response are plain text, and not a structure. Both are advice to a person, and nothing checks or generates from them. A key with references would need a rule in both validators, for no gain in either document. They are optional, and not required with a warning. A condition often already says what to do. A warning on every problem type and monitor of every specification would bury the problems that matter. Both documents are written always. They are not passed over with a warning, as the handover is. The target is asked for by name under targets. A missing section said in a sentence is the early result that an owner looks at and asks to change. A handover is passed over only because a vendor-run system has no customer to receive one. Programs are left out of who uses the system, because a manual addresses people. Jobs and clients are in the operations guide and the technical specification. Compiler test: an incomplete specification gets both documents, with each gap named at its section, and the errors marked as in every document. Acceptance test: a page reviewer reads the manual before any screen is built. A remark on a step or a message names the page and the key to change.
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4.12: The operation process uses the system in its intended environment and supports its users. <https://www.iso.org/standard/63712.html>
 

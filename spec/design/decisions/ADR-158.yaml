@@ -4,124 +4,145 @@ decisions:
     title: specarch-gen-scripts writes one guarded psql script per guarded entry whose change the design says, checks the precondition and the exact count inside the change, rolls back unless told to apply, and leaves every other change to be written by hand
     status: accepted
     date: "2026-10-20"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 70 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/context]
     context: |
-      Target 8 of the roadmap. A data change run by hand against a live
-      system (a correction, a backfill, a record moved on by an operator)
-      is safer emitted than typed: the emitted script refuses when the
-      system is not in the state it expects, shows what it would do before
-      it does it, checks that it changed exactly as many records as it
-      should, and changes nothing when it is run a second time. The guard
-      on an operation or a command says the entity, the precondition that
-      must hold on each record at the moment of the change, and the exact
-      number of records changed. It does not say what the change writes:
-      that is said elsewhere in the design, or nowhere.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 4 is in the passive voice ("is derived by"); put who acts first; sentence 5 has 72 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; sentence 9 has 34 words, more than 25 for a description; sentence 10 has 59 words, more than 25 for a description; sentence 10 is in the passive voice ("be written by"); put who acts first; sentence 12 has 83 words, more than 25 for a description; sentence 12 is in the passive voice ("is refused by"); put who acts first; sentence 15 has 29 words, more than 25 for a description; sentence 16 has 29 words, more than 25 for a description; sentence 20 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/decision]
-    decision: |
-      The target is scripts, the plug-in specarch-gen-scripts. It writes
-      one script per operation or command that has a guard, named after
-      the operationId or the command's words in kebab case, as a psql
-      script for PostgreSQL, or for MariaDB as ADR-167 says; another
-      dialect is an error at the target.
-      It reads the tables and columns through specarch-gen-sql's model
-      (gensql.Schema) and writes the precondition as specarch-gen-sql
-      writes a check constraint, so the script names only columns the
-      migrations create. The change is derived by keyword, or said by the
-      guard's writes (ADR-168) when no keyword says it:
-      - the guard's entity has transitions whose trigger is the entry: the
-        change sets the stateField to their to, on the records in one of
-        their from states; every transition with that trigger must have
-        one to, and it must not be one of the from states, since a record
-        moved to the state it was in cannot be told from one not yet
-        moved and a second run would move it again;
-      - a PUT whose request body is the guard's entity, on a path with one
-        parameter: the change sets every column a caller may set, by the
-        key;
-      - a DELETE on a path with one parameter: the change deletes the
-        record by the key, or sets its soft-delete flag when the entity
-        is deleted softly.
-      A path with one parameter means the record is the one with the key
-      the operator gives; the entity's key must be one field, and
-      recordsChanged must be 1. A transition triggered by a command, or
-      by an operation on a path with no parameter, changes every record
-      in a from state for which the precondition holds, and their number
-      must be recordsChanged. Every other guarded entry (a POST, a PATCH
-      or a command no transition names whose guard has no writes, a
-      transition back to the state it leaves, a PUT that sets a field stored encrypted or sets no column
-      a caller may set) is a warning at its guard, and its
-      script is left to be written by hand. An entity another stakeholder
-      owns gets no script.
+      Target 8 of the roadmap. Some data changes run by hand against a live
+      system. Examples are a correction, a backfill, and a record moved on
+      by an operator. Such a change is safer emitted than typed. The emitted
+      script does these:
 
-      Each value the script needs is a psql variable named after its
-      column (-v id=...), passed into the change with set_config and read
-      back with current_setting, since psql does not substitute a
-      variable inside the dollar-quoted body of a DO block; a variable
-      that is not set is refused by name before anything is read, except
-      the variable of a column that may be null, which left out sets the
-      column to NULL and is shown in brackets in the script's usage
-      line. A
-      change's audit columns are set too: a timestamp to now(), any other
-      from its variable. The script runs in one transaction:
-      1. already applied: when the record by the key already holds what
-         the change writes (the to state, the values put, the soft-delete
-         flag), it says so and changes nothing;
-      2. precondition: it counts, locking them, the records the change
-         would write (the key, the from states, the precondition, and not
-         softly deleted) and refuses unless their number is
-         recordsChanged;
-      3. the change, with the same conditions in its WHERE, so a record
-         another writer moved between the count and the change is not
-         written;
-      4. postcondition: the number of records the change wrote is
-         recordsChanged exactly, and a record changed by the key holds
-         what was written, or it refuses;
-      5. it commits only when the variable apply is true; otherwise it
-         says how many records would change and rolls back.
+      - it refuses when the system is not in the state that it expects;
+      - it shows what it would do before it does it;
+      - it checks that it changed exactly as many records as it should;
+      - it changes nothing when it is run a second time.
+
+      The guard on an operation or a command says three things. They are the
+      entity, the precondition that must hold on each record at the moment
+      of the change, and the exact number of records changed. It does not
+      say what the change writes. That is said elsewhere in the design, or
+      nowhere.
+    decision: |
+      The target is scripts, the plug-in specarch-gen-scripts. It writes one
+      script per operation or command that has a guard. The script is named
+      after the operationId, or the command's words, in kebab case. It is a
+      psql script for PostgreSQL, or for MariaDB as ADR-167 says. Another
+      dialect is an error at the target.
+
+      It reads the tables and columns through specarch-gen-sql's model
+      (gensql.Schema). It writes the precondition as specarch-gen-sql writes
+      a check constraint. So the script names only columns that the
+      migrations create. The generator derives the change by keyword. When
+      no keyword says it, the guard's writes says it (ADR-168). The keywords
+      are these:
+
+      - The guard's entity has transitions whose trigger is the entry. The
+        change sets the stateField to their to, on the records in one of
+        their from states. Every transition with that trigger must have one
+        to, and it must not be one of the from states. A record moved to the
+        state that it was in cannot be told from one not yet moved. A second
+        run would move it again.
+      - A PUT whose request body is the guard's entity, on a path with one
+        parameter. The change sets every column that a caller may set, by
+        the key.
+      - A DELETE on a path with one parameter. The change deletes the
+        record by the key, or sets its soft-delete flag when the entity is
+        deleted softly.
+
+      A path with one parameter means that the record is the one with the
+      key that the operator gives. The entity's key must be one field, and
+      recordsChanged must be 1.
+
+      Take a transition triggered by a command, or by an operation on a path
+      with no parameter. It changes every record in a from state for which
+      the precondition holds. Their number must be recordsChanged.
+
+      Every other guarded entry is a warning at its guard, and its script is
+      left to the project to write. These are such entries:
+
+      - a POST, a PATCH or a command that no transition names, whose guard
+        has no writes;
+      - a transition back to the state that it leaves;
+      - a PUT that sets a field stored encrypted, or that sets no column
+        that a caller may set.
+
+      An entity that another stakeholder owns gets no script.
+
+      Each value that the script needs is a psql variable named after its
+      column (-v id=...). It is passed into the change with set_config, and
+      read back with current_setting. psql does not substitute a variable
+      inside the dollar-quoted body of a DO block. The script refuses a
+      variable that is not set, by name, before it reads anything. The
+      exception is the variable of a column that may be null. When it is
+      left out, it sets the column to NULL, and it is shown in brackets in
+      the script's usage line.
+
+      A change's audit columns are set too: a timestamp to now(), and any
+      other from its variable. The script runs in one transaction:
+
+      1. Already applied: when the record by the key already holds what the
+      change writes, it says so and changes nothing. That is the to state,
+      the values put, or the soft-delete flag.
+      2. Precondition: it counts the records that the change would write,
+      and locks them. Those are the records by the key, in the from states,
+      for which the precondition holds, and that are not softly deleted. It
+      refuses unless their number is recordsChanged.
+      3. The change, with the same conditions in its WHERE. So a record that
+      another writer moved between the count and the change is not written.
+      4. Postcondition: the number of records that the change wrote is
+      recordsChanged exactly, and a record changed by the key holds what was
+      written. Otherwise it refuses.
+      5. It commits only when the variable apply is true. Otherwise it says
+      how many records would change, and rolls back.
+
       A refusal raises an exception that names the entry, the entity, the
-      condition and both counts; psql stops on it and the transaction
-      is rolled back.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 is in the passive voice ("be edited by"); put who acts first; sentence 4 has 65 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 8 has 61 words, more than 25 for a description; sentence 8 is in the passive voice ("is refused by"); put who acts first; sentence 9 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/why]
+      condition and both counts. psql stops on it, and the transaction is
+      rolled back.
     why: |
-      Keywords only, as for the sqlc queries (ADR-123): a transition says
-      which state a trigger moves a record to, a PUT with an entity body
-      and a key says the record is replaced, and a DELETE with a key says
-      it goes. A POST or a PATCH says no more than that a record is made
-      or partly changed with values the caller sends, and a command no
-      transition names says nothing of what it writes, so guessing would
-      put a meaning in the specification nobody wrote; the warning at the
-      guard keeps that visible and the script the project's. A placeholder
-      in a generated file would be edited by hand and break generate
-      --check, so there is none.
-      The precondition and the count are checked inside the change, not
-      only before it, because the guard's promise is that the checks run
-      with the change: under PostgreSQL's read committed isolation an
-      UPDATE or DELETE re-evaluates its WHERE on a row another writer
-      changed, so a record that no longer holds the precondition is
-      skipped and the count comes out short, which the postcondition
-      refuses. The count before the change locks the records (FOR UPDATE)
-      so the refusal names the state found rather than a short count.
-      Dry run by default because the safe mistake is forgetting to apply:
-      the dry run runs every check against the live data and rolls back,
-      so it shows exactly what an applied run would do. A second run finds
-      the record by the key already changed and says so. A hard delete
-      leaves no record to find, and a key whose record was deleted cannot
-      be told from a key that never named one, so its second run is
-      refused by the count (none found, one expected) and exits non-zero,
-      as a change of many records is when it finds none left in a from
-      state; either way nothing changes. psql rather than a
-      program because a database administrator can read every statement
-      the script runs before running it, and psql is what is at hand on a
-      host that runs PostgreSQL. The variables are named after columns
-      because the script is about the table, which the operator reads.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-158.yaml#/decisions/ADR-158/consequences]
+      Keywords only, as for the sqlc queries (ADR-123). A transition says
+      which state a trigger moves a record to. A PUT with an entity body and
+      a key says that the record is replaced. A DELETE with a key says that
+      it goes.
+
+      A POST or a PATCH says only that a record is made or partly changed
+      with values that the caller sends. A command that no transition names
+      says nothing of what it writes. A guess would put a meaning in the
+      specification that nobody wrote. The warning at the guard keeps that
+      visible, and the script the project's. A person would edit a
+      placeholder in a generated file by hand, and that would break generate
+      --check. So there is none.
+
+      The precondition and the count are checked inside the change, not only
+      before it. The guard's promise is that the checks run with the change.
+      Under PostgreSQL's read committed isolation, an UPDATE or DELETE
+      evaluates its WHERE again on a row that another writer changed. So a
+      record that no longer holds the precondition is skipped, and the count
+      comes out short. The postcondition refuses that. The count before the
+      change locks the records (FOR UPDATE). So the refusal names the state
+      found, and not a short count.
+
+      A dry run is the default, because the safe mistake is to forget to
+      apply. The dry run runs every check against the live data, and rolls
+      back. So it shows exactly what an applied run would do. A second run
+      finds the record by the key already changed, and says so.
+
+      A hard delete leaves no record to find. A key whose record was deleted
+      cannot be told from a key that never named one. So the count refuses
+      its second run (none found, one expected), and it exits non-zero. A
+      change of many records does the same when it finds none left in a from
+      state. Either way, nothing changes.
+
+      psql, and not a program, because a database administrator can read
+      every statement that the script runs before a run. psql is what is at
+      hand on a host that runs PostgreSQL. The variables are named after
+      columns, because the script is about the table, which the operator
+      reads.
     consequences: |
       The scripts target in an implementation file takes the dialect
-      setting as the sql target does. No example carries a guard yet, so
-      the conformance cases are the scripts' only fixtures, and the
-      scripts are run against a real PostgreSQL only by hand; a project
-      with guards on its live data changes decides whether CI runs them in
-      a disposable database. A change the design does not say stays a
-      warning at its guard; the guard's writes says one (ADR-168).
+      setting, as the sql target does. No example carries a guard yet. So
+      the conformance cases are the scripts' only fixtures. The scripts are
+      run against a real PostgreSQL only by hand. A project with guards on
+      its live data changes decides whether CI runs them in a disposable
+      database. A change that the design does not say stays a warning at its
+      guard. The guard's writes says one (ADR-168).
 
       Shipped in 0.7.2.
     satisfies: [SA-87]

@@ -4,74 +4,81 @@ decisions:
     title: The comparison of the old documents with the refined specification is derived from origin, citations and decisions, tells added from corrected by whether the element cites a source, and is a refinement document like the questions and the problems
     status: accepted
     date: "2026-10-20"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/context]
     context: |
-      Before approving, a reviewer wants to see what the refinement
-      changed against the old documents: what was kept, clarified, added
-      or corrected, and what of the old documents was dropped. The design
-      of refinement planned a document target for it with four groups
-      and no format of its own, since origin, the citations and the
-      decisions already hold the facts, and the outline a source lists as
-      its clauses already lets gaps show which clauses produced nothing.
-      Three things had to be settled: how an added element is told from a
-      corrected one, which elements the document compares, and whether
-      it is a draft while questions are open.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 38 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 9 has 36 words, more than 25 for a description; sentence 10 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/decision]
-    decision: |
-      The document target comparison writes comparison.md with four
-      numbered groups. Kept: every element with origin stated, under each
-      source it cites, with the clause and what the source says. Clarified:
-      every element with origin inferred, with its why. Added or
-      corrected: every element with origin decided, with its decision and
-      the decision's why; it is corrected when it cites a source other
-      than an interview, since that source said something at that place,
-      and added otherwise. Dropped: for every source that lists its
-      clauses, the clauses that no element cites; a clause only a
-      question cites is named as asked about, not dropped, and a
-      decision's citation makes no clause produced, since the decisions
-      are not compared. A stated element whose citation names no source
-      is listed under Kept under a heading of its own, with the
-      validator's error at it. Elements without an origin are listed
-      after the four groups. The elements
-      compared are the named elements of every section but decisions and
-      questions, which are the refinement's own record. Problems are
-      marked at the element's row, as in every document; an element
-      that is in two tables of Kept, citing two sources or a named and
-      a nameless one, is marked once, under the first.
+      Before an approval, a reviewer wants to see what the refinement
+      changed against the old documents. That is what was kept, clarified,
+      added or corrected, and what of the old documents was dropped.
 
-      The comparison is a refinement document, like the questions
-      document and the problems files: it is read while questions are
-      open, so it is never a draft, it is not a row of the outputs table,
-      and it is not among the documents an approval is of.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/consequences]
+      The design of refinement planned a document target for it, with four
+      groups and no format of its own. Origin, the citations and the
+      decisions already hold the facts. The outline that a source lists as
+      its clauses already lets gaps show which clauses produced nothing.
+
+      Three things had to be settled:
+
+      - how an added element is told from a corrected one;
+      - which elements the document compares;
+      - whether it is a draft while questions are open.
+    decision: |
+      The document target comparison writes comparison.md with four numbered
+      groups:
+
+      1. Kept: every element with origin stated, under each source that it
+      cites, with the clause and what the source says.
+      2. Clarified: every element with origin inferred, with its why.
+      3. Added or corrected: every element with origin decided, with its
+      decision and the decision's why. It is corrected when it cites a
+      source other than an interview, since that source said something at
+      that place. It is added otherwise.
+      4. Dropped: for every source that lists its clauses, the clauses that
+      no element cites.
+
+      A clause that only a question cites is named as asked about, not
+      dropped. A decision's citation makes no clause produced, since the
+      decisions are not compared. A stated element whose citation names no
+      source is listed under Kept, under a heading of its own, with the
+      validator's error at it. Elements without an origin are listed after
+      the four groups.
+
+      The elements compared are the named elements of every section but
+      decisions and questions, which are the refinement's own record.
+      Problems are marked at the element's row, as in every document. An
+      element can be in two tables of Kept, when it cites two sources, or a
+      named source and a nameless one. It is marked once, under the first.
+
+      The comparison is a refinement document, like the questions document
+      and the problems files. It is read while questions are open. So it is
+      never a draft, and it is not a row of the outputs table. It is not
+      among the documents that an approval is of.
     consequences: |
-      A reviewer reads one document to see what changed and what was left
-      behind, and a clause of the manual nobody read shows up before
-      approval rather than after. A decided element that cites the old
-      document shows as a correction of it; one that cites only the
-      interview, or nothing, as an addition. A specification that lists
-      no outline gets a Dropped section that says to list one. The
-      coverage section of the questions document keeps showing which
-      elements each clause produced; the comparison shows the clauses
-      that produced nothing, which is what a reviewer looks for.
+      A reviewer reads one document to see what changed, and what was left
+      behind. A clause of the manual that nobody read shows up before
+      approval, and not after. A decided element that cites the old document
+      shows as a correction of it. One that cites only the interview, or
+      nothing, shows as an addition. A specification that lists no outline
+      gets a Dropped section that says to list one.
+
+      The coverage section of the questions document keeps showing which
+      elements each clause produced. The comparison shows the clauses that
+      produced nothing, which is what a reviewer looks for.
 
       Shipped in 0.7.2.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-157.yaml#/decisions/ADR-157/why]
     why: |
       Whether a decided element corrects the old document or adds to it
-      cannot be read from the decision's prose without reading it, so
-      the rule rests on a fact the specification holds: a citation of the
-      old document at that element means the document said something
-      there. The interview is set apart because an answer given in words
-      is the decision's own ground, not an old document. The decisions
-      and the questions are left out because the document compares the
-      system's elements with the sources, and a decision stated by an
-      interview would otherwise read as kept from the interview. The
-      comparison is never a draft because a draft notice says the
-      document is not what will be approved, and this document is never
-      approved: it is the account of the refinement, read while it is
-      going on, and listing it among the outputs would put it beside the
-      documents that are.
+      cannot be read from the decision's prose without a full read of it. So
+      the rule rests on a fact that the specification holds. A citation of
+      the old document at that element means that the document said
+      something there. The interview is set apart, because an answer given
+      in words is the decision's own ground, not an old document.
+
+      The decisions and the questions are left out, because the document
+      compares the system's elements with the sources. Otherwise, a decision
+      stated by an interview would read as kept from the interview.
+
+      The comparison is never a draft. A draft notice says that the document
+      is not what will be approved, and this document is never approved. It
+      is the account of the refinement, read while it goes on. A place among
+      the outputs would put it beside the documents that are approved.
     cites:
       - source: iso-29148
         clause: "6.3.3.6"

@@ -4,69 +4,78 @@ decisions:
     title: A file that does not parse keeps every entry that parses, holds a broken entry by its name, and reports nothing else of it
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/context]
     context: |
       A YAML parser stops at the first syntax error and returns nothing of
-      the file. A fragment with one broken line lost every entry it held,
-      and each reference to one of them was reported again: an entities
-      file with one unclosed bracket in a constraint gave eleven errors,
-      ten of them about the entity it no longer held. An implementation
-      file that did not parse named no output folder, so document problems
-      asked for --out exactly when the problems were needed. This goes
-      against the first principle of docs/principles.md: a definition is
-      never left unread because something in it is wrong.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 7 has 41 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 9 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/decision]
+      the file. A fragment with one broken line lost every entry that it
+      held. Each reference to one of them was reported again. An entities
+      file with one unclosed bracket in a constraint gave eleven errors. Ten
+      of them were about the entity that it no longer held.
+
+      An implementation file that did not parse named no output folder. So
+      document problems asked for --out exactly when the problems were
+      needed. This goes against the first principle of docs/principles.md: a
+      definition is never left unread because something in it is wrong.
     decision: |
-      When a file does not parse, every SpecArch file is read entry by
-      entry by its indentation. An entry is parsed together with the keys
-      above it and the entries kept before it, every other line read as a
-      comment, so each value keeps its line and column. An entry that
-      parses is kept. One that does not is read entry by entry in its turn
-      when it is a key whose value is on the lines below; otherwise it is
-      held: kept by its name with no value, its line cut after the key, so
-      whatever refers to it still finds it. A key at the top of a file, a
-      section or a root file's own key, is left out instead, since nothing
-      refers to it by name and an empty section would stand for the
-      section in every other file. A line indented with a tab is left out
-      on its own, since no YAML parser reads it.
+      When a file does not parse, SpecArch reads every file entry by entry,
+      by its indentation. It parses an entry together with the keys above it
+      and the entries kept before it. It reads every other line as a
+      comment, so each value keeps its line and column.
 
-      Each entry that does not parse is a yaml_syntax error at the line
-      the parser gives and at the entry's pointer, its message saying that
-      the other entries are read and this one is held or left out until it
-      parses. Nothing else is reported at a held or left-out entry, inside
-      it, or of it as missing in its own file; a layout problem is still
-      reported, since it says what was not read. When no entry can be told
-      apart from the error, as when the file's only key is the one whose
-      line is broken, the file is read as nothing, as before, with one
-      error at its first broken line.
+      An entry that parses is kept. Take an entry that does not parse. When
+      it is a key whose value is on the lines below, it is read entry by
+      entry in its turn. Otherwise it is held: kept by its name with no
+      value, with its line cut after the key. So whatever refers to it still
+      finds it.
 
-      An implementation file is read the same way, so its targets name
-      their output folders, and document problems writes the problems
-      file without --out.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/why]
+      A key at the top of a file, a section or a root file's own key, is
+      left out instead. Nothing refers to it by name, and an empty section
+      would stand for the section in every other file. A line indented with
+      a tab is left out on its own, since no YAML parser reads it.
+
+      Each entry that does not parse is a yaml_syntax error at the line that
+      the parser gives and at the entry's pointer. Its message says that the
+      other entries are read, and that this one is held or left out until it
+      parses. Nothing else is reported at a held or left-out entry or inside
+      it. It is also not reported as missing in its own file. A layout
+      problem is still reported, since it says what was not read.
+
+      Sometimes no entry can be told apart from the error, as when the
+      file's only key is the one whose line is broken. Then the file is read
+      as nothing, as before, with one error at its first broken line.
+
+      An implementation file is read the same way. So its targets name their
+      output folders, and document problems writes the problems file without
+      --out.
     why: |
-      YAML lets a processor recover from a syntax error by ignoring part
-      of the input as long as it reports the error (YAML 1.2.2, 3.3.1),
-      and the reason to reject an ill-formed stream is that a parser
-      guessing what was meant could read a value as something else. That
-      cannot happen here: an entry is kept only when it parses on its own
-      lines, every other line is read as a comment rather than rewritten,
-      a broken entry is read as no value at all, and every entry not read
-      is an error at its line. Indentation is how a block of YAML says
-      where an entry ends, so it is the one boundary both builds can find
-      without a parser of their own. Holding the name rather than leaving
-      the entry out is what stops the cascade: a reference to a constraint
-      or a field needs its name, and a check of its value is what the
-      syntax error already reports.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/consequences]
+      YAML lets a processor recover from a syntax error by ignoring part of
+      the input, as long as it reports the error (YAML 1.2.2, 3.3.1). The
+      reason to reject an ill-formed stream is that a parser that guesses
+      what was meant could read a value as something else.
+
+      That cannot happen here:
+
+      - an entry is kept only when it parses on its own lines;
+      - every other line is read as a comment, and not rewritten;
+      - a broken entry is read as no value at all;
+      - every entry not read is an error at its line.
+
+      Indentation is how a block of YAML says where an entry ends. So it is
+      the one boundary that both builds can find without a parser of their
+      own.
+
+      The name is held, and the entry is not left out. That stops the
+      cascade. A reference to a constraint or a field needs its name. The
+      syntax error already reports what a check of its value would report.
     consequences: |
-      One broken line costs one entry, not the file: the eleven errors of
-      the broken constraint are two. What reads inside a held entry from
-      elsewhere is still reported, such as a test that covers a case of a
-      held constraint, since the check cannot tell it from a real gap. A
-      line indented with a tab is reported at the file, and its key may
-      be reported missing. A broken flow collection that runs across
-      lines with less indentation than its key is held or left out whole.
+      One broken line costs one entry, not the file. The eleven errors of
+      the broken constraint are two.
+
+      What reads inside a held entry from elsewhere is still reported, since
+      the check cannot tell it from a real gap. An example is a test that
+      covers a case of a held constraint. A line indented with a tab is
+      reported at the file, and its key may be reported missing. A broken
+      flow collection that runs across lines with less indentation than its
+      key is held or left out whole.
     satisfies: [SA-51]
     cites:
       - source: yaml

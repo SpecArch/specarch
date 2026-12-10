@@ -4,52 +4,62 @@ decisions:
     title: A list's action that opens a page whose route takes a parameter is a row action, its parameters under with from the row
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/context]
     context: |
       A list could open a page whose route takes a parameter only from its
-      onSelect, the one page a row's first column links to. Its actions of
-      kind navigate were the toolbar's buttons, and a toolbar holds no row
-      to fill a route from, so the generator refused an action to such a
-      page. The library lending example's fee-waiver form, at
-      /loans/{loanId}/fee-waiver, was reachable by its URL only, since the
-      loans list's rows already open nothing and the form needs a loan.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/decision]
+      onSelect, the one page that a row's first column links to. Its actions
+      of kind navigate were the toolbar's buttons. A toolbar holds no row to
+      fill a route from. So the generator refused an action to such a page.
+
+      The library lending example's fee-waiver form is at
+      /loans/{loanId}/fee-waiver. A person could reach it by its URL only.
+      The loans list's rows already open nothing, and the form needs a loan.
     decision: |
-      An action of kind navigate takes with, the route parameters of the
-      page it opens, each from a field of the record it is on, as a page
-      event's with does (ADR-034's pageEvent). On a list, the page the
-      action opens decides where it is drawn: one whose route takes a
-      parameter is offered on each row, while its when holds for the row
-      and its permission is held, its route filled from the row's fields
-      its with names; one whose route takes none stays a button of the
-      toolbar. The validator checks with as it checks an event's: exactly
-      the parameters the page's route takes, each from a field of the
-      page's entity, a parameter missing or not the page's and a field the
-      entity lacks each an error at the action (flow). with on the action
-      of a page that is not a list is an error at its with (flow): a view
-      fills its actions' routes from the record's fields of their names or
-      its own route. On Next.js and Carbon the row's menu holds both kinds
-      of row action in the order the page gives them, an action that
-      opens a page as a link; the ui-components idiom is 1.7.0.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/consequences]
+      An action of kind navigate takes with: the route parameters of the
+      page that it opens. Each comes from a field of the record that it is
+      on, as a page event's with does (ADR-034's pageEvent).
+
+      On a list, the page that the action opens decides where it is drawn:
+
+      - A page whose route takes a parameter is offered on each row, while
+        its when holds for the row and its permission is held. Its route is
+        filled from the row's fields that its with names.
+      - A page whose route takes none stays a button of the toolbar.
+
+      The validator checks with as it checks an event's: exactly the
+      parameters that the page's route takes, each from a field of the
+      page's entity. Each of these is an error at the action (flow): a
+      parameter missing or not the page's, and a field that the entity
+      lacks.
+
+      with on the action of a page that is not a list is an error at its
+      with (flow). A view fills its actions' routes from the record's fields
+      of their names or from its own route.
+
+      On Next.js and Carbon, the row's menu holds both kinds of row action,
+      in the order that the page gives them. An action that opens a page is
+      a link. The ui-components idiom is 1.7.0.
     consequences: |
-      The loans list offers "Ask to waive the fee" on a returned loan's
-      row and opens the fee-waiver form for that loan, on plain Carbon and
-      through the example's override. A row's action that opens a page
-      after a confirmation is refused by specarch-gen-ui-typescript, which
-      asks none before it opens a page. A view's actions keep binding by
-      field name; moving them to with is open.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/why]
+      The loans list offers "Ask to waive the fee" on a returned loan's row.
+      It opens the fee-waiver form for that loan, on plain Carbon and
+      through the example's override.
+
+      specarch-gen-ui-typescript refuses a row's action that opens a page
+      after a confirmation, because it asks none before it opens a page. A
+      view's actions keep binding by field name. A move of them to with is
+      open.
     why: |
       with already says, for onSelect and then, which field of the record
-      fills which route parameter, and the validator already checks it;
-      reusing it keeps one way to say a binding. Deciding toolbar or row
-      by the target's route, not by whether with is written, leaves no
-      second reading: a page whose route takes a parameter can only be
-      opened from a record, and a page that takes none needs no row, so
-      a with there names a parameter the page does not have and is an
-      error. Requiring with on a list, where the row's fields are rarely
-      named as the route's parameters (id against loanId), keeps the
-      binding written instead of guessed, and a missing one surfaces at
-      the action instead of as a link to a wrong page.
+      fills which route parameter. The validator already checks it. Its
+      reuse keeps one way to say a binding.
+
+      The target's route decides toolbar or row, and not whether with is
+      written. That leaves no second reading. A page whose route takes a
+      parameter can only be opened from a record. A page that takes none
+      needs no row. So a with there names a parameter that the page does not
+      have, and it is an error.
+
+      On a list, the row's fields are rarely named as the route's parameters
+      (id against loanId). There with is required. So the binding is written
+      and not guessed, and a missing one shows at the action, not as a link
+      to a wrong page.
     satisfies: [SA-42, SA-53]

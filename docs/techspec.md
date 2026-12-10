@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 678 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 631 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -10931,122 +10931,132 @@ alone keeps its question until the owner names the schema.
 
 Status: accepted, 2026-10-09.
 
-Context: An entity's field may hold a value object, kept in the columns of
-its parts or as JSON (ADR-063). A request body that holds one can
-leave out a required part of it as easily as a required field of its
-own, and nothing derived a case for it. The test generators wrote an
-object as JSON text with no type for its parts, and gave an object
-whose field they did not know the type string. go-dxlib read a value
-as a JSON map and inserted it under the field's own name, a column
-generate sql never writes. A column named after the path to a part,
-and a check named after its table and column, can be longer than an
-engine takes.
+Context: An entity's field may hold a value object, kept in the columns of its
+parts or as JSON (ADR-063). A request body that holds one can leave
+out a required part of it as easily as a required field of its own.
+Nothing derived a case for it.
+
+The test generators wrote an object as JSON text with no type for its
+parts. They gave the type string to an object whose field they did not
+know. go-dxlib read a value as a JSON map and inserted it under the
+field's own name, a column that generate sql never writes. A column
+named after the path to a part, and a check named after its table and
+column, can be longer than an engine takes.
 
 Decision: For every request body field that holds a schema, or a list of them,
-the validator derives a red case missing <field>.<part> for each
-required part of the schema, and through every schema part at any
-depth (missing address.location.latitude), frequent as a missing
-field is, unless the part's mistakes key says otherwise. A list's
-case is about an item of it. A cycle ends where a schema repeats.
+the validator derives a red case missing <field>.<part>. It does so
+for each required part of the schema, and through every schema part at
+any depth (missing address.location.latitude). The case is frequent,
+as a missing field is, unless the part's mistakes key says otherwise.
+A list's case is about an item of it. A cycle ends where a schema
+repeats.
 
-The test generators write an object as a value of kind object with
-its parts, and a list as a value of kind list with its items, each
-typed by the schema the field refers to, or as written where the
-field is not known; the value's text stays its JSON. A value got is
-the value wanted when it holds every part wanted, as a record holds
-a field, and a list when its items are the items wanted in order.
+The test generators write an object as a value of kind object with its
+parts. They write a list as a value of kind list with its items. The
+schema that the field refers to types each of them. Where the field is
+not known, each is typed as written. The value's text stays its JSON.
+A value got is the value wanted when it holds every part wanted, as a
+record holds a field. A list is the list wanted when its items are the
+items wanted, in order.
 
-go-dxlib writes a Go struct for each schema a request carries, named
-after the schema, each part a pointer that is nil when the part is
-not given, a part holding a schema its struct and a list a slice. A
-parameter holding a value is read into a pointer to the struct, and
-a list into a slice, by decoding what dxlib reads; a value that does
-not decode is refused as an invalid parameter, and one without a
-required part as dxlib refuses a missing parameter, naming the
-part's path. A create writes a value kept in columns into the column
-of each part, named by the same path generate sql names it by, and a
-value kept as JSON, or a list, as its JSON text. A create and a read
-answer the stored row with the columns of each value gathered back
-into it, a value whose columns are all null left out, and each JSON
-text read; dxlib's paging list writes its answer itself, so a list
-of an entity holding a value is warned about.
+go-dxlib writes a Go struct for each schema that a request carries,
+named after the schema. Each part is a pointer that is nil when the
+part is not given. A part that holds a schema is its struct, and a
+list is a slice.
 
-generate sql refuses every name a table is written with, the
-table's, its columns', and its constraints', indexes' and foreign
-keys', that is longer than the dialect takes: 63 bytes on
-PostgreSQL, 64 characters on MariaDB, 128 characters on SQL Server
-and 128 bytes on Oracle, at the field a column comes from or at the
-entity.
+The service decodes what dxlib reads. It reads a parameter that holds
+a value into a pointer to the struct, and a list into a slice. It
+refuses a value that does not decode as an invalid parameter. It
+refuses a value without a required part as dxlib refuses a missing
+parameter, and names the part's path.
 
-Consequences: An operation whose body holds a value with required parts gets a
-case per part, so a design that covers its body fields covers its
-parts too, or marks them with mistakes. A harness written for text
-only must read an object's parts and a list's items. A list of an
-entity holding a value answers its stored row until the service
-shapes it; the read and the create do not. A view reading a value's
-parts is still refused (ADR-063); a form's nested section and
-repeating group are ADR-079's.
+A create writes a value kept in columns into the column of each part.
+The column has the name that generate sql gives it, by the same path.
+A create writes a value kept as JSON, or a list, as its JSON text. A
+create and a read answer the stored row with the columns of each value
+gathered back into it. A value whose columns are all null is left out,
+and each JSON text is read. dxlib's paging list writes its answer
+itself. So the generator warns about a list of an entity that holds a
+value.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-078.yaml#/decisions/ADR-078/context]
+generate sql refuses every name that is longer than the dialect takes.
+That covers the table's name, its columns' names, and its
+constraints', indexes' and foreign keys' names. The limits are 63
+bytes on PostgreSQL, 64 characters on MariaDB, 128 characters on SQL
+Server and 128 bytes on Oracle. The refusal is at the field that a
+column comes from, or at the entity.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 7 has 52 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 9 has 52 words, more than 25 for a description; sentence 10 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-078.yaml#/decisions/ADR-078/decision]
+Consequences: An operation whose body holds a value with required parts gets a case
+per part. So a design that covers its body fields covers its parts
+too, or marks them with mistakes. A harness written for text only must
+read an object's parts and a list's items.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 45 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 4 is in the passive voice ("are named by"); put who acts first; sentence 5 has 87 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-078.yaml#/decisions/ADR-078/why]
+A list of an entity that holds a value answers its stored row until
+the service shapes it. The read and the create do not. A view that
+reads a value's parts is still refused (ADR-063). ADR-079 covers a
+form's nested section and repeating group.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-078.yaml#/decisions/ADR-078/consequences]
-
-**Insight:** A missing part is the same mistake as a missing field one level down, and the service refuses it the same way, so it is derived and ranked the same way; the derived case names the path the refusal names. Typed parts let a harness build the value the service receives and compare a decimal part as a decimal, which JSON text cannot; holding the parts wanted rather than equal text lets a response carry parts a test does not name, as a record does. A pointer per part is how Go's encoding/json tells a part left out from one given as its zero value, which the required check needs; a struct gives the service the value's shape where a map gives only keys. The columns are named by the path, as generate sql writes them out, so what the handler inserts is what the migration created, and the answer is gathered back because the interface gives the value, not its columns. The limits are the engines' own: PostgreSQL keeps at most NAMEDATALEN-1 bytes of an identifier and cuts the rest with a notice, so two long names sharing their first 63 bytes become one and a later migration names a different object; MariaDB takes 64 characters for a table, column, index or constraint name; SQL Server's identifiers are sysname, 128 characters; Oracle takes 128 bytes from Database 12.2, with the compatible setting at 12.2 or above, as every release still supported, 19c onwards, has; 30 bytes before that. The other engines refuse the statement at run time, after the migration is written; refusing it at generation names the field instead.
+**Insight:** A missing part is the same mistake as a missing field one level down, and the service refuses it the same way. So it is derived and ranked the same way. The derived case names the path that the refusal names. Typed parts let a harness build the value that the service receives, and compare a decimal part as a decimal. JSON text cannot do that. The test checks that the parts wanted are there, and not that the text is equal. So a response can carry parts that a test does not name, as a record does. A pointer per part is how Go's encoding/json tells a part left out from one given as its zero value. The required check needs that. A struct gives the service the value's shape, where a map gives only keys. The columns take their names from the path, as generate sql writes them out. So what the handler inserts is what the migration created. The answer is gathered back, because the interface gives the value, not its columns. The limits are the engines' own: - PostgreSQL keeps at most NAMEDATALEN-1 bytes of an identifier and cuts the rest with a notice. So two long names that share their first 63 bytes become one, and a later migration names a different object. - MariaDB takes 64 characters for a table, column, index or constraint name. - SQL Server's identifiers are sysname, 128 characters. - Oracle takes 128 bytes from Database 12.2, with the compatible setting at 12.2 or above, as every release still supported, 19c onwards, has. Before that, it took 30 bytes. The other engines refuse the statement at run time, after the migration is written. A refusal at generation names the field instead.
 
 ### ADR-079: A form draws a field holding a value as a nested section of its parts and a list of values as a repeating group, and a view shows their parts
 
 Status: accepted, 2026-10-09.
 
-Context: An entity's field may hold a schema, or a list of them (ADR-063),
-and a request body that takes it takes the value whole, a JSON
-object or an array of them, refusing one without a required part
-(ADR-078). specarch-gen-ui-typescript draws a form's fields of type
-string, integer, number and boolean only, so a form could not show a
-member's address or their phone numbers, and a view showed such a
-value as text with no parts.
+Context: An entity's field may hold a schema, or a list of them (ADR-063). A
+request body that takes it takes the value whole, a JSON object or an
+array of them. It refuses one without a required part (ADR-078).
+specarch-gen-ui-typescript draws a form's fields of type string,
+integer, number and boolean only. So a form could not show a member's
+address or their phone numbers, and a view showed such a value as text
+with no parts.
 
-Decision: On a form, a field holding a schema is drawn by the value-field
-part: a FormGroup under the field's title holding a field for each
-part of the schema, each drawn by the part its own type and format
-take, a part holding a schema a nested section in its turn and a
-part holding a list a repeating group. A field holding a list of
-schemas is drawn by the value-list-field part: a repeating group
-under the field's title, an item per value with the schema's parts
-and a button that removes it, and a button that adds one, starting
-with as many items as the body's minItems and offering no more than
-its maxItems. A part's label is its title, its keywords check it as
-a field's do, and its text key is the page's field key with the
-path to the part. The parts come in the order of their names, the
-order every generator writes a schema's parts in, since a plug-in
-is handed the specification as maps.
+Decision: On a form, the value-field part draws a field that holds a schema. It
+is a FormGroup under the field's title. It holds a field for each part
+of the schema. The part that the field's own type and format take
+draws each one. A part that holds a schema is a nested section in its
+turn. A part that holds a list is a repeating group.
 
-A required value has its required parts required. An optional value
-is left out of the request while none of its parts is given; once
-one is, its required parts are required, the rule the presence check
-holds in the database (ADR-063) and the service refuses (ADR-078).
-A list is sent as an array of its items, each with the parts given,
-empty when the person removed every item, at least minItems and at
-most maxItems of them. A form that loads its record starts each part
-from the record's value and each list from its items.
-readOnly, readOnlyWhen and hiddenWhen on the field hold for the
-whole value; a rule reads the value whole, and a check over one of
-its parts cannot be written, since the expression language has no
-field access.
+The value-list-field part draws a field that holds a list of schemas.
+It is a repeating group under the field's title. It has an item per
+value with the schema's parts, and a button that removes it. It also
+has a button that adds one. It starts with as many items as the body's
+minItems, and offers no more than its maxItems.
 
-A hook or enteredTwice on a field holding a value, a value among a
-child row's fields, a value in a list's column, a schema met again
-inside itself, and a part of a type or format no field part draws
-are refused at their entry, naming the path to the part; a picker on
-one is refused by the validator already, since no relation holds a
-value.
+A part's label is its title. Its keywords check it as a field's do.
+Its text key is the page's field key with the path to the part. The
+parts come in the order of their names. Every generator writes a
+schema's parts in that order, since a plug-in gets the specification
+as maps.
+
+A required value has its required parts required. An optional value is
+left out of the request while none of its parts is given. Once one is
+given, its required parts are required. This is the rule that the
+presence check holds in the database (ADR-063), and that the service
+refuses (ADR-078).
+
+A list is sent as an array of its items, each with the parts given. It
+is empty when the person removed every item. It has at least minItems
+and at most maxItems of them. A form that loads its record starts each
+part from the record's value, and each list from its items.
+
+readOnly, readOnlyWhen and hiddenWhen on the field hold for the whole
+value. A rule reads the value whole. A check over one of its parts
+cannot be written, since the expression language has no field access.
+
+Each of these is refused at its entry, with the path to the part:
+
+- a hook or enteredTwice on a field that holds a value;
+- a value among a child row's fields;
+- a value in a list's column;
+- a schema met again inside itself;
+- a part of a type or format that no field part draws.
+
+The validator already refuses a picker on one, since no relation holds
+a value.
 
 A view shows a value's parts as a list of label and value under the
-field's label, and a list of values as a table of its items with a
-column per part, a value inside an item shown as its parts' values
+field's label. It shows a list of values as a table of its items, with
+a column per part. A value inside an item shows as its parts' values
 in order.
 
 Consequences: An address's parts show as city, postcode and street until a page
@@ -11056,72 +11066,65 @@ body. The ui-components idiom gains the
 value-field and value-list-field parts, so an override written for
 an earlier version names its version again.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-079.yaml#/decisions/ADR-079/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 1 is in the passive voice ("is drawn by"); put who acts first; sentence 2 has 56 words, more than 25 for a description; sentence 2 is in the passive voice ("is drawn by"); put who acts first; sentence 3 has 29 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 9 has 37 words, more than 25 for a description; sentence 10 has 68 words, more than 25 for a description; sentence 10 is in the passive voice ("is refused by"); put who acts first; sentence 11 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-079.yaml#/decisions/ADR-079/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-079.yaml#/decisions/ADR-079/why]
-
-**Insight:** A value object is one value with parts, so it is drawn as one group, as Carbon groups related controls in a FormGroup with a legend, and a list of them as the repeating group a person adds to and removes from, as child rows already are, without the loaded rows being locked, since an item has no identity to keep. The optional value's rule is the presence check's, so the form never sends what the service would refuse with missing address.street, and never refuses what the database would take: a value with no part given is no value. Name order is the one order the plug-in's input keeps; writing it down, rather than guessing a better one, keeps every generator's order the same until the design can say one. A value has no key a picker could hold, and a hook gives one text where a value has many. A cell shows one text, so a list's column cannot hold a value, and a schema that holds itself, which only JSON can keep, has no last section to draw.
+**Insight:** A value object is one value with parts, so it is drawn as one group. In the same way, Carbon groups related controls in a FormGroup with a legend. A list of them is the repeating group that a person adds to and removes from, as child rows already are. The loaded rows are not locked, since an item has no identity to keep. The optional value's rule is the presence check's. So the form never sends what the service would refuse with missing address.street. It never refuses what the database would take: a value with no part given is no value. Name order is the one order that the plug-in's input keeps. It is written down, and not replaced by a guess of a better one. So every generator's order stays the same until the design can say one. A value has no key that a picker could hold. A hook gives one text, where a value has many. A cell shows one text, so a list's column cannot hold a value. A schema that holds itself can be kept only in JSON, and it has no last section to draw.
 
 ### ADR-080: A file that does not parse keeps every entry that parses, holds a broken entry by its name, and reports nothing else of it
 
 Status: accepted, 2026-10-09.
 
 Context: A YAML parser stops at the first syntax error and returns nothing of
-the file. A fragment with one broken line lost every entry it held,
-and each reference to one of them was reported again: an entities
-file with one unclosed bracket in a constraint gave eleven errors,
-ten of them about the entity it no longer held. An implementation
-file that did not parse named no output folder, so document problems
-asked for --out exactly when the problems were needed. This goes
-against the first principle of docs/principles.md: a definition is
-never left unread because something in it is wrong.
+the file. A fragment with one broken line lost every entry that it
+held. Each reference to one of them was reported again. An entities
+file with one unclosed bracket in a constraint gave eleven errors. Ten
+of them were about the entity that it no longer held.
 
-Decision: When a file does not parse, every SpecArch file is read entry by
-entry by its indentation. An entry is parsed together with the keys
-above it and the entries kept before it, every other line read as a
-comment, so each value keeps its line and column. An entry that
-parses is kept. One that does not is read entry by entry in its turn
-when it is a key whose value is on the lines below; otherwise it is
-held: kept by its name with no value, its line cut after the key, so
-whatever refers to it still finds it. A key at the top of a file, a
-section or a root file's own key, is left out instead, since nothing
-refers to it by name and an empty section would stand for the
-section in every other file. A line indented with a tab is left out
-on its own, since no YAML parser reads it.
+An implementation file that did not parse named no output folder. So
+document problems asked for --out exactly when the problems were
+needed. This goes against the first principle of docs/principles.md: a
+definition is never left unread because something in it is wrong.
 
-Each entry that does not parse is a yaml_syntax error at the line
-the parser gives and at the entry's pointer, its message saying that
-the other entries are read and this one is held or left out until it
-parses. Nothing else is reported at a held or left-out entry, inside
-it, or of it as missing in its own file; a layout problem is still
-reported, since it says what was not read. When no entry can be told
-apart from the error, as when the file's only key is the one whose
-line is broken, the file is read as nothing, as before, with one
-error at its first broken line.
+Decision: When a file does not parse, SpecArch reads every file entry by entry,
+by its indentation. It parses an entry together with the keys above it
+and the entries kept before it. It reads every other line as a
+comment, so each value keeps its line and column.
 
-An implementation file is read the same way, so its targets name
-their output folders, and document problems writes the problems
-file without --out.
+An entry that parses is kept. Take an entry that does not parse. When
+it is a key whose value is on the lines below, it is read entry by
+entry in its turn. Otherwise it is held: kept by its name with no
+value, with its line cut after the key. So whatever refers to it still
+finds it.
 
-Consequences: One broken line costs one entry, not the file: the eleven errors of
-the broken constraint are two. What reads inside a held entry from
-elsewhere is still reported, such as a test that covers a case of a
-held constraint, since the check cannot tell it from a real gap. A
-line indented with a tab is reported at the file, and its key may
-be reported missing. A broken flow collection that runs across
-lines with less indentation than its key is held or left out whole.
+A key at the top of a file, a section or a root file's own key, is
+left out instead. Nothing refers to it by name, and an empty section
+would stand for the section in every other file. A line indented with
+a tab is left out on its own, since no YAML parser reads it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/context]
+Each entry that does not parse is a yaml_syntax error at the line that
+the parser gives and at the entry's pointer. Its message says that the
+other entries are read, and that this one is held or left out until it
+parses. Nothing else is reported at a held or left-out entry or inside
+it. It is also not reported as missing in its own file. A layout
+problem is still reported, since it says what was not read.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 7 has 41 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 9 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/decision]
+Sometimes no entry can be told apart from the error, as when the
+file's only key is the one whose line is broken. Then the file is read
+as nothing, as before, with one error at its first broken line.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/why]
+An implementation file is read the same way. So its targets name their
+output folders, and document problems writes the problems file without
+--out.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-080.yaml#/decisions/ADR-080/consequences]
+Consequences: One broken line costs one entry, not the file. The eleven errors of
+the broken constraint are two.
 
-**Insight:** YAML lets a processor recover from a syntax error by ignoring part of the input as long as it reports the error (YAML 1.2.2, 3.3.1), and the reason to reject an ill-formed stream is that a parser guessing what was meant could read a value as something else. That cannot happen here: an entry is kept only when it parses on its own lines, every other line is read as a comment rather than rewritten, a broken entry is read as no value at all, and every entry not read is an error at its line. Indentation is how a block of YAML says where an entry ends, so it is the one boundary both builds can find without a parser of their own. Holding the name rather than leaving the entry out is what stops the cascade: a reference to a constraint or a field needs its name, and a check of its value is what the syntax error already reports.
+What reads inside a held entry from elsewhere is still reported, since
+the check cannot tell it from a real gap. An example is a test that
+covers a case of a held constraint. A line indented with a tab is
+reported at the file, and its key may be reported missing. A broken
+flow collection that runs across lines with less indentation than its
+key is held or left out whole.
+
+**Insight:** YAML lets a processor recover from a syntax error by ignoring part of the input, as long as it reports the error (YAML 1.2.2, 3.3.1). The reason to reject an ill-formed stream is that a parser that guesses what was meant could read a value as something else. That cannot happen here: - an entry is kept only when it parses on its own lines; - every other line is read as a comment, and not rewritten; - a broken entry is read as no value at all; - every entry not read is an error at its line. Indentation is how a block of YAML says where an entry ends. So it is the one boundary that both builds can find without a parser of their own. The name is held, and the entry is not left out. That stops the cascade. A reference to a constraint or a field needs its name. The syntax error already reports what a check of its value would report.
 
 **Note:** From YAML Ain't Markup Language (YAML) version 1.2, 1.2.2, clause 3.3.1 Well-Formed Streams and Identified Aliases: A YAML processor should reject ill-formed streams; it may recover from syntax errors, possibly by ignoring certain parts of the input, but it must provide a mechanism for reporting such errors. <https://yaml.org/spec/1.2.2/>
 
@@ -11129,175 +11132,195 @@ lines with less indentation than its key is held or left out whole.
 
 Status: accepted, 2026-10-09.
 
-Context: Step 15 of docs/extraction.md reads Go services that are not on
-dxlib: net/http's ServeMux and the routers most Go services use,
-chi, gin, echo and gorilla/mux. Unlike dxlib's NewEndPoint, none of
-them names a route's permission at the registration: each project
-writes its own check, as a wrapper around a handler, as middleware
-on a route or a group, or as a call in the handler, and syntax
-cannot tell a check from any other call. A router is also rarely
-used where it is made: it is passed to functions that register on
-it, grouped under prefixes, mounted on another, or kept in a field.
-ServeMux, unlike the other four, cannot list its routes, so a
-project that wants a route table hands its registration function a
-recorder of its own. The ADR-075 rules hold: a fact only from a
-literal or a known idiom, every guess a question at its line.
+Context: Step 15 of docs/extraction.md reads Go services that are not on dxlib.
+It reads net/http's ServeMux and the routers that most Go services
+use: chi, gin, echo and gorilla/mux. Unlike dxlib's NewEndPoint, none
+of them names a route's permission at the registration. Each project
+writes its own check:
 
-Decision: The reader follows router values by syntax. A router is what a
-library's constructor makes, a parameter or a struct field of a
-router type, net/http's default mux, or a value of a type of the
-module that has ServeMux's Handle or HandleFunc method, which is
-read as a ServeMux, so a project's registration function may take
-an interface its printer's recorder implements. The walk starts at
-each function no call in the module names, follows calls of the
-module's functions and methods with the routers they pass, on a
-value whose type the reader knows (made as a literal, by new, or
-returned by a function or method of the module, alone or with an
-error), and walks every
-function not reached with the routers it is given as routers whose
-place is not known. A group, a Route, a Mount, a subrouter and a
-ServeMux subtree handed to a router join their literal prefix; any
-other prefix is a must question on the routes under it.
+- as a wrapper around a handler;
+- as middleware on a route or a group;
+- as a call in the handler.
 
-The project's permission check is named once, in the
-implementation file, under bindings.http.permissionChecks: the
-package it is declared in, its name (a function, or a type and a
-method), and the argument, from 1, that carries the permission.
-The key belongs to the binding, since a check is how the project
-binds its HTTP interface, and it names the check in the words of
-the source's own language, so the readers of JavaScript and Swift
-take the same key. extract go reads the file given with
---implementation. A call of a named check with a literal
-permission on a route's way, wrapping its handler, among its or
-its group's middleware, applied with Use or With, or made in its
-handler, gives the operation that permission; a gate on a setting
-is looked for in the named check's own statements and in the
-function it returns.
+Syntax cannot tell a check from any other call. A router is also
+rarely used where it is made. It is passed to functions that register
+on it, grouped under prefixes, mounted on another, or kept in a field.
 
-A handler is read for the path parameters it reads, the JSON body
-it decodes into a struct of the module, by encoding/json's rules,
-and the go-playground/validator rules on that struct's tags that
-the meta-model has keywords for. A call of net/http's client with
-a literal method and absolute URL declares a dependency named
-after the host. A flag declared by a literal name is a setting.
+ServeMux, unlike the other four, cannot list its routes. So a project
+that wants a route table hands its registration function a recorder of
+its own. The ADR-075 rules hold: a fact only from a literal or a known
+idiom, and every guess a question at its line.
 
-Consequences: A ServeMux service that wants its routes merged keeps a recorder
-in its route printer, as the lending desk does; a chi, gin or echo
-service prints its routes with the router's own walk. A project's
-implementation file names its check before extract reads
-permissions, and without it every operation's permission is a
-must question. Responses a handler writes, and models with a table
-name (GORM, sqlc), are not read in this step; the catalogue stays
-the source of the data model.
+Decision: The reader follows router values by syntax. A router is one of these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/context]
+- what a library's constructor makes;
+- a parameter or a struct field of a router type;
+- net/http's default mux;
+- a value of a type of the module that has ServeMux's Handle or
+  HandleFunc method.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 8 has 58 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/decision]
+The reader reads such a value as a ServeMux. So a project's
+registration function may take an interface that its printer's
+recorder implements.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/why]
+The walk starts at each function that no call in the module names. It
+follows calls of the module's functions and methods with the routers
+that they pass. It does so on a value whose type the reader knows.
+Such a value is made as a literal or by new. A function or method of
+the module can also return it, alone or with an error. Then it walks
+every function not reached, with the routers that it is given, as
+routers whose place is not known. A group, a Route, a Mount, a
+subrouter and a ServeMux subtree handed to a router join their literal
+prefix. Any other prefix is a must question on the routes under it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/consequences]
+The implementation file names the project's permission check once,
+under bindings.http.permissionChecks. It gives the package that
+declares the check, and its name (a function, or a type and a method).
+It also gives the argument, from 1, that carries the permission. The
+key belongs to the binding, since a check is how the project binds its
+HTTP interface. It names the check in the words of the source's own
+language. So the readers of JavaScript and Swift take the same key.
+extract go reads the file given with --implementation.
 
-**Insight:** Following router values, rather than matching a method name on any receiver, keeps a call such as a cache's Get from being read as a route: only a value the reader saw made, given or declared as a router registers one. Reading a type of the module with ServeMux's Handle method as a ServeMux is what lets a ServeMux service keep a route table at all, since ServeMux lists nothing, and the recorder pattern is how such a service prints one; it is the method set ServeMux itself has, so it is no guess. A function no call names is where a program's routing starts, as main or a handler factory; walking the rest last, with routers of unknown place, means a registration is never dropped, only asked about. A check named by the project, because syntax cannot tell a permission check from any call that takes a string, and guessing by a name such as Require would write a permission the code does not check; ADR-076 noted that a router without dxlib's chain names its check this way. Naming the argument, because checks differ in where the permission goes (Require(permission, handler), Allowed(request, permission)), and a rule of the reader's own about it would be ambiguity. encoding/json's rules for the body, since they are what the handler accepts: a field with no tag goes on the wire by its Go name, which is neither camelCase nor snake_case, so it is left out with a line rather than renamed. A 64-bit integer is a must question, as the validator's unsafe_integer rule and extract openapi ask it, since encoding/json writes it as a number. Only validator rules whose meaning a keyword holds exactly are written: min and max count characters as minLength and maxLength do; dive, cross-field rules and the like have no keyword and print a line.
+A call of a named check with a literal permission on a route's way
+gives the operation that permission. The call can wrap its handler. It
+can be among its or its group's middleware, applied with Use or With.
+It can also be made in its handler. The reader looks for a gate on a
+setting in the named check's own statements, and in the function that
+it returns.
+
+The reader reads a handler for these:
+
+- the path parameters that it reads;
+- the JSON body that it decodes into a struct of the module, by
+  encoding/json's rules;
+- the go-playground/validator rules on that struct's tags that the
+  meta-model has keywords for.
+
+A call of net/http's client with a literal method and absolute URL
+declares a dependency named after the host. A flag declared by a
+literal name is a setting.
+
+Consequences: A ServeMux service that wants its routes merged keeps a recorder in
+its route printer, as the lending desk does. A chi, gin or echo
+service prints its routes with the router's own walk.
+
+A project's implementation file names its check before extract reads
+permissions. Without it, every operation's permission is a must
+question. This step does not read the responses that a handler writes,
+or models with a table name (GORM, sqlc). The catalogue stays the
+source of the data model.
+
+**Insight:** The reader follows router values, and does not match a method name on any receiver. So it never reads a call such as a cache's Get as a route. Only a value that the reader saw made, given or declared as a router registers one. The reader reads a type of the module with ServeMux's Handle method as a ServeMux. That lets a ServeMux service keep a route table at all, since ServeMux lists nothing. The recorder pattern is how such a service prints one. It is the method set that ServeMux itself has, so it is no guess. A function that no call names is where a program's routing starts, as main or a handler factory. The rest is walked last, with routers of unknown place. So a registration is never dropped, only asked about. The project names the check, because syntax cannot tell a permission check from any call that takes a string. A guess by a name such as Require would write a permission that the code does not check. ADR-076 noted that a router without dxlib's chain names its check this way. The project names the argument, because checks differ in where the permission goes (Require(permission, handler), Allowed(request, permission)). A rule of the reader's own about it would be ambiguity. encoding/json's rules apply to the body, since they are what the handler accepts. A field with no tag goes on the wire by its Go name, which is neither camelCase nor snake_case. So the reader leaves it out with a line, and does not rename it. A 64-bit integer is a must question, as the validator's unsafe_integer rule and extract openapi ask it, since encoding/json writes it as a number. The reader writes only validator rules whose meaning a keyword holds exactly. min and max count characters, as minLength and maxLength do. dive, cross-field rules and the like have no keyword and print a line.
 
 ### ADR-082: A list's action that opens a page whose route takes a parameter is a row action, its parameters under with from the row
 
 Status: accepted, 2026-10-09.
 
 Context: A list could open a page whose route takes a parameter only from its
-onSelect, the one page a row's first column links to. Its actions of
-kind navigate were the toolbar's buttons, and a toolbar holds no row
-to fill a route from, so the generator refused an action to such a
-page. The library lending example's fee-waiver form, at
-/loans/{loanId}/fee-waiver, was reachable by its URL only, since the
-loans list's rows already open nothing and the form needs a loan.
+onSelect, the one page that a row's first column links to. Its actions
+of kind navigate were the toolbar's buttons. A toolbar holds no row to
+fill a route from. So the generator refused an action to such a page.
 
-Decision: An action of kind navigate takes with, the route parameters of the
-page it opens, each from a field of the record it is on, as a page
-event's with does (ADR-034's pageEvent). On a list, the page the
-action opens decides where it is drawn: one whose route takes a
-parameter is offered on each row, while its when holds for the row
-and its permission is held, its route filled from the row's fields
-its with names; one whose route takes none stays a button of the
-toolbar. The validator checks with as it checks an event's: exactly
-the parameters the page's route takes, each from a field of the
-page's entity, a parameter missing or not the page's and a field the
-entity lacks each an error at the action (flow). with on the action
-of a page that is not a list is an error at its with (flow): a view
-fills its actions' routes from the record's fields of their names or
-its own route. On Next.js and Carbon the row's menu holds both kinds
-of row action in the order the page gives them, an action that
-opens a page as a link; the ui-components idiom is 1.7.0.
+The library lending example's fee-waiver form is at
+/loans/{loanId}/fee-waiver. A person could reach it by its URL only.
+The loans list's rows already open nothing, and the form needs a loan.
 
-Consequences: The loans list offers "Ask to waive the fee" on a returned loan's
-row and opens the fee-waiver form for that loan, on plain Carbon and
-through the example's override. A row's action that opens a page
-after a confirmation is refused by specarch-gen-ui-typescript, which
-asks none before it opens a page. A view's actions keep binding by
-field name; moving them to with is open.
+Decision: An action of kind navigate takes with: the route parameters of the
+page that it opens. Each comes from a field of the record that it is
+on, as a page event's with does (ADR-034's pageEvent).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 30 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/context]
+On a list, the page that the action opens decides where it is drawn:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/decision]
+- A page whose route takes a parameter is offered on each row, while
+  its when holds for the row and its permission is held. Its route is
+  filled from the row's fields that its with names.
+- A page whose route takes none stays a button of the toolbar.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 is in the passive voice ("is refused by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/consequences]
+The validator checks with as it checks an event's: exactly the
+parameters that the page's route takes, each from a field of the
+page's entity. Each of these is an error at the action (flow): a
+parameter missing or not the page's, and a field that the entity
+lacks.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 57 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-082.yaml#/decisions/ADR-082/why]
+with on the action of a page that is not a list is an error at its
+with (flow). A view fills its actions' routes from the record's fields
+of their names or from its own route.
 
-**Insight:** with already says, for onSelect and then, which field of the record fills which route parameter, and the validator already checks it; reusing it keeps one way to say a binding. Deciding toolbar or row by the target's route, not by whether with is written, leaves no second reading: a page whose route takes a parameter can only be opened from a record, and a page that takes none needs no row, so a with there names a parameter the page does not have and is an error. Requiring with on a list, where the row's fields are rarely named as the route's parameters (id against loanId), keeps the binding written instead of guessed, and a missing one surfaces at the action instead of as a link to a wrong page.
+On Next.js and Carbon, the row's menu holds both kinds of row action,
+in the order that the page gives them. An action that opens a page is
+a link. The ui-components idiom is 1.7.0.
+
+Consequences: The loans list offers "Ask to waive the fee" on a returned loan's row.
+It opens the fee-waiver form for that loan, on plain Carbon and
+through the example's override.
+
+specarch-gen-ui-typescript refuses a row's action that opens a page
+after a confirmation, because it asks none before it opens a page. A
+view's actions keep binding by field name. A move of them to with is
+open.
+
+**Insight:** with already says, for onSelect and then, which field of the record fills which route parameter. The validator already checks it. Its reuse keeps one way to say a binding. The target's route decides toolbar or row, and not whether with is written. That leaves no second reading. A page whose route takes a parameter can only be opened from a record. A page that takes none needs no row. So a with there names a parameter that the page does not have, and it is an error. On a list, the row's fields are rarely named as the route's parameters (id against loanId). There with is required. So the binding is written and not guessed, and a missing one shows at the action, not as a link to a wrong page.
 
 ### ADR-083: A result is shown early and traced to its elements, and a remark from acceptance comes back as a change request that becomes a decision, a question or a rejection
 
 Status: accepted, 2026-10-09.
 
-Context: People never write a complete specification. Some of it is left
-out, some is wrong in a way nobody sees until the system is in
-front of them, and the people who will use it attend the user
-acceptance test rather than the requirements meetings, and ask
-there for changes. SpecArch reads an incomplete specification and
-marks its problems, but its path ends at code: documents are the
-only result shown before approval, nothing generated names the
-element it came from, and the change and defect records have no
-acceptance phase, no build, no observed and expected, and no way
-to say whether the specification was silent, wrong or right with
-the need changed.
+Context: People never write a complete specification. Some of it is left out.
+Some is wrong in a way that nobody sees until the system is in front
+of them. The people who will use it attend the user acceptance test,
+not the requirements meetings, and ask there for changes.
 
-Decision: The loop is designed in docs/acceptance.md and reuses what exists.
-A result is shown early: documents are written for an incomplete
-specification, the marked draft of the owner's option B for ADR-066
-is the build a tester runs, and every generated file names the specification's version
-and digest. Every generated output carries the JSON pointer of the
-element it came from, and the problem ids when marked; an
-environment with trace true shows it to the tester and sends it in
-an answer header, and no other environment shows it. A remark is a
-change or defect record with phase acceptance, the build it is
-against, where it was seen, what was observed and expected, and for
-a change its cause: omitted, wrong, changed or unheard. Its analysis ends in
-a decision that names the change request under answers, with the
-elements it changes carrying origin decided; in an open question
-the change names; or in a rejection. The changes document shows
-what an open change reaches before it is made, and the approval
-stays whole: it records the commit it was made at, and diff
-against that commit shows the approver what changed and which
-record covers it, its version check skipped when both sides have
+SpecArch reads an incomplete specification and marks its problems, but
+its path ends at code:
+
+- documents are the only result shown before approval;
+- nothing generated names the element that it came from;
+- the change and defect records have no acceptance phase, no build,
+  and no observed and expected;
+- they have no way to say whether the specification was silent,
+  wrong, or right with the need changed.
+
+Decision: docs/acceptance.md designs the loop, and the loop reuses what exists.
+
+A result is shown early. Documents are written for an incomplete
+specification. The marked draft of the owner's option B for ADR-066 is
+the build that a tester runs. Every generated file names the
+specification's version and digest.
+
+Every generated output carries the JSON pointer of the element that it
+came from, and the problem ids when marked. An environment with trace
+true shows it to the tester and sends it in an answer header. No other
+environment shows it.
+
+A remark is a change or defect record with phase acceptance. It holds
+the build that it is against, where it was seen, and what was observed
+and expected. For a change, it also holds its cause: omitted, wrong,
+changed or unheard.
+
+Its analysis ends in one of three ways:
+
+- a decision that names the change request under answers, with the
+  elements that it changes carrying origin decided;
+- an open question that the change names;
+- a rejection.
+
+The changes document shows what an open change reaches before it is
+made. The approval stays whole. It records the commit that it was made
+at. diff against that commit shows the approver what changed and which
+record covers it. diff skips its version check when both sides have
 the same version.
 
-Consequences: The record schema, both validator builds, the generators, the
-changes and releases documents and the deployment stage gain what
-docs/acceptance.md lists, in the steps it numbers. A decision may
-name a change request, a link from the specification to a record,
-beside a citation of a communication record. The marked draft of
-generate --unapproved is the build a tester runs before approval.
+Consequences: The record schema, both validator builds, the generators, the changes
+and releases documents and the deployment stage gain what
+docs/acceptance.md lists. They gain it in the steps that it numbers.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/context]
+A decision may name a change request, a link from the specification to
+a record, beside a citation of a communication record. The marked
+draft of generate --unapproved is the build that a tester runs before
+approval.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 2 is in the passive voice ("is applied by"); put who acts first; sentence 3 has 28 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/why]
-
-**Insight:** A specification that compiles can still be the wrong one, and only the people who use the system find out, by looking at it. A remark that cannot name the element it is about is applied by guesswork, and one applied to the generated code instead of the specification is overwritten by the next generation. The JSON pointer is the id the records, the problems and diff already use, so a tester's remark lands where the analyst works without a second id scheme. A pointer names the inside of the system, so it is shown only where a tester needs it. The cause keeps apart what measures the requirements work (omitted and wrong) from what is normal change, and a defect stays measured against the specification, so triage still has a reference. Approval stays of exactly what was read, as ADR-019 says; diff makes reading again cheap without approving part of a specification. The owner settled the four points of docs/acceptance.md, section 8, on 2026-10-31, in ADR-221 to ADR-224, which rest on this decision.
+**Insight:** A specification that compiles can still be the wrong one. Only the people who use the system find out, by looking at it. Somebody must guess where to apply a remark that cannot name the element that it is about. A remark applied to the generated code, and not to the specification, is lost at the next generation. The JSON pointer is the id that the records, the problems and diff already use. So a tester's remark lands where the analyst works, without a second id scheme. A pointer names the inside of the system, so it is shown only where a tester needs it. The cause keeps two things apart: what measures the requirements work (omitted and wrong), and what is normal change. A defect stays measured against the specification, so triage still has a reference. Approval stays of exactly what was read, as ADR-019 says. diff makes a second reading cheap, without approving part of a specification. The owner settled the four points of docs/acceptance.md, section 8, on 2026-10-31, in ADR-221 to ADR-224, which rest on this decision.
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4.11: The validation process provides objective evidence that the system fulfils its intended use in its intended operational environment. <https://www.iso.org/standard/63712.html>
 
@@ -11307,117 +11330,133 @@ generate --unapproved is the build a tester runs before approval.
 
 Status: accepted, 2026-10-09.
 
-Context: Step 16 of docs/extraction.md extends the pages reader of ADR-057
-to the file-system routers that need no parser: Next.js's pages
-folder and its api folder, the App Router's route files, the
-middleware Next.js runs, and Nuxt's pages and server folders. Each
-gives a route by a file's place, and each leaves something to the
-file's content: which methods a route file's handlers take, and
-which routes a middleware covers and what it checks. The content
-waits for the JavaScript reader (steps 18 to 20). Next.js and Nuxt
-both serve pages from a folder named pages, by different rules. In
-meta-model 0.1 an operation is a method and a path, and a path
-item must hold at least one operation.
+Context: Step 16 of docs/extraction.md extends the pages reader of ADR-057 to
+the file-system routers that need no parser:
 
-Decision: extract pages reads one folder, the router's root, and tells
-the router by the folder's name: server is Nuxt's server, pages is
-Next.js's or Nuxt's as the nearest tracked package.json at or above
-the folder that holds it names next or nuxt among its dependencies,
-and any other name is the App Router. When the package does not
-name exactly one, .vue files make the folder Nuxt's, and a must
-question citing the package asks. The files the router runs from
-beside the folder are read by their place and at the same commit:
-middleware.ts, middleware.js, proxy.ts and proxy.js beside an App
-Router or Pages Router folder, and middleware/*.global.* beside a
-Nuxt pages folder; server/middleware is inside the server folder.
-A page is one file in the Pages Router and in Nuxt, index its
-folder's route. A route file whose name ends in a method, as Nuxt's
-server writes [id].get.ts, is that operation; any other route file
-is a must question citing the file and blocking the paths, asking
-for its methods and what each does, answers and checks. Each
-middleware file is a must question citing it on every page's and
-every operation's permission, and on the paths when a route file's
-methods are asked. What the meta-model cannot hold prints a line
-with a could question, as in ADR-057: catch-all and optional
-segments, _app, _document and the error pages, a parent page that
-wraps a nested route, a file with an extension the router serves
-only by configuration, HEAD and the other methods the meta-model
-lacks, a second file on one route, and a route handler on a page's
-route.
+- Next.js's pages folder and its api folder;
+- the App Router's route files;
+- the middleware that Next.js runs;
+- Nuxt's pages and server folders.
 
-Consequences: A front end on Next.js or Nuxt yields its pages and its server
-routes' paths with git alone, and every method, middleware and
-framework guess is a must question at its file until the
-JavaScript reader reads the content. A Nuxt project is read in two
-runs, its pages folder and its server folder, merged like any two
-trees. A pages tree now may write design/paths.yaml, and a tree of
-a server folder writes no pages.
+Each gives a route by a file's place. Each leaves something to the
+file's content: which methods a route file's handlers take, and which
+routes a middleware covers and what it checks. The content waits for
+the JavaScript reader (steps 18 to 20). Next.js and Nuxt both serve
+pages from a folder named pages, by different rules. In meta-model
+0.1, an operation is a method and a path, and a path item must hold at
+least one operation.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-084.yaml#/decisions/ADR-084/context]
+Decision: extract pages reads one folder, the router's root. It tells the router
+by the folder's name:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 3 is in the passive voice ("are read by"); put who acts first; sentence 6 has 43 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 8 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-084.yaml#/decisions/ADR-084/decision]
+- server is Nuxt's server;
+- pages is Next.js's or Nuxt's. The nearest tracked package.json at
+  or above the folder that holds it decides, by whether it names next
+  or nuxt among its dependencies;
+- any other name is the App Router.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 7 has 34 words, more than 25 for a description; sentence 10 has 60 words, more than 25 for a description; sentence 11 has 35 words, more than 25 for a description; sentence 12 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-084.yaml#/decisions/ADR-084/why]
+When the package does not name exactly one, .vue files make the folder
+Nuxt's, and a must question that cites the package asks.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-084.yaml#/decisions/ADR-084/consequences]
+The reader reads the files that the router runs from beside the
+folder, by their place and at the same commit:
 
-**Insight:** The compiler principle decides the shape. A route file whose methods are unknown cannot be a path item, which needs a method, and writing GET for it would be a guess; so it is a must question at the file, in the paths section, which keeps the file in the specification and its problem in the problems file until the JavaScript reader or the owner answers. The schema was not widened to hold a path with no operation: an operation is what every generator, test and merge row is keyed on, and a path with none would be a placeholder. A middleware file runs before every route it covers and may check who is signed in, which is how a page's permission is often given, so its presence blocks every permission it may give rather than being left as a note; never assuming public is ADR-057's rule. It also serves a specification that is never complete: a front end's pages and paths show from git alone, before any parser, so a result is there to look at early, and since every guess is a question at its file, a change someone asks for on seeing it is an answer to that question, not a rewrite of the tree. The folder's name tells the router because the frameworks fix those names: Next.js serves only from app and pages, and Nuxt's server only from server. A folder named pages is ambiguous, and the package's own dependency list is the one place a project says which framework it runs; ambiguity is an error, so a guess is asked, never silent. Where several files of a project matter, the reader reads them at one commit, so the citations name one state. Each router's rules are its own documentation's. Next.js serves a page from .tsx, .ts, .jsx and .js by default (pageExtensions) and refuses a page and a route handler on one segment, so a route file there is left out with a line; it runs middleware.ts from the folder that holds app or pages, and from version 16 names the same file proxy.ts, so both names are read. Nuxt nests a page under a file of its folder's name, which wraps the folder's pages and is no page of its own; its server routes take the method from the file name's last part. The registration question of ADR-075 is not asked: the folders are the router, as ADR-057 found, so no printer exists to compare with and the tree sets no reading.
+- middleware.ts, middleware.js, proxy.ts and proxy.js beside an App
+  Router or Pages Router folder;
+- middleware/*.global.* beside a Nuxt pages folder.
+
+server/middleware is inside the server folder.
+
+A page is one file in the Pages Router and in Nuxt, and index is its
+folder's route. Take a route file whose name ends in a method, as
+Nuxt's server writes [id].get.ts. It is that operation. Any other
+route file is a must question that cites the file and blocks the
+paths. It asks for its methods, and what each does, answers and
+checks. Each middleware file is a must question that cites it on every
+page's and every operation's permission. It is also one on the paths
+when the reader asks for a route file's methods.
+
+What the meta-model cannot hold prints a line with a could question,
+as in ADR-057:
+
+- catch-all and optional segments;
+- _app, _document and the error pages;
+- a parent page that wraps a nested route;
+- a file with an extension that the router serves only by
+  configuration;
+- HEAD and the other methods that the meta-model lacks;
+- a second file on one route;
+- a route handler on a page's route.
+
+Consequences: A front end on Next.js or Nuxt yields its pages and its server routes'
+paths with git alone. Every method, middleware and framework guess is
+a must question at its file until the JavaScript reader reads the
+content.
+
+A Nuxt project is read in two runs, its pages folder and its server
+folder. Merge joins them like any two trees. A pages tree now may
+write design/paths.yaml, and a tree of a server folder writes no
+pages.
+
+**Insight:** The compiler principle decides the shape. A route file whose methods are unknown cannot be a path item, which needs a method. A GET for it would be a guess. So it is a must question at the file, in the paths section. That keeps the file in the specification, and its problem in the problems file, until the JavaScript reader or the owner answers. The schema was not widened to hold a path with no operation. An operation is what every generator, test and merge row is keyed on. A path with none would be a placeholder. A middleware file runs before every route that it covers. It may check who is signed in, which is often how a page's permission is given. So its presence blocks every permission that it may give, and it is not left as a note. The rule never to assume public is ADR-057's. It also serves a specification that is never complete. A front end's pages and paths show from git alone, before any parser. So a result is there to look at early. Every guess is a question at its file. So a change that someone asks for on seeing it is an answer to that question, not a rewrite of the tree. The folder's name tells the router, because the frameworks fix those names. Next.js serves only from app and pages, and Nuxt's server only from server. A folder named pages is ambiguous. The package's own dependency list is the one place where a project says which framework it runs. Ambiguity is an error, so the reader asks, and never guesses in silence. Where several files of a project matter, the reader reads them at one commit, so the citations name one state. Each router's rules are its own documentation's. Next.js serves a page from .tsx, .ts, .jsx and .js by default (pageExtensions). It refuses a page and a route handler on one segment, so a route file there is left out with a line. It runs middleware.ts from the folder that holds app or pages. From version 16, it names the same file proxy.ts, so both names are read. Nuxt nests a page under a file of its folder's name. That file wraps the folder's pages and is no page of its own. Its server routes take the method from the file name's last part. The registration question of ADR-075 is not asked. The folders are the router, as ADR-057 found. So no printer exists to compare with, and the tree sets no reading.
 
 ### ADR-085: generate bpmn writes each workflow as a BPMN 2.0 process with its diagram and an SVG of it, in the subset extract workflows reads back, and every plug-in is told whether its output is a draft and where each problem is
 
 Status: accepted, 2026-10-09.
 
-Context: extract workflows reads BPMN 2.0 into workflows (ADR-054), but no
-command wrote a workflow back out, so a workflow could be drawn only
-as the technical specification's Mermaid chart, which no BPMN
-modeller or engine opens. docs/diagnostics.md defined the mark a
-BPMN file carries, for the first command that writes one. A plug-in
-was told nothing of the specification's problems or of a missing
-approval, so no generated file could mark a problem at its entry or
-say it is a draft.
+Context: extract workflows reads BPMN 2.0 into workflows (ADR-054). But no
+command wrote a workflow back out. So a workflow could be drawn only
+as the technical specification's Mermaid chart, which no BPMN modeller
+or engine opens. docs/diagnostics.md defined the mark that a BPMN file
+carries, for the first command that writes one. A plug-in got no word
+of the specification's problems or of a missing approval. So no
+generated file could mark a problem at its entry or say that it is a
+draft.
 
-Decision: specarch-gen-bpmn writes, for each workflow, <workflow>.bpmn and
-<workflow>.svg in the target's folder. The process is the workflow
-in the subset extract reads: a start event whose message event names
-the trigger's operation, a user task per approval with a potential
-owner per role, an interrupting timer with the deadline whose flow
-ends the request or reaches the approval it escalates to, an
-exclusive gateway after each approval whose default flow is the
-refusal, a service task per operation step naming its operation, and
-one end event for the approved request and one for every refusal.
-The operations are on the file's interface, the roles are its
+Decision: specarch-gen-bpmn writes <workflow>.bpmn and <workflow>.svg for each
+workflow, in the target's folder. The process is the workflow in the
+subset that extract reads:
+
+- a start event whose message event names the trigger's operation;
+- a user task per approval, with a potential owner per role;
+- an interrupting timer with the deadline, whose flow ends the
+  request or reaches the approval that it escalates to;
+- an exclusive gateway after each approval, whose default flow is
+  the refusal;
+- a service task per operation step that names its operation;
+- one end event for the approved request, and one for every refusal.
+
+The operations are on the file's interface, and the roles are its
 resources. BPMN DI lays the steps out on one row, left to right, with
-fixed sizes, the timers on their tasks' bottom edges and the
-refusals on a line below; the SVG draws the same coordinates. A
-header comment names the root file and versions, and a second says
-what the file holds and that the subject, the permissions, the
-events and the requirements stay in the specification. The plug-in
-request carries draft and problems for every plug-in; the BPMN file
-and the SVG mark each warning and open question before the element
-it concerns, and say they are a draft when draft is true. extract
-reads the schema's element form of operationRef and resourceRef
-beside the attribute form, and a gateway whose two flows both end
-the request by its default flow.
+fixed sizes. The timers are on their tasks' bottom edges, and the
+refusals are on a line below. The SVG draws the same coordinates.
 
-Consequences: A workflow opens in a BPMN modeller and an engine, and a change made
-there can be read back with extract workflows and merged. The
-subject, each approval's permission, emits, satisfies and why are
-not in the file: BPMN has no element for them, so a round trip
-brings them back as the questions extract already asks, and merge
-with the specification's own tree fills them. The draft and
-problems fields are there for every plug-in; the others do not
-read them yet. An owned workflow is left out, as every plug-in that
-builds data leaves out what another stakeholder owns.
+A header comment names the root file and versions. A second one says
+what the file holds. It also says that the subject, the permissions,
+the events and the requirements stay in the specification.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-085.yaml#/decisions/ADR-085/context]
+The plug-in request carries draft and problems for every plug-in. The
+BPMN file and the SVG mark each warning and open question before the
+element that it concerns. They say that they are a draft when draft is
+true.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 83 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-085.yaml#/decisions/ADR-085/decision]
+extract reads the schema's element form of operationRef and
+resourceRef beside the attribute form. It also reads a gateway whose
+two flows both end the request, by its default flow.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-085.yaml#/decisions/ADR-085/consequences]
+Consequences: A workflow opens in a BPMN modeller and an engine. extract workflows
+can read back a change made there, and merge can join it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 is in the passive voice ("is drawn by"); put who acts first; sentence 6 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-085.yaml#/decisions/ADR-085/why]
+The subject, each approval's permission, emits, satisfies and why are
+not in the file. BPMN has no element for them. So a round trip brings
+them back as the questions that extract already asks, and merge with
+the specification's own tree fills them.
 
-**Insight:** BPMN 2.0 is the standard the meta-model takes the workflow's meaning from, so the file is that meaning written in its own notation, with nothing invented beside it. The references are written as the schema writes them, child elements, because a file a modeller validates against the schema must pass; extract keeps reading the attribute form because files in the wild carry it. The refusal is the gateway's default flow because an exclusive gateway whose other flow has a condition needs a default to be complete, and the default is the one way left to tell the two ends apart when the last step is an approval. BPMN DI is included because without it a modeller shows an empty canvas; the layout is fixed so the output is byte-identical and a change to the workflow is a readable change to the file. The SVG is drawn by SpecArch rather than by a modeller so documents get it without a browser or a dependency. No extension namespace carries the subject or the permissions, so the file stays plain BPMN and a tool needs nothing of SpecArch's to read it; that is an open choice for the owner.
+The draft and problems fields are there for every plug-in, and the
+others do not read them yet. An owned workflow is left out, as every
+plug-in that builds data leaves out what another stakeholder owns.
+
+**Insight:** BPMN 2.0 is the standard that the meta-model takes the workflow's meaning from. So the file is that meaning written in its own notation, with nothing invented beside it. The references are written as the schema writes them, as child elements. A file that a modeller validates against the schema must pass. extract keeps reading the attribute form, because files in the wild carry it. The refusal is the gateway's default flow. An exclusive gateway whose other flow has a condition needs a default to be complete. When the last step is an approval, the default is the one way left to tell the two ends apart. BPMN DI is included, because without it a modeller shows an empty canvas. The layout is fixed, so the output is byte-identical, and a change to the workflow is a readable change to the file. SpecArch draws the SVG, and not a modeller. So documents get it without a browser or a dependency. No extension namespace carries the subject or the permissions. So the file stays plain BPMN, and a tool needs nothing of SpecArch's to read it. That is an open choice for the owner.
 
 **Note:** From Business Process Model and Notation (BPMN), Version 2.0, with its XML schemas, 2011, clause Semantic.xsd, tResourceRole and tMessageEventDefinition: resourceRef in a resource role, and operationRef in a message event definition, are child elements of type QName, not attributes. <https://www.omg.org/spec/BPMN/2.0/>
 
@@ -11430,237 +11469,268 @@ builds data leaves out what another stakeholder owns.
 Status: accepted, 2026-10-09.
 
 Context: ADR-066 (option B) lets generate write a marked draft beside the
-approval gate, and ADR-065 marks every entry a problem touches in
-every file SpecArch writes; until this decision only the BPMN target
-wrote marks or a draft notice (ADR-085). The gate refused every
-target while a must or should question blocked what it reads, with
-no way past it, and --unapproved passed only the missing approval.
-A target that could not express one entry, such as a column name
-too long for the engine, failed the whole generation and wrote
-nothing (docs/generators.md, rule 4; ADR-004; ADR-029), so one gap
-hid the rest of the output. generate stopped with exit 2 at a
-specification that named no output folder for the target, while
-document passes it over with a warning (ADR-073).
+approval gate. ADR-065 marks every entry that a problem touches in
+every file that SpecArch writes. Until this decision, only the BPMN
+target wrote marks or a draft notice (ADR-085).
 
-Decision: Draft: --unapproved lets a run through both gates, the open
-questions that block what the target reads and the missing
-approval. A specification with such a question cannot be approved
-(specarch approve refuses it, and an answer changes the files the
-approval covers), so both are the one case of output from a
-specification that is not yet approved, and one switch says it.
-specarch writes the plug-in request's draft as the notice every
-file carries: "Draft:", the questions that block what the target
+The gate refused every target while a must or should question blocked
+what it reads, with no way past it. --unapproved passed only the
+missing approval.
+
+A target that could not express one entry failed the whole generation
+and wrote nothing (docs/generators.md, rule 4; ADR-004; ADR-029). An
+example is a column name too long for the engine. So one gap hid the
+rest of the output.
+
+generate stopped with exit 2 at a specification that named no output
+folder for the target. document passes it over with a warning
+(ADR-073).
+
+Decision: Draft: --unapproved lets a run through both gates. They are the open
+questions that block what the target reads, and the missing approval.
+A specification with such a question cannot be approved: specarch
+approve refuses it, and an answer changes the files that the approval
+covers. So both are the one case of output from a specification that
+is not yet approved, and one switch says it.
+
+specarch writes the plug-in request's draft as the notice that every
+file carries. It is "Draft:", the questions that block what the target
 reads and the approval's state, and "this file is not the approved
 output". It is empty for the approved output. A draft exits 0, as a
 document with a Draft notice does, since the run was asked for.
 
 Marks: every plug-in marks the request's problems by one rule
-(internal/mark): a warning at the deepest entry the output shows
-that holds its pointer, a question at each entry it blocks, and a
-question that blocks a whole section the output shows under the
-file's header. A problem at an entry the output leaves out, such as
-one another stakeholder owns, is not marked; the problems file
-lists it. Each target writes the mark in its own comment form
-(docs/diagnostics.md, section 5). OpenAPI carries them as
-x-specarch-marks, a list of id, severity, rule and message on the
-object, and the notice as x-specarch-draft on info:
-x-specarch-problems already names the problem catalogue on
-components. A file with many entries marks each at its declaration;
-a page or a workflow written as a file of its own carries its marks
-under the header; the marks of the output as a whole stand in the
-file that stands for it (application.ts, events.js, the migration,
-the document).
+(internal/mark):
 
-A target's own problems: when a plug-in reports diagnostics,
-specarch places them and gives them their ids as it does for
-validate, prints them, and runs the plug-in once more with them
-among the problems, marked as the target's own, so the files mark
-them with the same ids; a target's problem that no entry holds,
-such as one about its settings, is marked where the output's whole
-is. A plug-in that reports an error still answers what it can
-write: the entry it cannot express is left out or written as far as
-it can be, and marked. specarch writes or checks those files and
-exits 1. Where nothing can be written, such as a test framework the
-plug-in does not write for, the plug-in answers no file.
+- a warning at the deepest entry that the output shows that holds
+  its pointer;
+- a question at each entry that it blocks;
+- a question that blocks a whole section that the output shows,
+  under the file's header.
 
-SQL is the exception to writing the rest: a migration is written
-once and applied in order, and the snapshot beside it records what
-the migrations built, so a migration with an entry left out would
-be applied and recorded as complete, and fixing the specification
-afterwards could not bring the entry back. specarch-gen-sql answers
-no migration while it has an error. For the same reason a
-migration a draft wrote keeps its notice, and an approved run over
-a folder that holds one is an error: the approved schema starts in
-a new folder.
+A problem at an entry that the output leaves out is not marked, and
+the problems file lists it. An example is an entry that another
+stakeholder owns. Each target writes the mark in its own comment form
+(docs/diagnostics.md, section 5).
+
+OpenAPI carries them as x-specarch-marks on the object, a list of id,
+severity, rule and message. It carries the notice as x-specarch-draft
+on info. x-specarch-problems already names the problem catalogue on
+components.
+
+A file with many entries marks each at its declaration. A page or a
+workflow written as a file of its own carries its marks under the
+header. The marks of the output as a whole stand in the file that
+stands for it (application.ts, events.js, the migration, the
+document).
+
+A target's own problems: a plug-in can report diagnostics. Then
+specarch places them and gives them their ids, as it does for
+validate, and prints them. It runs the plug-in once more with them
+among the problems, marked as the target's own. So the files mark them
+with the same ids. A target's problem that no entry holds, such as one
+about its settings, is marked where the output's whole is.
+
+A plug-in that reports an error still answers what it can write. The
+entry that it cannot express is left out or written as far as it can
+be, and marked. specarch writes or checks those files and exits 1.
+Where nothing can be written, the plug-in answers no file. An example
+is a test framework that the plug-in does not write for.
+
+SQL is the exception to writing the rest. A migration is written once
+and applied in order. The snapshot beside it records what the
+migrations built. A migration with an entry left out would be applied
+and recorded as complete. A later fix of the specification could not
+bring the entry back. So specarch-gen-sql answers no migration while
+it has an error.
+
+For the same reason, a migration that a draft wrote keeps its notice.
+An approved run over a folder that holds one is an error: the approved
+schema starts in a new folder.
 
 Output folder: without --out, generate passes over a specification
-whose implementation files name no output folder for the target,
-with the output_folder warning document prints (ADR-073), and runs
-the others; when every specification is passed over it exits 2.
+whose implementation files name no output folder for the target. It
+prints the output_folder warning that document prints (ADR-073), and
+runs the others. When it passes over every specification, it exits 2.
 
-Consequences: generate --unapproved on a specification with open questions writes
-a draft of every target, each file saying so; without the switch
-the gate refuses as before. Every generated file carries the marks
-of the problems that remain, so a stale mark fails --check like any
-output. A plug-in that reports a diagnostic runs twice. The cases
-that recorded a refusal for an inexpressible entry now record the
-marked output and exit 1, except SQL's. draft is text in the
-request, so a plug-in that read it as true or false is rebuilt; one
-that ignores problems still works, without marks. A build's
+Consequences: generate --unapproved on a specification with open questions writes a
+draft of every target, and each file says so. Without the switch, the
+gate refuses as before. Every generated file carries the marks of the
+problems that remain. So a stale mark fails --check like any output. A
+plug-in that reports a diagnostic runs twice.
+
+The cases that recorded a refusal for an inexpressible entry now
+record the marked output and exit 1, except SQL's. draft is text in
+the request. So a plug-in that read it as true or false is rebuilt.
+One that ignores problems still works, without marks. A build's
 on-screen draft label is the trace step of docs/acceptance.md, not
-this one. The guard on migrations knows a draft by its notice, so a
-migration written by --unapproved before the notice existed is not
-recognised, and a draft run over a folder of approved migrations is
-not refused: nothing in a migration tells an approved one from an
+this one.
+
+The guard on migrations knows a draft by its notice. So it does not
+recognise a migration that --unapproved wrote before the notice
+existed. It does not refuse a draft run over a folder of approved
+migrations. Nothing in a migration tells an approved one from an
 earlier draft. An approved run whose target reports an error writes
-the files without the entry it cannot express, over the previous
+the files without the entry that it cannot express, over the previous
 output, and exits 1.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-086.yaml#/decisions/ADR-086/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 9 has 31 words, more than 25 for a description; sentence 10 has 50 words, more than 25 for a description; sentence 11 has 69 words, more than 25 for a description; sentence 12 has 30 words, more than 25 for a description; sentence 15 has 53 words, more than 25 for a description; sentence 17 has 33 words, more than 25 for a description; sentence 18 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-086.yaml#/decisions/ADR-086/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-086.yaml#/decisions/ADR-086/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-086.yaml#/decisions/ADR-086/consequences]
-
-**Insight:** A compiler shows every problem rather than the first (docs/principles.md): a draft lets the people who answer the questions see the code and every gap in it, and a target that writes all it can, with the one entry it cannot write marked there, shows what else is ready and keeps the error in view. The approval gate exists so that what reaches production was read and accepted by a person; the draft keeps that, because it is asked for by name, says what it is in every file, and SQL, the one output that cannot be taken back once applied, refuses to build on it. The rule that places a mark is shared so every target puts a problem at the same entry, and running the plug-in again rather than having it mark its own diagnostics keeps the ids where they are made, in specarch. A specification that names no folder for a target has chosen not to have that output, as for a document.
+**Insight:** A compiler shows every problem, and not only the first (docs/principles.md). A draft lets the people who answer the questions see the code and every gap in it. A target writes all that it can, with the one entry that it cannot write marked there. That shows what else is ready, and keeps the error in view. The approval gate exists so that a person read and accepted what reaches production. The draft keeps that for three reasons. Somebody asks for it by name. It says what it is in every file. SQL, the one output that cannot be taken back once applied, refuses to build on it. The rule that places a mark is shared, so every target puts a problem at the same entry. specarch runs the plug-in again, and the plug-in does not mark its own diagnostics. That keeps the ids where they are made, in specarch. A specification that names no folder for a target has chosen not to have that output, as for a document.
 
 ### ADR-087: extract swift reads a code-facts dump that SwiftSyntax wrote, and turns its facts into screens, models, routes, clients and settings in Go
 
 Status: accepted, 2026-10-09.
 
-Context: Step 17 of docs/extraction.md reads Swift, the first language
-read by a parser that does not run inside specarch (ADR-075). Swift
-is read by SwiftSyntax, a Swift package, while specarch is one Go
-binary with no cgo. ADR-075 settles that a small program under
-readers/ runs the language's own parser and writes a committed
-code-facts dump, and that the rules of extract live in Go. What the
-dump holds, how its version is held to the release, and how the
-SwiftUI, SwiftData, Codable, Core Data, Vapor and Foundation idioms
-fit meta-model 0.1 were open. SwiftSyntax has no type checker;
-swiftc -dump-ast needs a full build and prints no stable format.
-In meta-model 0.1 a page needs a kind, a title, a route and a
-permission, a flow needs an actor and an event on every step whose
-action the page declares, an integer needs a width and a 64-bit
-one sent as a JSON number is refused unless bounded or carried as
-a string, a menu entry carries no citation, and an entity never
-refers to a schema.
+Context: Step 17 of docs/extraction.md reads Swift. It is the first language
+that a parser outside specarch reads (ADR-075). SwiftSyntax, a Swift
+package, reads Swift, while specarch is one Go binary with no cgo.
+ADR-075 settles two things. A small program under readers/ runs the
+language's own parser and writes a committed code-facts dump. The
+rules of extract live in Go.
 
-Decision: The dump is a JSON object: codeFacts 1, the language, the parser's
-name and version, the folder's path from the repository's root,
-the commit that last changed it, the files read with the places
-the parser could not read, and every fact as its kind, file, line,
-column and literal values, sorted by file, line and column. The
-facts are syntax, not elements: imports, type declarations with
-what they inherit and their attributes, properties, enum cases,
-functions with their parameters, the calls whose name the idiom
-table lists with their arguments and closures written as values
-(a literal, an interpolated string by its parts, a name, a type,
-a binding, a call, a closure by its statements), a few assignments
-and dictionary reads. readers/swift pins swift-syntax exactly
-(604.0.0, Apache-2.0) with Package.resolved committed;
-tools/code-facts/dump-swift.sh refuses a folder with changes not
-committed, lists its tracked Swift files and runs the reader. specarch
-pins the same version and refuses a dump another one made, one
-whose files are not the folder's tracked Swift files, and a stale
-one, as openDump refuses any dump. Property lists, build
-configuration files and Core Data models are data, read in Go from
-the same commit.
+Three things were open:
 
-In Go, a view a navigation call opens is a page, cited at its
-declaration and the call; each way a page opens another is a
-navigate action of the page; each tab is a menu entry. A SwiftData
-model is an entity, a Codable type a schema, a Codable enum of
-strings an enum, a Core Data entity an entity. Vapor's builders are
-followed from an Application parameter, a RouteCollection's boot
-under its registrations, and grouped and group with literal
-segments; a permission is read through the checks an
-implementation file names, as for Go (ADR-081). URLRequest and
-URLSession calls with a URL built from literal parts declare
-dependencies by host. Settings come from the code's reads of
-Info.plist and the environment by literal key and from Info.plist
-itself, its build-setting values from the .xcconfig files. Every
-guess is a question at its file and line, as the reader table of
-extract.yaml lists.
+- what the dump holds;
+- how its version is held to the release;
+- how the SwiftUI, SwiftData, Codable, Core Data, Vapor and
+  Foundation idioms fit meta-model 0.1.
+
+SwiftSyntax has no type checker. swiftc -dump-ast needs a full build
+and prints no stable format.
+
+In meta-model 0.1:
+
+- a page needs a kind, a title, a route and a permission;
+- a flow needs an actor, and an event on every step whose action the
+  page declares;
+- an integer needs a width, and a 64-bit one sent as a JSON number
+  is refused unless bounded or carried as a string;
+- a menu entry carries no citation;
+- an entity never refers to a schema.
+
+Decision: The dump is a JSON object. It holds these:
+
+- codeFacts 1, the language, and the parser's name and version;
+- the folder's path from the repository's root, and the commit that
+  last changed it;
+- the files read, with the places that the parser could not read;
+- every fact as its kind, file, line, column and literal values,
+  sorted by file, line and column.
+
+The facts are syntax, not elements:
+
+- imports;
+- type declarations, with what they inherit and their attributes;
+- properties, enum cases, and functions with their parameters;
+- the calls whose name the idiom table lists, with their arguments
+  and closures written as values;
+- a few assignments and dictionary reads.
+
+A value is a literal, an interpolated string by its parts, a name, a
+type, a binding, a call, or a closure by its statements.
+
+readers/swift pins swift-syntax exactly (604.0.0, Apache-2.0), with
+Package.resolved committed. tools/code-facts/dump-swift.sh refuses a
+folder with changes not committed. It lists its tracked Swift files
+and runs the reader. specarch pins the same version. As openDump
+refuses any dump, specarch refuses a dump that another version made.
+It also refuses one whose files are not the folder's tracked Swift
+files, and a stale one. Property lists, build configuration files and
+Core Data models are data. Go reads them from the same commit.
+
+In Go, a view that a navigation call opens is a page, cited at its
+declaration and the call. Each way in which a page opens another is a
+navigate action of the page. Each tab is a menu entry. A SwiftData
+model is an entity, a Codable type a schema, a Codable enum of strings
+an enum, and a Core Data entity an entity.
+
+The reader follows Vapor's builders from an Application parameter, and
+a RouteCollection's boot under its registrations. It follows grouped
+and group with literal segments. It reads a permission through the
+checks that an implementation file names, as for Go (ADR-081).
+URLRequest and URLSession calls with a URL built from literal parts
+declare dependencies by host.
+
+Settings come from three places: the code's reads of Info.plist and
+the environment by literal key, and Info.plist itself. Its
+build-setting values come from the .xcconfig files. Every guess is a
+question at its file and line, as the reader table of extract.yaml
+lists.
 
 Consequences: An iPhone or Mac app and a Vapor service are read from a committed
-dump; CI reads the dump and needs no Swift. Running the reader
-needs the Swift toolchain, and a SwiftSyntax upgrade is a release
-that makes every dump again. A client call is a dependency by
-host; joining a screen's call to the operation it calls, by method
-and path, needs a question that names a method and path, which
-meta-model 0.1's names (an operation's name) cannot carry, so it
-waits for a later step.
+dump. CI reads the dump and needs no Swift. The reader needs the Swift
+toolchain to run. A SwiftSyntax upgrade is a release that makes every
+dump again.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 is in the passive voice ("is read by"); put who acts first; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 6 has 68 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-087.yaml#/decisions/ADR-087/context]
+A client call is a dependency by host. A join of a screen's call to
+the operation that it calls, by method and path, needs a question that
+names a method and path. Meta-model 0.1's names (an operation's name)
+cannot carry that. So it waits for a later step.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 66 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 8 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-087.yaml#/decisions/ADR-087/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 6 has 55 words, more than 25 for a description; sentence 8 is in the passive voice ("is written by"); put who acts first; sentence 9 has 28 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 14 has 43 words, more than 25 for a description; sentence 15 has 37 words, more than 25 for a description; sentence 16 has 43 words, more than 25 for a description; sentence 17 is in the passive voice ("is matched by"); put who acts first; sentence 18 has 43 words, more than 25 for a description; sentence 19 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-087.yaml#/decisions/ADR-087/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-087.yaml#/decisions/ADR-087/consequences]
-
-**Insight:** The dump keeps one place for the rules. Writing elements in Swift would split extract's rules across two languages and two releases; facts of syntax are stable as long as the parser is, and pinning its version is what makes a dump repeatable: a newer SwiftSyntax may read the same source into other nodes. The dump is committed beside the code so that CI and a reader of the specification need no Swift toolchain, and it is stale once the folder changes, as a route table is. The idiom table lives in the reader because a dump of every call of a real app would be most of its source again; a name added to the table is a new reader release, and the parser version check holds the two together. A navigation call says which screen opens which, and the meta-model's navigate action (label, kind, target) says exactly that. A flow, the other element that links pages, is a task a person does across pages, with an actor and an event on every step that its page declares; the code gives neither, so each would be a must question on a guessed task, and the validator refuses a step whose event a question blocks. The action keeps the definition readable: the page shows its ways out, and a label the code does not give is one must question. A flow is written by someone who knows the task, from the actions. A screen has no route of its own in an app, so its route is in the must question with its kind; writing /book-list would be a guess. The title is the one literal navigationTitle because that is what the screen shows. The entity is read only where the bindings or a @Query name one SwiftData model, the one place the syntax ties a screen to a model; a draft struct a form binds is a schema and not an entity, so the page keeps its fields and asks for the entity. Swift's Int is as wide as the platform's word (64 bits on every 64-bit Apple platform, 32 on arm64_32), and the conventions require a concrete width; a 64-bit integer as a JSON number loses digits above 2^53 in JavaScript, which is why the validator refuses one unbounded. Writing int64 would hide both, so the format is a must question. A Float is 32 bits and the meta-model's numbers are doubles, a Decimal has no precision or scale, and Codable writes a Date as seconds since 2001 unless the coder is given a strategy: each is a question rather than a convenient type. A SwiftData or Core Data relation holds the related object, not a key, so its kind and key are asked; the primary key is asked because both frameworks identify a record by an identifier no property declares. Vapor follows the shape of extract go's routers (ADR-081): a builder is followed from where the framework hands it over, a group's literal segments are joined, and what the reader cannot place is a must question, never a route at a guessed path. Swift imports modules rather than files, so a check is matched by its function's name and the package names the module for the reader. Info.plist holds the values an app reads through Bundle, and the xcconfig files fill its build-setting references; the keys the system reads to describe the bundle and the entitlements are not settings the app reads, so they print a line and stay out. Every surface that is read fast gives a result early: an app's screens, menus and models show from one dump with no build and no simulator, and since each guess is a question at its line, a change someone asks for on seeing them is an answer to that question.
+**Insight:** The dump keeps one place for the rules. Elements written in Swift would split extract's rules across two languages and two releases. Facts of syntax are stable as long as the parser is. The pinned version makes a dump repeatable, because a newer SwiftSyntax may read the same source into other nodes. The dump is committed beside the code, so that CI and a reader of the specification need no Swift toolchain. It is stale once the folder changes, as a route table is. The idiom table lives in the reader, because a dump of every call of a real app would be most of its source again. A name added to the table is a new reader release, and the parser version check holds the two together. A navigation call says which screen opens which. The meta-model's navigate action (label, kind, target) says exactly that. A flow, the other element that links pages, is a task that a person does across pages. It has an actor, and an event on every step that its page declares. The code gives neither. So each would be a must question on a guessed task, and the validator refuses a step whose event a question blocks. The action keeps the definition readable. The page shows its ways out, and a label that the code does not give is one must question. Someone who knows the task writes a flow, from the actions. A screen has no route of its own in an app. So its route is in the must question with its kind. A route such as /book-list would be a guess. The title is the one literal navigationTitle, because that is what the screen shows. The entity is read only where the bindings or a @Query name one SwiftData model. That is the one place where the syntax ties a screen to a model. A draft struct that a form binds is a schema and not an entity. So the page keeps its fields and asks for the entity. Swift's Int is as wide as the platform's word: 64 bits on every 64-bit Apple platform, and 32 on arm64_32. The conventions require a concrete width. A 64-bit integer as a JSON number loses digits above 2^53 in JavaScript. That is why the validator refuses one unbounded. int64 would hide both, so the format is a must question. Some types are a question and not a convenient type: - a Float is 32 bits, and the meta-model's numbers are doubles; - a Decimal has no precision or scale; - Codable writes a Date as seconds since 2001, unless the coder is given a strategy. A SwiftData or Core Data relation holds the related object, not a key. So the reader asks for its kind and key. It asks for the primary key, because both frameworks identify a record by an identifier that no property declares. Vapor follows the shape of extract go's routers (ADR-081). The reader follows a builder from where the framework hands it over, and joins a group's literal segments. What the reader cannot place is a must question, never a route at a guessed path. Swift imports modules, not files. So the reader matches a check by its function's name, and the package names the module for the reader. Info.plist holds the values that an app reads through Bundle. The xcconfig files fill its build-setting references. The system reads some keys to describe the bundle and the entitlements. Those are not settings that the app reads. So they print a line and stay out. Every surface that is read fast gives a result early. An app's screens, menus and models show from one dump, with no build and no simulator. Each guess is a question at its line. So a change that someone asks for on seeing them is an answer to that question.
 
 ### ADR-088: document html writes the whole specification as one HTML page that needs no server and makes no request, with every element under an id that is its pointer and every problem linked both ways with its entry
 
 Status: accepted, 2026-10-09.
 
-Context: The documents are Markdown, one per stage, read in a repository
-viewer that draws their Mermaid diagrams. A reviewer or a tester at
-the user acceptance test (docs/acceptance.md) wants to see the whole
-specification at once, search it, and name the element a remark is
-about, often without the repository or a network. The entity
-diagram was only Mermaid, which needs a script from elsewhere to
-draw; the workflows' SVG and the screens existed only as generated
-files in other folders.
+Context: The documents are Markdown, one per stage. People read them in a
+repository viewer that draws their Mermaid diagrams. A reviewer, or a
+tester at the user acceptance test (docs/acceptance.md), wants to see
+the whole specification at once and search it. They also want to name
+the element that a remark is about, often without the repository or a
+network.
+
+The entity diagram was only Mermaid, which needs a script from
+elsewhere to draw. The workflows' SVG and the screens existed only as
+generated files in other folders.
 
 Decision: A document target html writes index.html: one page with its styles,
-its script and its diagrams inside it. An overview comes first:
-what the specification is, its draft and approval notices, the count
-of its problems and what each section holds. Every section follows
-in life-cycle order; a section of named elements shows each as a
-card, a section whose entries are short mappings as a table, and
-every mapping and list item inside a definition gets an id. The id
-is the element's pointer in the URI fragment form of RFC 6901, so a
-link is the page's address, `#` and the pointer. Values that name an
-element link to it. The entity diagram is SVG drawn by SpecArch in a
-grid with a box per entity and a line per relation; each workflow is
-the SVG specarch-gen-bpmn draws, shown as an image so its styles and
-ids stay its own; each list page is the screen specarch-gen-ui
-writes, without its scripts, in a sandboxed frame. Both are made in
-memory with the plug-ins' own logic, not by running a plug-in, so
-the page needs nothing on PATH. Problems are listed as the problems
-file lists them, each linked to the deepest element the page shows
-that holds its pointer, where a mark links back; an element an open
-question blocks links to the question. The page carries a
-Content-Security-Policy that allows inline styles and script, data
-images and nothing else. Its colours follow the system's light or
-dark setting, with a button to switch; a search box hides what does
-not hold the text. An invalid specification is written from what
-could be read, with its errors marked, as every document is.
+its script and its diagrams inside it. An overview comes first. It
+says what the specification is, and shows its draft and approval
+notices, the count of its problems and what each section holds.
 
-Consequences: A reviewer opens one file from the disk, a mail or a build artefact,
-and sees everything the documents show and the problems where they
-are; a tester names an element by the pointer beside it, the same
-pointer the problems file, the marks and a change request use. The
-page is large for a big specification, a third of a megabyte for the
-library example, and grows with it; splitting it into a page per
-section is a change for when someone asks. A page with a form, a
-view or a task has no screen until specarch-gen-ui writes those
-kinds, and says so. The page is generated like any document and kept
-current with --check; it is not published anywhere.
+Every section follows in life-cycle order. A section of named elements
+shows each as a card. A section whose entries are short mappings shows
+them as a table. Every mapping and list item inside a definition gets
+an id. The id is the element's pointer in the URI fragment form of RFC
+6901. So a link is the page's address, `#` and the pointer. Values
+that name an element link to it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-088.yaml#/decisions/ADR-088/context]
+The page shows three kinds of picture:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 38 words, more than 25 for a description; sentence 6 has 55 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-088.yaml#/decisions/ADR-088/decision]
+- the entity diagram, as SVG that SpecArch draws in a grid, with a
+  box per entity and a line per relation;
+- each workflow, as the SVG that specarch-gen-bpmn draws, shown as
+  an image so that its styles and ids stay its own;
+- each list page, as the screen that specarch-gen-ui writes, without
+  its scripts, in a sandboxed frame.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-088.yaml#/decisions/ADR-088/consequences]
+Both generators' pictures are made in memory with the plug-ins' own
+logic, not by a run of a plug-in. So the page needs nothing on PATH.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is refused by"); put who acts first; sentence 2 has 34 words, more than 25 for a description; sentence 3 has 48 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-088.yaml#/decisions/ADR-088/why]
+Problems are listed as the problems file lists them. Each links to the
+deepest element that the page shows that holds its pointer, where a
+mark links back. An element that an open question blocks links to the
+question.
 
-**Insight:** One self-contained file is what opens everywhere: a page that loads its parts from the disk with a script is refused by browsers for file URLs, and one that loads them from a server needs that server. The id is the pointer because the pointer is already how SpecArch names an element, in the problems file, the SARIF log, the marks and a question's blocks, so one name serves every output. RFC 6901 gives a pointer's form inside a URI fragment, with the characters a fragment may not hold percent-encoded, because RFC 3986 allows only some characters there and a link that breaks the rule is resolved differently by different browsers; following it keeps every link the same everywhere. The HTML standard forbids white space in an id, which the same encoding takes care of. The Content-Security-Policy is what makes no request a guarantee rather than a habit: CSP blocks any fetch the page does not declare, so a text in the specification that reached the page as markup could still not load anything. The workflow's SVG is an image because an SVG inline shares the page's styles and ids, and its own would collide with the page's.
+The page carries a Content-Security-Policy that allows inline styles
+and script, data images and nothing else. Its colours follow the
+system's light or dark setting, with a button to switch. A search box
+hides what does not hold the text. An invalid specification is written
+from what could be read, with its errors marked, as every document is.
+
+Consequences: A reviewer opens one file from the disk, a mail or a build artefact.
+They see everything that the documents show, and the problems where
+they are. A tester names an element by the pointer beside it. The
+problems file, the marks and a change request use the same pointer.
+
+The page is large for a big specification, a third of a megabyte for
+the library example, and grows with it. A split into a page per
+section is a change for when someone asks. A page with a form, a view
+or a task has no screen until specarch-gen-ui writes those kinds, and
+it says so. The page is generated like any document and kept current
+with --check. It is not published anywhere.
+
+**Insight:** One self-contained file is what opens everywhere. Browsers refuse a page that loads its parts from the disk with a script for file URLs. A page that loads them from a server needs that server. The id is the pointer, because the pointer is already how SpecArch names an element. The problems file, the SARIF log, the marks and a question's blocks use it. So one name serves every output. RFC 6901 gives a pointer's form inside a URI fragment, with the characters that a fragment may not hold percent-encoded. RFC 3986 allows only some characters there. Different browsers resolve a link that breaks the rule differently. The rule keeps every link the same everywhere. The HTML standard forbids white space in an id, and the same encoding takes care of that. The Content-Security-Policy makes "no request" a guarantee and not a habit. CSP blocks any fetch that the page does not declare. So a text in the specification that reached the page as markup could still not load anything. The workflow's SVG is an image, because an SVG inline shares the page's styles and ids. Its own would collide with the page's.
 
 **Note:** From RFC 6901, JavaScript Object Notation (JSON) Pointer, 2013, clause 6: A JSON Pointer can be represented in a URI fragment identifier by encoding it into octets using UTF-8, while percent-encoding those characters not allowed by the fragment rule in RFC 3986. <https://www.rfc-editor.org/rfc/rfc6901>
 
@@ -11674,76 +11744,86 @@ current with --check; it is not published anywhere.
 
 Status: accepted, 2026-10-09.
 
-Context: Step 18 of docs/extraction.md reads JavaScript and TypeScript,
-the second language read through a code-facts dump (ADR-075,
-ADR-087). docs/reading-code.md chose the TypeScript compiler for
-its type checker and because every TypeScript tool parses with it.
-Open were the release to pin, how a program is built when no
-package is installed, what the dump holds so that Vue (step 20)
-can join it, how the idioms of Express, Fastify, zod, yup, joi,
-React Router, react-hook-form, Formik, fetch, axios and the message
-catalogues fit meta-model 0.1, and what plain JavaScript loses.
-The 7.x releases of the compiler are a native port: the npm
-package ships one binary per platform and exposes only entry
-points named unstable. The 6.0 line is the last whose compiler API
-(createProgram, the checker) is the stable one and whose package
-has no dependency. In JavaScript files the compiler takes types
-from JSDoc comments whether or not checkJs is on; only with checkJs
-does it report where the code disagrees with them.
+Context: Step 18 of docs/extraction.md reads JavaScript and TypeScript. It is
+the second language read through a code-facts dump (ADR-075, ADR-087).
+docs/reading-code.md chose the TypeScript compiler for its type
+checker, and because every TypeScript tool parses with it.
+
+These were open:
+
+- the release to pin;
+- how a program is built when no package is installed;
+- what the dump holds, so that Vue (step 20) can join it;
+- how the idioms of Express, Fastify, zod, yup, joi, React Router,
+  react-hook-form, Formik, fetch, axios and the message catalogues fit
+  meta-model 0.1;
+- what plain JavaScript loses.
+
+The 7.x releases of the compiler are a native port. The npm package
+ships one binary per platform and exposes only entry points named
+unstable. The 6.0 line is the last whose compiler API (createProgram,
+the checker) is the stable one, and whose package has no dependency.
+In JavaScript files, the compiler takes types from JSDoc comments
+whether or not checkJs is on. Only with checkJs does it report where
+the code disagrees with them.
 
 Decision: readers/javascript is a Node program that pins typescript 6.0.3
-exactly with package-lock.json committed; specarch pins the same
-version and refuses a dump another one made. The dump keeps the
-format of ADR-087 (codeFacts 1) with the language javascript. The
-program is built over the files dump-javascript.sh lists, the
-tracked sources and configuration files of a committed folder,
-with a compiler host that reads those files and the library
-TypeScript ships and refuses every other read, so node_modules is
-never read and a package's names are known only by the import
-that names them. The options are fixed (allowJs, strict, bundler
-resolution, JSX preserved) with the module paths of the
-configuration nearest the folder's root, so the same files give
-the same facts on every machine. The facts are syntax with what
-the checker resolves: a name carries the import that binds it and
-the declaration among the files read, a parameter the function it
-belongs to; types are written as the source states them, from
-TypeScript's syntax or a JSDoc comment, with which one it was.
+exactly, with package-lock.json committed. specarch pins the same
+version and refuses a dump that another one made. The dump keeps the
+format of ADR-087 (codeFacts 1), with the language javascript.
 
-In Go, Express applications and routers and Fastify instances and
-plugins are followed from where they are made, through use and
-register, with literal prefixes; the permission is read through the
-checks the implementation file names, matched by function and by
-module (a package's name, or the declaring file's path from the
-folder without its extension). A body comes from a validation
-schema the handler applies, Fastify's JSON Schema, the declared
-request type, or the fields the handler reads, in that order. zod,
-yup and joi object schemas of module-level variables are schemas
-named after the variable. React Router's routes are pages with
-their route; headings, form-library bindings and links give the
-title, fields and navigate actions, text from the default locale's
-catalogue. A JSDoc type is read as stated only under checkJs, and
-is otherwise a should question quoting the comment.
+The program is built over the files that dump-javascript.sh lists: the
+tracked sources and configuration files of a committed folder. Its
+compiler host reads those files and the library that TypeScript ships,
+and refuses every other read. So node_modules is never read, and a
+package's names are known only by the import that names them.
 
-Consequences: An Express, Fastify or React project is read from a committed dump;
-CI needs no Node. Running the reader needs Node and installs the
-compiler once with npm ci. A compiler upgrade is a release that
-makes every dump again. A client call to this system's own path is
-a should question until a question can name a method and a path;
-the implementation file names only permission checks, so a
-project's client wrapper, its component library's inputs and plain
-pages a file name gives wait for a key of their own. ORM models
-(Prisma, TypeORM, Sequelize), Next.js file content (step 19) and Vue
-(step 20) are read in later steps; Vue's script joins this program.
+The options are fixed (allowJs, strict, bundler resolution, JSX
+preserved). They take the module paths of the configuration nearest
+the folder's root. So the same files give the same facts on every
+machine.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 55 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-089.yaml#/decisions/ADR-089/context]
+The facts are syntax with what the checker resolves. A name carries
+the import that binds it and the declaration among the files read. A
+parameter carries the function that it belongs to. Types are written
+as the source states them, from TypeScript's syntax or a JSDoc
+comment, with which one it was.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 55 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 51 words, more than 25 for a description; sentence 6 has 56 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 9 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-089.yaml#/decisions/ADR-089/decision]
+In Go, the reader follows Express applications and routers, and
+Fastify instances and plugins, from where they are made. It follows
+them through use and register, with literal prefixes. It reads the
+permission through the checks that the implementation file names. It
+matches them by function and by module: a package's name, or the
+declaring file's path from the folder without its extension.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 43 words, more than 25 for a description; sentence 8 has 26 words, more than 25 for a description; sentence 9 has 49 words, more than 25 for a description; sentence 10 has 37 words, more than 25 for a description; sentence 12 has 38 words, more than 25 for a description; sentence 13 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-089.yaml#/decisions/ADR-089/why]
+A body comes from the first of these that the handler has:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-089.yaml#/decisions/ADR-089/consequences]
+- a validation schema that the handler applies;
+- Fastify's JSON Schema;
+- the declared request type;
+- the fields that the handler reads.
 
-**Insight:** Pinning 6.0.3 keeps the reader on an API that is documented and stable, and on a package with no dependency, so the SBOM is one package and nothing is fetched per platform; 7.x would tie the dump to an interface its authors mark unstable. A newer compiler may parse the same code into other nodes, so the version is held to the release as SwiftSyntax's is. Reading the tracked files alone is ADR-075's rule, and a host that refuses other reads enforces it instead of trusting the folder to hold no node_modules. It costs every type a package declares, so the idiom table keys on an import's module and name, which syntax gives, and not on the checker's types, which would be any. Fixed options keep the facts from depending on a configuration a package holds; checkJs is still read from each configuration file, since it decides how a JSDoc type is taken. The order of a body's sources follows what is checked at run time: a validation schema is applied to every request in both languages, so it is stated in both, and a JavaScript service with zod reads the same as its TypeScript twin. A declared type is a promise the compiler holds the code to, so it comes next. Fields read by name are what is left in plain JavaScript; writing them with no type keeps the definition readable and the types are one question. A JSDoc comment under checkJs is held to the code just as a TypeScript annotation is; without checkJs nothing holds it, and a comment that no longer says what the code does would be a confident wrong value, which the compiler principle forbids, so it is quoted and asked. A JavaScript number has no width, as an OpenAPI number with no format has none, so its width is asked, once for every number of the design and once for each setting, never guessed as a double. zod's properties are required unless optional and yup's and joi's only when required, because that is what each library checks. The router of React Router is what makes a component a screen, and a route is a page's route as the pages reader writes one; a link's text in the default locale is the label a person reads. Every surface is read from one dump with no build, no install and no browser, so a result shows early, and each guess is a question at its line, so a change someone asks for on seeing a screen or an operation is an answer to that question.
+zod, yup and joi object schemas of module-level variables are schemas
+named after the variable. React Router's routes are pages with their
+route. Headings, form-library bindings and links give the title,
+fields and navigate actions. Text comes from the default locale's
+catalogue. A JSDoc type is read as stated only under checkJs.
+Otherwise it is a should question that quotes the comment.
+
+Consequences: An Express, Fastify or React project is read from a committed dump,
+and CI needs no Node. The reader needs Node to run, and installs the
+compiler once with npm ci. A compiler upgrade is a release that makes
+every dump again.
+
+A client call to this system's own path is a should question until a
+question can name a method and a path. The implementation file names
+only permission checks. So three things wait for a key of their own.
+They are a project's client wrapper, its component library's inputs,
+and plain pages that a file name gives. ORM models (Prisma, TypeORM,
+Sequelize), Next.js file content (step 19) and Vue (step 20) are read
+in later steps. Vue's script joins this program.
+
+**Insight:** The pin on 6.0.3 keeps the reader on an API that is documented and stable, and on a package with no dependency. So the SBOM is one package, and nothing is fetched per platform. 7.x would tie the dump to an interface that its authors mark unstable. A newer compiler may parse the same code into other nodes. So the version is held to the release, as SwiftSyntax's is. The rule to read only the tracked files is ADR-075's. A host that refuses other reads enforces it, and does not trust the folder to hold no node_modules. It costs every type that a package declares. So the idiom table keys on an import's module and name, which syntax gives. It does not key on the checker's types, which would be any. Fixed options keep the facts from depending on a configuration that a package holds. checkJs is still read from each configuration file, since it decides how a JSDoc type is taken. The order of a body's sources follows what is checked at run time. A validation schema is applied to every request in both languages, so it is stated in both. A JavaScript service with zod reads the same as its TypeScript twin. A declared type is a promise that the compiler holds the code to, so it comes next. Fields read by name are what is left in plain JavaScript. They are written with no type, which keeps the definition readable, and the types are one question. Under checkJs, the compiler holds a JSDoc comment to the code, just as it holds a TypeScript annotation. Without checkJs, nothing holds it. A comment that no longer says what the code does would be a confident wrong value, which the compiler principle forbids. So it is quoted and asked. A JavaScript number has no width, as an OpenAPI number with no format has none. So its width is asked, once for every number of the design and once for each setting, and never guessed as a double. zod's properties are required unless optional. yup's and joi's are required only when marked required. That is what each library checks. The router of React Router is what makes a component a screen. A route is a page's route, as the pages reader writes one. A link's text in the default locale is the label that a person reads. Every surface is read from one dump with no build, no install and no browser, so a result shows early. Each guess is a question at its line. So a change that someone asks for on seeing a screen or an operation is an answer to that question.
 
 ### ADR-090: extract pages reads the Next.js files' code through the JavaScript reader's code-facts dump, given with --facts, so the router's folders stay the routes and the code answers what the folders cannot
 

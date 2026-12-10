@@ -4,66 +4,80 @@ decisions:
     title: A result is shown early and traced to its elements, and a remark from acceptance comes back as a change request that becomes a decision, a question or a rejection
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/context]
     context: |
-      People never write a complete specification. Some of it is left
-      out, some is wrong in a way nobody sees until the system is in
-      front of them, and the people who will use it attend the user
-      acceptance test rather than the requirements meetings, and ask
-      there for changes. SpecArch reads an incomplete specification and
-      marks its problems, but its path ends at code: documents are the
-      only result shown before approval, nothing generated names the
-      element it came from, and the change and defect records have no
-      acceptance phase, no build, no observed and expected, and no way
-      to say whether the specification was silent, wrong or right with
-      the need changed.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/decision]
+      People never write a complete specification. Some of it is left out.
+      Some is wrong in a way that nobody sees until the system is in front
+      of them. The people who will use it attend the user acceptance test,
+      not the requirements meetings, and ask there for changes.
+
+      SpecArch reads an incomplete specification and marks its problems, but
+      its path ends at code:
+
+      - documents are the only result shown before approval;
+      - nothing generated names the element that it came from;
+      - the change and defect records have no acceptance phase, no build,
+        and no observed and expected;
+      - they have no way to say whether the specification was silent,
+        wrong, or right with the need changed.
     decision: |
-      The loop is designed in docs/acceptance.md and reuses what exists.
-      A result is shown early: documents are written for an incomplete
-      specification, the marked draft of the owner's option B for ADR-066
-      is the build a tester runs, and every generated file names the specification's version
-      and digest. Every generated output carries the JSON pointer of the
-      element it came from, and the problem ids when marked; an
-      environment with trace true shows it to the tester and sends it in
-      an answer header, and no other environment shows it. A remark is a
-      change or defect record with phase acceptance, the build it is
-      against, where it was seen, what was observed and expected, and for
-      a change its cause: omitted, wrong, changed or unheard. Its analysis ends in
-      a decision that names the change request under answers, with the
-      elements it changes carrying origin decided; in an open question
-      the change names; or in a rejection. The changes document shows
-      what an open change reaches before it is made, and the approval
-      stays whole: it records the commit it was made at, and diff
-      against that commit shows the approver what changed and which
-      record covers it, its version check skipped when both sides have
+      docs/acceptance.md designs the loop, and the loop reuses what exists.
+
+      A result is shown early. Documents are written for an incomplete
+      specification. The marked draft of the owner's option B for ADR-066 is
+      the build that a tester runs. Every generated file names the
+      specification's version and digest.
+
+      Every generated output carries the JSON pointer of the element that it
+      came from, and the problem ids when marked. An environment with trace
+      true shows it to the tester and sends it in an answer header. No other
+      environment shows it.
+
+      A remark is a change or defect record with phase acceptance. It holds
+      the build that it is against, where it was seen, and what was observed
+      and expected. For a change, it also holds its cause: omitted, wrong,
+      changed or unheard.
+
+      Its analysis ends in one of three ways:
+
+      - a decision that names the change request under answers, with the
+        elements that it changes carrying origin decided;
+      - an open question that the change names;
+      - a rejection.
+
+      The changes document shows what an open change reaches before it is
+      made. The approval stays whole. It records the commit that it was made
+      at. diff against that commit shows the approver what changed and which
+      record covers it. diff skips its version check when both sides have
       the same version.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/consequences]
     consequences: |
-      The record schema, both validator builds, the generators, the
-      changes and releases documents and the deployment stage gain what
-      docs/acceptance.md lists, in the steps it numbers. A decision may
-      name a change request, a link from the specification to a record,
-      beside a citation of a communication record. The marked draft of
-      generate --unapproved is the build a tester runs before approval.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 2 is in the passive voice ("is applied by"); put who acts first; sentence 3 has 28 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-083.yaml#/decisions/ADR-083/why]
+      The record schema, both validator builds, the generators, the changes
+      and releases documents and the deployment stage gain what
+      docs/acceptance.md lists. They gain it in the steps that it numbers.
+
+      A decision may name a change request, a link from the specification to
+      a record, beside a citation of a communication record. The marked
+      draft of generate --unapproved is the build that a tester runs before
+      approval.
     why: |
-      A specification that compiles can still be the wrong one, and only
-      the people who use the system find out, by looking at it. A remark
-      that cannot name the element it is about is applied by guesswork,
-      and one applied to the generated code instead of the specification
-      is overwritten by the next generation. The JSON pointer is the id
-      the records, the problems and diff already use, so a tester's
-      remark lands where the analyst works without a second id scheme.
-      A pointer names the inside of the system, so it is shown only where
-      a tester needs it. The cause keeps apart what measures the
-      requirements work (omitted and wrong) from what is normal change,
-      and a defect stays measured against the specification, so triage
-      still has a reference. Approval stays of exactly what was read, as
-      ADR-019 says; diff makes reading again cheap without approving part
-      of a specification. The owner settled the four points of
-      docs/acceptance.md, section 8, on 2026-10-31, in ADR-221 to
-      ADR-224, which rest on this decision.
+      A specification that compiles can still be the wrong one. Only the
+      people who use the system find out, by looking at it. Somebody must
+      guess where to apply a remark that cannot name the element that it is
+      about. A remark applied to the generated code, and not to the
+      specification, is lost at the next generation.
+
+      The JSON pointer is the id that the records, the problems and diff
+      already use. So a tester's remark lands where the analyst works,
+      without a second id scheme. A pointer names the inside of the system,
+      so it is shown only where a tester needs it.
+
+      The cause keeps two things apart: what measures the requirements work
+      (omitted and wrong), and what is normal change. A defect stays
+      measured against the specification, so triage still has a reference.
+
+      Approval stays of exactly what was read, as ADR-019 says. diff makes a
+      second reading cheap, without approving part of a specification. The
+      owner settled the four points of docs/acceptance.md, section 8, on
+      2026-10-31, in ADR-221 to ADR-224, which rest on this decision.
     satisfies: [SA-57]
     cites:
       - source: iso-12207

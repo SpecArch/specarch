@@ -4,100 +4,118 @@ decisions:
     title: Go on net/http and the common routers is read by following the routers a module makes, and a permission through the checks its implementation file names
     status: accepted
     date: "2026-10-09"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/context]
     context: |
-      Step 15 of docs/extraction.md reads Go services that are not on
-      dxlib: net/http's ServeMux and the routers most Go services use,
-      chi, gin, echo and gorilla/mux. Unlike dxlib's NewEndPoint, none of
-      them names a route's permission at the registration: each project
-      writes its own check, as a wrapper around a handler, as middleware
-      on a route or a group, or as a call in the handler, and syntax
-      cannot tell a check from any other call. A router is also rarely
-      used where it is made: it is passed to functions that register on
-      it, grouped under prefixes, mounted on another, or kept in a field.
-      ServeMux, unlike the other four, cannot list its routes, so a
-      project that wants a route table hands its registration function a
-      recorder of its own. The ADR-075 rules hold: a fact only from a
-      literal or a known idiom, every guess a question at its line.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 8 has 58 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/decision]
+      Step 15 of docs/extraction.md reads Go services that are not on dxlib.
+      It reads net/http's ServeMux and the routers that most Go services
+      use: chi, gin, echo and gorilla/mux. Unlike dxlib's NewEndPoint, none
+      of them names a route's permission at the registration. Each project
+      writes its own check:
+
+      - as a wrapper around a handler;
+      - as middleware on a route or a group;
+      - as a call in the handler.
+
+      Syntax cannot tell a check from any other call. A router is also
+      rarely used where it is made. It is passed to functions that register
+      on it, grouped under prefixes, mounted on another, or kept in a field.
+
+      ServeMux, unlike the other four, cannot list its routes. So a project
+      that wants a route table hands its registration function a recorder of
+      its own. The ADR-075 rules hold: a fact only from a literal or a known
+      idiom, and every guess a question at its line.
     decision: |
-      The reader follows router values by syntax. A router is what a
-      library's constructor makes, a parameter or a struct field of a
-      router type, net/http's default mux, or a value of a type of the
-      module that has ServeMux's Handle or HandleFunc method, which is
-      read as a ServeMux, so a project's registration function may take
-      an interface its printer's recorder implements. The walk starts at
-      each function no call in the module names, follows calls of the
-      module's functions and methods with the routers they pass, on a
-      value whose type the reader knows (made as a literal, by new, or
-      returned by a function or method of the module, alone or with an
-      error), and walks every
-      function not reached with the routers it is given as routers whose
-      place is not known. A group, a Route, a Mount, a subrouter and a
-      ServeMux subtree handed to a router join their literal prefix; any
-      other prefix is a must question on the routes under it.
+      The reader follows router values by syntax. A router is one of these:
 
-      The project's permission check is named once, in the
-      implementation file, under bindings.http.permissionChecks: the
-      package it is declared in, its name (a function, or a type and a
-      method), and the argument, from 1, that carries the permission.
-      The key belongs to the binding, since a check is how the project
-      binds its HTTP interface, and it names the check in the words of
-      the source's own language, so the readers of JavaScript and Swift
-      take the same key. extract go reads the file given with
-      --implementation. A call of a named check with a literal
-      permission on a route's way, wrapping its handler, among its or
-      its group's middleware, applied with Use or With, or made in its
-      handler, gives the operation that permission; a gate on a setting
-      is looked for in the named check's own statements and in the
-      function it returns.
+      - what a library's constructor makes;
+      - a parameter or a struct field of a router type;
+      - net/http's default mux;
+      - a value of a type of the module that has ServeMux's Handle or
+        HandleFunc method.
 
-      A handler is read for the path parameters it reads, the JSON body
-      it decodes into a struct of the module, by encoding/json's rules,
-      and the go-playground/validator rules on that struct's tags that
-      the meta-model has keywords for. A call of net/http's client with
-      a literal method and absolute URL declares a dependency named
-      after the host. A flag declared by a literal name is a setting.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/why]
+      The reader reads such a value as a ServeMux. So a project's
+      registration function may take an interface that its printer's
+      recorder implements.
+
+      The walk starts at each function that no call in the module names. It
+      follows calls of the module's functions and methods with the routers
+      that they pass. It does so on a value whose type the reader knows.
+      Such a value is made as a literal or by new. A function or method of
+      the module can also return it, alone or with an error. Then it walks
+      every function not reached, with the routers that it is given, as
+      routers whose place is not known. A group, a Route, a Mount, a
+      subrouter and a ServeMux subtree handed to a router join their literal
+      prefix. Any other prefix is a must question on the routes under it.
+
+      The implementation file names the project's permission check once,
+      under bindings.http.permissionChecks. It gives the package that
+      declares the check, and its name (a function, or a type and a method).
+      It also gives the argument, from 1, that carries the permission. The
+      key belongs to the binding, since a check is how the project binds its
+      HTTP interface. It names the check in the words of the source's own
+      language. So the readers of JavaScript and Swift take the same key.
+      extract go reads the file given with --implementation.
+
+      A call of a named check with a literal permission on a route's way
+      gives the operation that permission. The call can wrap its handler. It
+      can be among its or its group's middleware, applied with Use or With.
+      It can also be made in its handler. The reader looks for a gate on a
+      setting in the named check's own statements, and in the function that
+      it returns.
+
+      The reader reads a handler for these:
+
+      - the path parameters that it reads;
+      - the JSON body that it decodes into a struct of the module, by
+        encoding/json's rules;
+      - the go-playground/validator rules on that struct's tags that the
+        meta-model has keywords for.
+
+      A call of net/http's client with a literal method and absolute URL
+      declares a dependency named after the host. A flag declared by a
+      literal name is a setting.
     why: |
-      Following router values, rather than matching a method name on any
-      receiver, keeps a call such as a cache's Get from being read as a
-      route: only a value the reader saw made, given or declared as a
-      router registers one. Reading a type of the module with
-      ServeMux's Handle method as a ServeMux is what lets a ServeMux
-      service keep a route table at all, since ServeMux lists nothing,
-      and the recorder pattern is how such a service prints one; it is
-      the method set ServeMux itself has, so it is no guess. A function
-      no call names is where a program's routing starts, as main or a
-      handler factory; walking the rest last, with routers of unknown
-      place, means a registration is never dropped, only asked about.
+      The reader follows router values, and does not match a method name on
+      any receiver. So it never reads a call such as a cache's Get as a
+      route. Only a value that the reader saw made, given or declared as a
+      router registers one.
 
-      A check named by the project, because syntax cannot tell a
-      permission check from any call that takes a string, and guessing
-      by a name such as Require would write a permission the code does
-      not check; ADR-076 noted that a router without dxlib's chain names
-      its check this way. Naming the argument, because checks differ in
-      where the permission goes (Require(permission, handler),
-      Allowed(request, permission)), and a rule of the reader's own about
-      it would be ambiguity.
+      The reader reads a type of the module with ServeMux's Handle method as
+      a ServeMux. That lets a ServeMux service keep a route table at all,
+      since ServeMux lists nothing. The recorder pattern is how such a
+      service prints one. It is the method set that ServeMux itself has, so
+      it is no guess.
 
-      encoding/json's rules for the body, since they are what the
-      handler accepts: a field with no tag goes on the wire by its Go
-      name, which is neither camelCase nor snake_case, so it is left out
-      with a line rather than renamed. A 64-bit integer is a must
-      question, as the validator's unsafe_integer rule and extract
-      openapi ask it, since encoding/json writes it as a number. Only
-      validator rules whose meaning a keyword holds exactly are written:
-      min and max count characters as minLength and maxLength do; dive,
-      cross-field rules and the like have no keyword and print a line.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-081.yaml#/decisions/ADR-081/consequences]
+      A function that no call names is where a program's routing starts, as
+      main or a handler factory. The rest is walked last, with routers of
+      unknown place. So a registration is never dropped, only asked about.
+
+      The project names the check, because syntax cannot tell a permission
+      check from any call that takes a string. A guess by a name such as
+      Require would write a permission that the code does not check. ADR-076
+      noted that a router without dxlib's chain names its check this way.
+      The project names the argument, because checks differ in where the
+      permission goes (Require(permission, handler), Allowed(request,
+      permission)). A rule of the reader's own about it would be ambiguity.
+
+      encoding/json's rules apply to the body, since they are what the
+      handler accepts. A field with no tag goes on the wire by its Go name,
+      which is neither camelCase nor snake_case. So the reader leaves it out
+      with a line, and does not rename it.
+
+      A 64-bit integer is a must question, as the validator's unsafe_integer
+      rule and extract openapi ask it, since encoding/json writes it as a
+      number. The reader writes only validator rules whose meaning a keyword
+      holds exactly. min and max count characters, as minLength and
+      maxLength do. dive, cross-field rules and the like have no keyword and
+      print a line.
     consequences: |
-      A ServeMux service that wants its routes merged keeps a recorder
-      in its route printer, as the lending desk does; a chi, gin or echo
-      service prints its routes with the router's own walk. A project's
-      implementation file names its check before extract reads
-      permissions, and without it every operation's permission is a
-      must question. Responses a handler writes, and models with a table
-      name (GORM, sqlc), are not read in this step; the catalogue stays
-      the source of the data model.
+      A ServeMux service that wants its routes merged keeps a recorder in
+      its route printer, as the lending desk does. A chi, gin or echo
+      service prints its routes with the router's own walk.
+
+      A project's implementation file names its check before extract reads
+      permissions. Without it, every operation's permission is a must
+      question. This step does not read the responses that a handler writes,
+      or models with a table name (GORM, sqlc). The catalogue stays the
+      source of the data model.
     satisfies: [SA-44]

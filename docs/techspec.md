@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 501 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 489 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -14235,190 +14235,226 @@ unchanged.
 
 Status: accepted, 2026-10-19.
 
-Context: The catalogue query listed a partition among the tables with nothing
-to tell it from a table: a partition is a pg_class row of relkind r
-or p like any table, and the query read only the relkind. The reader
-made an entity of every table, so a partitioned table with three
-partitions gave four entities with the same columns, three of them
-named after the partitions, each with the primary key and the
-indexes the partition takes from its table under the names
-PostgreSQL gives them. Every generated default and every index of
-the table was a could question once per partition, and check would
-have reported each partition as a table the specification does not
-hold (BUG-023).
+Context: The catalogue query listed a partition among the tables, with nothing
+to tell it from a table. A partition is a pg_class row of relkind r or
+p like any table, and the query read only the relkind. The reader made
+an entity of every table. So a partitioned table with three partitions
+gave four entities with the same columns, and three of them were named
+after the partitions. Each had the primary key and the indexes that
+the partition takes from its table, under the names that PostgreSQL
+gives them.
 
-Decision: The catalogue query prints for each table partitionBy, the partition
-key of a partitioned table as pg_get_partkeydef prints it,
-partitionOf, the schema and name of the table a partition is a
-partition of, and partitionBound, its bound as pg_get_expr prints
-it; and for each constraint and each index whether it is inherited,
-taken by a partition from its table (coninhcount or conparentid for
-a constraint, a pg_inherits row for an index).
+Every generated default and every index of the table was a could
+question once per partition. check would have reported each partition
+as a table that the specification does not hold (BUG-023).
 
-extract database reads a partition as the table it is a partition
-of, following partitionOf to the table that is no partition, so a
-partition of a partition is read as that table too. No entity is
-made for a partition. The table's entity cites its partitions in
-what the catalogue says of the table, and one could question at the
-entity lists every partition with its bound, the partition it is a
-partition of when that is not the table, and its own partition key
-when it is partitioned itself, saying that partitioning is physical
-design the meta-model cannot hold and that each partition is read as
-the table. What a partition takes from its table, its inherited
-constraints and indexes, is read once, at the table. What a partition
-has of its own is a could question at the entity citing the
-partition's entry, read as the table's: a constraint not inherited,
-an index not inherited that backs no constraint, and a column whose
-type, nullability, default, identity or generated expression differs
-from the table's. A foreign key that references a partition is read
-as a relation to that partition's table, with a could question
-saying so. A partition whose table the dump does not list is read as
-a table of its own, with a could question saying so, and its own
-partitions are read as it. A table that inherits from another
-through INHERITS is no partition and stays a table of its own. The
-counted line says how many of the tables are partitions when any
-is, and the wrote line then says one entity per table that is not a
-partition.
+Decision: The catalogue query prints these for each table:
 
-An index of a partitioned table, which pg_get_indexdef prints with
-ON ONLY, is a plain index as any other: the reader and check read
-ON ONLY as ON.
+- partitionBy, the partition key of a partitioned table, as
+  pg_get_partkeydef prints it;
+- partitionOf, the schema and name of the table that a partition is
+  a partition of;
+- partitionBound, its bound, as pg_get_expr prints it.
+
+For each constraint and each index, it prints whether it is inherited,
+taken by a partition from its table. For a constraint, that is
+coninhcount or conparentid. For an index, it is a pg_inherits row.
+
+extract database reads a partition as the table that it is a partition
+of. It follows partitionOf to the table that is no partition. So a
+partition of a partition is read as that table too. No entity is made
+for a partition.
+
+The table's entity cites its partitions in what the catalogue says of
+the table. One could question at the entity lists every partition with
+its bound. It also gives the partition that it is a partition of, when
+that is not the table. It gives its own partition key when it is
+partitioned itself. The question says that partitioning is physical
+design that the meta-model cannot hold, and that each partition is
+read as the table.
+
+What a partition takes from its table, its inherited constraints and
+indexes, is read once, at the table. What a partition has of its own
+is a could question at the entity that cites the partition's entry,
+read as the table's:
+
+- a constraint not inherited;
+- an index not inherited that backs no constraint;
+- a column whose type, nullability, default, identity or generated
+  expression differs from the table's.
+
+A foreign key that references a partition is read as a relation to
+that partition's table, with a could question that says so. A
+partition whose table the dump does not list is read as a table of its
+own, with a could question that says so. Its own partitions are read
+as it. A table that inherits from another through INHERITS is no
+partition, and stays a table of its own.
+
+When any table is a partition, the counted line says how many of the
+tables are partitions. The wrote line then says one entity per table
+that is not a partition.
+
+pg_get_indexdef prints an index of a partitioned table with ON ONLY.
+It is a plain index as any other. The reader and check read ON ONLY as
+ON.
 
 check compares the specification's tables with the tables of the
-catalogue that are not partitions. A partition is never compared,
-neither as a table the specification does not hold nor by its own
-constraints and indexes.
+catalogue that are not partitions. A partition is never compared. It
+is not compared as a table that the specification does not hold, nor
+by its own constraints and indexes.
 
-A dump made by the earlier catalogue query has none of the keys and
-reads as before, every table an entity.
+A dump made by the earlier catalogue query has none of the keys. It
+reads as before, with every table an entity.
 
-Consequences: The catalogue query prints three more keys per table and inherited
-per constraint and index; a project whose database has partitions
-makes its dump again to be read this way. The cases
-extract-database-partitioned-table and check-skips-a-partition cover
-a table partitioned by range with a default partition, a partition
-partitioned again by list, a partition's own default, check and
-index, and a check and an index on the partitioned table that every
-partition carries as inherited. The counted and wrote
-lines change only when a partition is in the dump. The mapping may
-gain partitioning later, when a project needs generate sql to write
-it; the could question goes then.
+Consequences: The catalogue query prints three more keys per table, and inherited
+per constraint and index. A project whose database has partitions
+makes its dump again, to be read this way.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-128.yaml#/decisions/ADR-128/context]
+The cases extract-database-partitioned-table and
+check-skips-a-partition cover these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 71 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 4 has 69 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; sentence 8 has 31 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; sentence 11 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-128.yaml#/decisions/ADR-128/decision]
+- a table partitioned by range with a default partition;
+- a partition partitioned again by list;
+- a partition's own default, check and index;
+- a check and an index on the partitioned table that every partition
+  carries as inherited.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 6 has 50 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 38 words, more than 25 for a description; sentence 10 has 42 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; sentence 12 has 29 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; sentence 14 has 42 words, more than 25 for a description; sentence 15 has 35 words, more than 25 for a description; sentence 17 has 36 words, more than 25 for a description; sentence 18 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-128.yaml#/decisions/ADR-128/why]
+The counted and wrote lines change only when a partition is in the
+dump. The mapping may gain partitioning later, when a project needs
+generate sql to write it. The could question goes then.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-128.yaml#/decisions/ADR-128/consequences]
-
-**Insight:** ISO SQL has no partitioning. It is each database's way of storing a table's rows, physical design like an index (ADR-121), and PostgreSQL says so itself: a query on a partitioned table reaches the rows of every partition, and a partition exists to hold some of the table's rows. The meta-model says what a record is and how it is kept, not where; an entity for a partition would be a second entity for the same records, and every question of the table asked once more for each partition. The table is what the migrations mean, so the partition is read as it. Partitioning is a could question and not a line in the implementation fragment because the mapping has no key for it. Writing one would take generate sql writing PARTITION BY and each partition's bound, the next migration attaching and detaching partitions, and the database gate comparing them: a design of its own, taken when a project needs the generated SQL to partition, as ADR-121 left the twin to the other readers. Until then the question keeps the partitions read and marked at the entity, which is the compiler test, and the answer to it is where the keyword's design starts. A partition's own constraint, index or column setting is a question and not an error, and not read as the table's, because the meta-model says a constraint for every record of the entity and the source says it for the rows of one partition. Reading it as the table's would claim more than the source says; leaving it out silently would lose it; so it is left out with a question citing the partition, where the reviewer sees what the source has. An inherited constraint or index is told from the partition's own by the catalogue, not by its name: PostgreSQL names an inherited index after the partition and the columns, and a user may name an index of their own the same way. A relation points at an entity, and a partition has none; its rows are the table's, so the relation to the table is what the source says, less narrowly, and the question says so rather than leaving the key out as a reference to a table that was never read. pg_get_indexdef prints ON ONLY for a partitioned table's index to say that the statement makes the index on the table alone, each partition having its own attached to it. The index is the table's, the mapping lists the table's indexes, and the partitions' copies are inherited, so ONLY is part of the dialect's spelling and not a difference. check skips a partition because generate sql writes one table per entity and the specification has no place for a partition until partitioning is a keyword; reporting each as not specified would be a difference the owner cannot settle in the specification. The table's columns and keys are compared through the table, and PostgreSQL holds a partition to its table's columns and gives it the table's constraints and indexes, so the comparison of the table covers them. A partition's own index or constraint is not compared, since the specification cannot hold it; extract's question is where it surfaces. The compiler test holds: nothing is refused or left unread, a dump of the earlier query reads as before, and every problem is a question at the entity, in the problems file and at the entry. The acceptance test holds: the tree shows one entity for the table at once, and a constraint a reviewer wants for every row is one constraint to add to the entity.
+**Insight:** ISO SQL has no partitioning. It is each database's way to store a table's rows. It is physical design like an index (ADR-121), and PostgreSQL says so itself. A query on a partitioned table reaches the rows of every partition. A partition exists to hold some of the table's rows. The meta-model says what a record is and how it is kept, not where. An entity for a partition would be a second entity for the same records. Every question of the table would be asked once more for each partition. The table is what the migrations mean, so the partition is read as it. Partitioning is a could question and not a line in the implementation fragment, because the mapping has no key for it. A key would need these: - generate sql writes PARTITION BY and each partition's bound; - the next migration attaches and detaches partitions; - the database gate compares them. That is a design of its own. It is taken when a project needs the generated SQL to partition, as ADR-121 left the twin to the other readers. Until then, the question keeps the partitions read and marked at the entity, which is the compiler test. The answer to it is where the keyword's design starts. A partition's own constraint, index or column setting is a question. It is not an error, and it is not read as the table's. The meta-model says a constraint for every record of the entity, and the source says it for the rows of one partition. A reading as the table's would claim more than the source says. A silent omission would lose it. So it is left out with a question that cites the partition, where the reviewer sees what the source has. The catalogue, and not the name, tells an inherited constraint or index from the partition's own. PostgreSQL names an inherited index after the partition and the columns. A user may name an index of their own the same way. A relation points at an entity, and a partition has none. Its rows are the table's. So the relation to the table is what the source says, less narrowly. The question says so. The key is not left out as a reference to a table that was never read. pg_get_indexdef prints ON ONLY for a partitioned table's index. It says that the statement makes the index on the table alone, and that each partition has its own attached to it. The index is the table's, and the mapping lists the table's indexes. The partitions' copies are inherited. So ONLY is part of the dialect's spelling, and not a difference. check skips a partition, because generate sql writes one table per entity. The specification has no place for a partition until partitioning is a keyword. A report of each as not specified would be a difference that the owner cannot settle in the specification. check compares the table's columns and keys through the table. PostgreSQL holds a partition to its table's columns, and gives it the table's constraints and indexes. So the comparison of the table covers them. A partition's own index or constraint is not compared, since the specification cannot hold it. extract's question is where it shows. The compiler test holds. Nothing is refused or left unread, and a dump of the earlier query reads as before. Every problem is a question at the entity, in the problems file and at the entry. The acceptance test holds. The tree shows one entity for the table at once. A constraint that a reviewer wants for every row is one constraint to add to the entity.
 
 ### ADR-129: An environment says who runs it, and one the customer runs is handed over as source, with a handover section and a handover document
 
 Status: accepted, 2026-10-19.
 
-Context: The deployment stage said what each environment is for and which
-one a release goes to next, and the implementation file said where
-each is installed and with which setting values. Every environment
-was read as one the team that builds the system installs and runs.
-A customer that takes the source into a repository of its own,
-builds it and runs production itself, as regulated customers such
-as banks do, had no place: the deployment guide described hosts
-the vendor does not have, and nothing said what the customer
-receives to build and run the system, nor what stays whose
-responsibility. How a release is built (the pinned toolchain, the
-base images, a reproducible build and its software bill of
-materials), how a build is put on a host, and what the hosts must
-provide had no keys either, so the deployment guide could not say
-them for the vendor's own environments.
+Context: The deployment stage said what each environment is for, and which one
+a release goes to next. The implementation file said where each is
+installed, and with which setting values. Every environment was read
+as one that the team that builds the system installs and runs.
+
+Some customers take the source into a repository of their own, build
+it, and run production themselves. Regulated customers such as banks
+do so. Such a customer had no place:
+
+- the deployment guide described hosts that the vendor does not
+  have;
+- nothing said what the customer receives to build and run the
+  system;
+- nothing said what stays whose responsibility.
+
+Some things had no keys either:
+
+- how a release is built: the pinned toolchain, the base images, a
+  reproducible build and its software bill of materials;
+- how a build is put on a host;
+- what the hosts must provide.
+
+So the deployment guide could not say them for the vendor's own
+environments.
 
 Decision: An environment carries runBy, a SpecArch keyword with two values:
-vendor, the team that builds the system installs and runs it;
-customer, the party that takes the system builds, installs and
-runs it on hosts of its own, from the handover. An environment
-without runBy is run by the vendor, which is the one meaning every
-environment had.
 
-A specification with an environment the customer runs holds
-handover, one object of the deployment stage, kept in
-deployment/handover.yaml: description, the handover in plain
-words; to, the stakeholder who receives it, by key; source, how
-the source of a release reaches them; and responsibilities, two
-lists of sentences, customer and vendor, saying what stays whose.
-It holds nothing another section already says: the settings and
-their secrets, the migrations, the release and rollback steps, the
-checks and the sign-off, the monitors, the libraries with their
-licences and the build are read from where they are.
+- vendor: the team that builds the system installs and runs it;
+- customer: the party that takes the system builds, installs and
+  runs it on hosts of its own, from the handover.
+
+The vendor runs an environment without runBy. That is the one meaning
+that every environment had.
+
+A specification with an environment that the customer runs holds
+handover. That is one object of the deployment stage, kept in
+deployment/handover.yaml. It has these keys:
+
+- description: the handover in plain words;
+- to: the stakeholder who receives it, by key;
+- source: how the source of a release reaches them;
+- responsibilities: two lists of sentences, customer and vendor,
+  that say what stays whose.
+
+It holds nothing that another section already says. These are read
+from where they are: the settings and their secrets, the migrations,
+and the release and rollback steps. So are the checks and the
+sign-off, the monitors, the libraries with their licences, and the
+build.
 
 backup and restore are two more procedures, one object each of the
-operation stage (operation/backup.yaml, operation/restore.yaml),
-with the steps of release and rollback: how the data of the live
-system is saved, and how saved data is put back.
+operation stage (operation/backup.yaml, operation/restore.yaml). They
+have the steps of release and rollback. backup says how the data of
+the live system is saved. restore says how saved data is put back.
 
-An implementation file's deployment gains three keys. build says
-how the artifact of a release is made from the source: description;
-task, the task of the file that builds it, by key; baseImages, each
-image the build starts from, by name and digest, with its purpose;
-reproducible, how a build of the same source on another machine is
-compared with the vendor's; and sbom, the task that writes the
-software bill of materials of the build and scans it, by key. method
-says how the build is put on the hosts: tool, files (what the tool
-reads, relative to the implementation file) and description.
-infrastructure says what the hosts must provide: cpu, memory,
-storage, network, ports and services, one sentence each.
+An implementation file's deployment gains three keys:
 
-The validator, in both builds, reports under the rule handover: an
-environment the customer runs while the specification has no
-handover, no release or no rollback (errors at runBy); a handover
-while no environment is run by the customer (an error at handover);
-and, as warnings at runBy, an environment the customer runs with no
-commissioning check in it, no monitor in it, or no backup and
-restore. A handover whose to names no stakeholder is the error
-stakeholder. An open must question that blocks the stage or the
-section holds the error or warning about that section. In an
-implementation file, a deployment that installs an environment the
-customer runs without build, method or infrastructure is an error
-at the deployment (handover), and a build whose task or sbom names
-no task of the file is the error build_task.
+- build says how the artifact of a release is made from the source.
+  It holds description, and task, the task of the file that builds it,
+  by key. It holds baseImages, each image that the build starts from,
+  by name and digest, with its purpose. It holds reproducible, how a
+  build of the same source on another machine is compared with the
+  vendor's. It holds sbom, the task that writes the software bill of
+  materials of the build and scans it, by key.
+- method says how the build is put on the hosts. It holds tool,
+  files (what the tool reads, relative to the implementation file),
+  and description.
+- infrastructure says what the hosts must provide. It holds cpu,
+  memory, storage, network, ports and services, one sentence each.
+
+The validator, in both builds, reports these under the rule handover:
+
+- errors at runBy: an environment that the customer runs while the
+  specification has no handover, no release or no rollback;
+- an error at handover: a handover while the customer runs no
+  environment;
+- warnings at runBy: an environment that the customer runs with no
+  commissioning check in it, no monitor in it, or no backup and
+  restore.
+
+A handover whose to names no stakeholder is the error stakeholder. An
+open must question that blocks the stage or the section holds the
+error or warning about that section. Take a deployment in an
+implementation file that installs an environment that the customer
+runs. Without build, method or infrastructure, it is an error at the
+deployment (handover). A build whose task or sbom names no task of the
+file is the error build_task.
 
 specarch document handover writes handover.md for the customer's
-engineers, who know nothing of SpecArch: what they receive, the
-responsibilities, how each implementation builds a release and the
-licences of its dependencies, what the hosts must provide, every
-setting, the migrations in order, how a release is installed and
-rolled back, backup and restore, what is watched, the checks to run
-after installing, the acceptance tests and the sign-off sheet. A
-specification whose implementation files name an output folder for
-it but that has no handover is passed over with a warning of rule
-handover, as ADR-073 passes over one that names no folder.
---audience external applies to it as to every other document. The
-deployment guide and the technical specification show who runs each
-environment once any environment says so, each installation's
-build, method and infrastructure, backup and restore after
-rollback, and the handover; a specification without the new keys
+engineers, who know nothing of SpecArch. It holds these:
+
+- what they receive, and the responsibilities;
+- how each implementation builds a release, and the licences of its
+  dependencies;
+- what the hosts must provide;
+- every setting, and the migrations in order;
+- how a release is installed and rolled back, and backup and
+  restore;
+- what is watched, and the checks to run after an install;
+- the acceptance tests and the sign-off sheet.
+
+Take a specification whose implementation files name an output folder
+for it, but that has no handover. document passes over it with a
+warning of rule handover, as ADR-073 passes over one that names no
+folder. --audience external applies to it as to every other document.
+
+Once any environment says who runs it, the deployment guide and the
+technical specification show who runs each environment. They show each
+installation's build, method and infrastructure, backup and restore
+after rollback, and the handover. A specification without the new keys
 gets the same documents as before.
 
 Consequences: The design and implementation schemas change, and with them the
-fragment schemas and the Swift embed; every map of sections in both
-builds lists handover, backup and restore. The library-lending
-example's production is run by the library's IT staff, with a
-handover, backup and restore procedures, and the Go
-implementation's build, method and infrastructure; its documents
-are regenerated, and CI checks its handover.md. The open questions
-document and gaps list the handover document among the outputs only
-for a specification that has a handover. A base image cannot be
-named without its digest.
+fragment schemas and the Swift embed. Every map of sections in both
+builds lists handover, backup and restore.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/context]
+The library's IT staff run the library-lending example's production.
+It has a handover, backup and restore procedures, and the Go
+implementation's build, method and infrastructure. Its documents are
+regenerated, and CI checks its handover.md.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 is in the passive voice ("is run by"); put who acts first; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 7 has 74 words, more than 25 for a description; sentence 10 has 68 words, more than 25 for a description; sentence 10 is in the passive voice ("is run by"); put who acts first; sentence 13 has 42 words, more than 25 for a description; sentence 14 has 69 words, more than 25 for a description; sentence 15 has 34 words, more than 25 for a description; sentence 17 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/decision]
+The open questions document and gaps list the handover document among
+the outputs only for a specification that has a handover. A base image
+cannot be named without its digest.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 is in the passive voice ("is pinned by"); put who acts first; sentence 11 has 35 words, more than 25 for a description; sentence 12 has 30 words, more than 25 for a description; sentence 14 has 38 words, more than 25 for a description; sentence 15 has 34 words, more than 25 for a description; sentence 16 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 2 is in the passive voice ("is run by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/consequences]
-
-**Insight:** ISO/IEC/IEEE 12207 names the two parties acquirer and supplier (6.1.1 and 6.1.2), and its transition process (6.4.10) installs the system in its operational environment without saying who does it. SpecArch writes customer and vendor because those are the words the people who read the documents use. The keyword is on the environment because that is where the question arises: a staging the vendor runs and a production the customer runs differ in nothing but who runs them, and one customer may run a staging of its own as well. The handover is a section of its own, and small, because almost all of what the customer receives is what the specification already holds for the vendor's own deployments; a second copy would drift, and one way to say one thing is the Low IQ Tax. What has no home is who receives it, how the source reaches them and what stays whose responsibility, so those are its keys. The receiver is a stakeholder because a handover goes to a role, never to a person, and the validator then checks the name as it checks every other. Backup and restore are procedures of the operation stage because they run on the live system through its life, like a monitor, not once at a release; they serve the vendor's own production as much as the customer's, which is why they are not keys of the handover. How a release is built and what the hosts must provide depend on the stack, so they are implementation: a Go service and a Java one of the same design need different memory and start from different base images. A base image is pinned by its digest because a tag moves, and a customer comparing a build with the vendor's needs the same input. The build names a task rather than carrying a command because the tasks are where the file keeps its commands. A missing handover, release or rollback is an error because the customer builds and installs the system from them, and a specification that marks an environment customer-run without them promises a handover it cannot make. The checks, the monitors, and backup with restore are warnings, as the traceability gaps are: a specification is written in order, and they are its to-do list for that environment. A must question that blocks the section is the one licence for the gap, as everywhere else. The handover document is a document like any other, so that --audience external stays the one way to leave internal elements out and the folder the implementation file names holds the document with every element, as ADR-119 decided. The compiler test holds: nothing is refused or left unread, every gap is a problem at the environment's runBy or at the deployment, and a specification without the keys reads and renders as before. The acceptance test holds: the customer's engineers see the handover document early, and a remark on it changes one key of the handover, one step of a procedure or one line of a deployment.
+**Insight:** ISO/IEC/IEEE 12207 names the two parties acquirer and supplier (6.1.1 and 6.1.2). Its transition process (6.4.10) installs the system in its operational environment, without a word about who does it. SpecArch writes customer and vendor, because those are the words that the people who read the documents use. The keyword is on the environment, because that is where the question comes up. A staging that the vendor runs and a production that the customer runs differ in nothing but who runs them. One customer may also run a staging of its own. The handover is a section of its own, and small. Almost all of what the customer receives is what the specification already holds for the vendor's own deployments. A second copy would drift, and one way to say one thing is the Low IQ Tax. What has no home is who receives it, how the source reaches them, and what stays whose responsibility. So those are its keys. The receiver is a stakeholder, because a handover goes to a role, never to a person. The validator then checks the name as it checks every other. Backup and restore are procedures of the operation stage, because they run on the live system through its life, like a monitor. They do not run once at a release. They serve the vendor's own production as much as the customer's. That is why they are not keys of the handover. How a release is built, and what the hosts must provide, depend on the stack. So they are implementation. A Go service and a Java one of the same design need different memory, and start from different base images. The build pins a base image by its digest, because a tag moves. A customer who compares a build with the vendor's needs the same input. The build names a task, and does not carry a command, because the tasks are where the file keeps its commands. A missing handover, release or rollback is an error, because the customer builds and installs the system from them. A specification that marks an environment customer-run without them promises a handover that it cannot make. The checks, the monitors, and backup with restore are warnings, as the traceability gaps are. A specification is written in order, and they are its to-do list for that environment. A must question that blocks the section is the one licence for the gap, as everywhere else. The handover document is a document like any other. So --audience external stays the one way to leave internal elements out. The folder that the implementation file names holds the document with every element, as ADR-119 decided. The compiler test holds. Nothing is refused or left unread. Every gap is a problem at the environment's runBy or at the deployment. A specification without the keys reads and renders as before. The acceptance test holds. The customer's engineers see the handover document early. A remark on it changes one key of the handover, one step of a procedure, or one line of a deployment.
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4.10: The transition process establishes the capability to provide the service in its operational environment. <https://www.iso.org/standard/63712.html>
 
@@ -14426,86 +14462,103 @@ named without its digest.
 
 Status: accepted, 2026-10-19.
 
-Context: A service on dxlib registers each endpoint with one call that is
-given, besides its method and URI, the list of parameters it takes
-(names, types, whether each must be sent, bounds and enums, nested
-children), the content type its body arrives in and the responses
-it may answer. dxlib reads and checks those parameters before the
-handler runs, and the handler then reads them through dxlib, or
-reads its body in a way of its own. extract go read only the names
-in a literal list, to check the handler's reads against them, and
-wrote each operation with no parameters, no body and no responses
-but the refusals its handler answers. The document dxlib emits has
-them, but only when the service's own dumper is run, and a service
-that registers through the call with no parameters declared emits
-an object that names nothing. Either way an operation could end up
-with an empty body or no success response, and nothing in the
-questions or the validator said so.
+Context: A service on dxlib registers each endpoint with one call. Besides its
+method and URI, the call gets these:
 
-Decision: extract go reads the parameter list, the content type and the
-response possibilities the registration call is given. Each is
-followed when it is a literal, a pointer to one, a name assigned one
-literal once, or a call to a function of the module whose one
-statement returns one; anything else is a must question naming the
-call and why it was not followed. A parameter is recognised by its
-keys, a composite literal with NameId and Type, and a response by
-StatusCode, whatever package declares their types, so a project's
-own helpers are read as long as they return a literal. Each
-parameter type is written in JSON Schema by dxlib's own table, as
-dxlib's emitter writes it, with the declaration's description,
-bounds, pattern, enum, const, default, annotations, children,
-items and map values, and the result goes through extract
-openapi's field writer: widths, wire names and every gap are
-handled as they are for the emitted document, so merging the two
-trees agrees. A parameter inside a list that is not read is written
-by its name alone, with a must question on it, and the rest of the
-list is written.
+- the list of parameters that it takes: names, types, whether each
+  must be sent, bounds and enums, and nested children;
+- the content type that its body arrives in;
+- the responses that it may answer.
 
-Where the parameters go follows dxlib's PreProcessRequest: a POST
-or PUT with a JSON, form or multipart content type takes them as
-its body's fields, one with an octet stream or plain text takes
-that body, and with no content type it takes none; their
-parameters, which dxlib reads from the X-Var header, print a line,
-since the meta-model holds no parameter carried in a header as
-JSON. A GET or DELETE takes them as query parameters, a name
-that is also a path segment included, since dxlib reads them from
-the query and not from the path. dxlib refuses every other method,
-PATCH among them, with 422 before the handler runs, so such a
-registration writes no parameter and asks a must question on the
-operation: writing its parameters in the query would say dxlib
-reads them where it reads nothing. A declared response is written
-under its status with its description and the object its data
-template gives, the problem the handler answers at that status
-beside it; its headers print a line. A declared success leaves
-only the descriptions not given to ask. A body that declares no
-parameter is written as any object, with a must question on its
-fields that names the registration and the handler.
+dxlib reads and checks those parameters before the handler runs. The
+handler then reads them through dxlib, or reads its body in a way of
+its own.
 
-The validator, in both builds, warns under request_body_open of a
-request body that is an object naming no property and not saying
-additionalProperties, and under success_response_missing of
-responses that are refusals alone, with no 1xx, 2xx or 3xx response
-and no default. A must question that blocks the operation, its body
-or its responses holds the warning, as it holds every other.
+extract go read only the names in a literal list, to check the
+handler's reads against them. It wrote each operation with no
+parameters and no body. Its only responses were the refusals that its
+handler answers.
 
-Consequences: The dxlib endpoint cases of extract go now write request bodies,
-query parameters and declared responses; their goldens change, and
-a new case covers the declarations. The notice board's two readings
-still merge with no key the trees disagree on, and the Go reading's
-question on the widths of its int64 fields is the one the document
-asks. A service that registers with no parameters declared gets a
-question on each body it takes, and every operation with refusals
-alone gets a warning until its success is written or asked.
+The document that dxlib emits has them, but only when the service's
+own dumper is run. A service that registers through the call with no
+parameters declared emits an object that names nothing. Either way, an
+operation could end up with an empty body or no success response.
+Nothing in the questions or the validator said so.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/context]
+Decision: extract go reads the parameter list, the content type and the response
+possibilities that the registration call gets. It follows each when it
+is one of these:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 47 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 3 is in the passive voice ("is recognised by"); put who acts first; sentence 4 has 62 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 5 is in the passive voice ("is written by"); put who acts first; sentence 6 has 68 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; sentence 12 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/decision]
+- a literal, or a pointer to one;
+- a name assigned one literal once;
+- a call to a function of the module whose one statement returns
+  one.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 9 has 28 words, more than 25 for a description; sentence 10 has 42 words, more than 25 for a description; sentence 10 is in the passive voice ("is kept by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/why]
+Anything else is a must question that names the call, and says why it
+was not followed.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/consequences]
+The reader recognises a parameter by its keys, a composite literal
+with NameId and Type. It recognises a response by StatusCode, whatever
+package declares their types. So a project's own helpers are read, as
+long as they return a literal.
 
-**Insight:** The registration is where a dxlib service says what an endpoint takes; a handler that reads its parameters through dxlib names none of them by itself, so a reader that looks only at the handler sees an endpoint that takes nothing. The emitted document is the better source when it exists (ADR-076), and this reading is what the source gives when it does not, written the same way so that the two meet in the merge rather than disagree. Recognising a declaration by its keys and not by its type's name is what lets a service's own helpers, or a fork of the library, be read without a table of their names; the keys are the library's contract, the package path is not. Following only a literal, a name assigned once and a function that only returns is what syntax can do without running the code; anything longer is a guess, and a guess is never written. A declared GET parameter whose name is also a path segment is a query parameter because that is where dxlib reads it: writing it as the path parameter would write a request the service does not read. JSON Schema reads an object with no properties as any object, which is a valid schema, so the meta-model cannot refuse it; but written by a reader, or by hand, it most often means the fields were not found. additionalProperties: true is the one way to say any object on purpose, as the field subset already says it (ADR-049). An operation with refusals alone is valid OpenAPI too, and the same reasoning holds: a generator and a test need the success. Both are warnings, as the traceability gaps are, because a specification is written in order; the must question a reader asks is the one licence for the gap. The compiler test holds: nothing is refused or left unread, a declaration not followed is a question at the operation, a parameter not read is kept by its name, and the empty body and the missing success are problems at the operation. The acceptance test holds: the operation's fields are there to show early, and a remark on one changes one field.
+dxlib's own table writes each parameter type in JSON Schema, as
+dxlib's emitter writes it. It keeps the declaration's description,
+bounds, pattern, enum, const, default, annotations, children, items
+and map values. The result goes through extract openapi's field
+writer. So widths, wire names and every gap are handled as they are
+for the emitted document, and a merge of the two trees agrees. The
+reader writes a parameter inside a list that it cannot read by its
+name alone, with a must question on it. The rest of the list is
+written.
+
+Where the parameters go follows dxlib's PreProcessRequest:
+
+- A POST or PUT with a JSON, form or multipart content type takes
+  them as its body's fields.
+- A POST or PUT with an octet stream or plain text takes that body.
+  With no content type, it takes none. Their parameters, which dxlib
+  reads from the X-Var header, print a line. The meta-model holds no
+  parameter carried in a header as JSON.
+- A GET or DELETE takes them as query parameters, including a name
+  that is also a path segment. dxlib reads them from the query and not
+  from the path.
+
+dxlib refuses every other method, PATCH among them, with 422 before
+the handler runs. So such a registration writes no parameter, and asks
+a must question on the operation. Its parameters written in the query
+would say that dxlib reads them where it reads nothing.
+
+A declared response is written under its status, with its description
+and the object that its data template gives. The problem that the
+handler answers at that status is beside it. Its headers print a line.
+A declared success leaves only the descriptions not given to ask. A
+body that declares no parameter is written as any object. It gets a
+must question on its fields that names the registration and the
+handler.
+
+The validator, in both builds, warns of two things:
+
+- under request_body_open, a request body that is an object that
+  names no property and does not say additionalProperties;
+- under success_response_missing, responses that are refusals alone,
+  with no 1xx, 2xx or 3xx response and no default.
+
+A must question that blocks the operation, its body or its responses
+holds the warning, as it holds every other.
+
+Consequences: The dxlib endpoint cases of extract go now write request bodies, query
+parameters and declared responses. Their goldens change, and a new
+case covers the declarations. The notice board's two readings still
+merge with no key that the trees disagree on. The Go reading's
+question on the widths of its int64 fields is the one that the
+document asks.
+
+A service that registers with no parameters declared gets a question
+on each body that it takes. Every operation with refusals alone gets a
+warning until its success is written or asked.
+
+**Insight:** The registration is where a dxlib service says what an endpoint takes. A handler that reads its parameters through dxlib names none of them by itself. So a reader that looks only at the handler sees an endpoint that takes nothing. The emitted document is the better source when it exists (ADR-076). This reading is what the source gives when it does not. It is written the same way, so that the two meet in the merge and do not disagree. The reader recognises a declaration by its keys, and not by its type's name. So a service's own helpers, or a fork of the library, can be read without a table of their names. The keys are the library's contract, and the package path is not. Syntax can follow only a literal, a name assigned once, and a function that only returns, without a run of the code. Anything longer is a guess, and a guess is never written. A declared GET parameter whose name is also a path segment is a query parameter, because that is where dxlib reads it. As the path parameter, it would describe a request that the service does not read. JSON Schema reads an object with no properties as any object, which is a valid schema. So the meta-model cannot refuse it. But when a reader, or a person, writes it, it most often means that the fields were not found. additionalProperties: true is the one way to say any object on purpose, as the field subset already says it (ADR-049). An operation with refusals alone is valid OpenAPI too, and the same reasoning holds: a generator and a test need the success. Both are warnings, as the traceability gaps are, because a specification is written in order. The must question that a reader asks is the one licence for the gap. The compiler test holds. Nothing is refused or left unread. A declaration not followed is a question at the operation. The reader keeps a parameter that it cannot read by its name. The empty body and the missing success are problems at the operation. The acceptance test holds. The operation's fields are there to show early, and a remark on one changes one field.
 
 ### ADR-131: The steps a request passes before an operation's handler are declared once as middlewares, and each operation lists the ones it runs
 

@@ -4,118 +4,139 @@ decisions:
     title: The Go reader reads what an endpoint declares where it is registered, and an operation whose body or success is not written is a warning
     status: accepted
     date: "2026-10-19"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/context]
     context: |
-      A service on dxlib registers each endpoint with one call that is
-      given, besides its method and URI, the list of parameters it takes
-      (names, types, whether each must be sent, bounds and enums, nested
-      children), the content type its body arrives in and the responses
-      it may answer. dxlib reads and checks those parameters before the
-      handler runs, and the handler then reads them through dxlib, or
-      reads its body in a way of its own. extract go read only the names
-      in a literal list, to check the handler's reads against them, and
-      wrote each operation with no parameters, no body and no responses
-      but the refusals its handler answers. The document dxlib emits has
-      them, but only when the service's own dumper is run, and a service
-      that registers through the call with no parameters declared emits
-      an object that names nothing. Either way an operation could end up
-      with an empty body or no success response, and nothing in the
-      questions or the validator said so.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 47 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 3 is in the passive voice ("is recognised by"); put who acts first; sentence 4 has 62 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 5 is in the passive voice ("is written by"); put who acts first; sentence 6 has 68 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 44 words, more than 25 for a description; sentence 9 has 33 words, more than 25 for a description; sentence 12 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/decision]
+      A service on dxlib registers each endpoint with one call. Besides its
+      method and URI, the call gets these:
+
+      - the list of parameters that it takes: names, types, whether each
+        must be sent, bounds and enums, and nested children;
+      - the content type that its body arrives in;
+      - the responses that it may answer.
+
+      dxlib reads and checks those parameters before the handler runs. The
+      handler then reads them through dxlib, or reads its body in a way of
+      its own.
+
+      extract go read only the names in a literal list, to check the
+      handler's reads against them. It wrote each operation with no
+      parameters and no body. Its only responses were the refusals that its
+      handler answers.
+
+      The document that dxlib emits has them, but only when the service's
+      own dumper is run. A service that registers through the call with no
+      parameters declared emits an object that names nothing. Either way, an
+      operation could end up with an empty body or no success response.
+      Nothing in the questions or the validator said so.
     decision: |
-      extract go reads the parameter list, the content type and the
-      response possibilities the registration call is given. Each is
-      followed when it is a literal, a pointer to one, a name assigned one
-      literal once, or a call to a function of the module whose one
-      statement returns one; anything else is a must question naming the
-      call and why it was not followed. A parameter is recognised by its
-      keys, a composite literal with NameId and Type, and a response by
-      StatusCode, whatever package declares their types, so a project's
-      own helpers are read as long as they return a literal. Each
-      parameter type is written in JSON Schema by dxlib's own table, as
-      dxlib's emitter writes it, with the declaration's description,
-      bounds, pattern, enum, const, default, annotations, children,
-      items and map values, and the result goes through extract
-      openapi's field writer: widths, wire names and every gap are
-      handled as they are for the emitted document, so merging the two
-      trees agrees. A parameter inside a list that is not read is written
-      by its name alone, with a must question on it, and the rest of the
-      list is written.
+      extract go reads the parameter list, the content type and the response
+      possibilities that the registration call gets. It follows each when it
+      is one of these:
 
-      Where the parameters go follows dxlib's PreProcessRequest: a POST
-      or PUT with a JSON, form or multipart content type takes them as
-      its body's fields, one with an octet stream or plain text takes
-      that body, and with no content type it takes none; their
-      parameters, which dxlib reads from the X-Var header, print a line,
-      since the meta-model holds no parameter carried in a header as
-      JSON. A GET or DELETE takes them as query parameters, a name
-      that is also a path segment included, since dxlib reads them from
-      the query and not from the path. dxlib refuses every other method,
-      PATCH among them, with 422 before the handler runs, so such a
-      registration writes no parameter and asks a must question on the
-      operation: writing its parameters in the query would say dxlib
-      reads them where it reads nothing. A declared response is written
-      under its status with its description and the object its data
-      template gives, the problem the handler answers at that status
-      beside it; its headers print a line. A declared success leaves
-      only the descriptions not given to ask. A body that declares no
-      parameter is written as any object, with a must question on its
-      fields that names the registration and the handler.
+      - a literal, or a pointer to one;
+      - a name assigned one literal once;
+      - a call to a function of the module whose one statement returns
+        one.
 
-      The validator, in both builds, warns under request_body_open of a
-      request body that is an object naming no property and not saying
-      additionalProperties, and under success_response_missing of
-      responses that are refusals alone, with no 1xx, 2xx or 3xx response
-      and no default. A must question that blocks the operation, its body
-      or its responses holds the warning, as it holds every other.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 9 has 28 words, more than 25 for a description; sentence 10 has 42 words, more than 25 for a description; sentence 10 is in the passive voice ("is kept by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/why]
+      Anything else is a must question that names the call, and says why it
+      was not followed.
+
+      The reader recognises a parameter by its keys, a composite literal
+      with NameId and Type. It recognises a response by StatusCode, whatever
+      package declares their types. So a project's own helpers are read, as
+      long as they return a literal.
+
+      dxlib's own table writes each parameter type in JSON Schema, as
+      dxlib's emitter writes it. It keeps the declaration's description,
+      bounds, pattern, enum, const, default, annotations, children, items
+      and map values. The result goes through extract openapi's field
+      writer. So widths, wire names and every gap are handled as they are
+      for the emitted document, and a merge of the two trees agrees. The
+      reader writes a parameter inside a list that it cannot read by its
+      name alone, with a must question on it. The rest of the list is
+      written.
+
+      Where the parameters go follows dxlib's PreProcessRequest:
+
+      - A POST or PUT with a JSON, form or multipart content type takes
+        them as its body's fields.
+      - A POST or PUT with an octet stream or plain text takes that body.
+        With no content type, it takes none. Their parameters, which dxlib
+        reads from the X-Var header, print a line. The meta-model holds no
+        parameter carried in a header as JSON.
+      - A GET or DELETE takes them as query parameters, including a name
+        that is also a path segment. dxlib reads them from the query and not
+        from the path.
+
+      dxlib refuses every other method, PATCH among them, with 422 before
+      the handler runs. So such a registration writes no parameter, and asks
+      a must question on the operation. Its parameters written in the query
+      would say that dxlib reads them where it reads nothing.
+
+      A declared response is written under its status, with its description
+      and the object that its data template gives. The problem that the
+      handler answers at that status is beside it. Its headers print a line.
+      A declared success leaves only the descriptions not given to ask. A
+      body that declares no parameter is written as any object. It gets a
+      must question on its fields that names the registration and the
+      handler.
+
+      The validator, in both builds, warns of two things:
+
+      - under request_body_open, a request body that is an object that
+        names no property and does not say additionalProperties;
+      - under success_response_missing, responses that are refusals alone,
+        with no 1xx, 2xx or 3xx response and no default.
+
+      A must question that blocks the operation, its body or its responses
+      holds the warning, as it holds every other.
     why: |
-      The registration is where a dxlib service says what an endpoint
-      takes; a handler that reads its parameters through dxlib names none
-      of them by itself, so a reader that looks only at the handler sees
-      an endpoint that takes nothing. The emitted document is the better
-      source when it exists (ADR-076), and this reading is what the
-      source gives when it does not, written the same way so that the two
-      meet in the merge rather than disagree.
+      The registration is where a dxlib service says what an endpoint takes.
+      A handler that reads its parameters through dxlib names none of them
+      by itself. So a reader that looks only at the handler sees an endpoint
+      that takes nothing. The emitted document is the better source when it
+      exists (ADR-076). This reading is what the source gives when it does
+      not. It is written the same way, so that the two meet in the merge and
+      do not disagree.
 
-      Recognising a declaration by its keys and not by its type's name is
-      what lets a service's own helpers, or a fork of the library, be read
-      without a table of their names; the keys are the library's
-      contract, the package path is not. Following only a literal, a name
-      assigned once and a function that only returns is what syntax can
-      do without running the code; anything longer is a guess, and a
-      guess is never written.
+      The reader recognises a declaration by its keys, and not by its type's
+      name. So a service's own helpers, or a fork of the library, can be
+      read without a table of their names. The keys are the library's
+      contract, and the package path is not. Syntax can follow only a
+      literal, a name assigned once, and a function that only returns,
+      without a run of the code. Anything longer is a guess, and a guess is
+      never written.
 
-      A declared GET parameter whose name is also a path segment is a
-      query parameter because that is where dxlib reads it: writing it as
-      the path parameter would write a request the service does not
-      read.
+      A declared GET parameter whose name is also a path segment is a query
+      parameter, because that is where dxlib reads it. As the path
+      parameter, it would describe a request that the service does not read.
 
-      JSON Schema reads an object with no properties as any object, which
-      is a valid schema, so the meta-model cannot refuse it; but written
-      by a reader, or by hand, it most often means the fields were not
-      found. additionalProperties: true is the one way to say any object
-      on purpose, as the field subset already says it (ADR-049). An
-      operation with refusals alone is valid OpenAPI too, and the same
+      JSON Schema reads an object with no properties as any object, which is
+      a valid schema. So the meta-model cannot refuse it. But when a reader,
+      or a person, writes it, it most often means that the fields were not
+      found. additionalProperties: true is the one way to say any object on
+      purpose, as the field subset already says it (ADR-049).
+
+      An operation with refusals alone is valid OpenAPI too, and the same
       reasoning holds: a generator and a test need the success. Both are
       warnings, as the traceability gaps are, because a specification is
-      written in order; the must question a reader asks is the one
+      written in order. The must question that a reader asks is the one
       licence for the gap.
 
-      The compiler test holds: nothing is refused or left unread, a
-      declaration not followed is a question at the operation, a
-      parameter not read is kept by its name, and the empty body and the
-      missing success are problems at the operation. The acceptance test
-      holds: the operation's fields are there to show early, and a remark
-      on one changes one field.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-130.yaml#/decisions/ADR-130/consequences]
+      The compiler test holds. Nothing is refused or left unread. A
+      declaration not followed is a question at the operation. The reader
+      keeps a parameter that it cannot read by its name. The empty body and
+      the missing success are problems at the operation. The acceptance test
+      holds. The operation's fields are there to show early, and a remark on
+      one changes one field.
     consequences: |
-      The dxlib endpoint cases of extract go now write request bodies,
-      query parameters and declared responses; their goldens change, and
-      a new case covers the declarations. The notice board's two readings
-      still merge with no key the trees disagree on, and the Go reading's
-      question on the widths of its int64 fields is the one the document
-      asks. A service that registers with no parameters declared gets a
-      question on each body it takes, and every operation with refusals
-      alone gets a warning until its success is written or asked.
+      The dxlib endpoint cases of extract go now write request bodies, query
+      parameters and declared responses. Their goldens change, and a new
+      case covers the declarations. The notice board's two readings still
+      merge with no key that the trees disagree on. The Go reading's
+      question on the widths of its int64 fields is the one that the
+      document asks.
+
+      A service that registers with no parameters declared gets a question
+      on each body that it takes. Every operation with refusals alone gets a
+      warning until its success is written or asked.
     satisfies: [SA-44, SA-34]

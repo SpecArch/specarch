@@ -4,155 +4,185 @@ decisions:
     title: An environment says who runs it, and one the customer runs is handed over as source, with a handover section and a handover document
     status: accepted
     date: "2026-10-19"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/context]
     context: |
-      The deployment stage said what each environment is for and which
-      one a release goes to next, and the implementation file said where
-      each is installed and with which setting values. Every environment
-      was read as one the team that builds the system installs and runs.
-      A customer that takes the source into a repository of its own,
-      builds it and runs production itself, as regulated customers such
-      as banks do, had no place: the deployment guide described hosts
-      the vendor does not have, and nothing said what the customer
-      receives to build and run the system, nor what stays whose
-      responsibility. How a release is built (the pinned toolchain, the
-      base images, a reproducible build and its software bill of
-      materials), how a build is put on a host, and what the hosts must
-      provide had no keys either, so the deployment guide could not say
-      them for the vendor's own environments.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 is in the passive voice ("is run by"); put who acts first; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 7 has 74 words, more than 25 for a description; sentence 10 has 68 words, more than 25 for a description; sentence 10 is in the passive voice ("is run by"); put who acts first; sentence 13 has 42 words, more than 25 for a description; sentence 14 has 69 words, more than 25 for a description; sentence 15 has 34 words, more than 25 for a description; sentence 17 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/decision]
+      The deployment stage said what each environment is for, and which one
+      a release goes to next. The implementation file said where each is
+      installed, and with which setting values. Every environment was read
+      as one that the team that builds the system installs and runs.
+
+      Some customers take the source into a repository of their own, build
+      it, and run production themselves. Regulated customers such as banks
+      do so. Such a customer had no place:
+
+      - the deployment guide described hosts that the vendor does not
+        have;
+      - nothing said what the customer receives to build and run the
+        system;
+      - nothing said what stays whose responsibility.
+
+      Some things had no keys either:
+
+      - how a release is built: the pinned toolchain, the base images, a
+        reproducible build and its software bill of materials;
+      - how a build is put on a host;
+      - what the hosts must provide.
+
+      So the deployment guide could not say them for the vendor's own
+      environments.
     decision: |
       An environment carries runBy, a SpecArch keyword with two values:
-      vendor, the team that builds the system installs and runs it;
-      customer, the party that takes the system builds, installs and
-      runs it on hosts of its own, from the handover. An environment
-      without runBy is run by the vendor, which is the one meaning every
-      environment had.
 
-      A specification with an environment the customer runs holds
-      handover, one object of the deployment stage, kept in
-      deployment/handover.yaml: description, the handover in plain
-      words; to, the stakeholder who receives it, by key; source, how
-      the source of a release reaches them; and responsibilities, two
-      lists of sentences, customer and vendor, saying what stays whose.
-      It holds nothing another section already says: the settings and
-      their secrets, the migrations, the release and rollback steps, the
-      checks and the sign-off, the monitors, the libraries with their
-      licences and the build are read from where they are.
+      - vendor: the team that builds the system installs and runs it;
+      - customer: the party that takes the system builds, installs and
+        runs it on hosts of its own, from the handover.
+
+      The vendor runs an environment without runBy. That is the one meaning
+      that every environment had.
+
+      A specification with an environment that the customer runs holds
+      handover. That is one object of the deployment stage, kept in
+      deployment/handover.yaml. It has these keys:
+
+      - description: the handover in plain words;
+      - to: the stakeholder who receives it, by key;
+      - source: how the source of a release reaches them;
+      - responsibilities: two lists of sentences, customer and vendor,
+        that say what stays whose.
+
+      It holds nothing that another section already says. These are read
+      from where they are: the settings and their secrets, the migrations,
+      and the release and rollback steps. So are the checks and the
+      sign-off, the monitors, the libraries with their licences, and the
+      build.
 
       backup and restore are two more procedures, one object each of the
-      operation stage (operation/backup.yaml, operation/restore.yaml),
-      with the steps of release and rollback: how the data of the live
-      system is saved, and how saved data is put back.
+      operation stage (operation/backup.yaml, operation/restore.yaml). They
+      have the steps of release and rollback. backup says how the data of
+      the live system is saved. restore says how saved data is put back.
 
-      An implementation file's deployment gains three keys. build says
-      how the artifact of a release is made from the source: description;
-      task, the task of the file that builds it, by key; baseImages, each
-      image the build starts from, by name and digest, with its purpose;
-      reproducible, how a build of the same source on another machine is
-      compared with the vendor's; and sbom, the task that writes the
-      software bill of materials of the build and scans it, by key. method
-      says how the build is put on the hosts: tool, files (what the tool
-      reads, relative to the implementation file) and description.
-      infrastructure says what the hosts must provide: cpu, memory,
-      storage, network, ports and services, one sentence each.
+      An implementation file's deployment gains three keys:
 
-      The validator, in both builds, reports under the rule handover: an
-      environment the customer runs while the specification has no
-      handover, no release or no rollback (errors at runBy); a handover
-      while no environment is run by the customer (an error at handover);
-      and, as warnings at runBy, an environment the customer runs with no
-      commissioning check in it, no monitor in it, or no backup and
-      restore. A handover whose to names no stakeholder is the error
-      stakeholder. An open must question that blocks the stage or the
-      section holds the error or warning about that section. In an
-      implementation file, a deployment that installs an environment the
-      customer runs without build, method or infrastructure is an error
-      at the deployment (handover), and a build whose task or sbom names
-      no task of the file is the error build_task.
+      - build says how the artifact of a release is made from the source.
+        It holds description, and task, the task of the file that builds it,
+        by key. It holds baseImages, each image that the build starts from,
+        by name and digest, with its purpose. It holds reproducible, how a
+        build of the same source on another machine is compared with the
+        vendor's. It holds sbom, the task that writes the software bill of
+        materials of the build and scans it, by key.
+      - method says how the build is put on the hosts. It holds tool,
+        files (what the tool reads, relative to the implementation file),
+        and description.
+      - infrastructure says what the hosts must provide. It holds cpu,
+        memory, storage, network, ports and services, one sentence each.
+
+      The validator, in both builds, reports these under the rule handover:
+
+      - errors at runBy: an environment that the customer runs while the
+        specification has no handover, no release or no rollback;
+      - an error at handover: a handover while the customer runs no
+        environment;
+      - warnings at runBy: an environment that the customer runs with no
+        commissioning check in it, no monitor in it, or no backup and
+        restore.
+
+      A handover whose to names no stakeholder is the error stakeholder. An
+      open must question that blocks the stage or the section holds the
+      error or warning about that section. Take a deployment in an
+      implementation file that installs an environment that the customer
+      runs. Without build, method or infrastructure, it is an error at the
+      deployment (handover). A build whose task or sbom names no task of the
+      file is the error build_task.
 
       specarch document handover writes handover.md for the customer's
-      engineers, who know nothing of SpecArch: what they receive, the
-      responsibilities, how each implementation builds a release and the
-      licences of its dependencies, what the hosts must provide, every
-      setting, the migrations in order, how a release is installed and
-      rolled back, backup and restore, what is watched, the checks to run
-      after installing, the acceptance tests and the sign-off sheet. A
-      specification whose implementation files name an output folder for
-      it but that has no handover is passed over with a warning of rule
-      handover, as ADR-073 passes over one that names no folder.
-      --audience external applies to it as to every other document. The
-      deployment guide and the technical specification show who runs each
-      environment once any environment says so, each installation's
-      build, method and infrastructure, backup and restore after
-      rollback, and the handover; a specification without the new keys
+      engineers, who know nothing of SpecArch. It holds these:
+
+      - what they receive, and the responsibilities;
+      - how each implementation builds a release, and the licences of its
+        dependencies;
+      - what the hosts must provide;
+      - every setting, and the migrations in order;
+      - how a release is installed and rolled back, and backup and
+        restore;
+      - what is watched, and the checks to run after an install;
+      - the acceptance tests and the sign-off sheet.
+
+      Take a specification whose implementation files name an output folder
+      for it, but that has no handover. document passes over it with a
+      warning of rule handover, as ADR-073 passes over one that names no
+      folder. --audience external applies to it as to every other document.
+
+      Once any environment says who runs it, the deployment guide and the
+      technical specification show who runs each environment. They show each
+      installation's build, method and infrastructure, backup and restore
+      after rollback, and the handover. A specification without the new keys
       gets the same documents as before.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 is in the passive voice ("is pinned by"); put who acts first; sentence 11 has 35 words, more than 25 for a description; sentence 12 has 30 words, more than 25 for a description; sentence 14 has 38 words, more than 25 for a description; sentence 15 has 34 words, more than 25 for a description; sentence 16 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/why]
     why: |
-      ISO/IEC/IEEE 12207 names the two parties acquirer and supplier
-      (6.1.1 and 6.1.2), and its transition process (6.4.10) installs the
-      system in its operational environment without saying who does it.
-      SpecArch writes customer and vendor because those are the words the
-      people who read the documents use. The keyword is on the
-      environment because that is where the question arises: a staging
-      the vendor runs and a production the customer runs differ in
-      nothing but who runs them, and one customer may run a staging of
-      its own as well.
+      ISO/IEC/IEEE 12207 names the two parties acquirer and supplier (6.1.1
+      and 6.1.2). Its transition process (6.4.10) installs the system in its
+      operational environment, without a word about who does it. SpecArch
+      writes customer and vendor, because those are the words that the
+      people who read the documents use.
 
-      The handover is a section of its own, and small, because almost
-      all of what the customer receives is what the specification already
-      holds for the vendor's own deployments; a second copy would drift,
-      and one way to say one thing is the Low IQ Tax. What has no home is
-      who receives it, how the source reaches them and what stays whose
-      responsibility, so those are its keys. The receiver is a
-      stakeholder because a handover goes to a role, never to a person,
-      and the validator then checks the name as it checks every other.
+      The keyword is on the environment, because that is where the question
+      comes up. A staging that the vendor runs and a production that the
+      customer runs differ in nothing but who runs them. One customer may
+      also run a staging of its own.
 
-      Backup and restore are procedures of the operation stage because
-      they run on the live system through its life, like a monitor, not
-      once at a release; they serve the vendor's own production as much
-      as the customer's, which is why they are not keys of the handover.
+      The handover is a section of its own, and small. Almost all of what
+      the customer receives is what the specification already holds for the
+      vendor's own deployments. A second copy would drift, and one way to
+      say one thing is the Low IQ Tax. What has no home is who receives it,
+      how the source reaches them, and what stays whose responsibility. So
+      those are its keys. The receiver is a stakeholder, because a handover
+      goes to a role, never to a person. The validator then checks the name
+      as it checks every other.
 
-      How a release is built and what the hosts must provide depend on
-      the stack, so they are implementation: a Go service and a Java one
-      of the same design need different memory and start from different
-      base images. A base image is pinned by its digest because a tag
-      moves, and a customer comparing a build with the vendor's needs
-      the same input. The build names a task rather than carrying a
-      command because the tasks are where the file keeps its commands.
+      Backup and restore are procedures of the operation stage, because they
+      run on the live system through its life, like a monitor. They do not
+      run once at a release. They serve the vendor's own production as much
+      as the customer's. That is why they are not keys of the handover.
 
-      A missing handover, release or rollback is an error because the
-      customer builds and installs the system from them, and a
-      specification that marks an environment customer-run without them
-      promises a handover it cannot make. The checks, the monitors, and
-      backup with restore are warnings, as the traceability gaps are: a
+      How a release is built, and what the hosts must provide, depend on the
+      stack. So they are implementation. A Go service and a Java one of the
+      same design need different memory, and start from different base
+      images. The build pins a base image by its digest, because a tag
+      moves. A customer who compares a build with the vendor's needs the
+      same input. The build names a task, and does not carry a command,
+      because the tasks are where the file keeps its commands.
+
+      A missing handover, release or rollback is an error, because the
+      customer builds and installs the system from them. A specification
+      that marks an environment customer-run without them promises a
+      handover that it cannot make. The checks, the monitors, and backup
+      with restore are warnings, as the traceability gaps are. A
       specification is written in order, and they are its to-do list for
-      that environment. A must question that blocks the section is the
-      one licence for the gap, as everywhere else.
+      that environment. A must question that blocks the section is the one
+      licence for the gap, as everywhere else.
 
-      The handover document is a document like any other, so that
-      --audience external stays the one way to leave internal elements
-      out and the folder the implementation file names holds the
-      document with every element, as ADR-119 decided.
+      The handover document is a document like any other. So --audience
+      external stays the one way to leave internal elements out. The folder
+      that the implementation file names holds the document with every
+      element, as ADR-119 decided.
 
-      The compiler test holds: nothing is refused or left unread, every
-      gap is a problem at the environment's runBy or at the deployment,
-      and a specification without the keys reads and renders as before.
-      The acceptance test holds: the customer's engineers see the
-      handover document early, and a remark on it changes one key of the
-      handover, one step of a procedure or one line of a deployment.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 2 is in the passive voice ("is run by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-129.yaml#/decisions/ADR-129/consequences]
+      The compiler test holds. Nothing is refused or left unread. Every gap
+      is a problem at the environment's runBy or at the deployment. A
+      specification without the keys reads and renders as before. The
+      acceptance test holds. The customer's engineers see the handover
+      document early. A remark on it changes one key of the handover, one
+      step of a procedure, or one line of a deployment.
     consequences: |
       The design and implementation schemas change, and with them the
-      fragment schemas and the Swift embed; every map of sections in both
-      builds lists handover, backup and restore. The library-lending
-      example's production is run by the library's IT staff, with a
-      handover, backup and restore procedures, and the Go
-      implementation's build, method and infrastructure; its documents
-      are regenerated, and CI checks its handover.md. The open questions
-      document and gaps list the handover document among the outputs only
-      for a specification that has a handover. A base image cannot be
-      named without its digest.
+      fragment schemas and the Swift embed. Every map of sections in both
+      builds lists handover, backup and restore.
+
+      The library's IT staff run the library-lending example's production.
+      It has a handover, backup and restore procedures, and the Go
+      implementation's build, method and infrastructure. Its documents are
+      regenerated, and CI checks its handover.md.
+
+      The open questions document and gaps list the handover document among
+      the outputs only for a specification that has a handover. A base image
+      cannot be named without its digest.
     satisfies: [SA-12, SA-16, SA-73]
     cites:
       - source: iso-12207

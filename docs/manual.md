@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 0 tasks, 0 pages and 32 commands. For th
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 42 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 15 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 The `specarch` command: it validates SpecArch specifications and makes
 documents and code from them. This folder is the specification, with no
@@ -194,145 +194,144 @@ On standard error: A usage message on a usage error.
 
 Compare a specification with the dumps of the running code, for a CI gate.
 
-Reads one specification and the dumps of its code, each with the
-reader `specarch extract` reads it with, after the same checks of the
-commit it names, and prints every difference between the two as a
-problem at its entry: the gates of `docs/sync-gates.md` in one verb
-(ADR-124). The specification must pass validate; one with errors is
-refused, as generate refuses it.
+Reads one specification and the dumps of its code. It reads each dump
+with the reader that `specarch extract` uses for it, after the same
+checks of the commit it names. It prints every difference between the
+two as a problem at its entry. These are the gates of
+`docs/sync-gates.md` in one verb (ADR-124). The specification must
+pass validate. It refuses a specification with errors, as generate
+refuses it.
 
-A dump is told by the key that names its format: `routeTable` for a
-route table, `permissionTable` for a permission table,
-`catalogue` for a catalogue dump, and `gatewayTable` for a gateway
-table; a register file is told by its extension, `.csv`, `.tsv`,
-`.tab` or `.xlsx`. Each is compared by the merge's own
-matching:
+The key that names its format tells the kind of a dump. `routeTable`
+names a route table, and `permissionTable` a permission table.
+`catalogue` names a catalogue dump, and `gatewayTable` a gateway
+table. Its extension tells a register file: `.csv`, `.tsv`, `.tab` or
+`.xlsx`. The merge's own matching compares each one:
 
-- A route table: an operation by its method and path. An operation
-  of the specification the router does not serve is
-  `operation_not_served` at the operation, and a route the
-  specification does not name is `route_not_specified` at the route
-  in the dump; the route table writes a path parameter `{name}`
-  whatever the router's own syntax, and no other normalisation is
-  made, so `{id}` and `{loanId}` are two paths. Where both
-  have the operation, a permission that differs, one of them naming
-  none among them, is `operation_permission_differs`; an operation
-  whose permission is `public` checks none, as the route table prints
-  a route open to everyone. Under
-  `bindings.http.listRoutes` each list served by GET is served by POST
-  at its twin's path as well, with its permission. An operation
-  another stakeholder owns is not compared.
-- A permission table: a grant by its role and permission, each
-  side's grants widened by the permissions they imply, through the
-  specification's `implies`, and a role's and a permission's name
-  read as the permissions reader reads them (a role in capitals
-  under `info.roleNames`, a privilege by the rule of ADR-076); a
-  grant of `public` is no grant, as the reader has it. A grant
-  of the specification the table does not hold is
-  `grant_not_in_code` at the role, and a grant of the table the
-  specification does not hold is `grant_not_specified` at the
-  grant in the dump. The table's gates are not compared: what a
-  caller of each kind may do is the caller context's to design.
-- A catalogue dump: a table by its name, a column by its table and
-  name, where the specification's tables and columns are the ones
-  `specarch generate sql` writes for PostgreSQL through the
-  implementation file, every entity's but the ones another
-  stakeholder owns. Exact, and so a failure: a table or a column
-  only one side has (`table_not_in_database`,
-  `table_not_specified`, `column_not_in_database`,
-  `column_not_specified`); a column's type, as PostgreSQL spells
-  it, so `VARCHAR(10)` is `character varying(10)` and
-  `character(10)` differs from it (`column_type_differs`); its
-  nullability (`column_nullability_differs`); whether the database
-  draws its value by an expression the type-rendering idiom names
-  for a generated default (`column_generated_default_differs`);
-  the primary key's columns in order (`primary_key_differs`); a
-  foreign key by its columns, with the table and the columns it
-  refers to and its action on delete (`foreign_key_not_in_database`,
-  `foreign_key_not_specified`, `foreign_key_differs`); a unique
-  constraint by its columns (`unique_not_in_database`,
-  `unique_not_specified`); a check constraint by its name
-  (`check_not_in_database`, `check_not_specified`); and a plain
-  index the mapping lists, by its name, with its columns in order
-  (`index_not_in_database`, `index_differs`). A report, printed as
-  a warning and never a failure, after the gates' rule that a gate
-  compares only what can be derived exactly: the text of a check
-  both sides name, where it differs, since the database rewrites
-  it (`check_expression_differs`), and an index the mapping does not
-  list, plain or not (`index_not_listed`). A partition is not
-  compared, neither as a table the specification does not hold nor
-  by its own constraints and indexes: its rows are its table's,
-  which is compared, and an index of a partitioned table, which the
-  catalogue prints with `ON ONLY`, is a plain index as any other
+- A route table: it matches an operation by its method and path. An
+  operation of the specification that the router does not serve is
+  `operation_not_served` at the operation. A route that the
+  specification does not name is `route_not_specified` at the route in
+  the dump. The route table writes a path parameter as `{name}`,
+  whatever the router's own syntax. No other normalisation occurs, so
+  `{id}` and `{loanId}` are two paths. Where both have the operation,
+  a permission that differs is `operation_permission_differs`. This
+  includes one of them naming no permission. An operation whose
+  permission is `public` checks none, as the route table prints a
+  route open to everyone. Under `bindings.http.listRoutes`, POST also
+  serves each list that GET serves, at its twin's path, with its
+  permission. It does not compare an operation that another
+  stakeholder owns.
+- A permission table: it matches a grant by its role and permission.
+  The permissions that each side's grants imply widen those grants,
+  through the specification's `implies`. It reads a role's and a
+  permission's name as the permissions reader reads them. A role is in
+  capitals under `info.roleNames`, and a privilege follows ADR-076. A
+  grant of `public` is no grant, as the reader has it. A grant of the
+  specification that the table does not hold is `grant_not_in_code` at
+  the role. A grant of the table that the specification does not hold
+  is `grant_not_specified` at the grant in the dump. It does not
+  compare the table's gates: the caller context designs what a caller
+  of each kind may do.
+- A catalogue dump: it matches a table by its name and a column by
+  its table and name. The specification's tables and columns are the
+  ones that `specarch generate sql` writes for PostgreSQL through the
+  implementation file. They include every entity except the ones
+  another stakeholder owns. Some differences are exact, so they are
+  failures. A table or a column that only one side has is
+  `table_not_in_database`, `table_not_specified`,
+  `column_not_in_database` or `column_not_specified`. A column's type
+  differs as `column_type_differs`. It compares the type as PostgreSQL
+  spells it, so `VARCHAR(10)` is `character varying(10)`, and
+  `character(10)` differs from it. Its nullability differs as
+  `column_nullability_differs`. Whether the database draws its value
+  from an expression differs as `column_generated_default_differs`;
+  the type-rendering idiom names that expression for a generated
+  default. The primary key's columns in order differ as
+  `primary_key_differs`. It matches a foreign key by its columns, with
+  the table and the columns it refers to and its action on delete
+  (`foreign_key_not_in_database`, `foreign_key_not_specified`,
+  `foreign_key_differs`). It matches a unique constraint by its
+  columns (`unique_not_in_database`, `unique_not_specified`). It
+  matches a check constraint by its name (`check_not_in_database`,
+  `check_not_specified`). It matches a plain index that the mapping
+  lists by its name, with its columns in order
+  (`index_not_in_database`, `index_differs`). Other differences are
+  reports: it prints them as warnings, never as failures. This follows
+  the gates' rule that a gate compares only what it can derive
+  exactly. One report is the text of a check that both sides name,
+  where it differs, since the database rewrites it
+  (`check_expression_differs`). The other is an index that the mapping
+  does not list, plain or not (`index_not_listed`). It does not
+  compare a partition, as a table that the specification does not hold
+  or by its own constraints and indexes. Its rows are its table's, and
+  it compares that table. An index of a partitioned table is a plain
+  index like any other; the catalogue prints it with `ON ONLY`
   (ADR-128).
-- A gateway table: the specification's gateway of the table's
-  name, in camelCase as `specarch extract gateway` writes it, and
-  a forward by its value (ADR-142). A forward of the specification
-  the table does not hold is `forward_not_served` at the forward,
-  a row of the table the specification does not hold is
-  `forward_not_specified` at the row in the dump, every row when
-  the specification declares no gateway of that name, a forward
-  whose value the table holds and whose dependency differs from
-  the row's is `forward_differs` at the forward, and a claim that
+- A gateway table: it matches the specification's gateway of the
+  table's name, in camelCase as `specarch extract gateway` writes it.
+  It matches a forward by its value (ADR-142). A forward of the
+  specification that the table does not hold is `forward_not_served`
+  at the forward. A row of the table that the specification does not
+  hold is `forward_not_specified` at the row in the dump. Every row is
+  so when the specification declares no gateway of that name. A
+  forward whose value the table holds and whose dependency differs
+  from the row's is `forward_differs` at the forward. A claim that
   differs is `claim_differs` at the gateway's claim. The row's
-  dependency is its name, as `specarch extract gateway` writes it;
-  a row with no name gives one made from its value, a guess, so a
-  forward that differs by it is a report, a warning that never
+  dependency is its name, as `specarch extract gateway` writes it. A
+  row with no name gives one made from its value, which is a guess. So
+  a forward that differs on it is a report, a warning that never
   fails, as the extract asks a could question for that name.
-- A register file: the entity named by the sheet, or for a CSV or
-  TSV file by the file's name, in PascalCase, as `specarch extract
-  tables` names it (ADR-215), read as that reader reads the file,
-  without a commit, since a data file names none. A register whose
-  entity the specification does not declare is
-  `register_not_specified` at the file's first cell. A column is
-  matched to a field by its header in camelCase or by a field's
-  title; a column no field has is `register_column_not_specified`
-  at its header cell, a field the file has no column for is
-  `register_column_missing` at the field, a report when the field
-  is not required, a blank in a required field's column is
-  `register_blank_required`, a value outside the field's enum, its
-  own or the one it refers to, is `register_value_not_in_enum`, a
-  value that does not read as the field's type (an integer, of 32
-  bits for `int32`, a number, a boolean, a decimal, a date, a
-  date-time, an email address or a UUID) is
-  `register_value_not_of_type`, and a value in a row beyond the
+- A register file: it matches the entity that the sheet names in
+  PascalCase. For a CSV or TSV file, the file's name names it, as
+  `specarch extract tables` names it (ADR-215). It reads the file as
+  that reader reads it, without a commit, since a data file names
+  none. A register whose entity the specification does not declare is
+  `register_not_specified` at the file's first cell. It matches a
+  column to a field by its header in camelCase or by a field's title.
+  A column that no field has is `register_column_not_specified` at its
+  header cell. A field that the file has no column for is
+  `register_column_missing` at the field. That is a report when the
+  field is not required. The next findings are each at the cell. In a
+  CSV or TSV file the cell is its line and column, and in a workbook
+  its row and column. A blank in a required field's column is
+  `register_blank_required`. A value outside the field's enum, its own
+  or the one it refers to, is `register_value_not_in_enum`. A value
+  that does not read as the field's type is
+  `register_value_not_of_type`. The types are an integer, a number, a
+  boolean, a decimal, a date, a date-time, an email address and a
+  UUID. An `int32` integer has 32 bits. A value in a row beyond the
   header's columns, which no field takes, is
-  `register_value_beyond_header`, each at the cell, which in a CSV
-  or TSV file is its line and column and in a workbook its row and
-  column. An id names the entity, the field and the cell
-  (`Loan.status C5`), so it stays the same while the row stays.
+  `register_value_beyond_header`. An id names the entity, the field
+  and the cell (`Loan.status C5`), so it stays the same while the row
+  stays.
 
-Each problem is printed in validate's form, the file, line and
-column of the entry, the severity, the pointer, the rule and the
-message, and ends with its id in brackets: the rule and what the
-difference is about, by the matching (`POST /loans/{loanId}/renew`,
-`members.phone_number`, `desk-staff loans.read`), so an id stays the
-same when the entry moves to another file. A difference in the dump
-only is at the dump file's line of the entry; one about the
-specification's entry is at that entry.
+It prints each problem in validate's form: the file, line and column
+of the entry, the severity, the pointer, the rule and the message.
+Each problem ends with its id in brackets. The id is the rule and what
+the difference is about, from the matching (`POST
+/loans/{loanId}/renew`, `members.phone_number`, `desk-staff
+loans.read`). So an id stays the same when the entry moves to another
+file. A difference in the dump only is at the dump file's line of the
+entry. A difference about the specification's entry is at that entry.
 
-The allowlist names the differences a team knows of and has not
-settled yet, one id per line, as check prints it between the
-brackets; a line that starts with `#` and an empty line are
-skipped. A difference the allowlist names is counted and not
-printed. A line about a format of dump the run compares that no
-failing difference matches, one naming a report among them, since a
-report never fails, is `allowlist_stale` at that line, and so is a
-line that repeats one above it and a line whose rule is none of
-check's; a line about a format the run does not compare is another
-run's and is skipped, so one allowlist serves a gate per dump. With
-`--since`, the allowlist as the given commit holds it is read from
-git, and a line it did not hold is `allowlist_added` at that line,
-so the list only shrinks; an allowlist the commit does not hold is
-the gate being turned on, which a line says, and no line is added.
+The allowlist names the differences that a team knows of and has not
+settled yet. It holds one id per line, as check prints it between the
+brackets. It skips a line that starts with `#` and an empty line. It
+counts a difference that the allowlist names and does not print it. A
+line can be about a format of dump that the run compares. When no
+failing difference matches it, the line is `allowlist_stale` at that
+line. This includes a line that names a report, since a report never
+fails. A line that repeats one above it is also `allowlist_stale`, and
+so is a line whose rule is none of check's. A line about a format that
+the run does not compare belongs to another run, and it skips that
+line. So one allowlist serves a gate per dump. With `--since`, it
+reads from git the allowlist as the given commit holds it. A line that
+the commit's allowlist did not hold is `allowlist_added` at that line,
+so the list only shrinks. When the commit holds no allowlist, the gate
+is being turned on. A line says so, and no line is `allowlist_added`.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 3 is in the passive voice ("is told by"); put who acts first; sentence 4 is in the passive voice ("is compared by"); put who acts first; sentence 6 has 57 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; sentence 8 is in the passive voice ("is served by"); put who acts first; sentence 10 has 62 words, more than 25 for a description; sentence 11 has 34 words, more than 25 for a description; sentence 13 has 40 words, more than 25 for a description; sentence 14 has 119 words, more than 25 for a description; sentence 15 has 53 words, more than 25 for a description; sentence 16 has 50 words, more than 25 for a description; sentence 18 has 74 words, more than 25 for a description; sentence 19 has 48 words, more than 25 for a description; sentence 20 has 43 words, more than 25 for a description; sentence 22 has 149 words, more than 25 for a description; sentence 24 has 58 words, more than 25 for a description; sentence 26 has 37 words, more than 25 for a description; sentence 28 has 74 words, more than 25 for a description; sentence 29 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/check.yaml#/commands/check/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/check.yaml#/commands/check/arguments/1/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/check.yaml#/commands/check/why]
-
-**Insight:** A specification that is not compared with its code drifts within months; the readers already read the running code and the merge already matches its elements, so the gate is the comparison with a status, and an allowlist that may only shrink lets a gate be turned on for a service that predates its specification without letting a new difference in.
+**Insight:** A specification that nobody compares with its code drifts within months. The readers already read the running code, and the merge already matches its elements. So the gate is the comparison with a status. An allowlist that may only shrink lets a team turn a gate on for a service older than its specification. It does not let a new difference in.
 
 ```
 specarch check <specification> <dumps>... [--allowlist <allowlist>] [--since <since>]
@@ -343,7 +342,7 @@ Anyone who has the program runs it.
 | Argument | What to give | Required |
 |---|---|---|
 | `<specification>` | The specification folder, with the implementation file the catalogue is compared through. | yes |
-| `<dumps>` | The dumps to compare it with, each a route table, a permission table, a catalogue dump or a gateway table, committed beside the code they were made from, or a register file (CSV, TSV or Excel) compared with the entity of its name. One or more. | yes |
+| `<dumps>` | The dumps to compare it with. Each is a route table, a permission table, a catalogue dump or a gateway table, committed beside the code it came from. Or it is a register file (CSV, TSV or Excel), compared with the entity of its name. One or more. | yes |
 
 | Option | What it does | Required |
 |---|---|---|
@@ -715,116 +714,128 @@ On standard error: A usage message on a usage error, and the reason a refusal.
 
 ### specarch derive
 
-Write a draft test for every derived case no test covers, and with --fill add the fixture, input and expect the design fixes to each test that has none.
+Write a draft test for every derived case that no test covers. With --fill, add the fixture, input and expect that the design fixes to each test that has none.
 
 Validates its input first and writes nothing from an invalid
-specification. In a 0.2 file the errors for a test it would write
-(`test_case_missing`, `test_golden_missing`) are what it is run to
-settle, so they do not stop it; any other error does. Then, for every subject without a golden test, writes
-its success test, and for every chosen derived case no test covers,
-writes a test: a folder `tests/<name>/test.yaml` named as the
-validator suggests, with the subject, the scenario, the level,
-`covers`, `given`, `when` and `then` as the derivation words them,
-`verifies` from what the subject satisfies, `origin: inferred` and a
-`why` that says why the case was chosen, and the `fixture`, `input`
-and `expect` the design fixes, so that the tests target writes a
-test that runs rather than one whose body is written by hand
-(ADR-213). For an operation the design fixes the call when it
-declares the status the case answers: the success status, 403 for
-a denied case, 404 for a not-found case, 401 for a case denied when
-not signed in, and 400, or 422 when it has no 400, for a missing
-field or a value of the wrong form or outside a limit. The call is
-then a `caller` that holds the permission, or for a denied case the
-first role by name that does not; a value inside every limit of
-each required parameter and body field, its `example`, its
-`default`, its first `examples` item, its enum's first value or one
-made from its type and limits, a UUID made from the field's name
-for a `uuid`; the field the case is about left out, or set to the
-value on or past its limit or of the wrong form; and a record, by
-its one-field primary key, of each entity a body field's relation
-or a path parameter's name (`memberId` for `Member` keyed by `id`)
-names, but for the one a not-found case looks for. A value
-`test_data` would refuse, a malformed date or a value not of an
-enum, is not written, and neither is the call of a required field
-no value can be made for, an object, a list or a field with a
-`pattern`: such a case keeps the status and the caller alone, as
-do `response <status>`, `repeated with the same <key>` and `denied
-with expired session`, whose set-up the data cannot say. A command's
-success and `exit <code>` cases carry their exit. The cases read the identity module when it is given in the
-same run, in an estate or among the folders given (ADR-171): the
-through of its roles that names a permission of the specification,
-and the security events and trust domain it declares, so each
-refusal's `then` names its event and the event's identifier under
-the trust domain.
+specification. In a 0.2 file, it runs to settle the errors for a test
+it would write (`test_case_missing`, `test_golden_missing`). So those
+errors do not stop it; any other error does.
 
-A test is named after its subject, then its case: `create-loan-succeeds`.
-The subject's name is made a valid test name first, kebab-case with
-a letter first: a capital starts a word after a small letter or a
-digit, and in a run of capitals only the last starts one, when a
-small letter follows it, so operation `uploadJSON` gives
-`upload-json` and `listJSONUploads` gives `list-json-uploads`, as
-validate's suggested test names do in both builds; then small
-letters and digits, every run of other
-characters one hyphen, so requirement `AB-1.2` gives
-`ab-1-2-acceptance-1`, and a name that starts with no letter takes
-its subject key in front. The draft keeps the subject's own name in
-its keys and `verifies`. Where two subjects of one key have
-different names that give the same valid name, as `AB-1.2` and
-`AB-1_2` do, each after the first in document order takes a suffix,
-`-2`, `-3`, until its name is free; derive asks about it on standard
-error with `question:`, naming the subject that gave the name first,
-and the draft's `why` says it too. When subjects of different kinds give the same name, as page `sign-in`
-and operation `signIn` both give `sign-in`, each of them takes its
+Then it writes the success test for every subject without a golden
+test. It writes a test for every chosen derived case that no test
+covers. Each test is a folder `tests/<name>/test.yaml`, named as the
+validator suggests. It holds the subject, the scenario, the level,
+`covers`, `given`, `when` and `then` as the derivation words them. It
+holds `verifies` from what the subject satisfies, `origin: inferred`,
+and a `why` that says why it chose the case. It holds the `fixture`,
+`input` and `expect` that the design fixes. So the tests target writes
+a test that runs, and the author does not write its body by hand
+(ADR-213).
+
+For an operation, the design fixes the call when the operation
+declares the status that the case answers. That status is the success
+status, 403 for a denied case, or 404 for a not-found case. It is 401
+for a case denied when not signed in. For a missing field, or a value
+of the wrong form or outside a limit, it is 400. It is 422 when the
+operation has no 400. The call then holds these parts:
+
+- a `caller` that holds the permission, or for a denied case the
+  first role by name that does not hold it;
+- for each required parameter and body field, a value inside every
+  limit. The value is its `example`, its `default`, its first
+  `examples` item, or its enum's first value. Else derive makes one
+  from its type and limits, and for a `uuid` it makes a UUID from the
+  field's name;
+- the field that the case is about, left out, or set to the value on
+  or past its limit, or of the wrong form;
+- a record, by its one-field primary key, of each entity that a body
+  field's relation names. A path parameter's name also names one
+  (`memberId` for `Member` keyed by `id`). Derive writes no record of
+  the entity that a not-found case looks for.
+
+It does not write a value that `test_data` would refuse, such as a
+malformed date or a value not of an enum. It does not write the call
+when it can make no value for a required field. Such a field is an
+object, a list or a field with a `pattern`. Such a case keeps the
+status and the caller alone. So do `response <status>`, `repeated with
+the same <key>` and `denied with expired session`, because the data
+cannot say their set-up. A command's success and `exit <code>` cases
+carry their exit.
+
+The cases read the identity module when the same run gives it, in an
+estate or among the folders given (ADR-171). They read the through of
+its roles that names a permission of the specification. They read the
+security events and the trust domain that it declares. So each
+refusal's `then` names its event and the event's identifier under the
+trust domain.
+
+A test takes the name of its subject, then its case:
+`create-loan-succeeds`. First derive makes the subject's name a valid
+test name: kebab-case with a letter first. A capital starts a word
+after a small letter or a digit. In a run of capitals, only the last
+one starts a word, when a small letter follows it. So operation
+`uploadJSON` gives `upload-json`, and `listJSONUploads` gives
+`list-json-uploads`. Validate's suggested test names do the same in
+both builds. Then come small letters and digits, and every run of
+other characters becomes one hyphen. So requirement `AB-1.2` gives
+`ab-1-2-acceptance-1`. A name that starts with no letter takes its
+subject key in front. The draft keeps the subject's own name in its
+keys and `verifies`.
+
+Two subjects of one key can have different names that give the same
+valid name, as `AB-1.2` and `AB-1_2` do. Then each one after the first
+in document order takes a suffix, `-2`, `-3`, until its name is free.
+Derive asks about it on standard error with `question:`, and it names
+the subject that gave the name first. The draft's `why` says it too.
+Subjects of different kinds can give the same name: page `sign-in` and
+operation `signIn` both give `sign-in`. Then each of them takes its
 subject key in front: `page-sign-in-succeeds` and
-`operation-sign-in-succeeds`. A draft whose name is still taken, by
-another draft or by a test of another subject in the folder of that
-name, is not written: derive names it, the subject that took the name
-and the reason on standard error, writes the other drafts and exits 1;
-a draft a question holds up is left out as before.
+`operation-sign-in-succeeds`. A draft whose name is still taken is not
+written. Another draft can take it, or a test of another subject in
+the folder of that name. Derive names the draft, the subject that took
+the name and the reason on standard error. It writes the other drafts
+and exits 1. It leaves out a draft that a question holds up, as
+before.
 
-What it writes is a draft the author completes, not a generated
-output: it has no header and no `--check`, and an existing test
-folder is never overwritten. A subject a must or should question
-holds up is left out and named on standard error, since a test of a
+What it writes is a draft that the author completes, not a generated
+output. It has no header and no `--check`, and it never overwrites an
+existing test folder. It leaves out a subject that a must or should
+question holds up, and it names it on standard error. A test of a
 half-defined element would be a placeholder. A question holds up a
 subject when it blocks its stage, its section, the element or a part
-of it; a block on an operation's method, or a part of one, holds up
-that operation alone, and a block on the path holds up every method
-of it. A specification that
-keeps its tests in the root file is refused: each derived test needs
-a folder of its own. Writing tests changes the specification, so an
-approval of it no longer holds.
+of it. A block on an operation's method, or a part of one, holds up
+that operation alone. A block on the path holds up every method of it.
+It refuses a specification that keeps its tests in the root file,
+because each derived test needs a folder of its own. Writing tests
+changes the specification, so an approval of it no longer holds.
 
-With `--fill` it also adds that data to each test that has none of
-`fixture`, `input` and `expect`, no `input/` or `expected/` folder
-and no `notApplicable`: the data of the case it covers, or of the
-success when a golden test covers none. A test of several cases is
-filled when one case's data holds what the others give, as `not
-found memberId` holds `response 404`. It is left as it is and named
-on standard error with the reason when its cases draft different
-data, when one of them drafts nothing, or when one keeps its status
-alone and another case's data differs: the data of the others would
-leave that case unchecked. The reason names why such a case keeps
-its status alone: the value it is about is not one its field takes,
-derive makes no such value (a text not matching a pattern, a list's
-number of items), derive can make no value for a required field,
-derive finds no record the field names, or no role holds the
-permission. A case that keeps its status alone is held only by the same data, so
-`missing code` and `code not matching its pattern`, both keeping
-400 alone, fill one test. The lines go at the
-end of the test's file, and nothing else in it changes: the author
-reads them against the test's `given`, `when` and `then`, which the
-data cannot read. Each test filled is printed as a draft is.
+With `--fill`, it also adds that data to each test that has none of
+`fixture`, `input` and `expect`. Such a test also has no `input/` or
+`expected/` folder and no `notApplicable`. The data is that of the
+case it covers, or that of the success when a golden test covers none.
+It fills a test of several cases when one case's data holds what the
+others give, as `not found memberId` holds `response 404`. It leaves a
+test as it is in three conditions and names it on standard error with
+the reason:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/derive.yaml#/commands/derive/summary]
+- its cases draft different data;
+- one of its cases drafts nothing;
+- one case keeps its status alone and another case's data differs.
+  The data of the others would leave that case unchecked.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 95 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 62 words, more than 25 for a description; sentence 5 has 124 words, more than 25 for a description; sentence 6 has 65 words, more than 25 for a description; sentence 8 has 59 words, more than 25 for a description; sentence 10 has 93 words, more than 25 for a description; sentence 12 has 61 words, more than 25 for a description; sentence 13 has 30 words, more than 25 for a description; sentence 14 has 59 words, more than 25 for a description; sentence 15 has 28 words, more than 25 for a description; sentence 16 has 28 words, more than 25 for a description; sentence 17 has 48 words, more than 25 for a description; sentence 20 has 43 words, more than 25 for a description; sentence 22 has 48 words, more than 25 for a description; sentence 23 has 60 words, more than 25 for a description; sentence 25 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/derive.yaml#/commands/derive/description]
+The reason names why such a case keeps its status alone. The value it
+is about is not one that its field takes. Or derive makes no such
+value, such as a text not matching a pattern or a list's number of
+items. Or derive can make no value for a required field. Or derive
+finds no record that the field names. Or no role holds the permission.
+Only the same data holds a case that keeps its status alone. So
+`missing code` and `code not matching its pattern`, which both keep
+400 alone, fill one test. The lines go at the end of the test's file,
+and nothing else in it changes. The author reads them against the
+test's `given`, `when` and `then`, which the data cannot read. It
+prints each test that it fills as it prints a draft.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/derive.yaml#/commands/derive/writes/0/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 65 words, more than 25 for a description; sentence 5 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/derive.yaml#/commands/derive/why]
-
-**Insight:** The validator already says which tests a specification implies and gives each one to copy; writing them out is the step that turns the warnings into a test suite the author completes, instead of one the author types out from the warnings. A name takes its subject key only when it is shared, so the names of a specification without a shared one stay short; writing one of two drafts of a name would leave the other unwritten with nothing said, so a name that is still shared is an error at each draft. The missing-test errors of a 0.2 file do not stop it, because a command that refused the errors it exists to settle could never be run on the file that needs it (ADR-055). A name made valid rather than copied, because a folder whose name validate refuses would make the tree derive writes one validate refuses, and every tree a command writes passes validate (ADR-122); a suffix and a question rather than an error, because the two subjects are different and each draft can be written, and the reviewer who reads the question decides whether the name suits. The data is drafted only where the design fixes it, so a draft never holds a status the operation does not answer or a value of a type its field does not take; `--fill` is an option, not the default, because it writes into tests an author wrote, which derive otherwise never touches (ADR-213).
+**Insight:** The validator already says which tests a specification implies, and it gives each one to copy. Writing them out turns the warnings into a test suite that the author completes. Without it, the author types the suite out from the warnings. A name takes its subject key only when it is shared, so the names of a specification without a shared one stay short. If derive wrote one of two drafts of a name, the other would stay unwritten with nothing said. So a name that is still shared is an error at each draft. The missing-test errors of a 0.2 file do not stop it. A command that refused the errors it exists to settle could never run on the file that needs it (ADR-055). A name is made valid and not copied, for this reason: validate refuses a folder of an invalid name. So derive would write a tree that validate refuses, and every tree a command writes passes validate (ADR-122). A suffix and a question come in place of an error, for this reason: the two subjects are different, and derive can write each draft. The reviewer who reads the question decides whether the name suits. Derive drafts the data only where the design fixes it. So a draft never holds a status that the operation does not answer, or a value of a type that its field does not take. `--fill` is an option, not the default, because it writes into tests that an author wrote. Otherwise derive never touches them (ADR-213).
 
 ```
 specarch derive <paths>... [--fill] [--dry-run]
@@ -847,7 +858,7 @@ It reads:
 
 It writes:
 
-- `tests/<name>/test.yaml under each specification's folder`: One draft test per derived case no test covers, each problem in it marked above its entry with a `# specarch-problem:` line (ADR-066); with --fill, the fixture, input and expect added at the end of each test that had none; no other file is touched.
+- `tests/<name>/test.yaml under each specification's folder`: One draft test per derived case that no test covers. A `# specarch-problem:` line above its entry marks each problem in it (ADR-066). With --fill, the fixture, input and expect go at the end of each test that had none. No other file changes.
 
 On standard output: The errors of an invalid specification, one line each; otherwise the path of each test written or filled, one per line.
 
@@ -941,473 +952,559 @@ On standard error: A usage message on a usage error, and the reason on an unread
 Write a document from a specification.
 
 Validates its input first and prints the errors of an invalid
-specification, then writes its documents all the same, from what
-could be read, and exits 1 (ADR-065). Writes the document into the folder the target
-owns, and nothing outside it, except the regions between
-`specarch:generate` markers in the hand-written `specarch.md` beside
-the root file. Every generated file starts with a header naming the
-root file, its `info.version`, each implementation file, and the
-meta-model version. With `--check` nothing is written: the output is
-made in memory and compared with what is on disk. A specification
-whose implementation files name no output folder for the target,
-with no `--out`, has no such document: it gets a warning at the
-targets of its first implementation file and is passed over, and the
-others are written or checked (ADR-073).
+specification. Then it writes its documents all the same, from what it
+could read, and exits 1 (ADR-065). It writes the document into the
+folder that the target owns, and nothing outside it. The one exception
+is the regions between `specarch:generate` markers in the hand-written
+`specarch.md` beside the root file. Every generated file starts with a
+header. The header names the root file, its `info.version`, each
+implementation file, and the meta-model version. With `--check` it
+writes nothing: it makes the output in memory and compares it with
+what is on disk. A specification can have implementation files that
+name no output folder for the target, and no `--out`. Then it has no
+such document. It gets a warning at the targets of its first
+implementation file, and the command passes over it. It writes or
+checks the others (ADR-073).
 
-The intent target writes `intent.md`, about one page read before
-anything else (ADR-244): the problem with whom it hurts and how
-things stand today, the goals with measure, baseline, target, by,
-priority, status and the needs that serve each, what is out of
-scope with until and the needs it rules out, and the quality goals
-in rank order; a part the specification does not state says so and
-names the key that states it. The techspec opens its chapter 1
-with the same parts, those stated only, before the stakeholders; a
-decision that weighs quality goals names them highest rank first;
-the traceability matrix gains a Goals column, the goals each
-requirement's needs serve, once the specification writes a goal;
-and the progress report gains a Goals section, per goal the
-baseline, the target, the latest reading (none recorded, since no
-record holds a monitor's reading) and how many of the requirements
-serving it are met, a requirement met once its release is released.
+The intent target writes `intent.md`, about one page that people read
+before anything else (ADR-244). It holds these parts:
 
-The techspec target writes `techspec.md`: an arc42 technical
-specification of the whole specification, with chapters only for
-what it holds. Diagrams are Mermaid: an entity diagram, a state
-diagram for each entity with a state field, a sequence diagram for
-each operation and command, a flowchart of the pages, a flowchart
-of each workflow's steps with each deadline on the edge it takes,
-beside the pages that ask for it, its inbox and the messages it
-publishes when it ends, and a permissions table. Chapter 2 comes from the constraints and
-assumptions, chapter 6 gives each operation what it takes and what
-it answers: its parameters, the path's and its own, its own
-replacing one of the same name and place, each with where it goes,
-its type, whether it is required, its limits and its description;
-its request body field by field, a nested field by its path and a
-list item's field after []; and each response with its status, its
-meaning and its body, the problem document it answers with, and a
-body declared in place field by field. A reference to an entity, a
-view or a schema links to its heading and one to an enum to the
-enums table; when two headings share a name, the later one's link
-ends in -1, as a Markdown renderer numbers it. An operation that
-takes no parameters, no request body or no response says so, names
-the open questions that block what it leaves out, on the operation
-or on its path, and writes each below in full with who decides it;
-a question that blocks the whole operation or its whole path is
-named there too, and written after the responses of an operation
-that declares everything. When the design declares handshakes,
-chapter 6 lists them first, each with its key agreement, signature,
-cipher, establishing operation, lifetime and envelopes, and what a
-client does for it in five steps; an operation that names one says
-it travels in that envelope, its sequence diagram notes it and marks
-the request and the answer sealed, and one that streams a file says
-so with the media type and the bound in place of a field table, its
-success response reading the file, streamed (ADR-145, ADR-146).
-Chapter 6 ends with the scenarios, grouped by topic, each with its
-steps as a table, a sequence diagram drawn from them and the tests
-that prove it (ADR-251). Chapter 7 comes from
-the deployment and commissioning stages and from each
-implementation file, chapter 12 from the glossary, and
-chapter 13 from the needs and requirements, with the traceability
-matrix of what satisfies and what verifies each requirement, and its
-harm once a requirement names one. A marker
+- the problem, with whom it hurts and how things stand today;
+- the goals, each with its measure, baseline, target, by, priority
+  and status, and the needs that serve it;
+- what is out of scope, with until and the needs it rules out;
+- the quality goals in rank order.
+
+A part that the specification does not state says so, and it names the
+key that states it. The techspec opens its chapter 1 with the same
+parts, the stated ones only, before the stakeholders. A decision that
+weighs quality goals names them highest rank first. The traceability
+matrix gains a Goals column once the specification writes a goal: the
+goals that each requirement's needs serve. The progress report gains a
+Goals section. For each goal it gives the baseline, the target and the
+latest reading. The reading is none recorded, since no record holds a
+monitor's reading. It also gives how many of the requirements that
+serve the goal are met. A requirement is met once its release is
+released.
+
+The techspec target writes `techspec.md`. It is an arc42 technical
+specification of the whole specification, with chapters only for what
+it holds. Diagrams are Mermaid:
+
+- an entity diagram;
+- a state diagram for each entity with a state field;
+- a sequence diagram for each operation and command;
+- a flowchart of the pages;
+- a flowchart of each workflow's steps, with each deadline on the
+  edge it takes. Beside it are the pages that ask for it, its inbox
+  and the messages it publishes when it ends;
+- a permissions table.
+
+Chapter 2 comes from the constraints and assumptions. Chapter 6 gives
+each operation what it takes and what it answers. First come its
+parameters, the path's and its own. Its own parameter replaces one of
+the same name and place. Each parameter has where it goes, its type,
+whether it is required, its limits and its description. Then comes its
+request body, field by field. A nested field has its path, and a list
+item's field comes after []. Then comes each response with its status,
+its meaning and its body, and the problem document it answers with. A
+body declared in place is shown field by field. A reference to an
+entity, a view or a schema links to its heading. A reference to an
+enum links to the enums table. When two headings share a name, the
+later one's link ends in -1, as a Markdown renderer numbers it.
+
+An operation can take no parameters, no request body or no response.
+Then the chapter says so and names the open questions that block what
+it leaves out, on the operation or on its path. It writes each of them
+below in full, with who decides it. It also names a question that
+blocks the whole operation or its whole path. For an operation that
+declares everything, it writes that question after the responses.
+
+When the design declares handshakes, chapter 6 lists them first. Each
+handshake has its key agreement, signature, cipher, establishing
+operation, lifetime and envelopes. It also has what a client does for
+it, in five steps. An operation that names a handshake says that it
+travels in that envelope. Its sequence diagram notes it and marks the
+request and the answer sealed. An operation that streams a file says
+so, with the media type and the bound, in place of a field table. Its
+success response reads the file, streamed (ADR-145, ADR-146). Chapter
+6 ends with the scenarios, grouped by topic. Each has its steps as a
+table, a sequence diagram drawn from them, and the tests that prove it
+(ADR-251).
+
+Chapter 7 comes from the deployment and commissioning stages and from
+each implementation file. Chapter 12 comes from the glossary. Chapter
+13 comes from the needs and requirements. It holds the traceability
+matrix of what satisfies and what verifies each requirement. It also
+holds a requirement's harm once the requirement names one. A marker
 names what goes in its region: `erDiagram`, `stateDiagram <Entity>`,
 `sequenceDiagram <operationId or command>`, `flowchart pages` or
 `permissions`.
 
-Given an estate file, the techspec target also writes `estate.md`,
-the estate's module map, into `--out` or else the `docs` folder
-beside the estate file, since an estate has no implementation file
-to name one: the modules with the version the estate holds each at
-and where its specification is, the estate's problems at their
-entries, and the references between the modules through their
-dependencies as a Mermaid flowchart and a table, a specification a
-dependency names that the estate does not list drawn apart. The
-modules' own documents are written as when each is named (ADR-113).
-The module map is Markdown only, whatever the formats: with a
-`--format` that names docx or pdf it is still written as `estate.md`,
-and a warning (`document_format`) at the estate file says so, while
-each module's techspec is written in the formats asked (ADR-249).
+Given an estate file, the techspec target also writes `estate.md`, the
+estate's module map. It writes it into `--out`, or else into the
+`docs` folder beside the estate file. An estate has no implementation
+file to name a folder. The map holds the modules, each with the
+version that the estate holds it at and where its specification is. It
+holds the estate's problems at their entries. It holds the references
+between the modules through their dependencies, as a Mermaid flowchart
+and a table. A specification that a dependency names and the estate
+does not list is drawn apart. It writes the modules' own documents as
+when each one is named (ADR-113). The module map is Markdown only,
+whatever the formats. A `--format` can name docx or pdf. Then it still
+writes the map as `estate.md`, and a warning (`document_format`) at
+the estate file says so. It writes each module's techspec in the
+formats asked (ADR-249).
 
-The requirements target writes `requirements.md`: the stakeholders,
-the needs with the requirements that refine them, each
-requirement with its attributes and acceptance criteria, and, when
-the design has scenarios, the scenarios grouped by topic, each with
-its stakeholder, its steps as a table, a sequence diagram drawn from
-them, the tests that prove it and its problems marked (ADR-251). The
-testplan target writes `testplan.md`: when an implementation file
-declares the tests target, how many of the tests that apply that
-target writes with their bodies, a test of an
-operation, a command or a page that gives input or expect, and how
-many with a body written by hand, counted by kind of subject in its
-first section (ADR-213); the levels, how each
-implementation's suites run the tests, and every design test as a
-test case, grouped by subject, then each state machine with its
-state diagram and its paths from an initial to a terminal state, each
-with the tests that walk it, then the derived cases left out: each
-case of rank other that no test covers, with its subject and the
-reason. The traceability target writes `traceability.md`: needs to
-requirements, requirements to what satisfies and verifies them, with
-their harm once a requirement names one, requirements to the
-scenarios whose steps name them and each scenario to its
-requirements, operations and tests when the design has scenarios,
-and the gaps the validator warns about, the must requirements no
-scenario names among them (ADR-251).
-The deployment target writes `deployment.md`: the environments and
-the path a release takes, the settings, each installation of each
-implementation with its servers and setting values (a secret only
-named), release, rollback and the migrations. The commissioning
-target writes `commissioning.md`: the checks by environment in the
-order a release reaches them, each step with a Result column, and
-the sign-off sheet.
+The requirements target writes `requirements.md`. It holds the
+stakeholders, and the needs with the requirements that refine them.
+Each requirement has its attributes and acceptance criteria. When the
+design has scenarios, it holds the scenarios grouped by topic. Each
+has its stakeholder, its steps as a table, a sequence diagram drawn
+from them, the tests that prove it and its problems marked (ADR-251).
 
-The handover target writes `handover.md` for the engineers of the
-customer who runs an environment (`runBy: customer`), who know
-nothing of SpecArch (ADR-129): what they receive and how the source
-reaches them, what stays whose responsibility, how each
-implementation that installs such an environment builds a release
-(its toolchain, the build's steps and task, its base images by
-digest, how a build is compared with the vendor's, and the task
-that writes the software bill of materials), the licences of its
-dependencies, what the hosts must provide (a deployment's
-infrastructure, and its links, ports and network diagram when it
-has links or listens, with or without an infrastructure), every
-setting with its type and where a secret's value comes from, and
-the values the vendor gives, the migrations in the order they are
-applied, how a release is installed (with the tool and files the
-vendor installs with) and rolled back, how data is backed up and
-restored, what is watched in that environment and how the vendor
-watches it, the checks to run after installing, each step with a
-Result column, the acceptance tests, and the sign-off sheet. A
-specification whose implementation files name an output folder for
-it but that has no handover is passed over with a warning of rule
-handover, as one with no output folder is.
+The testplan target writes `testplan.md`. Its first section is for an
+implementation file that declares the tests target (ADR-213). It
+counts, by kind of subject, the tests that apply that the target
+writes with their bodies. Such a test is a test of an operation, a
+command or a page that gives input or expect. It also counts the tests
+with a body written by hand. Then come the levels, and how each
+implementation's suites run the tests. Then comes every design test as
+a test case, grouped by subject. Then comes each state machine with
+its state diagram. Each path from an initial to a terminal state
+follows, each with the tests that walk it. Last come the derived cases
+left out: each case of rank other that no test covers, with its
+subject and the reason.
 
-The questions target writes `questions.md`: the open questions by
-stage with what each blocks and who decides, the references into
-other specifications that are not resolved, and which outputs are
-ready, drafts or waiting; the same text `gaps` prints. Every
-specification given in one run is read before any is checked, so a
-reference into another one given with it resolves there. When the
-specification has errors, it lists them after its summary as
-problem lines; a document whose sections hold an error is a draft,
-and code generation waits on every error. Every other
-document shows an element's origin as an Origin line and the open
-questions about it as Open question paragraphs, and starts with a
-Draft notice when a must or should question blocks what it reads.
-It marks each error and warning with a Problem paragraph,
-`**Problem on <name>:** <severity>: <rule>: <message> [<id>]`, at the
-deepest element it shows that holds the problem's pointer, a
-problem in an implementation file at the deepest entry of that file
-it shows, such as a deployment in the technical specification, the
-deployment guide and the handover, and
-starts with a Problems notice when the specification has an error
-or the document a warning: that the specification is invalid, how
-many errors and warnings concern the document (those in the
-sections it reads, or at an element it shows), and after it the
-Problem paragraph of each one it shows no element for.
-In the technical specification, a workflow's trigger, subject, an
-approval's permission and deadline and a step's operation that a
-question holds open are written as what they are, the question that
-holds them, and the name it gives, in the text and in the
+The traceability target writes `traceability.md`. It traces needs to
+requirements, and requirements to what satisfies and verifies them. It
+gives a requirement's harm once the requirement names one. When the
+design has scenarios, it traces requirements to the scenarios whose
+steps name them. It traces each scenario to its requirements,
+operations and tests. Last come the gaps that the validator warns
+about, among them the must requirements that no scenario names
+(ADR-251).
+
+The deployment target writes `deployment.md`. It holds the
+environments and the path that a release takes, and the settings. It
+holds each installation of each implementation, with its servers and
+setting values; it only names a secret. It holds release, rollback and
+the migrations. The commissioning target writes `commissioning.md`. It
+holds the checks by environment in the order that a release reaches
+them, each step with a Result column. It ends with the sign-off sheet.
+
+The handover target writes `handover.md` for the customer's engineers
+who run an environment (`runBy: customer`). These engineers know
+nothing of SpecArch (ADR-129). It holds these parts:
+
+- what they receive and how the source reaches them;
+- what stays whose responsibility;
+- how each implementation that installs such an environment builds a
+  release: its toolchain, the build's steps and task, and its base
+  images by digest. It also gives how to compare a build with the
+  vendor's, and the task that writes the software bill of materials;
+- the licences of its dependencies;
+- what the hosts must provide: a deployment's infrastructure. When
+  the deployment has links or listens, it also gives its links, ports
+  and network diagram, with or without an infrastructure;
+- every setting with its type and where a secret's value comes from,
+  and the values that the vendor gives;
+- the migrations in the order they apply;
+- how to install a release, with the tool and files that the vendor
+  installs with, and how to roll it back;
+- how to back up and restore data;
+- what is watched in that environment and how the vendor watches it;
+- the checks to run after installing, each step with a Result
+  column;
+- the acceptance tests and the sign-off sheet.
+
+A specification can have implementation files that name an output
+folder for it, but no handover. Then the command passes over it with a
+warning of rule handover, as for one with no output folder.
+
+The questions target writes `questions.md`. It holds the open
+questions by stage, with what each blocks and who decides. It holds
+the references into other specifications that do not resolve. It holds
+which outputs are ready, drafts or waiting. It is the same text that
+`gaps` prints. It reads every specification given in one run before it
+checks any. So a reference into another one given with it resolves
+there. When the specification has errors, it lists them after its
+summary as problem lines. A document whose sections hold an error is a
+draft, and code generation waits on every error.
+
+Every other document shows an element's origin as an Origin line. It
+shows the open questions about the element as Open question
+paragraphs. It starts with a Draft notice when a must or should
+question blocks what it reads. It marks each error and warning with a
+Problem paragraph: `**Problem on <name>:** <severity>: <rule>:
+<message> [<id>]`. The paragraph is at the deepest element it shows
+that holds the problem's pointer. A problem in an implementation file
+is at the deepest entry of that file that it shows. An example is a
+deployment in the technical specification, the deployment guide and
+the handover. The document starts with a Problems notice when the
+specification has an error or the document has a warning. The notice
+says that the specification is invalid. It gives how many errors and
+warnings concern the document: those in the sections it reads, or at
+an element it shows. After it comes the Problem paragraph of each
+problem that it shows no element for. In the technical specification,
+a question can hold open a workflow's trigger, its subject, an
+approval's permission and deadline, or a step's operation. The
+document writes each of them as what it is, with the question that
+holds it and the name it gives. It does so in the text and in the
 flowchart.
 
-The comparison target writes `comparison.md`, the old documents
-against the refined specification (ADR-157): the elements stated
-by a source, under each source by clause with what it says, as
-kept; the inferred elements with what they were concluded from, as
-clarified; the decided elements with their decision and its reason,
-as corrected when the element cites a source other than an
-interview and added otherwise; for every source that lists its
-clauses, the clauses no element cites, as dropped, with those only
-a question cites named as asked about; then the elements without an
-origin. The decisions and the questions are not compared. It is a
-refinement document, like questions and problems: never a draft,
-not in the outputs table, and not among the documents an approval
-is of.
+The comparison target writes `comparison.md`: the old documents
+against the refined specification (ADR-157). It holds these parts in
+order:
 
-The changes and releases targets are made from the records beside the
-specification, and their header names the records folder too. The
+- the elements that a source states, under each source by clause
+  with what it says, as kept;
+- the inferred elements, with what they come from, as clarified;
+- the decided elements with their decision and its reason. Such an
+  element is corrected when it cites a source other than an interview,
+  and added otherwise;
+- for every source that lists its clauses, the clauses that no
+  element cites, as dropped. It names those that only a question cites
+  as asked about;
+- the elements without an origin.
+
+It does not compare the decisions and the questions. It is a
+refinement document, like questions and problems. It is never a draft,
+it is not in the outputs table, and an approval is never of it.
+
+The changes and releases targets come from the records beside the
+specification, and their header also names the records folder. The
 changes target writes `changes.md`: the change requests and the
-defects, open ones first, each with its status, where it was raised,
-for a remark from acceptance the build it is against, where it was
-seen and what was observed and expected, its cause and the questions
-its analysis raised, what it affects or violates and its decision;
-under each open change request, what it reaches in the specification
-as it is now: the elements its pointers name, the tests about them,
-the pages, operations, commands and channels that read an entity or
-enum among them, the code targets whose reads take a section it
-touches, the documents that show one, and the approval it voids
-(ADR-083). When a workflow keeps its as-is under asIs, a section
-Transitions follows the defects: per workflow, what moving from the
-as-is to the to-be adds, changes and removes in its trigger,
-subject and messages, its steps, the approvers and performers at
-each step, the operations it calls, the forms and inboxes that rest
-on it and the tests about it or an operation it calls or no longer
-calls (ADR-236). Every document made from the specification shows an open
-change request at the element it names, beside the open questions. The releases target writes `releases.md`:
-the releases newest first, each with what it includes grouped as
-added, changed, removed and fixed, each change with where it was
-raised and its cause, and the release's changes counted by cause
-(ADR-223). Neither is ever a draft.
+defects, open ones first. Each one has its status and where it was
+raised. A remark from acceptance has the build it is against, where it
+was seen, and what was observed and expected. Each one has its cause
+and the questions that its analysis raised. It has what it affects or
+violates, and its decision. Under each open change request comes what
+it reaches in the specification as it is now (ADR-083):
 
-The communications and timeline targets are made from the records
-too (ADR-220). The communications target writes `communications.md`:
-every communication, session and test session in time order, each
-with its direction, parties, channel, instant, words marked verbatim
-or in summary, reply, evidence with its media type and SHA-256 or
-the mark that it was recorded without any, and what it touches;
-then the history of each stakeholder, one never heard said so; then
-the history of each question, decision and element the records
-touch. The timeline target writes `timeline.md`: every event of the
-records and the specification's decisions in one table in time
-order, an event with an instant placed at it, one with a date alone
-at the start of that day in the specification's `timeZone`, UTC
-when none, and one with no date yet last; then the same events by
-stakeholder, by requirement, decision and element, and by release.
-A document for everyone (`--audience external`) leaves the person
-label and what touches an internal element out of both. Neither is
-ever a draft.
+- the elements that its pointers name, and the tests about them;
+- the pages, operations, commands and channels that read an entity
+  or enum among them;
+- the code targets whose reads take a section that it touches;
+- the documents that show one of them;
+- the approval that it voids.
+
+A workflow can keep its as-is under asIs. Then a section Transitions
+follows the defects (ADR-236). For each workflow, it gives what moving
+from the as-is to the to-be adds, changes and removes. This covers its
+trigger, subject and messages, and its steps. It covers the approvers
+and performers at each step, and the operations it calls. It covers
+the forms and inboxes that rest on it. It covers the tests about it,
+or about an operation that it calls or no longer calls. Every document
+made from the specification shows an open change request at the
+element that it names, beside the open questions.
+
+The releases target writes `releases.md`: the releases, newest first
+(ADR-223). Each one holds what it includes, grouped as added, changed,
+removed and fixed. Each change has where it was raised and its cause.
+It counts the release's changes for each cause. Neither the changes
+nor the releases document is ever a draft.
+
+The communications and timeline targets also come from the records
+(ADR-220). The communications target writes `communications.md`. First
+comes every communication, session and test session in time order.
+Each one has its direction, parties, channel and instant. It has its
+words, marked verbatim or in summary, and its reply. It has its
+evidence with its media type and SHA-256, or the mark that it was
+recorded without any. It has what it touches. Then comes the history
+of each stakeholder; one never heard says so. Then comes the history
+of each question, decision and element that the records touch.
+
+The timeline target writes `timeline.md`. First comes one table, in
+time order, of every event of the records and of the specification's
+decisions. An event with an instant is placed at it. An event with a
+date alone is at the start of that day in the specification's
+`timeZone`, or UTC when it has none. An event with no date yet is
+last. Then come the same events by stakeholder, by requirement,
+decision and element, and by release. A document for everyone
+(`--audience external`) leaves out of both the person label and what
+touches an internal element. Neither document is ever a draft.
 
 The testruns target writes `testruns.md` from the test-run records
-(ADR-230): every run oldest first with its instant, environment,
-version, build and its passed, failed, errored, skipped and unmapped
-results; then the failures per element, the element each test is
-about, and per requirement, each test's verifies, one column per
-run holding the failed and errored results of those tests in that
-run, a dash when none of them ran, and the open defects that name
-the element or the requirement; then the results that map to no
-test; then each run's results. It is never a draft. The timeline
-places each test run at its instant.
+(ADR-230). First comes every run, oldest first. Each run has its
+instant, environment, version and build. It has its passed, failed,
+errored, skipped and unmapped results. Then come the failures per
+element and per requirement. The element is the one that each test is
+about, and the requirement comes from each test's verifies. Each run
+has one column. The column holds the failed and errored results of
+those tests in that run, or a dash when none of them ran. The open
+defects that name the element or the requirement follow. Then come the
+results that map to no test. Last come each run's results. It is never
+a draft. The timeline places each test run at its instant.
 
 The progress target writes `progress.md` from the specification and
-the records (ADR-237): the elements of each stage by section; the
-open questions by priority and by the role that decides them, a
-priority that is not must, should or could counted in a column of its
-own and named with the value as written, and a question with no
-decidedBy on a row that says so, so the rows add up to the total; each
-role the validator warns unheard, with the warning; whether a role
-has confirmed the stakeholder list complete, as stakeholdersComplete
-records it with each problem marked on it, or that it is not
-confirmed, naming the open must questions that hold it up, with the
-stakeholders banner while nothing holds it; each
-change request with the hours estimated and spent that it records,
-missing where it records none, a value that is not a number above 0
-shown as written and marked not counted, the sums of each column over
-the requests that record it, and the requests with no counted figure
-named as missing; and a burn-up, one point per release in version
-order, of the distinct elements the change requests it includes name
-under affects adds and changes, each reference counted as the
-element it names (a requirement by its ID or its pointer once, a
-pointer inside an element as that element), and a reference to what
-Size does not count (a question, an extension key, a whole section,
-an element the specification does not hold) named below the table
-with why and left out, cumulative, approved
-once the request's decision approves it and it is not withdrawn or
-rejected, and generated once it is implemented or released, beside
-the elements the specification holds now. It invents no figure: no average,
-forecast or filled-in effort. A document for everyone counts no
-internal element and no question only about one. It is never a
-draft.
+the records (ADR-237). It holds these parts:
+
+- the elements of each stage by section;
+- the open questions by priority and by the role that decides them.
+  A priority that is not must, should or could has a column of its
+  own, named with the value as written. A question with no decidedBy
+  is on a row that says so. So the rows add up to the total;
+- each role that the validator warns unheard, with the warning;
+- whether a role has confirmed the stakeholder list complete, as
+  stakeholdersComplete records it, with each problem marked on it.
+  Else it says that the list is not confirmed, and it names the open
+  must questions that hold it up. It shows the stakeholders banner
+  while nothing holds it;
+- each change request with the hours estimated and spent that it
+  records. A figure is missing where the request records none. A value
+  that is not a number above 0 is shown as written and marked not
+  counted. It gives the sums of each column over the requests that
+  record it. It names as missing the requests with no counted figure;
+- a burn-up, with one point per release in version order.
+
+The burn-up counts the distinct elements that the change requests of
+each release name under affects adds and changes. It counts each
+reference as the element it names. A requirement counts once, by its
+ID or its pointer. A pointer inside an element counts as that element.
+Some references are to what Size does not count. These are a question,
+an extension key, a whole section, or an element that the
+specification does not hold. It names them below the table with why,
+and it leaves them out. The count is cumulative. It counts as approved
+once the request's decision approves it and the request is not
+withdrawn or rejected. It counts as generated once the request is
+implemented or released. Beside these are the elements that the
+specification holds now. It invents no figure: no average, forecast or
+filled-in effort. A document for everyone counts no internal element,
+and no question that is only about one. It is never a draft.
 
 The problems target writes `problems.txt` and `problems.sarif`
 (ADR-065), for an invalid specification too. `problems.txt` starts
-with a line naming the specification, its version and the counts of
-errors, warnings and open questions by priority, and a line naming
-the root file it was made from; then one line per problem,
-`file:line:column: severity: pointer: rule: message [id]`, sorted by
-file, line, column, pointer, rule and id, each followed by its notes,
-`file:line:column: note: text`. The problems are validate's errors
-and warnings and the open questions; a question is at its entry in
-the questions file, its notes are each source it cites and each
-entry it blocks, with the keys missing there, and the diagnostics it
-covers are not problems of their own. An error's or a warning's
-note is each citation of the nearest element above its entry that
-cites. Paths are relative to the folder the files are written in.
+with a line that names the specification and its version. The line
+gives the counts of errors, warnings and open questions by priority. A
+second line names the root file that it came from. Then comes one line
+per problem: `file:line:column: severity: pointer: rule: message
+[id]`. The lines are in the order of file, line, column, pointer, rule
+and id. Its notes follow each one: `file:line:column: note: text`. The
+problems are validate's errors and warnings and the open questions. A
+question is at its entry in the questions file. Its notes are each
+source that it cites, and each entry that it blocks, with the keys
+missing there. The diagnostics that it covers are not problems of
+their own. An error's or a warning's note is each citation of the
+nearest element above its entry that cites. Paths are relative to the
+folder that holds the written files.
+
 `problems.sarif` is one SARIF 2.1.0 run of the same problems, in the
-same order, with `columnKind` unicodeCodePoints, locations relative
-to the base id PROBLEMSDIR, the id as the partial fingerprint
-`specarchId/v1`, the pointer as a logical location, the notes as
-related locations, a question's fields as properties (the question
-as one paragraph, its priority, kind, certainty, decider, options,
-blocked entries and Insight), the specification's folder relative
-to the log, its title and its version as the run's properties, and
-the rules used listed under the tool, each design security rule
-with properties.tags [security] (ADR-247); the property keys and the
-rule ids are the interface of the tools that read the log and stay
-(ADR-156). A specification that cannot be read at
-all, such as one whose root file has no entry that parses, gets its
-problems too, and a file that does not parse is read as far as its
-entries parse (ADR-080).
+same order. It has these parts:
+
+- `columnKind` unicodeCodePoints;
+- locations relative to the base id PROBLEMSDIR;
+- the id as the partial fingerprint `specarchId/v1`;
+- the pointer as a logical location, and the notes as related
+  locations;
+- a question's fields as properties: the question as one paragraph,
+  its priority, kind, certainty, decider, options, blocked entries and
+  Insight;
+- the specification's folder relative to the log, its title and its
+  version as the run's properties;
+- the rules used, listed under the tool. Each design security rule
+  has properties.tags [security] (ADR-247).
+
+The property keys and the rule ids are the interface of the tools that
+read the log, and they stay (ADR-156). A specification that it cannot
+read at all also gets its problems. An example is one whose root file
+has no entry that parses. It reads a file that does not parse as far
+as its entries parse (ADR-080).
 
 The problems target also marks each problem in the YAML files of the
-specification that it read, hand-written or not (ADR-066): a comment
-line `# specarch-problem: severity: rule: message [id]` above the
-line where the entry starts in block style (the key of its pair or
-the `-` of its item; for an entry inside a flow collection or a
-block scalar, the block-style entry that holds it), with the entry's
-indentation, the marks of one entry in the order of the problems
-file. A problem about a file as a whole is marked above its first
-line that is not blank or a comment. A run takes out every line
-that starts with `# specarch-problem:` after its indentation and
-writes the marks of the problems it finds, editing the text, so a
-fixed problem loses its mark and no other line changes. The
-problems files give the lines of the marked files; since a message
-can name a line, the marks are written and the specification read
-again until the two agree, so a second run writes the same bytes.
-With `--check` the marked files are compared like any output.
+specification that it read, hand-written or not (ADR-066). The mark is
+a comment line `# specarch-problem: severity: rule: message [id]`,
+with the entry's indentation. It goes above the line where the entry
+starts in block style: the key of its pair or the `-` of its item. For
+an entry inside a flow collection or a block scalar, it goes above the
+block-style entry that holds it. The marks of one entry are in the
+order of the problems file. It marks a problem about a file as a whole
+above the file's first line that is not blank or a comment. A run
+takes out every line that starts with `# specarch-problem:` after its
+indentation. Then it writes the marks of the problems it finds, and it
+edits the text to do so. So a fixed problem loses its mark, and no
+other line changes. The problems files give the lines of the marked
+files. A message can name a line. So it writes the marks and reads the
+specification again until the two agree, and a second run writes the
+same bytes. With `--check`, it compares the marked files like any
+output.
 
 The html target writes `index.html`: the whole specification as one
-page, with its styles, script and diagrams inside it and a
-Content-Security-Policy that allows no request, so it opens from the
-disk and works offline (ADR-088). It starts with an overview: the
-title, version and description, the draft and approval notices, the
-count of errors, warnings and open questions, and what each section
-holds. Then every section, in life-cycle order: each element of a
-section of named elements as a card with its name and its pointer,
-each table of named entries as a table with a row per entry, and
-every mapping and list item inside with an id. The id of an element
-is its pointer in the URI fragment form of RFC 6901, every byte a
-fragment cannot hold percent-encoded, so `/paths/~1loans~1{loanId}`
-is `/paths/~1loans~1%7BloanId%7D`; a reader links to it with `#` and
-the id, and names the element by its pointer, shown beside its name. An element shows its Origin, Insight
-and Notes, and a value that names an element links to it. The data
-section starts with an SVG diagram of the entities, their fields and
-relations; the roles and permissions with which role grants which
-permission and, for each separation of duties, the roles never to be
-given to one person; the operations with a table of every HTTP
-operation and its permission; each workflow with its diagram as
-specarch-gen-bpmn draws it; each page with its screen as
-specarch-gen-ui writes it, without its scripts, from the first
-implementation file whose ui target is for the web in plain
-JavaScript, or a line saying why it has none; each requirement with
-what satisfies and verifies it, and the traceability matrix after the
-tests. The page ends with the problems in the order of the problems
-file, each with its line and notes and a link to the deepest element
-the page shows that holds its pointer, where a mark links back; an
-element an open question blocks says so, with a link to the
-question. A search box hides the elements that do not hold the text,
-and the page follows the system's light or dark colours, with a
-button to switch.
+page. The page holds its styles, script and diagrams inside it. Its
+Content-Security-Policy allows no request, so it opens from the disk
+and works offline (ADR-088). It starts with an overview: the title,
+version and description, and the draft and approval notices. The
+overview gives the count of errors, warnings and open questions, and
+what each section holds. Then every section follows, in life-cycle
+order. Each element of a section of named elements is a card with its
+name and its pointer. Each table of named entries is a table with a
+row per entry. Every mapping and list item inside has an id. The id of
+an element is its pointer in the URI fragment form of RFC 6901. Every
+byte that a fragment cannot hold is percent-encoded, so
+`/paths/~1loans~1{loanId}` is `/paths/~1loans~1%7BloanId%7D`. A reader
+links to it with `#` and the id. A reader names the element by its
+pointer, shown beside its name. An element shows its Origin, Insight
+and Notes. A value that names an element links to it.
 
-The brd target writes `brd.md`, the business requirements document
-in the order of the business requirements specification of
-ISO/IEC/IEEE 29148 (ADR-248): the purpose, from the description and
-the owners; the intent parts the specification states, a part it
-does not state said so with its key named; the stakeholders; the
-needs with the requirements refining each; each requirement at
-business level, its statement, priority, status, the needs it
-refines and the goals those serve, with no design or test links;
-the constraints, the assumptions and the glossary.
+The sections of the page hold these parts:
 
-Every document written as Markdown can be written in three formats
-(ADR-249), chosen with --format, or else by the formats its entry
-under targets lists, or else md: md writes `<target>.md`; docx and
-pdf write `<target>.docx` and `<target>.pdf`, the same document as a
-book of its own, rendered from that Markdown, so the three carry the
-same text, ids, links, tables and marks. html and problems write
-their own files and take no --format.
+- the data section starts with an SVG diagram of the entities, their
+  fields and relations;
+- the roles and permissions, with which role grants which
+  permission. For each separation of duties, it gives the roles never
+  to give to one person;
+- the operations, with a table of every HTTP operation and its
+  permission;
+- each workflow with its diagram, as specarch-gen-bpmn draws it;
+- each page with its screen, as specarch-gen-ui writes it, without
+  its scripts. It uses the first implementation file whose ui target
+  is for the web in plain JavaScript. Else a line says why the page
+  has none;
+- each requirement with what satisfies and verifies it;
+- the traceability matrix, after the tests.
 
-The books target writes four books into its folder (ADR-248,
-ADR-249), as PDF unless --format names docx:
-`business-requirements` from the brd document,
-`requirements-specification` from the requirements and traceability
-documents, `technical-specification` from the techspec, deployment
-and operations documents, and `test-document` from the testplan and
-traceability documents, each written from the Markdown those
-targets write for the same specification, audience and language.
-A book, of the books target or of one document, opens with front
-matter: the book's title, the specification's title, version, date,
-status (the approval and the open must and should questions),
-owners, the root file and the meta-model, the documents it holds,
-and the change history, one row per release record newest first.
-The date is the approval's when the version is approved, else the
-release record's of that version, else the front matter says the
-version is not dated and marks it as a gap; nothing comes from the
-clock, so a second run writes the same bytes in every format. A
-table of contents of the headings to the third level follows, its
-last entry the Problems and gaps list, which ends the book: every
-Problem, Open question, Open change request, Draft and Stakeholders
-unconfirmed paragraph of its documents and every gap of the front
-matter, each marked at its entry and listed in book order under the
-heading of its document (Front matter for the front matter's), the
-two linked both ways. Each heading is a bookmark and a link target,
-a link between the documents of a book goes to its heading, an
-element's id (a key holding a digit or a hyphen) in a sentence or a
-table cell links to the first heading that is that id or else the
-first table row it starts, and a link that leads outside the book is
-printed with its target. The pages are A4 with the book and the
-specification's version in the header and the page in the footer;
-a table that crosses a page repeats its header row. A pdf draws
-every Mermaid block (ADR-250): internal/diagram reads the Mermaid the
-document targets write (flowchart, stateDiagram-v2, erDiagram and
-sequenceDiagram) and lays it out as a layered graph, a table per
-entity with its relations' cardinalities, or lifelines with the
-messages in order, scaled to the column and to a page, as a Figure
-with its description and its labels as text; a block it cannot read
-is printed as its source under a label giving the line and why. A
-docx prints a Mermaid block as its labelled source, and the
-Markdown keeps it as Mermaid.
+The page ends with the problems in the order of the problems file.
+Each has its line and notes, and a link to the deepest element on the
+page that holds its pointer. A mark there links back. An element that
+an open question blocks says so, with a link to the question. A search
+box hides the elements that do not hold the text. The page follows the
+system's light or dark colours, with a button to switch.
 
-A pdf is tagged with the document's language, its header and footer
-artifacts, its text real text in the embedded Go fonts with its
-Unicode map, a character the fonts lack written as its code point,
-and its table of contents gives each entry's page. A docx uses
-Word's own heading styles, so the navigation pane finds the
-headings; its fonts are named (Calibri, and Courier New for code),
-not embedded; its table of contents is a field whose entries are
-written and linked, and Word adds their page numbers when the reader
-updates it; the Problems and gaps list links each number to its
-mark.
+The brd target writes `brd.md`: the business requirements document, in
+the order of the business requirements specification of ISO/IEC/IEEE
+29148 (ADR-248). It holds these parts:
 
-In every document an element's why is an Insight and each citation
-a Note (ADR-015), and a document that cites sources ends with them.
+- the purpose, from the description and the owners;
+- the intent parts that the specification states. A part that it
+  does not state says so and names its key;
+- the stakeholders;
+- the needs with the requirements that refine each;
+- each requirement at business level: its statement, priority and
+  status, the needs it refines, and the goals that those needs serve.
+  It has no design or test links;
+- the constraints, the assumptions and the glossary.
 
-An element whose audience is internal is marked in every document:
-an Audience paragraph at its own heading or after the table that
-holds it, `(internal)` after its name in a traceability row, and
-its `audience` key on its card in the html page. With `--audience
-external` a document is written for everyone (ADR-119): every
-internal element is left out with what is inside it, and so are the
-satisfies, verifies and needs entries that name an internal
-requirement or need, an implementation file's mapping of an internal
-element and its satisfies entries naming an internal requirement,
-the open questions whose every pointer is at or under an internal
-element, and the errors, warnings and references at one; the summary says how many elements were left out in each
-section. It needs `--out`, since the folder the implementation files
-name holds the documents with every element, writes no region of
-`specarch.md`, and is refused for the problems target, whose files
-are for the people who fix the specification.
+It can write every Markdown document in three formats (ADR-249). The
+choice comes from --format, or else from the formats that its entry
+under targets lists, or else md. md writes `<target>.md`. docx and pdf
+write `<target>.docx` and `<target>.pdf`. Each is the same document as
+a book of its own, rendered from that Markdown. So the three carry the
+same text, ids, links, tables and marks. html and problems write their
+own files and take no --format.
 
-With `--language id` a document is written in Indonesian, English
-being the default (`--language en`), from the catalog of the
-language's texts SpecArch carries (ADR-241): the headings, tables
-and sentences the documents write are translated, and the technical
-terms practitioners say in English (requirement, stakeholder,
-entity, field, deploy, release, test case) stay as they are. The
-specification's own words, the validator's, the approval's and the
-derived cases' messages, the problem lines of problems.txt and
-problems.sarif, the generated-file header, the Mermaid keywords and
-the element names are written as they are in every language. Like a
-document for everyone, it needs `--out`, since approve compares the
-English documents in the folder the implementation files name, and
-it writes no region of `specarch.md`.
+The books target writes four books into its folder (ADR-248, ADR-249),
+as PDF unless --format names docx:
 
-A requirement another stakeholder owns (`ownedBy`) is held
-elsewhere: the traceability target lists it under Requirements held
-elsewhere with the stakeholder and the requirement that fulfils it,
-and out of the matrix and the gaps; the techspec names it after its
-traceability table, the requirements target among its attributes,
-and the html page in place of what satisfies and verifies it.
+- `business-requirements`, from the brd document;
+- `requirements-specification`, from the requirements and
+  traceability documents;
+- `technical-specification`, from the techspec, deployment and
+  operations documents;
+- `test-document`, from the testplan and traceability documents.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 75 words, more than 25 for a description; sentence 7 has 90 words, more than 25 for a description; sentence 9 has 64 words, more than 25 for a description; sentence 10 has 97 words, more than 25 for a description; sentence 11 has 42 words, more than 25 for a description; sentence 12 has 67 words, more than 25 for a description; sentence 13 has 86 words, more than 25 for a description; sentence 14 has 29 words, more than 25 for a description; sentence 15 has 47 words, more than 25 for a description; sentence 17 has 85 words, more than 25 for a description; sentence 19 has 44 words, more than 25 for a description; sentence 20 has 59 words, more than 25 for a description; sentence 21 has 126 words, more than 25 for a description; sentence 22 has 61 words, more than 25 for a description; sentence 23 has 35 words, more than 25 for a description; sentence 24 has 26 words, more than 25 for a description; sentence 25 has 188 words, more than 25 for a description; sentence 26 has 32 words, more than 25 for a description; sentence 27 has 39 words, more than 25 for a description; sentence 29 has 31 words, more than 25 for a description; sentence 30 has 37 words, more than 25 for a description; sentence 31 has 107 words, more than 25 for a description; sentence 32 has 45 words, more than 25 for a description; sentence 33 has 95 words, more than 25 for a description; sentence 35 has 26 words, more than 25 for a description; sentence 37 has 117 words, more than 25 for a description; sentence 38 has 70 words, more than 25 for a description; sentence 40 has 39 words, more than 25 for a description; sentence 43 has 71 words, more than 25 for a description; sentence 44 has 67 words, more than 25 for a description; sentence 47 has 92 words, more than 25 for a description; sentence 50 has 292 words, more than 25 for a description; sentence 55 has 53 words, more than 25 for a description; sentence 56 has 49 words, more than 25 for a description; sentence 59 has 114 words, more than 25 for a description; sentence 60 has 39 words, more than 25 for a description; sentence 61 has 79 words, more than 25 for a description; sentence 63 has 37 words, more than 25 for a description; sentence 64 has 38 words, more than 25 for a description; sentence 66 has 36 words, more than 25 for a description; sentence 67 has 28 words, more than 25 for a description; sentence 68 has 46 words, more than 25 for a description; sentence 69 has 48 words, more than 25 for a description; sentence 71 has 111 words, more than 25 for a description; sentence 72 has 52 words, more than 25 for a description; sentence 73 has 27 words, more than 25 for a description; sentence 74 has 87 words, more than 25 for a description; sentence 75 has 63 words, more than 25 for a description; sentence 77 has 60 words, more than 25 for a description; sentence 78 has 54 words, more than 25 for a description; sentence 79 has 49 words, more than 25 for a description; sentence 80 has 73 words, more than 25 for a description; sentence 81 has 69 words, more than 25 for a description; sentence 82 has 30 words, more than 25 for a description; sentence 83 has 80 words, more than 25 for a description; sentence 85 has 45 words, more than 25 for a description; sentence 86 has 61 words, more than 25 for a description; sentence 88 has 44 words, more than 25 for a description; sentence 89 has 85 words, more than 25 for a description; sentence 90 has 38 words, more than 25 for a description; sentence 91 has 53 words, more than 25 for a description; sentence 92 has 38 words, more than 25 for a description; sentence 93 has 28 words, more than 25 for a description; sentence 94 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/document.yaml#/commands/document/description]
+It writes each book from the Markdown that those targets write for the
+same specification, audience and language. A book, of the books target
+or of one document, opens with front matter. The front matter holds
+the book's title and the specification's title, version and date. It
+holds the status: the approval and the open must and should questions.
+It holds the owners, the root file and the meta-model, and the
+documents that the book holds. It holds the change history, one row
+per release record, newest first. The date is the approval's when the
+version is approved. Else it is the date of the release record of that
+version. Else the front matter says that the version has no date, and
+it marks that as a gap. Nothing comes from the clock, so a second run
+writes the same bytes in every format.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/document.yaml#/commands/document/options/format/description]
+A table of contents of the headings to the third level follows. Its
+last entry is the Problems and gaps list, which ends the book. The
+list holds every paragraph of its documents of these kinds: Problem,
+Open question, Open change request, Draft and Stakeholders
+unconfirmed. It also holds every gap of the front matter. Each item is
+marked at its entry. The list gives the items in book order under the
+heading of their document; the front matter's items are under Front
+matter. Each item and its mark link both ways. Each heading is a
+bookmark and a link target. A link between the documents of a book
+goes to its heading. An element's id is a key that holds a digit or a
+hyphen. Such an id in a sentence or a table cell links to the first
+heading that is that id. Else it links to the first table row that it
+starts. It prints a link that leads outside the book with its target.
+The pages are A4. The header holds the book and the specification's
+version, and the footer holds the page. A table that crosses a page
+repeats its header row.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/document.yaml#/commands/document/reads/2/description]
+A pdf draws every Mermaid block (ADR-250). internal/diagram reads the
+Mermaid that the document targets write: flowchart, stateDiagram-v2,
+erDiagram and sequenceDiagram. It lays out a flowchart or a state
+diagram as a layered graph. It shows each entity as a table, with its
+relations' cardinalities. It shows a sequence as lifelines with the
+messages in order. It scales the drawing to the column and to a page.
+It shows it as a Figure, with its description and its labels as text.
+It prints a block that it cannot read as its source, under a label
+that gives the line and why. A docx prints a Mermaid block as its
+labelled source, and the Markdown keeps it as Mermaid.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 1 is in the passive voice ("are read by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/document.yaml#/commands/document/why]
+A pdf has the tag of the document's language and has its header and
+footer artifacts. Its text is real text in the embedded Go fonts, with
+its Unicode map. A character that the fonts lack is written as its
+code point. Its table of contents gives each entry's page. A docx uses
+Word's own heading styles, so the navigation pane finds the headings.
+It names its fonts (Calibri, and Courier New for code), and it does
+not embed them. Its table of contents is a field whose entries are
+written and linked. Word adds their page numbers when the reader
+updates it. The Problems and gaps list links each number to its mark.
 
-**Insight:** Documents are read by more people than the YAML, so they come first among the targets and are made from the specification rather than kept beside it.
+In every document, an element's why is an Insight and each citation is
+a Note (ADR-015). A document that cites sources ends with them.
+
+Every document marks an element whose audience is internal. It writes
+an Audience paragraph at the element's own heading, or after the table
+that holds it. It writes `(internal)` after its name in a traceability
+row. It shows its `audience` key on its card in the html page. With
+`--audience external`, it writes a document for everyone (ADR-119). It
+leaves out every internal element with what is inside it. It also
+leaves out these parts:
+
+- the satisfies, verifies and needs entries that name an internal
+  requirement or need;
+- an implementation file's mapping of an internal element, and its
+  satisfies entries that name an internal requirement;
+- the open questions whose every pointer is at or under an internal
+  element;
+- the errors, warnings and references at an internal element.
+
+The summary says how many elements it left out in each section. It
+needs `--out`, since the folder that the implementation files name
+holds the documents with every element. It writes no region of
+`specarch.md`. It refuses the problems target, whose files are for the
+people who fix the specification.
+
+With `--language id`, it writes a document in Indonesian; English is
+the default (`--language en`). It uses the catalog of the language's
+texts that SpecArch carries (ADR-241). It translates the headings,
+tables and sentences that the documents write. The technical terms
+that practitioners say in English stay as they are: requirement,
+stakeholder, entity, field, deploy, release and test case. Some texts
+stay as they are in every language:
+
+- the specification's own words;
+- the messages of the validator, the approval and the derived cases;
+- the problem lines of problems.txt and problems.sarif;
+- the generated-file header, the Mermaid keywords and the element
+  names.
+
+Like a document for everyone, it needs `--out`. The reason is that
+approve compares the English documents in the folder that the
+implementation files name. It writes no region of `specarch.md`.
+
+A requirement that another stakeholder owns (`ownedBy`) is held
+elsewhere. The traceability target lists it under Requirements held
+elsewhere, with the stakeholder and the requirement that fulfils it.
+It leaves it out of the matrix and the gaps. The techspec names it
+after its traceability table. The requirements target names it among
+its attributes. The html page names it in place of what satisfies and
+verifies it.
+
+**Insight:** More people read the documents than the YAML. So the documents come first among the targets, and they are made from the specification, not kept beside it.
 
 **Note:** From arc42, the template for architecture documentation, 8.2: The twelve chapters of an architecture document, from introduction and goals to glossary. <https://arc42.org/overview>
 
@@ -1428,14 +1525,14 @@ Anyone who has the program runs it.
 | `--check` | Make the output in memory and fail when the files on disk differ. Writes nothing. |  |
 | `--audience <audience>` | external writes a document for everyone, without the internal elements (ADR-119). Needs --out, a folder other than the one the implementation files name for the target; not for the problems target. One of: external. |  |
 | `--language <language>` | The language the documents are written in, en (the default) or id (Indonesian), with the technical terms practitioners say in English kept (ADR-241). A language other than en needs --out, a folder other than the one the implementation files name for the target. One of: en, id. |  |
-| `--format <format>` | The formats to write, md, docx or pdf, several of them separated by commas, or all for every format the target writes (ADR-249): <target>.md, <target>.docx and <target>.pdf in the target's folder, written in that order. Without it, the formats the target's entry under targets lists in formats, where the implementation files that name them agree; without that, md. The books target writes pdf (by default) and docx; html and problems take no --format. |  |
+| `--format <format>` | The formats to write: md, docx or pdf, several of them separated by commas, or all for every format that the target writes (ADR-249). It writes <target>.md, <target>.docx and <target>.pdf in the target's folder, in that order. Without it, it writes the formats that the target's entry under targets lists in formats, where the implementation files that name them agree. Without that, it writes md. The books target writes pdf (by default) and docx. html and problems take no --format. |  |
 | `--dry-run` | Make the documents in memory and write nothing; print each file it would write, the problem marks in the specification included, as would write <path>. Not with --check. |  |
 
 It reads:
 
 - `{paths}`: The specifications and their implementation files.
 - `specarch.md`: The hand-written document beside each root file, when there is one.
-- `records/ beside each specification's folder`: The change, defect and release records, for the changes and releases targets; every record, for the communications, timeline and progress targets; the test-run and defect records, for the testruns target.
+- `records/ beside each specification's folder`: The change, defect and release records, for the changes and releases targets. Every record, for the communications, timeline and progress targets. The test-run and defect records, for the testruns target.
 - `{out}`: The current output, with `--check`.
 
 It writes:
@@ -3597,265 +3694,315 @@ On standard error: A usage message on a usage error, and the reason on an unread
 Write code or data from a specification.
 
 Validates its input first and writes nothing from an invalid
-specification. Without `--out`, passes over a specification whose
-implementation files name no output folder for the target, with a
-warning of rule output_folder at their targets, as document does
-(ADR-073), and exits 2 when every specification given is passed
-over. Then refuses, with status 1, while a must or should question
-blocks a section the target reads: the sections the implementation
-file names under `targets.<target>.reads`, or every section when it
-names none. Then refuses, with status 1, when
-`records/approvals/<version>.yaml` is missing or its digest is not the
-digest of the specification's files now. `--unapproved` lets the run
-through both refusals and makes the output a draft: every file says
-it is one, naming the questions that block what the target reads and
-the approval's state, and a draft exits 0 (ADR-066, ADR-086). Then
-writes the target into the folder it owns, and nothing outside it.
-With `--check` nothing is written: the output is made in memory and
-compared with what is on disk. A generated file, one whose text has
-the line that starts the generated header, is compared byte for
-byte. A file with no such line was built by hand: it matches when it
-equals what the target writes without the header, the draft notice
-and the problem marks, and a match is named in a line of its own and
-not counted as differing. A file the plug-in marks as an object
-literal is, when it differs, read on both sides in the subset of
-TypeScript that is also JSON5 (ADR-093) and compared by value: the
-imports, the exported constant's name, the type it satisfies and the
-literal. A hand-built one with equal values matches; for any other,
-each differing value is printed below the file's line, by its path
-in the literal, with the value on disk and the one generated; any
-other file built by hand that differs names its first differing
-line, both ways. A file
-on disk outside the subset is not comparable, named with its line
-and what was found there, and counts as differing.
+specification. A specification can have implementation files that name
+no output folder for the target. Without `--out`, it passes over such
+a specification, with a warning of rule output_folder at their
+targets, as document does (ADR-073). It exits 2 when it passes over
+every specification given. Then it refuses, with status 1, while a
+must or should question blocks a section that the target reads. These
+are the sections that the implementation file names under
+`targets.<target>.reads`, or every section when it names none. Then it
+refuses, with status 1, when `records/approvals/<version>.yaml` is
+missing. It also refuses when that record's digest is not the digest
+of the specification's files now. `--unapproved` lets the run through
+both refusals and makes the output a draft. Every file says that it is
+one. It names the questions that block what the target reads, and the
+approval's state. A draft exits 0 (ADR-066, ADR-086). Then it writes
+the target into the folder that it owns, and nothing outside it.
 
-A target this program does not build in is produced by a plug-in found
-on PATH. For each implementation file that names the target under
-`targets` (every implementation file when none does), the plug-in is
-`specarch-gen-<target>-<stack>` when there is one, where the stack is
+With `--check` it writes nothing: it makes the output in memory and
+compares it with what is on disk. A generated file is one whose text
+has the line that starts the generated header. It compares such a file
+byte for byte. A file with no such line is a file that a person built
+by hand. It matches when it equals what the target writes without the
+header, the draft notice and the problem marks. A line of its own
+names a match, and the match does not count as differing. The plug-in
+can mark a file as an object literal. When such a file differs, the
+command reads both sides in the subset of TypeScript that is also
+JSON5 (ADR-093). It compares them by value: the imports, the exported
+constant's name, the type it satisfies and the literal. A hand-built
+one with equal values matches. For any other, it prints each differing
+value below the file's line. It gives the value's path in the literal,
+the value on disk and the one generated. Any other file built by hand
+that differs names its first differing line, both ways. A file on disk
+outside the subset is not comparable. The command names it with its
+line and what it found there, and it counts as differing.
+
+A plug-in found on PATH produces a target that this program does not
+build in. The command finds the plug-in for each implementation file
+that names the target under `targets`, or every implementation file
+when none does. The plug-in is `specarch-gen-<target>-<stack>` when
+there is one, and `specarch-gen-<target>` otherwise. The stack is
 first the target's `framework` in lower case, given under
-`targets.<target>.framework` or the platform's default when the
-target names a platform and no framework (plain-javascript on web,
-swiftui on iphone), then the file's `stack.language.name` in lower
-case with a dash for a space, and `specarch-gen-<target>` otherwise;
-none found is status 2. A framework is a stack of the file, as a
-dialect is, so one language may have a plug-in per framework. Files
-that find the same plug-in and name the same output folder run it
-together, a file that names none joining the others of its plug-in,
-and each run writes into the folder its files name, so `--out` is
-refused when the files reach more than one plug-in or folder. The program runs each plug-in once per
-specification with a request on its standard input, as JSON:
-`specarch` (the meta-model version), `digest` (the specification's
-digest, as the approval record keeps it, which every generated file
-names in its header beside the version, so a remark from acceptance
-can name the build; ADR-083), `environment` and `trace` (the
-environment given with `--environment`, and whether its entry says
-the build shows the trace; ADR-222), `target`, `root` (the root
-file's path), `specification` (the merged, validated specification as plain
-values, each workflow its to-be with no asIs, or its as-is with
-`--as-is`), `implementations` (each implementation file as `file`,
-`content`, the target's `settings` from it, and `idioms`, the idioms
-it uses, each with its `name`, `version`, how it applies (`as`:
-shipped, overridden, project or excluded), the `content` of the idiom
-that applies and the project's `override`; the ui target's request
-carries the paginated-list idiom whether or not the design has a
-`listOf`, since its server routes page a list answered whole in the
-idiom's envelope and its screens page another module's list by the
-idiom's names, so no name is left empty for a design that lists
-nothing itself, and the file's exclusion or override of the idiom
-applies to it as to any other) and `output` (the folder
-the files are for), and `existing`, the text files already in that
-folder by their path in it, so a plug-in that adds files, such as a
-migration beside a snapshot, knows what is there without reading the
-disk; `draft`, the notice every file of a draft carries, from
-"Draft:" to "this file is not the approved output", or empty for the
-approved output; and `problems`, the specification's warnings and
-open questions in the order of its problems file, each with its
-`id`, `severity`, `rule`, `message`, the `pointer` into the merged
-specification it is marked at (empty for a problem outside it, such
-as in an implementation file) and, for a question, what it
-`blocks`, so the output marks each one at the entry it shows for it
-(docs/diagnostics.md); and `check`, true when the run only compares,
-so a plug-in that refuses to write over a file built by hand answers
-its files for the comparison; and `dependencies`, for the targets
-that read another module (openapi, sql, seed, go-dxlib and ui), the
-specifications of the run that the specification's dependencies
-name, keyed by the dependency, each with the module's
-`specification` and `version` (its info.name and info.version), its
-`content` as plain values, the `apiDialect` it is served in and the
-`idioms` of the implementation file that serves its API (the shipped
-ones when it has none), so a list it answers is paged by its own
-names, and its own `dependencies` that name a specification, by
-their key there, each with its `specification` and `version`; and
-`modules`, for the same targets, the specifications of the run that
-a dependency reaches through its own dependencies, at any depth, and
-this specification's dependencies do not name, by their info.name,
-each with its `specification`, `version`, `content` and
-`dependencies` (ADR-185). The plug-in answers on its standard output,
-as JSON, with `files` (each a `path` relative to the output folder,
-its `content`, and `comparison: object-literal` for a file that is
-one object literal of data, which `--check` compares by value) and `diagnostics` (each with the validator's fields:
-file, line, severity, path, rule, message, and a column when it
-knows one), and exits 0. The program places each diagnostic at its
-entry: one at the root file, whose path leads to an entry of the
-merged specification, is put at the fragment, line and column that
-entry was read from; a column not given is derived as validate
-derives it; and the id is made as validate makes it. It prints the
-diagnostics in validate's line, refuses a path outside the output folder,
-and writes or checks the files itself. When the plug-in answers
-with diagnostics, the program runs it once more with them added to
-`problems`, each with its id and `target: true`, so the files mark
-the target's own problems as well; it writes what that run answers.
-A plug-in that cannot express an entry answers the rest of its
-output with that entry marked, and an error makes the run exit 1
-after the files are written or checked; a plug-in that can write
-nothing answers no file (ADR-086). A plug-in that exits with
+`targets.<target>.framework`. When the target names a platform and no
+framework, it is the platform's default: plain-javascript on web,
+swiftui on iphone. Then the stack is the file's `stack.language.name`
+in lower case, with a dash for a space. When it finds no plug-in, the
+status is 2. A framework is a stack of the file, as a dialect is. So
+one language can have a plug-in per framework. Files that find the
+same plug-in and name the same output folder run it together. A file
+that names no folder joins the others of its plug-in. Each run writes
+into the folder that its files name. So it refuses `--out` when the
+files reach more than one plug-in or folder.
+
+The program runs each plug-in once per specification, with a request
+on its standard input, as JSON. The request holds these fields:
+
+- `specarch`: the meta-model version.
+- `digest`: the specification's digest, as the approval record keeps
+  it. Every generated file names it in its header beside the version,
+  so a remark from acceptance can name the build (ADR-083).
+- `environment` and `trace`: the environment given with
+  `--environment`, and whether its entry says that the build shows the
+  trace (ADR-222).
+- `target`, and `root`: the root file's path.
+- `specification`: the merged, validated specification as plain
+  values. Each workflow is its to-be with no asIs, or its as-is with
+  `--as-is`.
+- `implementations`: each implementation file as `file`, `content`,
+  the target's `settings` from it, and `idioms`. `idioms` holds the
+  idioms that it uses. Each has its `name`, its `version`, and how it
+  applies (`as`: shipped, overridden, project or excluded). Each also
+  has the `content` of the idiom that applies and the project's
+  `override`.
+- The ui target's request carries the paginated-list idiom whether
+  or not the design has a `listOf`. Its server routes page a list
+  answered whole in the idiom's envelope. Its screens page another
+  module's list by the idiom's names. So no name stays empty for a
+  design that lists nothing itself. The file's exclusion or override
+  of the idiom applies to it as to any other.
+- `output`: the folder that the files are for.
+- `existing`: the text files already in that folder, by their path
+  in it. So a plug-in that adds files, such as a migration beside a
+  snapshot, knows what is there without reading the disk.
+- `draft`: the notice that every file of a draft carries, from
+  "Draft:" to "this file is not the approved output". It is empty for
+  the approved output.
+- `problems`: the specification's warnings and open questions, in
+  the order of its problems file. Each has its `id`, `severity`,
+  `rule` and `message`. Each has the `pointer` into the merged
+  specification that it is marked at. The pointer is empty for a
+  problem outside it, such as in an implementation file. A question
+  also has what it `blocks`. So the output marks each one at the entry
+  it shows for it (docs/diagnostics.md).
+- `check`: true when the run only compares. So a plug-in that
+  refuses to write over a file built by hand answers its files for the
+  comparison.
+- `dependencies`: for the targets that read another module (openapi,
+  sql, seed, go-dxlib and ui). It holds the specifications of the run
+  that the specification's dependencies name, keyed by the dependency.
+  Each has the module's `specification` and `version` (its info.name
+  and info.version) and its `content` as plain values. Each has the
+  `apiDialect` that it is served in. Each has the `idioms` of the
+  implementation file that serves its API, or the shipped ones when it
+  has none. So a list that it answers uses its own names for paging.
+  Each has its own `dependencies` that name a specification, by their
+  key there, each with its `specification` and `version`.
+- `modules`: for the same targets, the specifications of the run
+  that a dependency reaches through its own dependencies, at any
+  depth. This specification's dependencies do not name them. Their
+  info.name is their key. Each has its `specification`, `version`,
+  `content` and `dependencies` (ADR-185).
+
+The plug-in answers on its standard output, as JSON, and exits 0. Its
+answer holds `files` and `diagnostics`. Each file has a `path`
+relative to the output folder and its `content`. A file that is one
+object literal of data also has `comparison: object-literal`, and
+`--check` compares it by value. Each diagnostic has the validator's
+fields: file, line, severity, path, rule and message. It has a column
+when the plug-in knows one. The program places each diagnostic at its
+entry. A diagnostic at the root file has a path that leads to an entry
+of the merged specification. The program puts it at the fragment, line
+and column that the entry came from. It derives a column not given as
+validate derives it, and it makes the id as validate makes it. It
+prints the diagnostics in validate's line. It refuses a path outside
+the output folder. It writes or checks the files itself.
+
+When the plug-in answers with diagnostics, the program runs it once
+more with them added to `problems`. Each has its id and `target:
+true`, so the files also mark the target's own problems. The program
+writes what that run answers. A plug-in that cannot express an entry
+answers the rest of its output with that entry marked. An error makes
+the run exit 1 after it writes or checks the files. A plug-in that can
+write nothing answers no file (ADR-086). A plug-in that exits with
 another status, or answers with something else, fails the run with
-status 2; its standard error is passed through.
+status 2. The program passes its standard error through.
 
-A reference into another specification through a dependency,
-`<dependency>#/<pointer>`, is read where the run gives that
-specification: in the same folders, or through an estate given as a
-folder or a file, or with `--estate`, whose modules the run reads and
-checks with the estate and does not generate, the folders naming
-those it does (ADR-184). Before the plug-in runs, a reference the run
-does not give is refused as reference at its entry, with status 1
-and nothing written: a value typed by another specification's element
-(for sql and seed, a field of an entity or a view), and for ui a list page or
-a picker reading another specification's list; every other target
-refuses those whatever the run gives; tests reads the specifications given
-for the integration tests below. A relation to another
-specification's entity is not refused: its via field is this
-specification's. Given the specification, openapi writes the
-element a field is typed by inline where the field is, with every
-element it names there, each marked `x-specarch-ref` with the
-module's name and the pointer, and no component for it (the dxlib
-dialect, whose reader takes a $ref into the components only, writes
-it as a component, marked); sql takes the columns of a field typed
-by another module's schema or entity, and the check of one typed by
-its enum, from that element, as from its own, and seed draws the
-rows of such a column as for one of its own; go-dxlib writes a
-field typed by another module's schema or entity as a value object
-of it, commented with the module and the pointer; ui draws such a
-field as its own, and writes a list page or a picker that reads
-another module's list with that module's entity, wire names and
-paging names, called at the address the target's settings give the
-dependency: on Next.js, under the server routes after the module's
-name, whose route forwards it with the session's token to the address
-the environment variable `settings.server.services.<dependency>`
-names; in plain JavaScript, at the URL or the path of the screens'
-own origin `settings.services.<dependency>` gives. A value typed by
-another module's view, an element whose name the specification
-already gives in a section the generators write under one name, a
-schema that holds itself through the other module, a call to another
-module in the dxlib dialect, a call with no address in the settings,
-and on SwiftUI, which calls one service, any call to another module,
-are errors at the entry naming the module and the pointer; the rest
-is written with them marked. A reference inside an element imported
-from another module resolves through that module's own dependencies,
-so a specification declares a module only where it names the module
-itself; a module there that the run does not give is an error at the
-entry that led to it, naming the module chain and the dependency
-that names the module, with its version (ADR-185).
+A reference into another specification through a dependency is
+`<dependency>#/<pointer>`. The command reads it where the run gives
+that specification (ADR-184). The run can give it in the same folders,
+or through an estate given as a folder or a file, or with `--estate`.
+The run reads the estate's modules and checks them with the estate. It
+does not generate them; the folders name those that it generates.
+Before the plug-in runs, the command refuses a reference that the run
+does not give, as reference at its entry. It exits with status 1 and
+writes nothing. Such a reference is a value typed by another
+specification's element: for sql and seed, a field of an entity or a
+view. For ui, it is also a list page or a picker that reads another
+specification's list. Every other target refuses those whatever the
+run gives. tests reads the specifications given, for the integration
+tests below. It does not refuse a relation to another specification's
+entity: its via field is this specification's.
 
-Given the specifications of the modules its dependencies name,
-tests writes, beside the design tests, one integration test per
-operation of another module the specification calls, through a
-calls entry of an operation, a job or a gateway, or the source of a
-list page or a picker, naming every place that calls it, the
-calling and the called module with their versions, the dependency,
-the method and path and the caller's time limit. Each test runs the
-golden path, with the operation's permission and the input of the
-called module's golden design test of the operation, the harness
-filling every required value it does not give, checking the
-success status and every field the answer requires, and the red
-paths the operation implies: denied without its permission, each
-required query, header or body field left out, each other answer
-it declares, the module failing, and the module not answering
-within the time limit; each checks the status the operation
-declares for it (403 denied, 400 or 422 for a missing field), or a
-refusal when it declares none. The tests of the calls into one
-module go into one file named after the module, and the harness
-they share into the file of the design tests, so a change in one
-module's contract changes that module's file only. A call into a
-module the run does not give is named, with its place and the
-module, in a comment of the design tests' file (ADR-226).
+Each target writes such a reference as follows, given the
+specification:
 
-An element whose mapping in the implementation file names a
-stakeholder under `ownedBy` is owned by that stakeholder: a plug-in
-that builds code or data writes nothing for it or for anything under
-its pointer, and an element that refers to it still refers to it; the
-tests target, which checks rather than builds, keeps it (ADR-046). The gate does not look
-at the mark, so a question that blocks an owned element still holds
-the target up.
+- openapi writes the element that gives a field its type inline,
+  where the field is, with every element that it names there. It marks
+  each one `x-specarch-ref` with the module's name and the pointer,
+  and it writes no component for it. The dxlib dialect's reader takes
+  a $ref into the components only. So the dxlib dialect writes it as a
+  component, marked.
+- sql takes the columns of a field typed by another module's schema
+  or entity from that element, as from its own. It takes the check of
+  a field typed by another module's enum from that enum.
+- seed draws the rows of such a column as for one of its own.
+- go-dxlib writes a field typed by another module's schema or entity
+  as a value object of it. A comment names the module and the pointer.
+- ui draws such a field as its own. It writes a list page or a
+  picker that reads another module's list with that module's entity,
+  wire names and paging names. It calls the list at the address that
+  the target's settings give the dependency. On Next.js, the call goes
+  under the server routes, after the module's name. That route
+  forwards it, with the session's token, to the address that the
+  environment variable `settings.server.services.<dependency>` names.
+  In plain JavaScript, the call goes to the URL or the path of the
+  screens' own origin that `settings.services.<dependency>` gives.
+
+Some cases are errors at the entry, and each names the module and the
+pointer:
+
+- a value typed by another module's view;
+- an element whose name the specification already gives, in a
+  section that the generators write under one name;
+- a schema that holds itself through the other module;
+- a call to another module in the dxlib dialect;
+- a call with no address in the settings;
+- on SwiftUI, which calls one service, any call to another module.
+
+The rest is written with them marked. A reference inside an element
+imported from another module resolves through that module's own
+dependencies. So a specification declares a module only where it names
+the module itself. A module there that the run does not give is an
+error at the entry that led to it (ADR-185). The error names the
+module chain and the dependency that names the module, with its
+version.
+
+Given the specifications of the modules that its dependencies name,
+tests writes integration tests beside the design tests (ADR-226). It
+writes one per operation of another module that the specification
+calls. The call is through a calls entry of an operation, a job or a
+gateway, or the source of a list page or a picker. The test names
+every place that calls the operation. It names the calling and the
+called module with their versions, and the dependency. It names the
+method and path and the caller's time limit. Each test runs the golden
+path. The golden path uses the operation's permission and the input of
+the called module's golden design test of the operation. The harness
+fills every required value that the input does not give. It checks the
+success status and every field that the answer requires. Each test
+also runs the red paths that the operation implies:
+
+- denied without its permission;
+- each required query, header or body field left out;
+- each other answer that it declares;
+- the module failing;
+- the module not answering within the time limit.
+
+Each red path checks the status that the operation declares for it:
+403 for denied, and 400 or 422 for a missing field. When the operation
+declares none, it checks for a refusal. The tests of the calls into
+one module go into one file named after the module. The harness that
+they share goes into the file of the design tests. So a change in one
+module's contract changes that module's file only. A comment in the
+design tests' file names a call into a module that the run does not
+give, with its place and the module.
+
+An element's mapping in the implementation file can name a stakeholder
+under `ownedBy`. Then that stakeholder owns the element (ADR-046). A
+plug-in that builds code or data writes nothing for it, or for
+anything under its pointer. An element that refers to it still refers
+to it. The tests target checks and does not build, so it keeps the
+element. The gate does not look at the mark. So a question that blocks
+an owned element still holds the target up.
 
 `generate tests --package <environment>` writes a test package in
-place of a stack's tests, built in and through no plug-in, since it
-belongs to no stack (ADR-233). It takes one specification, `--out`
-and the key of one of its environments, and refuses with status 2
-another target, no `--out`, an environment the specification does
-not have (naming the ones it has), several specifications, and
-`--estate` or `--environment`. It writes one file,
-`specarch-test-package.yaml`, with the generated header and, for a
-draft, the draft notice as comment lines, then: the format version;
-the specification's title, version, meta-model, digest and draft
-notice; the environment; the servers that answer requests in it,
-each server of a deployment of an implementation file whose
-`environment` is that one, of kind service or of no kind, no
-dependency, with an http or https address, by deployment, name and
-address; and the cases. Each test of the specification is a case,
-named after it, with its element `#/tests/<name>`; each chosen case
-no test covers is a case too, drafted as `specarch derive` drafts it,
-named as derive names it, marked derived, with the element of its
-subject. A case carries its subject, scenario, covers, given, when
-and then, and either the reason it cannot run from outside, or its
-request: the method, the path with the path parameters of its input
-written in, the query parameters as the query, the header and cookie
-parameters as headers, the other fields as the JSON body when the
-operation takes one, and named as not sent when it takes none, each property at every depth named as
-`info.wireNames` puts it on the wire while a parameter keeps its
-name (ADR-062); the caller's role; the fixture's records as
-JSON; the status and the body fields expected, with the fields to
-compare as numbers; and the state and messages expected, named as
-not checked. A case cannot run from outside when its test does not
-apply, gives no request (a derived case whose call derive does not
-draft says so), leaves a path parameter of its path without a value
-(its answer would be the server's for a path it does not serve), is about a command or a page, travels in a
-handshake, streams a file, gives the caller's properties, expects
-only what is left behind, covers a denied case with no caller (a
-request with none is refused as not signed in), or calls an API
-served in the dxlib dialect, whose envelope a package does not
-write. No credential and no address
-other than the deployment's goes into the package.
+place of a stack's tests (ADR-233). It is built in and runs through no
+plug-in, since it belongs to no stack. It takes one specification,
+`--out` and the key of one of its environments. It refuses with status
+2 in these cases: another target, no `--out`, or several
+specifications. It also refuses `--estate` or `--environment`, and an
+environment that the specification does not have; it names the ones it
+has.
+
+It writes one file, `specarch-test-package.yaml`. The file starts with
+the generated header and, for a draft, the draft notice, as comment
+lines. Then it holds these parts:
+
+- the format version;
+- the specification's title, version, meta-model, digest and draft
+  notice;
+- the environment;
+- the servers that answer requests in it, by deployment, name and
+  address. Such a server belongs to a deployment of an implementation
+  file whose `environment` is that one. It is of kind service or of no
+  kind, it is no dependency, and it has an http or https address;
+- the cases.
+
+Each test of the specification is a case, named after it, with its
+element `#/tests/<name>`. Each chosen case that no test covers is a
+case too. The package drafts it as `specarch derive` drafts it, and
+names it as derive names it. It marks it derived, with the element of
+its subject. A case carries its subject, scenario, covers, given, when
+and then. It also carries either the reason why it cannot run from
+outside, or its request. The request holds these parts:
+
+- the method, and the path with the path parameters of its input
+  written in;
+- the query parameters as the query, and the header and cookie
+  parameters as headers;
+- the other fields as the JSON body when the operation takes one.
+  When the operation takes none, they are named as not sent;
+- each property at every depth, named as `info.wireNames` puts it on
+  the wire. A parameter keeps its name (ADR-062);
+- the caller's role, and the fixture's records as JSON;
+- the status and the body fields expected, with the fields to
+  compare as numbers;
+- the state and messages expected, named as not checked.
+
+A case cannot run from outside in these cases:
+
+- its test does not apply;
+- it gives no request. A derived case whose call derive does not
+  draft says so;
+- it leaves a path parameter of its path without a value. Its answer
+  would be the server's for a path that it does not serve;
+- it is about a command or a page;
+- it travels in a handshake, or it streams a file;
+- it gives the caller's properties, or it expects only what is left
+  behind;
+- it covers a denied case with no caller. A request with none is
+  refused as not signed in;
+- it calls an API served in the dxlib dialect, whose envelope a
+  package does not write.
+
+No credential, and no address other than the deployment's, goes into
+the package.
 
 An open must or should question that blocks nothing but tests holds
-back those tests alone: each is left out of the cases and listed
-under `held` with the questions, and on standard error, and joins
-the package once they are answered. The derived cases of rank
-other no test covers, which the test plan lists as left out, are
-listed under `leftOut` with their subject, case and reason, and not
-run. Every other open question, and
-the approval, gate the package as they gate every target, and
-`--unapproved` makes it a draft. Prints one line per test held back
-and the counts: the cases, how many are derived, how many run, how
-many are skipped with a reason, how many tests are held back and how
-many derived cases are left out.
+back those tests alone. The package leaves each one out of the cases
+and lists it under `held` with the questions. It also names it on
+standard error. The test joins the package once the questions are
+answered. The test plan lists as left out the derived cases of rank
+other that no test covers. The package lists them under `leftOut` with
+their subject, case and reason, and does not run them. Every other
+open question, and the approval, gate the package as they gate every
+target. `--unapproved` makes it a draft. It prints one line per test
+held back, and then the counts. The counts are the cases, how many are
+derived, how many run, and how many are skipped with a reason. They
+are also how many tests are held back and how many derived cases are
+left out.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 39 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 9 has 45 words, more than 25 for a description; sentence 9 is in the passive voice ("was built by"); put who acts first; sentence 10 has 44 words, more than 25 for a description; sentence 11 has 49 words, more than 25 for a description; sentence 13 is in the passive voice ("is produced by"); put who acts first; sentence 14 has 78 words, more than 25 for a description; sentence 16 has 50 words, more than 25 for a description; sentence 17 has 508 words, more than 25 for a description; sentence 17 is in the passive voice ("is paged by"); put who acts first; sentence 18 has 61 words, more than 25 for a description; sentence 19 has 55 words, more than 25 for a description; sentence 21 has 39 words, more than 25 for a description; sentence 22 has 42 words, more than 25 for a description; sentence 24 has 56 words, more than 25 for a description; sentence 25 has 75 words, more than 25 for a description; sentence 27 has 207 words, more than 25 for a description; sentence 27 is in the passive voice ("is typed by"); put who acts first; sentence 28 has 80 words, more than 25 for a description; sentence 29 has 62 words, more than 25 for a description; sentence 30 has 74 words, more than 25 for a description; sentence 31 has 105 words, more than 25 for a description; sentence 32 has 40 words, more than 25 for a description; sentence 33 has 27 words, more than 25 for a description; sentence 34 has 57 words, more than 25 for a description; sentence 34 is in the passive voice ("is owned by"); put who acts first; sentence 37 has 40 words, more than 25 for a description; sentence 38 has 78 words, more than 25 for a description; sentence 39 has 43 words, more than 25 for a description; sentence 40 has 122 words, more than 25 for a description; sentence 41 has 106 words, more than 25 for a description; sentence 43 has 42 words, more than 25 for a description; sentence 44 has 30 words, more than 25 for a description; sentence 46 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/estate/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 68 words, more than 25 for a description; sentence 4 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/environment/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/unapproved/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/as-is/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/package/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/why]
-
-**Insight:** One program with verbs, and generators as plug-ins found on PATH, is the pattern of protoc, git and kubectl: one name to learn and install, one parser, one diagnostic format and one version shared by every target, and new targets added without changing the program. Letting the program write the files, as protoc does, keeps `--check` and the rule "only into its folder" true for every plug-in without each one having to implement them.
+**Insight:** One program with verbs, with generators as plug-ins found on PATH, is the pattern of protoc, git and kubectl. Every target shares one name to learn and install, one parser, one diagnostic format and one version. New targets come without a change to the program. The program writes the files, as protoc does. So `--check` and the rule "only into its folder" hold for every plug-in, and no plug-in has to implement them.
 
 **Note:** From Protocol buffers compiler plug-in protocol, plugin.proto, 2024: A plug-in reads a CodeGeneratorRequest from standard input and writes a CodeGeneratorResponse to standard output; the file names it answers are relative to the output directory, and protoc writes them. <https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/compiler/plugin.proto>
 
@@ -3874,12 +4021,12 @@ Anyone who has the program runs it.
 |---|---|---|
 | `--out <out>` | The folder the target owns. Without it, the folder the implementation files' `targets` name for the target, relative to each implementation file; they must agree. |  |
 | `--check` | Make the output in memory and fail when the files on disk differ. Writes nothing. |  |
-| `--estate <estate>` | An estate file whose modules the run reads beside the folders given, so a reference into one of them is written rather than refused; the modules are checked with the estate and none is generated unless a folder names it; repeated, one per estate. |  |
-| `--environment <environment>` | The key of the environment the build is for. When that environment's entry says `trace: true`, the output shows the trace to its testers (ADR-222): the web UI carries each page's, section's, field's, column's and action's pointer into the specification in `data-specarch-element` attributes and loads an overlay showing the pointer under the focus, the build's version and digest, and a remark to copy as the start of a change request; the Go server sends `Specarch-Element` on every answer. A key that is not an environment of a specification given is refused with status 2. Without it nothing shows the trace, and that untraced output is what the implementation file's output folder holds: a build for an environment that shows the trace is refused with status 2 unless `--out` names its folder, since the two cannot share one folder under `--check`; the refusal names the environment and the folder it would have written into. |  |
-| `--unapproved` | Write a draft from a specification that is not approved yet, because no approval record covers its files as they are or an open must or should question blocks what the target reads. The refusal is the default; with this, every file says it is a draft and why. |  |
+| `--estate <estate>` | An estate file whose modules the run reads beside the folders given. So it writes a reference into one of them and does not refuse it. It checks the modules with the estate, and it generates none unless a folder names it. Repeat it, one per estate. |  |
+| `--environment <environment>` | The key of the environment that the build is for. That environment's entry can say `trace: true`. Then the output shows the trace to its testers (ADR-222). The web UI carries the pointer into the specification of each page, section, field, column and action, in `data-specarch-element` attributes. It loads an overlay. The overlay shows the pointer under the focus, the build's version and digest, and a remark to copy as the start of a change request. The Go server sends `Specarch-Element` on every answer. A key that is not an environment of a specification given is refused with status 2. Without it, nothing shows the trace, and the implementation file's output folder holds that untraced output. So it refuses a build for an environment that shows the trace with status 2, unless `--out` names its folder. The two cannot share one folder under `--check`. The refusal names the environment and the folder that it would write into. |  |
+| `--unapproved` | Write a draft from a specification that is not approved yet. No approval record covers its files as they are, or an open must or should question blocks what the target reads. The refusal is the default. With this, every file says that it is a draft and why. |  |
 | `--dry-run` | Run the plug-in and write nothing; print each file it would write, as would write <path>. Not with --check. |  |
-| `--as-is` | Give the plug-in each workflow's as-is in the workflow's place, for a build of the process the business runs today while it moves to the to-be. Without it every plug-in gets each workflow's to-be, with no asIs; a workflow that keeps no as-is is the same either way (ADR-236). |  |
-| `--package <package>` | With the tests target and --out: write a test package for this environment of the specification, every test and every derived case no test covers as a request to its servers, in place of a stack's tests (ADR-233). Not with --estate, --environment or --as-is. |  |
+| `--as-is` | Give the plug-in each workflow's as-is in the workflow's place. This is for a build of the process that the business runs today, while it moves to the to-be. Without it, every plug-in gets each workflow's to-be, with no asIs. A workflow that keeps no as-is is the same either way (ADR-236). |  |
+| `--package <package>` | With the tests target and --out: write a test package for this environment of the specification, in place of a stack's tests (ADR-233). Every test, and every derived case that no test covers, becomes a request to its servers. Not with --estate, --environment or --as-is. |  |
 
 It reads:
 
@@ -4161,48 +4308,54 @@ On standard error: A usage message on a usage error; the file that is already th
 Record one communication with a stakeholder, from what the analyst reports in chat, as a record beside the specification.
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Writes
-one communication record, `records/communications/COM-<n>.yaml`
-beside the specification's folder, under the next number after the
-largest any communication record carries, from the options alone:
-who said it and to whom (`--from`, `--to`, roles), when (`--at`, an
-instant with its offset), how (`--channel`), what it is (`--type`),
-the words (`--words`, with `--form` saying whether they are verbatim
-or a summary), who wrote it down (`--recorded-by`), and what it
-touches (`--question`, `--decision`, `--element`, `--change`,
-`--defect`, `--idea`, each repeatable). The command guesses
-nothing: every one of who, when, how, what and what was said that is
-not given comes back as a line on standard output, one per missing
-option, saying what to ask the analyst and the option to give it
-with, and nothing is written, with exit 1; with `--json` the same
-under `log.missing`, each with its option, the question to put and
-the choices the specification offers (ADR-220).
+specification. Then it works on what it could read (ADR-065). It
+writes one communication record,
+`records/communications/COM-<n>.yaml`, beside the specification's
+folder. The number is the next one after the largest that any
+communication record carries. It writes the record from the options
+alone:
 
-Refuses, with exit 1 and nothing written, a role that is not a
-stakeholder, an instant not written as RFC 3339 with its offset, a
-channel, type, form or direction outside their values, a question
-that is neither open nor answered by a decision, a decision,
-element, change, defect, idea, session or source the specification
-and its records do not have, an answer (`--type answer`) that names
-no question, a reply on a record that is not a question, and an
-evidence file that is not under `records/`. Each evidence file is
-read and its SHA-256 and media type written into the record, the
-media type from the file's extension or given after `=` as
-`--evidence <path>=<media type>`; the validator later refuses a
-record whose file no longer matches (`evidence`).
+- who said it and to whom (`--from`, `--to`, roles);
+- when (`--at`, an instant with its offset);
+- how (`--channel`);
+- what it is (`--type`);
+- the words (`--words`), with `--form` saying whether they are
+  verbatim or a summary;
+- who wrote it down (`--recorded-by`);
+- what it touches (`--question`, `--decision`, `--element`,
+  `--change`, `--defect`, `--idea`, each repeatable).
 
-Prints on standard output the record's path, and for an answer the
-`specarch decide` line that records it as the decision, citing the
-record with `--record`. With `--dry-run` it prints the record it
-would write and writes nothing.
+The command guesses nothing. Each of who, when, how, what and what was
+said can be missing. Then it comes back as a line on standard output,
+one per missing option. The line says what to ask the analyst, and the
+option to give it with. The command then writes nothing and exits 1.
+With `--json`, the same lines come under `log.missing` (ADR-220). Each
+has its option, the question to put and the choices that the
+specification offers.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 76 words, more than 25 for a description; sentence 3 has 72 words, more than 25 for a description; sentence 4 has 87 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/description]
+It refuses these, with exit 1 and nothing written:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/options/at/description]
+- a role that is not a stakeholder;
+- an instant not written as RFC 3339 with its offset;
+- a channel, type, form or direction outside their values;
+- a question that is neither open nor answered by a decision;
+- a decision, element, change, defect, idea, session or source that
+  the specification and its records do not have;
+- an answer (`--type answer`) that names no question;
+- a reply on a record that is not a question;
+- an evidence file that is not under `records/`.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/why]
+It reads each evidence file and writes its SHA-256 and media type into
+the record. The media type comes from the file's extension, or from
+what follows `=` in `--evidence <path>=<media type>`. The validator
+later refuses a record whose file no longer matches (`evidence`).
 
-**Insight:** What a stakeholder said is the source of most of a specification, and it reaches the analyst in a chat, a call or a meeting that leaves no record of who said it and when. Typed into the record by an agent from the analyst's words, it stays traceable only if the agent fills nothing in: a guessed role or time is worse than none, since it reads as a fact. So the command takes every field as an option and sends back what is missing as the questions to ask, rather than reading free text and inferring.
+It prints on standard output the record's path. For an answer, it also
+prints the `specarch decide` line that records it as the decision,
+citing the record with `--record`. With `--dry-run`, it prints the
+record that it would write, and it writes nothing.
+
+**Insight:** What a stakeholder said is the source of most of a specification. It reaches the analyst in a chat, a call or a meeting. That leaves no record of who said it and when. An agent types it into the record from the analyst's words. It stays traceable only if the agent fills nothing in. A guessed role or time is worse than none, since it reads as a fact. So the command takes every field as an option. It sends back what is missing as the questions to ask. It does not read free text and infer.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.4.3: Each requirement is traceable to its source: the stakeholder need or the document it comes from. <https://www.iso.org/standard/72089.html>
 
@@ -4221,7 +4374,7 @@ Anyone who has the program runs it.
 | `--direction <direction>` | in when the stakeholder said it to the project, out when the project said it to the stakeholder. One of: in, out. |  |
 | `--from <from>` | Who said it, by role; a stakeholder of the specification, never a person. |  |
 | `--to <to>` | Who it was said to, by role. |  |
-| `--at <at>` | When it was said, an instant with its offset as RFC 3339 writes it, such as 2026-10-31T10:15:00+07:00; the date and the offset are asked for when the analyst gave a time alone. |  |
+| `--at <at>` | When it was said: an instant with its offset, as RFC 3339 writes it, such as 2026-10-31T10:15:00+07:00. When the analyst gave a time alone, the command asks for the date and the offset. |  |
 | `--channel <channel>` | How it was said: meeting, chat, email, call or document. One of: meeting, chat, email, call, document. |  |
 | `--type <type>` | What it is: answer (to a question of the specification), question (the stakeholder asked), request, information or objection. One of: answer, question, request, information, objection. |  |
 | `--words <words>` | What was said, as given or summarised. |  |
@@ -4338,89 +4491,105 @@ On standard error: A usage message on a usage error, the reason for a refusal, t
 Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification, each result mapped to its test.
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Reads
-the JUnit XML file `--results` names, which must be under
-`records/` beside the specification's folder (such as
-`records/evidence/`), a `testsuites` or a `testsuite` element
-holding `testcase` elements, and writes one test-run record,
-`records/test-runs/TR-<n>.yaml`, under the next number after the
-largest any test-run record carries: the environment
-(`--environment`), the version (`--version`, a release record), the
-build (`--build`) and the specification's digest (`--digest`) when
-known, the instant (`--at`, with its offset), the role that ran it
-(`--by`), the results file as evidence with its media type and
-SHA-256, and one result per testcase in the file's order, with the
-name as the file writes it, the outcome (passed, failed, error or
-skipped, from the testcase's failure, error or skipped child) and
-the failure's message. Nothing else is read from the file: its
-timestamp has no offset, and its hostname is no environment of the
-specification. Every one of the results file, the environment, the
-instant and the role that is not given comes back as a line on
-standard output saying what to ask, and nothing is written, with
-exit 1; with `--json` under `log.missing` (ADR-220).
+specification. Then it works on what it could read (ADR-065). It reads
+the JUnit XML file that `--results` names. The file must be under
+`records/` beside the specification's folder, such as
+`records/evidence/`. It holds a `testsuites` or a `testsuite` element
+with `testcase` elements. The command writes one test-run record,
+`records/test-runs/TR-<n>.yaml`. The number is the next one after the
+largest that any test-run record carries. The record holds these
+parts:
 
-Each result names the test of the specification it maps to: the
-testcase's name, cut at the first `/` (a subtest) and with a
-trailing argument list such as `()` taken off, is the test's name,
-or `Test` or `test` followed by the name in Pascal case (the
-functions specarch-gen-tests-go and specarch-gen-tests-swift
-write), or begins with the name and a colon (the display name of
-the Swift and Dart tests). A testcase that runs the worked examples
-of an algorithm or of a call mapping, which no test names, names
-that element under `element` instead: its cut name is a function
-the generators write for them (`TestAlgorithm` or `testAlgorithm`
-and the algorithm's name in Pascal case; `TestMapping` and the
-operation and the call in Pascal case, or `testMapping` with them
-and `Sent` or `Kept`), or its name is or begins with their display
-name (`algorithm <name>`, or `mapping of <operation>'s call to
-<call>`) and a colon or a space; the element is
-`#/algorithms/<name>`, or the path of the operation,
-`#/paths/<path>`. A testcase that maps to neither, and whose name is
-the name `specarch derive` gives a chosen case no test covers, as a
-test package names such a case, names the element of that case's
-subject under `element` (ADR-233). A testcase that maps to no test and no element,
-or to two of them, is kept in the record without either and
-printed as a line `unmapped: <name>: <why>` on standard output,
-under `log.unmapped` with `--json`; the validator warns
-`test_unmapped` at it until its test or element is named
-(ADR-230).
+- the environment (`--environment`);
+- the version (`--version`, a release record), the build (`--build`)
+  and the specification's digest (`--digest`), when known;
+- the instant (`--at`, with its offset);
+- the role that ran it (`--by`);
+- the results file as evidence, with its media type and SHA-256;
+- one result per testcase, in the file's order. Each has the name as
+  the file writes it and the outcome: passed, failed, error or
+  skipped. The outcome comes from the testcase's failure, error or
+  skipped child. A failure also has its message.
 
-`--open-defect <test>`, repeatable, opens a defect for a test that
-failed or errored in the run, with `--severity` and `--phase`
-given: `records/defects/DEF-<n>.yaml`, status reported, reported by
-the run's role on the date of the run's instant, violating the
-requirements the test verifies, or the element the test is about
-when it verifies none (the path of its operation, or the command,
-page, job, process, route, gateway, workflow, flow, algorithm or
-entity it names, the element the testruns document counts it for), naming the test, observed from the first
-failure's message and expected from the test's then; for the
-acceptance and production phases its environment is the run's, and
-for acceptance its build is the run's version, digest and build.
-Each failed result of that test links the defect. A failure no
-`--open-defect` names opens nothing, and a worked example's
-failure, which names no test, opens none.
+It reads nothing else from the file. Its timestamp has no offset, and
+its hostname is no environment of the specification. Each of the
+results file, the environment, the instant and the role can be
+missing. Then it comes back as a line on standard output that says
+what to ask. The command then writes nothing and exits 1. With
+`--json`, the lines come under `log.missing` (ADR-220).
 
-Refuses, with exit 1 and nothing written, a results file that is
-not under `records/`, cannot be read, is not JUnit XML, holds no
-testcase or holds a testcase without a name; an environment, a version or a role the specification
-and its records do not have; a digest not written as sha256: and 64
-hexadecimal digits; an instant not written as RFC 3339 with its
-offset; an `--open-defect` for a test that is not one of the
-specification's or that did not fail in the run, one without
-`--severity` or `--phase`, a severity or phase outside their values,
-an acceptance defect without `--version`, and a test that verifies
-nothing and is about no element. Prints on standard output the
-unmapped lines, then the record's path and the path of each defect
-opened; with `--json` the record under `log.record` and `log.id`,
-the unmapped testcases under `log.unmapped` and the defects under
-`log.defects`. With `--dry-run` it prints the records it would write and
+Each result names the test of the specification that it maps to. The
+command cuts the testcase's name at the first `/` (a subtest). It
+takes off a trailing argument list such as `()`. The cut name maps to
+a test in three ways. It is the test's name. Or it is `Test` or `test`
+followed by the name in Pascal case; specarch-gen-tests-go and
+specarch-gen-tests-swift write such functions. Or it begins with the
+name and a colon; this is the display name of the Swift and Dart
+tests.
+
+A testcase can run the worked examples of an algorithm or of a call
+mapping, which no test names. Such a testcase names that element under
+`element` instead. Its cut name is a function that the generators
+write for them. That is `TestAlgorithm` or `testAlgorithm` and the
+algorithm's name in Pascal case. Or it is `TestMapping` and the
+operation and the call in Pascal case. Or it is `testMapping` with
+them and `Sent` or `Kept`. Else its name is or begins with their
+display name, and then a colon or a space. The display name is
+`algorithm <name>`, or `mapping of <operation>'s call to <call>`. The
+element is `#/algorithms/<name>`, or the path of the operation,
+`#/paths/<path>`.
+
+A testcase can map to neither, with a name that `specarch derive`
+gives a chosen case that no test covers. A test package names such a
+case so. Then the testcase names the element of that case's subject
+under `element` (ADR-233). A testcase can map to no test and no
+element, or to two of them. The record keeps it without either. The
+command prints it as a line `unmapped: <name>: <why>` on standard
+output, or under `log.unmapped` with `--json`. The validator warns
+`test_unmapped` at it until its test or element is named (ADR-230).
+
+`--open-defect <test>`, which can repeat, opens a defect for a test
+that failed or errored in the run. It needs `--severity` and
+`--phase`. The defect is `records/defects/DEF-<n>.yaml`, with status
+reported. The run's role reported it on the date of the run's instant.
+It violates the requirements that the test verifies. When the test
+verifies none, it violates the element that the test is about. That is
+the path of its operation, or the command, page, job, process, route,
+gateway, workflow, flow, algorithm or entity that it names. It is the
+element that the testruns document counts the test for. The defect
+names the test. Its observed text comes from the first failure's
+message, and its expected text from the test's then. For the
+acceptance and production phases, its environment is the run's. For
+acceptance, its build is the run's version, digest and build. Each
+failed result of that test links the defect. A failure that no
+`--open-defect` names opens nothing. A worked example's failure names
+no test, so it opens none.
+
+It refuses these, with exit 1 and nothing written:
+
+- a results file that is not under `records/`, cannot be read, or is
+  not JUnit XML;
+- a results file that holds no testcase, or holds a testcase without
+  a name;
+- an environment, a version or a role that the specification and its
+  records do not have;
+- a digest not written as sha256: and 64 hexadecimal digits;
+- an instant not written as RFC 3339 with its offset;
+- an `--open-defect` for a test that is not one of the
+  specification's, or that did not fail in the run;
+- an `--open-defect` without `--severity` or `--phase`, or a
+  severity or phase outside their values;
+- an acceptance defect without `--version`;
+- a test that verifies nothing and is about no element.
+
+It prints on standard output the unmapped lines, then the record's
+path and the path of each defect that it opened. With `--json`, it
+gives the record under `log.record` and `log.id`, the unmapped
+testcases under `log.unmapped` and the defects under `log.defects`.
+With `--dry-run`, it prints the records that it would write, and it
 writes nothing.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 123 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 70 words, more than 25 for a description; sentence 6 has 94 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 49 words, more than 25 for a description; sentence 9 has 118 words, more than 25 for a description; sentence 12 has 115 words, more than 25 for a description; sentence 13 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log test-run/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log test-run/why]
-
-**Insight:** A results file is written by a CI job and thrown away, and with it the answer to which requirement was shown met on which build. Kept under records/ as the evidence of a record that maps each testcase to its test, it ties the run to the requirements and elements the tests verify. The command maps by the names the generators write and keeps what it cannot map, rather than guessing a test or dropping the line, and opens a defect only for a failure the person running it names, since a test fails for a flaky host as well as for a fault.
+**Insight:** A CI job writes a results file and throws it away. With it goes the answer to which requirement was shown met on which build. The command keeps the file under records/ as the evidence of a record that maps each testcase to its test. That ties the run to the requirements and elements that the tests verify. The command maps by the names that the generators write. It keeps what it cannot map, and it does not guess a test or drop the line. It opens a defect only for a failure that the person who runs it names. A test can fail on a flaky host as well as on a fault.
 
 **Note:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 8: Actual results, test results and the test execution log are dynamic test documentation items: what was run, when, and with what outcome. <https://www.iso.org/standard/79429.html>
 
@@ -4545,292 +4714,305 @@ On standard error: A usage message on a usage error; otherwise nothing.
 
 Merge the partial specifications the readers wrote into one.
 
-Reads two or more partial specification trees, each written by
-`specarch extract` or by hand from documents, and writes one
-specification that holds every element of them, following
-`docs/from-sources.md`, section 3.2. Each tree is checked on its own
-first: a tree that does not track origin, that validate reports an
-error in, that holds implementation files or records, or that holds
-a test that is neither read from a test script nor one of the drafts
-specarch derive writes for that tree is refused. A test is one of
-those drafts when its name and values are those of the draft derive
-writes for the tree without its tests; the problem marks above its
-entries do not count. The drafts are left out, since they are
-derived from one tree alone, and the derivation runs again into the
-merged specification, as extract runs it (ADR-055).
+Reads two or more partial specification trees and writes one
+specification that holds every element of them. `specarch extract`
+writes a tree, or a person writes it by hand from documents. The merge
+follows `docs/from-sources.md`, section 3.2. It checks each tree on
+its own first. It refuses a tree in these cases:
 
-A test read from a test script, one that cites a source of its tree
-as `extract tests` writes it, is kept whole under
-`tests/<name>/test.yaml`, with `-2` and on after its name when a
-test of an earlier tree has it, a line naming each renamed; a
-question of its tree that blocks nothing but such tests is kept as
-it is, its pointers naming each test by its name in the merged
-specification, numbered with the trees' other questions (ADR-235).
-A line counts the tests kept.
+- the tree does not track origin;
+- validate reports an error in it;
+- it holds implementation files or records;
+- it holds a test that is not read from a test script. A draft that
+  specarch derive writes for that tree is allowed.
 
-Every question the merge asks with options carries consequences,
-what follows from each option, keyed by the option's text: which
-side changes, what the specification writes, and what the documents
-and the code made from it follow, so the merged specification does
-not trip the warning question_consequences and whoever puts the
-question explains every option from the same text (ADR-255).
+A test is such a draft when its name and values match the draft that
+derive writes for the tree without its tests. The problem marks above
+its entries do not count. The merge leaves the drafts out, since they
+come from one tree alone. The derivation runs again into the merged
+specification, as extract runs it (ADR-055).
 
-- The same element in two trees (an entry of a section by its name,
-  an operation by its path and method, a field by its entity and
-  name) becomes one element with the citations of both. A key only
-  one tree writes is kept. A key the trees give different values is
-  left out, and a must question cites both and blocks it. A
-  field's `type` is kept instead, since a field is not read without
-  one (ADR-122): the union of the types where they differ only in
-  whether null is allowed, else the first tree's type, with the
-  other trees' keys that go with their types (a format, a width, a
-  pattern, the values, a default or an example, the items, the
-  properties) left out with them; the question says what was kept and names each key left
-  out, and a line names the type kept. A role's `permissions` are
-  joined grant by grant once every tree is in, on the permissions
-  the trees declare (ADR-127): a tree's list says nothing of a
-  permission the tree does not declare, so the merged list is the
-  first tree's, then what each later tree adds, with every tree's
-  citation, and a line names the trees whose grants add up. A
-  permission one tree grants that another tree, which has the
-  role, declares and does not grant is a disagreement: the list is
-  left out, and the must question names each such permission with
-  the trees that grant it and the trees that withhold it, and
-  blocks, as well, each permission the lists name that no merged
-  role grants, itself or through a permission it implies. A role a
-  printed and a parsed tree both give is compared below instead.
-  The merged specification always passes validate. An
-  entity's `required` is compared field by field: a field only one
-  tree has keeps what that tree says, and a field both have that
-  one requires and the other does not is left out of `required`,
-  with a must question on that field that blocks the entity's
-  `required`.
-- A position where one tree refers to a named schema, entity or
-  enum and another writes the shape in place is settled once every
-  tree is in (ADR-117). The named shape and the one written in place
-  are compared on what both say: the keys that say what a value is,
-  `required` and `enum` as sets, the items, and each property both
-  list, through a property that is a reference on one side. Where
-  nothing both say differs, the reference is kept and a line names
-  the trees that refer and the trees that write; where a key both
-  give differs, the key is left out and the must question above
-  names each difference; where only the properties listed differ,
-  the reference is kept and a should question at the position names
-  the properties each side lists and the other does not. A tree's
-  question at that position is answered by the trees that refer;
-  one below it follows the reference to the named entry, or moves
-  up to the position where the key is left out. An entity's field
-  left out so leaves the entity's `required` list too.
-- A name one tree gives to a schema and another to an entity or a
-  view, or one to a view and another to an entity, is kept in both
-  entries, each as its trees give it, since a schema, an entity and
-  a view are one namespace and the merge does not know whether the
-  shape is the record (ADR-132). One must question per such schema
-  or view asks whether the name is one element or two, with an
-  option that makes it the entity or the view it is named like,
-  where what refers to the one refers to the other, and an option
-  that gives it another name; its why names the trees that give the
-  name each way, it cites both entries, and it blocks the schema or
-  the view, where the validator reports the error it holds while
-  the question is open. A line names the question.
-- An entity's field holding a schema in columns is written out as
-  `specarch generate sql` writes it, every part's column and the
-  check that an optional value is wholly absent or has its required
-  parts, and compared with the code side's fields (ADR-077). Where
-  every part's column is there with the type, width and nullability
-  its part gives it, every check of the entity naming one of them is
-  such a presence check, and every presence check the field writes
-  is there, the columns, their place in `required` and those checks
-  are left out, the field is the code's too, and a line names them;
-  a key only the column gives is written into the part, and a part
-  that refers to an enum or a schema is compared on its nullability
-  only. A tree's question on a column or a check read back so, or on
-  a JSON column read as a schema, is left out with a line. Where only
-  some parts have a column, a column differs from its part, another
-  check names one, a presence check is missing, or the field is held
-  as json and has columns, nothing is joined and a must
-  question at the field names each difference. A field one tree
-  gives as a schema and another as an object is that schema with
-  storage json. Where no tree has a field holding a schema, and an
-  entity's code-side fields are every part's column of a schema
-  under one prefix, a should question at those fields asks whether
-  they are one value, a field named after the prefix, or fields of
-  their own.
-- An element is stated when a tree states it; it is inferred only
+A test read from a test script cites a source of its tree, as `extract
+tests` writes it. The merge keeps such a test whole under
+`tests/<name>/test.yaml`. When a test of an earlier tree has its name,
+it gets `-2` and on after its name, and a line names each renamed
+test. A question of its tree can block nothing but such tests. The
+merge keeps that question as it is, with its pointers naming each test
+by its name in the merged specification. It numbers it with the trees'
+other questions (ADR-235). A line counts the tests kept.
+
+Every question that the merge asks with options carries consequences:
+what follows from each option, keyed by the option's text. They say
+which side changes and what the specification writes. They say what
+the documents and the code made from it follow. So the merged
+specification does not trip the warning question_consequences. Whoever
+puts the question explains every option from the same text (ADR-255).
+
+- The same element in two trees becomes one element with the
+  citations of both. The same element is an entry of a section by its
+  name, or an operation by its path and method. A field is the same by
+  its entity and name. The merge keeps a key that only one tree
+  writes. It leaves out a key that the trees give different values,
+  and a must question cites both and blocks it.
+- The merge keeps a field's `type` instead, since nothing reads a
+  field without one (ADR-122). Where the types differ only in whether
+  null is allowed, it keeps their union. Else it keeps the first
+  tree's type. It leaves out the other trees' keys that go with their
+  types. These are a format, a width, a pattern, the values, a default
+  or an example, the items and the properties. The question says what
+  it kept and names each key that it left out. A line names the type
+  kept.
+- The merge joins a role's `permissions` grant by grant once every
+  tree is in, on the permissions that the trees declare (ADR-127). A
+  tree's list says nothing of a permission that the tree does not
+  declare. So the merged list is the first tree's, then what each
+  later tree adds, with every tree's citation. A line names the trees
+  whose grants add up.
+- One tree can grant a permission that another tree, which has the
+  role, declares and does not grant. That is a disagreement. The merge
+  leaves the list out. The must question names each such permission,
+  with the trees that grant it and the trees that withhold it. It also
+  blocks each permission that the lists name and that no merged role
+  grants, itself or through a permission it implies. The merge
+  compares a role that a printed tree and a parsed tree both give in
+  the way described below instead.
+- The merged specification always passes validate.
+- The merge compares an entity's `required` field by field. A field
+  that only one tree has keeps what that tree says. One tree can
+  require a field and the other not. Then the merge leaves the field
+  out of `required`, with a must question on that field that blocks
+  the entity's `required`.
+- At one position, one tree can refer to a named schema, entity or
+  enum while another writes the shape in place. The merge settles this
+  once every tree is in (ADR-117). It compares the named shape and the
+  one written in place on what both say. That is the keys that say
+  what a value is, `required` and `enum` as sets, the items, and each
+  property both list. It follows a property that is a reference on one
+  side. Where nothing that both say differs, it keeps the reference,
+  and a line names the trees that refer and the trees that write.
+  Where a key that both give differs, it leaves the key out, and the
+  must question above names each difference. Where only the listed
+  properties differ, it keeps the reference. A should question at the
+  position then names the properties that each side lists and the
+  other does not. The trees that refer answer a tree's question at
+  that position. A question below it follows the reference to the
+  named entry. Or it moves up to the position where the key is left
+  out. An entity's field that the merge leaves out so also leaves the
+  entity's `required` list.
+- One tree can give a name to a schema and another tree to an entity
+  or a view. Or one tree gives it to a view and another to an entity.
+  The merge keeps the name in both entries, each as its trees give it
+  (ADR-132). A schema, an entity and a view are one namespace, and the
+  merge does not know whether the shape is the record. It asks one
+  must question per such schema or view: is the name one element or
+  two? One option makes it the entity or the view of its name, where
+  what refers to the one refers to the other. Another option gives it
+  another name. Its why names the trees that give the name each way.
+  It cites both entries. It blocks the schema or the view, where the
+  validator reports the error that the question holds while it is
+  open. A line names the question.
+- The merge writes out an entity's field that holds a schema in
+  columns, as `specarch generate sql` writes it (ADR-077). It writes
+  every part's column, and the check that an optional value is wholly
+  absent or has its required parts. It compares them with the code
+  side's fields. The field can match: every part's column is there
+  with the type, width and nullability that its part gives it. Every
+  check of the entity that names one of them is such a presence check.
+  Every presence check that the field writes is there. Then the merge
+  leaves out the columns, their place in `required` and those checks.
+  The field is the code's too, and a line names them. A key that only
+  the column gives goes into the part. The merge compares a part that
+  refers to an enum or a schema on its nullability only.
+- A tree's question on a column or a check that the merge reads back
+  so goes out with a line. So does a question on a JSON column that it
+  reads as a schema. The merge joins nothing when only some parts have
+  a column, or when a column differs from its part. The same holds
+  when another check names one, or a presence check is missing. The
+  same holds when the field is held as json and has columns. Then a
+  must question at the field names each difference. A field that one
+  tree gives as a schema and another as an object is that schema with
+  storage json.
+- Sometimes no tree has a field that holds a schema. An entity's
+  code-side fields can then be every part's column of a schema under
+  one prefix. Then a should question at those fields asks whether they
+  are one value, a field named after the prefix, or fields of their
+  own.
+- An element is stated when a tree states it. It is inferred only
   when every tree that has it infers it.
-- A tree whose sources are all code is on the code side; any other
-  tree is on the documents side. Where both sides are merged, an
-  element of a design section that only one side has is compared
-  with the other side when that side has elements in the same
-  section, or, for a field, the same entity. Only the code has it:
-  it is written inferred, with a why that starts "Undocumented, from
-  code." and names where, and a question asks the owner to confirm
-  it; a field, which holds no origin of its own, is written as the
-  code has it, and only the question says so. Only the documents have it: it is written as they state it,
-  and a question in `implementation/questions.yaml`, blocking
-  `implementation`, starts "Not built yet." and cites the documents
-  and the code that was read. Either question is must when the
-  element concerns security (a role, a permission, an operation, or
-  an entity or field that is personal or a credential) or when a
-  source it cites is marked `givenOutside`; otherwise it is should.
-- A requirement of the documents side whose statement gives one
-  number of days, such as "The loan period is 21 days.", is compared
-  with the check constraints of the code side that move a date by
-  exactly one number of whole days. When exactly one such check has
-  every word of the statement's subject in its name (the words
-  before is, are, shall, must, will or should, without the, a, an,
-  of, each and every), the check satisfies the requirement. The
-  words, the number words and the units of whole days, such as
-  days and weeks, are the vocabulary's of the language of the
-  source the requirement cites first (`docs/vocabularies.md`):
-  English when the source names none, the one SpecArch ships for
-  it, or the one given with `--vocabulary`; a language with none is
-  said once and its requirements are not compared. When the
-  numbers differ, the requirement's statement is left out and one
-  must question cites both and blocks it; the check keeps the
-  expression the code runs. No match, or more than one, changes
-  nothing (ADR-048).
-- A code source says how it was read: `reading: printed` for a list
-  the running system printed, such as a route table or the document
-  dxlib emits, `reading: parsed` for source read by a parser
-  (ADR-075). A tree whose code sources all say the same reading
-  has it. Where a printed and a parsed tree both have operations,
-  an operation only the parsed tree declares keeps what it states,
-  and a must question that starts "Declared, not
-  registered:" cites the line that declares it and names the
-  printed trees, since the running system does not list it: the
-  code is never reached, or only under a setting, or the printer
-  misses it. An operation only the printed trees have keeps its
-  citations, and a could question that starts "Registered by code
-  the reader does not follow:" cites them. Entities and roles are
-  compared the same way where a printed and a parsed tree both have
-  them: an entity only the source declares is a must question that
-  starts "Declared, not in the database:", one only the catalogue
-  holds a could question that starts "In the database, declared
-  nowhere the reader follows:"; a role only a seed grants is a must
-  question that starts "Seeded, not granted:", one only the
-  permission table holds a could question that starts "Granted,
-  seeded nowhere the reader follows:". A role both give grants what
-  the printed trees grant, since that is what the check reads, with
-  every tree's citation and no disagreement asked on its list; a
-  grant only a seed makes is a must question that starts "Seeded,
-  not granted:" blocking the role's permissions and the permission,
-  and one only the table holds a could question that starts
+- A tree whose sources are all code is on the code side. Any other
+  tree is on the documents side. Where the merge has both sides, it
+  compares an element of a design section that only one side has with
+  the other side. It does so when that side has elements in the same
+  section, or, for a field, the same entity. When only the code has
+  it, the merge writes it as inferred, with a why that starts
+  "Undocumented, from code." and names where. A question asks the
+  owner to confirm it. A field holds no origin of its own, so the
+  merge writes it as the code has it, and only the question says so.
+  When only the documents have it, the merge writes it as they state
+  it. A question in `implementation/questions.yaml` then blocks
+  `implementation`. It starts "Not built yet." and cites the documents
+  and the code that was read. Either question is must when the element
+  concerns security, or when a source it cites is marked
+  `givenOutside`. A role, a permission, an operation, or an entity or
+  field that is personal or a credential concerns security. Otherwise
+  the question is should.
+- A requirement of the documents side can have a statement that
+  gives one number of days, such as "The loan period is 21 days.". The
+  merge compares it with the check constraints of the code side that
+  move a date by exactly one number of whole days (ADR-048). Exactly
+  one such check can have every word of the statement's subject in its
+  name. The subject is the words before is, are, shall, must, will or
+  should, without the, a, an, of, each and every. Then the check
+  satisfies the requirement. The words, the number words and the units
+  of whole days, such as days and weeks, come from a vocabulary. It is
+  the vocabulary of the language of the source that the requirement
+  cites first (`docs/vocabularies.md`). The language is English when
+  the source names none. The vocabulary is the one that SpecArch ships
+  for it, or the one given with `--vocabulary`. For a language with
+  none, the merge says so once and does not compare its requirements.
+  When the numbers differ, it leaves the requirement's statement out,
+  and one must question cites both and blocks it. The check keeps the
+  expression that the code runs. No match, or more than one, changes
+  nothing.
+- A code source says how its reader read it (ADR-075). `reading:
+  printed` is for a list that the running system printed, such as a
+  route table or the document that dxlib emits. `reading: parsed` is
+  for source that a parser read. A tree whose code sources all say the
+  same reading has that reading.
+- A printed tree and a parsed tree can both have operations. An
+  operation that only the parsed tree declares keeps what it states. A
+  must question that starts "Declared, not registered:" cites the line
+  that declares it and names the printed trees. The running system
+  does not list it: the code is never reached, or only under a
+  setting, or the printer misses it. An operation that only the
+  printed trees have keeps its citations. A could question that starts
+  "Registered by code the reader does not follow:" cites them.
+- The merge compares entities and roles the same way where a printed
+  tree and a parsed tree both have them. An entity that only the
+  source declares gets a must question that starts "Declared, not in
+  the database:". One that only the catalogue holds gets a could
+  question that starts "In the database, declared nowhere the reader
+  follows:". A role that only a seed grants gets a must question that
+  starts "Seeded, not granted:". One that only the permission table
+  holds gets a could question that starts "Granted, seeded nowhere the
+  reader follows:". A role that both give grants what the printed
+  trees grant, since that is what the check reads. It has every tree's
+  citation, and the merge asks no disagreement on its list. A grant
+  that only a seed makes gets a must question that starts "Seeded, not
+  granted:". It blocks the role's permissions and the permission. A
+  grant that only the table holds gets a could question that starts
   "Granted, seeded nowhere the reader follows:".
 - A tree whose roles grant permissions says how its roles go on the
-  wire: with info.roleNames when its reader found them in upper
-  snake case, and without it when it found them as named. Where two
-  such trees say different things, the merge leaves info.roleNames
-  out and asks one must question blocking roles, naming each way
-  and the trees that say it (ADR-112). A tree with no role that
-  grants a permission says nothing of it. info.wireNames is taken
-  from the tree that names it, as before: a tree whose reader saw
-  no wire leaves it out without saying the names go as written.
-- Every reader asks about a check that lets every request through
-  while a setting is empty in the same words, "The check <check>
-  runs only when the setting <setting> is present." (or "is true."
-  for a boolean setting). Where a printed
-  and a parsed tree both ask about one check, by its name, the merge
-  asks it once with every tree's citation, and names both settings
-  when they differ. One only the parsed tree asks, where a printed
-  tree holds roles, is a must question that adds that the
-  permission table does not declare the gate; one only the printed
-  tree asks, where a parsed tree holds operations, keeps its
-  question and adds a could question that starts "Declared, not
-  found:", since the check's code is outside the middlewares the
-  parser reads.
-- Every reader asks about a check skipped for one kind of caller in
-  the same words, "The check <check> is skipped for every
-  <kind>:" (ADR-114). The merge asks it once per check and kind,
-  blocking the permission of every operation any tree says the
-  check guards, with every tree's citation, and never leaves it out
-  as answered: a tree that gives an operation's permission does not
-  say whether that kind of caller is meant to reach it.
-- A parsed tree's must question that blocks one of its own
-  operations, entities or roles and nothing else asks whether the
-  running system registers it, holds it or grants it. A printed
-  tree that gives the element answers it, and it is left out with a
-  line naming that tree; where printed trees have elements of that
-  section and not this one, it is left out too, and the question of
-  the row above asks it with what they printed.
+  wire. It has info.roleNames when its reader found them in upper
+  snake case. It has no info.roleNames when its reader found them as
+  named. Two such trees can say different things. Then the merge
+  leaves info.roleNames out and asks one must question that blocks
+  roles. The question names each way and the trees that say it
+  (ADR-112). A tree with no role that grants a permission says nothing
+  of it. The merge takes info.wireNames from the tree that names it,
+  as before. A tree whose reader saw no wire leaves it out, and it
+  does not say that the names go as written.
+- A check can let every request through while a setting is empty.
+  Every reader asks about it in the same words: "The check <check>
+  runs only when the setting <setting> is present." For a boolean
+  setting it ends "is true.". A printed tree and a parsed tree can
+  both ask about one check, by its name. Then the merge asks it once
+  with every tree's citation, and it names both settings when they
+  differ. A question that only the parsed tree asks, where a printed
+  tree holds roles, is a must question. It adds that the permission
+  table does not declare the gate. A question that only the printed
+  tree asks, where a parsed tree holds operations, keeps its question.
+  The merge adds a could question that starts "Declared, not found:",
+  since the check's code is outside the middlewares that the parser
+  reads.
+- Every reader asks in the same words about a check skipped for one
+  kind of caller: "The check <check> is skipped for every <kind>:"
+  (ADR-114). The merge asks it once per check and kind, with every
+  tree's citation. It blocks the permission of every operation that
+  any tree says the check guards. It never leaves the question out as
+  answered. A tree that gives an operation's permission does not say
+  whether that kind of caller is meant to reach it.
+- A parsed tree's must question can block one of its own operations,
+  entities or roles and nothing else. It asks whether the running
+  system registers, holds or grants that element. A printed tree that
+  gives the element answers it. The merge leaves it out, with a line
+  that names that tree. Printed trees can have elements of that
+  section but not this one. Then the merge also leaves it out, and the
+  question of the item above asks it with what they printed.
 - Sources of the same key are one source when they are the same in
-  everything but their clauses, which are joined, and their
-  reading: the merged source keeps a reading every tree gives it
-  and says none when one tree read it printed and another parsed. Code sources that
-  differ only in their edition are one repository read at different
-  commits: the merged edition is the newest of them, which each
-  other is an ancestor of, and every path a tree read must be
-  unchanged from the commit it was read at up to it. Sources of the
-  same key that differ otherwise are refused.
-- Where both sides have operations, a documents-side source none of
-  whose operations' paths the code side has, such as an OpenAPI file
-  left from a template, is reported as a placeholder, with the
-  number of its paths; its operations are compared as any other
-  (ADR-049).
-- A question of a tree whose every blocked key another tree gives
-  is left out, since that tree answers it and the element cites
-  both; a question that blocks a stage, an element or a key no tree
-  gives is kept (ADR-049). An element the asking tree writes only by
-  name, as an empty mapping, is one it does not give, so a tree that
-  gives it with content answers the question, such as a field a page
-  shows whose type the database gives (ADR-057).
-- A question whose every block is the section `gateways`, the
-  question a code reader asks at a fallback handler or a catch-all
-  route, is left out as answered when another tree declares a
-  gateway for it, as the tree `specarch extract gateway` writes
-  from a gateway table does: that tree says what the handler
-  forwards and by which claim, and the line names the trees and the
-  gateway (ADR-142, ADR-143). Each gateway answers one such question
-  over the whole merge, never one of its own tree, since one gateway
-  table describes one gateway in front of one tree: first the
-  questions at a fallback handler in every tree, then those at a
-  catch-all route, which may as well be a file server, in every
-  tree, each pass over the trees in the order given and in each
-  tree in the order it asks them, so a catch-all question never
-  takes a gateway from another tree's fallback question. A question no gateway is left for stays
-  open, with a line that says so, rather than being answered by a
-  gateway that has nothing to do with it.
-- A map one tree writes open, `additionalProperties: true`, with a
-  question of that tree blocking that key, and another tree writes
-  with a value type, takes the value type with no disagreement, in
-  whichever order the trees are given: the open map is unknown, not
-  a claim. The asking tree's question is left out as answered, with
-  a line naming the trees that give the type. A tree that writes
-  the map open and asks nothing says its values may be anything,
-  and two value types are two claims: either is a disagreement, as
-  `false` against `true` or a type is (ADR-126).
-- A question of a tree that names, under `names`, the operation a
-  key it blocks refers to, such as a workflow's trigger or a step's
-  operation, or a page's source or submit, is left out as joined
-  when another tree declares an operation of that name: the name is
-  written at the key, where the design schema puts it, and the line
-  names the trees that declare it. A name no tree declares keeps
-  its question.
-- A question of a tree whose every blocked key a question kept
-  before it blocks, with the same priority, is left out, since both
-  ask the same thing, such as a permission's description that the
-  router and the permissions reader each ask for (ADR-050). A
-  could question is never left out so: it holds nothing, and two
-  at one entry are two things a reader could not hold there.
-- Where the code side has operations, a permission a role grants
-  and no operation, command or page checks is reported with the
-  roles that grant it, since a grant nothing checks is either left
-  from code that was removed or guards something the routes do not
-  show (ADR-050).
-- The questions of the trees are numbered again, Q-1 upward, in the
-  order the trees are given, and the merge's own questions follow.
-  Every element keeps the file its first tree wrote it in.
+  everything but their clauses and their reading. Their clauses are
+  joined. The merged source keeps a reading that every tree gives it.
+  It says none when one tree read it printed and another parsed. Code
+  sources that differ only in their edition are one repository read at
+  different commits. The merged edition is the newest of them, and
+  each other edition is an ancestor of it. Every path that a tree read
+  must be unchanged from the commit it was read at up to the merged
+  edition. The merge refuses sources of the same key that differ
+  otherwise.
+- Both sides can have operations. Then a documents-side source whose
+  operations' paths the code side has none of is reported as a
+  placeholder, with the number of its paths. An example is an OpenAPI
+  file left from a template. The merge compares its operations as any
+  other (ADR-049).
+- Another tree can give every blocked key of a tree's question. Then
+  the merge leaves the question out, since that tree answers it, and
+  the element cites both. It keeps a question that blocks a stage, an
+  element or a key that no tree gives (ADR-049). The asking tree can
+  write an element only by name, as an empty mapping. Such an element
+  is one that it does not give. So a tree that gives it with content
+  answers the question (ADR-057). An example is a field that a page
+  shows and whose type the database gives.
+- A code reader asks a question at a fallback handler or a catch-all
+  route; every block of that question is the section `gateways`. The
+  merge leaves it out as answered when another tree declares a gateway
+  for it. The tree that `specarch extract gateway` writes from a
+  gateway table does so. That tree says what the handler forwards and
+  by which claim. The line names the trees and the gateway (ADR-142,
+  ADR-143).
+- Each gateway answers one such question over the whole merge, never
+  one of its own tree. One gateway table describes one gateway in
+  front of one tree. First come the questions at a fallback handler in
+  every tree. Then come those at a catch-all route, in every tree;
+  such a route can also be a file server. Each pass goes over the
+  trees in the order given, and in each tree in the order it asks
+  them. So a catch-all question never takes a gateway from another
+  tree's fallback question. A question with no gateway left for it
+  stays open, with a line that says so. No gateway that has nothing to
+  do with it answers it.
+- One tree can write a map open, `additionalProperties: true`, with
+  a question of that tree that blocks that key. Another tree can write
+  the map with a value type. Then the merge takes the value type with
+  no disagreement, in whichever order the trees come. The open map is
+  unknown, not a claim. The merge leaves out the asking tree's
+  question as answered, with a line that names the trees that give the
+  type. A tree that writes the map open and asks nothing says that its
+  values may be anything. Two value types are two claims. Either one
+  is a disagreement, as `false` against `true` or a type is (ADR-126).
+- A tree's question can name, under `names`, the operation that a
+  key it blocks refers to. Examples are a workflow's trigger, a step's
+  operation, and a page's source or submit. When another tree declares
+  an operation of that name, the merge leaves the question out as
+  joined. It writes the name at the key, where the design schema puts
+  it. The line names the trees that declare it. A name that no tree
+  declares keeps its question.
+- A question kept before can block every blocked key of a tree's
+  question, with the same priority. Then the merge leaves the later
+  question out, since both ask the same thing (ADR-050). An example is
+  a permission's description that the router and the permissions
+  reader each ask for. The merge never leaves a could question out so.
+  A could question holds nothing, and two at one entry are two things
+  that a reader could not hold there.
+- Where the code side has operations, the merge reports a permission
+  that a role grants and no operation, command or page checks
+  (ADR-050). The report names the roles that grant it. A grant that
+  nothing checks is left from code that was removed. Or it guards
+  something that the routes do not show.
+- The merge numbers the questions of the trees again, Q-1 upward, in
+  the order that the trees come. The merge's own questions follow.
+  Every element keeps the file that its first tree wrote it in.
 - The same trees in the same order give byte-identical output.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 80 words, more than 25 for a description; sentence 7 has 60 words, more than 25 for a description; sentence 8 has 36 words, more than 25 for a description; sentence 11 has 84 words, more than 25 for a description; sentence 12 has 61 words, more than 25 for a description; sentence 13 has 66 words, more than 25 for a description; sentence 16 has 49 words, more than 25 for a description; sentence 17 has 28 words, more than 25 for a description; sentence 18 has 45 words, more than 25 for a description; sentence 19 has 69 words, more than 25 for a description; sentence 20 has 35 words, more than 25 for a description; sentence 20 is in the passive voice ("is answered by"); put who acts first; sentence 22 has 61 words, more than 25 for a description; sentence 23 has 86 words, more than 25 for a description; sentence 25 has 41 words, more than 25 for a description; sentence 26 has 90 words, more than 25 for a description; sentence 27 has 27 words, more than 25 for a description; sentence 28 has 45 words, more than 25 for a description; sentence 30 has 47 words, more than 25 for a description; sentence 33 has 38 words, more than 25 for a description; sentence 35 has 34 words, more than 25 for a description; sentence 38 has 39 words, more than 25 for a description; sentence 39 has 42 words, more than 25 for a description; sentence 40 has 38 words, more than 25 for a description; sentence 41 has 61 words, more than 25 for a description; sentence 42 has 27 words, more than 25 for a description; sentence 44 has 34 words, more than 25 for a description; sentence 46 has 64 words, more than 25 for a description; sentence 47 has 26 words, more than 25 for a description; sentence 48 has 85 words, more than 25 for a description; sentence 49 has 67 words, more than 25 for a description; sentence 50 has 34 words, more than 25 for a description; sentence 51 has 29 words, more than 25 for a description; sentence 53 has 28 words, more than 25 for a description; sentence 54 has 31 words, more than 25 for a description; sentence 57 has 31 words, more than 25 for a description; sentence 58 has 63 words, more than 25 for a description; sentence 60 has 52 words, more than 25 for a description; sentence 61 has 30 words, more than 25 for a description; sentence 62 has 50 words, more than 25 for a description; sentence 63 has 46 words, more than 25 for a description; sentence 64 has 49 words, more than 25 for a description; sentence 66 has 45 words, more than 25 for a description; sentence 67 has 42 words, more than 25 for a description; sentence 68 has 43 words, more than 25 for a description; sentence 69 has 68 words, more than 25 for a description; sentence 70 has 87 words, more than 25 for a description; sentence 71 has 29 words, more than 25 for a description; sentence 71 is in the passive voice ("being answered by"); put who acts first; sentence 72 has 46 words, more than 25 for a description; sentence 74 has 36 words, more than 25 for a description; sentence 75 has 68 words, more than 25 for a description; sentence 77 has 44 words, more than 25 for a description; sentence 79 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/merge.yaml#/commands/merge/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/merge.yaml#/commands/merge/options/vocabulary/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/merge.yaml#/commands/merge/writes/0/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/merge.yaml#/commands/merge/why]
-
-**Insight:** The readers write one tree per surface so that each is checked on its own; the comparison between surfaces, and between the documents and the code, is made once, here, where a disagreement becomes a question rather than a choice.
+**Insight:** The readers write one tree per surface, so that each is checked on its own. The merge makes the comparison between surfaces, and between the documents and the code, once, here. There, a disagreement becomes a question and not a choice.
 
 ```
 specarch merge <trees>... --out <out> [--vocabulary <vocabulary>] [--dry-run]
@@ -4845,7 +5027,7 @@ Anyone who has the program runs it.
 | Option | What it does | Required |
 |---|---|---|
 | `--out <out>` | The folder the merged specification is written into; it becomes the specification's root folder. | yes |
-| `--vocabulary <vocabulary>` | A vocabulary file (docs/vocabularies.md) for a language SpecArch ships none for, by which the requirements of the sources in that language are compared with the code's checks; repeated, one per language. |  |
+| `--vocabulary <vocabulary>` | A vocabulary file (docs/vocabularies.md) for a language that SpecArch ships none for. The merge uses it to compare the requirements of the sources in that language with the code's checks. Repeat it, one per language. |  |
 | `--dry-run` | Merge and write nothing; print each file of --out it would write, the derived tests and the problem marks included, as would write <path>. |  |
 
 It reads:
@@ -4854,7 +5036,7 @@ It reads:
 
 It writes:
 
-- `{out}/`: The merged specification, each problem validate finds in it and each open question marked above its entry with a `# specarch-problem:` line, as document problems marks a fragment (ADR-066); the marks of the trees read are not carried over.
+- `{out}/`: The merged specification. A `# specarch-problem:` line above its entry marks each problem that validate finds in it and each open question, as document problems marks a fragment (ADR-066). The marks of the trees read do not carry over.
 
 On standard output: One line per tree naming its title, its side, its reading where it
 has one, and what it holds; one line per

@@ -273,9 +273,9 @@ Error codes of --json:
   printed, while the specification has errors
   exit 2: usage error, or a folder that could not be read
 - `specarch derive [--fill] [--dry-run] <paths>...`
-  Write a draft test for every derived case no test covers, and with --fill
-  add the fixture, input and expect the design fixes to each test that has
-  none.
+  Write a draft test for every derived case that no test covers. With
+  --fill, add the fixture, input and expect that the design fixes to each
+  test that has none.
   exit 0: the tests were written, or there was nothing to write
   exit 1: a specification has errors other than the missing tests it writes,
   or a draft's name is taken by another draft or by a test of another
@@ -524,7 +524,7 @@ Protocol.
 - [decide](references/decide.md): Answer an open question with a decision record and take the question out.
 - [decision rests](references/decision-rests.md): Print the decisions that rest on a decision, nearest first.
 - [decision why](references/decision-why.md): Print the chain of decisions a decision rests on, earliest first.
-- [derive](references/derive.md): Write a draft test for every derived case no test covers, and with --fill add the fixture, input and expect the design fixes to each test that has none.
+- [derive](references/derive.md): Write a draft test for every derived case that no test covers. With --fill, add the fixture, input and expect that the design fixes to each test that has none.
 - [diff](references/diff.md): Compare two versions of a specification and check the release between them.
 - [document](references/document.md): Write a document from a specification.
 - [extract](references/extract.md): Write a specification from existing code or documents.

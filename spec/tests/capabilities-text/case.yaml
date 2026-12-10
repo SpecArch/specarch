@@ -37,9 +37,9 @@ standardOutput: |
     specarch decision why <decision> <folder>
         Print the chain of decisions a decision rests on, earliest first.
     specarch derive [--fill] [--dry-run] <paths>...
-        Write a draft test for every derived case no test covers, and with
-        --fill add the fixture, input and expect the design fixes to each test
-        that has none.
+        Write a draft test for every derived case that no test covers. With
+        --fill, add the fixture, input and expect that the design fixes to
+        each test that has none.
     specarch diff <old> <new>
         Compare two versions of a specification and check the release between
         them.

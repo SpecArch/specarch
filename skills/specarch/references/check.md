@@ -6,142 +6,147 @@ specarch check <specification> [--allowlist <allowlist>] [--since <since>] <dump
 
 Compare a specification with the dumps of the running code, for a CI gate.
 
-Reads one specification and the dumps of its code, each with the
-reader `specarch extract` reads it with, after the same checks of the
-commit it names, and prints every difference between the two as a
-problem at its entry: the gates of `docs/sync-gates.md` in one verb
-(ADR-124). The specification must pass validate; one with errors is
-refused, as generate refuses it.
+Reads one specification and the dumps of its code. It reads each dump
+with the reader that `specarch extract` uses for it, after the same
+checks of the commit it names. It prints every difference between the
+two as a problem at its entry. These are the gates of
+`docs/sync-gates.md` in one verb (ADR-124). The specification must
+pass validate. It refuses a specification with errors, as generate
+refuses it.
 
-A dump is told by the key that names its format: `routeTable` for a
-route table, `permissionTable` for a permission table,
-`catalogue` for a catalogue dump, and `gatewayTable` for a gateway
-table; a register file is told by its extension, `.csv`, `.tsv`,
-`.tab` or `.xlsx`. Each is compared by the merge's own
-matching:
+The key that names its format tells the kind of a dump. `routeTable`
+names a route table, and `permissionTable` a permission table.
+`catalogue` names a catalogue dump, and `gatewayTable` a gateway
+table. Its extension tells a register file: `.csv`, `.tsv`, `.tab` or
+`.xlsx`. The merge's own matching compares each one:
 
-- A route table: an operation by its method and path. An operation
-  of the specification the router does not serve is
-  `operation_not_served` at the operation, and a route the
-  specification does not name is `route_not_specified` at the route
-  in the dump; the route table writes a path parameter `{name}`
-  whatever the router's own syntax, and no other normalisation is
-  made, so `{id}` and `{loanId}` are two paths. Where both
-  have the operation, a permission that differs, one of them naming
-  none among them, is `operation_permission_differs`; an operation
-  whose permission is `public` checks none, as the route table prints
-  a route open to everyone. Under
-  `bindings.http.listRoutes` each list served by GET is served by POST
-  at its twin's path as well, with its permission. An operation
-  another stakeholder owns is not compared.
-- A permission table: a grant by its role and permission, each
-  side's grants widened by the permissions they imply, through the
-  specification's `implies`, and a role's and a permission's name
-  read as the permissions reader reads them (a role in capitals
-  under `info.roleNames`, a privilege by the rule of ADR-076); a
-  grant of `public` is no grant, as the reader has it. A grant
-  of the specification the table does not hold is
-  `grant_not_in_code` at the role, and a grant of the table the
-  specification does not hold is `grant_not_specified` at the
-  grant in the dump. The table's gates are not compared: what a
-  caller of each kind may do is the caller context's to design.
-- A catalogue dump: a table by its name, a column by its table and
-  name, where the specification's tables and columns are the ones
-  `specarch generate sql` writes for PostgreSQL through the
-  implementation file, every entity's but the ones another
-  stakeholder owns. Exact, and so a failure: a table or a column
-  only one side has (`table_not_in_database`,
-  `table_not_specified`, `column_not_in_database`,
-  `column_not_specified`); a column's type, as PostgreSQL spells
-  it, so `VARCHAR(10)` is `character varying(10)` and
-  `character(10)` differs from it (`column_type_differs`); its
-  nullability (`column_nullability_differs`); whether the database
-  draws its value by an expression the type-rendering idiom names
-  for a generated default (`column_generated_default_differs`);
-  the primary key's columns in order (`primary_key_differs`); a
-  foreign key by its columns, with the table and the columns it
-  refers to and its action on delete (`foreign_key_not_in_database`,
-  `foreign_key_not_specified`, `foreign_key_differs`); a unique
-  constraint by its columns (`unique_not_in_database`,
-  `unique_not_specified`); a check constraint by its name
-  (`check_not_in_database`, `check_not_specified`); and a plain
-  index the mapping lists, by its name, with its columns in order
-  (`index_not_in_database`, `index_differs`). A report, printed as
-  a warning and never a failure, after the gates' rule that a gate
-  compares only what can be derived exactly: the text of a check
-  both sides name, where it differs, since the database rewrites
-  it (`check_expression_differs`), and an index the mapping does not
-  list, plain or not (`index_not_listed`). A partition is not
-  compared, neither as a table the specification does not hold nor
-  by its own constraints and indexes: its rows are its table's,
-  which is compared, and an index of a partitioned table, which the
-  catalogue prints with `ON ONLY`, is a plain index as any other
+- A route table: it matches an operation by its method and path. An
+  operation of the specification that the router does not serve is
+  `operation_not_served` at the operation. A route that the
+  specification does not name is `route_not_specified` at the route in
+  the dump. The route table writes a path parameter as `{name}`,
+  whatever the router's own syntax. No other normalisation occurs, so
+  `{id}` and `{loanId}` are two paths. Where both have the operation,
+  a permission that differs is `operation_permission_differs`. This
+  includes one of them naming no permission. An operation whose
+  permission is `public` checks none, as the route table prints a
+  route open to everyone. Under `bindings.http.listRoutes`, POST also
+  serves each list that GET serves, at its twin's path, with its
+  permission. It does not compare an operation that another
+  stakeholder owns.
+- A permission table: it matches a grant by its role and permission.
+  The permissions that each side's grants imply widen those grants,
+  through the specification's `implies`. It reads a role's and a
+  permission's name as the permissions reader reads them. A role is in
+  capitals under `info.roleNames`, and a privilege follows ADR-076. A
+  grant of `public` is no grant, as the reader has it. A grant of the
+  specification that the table does not hold is `grant_not_in_code` at
+  the role. A grant of the table that the specification does not hold
+  is `grant_not_specified` at the grant in the dump. It does not
+  compare the table's gates: the caller context designs what a caller
+  of each kind may do.
+- A catalogue dump: it matches a table by its name and a column by
+  its table and name. The specification's tables and columns are the
+  ones that `specarch generate sql` writes for PostgreSQL through the
+  implementation file. They include every entity except the ones
+  another stakeholder owns. Some differences are exact, so they are
+  failures. A table or a column that only one side has is
+  `table_not_in_database`, `table_not_specified`,
+  `column_not_in_database` or `column_not_specified`. A column's type
+  differs as `column_type_differs`. It compares the type as PostgreSQL
+  spells it, so `VARCHAR(10)` is `character varying(10)`, and
+  `character(10)` differs from it. Its nullability differs as
+  `column_nullability_differs`. Whether the database draws its value
+  from an expression differs as `column_generated_default_differs`;
+  the type-rendering idiom names that expression for a generated
+  default. The primary key's columns in order differ as
+  `primary_key_differs`. It matches a foreign key by its columns, with
+  the table and the columns it refers to and its action on delete
+  (`foreign_key_not_in_database`, `foreign_key_not_specified`,
+  `foreign_key_differs`). It matches a unique constraint by its
+  columns (`unique_not_in_database`, `unique_not_specified`). It
+  matches a check constraint by its name (`check_not_in_database`,
+  `check_not_specified`). It matches a plain index that the mapping
+  lists by its name, with its columns in order
+  (`index_not_in_database`, `index_differs`). Other differences are
+  reports: it prints them as warnings, never as failures. This follows
+  the gates' rule that a gate compares only what it can derive
+  exactly. One report is the text of a check that both sides name,
+  where it differs, since the database rewrites it
+  (`check_expression_differs`). The other is an index that the mapping
+  does not list, plain or not (`index_not_listed`). It does not
+  compare a partition, as a table that the specification does not hold
+  or by its own constraints and indexes. Its rows are its table's, and
+  it compares that table. An index of a partitioned table is a plain
+  index like any other; the catalogue prints it with `ON ONLY`
   (ADR-128).
-- A gateway table: the specification's gateway of the table's
-  name, in camelCase as `specarch extract gateway` writes it, and
-  a forward by its value (ADR-142). A forward of the specification
-  the table does not hold is `forward_not_served` at the forward,
-  a row of the table the specification does not hold is
-  `forward_not_specified` at the row in the dump, every row when
-  the specification declares no gateway of that name, a forward
-  whose value the table holds and whose dependency differs from
-  the row's is `forward_differs` at the forward, and a claim that
+- A gateway table: it matches the specification's gateway of the
+  table's name, in camelCase as `specarch extract gateway` writes it.
+  It matches a forward by its value (ADR-142). A forward of the
+  specification that the table does not hold is `forward_not_served`
+  at the forward. A row of the table that the specification does not
+  hold is `forward_not_specified` at the row in the dump. Every row is
+  so when the specification declares no gateway of that name. A
+  forward whose value the table holds and whose dependency differs
+  from the row's is `forward_differs` at the forward. A claim that
   differs is `claim_differs` at the gateway's claim. The row's
-  dependency is its name, as `specarch extract gateway` writes it;
-  a row with no name gives one made from its value, a guess, so a
-  forward that differs by it is a report, a warning that never
+  dependency is its name, as `specarch extract gateway` writes it. A
+  row with no name gives one made from its value, which is a guess. So
+  a forward that differs on it is a report, a warning that never
   fails, as the extract asks a could question for that name.
-- A register file: the entity named by the sheet, or for a CSV or
-  TSV file by the file's name, in PascalCase, as `specarch extract
-  tables` names it (ADR-215), read as that reader reads the file,
-  without a commit, since a data file names none. A register whose
-  entity the specification does not declare is
-  `register_not_specified` at the file's first cell. A column is
-  matched to a field by its header in camelCase or by a field's
-  title; a column no field has is `register_column_not_specified`
-  at its header cell, a field the file has no column for is
-  `register_column_missing` at the field, a report when the field
-  is not required, a blank in a required field's column is
-  `register_blank_required`, a value outside the field's enum, its
-  own or the one it refers to, is `register_value_not_in_enum`, a
-  value that does not read as the field's type (an integer, of 32
-  bits for `int32`, a number, a boolean, a decimal, a date, a
-  date-time, an email address or a UUID) is
-  `register_value_not_of_type`, and a value in a row beyond the
+- A register file: it matches the entity that the sheet names in
+  PascalCase. For a CSV or TSV file, the file's name names it, as
+  `specarch extract tables` names it (ADR-215). It reads the file as
+  that reader reads it, without a commit, since a data file names
+  none. A register whose entity the specification does not declare is
+  `register_not_specified` at the file's first cell. It matches a
+  column to a field by its header in camelCase or by a field's title.
+  A column that no field has is `register_column_not_specified` at its
+  header cell. A field that the file has no column for is
+  `register_column_missing` at the field. That is a report when the
+  field is not required. The next findings are each at the cell. In a
+  CSV or TSV file the cell is its line and column, and in a workbook
+  its row and column. A blank in a required field's column is
+  `register_blank_required`. A value outside the field's enum, its own
+  or the one it refers to, is `register_value_not_in_enum`. A value
+  that does not read as the field's type is
+  `register_value_not_of_type`. The types are an integer, a number, a
+  boolean, a decimal, a date, a date-time, an email address and a
+  UUID. An `int32` integer has 32 bits. A value in a row beyond the
   header's columns, which no field takes, is
-  `register_value_beyond_header`, each at the cell, which in a CSV
-  or TSV file is its line and column and in a workbook its row and
-  column. An id names the entity, the field and the cell
-  (`Loan.status C5`), so it stays the same while the row stays.
+  `register_value_beyond_header`. An id names the entity, the field
+  and the cell (`Loan.status C5`), so it stays the same while the row
+  stays.
 
-Each problem is printed in validate's form, the file, line and
-column of the entry, the severity, the pointer, the rule and the
-message, and ends with its id in brackets: the rule and what the
-difference is about, by the matching (`POST /loans/{loanId}/renew`,
-`members.phone_number`, `desk-staff loans.read`), so an id stays the
-same when the entry moves to another file. A difference in the dump
-only is at the dump file's line of the entry; one about the
-specification's entry is at that entry.
+It prints each problem in validate's form: the file, line and column
+of the entry, the severity, the pointer, the rule and the message.
+Each problem ends with its id in brackets. The id is the rule and what
+the difference is about, from the matching (`POST
+/loans/{loanId}/renew`, `members.phone_number`, `desk-staff
+loans.read`). So an id stays the same when the entry moves to another
+file. A difference in the dump only is at the dump file's line of the
+entry. A difference about the specification's entry is at that entry.
 
-The allowlist names the differences a team knows of and has not
-settled yet, one id per line, as check prints it between the
-brackets; a line that starts with `#` and an empty line are
-skipped. A difference the allowlist names is counted and not
-printed. A line about a format of dump the run compares that no
-failing difference matches, one naming a report among them, since a
-report never fails, is `allowlist_stale` at that line, and so is a
-line that repeats one above it and a line whose rule is none of
-check's; a line about a format the run does not compare is another
-run's and is skipped, so one allowlist serves a gate per dump. With
-`--since`, the allowlist as the given commit holds it is read from
-git, and a line it did not hold is `allowlist_added` at that line,
-so the list only shrinks; an allowlist the commit does not hold is
-the gate being turned on, which a line says, and no line is added.
+The allowlist names the differences that a team knows of and has not
+settled yet. It holds one id per line, as check prints it between the
+brackets. It skips a line that starts with `#` and an empty line. It
+counts a difference that the allowlist names and does not print it. A
+line can be about a format of dump that the run compares. When no
+failing difference matches it, the line is `allowlist_stale` at that
+line. This includes a line that names a report, since a report never
+fails. A line that repeats one above it is also `allowlist_stale`, and
+so is a line whose rule is none of check's. A line about a format that
+the run does not compare belongs to another run, and it skips that
+line. So one allowlist serves a gate per dump. With `--since`, it
+reads from git the allowlist as the given commit holds it. A line that
+the commit's allowlist did not hold is `allowlist_added` at that line,
+so the list only shrinks. When the commit holds no allowlist, the gate
+is being turned on. A line says so, and no line is `allowlist_added`.
 
 ## Arguments
 
 - `<specification>` (required): The specification folder, with the implementation file the catalogue is compared through.
-- `<dumps>` (required; one or more): The dumps to compare it with, each a route table, a permission table, a catalogue dump or a gateway table, committed beside the code they were made from, or a register file (CSV, TSV or Excel) compared with the entity of its name.
+- `<dumps>` (required; one or more): The dumps to compare it with. Each is a route table, a permission table, a catalogue dump or a gateway table, committed beside the code it came from. Or it is a register file (CSV, TSV or Excel), compared with the entity of its name.
 
 ## Options
 

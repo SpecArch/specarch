@@ -2,43 +2,54 @@
 commands:
   log:
     summary: Record one communication with a stakeholder, from what the analyst reports in chat, as a record beside the specification
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 76 words, more than 25 for a description; sentence 3 has 72 words, more than 25 for a description; sentence 4 has 87 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/description]
     description: |
       Validates its input first and prints the errors of an invalid
-      specification, then works on what could be read (ADR-065). Writes
-      one communication record, `records/communications/COM-<n>.yaml`
-      beside the specification's folder, under the next number after the
-      largest any communication record carries, from the options alone:
-      who said it and to whom (`--from`, `--to`, roles), when (`--at`, an
-      instant with its offset), how (`--channel`), what it is (`--type`),
-      the words (`--words`, with `--form` saying whether they are verbatim
-      or a summary), who wrote it down (`--recorded-by`), and what it
-      touches (`--question`, `--decision`, `--element`, `--change`,
-      `--defect`, `--idea`, each repeatable). The command guesses
-      nothing: every one of who, when, how, what and what was said that is
-      not given comes back as a line on standard output, one per missing
-      option, saying what to ask the analyst and the option to give it
-      with, and nothing is written, with exit 1; with `--json` the same
-      under `log.missing`, each with its option, the question to put and
-      the choices the specification offers (ADR-220).
+      specification. Then it works on what it could read (ADR-065). It
+      writes one communication record,
+      `records/communications/COM-<n>.yaml`, beside the specification's
+      folder. The number is the next one after the largest that any
+      communication record carries. It writes the record from the options
+      alone:
 
-      Refuses, with exit 1 and nothing written, a role that is not a
-      stakeholder, an instant not written as RFC 3339 with its offset, a
-      channel, type, form or direction outside their values, a question
-      that is neither open nor answered by a decision, a decision,
-      element, change, defect, idea, session or source the specification
-      and its records do not have, an answer (`--type answer`) that names
-      no question, a reply on a record that is not a question, and an
-      evidence file that is not under `records/`. Each evidence file is
-      read and its SHA-256 and media type written into the record, the
-      media type from the file's extension or given after `=` as
-      `--evidence <path>=<media type>`; the validator later refuses a
-      record whose file no longer matches (`evidence`).
+      - who said it and to whom (`--from`, `--to`, roles);
+      - when (`--at`, an instant with its offset);
+      - how (`--channel`);
+      - what it is (`--type`);
+      - the words (`--words`), with `--form` saying whether they are
+        verbatim or a summary;
+      - who wrote it down (`--recorded-by`);
+      - what it touches (`--question`, `--decision`, `--element`,
+        `--change`, `--defect`, `--idea`, each repeatable).
 
-      Prints on standard output the record's path, and for an answer the
-      `specarch decide` line that records it as the decision, citing the
-      record with `--record`. With `--dry-run` it prints the record it
-      would write and writes nothing.
+      The command guesses nothing. Each of who, when, how, what and what was
+      said can be missing. Then it comes back as a line on standard output,
+      one per missing option. The line says what to ask the analyst, and the
+      option to give it with. The command then writes nothing and exits 1.
+      With `--json`, the same lines come under `log.missing` (ADR-220). Each
+      has its option, the question to put and the choices that the
+      specification offers.
+
+      It refuses these, with exit 1 and nothing written:
+
+      - a role that is not a stakeholder;
+      - an instant not written as RFC 3339 with its offset;
+      - a channel, type, form or direction outside their values;
+      - a question that is neither open nor answered by a decision;
+      - a decision, element, change, defect, idea, session or source that
+        the specification and its records do not have;
+      - an answer (`--type answer`) that names no question;
+      - a reply on a record that is not a question;
+      - an evidence file that is not under `records/`.
+
+      It reads each evidence file and writes its SHA-256 and media type into
+      the record. The media type comes from the file's extension, or from
+      what follows `=` in `--evidence <path>=<media type>`. The validator
+      later refuses a record whose file no longer matches (`evidence`).
+
+      It prints on standard output the record's path. For an answer, it also
+      prints the `specarch decide` line that records it as the decision,
+      citing the record with `--record`. With `--dry-run`, it prints the
+      record that it would write, and it writes nothing.
     permission: public
     arguments:
       - name: folder
@@ -56,8 +67,7 @@ commands:
         description: Who it was said to, by role.
         schema: { type: string, pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }
       at:
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/options/at/description]
-        description: When it was said, an instant with its offset as RFC 3339 writes it, such as 2026-10-31T10:15:00+07:00; the date and the offset are asked for when the analyst gave a time alone.
+        description: "When it was said: an instant with its offset, as RFC 3339 writes it, such as 2026-10-31T10:15:00+07:00. When the analyst gave a time alone, the command asks for the date and the offset."
         schema: { type: string, format: date-time }
       channel:
         description: "How it was said: meeting, chat, email, call or document."
@@ -125,101 +135,119 @@ commands:
       "1": "Read the lines on standard output: ask the analyst each question they put, and run the command again with the option each names; a refusal on standard error names the value to correct."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-118]
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log/why]
     why: |
-      What a stakeholder said is the source of most of a specification,
-      and it reaches the analyst in a chat, a call or a meeting that
-      leaves no record of who said it and when. Typed into the record by
-      an agent from the analyst's words, it stays traceable only if the
-      agent fills nothing in: a guessed role or time is worse than none,
-      since it reads as a fact. So the command takes every field as an
-      option and sends back what is missing as the questions to ask,
-      rather than reading free text and inferring.
+      What a stakeholder said is the source of most of a specification. It
+      reaches the analyst in a chat, a call or a meeting. That leaves no
+      record of who said it and when. An agent types it into the record from
+      the analyst's words. It stays traceable only if the agent fills
+      nothing in. A guessed role or time is worse than none, since it reads
+      as a fact. So the command takes every field as an option. It sends
+      back what is missing as the questions to ask. It does not read free
+      text and infer.
     cites:
       - source: iso-29148
         clause: "6.4.3"
         says: "Each requirement is traceable to its source: the stakeholder need or the document it comes from."
   log test-run:
     summary: Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification, each result mapped to its test
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 123 words, more than 25 for a description; sentence 4 has 41 words, more than 25 for a description; sentence 5 has 70 words, more than 25 for a description; sentence 6 has 94 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 49 words, more than 25 for a description; sentence 9 has 118 words, more than 25 for a description; sentence 12 has 115 words, more than 25 for a description; sentence 13 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log test-run/description]
     description: |
       Validates its input first and prints the errors of an invalid
-      specification, then works on what could be read (ADR-065). Reads
-      the JUnit XML file `--results` names, which must be under
-      `records/` beside the specification's folder (such as
-      `records/evidence/`), a `testsuites` or a `testsuite` element
-      holding `testcase` elements, and writes one test-run record,
-      `records/test-runs/TR-<n>.yaml`, under the next number after the
-      largest any test-run record carries: the environment
-      (`--environment`), the version (`--version`, a release record), the
-      build (`--build`) and the specification's digest (`--digest`) when
-      known, the instant (`--at`, with its offset), the role that ran it
-      (`--by`), the results file as evidence with its media type and
-      SHA-256, and one result per testcase in the file's order, with the
-      name as the file writes it, the outcome (passed, failed, error or
-      skipped, from the testcase's failure, error or skipped child) and
-      the failure's message. Nothing else is read from the file: its
-      timestamp has no offset, and its hostname is no environment of the
-      specification. Every one of the results file, the environment, the
-      instant and the role that is not given comes back as a line on
-      standard output saying what to ask, and nothing is written, with
-      exit 1; with `--json` under `log.missing` (ADR-220).
+      specification. Then it works on what it could read (ADR-065). It reads
+      the JUnit XML file that `--results` names. The file must be under
+      `records/` beside the specification's folder, such as
+      `records/evidence/`. It holds a `testsuites` or a `testsuite` element
+      with `testcase` elements. The command writes one test-run record,
+      `records/test-runs/TR-<n>.yaml`. The number is the next one after the
+      largest that any test-run record carries. The record holds these
+      parts:
 
-      Each result names the test of the specification it maps to: the
-      testcase's name, cut at the first `/` (a subtest) and with a
-      trailing argument list such as `()` taken off, is the test's name,
-      or `Test` or `test` followed by the name in Pascal case (the
-      functions specarch-gen-tests-go and specarch-gen-tests-swift
-      write), or begins with the name and a colon (the display name of
-      the Swift and Dart tests). A testcase that runs the worked examples
-      of an algorithm or of a call mapping, which no test names, names
-      that element under `element` instead: its cut name is a function
-      the generators write for them (`TestAlgorithm` or `testAlgorithm`
-      and the algorithm's name in Pascal case; `TestMapping` and the
-      operation and the call in Pascal case, or `testMapping` with them
-      and `Sent` or `Kept`), or its name is or begins with their display
-      name (`algorithm <name>`, or `mapping of <operation>'s call to
-      <call>`) and a colon or a space; the element is
-      `#/algorithms/<name>`, or the path of the operation,
-      `#/paths/<path>`. A testcase that maps to neither, and whose name is
-      the name `specarch derive` gives a chosen case no test covers, as a
-      test package names such a case, names the element of that case's
-      subject under `element` (ADR-233). A testcase that maps to no test and no element,
-      or to two of them, is kept in the record without either and
-      printed as a line `unmapped: <name>: <why>` on standard output,
-      under `log.unmapped` with `--json`; the validator warns
-      `test_unmapped` at it until its test or element is named
-      (ADR-230).
+      - the environment (`--environment`);
+      - the version (`--version`, a release record), the build (`--build`)
+        and the specification's digest (`--digest`), when known;
+      - the instant (`--at`, with its offset);
+      - the role that ran it (`--by`);
+      - the results file as evidence, with its media type and SHA-256;
+      - one result per testcase, in the file's order. Each has the name as
+        the file writes it and the outcome: passed, failed, error or
+        skipped. The outcome comes from the testcase's failure, error or
+        skipped child. A failure also has its message.
 
-      `--open-defect <test>`, repeatable, opens a defect for a test that
-      failed or errored in the run, with `--severity` and `--phase`
-      given: `records/defects/DEF-<n>.yaml`, status reported, reported by
-      the run's role on the date of the run's instant, violating the
-      requirements the test verifies, or the element the test is about
-      when it verifies none (the path of its operation, or the command,
-      page, job, process, route, gateway, workflow, flow, algorithm or
-      entity it names, the element the testruns document counts it for), naming the test, observed from the first
-      failure's message and expected from the test's then; for the
-      acceptance and production phases its environment is the run's, and
-      for acceptance its build is the run's version, digest and build.
-      Each failed result of that test links the defect. A failure no
-      `--open-defect` names opens nothing, and a worked example's
-      failure, which names no test, opens none.
+      It reads nothing else from the file. Its timestamp has no offset, and
+      its hostname is no environment of the specification. Each of the
+      results file, the environment, the instant and the role can be
+      missing. Then it comes back as a line on standard output that says
+      what to ask. The command then writes nothing and exits 1. With
+      `--json`, the lines come under `log.missing` (ADR-220).
 
-      Refuses, with exit 1 and nothing written, a results file that is
-      not under `records/`, cannot be read, is not JUnit XML, holds no
-      testcase or holds a testcase without a name; an environment, a version or a role the specification
-      and its records do not have; a digest not written as sha256: and 64
-      hexadecimal digits; an instant not written as RFC 3339 with its
-      offset; an `--open-defect` for a test that is not one of the
-      specification's or that did not fail in the run, one without
-      `--severity` or `--phase`, a severity or phase outside their values,
-      an acceptance defect without `--version`, and a test that verifies
-      nothing and is about no element. Prints on standard output the
-      unmapped lines, then the record's path and the path of each defect
-      opened; with `--json` the record under `log.record` and `log.id`,
-      the unmapped testcases under `log.unmapped` and the defects under
-      `log.defects`. With `--dry-run` it prints the records it would write and
+      Each result names the test of the specification that it maps to. The
+      command cuts the testcase's name at the first `/` (a subtest). It
+      takes off a trailing argument list such as `()`. The cut name maps to
+      a test in three ways. It is the test's name. Or it is `Test` or `test`
+      followed by the name in Pascal case; specarch-gen-tests-go and
+      specarch-gen-tests-swift write such functions. Or it begins with the
+      name and a colon; this is the display name of the Swift and Dart
+      tests.
+
+      A testcase can run the worked examples of an algorithm or of a call
+      mapping, which no test names. Such a testcase names that element under
+      `element` instead. Its cut name is a function that the generators
+      write for them. That is `TestAlgorithm` or `testAlgorithm` and the
+      algorithm's name in Pascal case. Or it is `TestMapping` and the
+      operation and the call in Pascal case. Or it is `testMapping` with
+      them and `Sent` or `Kept`. Else its name is or begins with their
+      display name, and then a colon or a space. The display name is
+      `algorithm <name>`, or `mapping of <operation>'s call to <call>`. The
+      element is `#/algorithms/<name>`, or the path of the operation,
+      `#/paths/<path>`.
+
+      A testcase can map to neither, with a name that `specarch derive`
+      gives a chosen case that no test covers. A test package names such a
+      case so. Then the testcase names the element of that case's subject
+      under `element` (ADR-233). A testcase can map to no test and no
+      element, or to two of them. The record keeps it without either. The
+      command prints it as a line `unmapped: <name>: <why>` on standard
+      output, or under `log.unmapped` with `--json`. The validator warns
+      `test_unmapped` at it until its test or element is named (ADR-230).
+
+      `--open-defect <test>`, which can repeat, opens a defect for a test
+      that failed or errored in the run. It needs `--severity` and
+      `--phase`. The defect is `records/defects/DEF-<n>.yaml`, with status
+      reported. The run's role reported it on the date of the run's instant.
+      It violates the requirements that the test verifies. When the test
+      verifies none, it violates the element that the test is about. That is
+      the path of its operation, or the command, page, job, process, route,
+      gateway, workflow, flow, algorithm or entity that it names. It is the
+      element that the testruns document counts the test for. The defect
+      names the test. Its observed text comes from the first failure's
+      message, and its expected text from the test's then. For the
+      acceptance and production phases, its environment is the run's. For
+      acceptance, its build is the run's version, digest and build. Each
+      failed result of that test links the defect. A failure that no
+      `--open-defect` names opens nothing. A worked example's failure names
+      no test, so it opens none.
+
+      It refuses these, with exit 1 and nothing written:
+
+      - a results file that is not under `records/`, cannot be read, or is
+        not JUnit XML;
+      - a results file that holds no testcase, or holds a testcase without
+        a name;
+      - an environment, a version or a role that the specification and its
+        records do not have;
+      - a digest not written as sha256: and 64 hexadecimal digits;
+      - an instant not written as RFC 3339 with its offset;
+      - an `--open-defect` for a test that is not one of the
+        specification's, or that did not fail in the run;
+      - an `--open-defect` without `--severity` or `--phase`, or a
+        severity or phase outside their values;
+      - an acceptance defect without `--version`;
+      - a test that verifies nothing and is about no element.
+
+      It prints on standard output the unmapped lines, then the record's
+      path and the path of each defect that it opened. With `--json`, it
+      gives the record under `log.record` and `log.id`, the unmapped
+      testcases under `log.unmapped` and the defects under `log.defects`.
+      With `--dry-run`, it prints the records that it would write, and it
       writes nothing.
     permission: public
     arguments:
@@ -277,17 +305,16 @@ commands:
       "1": "Read the lines on standard output and the reason on standard error: give each missing option, move the results file under records/, or correct the value named, and run it again."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     satisfies: [SA-125, SA-128]
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/log.yaml#/commands/log test-run/why]
     why: |
-      A results file is written by a CI job and thrown away, and with it
-      the answer to which requirement was shown met on which build. Kept
-      under records/ as the evidence of a record that maps each testcase
-      to its test, it ties the run to the requirements and elements the
-      tests verify. The command maps by the names the generators write
-      and keeps what it cannot map, rather than guessing a test or
-      dropping the line, and opens a defect only for a failure the person
-      running it names, since a test fails for a flaky host as well as
-      for a fault.
+      A CI job writes a results file and throws it away. With it goes the
+      answer to which requirement was shown met on which build. The command
+      keeps the file under records/ as the evidence of a record that maps
+      each testcase to its test. That ties the run to the requirements and
+      elements that the tests verify. The command maps by the names that the
+      generators write. It keeps what it cannot map, and it does not guess a
+      test or drop the line. It opens a defect only for a failure that the
+      person who runs it names. A test can fail on a flaky host as well as
+      on a fault.
     cites:
       - source: iso-29119-3
         clause: "8"

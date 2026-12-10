@@ -2,252 +2,315 @@
 commands:
   generate:
     summary: Write code or data from a specification
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 39 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 9 has 45 words, more than 25 for a description; sentence 9 is in the passive voice ("was built by"); put who acts first; sentence 10 has 44 words, more than 25 for a description; sentence 11 has 49 words, more than 25 for a description; sentence 13 is in the passive voice ("is produced by"); put who acts first; sentence 14 has 78 words, more than 25 for a description; sentence 16 has 50 words, more than 25 for a description; sentence 17 has 508 words, more than 25 for a description; sentence 17 is in the passive voice ("is paged by"); put who acts first; sentence 18 has 61 words, more than 25 for a description; sentence 19 has 55 words, more than 25 for a description; sentence 21 has 39 words, more than 25 for a description; sentence 22 has 42 words, more than 25 for a description; sentence 24 has 56 words, more than 25 for a description; sentence 25 has 75 words, more than 25 for a description; sentence 27 has 207 words, more than 25 for a description; sentence 27 is in the passive voice ("is typed by"); put who acts first; sentence 28 has 80 words, more than 25 for a description; sentence 29 has 62 words, more than 25 for a description; sentence 30 has 74 words, more than 25 for a description; sentence 31 has 105 words, more than 25 for a description; sentence 32 has 40 words, more than 25 for a description; sentence 33 has 27 words, more than 25 for a description; sentence 34 has 57 words, more than 25 for a description; sentence 34 is in the passive voice ("is owned by"); put who acts first; sentence 37 has 40 words, more than 25 for a description; sentence 38 has 78 words, more than 25 for a description; sentence 39 has 43 words, more than 25 for a description; sentence 40 has 122 words, more than 25 for a description; sentence 41 has 106 words, more than 25 for a description; sentence 43 has 42 words, more than 25 for a description; sentence 44 has 30 words, more than 25 for a description; sentence 46 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/description]
     description: |
       Validates its input first and writes nothing from an invalid
-      specification. Without `--out`, passes over a specification whose
-      implementation files name no output folder for the target, with a
-      warning of rule output_folder at their targets, as document does
-      (ADR-073), and exits 2 when every specification given is passed
-      over. Then refuses, with status 1, while a must or should question
-      blocks a section the target reads: the sections the implementation
-      file names under `targets.<target>.reads`, or every section when it
-      names none. Then refuses, with status 1, when
-      `records/approvals/<version>.yaml` is missing or its digest is not the
-      digest of the specification's files now. `--unapproved` lets the run
-      through both refusals and makes the output a draft: every file says
-      it is one, naming the questions that block what the target reads and
-      the approval's state, and a draft exits 0 (ADR-066, ADR-086). Then
-      writes the target into the folder it owns, and nothing outside it.
-      With `--check` nothing is written: the output is made in memory and
-      compared with what is on disk. A generated file, one whose text has
-      the line that starts the generated header, is compared byte for
-      byte. A file with no such line was built by hand: it matches when it
-      equals what the target writes without the header, the draft notice
-      and the problem marks, and a match is named in a line of its own and
-      not counted as differing. A file the plug-in marks as an object
-      literal is, when it differs, read on both sides in the subset of
-      TypeScript that is also JSON5 (ADR-093) and compared by value: the
-      imports, the exported constant's name, the type it satisfies and the
-      literal. A hand-built one with equal values matches; for any other,
-      each differing value is printed below the file's line, by its path
-      in the literal, with the value on disk and the one generated; any
-      other file built by hand that differs names its first differing
-      line, both ways. A file
-      on disk outside the subset is not comparable, named with its line
-      and what was found there, and counts as differing.
+      specification. A specification can have implementation files that name
+      no output folder for the target. Without `--out`, it passes over such
+      a specification, with a warning of rule output_folder at their
+      targets, as document does (ADR-073). It exits 2 when it passes over
+      every specification given. Then it refuses, with status 1, while a
+      must or should question blocks a section that the target reads. These
+      are the sections that the implementation file names under
+      `targets.<target>.reads`, or every section when it names none. Then it
+      refuses, with status 1, when `records/approvals/<version>.yaml` is
+      missing. It also refuses when that record's digest is not the digest
+      of the specification's files now. `--unapproved` lets the run through
+      both refusals and makes the output a draft. Every file says that it is
+      one. It names the questions that block what the target reads, and the
+      approval's state. A draft exits 0 (ADR-066, ADR-086). Then it writes
+      the target into the folder that it owns, and nothing outside it.
 
-      A target this program does not build in is produced by a plug-in found
-      on PATH. For each implementation file that names the target under
-      `targets` (every implementation file when none does), the plug-in is
-      `specarch-gen-<target>-<stack>` when there is one, where the stack is
+      With `--check` it writes nothing: it makes the output in memory and
+      compares it with what is on disk. A generated file is one whose text
+      has the line that starts the generated header. It compares such a file
+      byte for byte. A file with no such line is a file that a person built
+      by hand. It matches when it equals what the target writes without the
+      header, the draft notice and the problem marks. A line of its own
+      names a match, and the match does not count as differing. The plug-in
+      can mark a file as an object literal. When such a file differs, the
+      command reads both sides in the subset of TypeScript that is also
+      JSON5 (ADR-093). It compares them by value: the imports, the exported
+      constant's name, the type it satisfies and the literal. A hand-built
+      one with equal values matches. For any other, it prints each differing
+      value below the file's line. It gives the value's path in the literal,
+      the value on disk and the one generated. Any other file built by hand
+      that differs names its first differing line, both ways. A file on disk
+      outside the subset is not comparable. The command names it with its
+      line and what it found there, and it counts as differing.
+
+      A plug-in found on PATH produces a target that this program does not
+      build in. The command finds the plug-in for each implementation file
+      that names the target under `targets`, or every implementation file
+      when none does. The plug-in is `specarch-gen-<target>-<stack>` when
+      there is one, and `specarch-gen-<target>` otherwise. The stack is
       first the target's `framework` in lower case, given under
-      `targets.<target>.framework` or the platform's default when the
-      target names a platform and no framework (plain-javascript on web,
-      swiftui on iphone), then the file's `stack.language.name` in lower
-      case with a dash for a space, and `specarch-gen-<target>` otherwise;
-      none found is status 2. A framework is a stack of the file, as a
-      dialect is, so one language may have a plug-in per framework. Files
-      that find the same plug-in and name the same output folder run it
-      together, a file that names none joining the others of its plug-in,
-      and each run writes into the folder its files name, so `--out` is
-      refused when the files reach more than one plug-in or folder. The program runs each plug-in once per
-      specification with a request on its standard input, as JSON:
-      `specarch` (the meta-model version), `digest` (the specification's
-      digest, as the approval record keeps it, which every generated file
-      names in its header beside the version, so a remark from acceptance
-      can name the build; ADR-083), `environment` and `trace` (the
-      environment given with `--environment`, and whether its entry says
-      the build shows the trace; ADR-222), `target`, `root` (the root
-      file's path), `specification` (the merged, validated specification as plain
-      values, each workflow its to-be with no asIs, or its as-is with
-      `--as-is`), `implementations` (each implementation file as `file`,
-      `content`, the target's `settings` from it, and `idioms`, the idioms
-      it uses, each with its `name`, `version`, how it applies (`as`:
-      shipped, overridden, project or excluded), the `content` of the idiom
-      that applies and the project's `override`; the ui target's request
-      carries the paginated-list idiom whether or not the design has a
-      `listOf`, since its server routes page a list answered whole in the
-      idiom's envelope and its screens page another module's list by the
-      idiom's names, so no name is left empty for a design that lists
-      nothing itself, and the file's exclusion or override of the idiom
-      applies to it as to any other) and `output` (the folder
-      the files are for), and `existing`, the text files already in that
-      folder by their path in it, so a plug-in that adds files, such as a
-      migration beside a snapshot, knows what is there without reading the
-      disk; `draft`, the notice every file of a draft carries, from
-      "Draft:" to "this file is not the approved output", or empty for the
-      approved output; and `problems`, the specification's warnings and
-      open questions in the order of its problems file, each with its
-      `id`, `severity`, `rule`, `message`, the `pointer` into the merged
-      specification it is marked at (empty for a problem outside it, such
-      as in an implementation file) and, for a question, what it
-      `blocks`, so the output marks each one at the entry it shows for it
-      (docs/diagnostics.md); and `check`, true when the run only compares,
-      so a plug-in that refuses to write over a file built by hand answers
-      its files for the comparison; and `dependencies`, for the targets
-      that read another module (openapi, sql, seed, go-dxlib and ui), the
-      specifications of the run that the specification's dependencies
-      name, keyed by the dependency, each with the module's
-      `specification` and `version` (its info.name and info.version), its
-      `content` as plain values, the `apiDialect` it is served in and the
-      `idioms` of the implementation file that serves its API (the shipped
-      ones when it has none), so a list it answers is paged by its own
-      names, and its own `dependencies` that name a specification, by
-      their key there, each with its `specification` and `version`; and
-      `modules`, for the same targets, the specifications of the run that
-      a dependency reaches through its own dependencies, at any depth, and
-      this specification's dependencies do not name, by their info.name,
-      each with its `specification`, `version`, `content` and
-      `dependencies` (ADR-185). The plug-in answers on its standard output,
-      as JSON, with `files` (each a `path` relative to the output folder,
-      its `content`, and `comparison: object-literal` for a file that is
-      one object literal of data, which `--check` compares by value) and `diagnostics` (each with the validator's fields:
-      file, line, severity, path, rule, message, and a column when it
-      knows one), and exits 0. The program places each diagnostic at its
-      entry: one at the root file, whose path leads to an entry of the
-      merged specification, is put at the fragment, line and column that
-      entry was read from; a column not given is derived as validate
-      derives it; and the id is made as validate makes it. It prints the
-      diagnostics in validate's line, refuses a path outside the output folder,
-      and writes or checks the files itself. When the plug-in answers
-      with diagnostics, the program runs it once more with them added to
-      `problems`, each with its id and `target: true`, so the files mark
-      the target's own problems as well; it writes what that run answers.
-      A plug-in that cannot express an entry answers the rest of its
-      output with that entry marked, and an error makes the run exit 1
-      after the files are written or checked; a plug-in that can write
-      nothing answers no file (ADR-086). A plug-in that exits with
+      `targets.<target>.framework`. When the target names a platform and no
+      framework, it is the platform's default: plain-javascript on web,
+      swiftui on iphone. Then the stack is the file's `stack.language.name`
+      in lower case, with a dash for a space. When it finds no plug-in, the
+      status is 2. A framework is a stack of the file, as a dialect is. So
+      one language can have a plug-in per framework. Files that find the
+      same plug-in and name the same output folder run it together. A file
+      that names no folder joins the others of its plug-in. Each run writes
+      into the folder that its files name. So it refuses `--out` when the
+      files reach more than one plug-in or folder.
+
+      The program runs each plug-in once per specification, with a request
+      on its standard input, as JSON. The request holds these fields:
+
+      - `specarch`: the meta-model version.
+      - `digest`: the specification's digest, as the approval record keeps
+        it. Every generated file names it in its header beside the version,
+        so a remark from acceptance can name the build (ADR-083).
+      - `environment` and `trace`: the environment given with
+        `--environment`, and whether its entry says that the build shows the
+        trace (ADR-222).
+      - `target`, and `root`: the root file's path.
+      - `specification`: the merged, validated specification as plain
+        values. Each workflow is its to-be with no asIs, or its as-is with
+        `--as-is`.
+      - `implementations`: each implementation file as `file`, `content`,
+        the target's `settings` from it, and `idioms`. `idioms` holds the
+        idioms that it uses. Each has its `name`, its `version`, and how it
+        applies (`as`: shipped, overridden, project or excluded). Each also
+        has the `content` of the idiom that applies and the project's
+        `override`.
+      - The ui target's request carries the paginated-list idiom whether
+        or not the design has a `listOf`. Its server routes page a list
+        answered whole in the idiom's envelope. Its screens page another
+        module's list by the idiom's names. So no name stays empty for a
+        design that lists nothing itself. The file's exclusion or override
+        of the idiom applies to it as to any other.
+      - `output`: the folder that the files are for.
+      - `existing`: the text files already in that folder, by their path
+        in it. So a plug-in that adds files, such as a migration beside a
+        snapshot, knows what is there without reading the disk.
+      - `draft`: the notice that every file of a draft carries, from
+        "Draft:" to "this file is not the approved output". It is empty for
+        the approved output.
+      - `problems`: the specification's warnings and open questions, in
+        the order of its problems file. Each has its `id`, `severity`,
+        `rule` and `message`. Each has the `pointer` into the merged
+        specification that it is marked at. The pointer is empty for a
+        problem outside it, such as in an implementation file. A question
+        also has what it `blocks`. So the output marks each one at the entry
+        it shows for it (docs/diagnostics.md).
+      - `check`: true when the run only compares. So a plug-in that
+        refuses to write over a file built by hand answers its files for the
+        comparison.
+      - `dependencies`: for the targets that read another module (openapi,
+        sql, seed, go-dxlib and ui). It holds the specifications of the run
+        that the specification's dependencies name, keyed by the dependency.
+        Each has the module's `specification` and `version` (its info.name
+        and info.version) and its `content` as plain values. Each has the
+        `apiDialect` that it is served in. Each has the `idioms` of the
+        implementation file that serves its API, or the shipped ones when it
+        has none. So a list that it answers uses its own names for paging.
+        Each has its own `dependencies` that name a specification, by their
+        key there, each with its `specification` and `version`.
+      - `modules`: for the same targets, the specifications of the run
+        that a dependency reaches through its own dependencies, at any
+        depth. This specification's dependencies do not name them. Their
+        info.name is their key. Each has its `specification`, `version`,
+        `content` and `dependencies` (ADR-185).
+
+      The plug-in answers on its standard output, as JSON, and exits 0. Its
+      answer holds `files` and `diagnostics`. Each file has a `path`
+      relative to the output folder and its `content`. A file that is one
+      object literal of data also has `comparison: object-literal`, and
+      `--check` compares it by value. Each diagnostic has the validator's
+      fields: file, line, severity, path, rule and message. It has a column
+      when the plug-in knows one. The program places each diagnostic at its
+      entry. A diagnostic at the root file has a path that leads to an entry
+      of the merged specification. The program puts it at the fragment, line
+      and column that the entry came from. It derives a column not given as
+      validate derives it, and it makes the id as validate makes it. It
+      prints the diagnostics in validate's line. It refuses a path outside
+      the output folder. It writes or checks the files itself.
+
+      When the plug-in answers with diagnostics, the program runs it once
+      more with them added to `problems`. Each has its id and `target:
+      true`, so the files also mark the target's own problems. The program
+      writes what that run answers. A plug-in that cannot express an entry
+      answers the rest of its output with that entry marked. An error makes
+      the run exit 1 after it writes or checks the files. A plug-in that can
+      write nothing answers no file (ADR-086). A plug-in that exits with
       another status, or answers with something else, fails the run with
-      status 2; its standard error is passed through.
+      status 2. The program passes its standard error through.
 
-      A reference into another specification through a dependency,
-      `<dependency>#/<pointer>`, is read where the run gives that
-      specification: in the same folders, or through an estate given as a
-      folder or a file, or with `--estate`, whose modules the run reads and
-      checks with the estate and does not generate, the folders naming
-      those it does (ADR-184). Before the plug-in runs, a reference the run
-      does not give is refused as reference at its entry, with status 1
-      and nothing written: a value typed by another specification's element
-      (for sql and seed, a field of an entity or a view), and for ui a list page or
-      a picker reading another specification's list; every other target
-      refuses those whatever the run gives; tests reads the specifications given
-      for the integration tests below. A relation to another
-      specification's entity is not refused: its via field is this
-      specification's. Given the specification, openapi writes the
-      element a field is typed by inline where the field is, with every
-      element it names there, each marked `x-specarch-ref` with the
-      module's name and the pointer, and no component for it (the dxlib
-      dialect, whose reader takes a $ref into the components only, writes
-      it as a component, marked); sql takes the columns of a field typed
-      by another module's schema or entity, and the check of one typed by
-      its enum, from that element, as from its own, and seed draws the
-      rows of such a column as for one of its own; go-dxlib writes a
-      field typed by another module's schema or entity as a value object
-      of it, commented with the module and the pointer; ui draws such a
-      field as its own, and writes a list page or a picker that reads
-      another module's list with that module's entity, wire names and
-      paging names, called at the address the target's settings give the
-      dependency: on Next.js, under the server routes after the module's
-      name, whose route forwards it with the session's token to the address
-      the environment variable `settings.server.services.<dependency>`
-      names; in plain JavaScript, at the URL or the path of the screens'
-      own origin `settings.services.<dependency>` gives. A value typed by
-      another module's view, an element whose name the specification
-      already gives in a section the generators write under one name, a
-      schema that holds itself through the other module, a call to another
-      module in the dxlib dialect, a call with no address in the settings,
-      and on SwiftUI, which calls one service, any call to another module,
-      are errors at the entry naming the module and the pointer; the rest
-      is written with them marked. A reference inside an element imported
-      from another module resolves through that module's own dependencies,
-      so a specification declares a module only where it names the module
-      itself; a module there that the run does not give is an error at the
-      entry that led to it, naming the module chain and the dependency
-      that names the module, with its version (ADR-185).
+      A reference into another specification through a dependency is
+      `<dependency>#/<pointer>`. The command reads it where the run gives
+      that specification (ADR-184). The run can give it in the same folders,
+      or through an estate given as a folder or a file, or with `--estate`.
+      The run reads the estate's modules and checks them with the estate. It
+      does not generate them; the folders name those that it generates.
+      Before the plug-in runs, the command refuses a reference that the run
+      does not give, as reference at its entry. It exits with status 1 and
+      writes nothing. Such a reference is a value typed by another
+      specification's element: for sql and seed, a field of an entity or a
+      view. For ui, it is also a list page or a picker that reads another
+      specification's list. Every other target refuses those whatever the
+      run gives. tests reads the specifications given, for the integration
+      tests below. It does not refuse a relation to another specification's
+      entity: its via field is this specification's.
 
-      Given the specifications of the modules its dependencies name,
-      tests writes, beside the design tests, one integration test per
-      operation of another module the specification calls, through a
-      calls entry of an operation, a job or a gateway, or the source of a
-      list page or a picker, naming every place that calls it, the
-      calling and the called module with their versions, the dependency,
-      the method and path and the caller's time limit. Each test runs the
-      golden path, with the operation's permission and the input of the
-      called module's golden design test of the operation, the harness
-      filling every required value it does not give, checking the
-      success status and every field the answer requires, and the red
-      paths the operation implies: denied without its permission, each
-      required query, header or body field left out, each other answer
-      it declares, the module failing, and the module not answering
-      within the time limit; each checks the status the operation
-      declares for it (403 denied, 400 or 422 for a missing field), or a
-      refusal when it declares none. The tests of the calls into one
-      module go into one file named after the module, and the harness
-      they share into the file of the design tests, so a change in one
-      module's contract changes that module's file only. A call into a
-      module the run does not give is named, with its place and the
-      module, in a comment of the design tests' file (ADR-226).
+      Each target writes such a reference as follows, given the
+      specification:
 
-      An element whose mapping in the implementation file names a
-      stakeholder under `ownedBy` is owned by that stakeholder: a plug-in
-      that builds code or data writes nothing for it or for anything under
-      its pointer, and an element that refers to it still refers to it; the
-      tests target, which checks rather than builds, keeps it (ADR-046). The gate does not look
-      at the mark, so a question that blocks an owned element still holds
-      the target up.
+      - openapi writes the element that gives a field its type inline,
+        where the field is, with every element that it names there. It marks
+        each one `x-specarch-ref` with the module's name and the pointer,
+        and it writes no component for it. The dxlib dialect's reader takes
+        a $ref into the components only. So the dxlib dialect writes it as a
+        component, marked.
+      - sql takes the columns of a field typed by another module's schema
+        or entity from that element, as from its own. It takes the check of
+        a field typed by another module's enum from that enum.
+      - seed draws the rows of such a column as for one of its own.
+      - go-dxlib writes a field typed by another module's schema or entity
+        as a value object of it. A comment names the module and the pointer.
+      - ui draws such a field as its own. It writes a list page or a
+        picker that reads another module's list with that module's entity,
+        wire names and paging names. It calls the list at the address that
+        the target's settings give the dependency. On Next.js, the call goes
+        under the server routes, after the module's name. That route
+        forwards it, with the session's token, to the address that the
+        environment variable `settings.server.services.<dependency>` names.
+        In plain JavaScript, the call goes to the URL or the path of the
+        screens' own origin that `settings.services.<dependency>` gives.
+
+      Some cases are errors at the entry, and each names the module and the
+      pointer:
+
+      - a value typed by another module's view;
+      - an element whose name the specification already gives, in a
+        section that the generators write under one name;
+      - a schema that holds itself through the other module;
+      - a call to another module in the dxlib dialect;
+      - a call with no address in the settings;
+      - on SwiftUI, which calls one service, any call to another module.
+
+      The rest is written with them marked. A reference inside an element
+      imported from another module resolves through that module's own
+      dependencies. So a specification declares a module only where it names
+      the module itself. A module there that the run does not give is an
+      error at the entry that led to it (ADR-185). The error names the
+      module chain and the dependency that names the module, with its
+      version.
+
+      Given the specifications of the modules that its dependencies name,
+      tests writes integration tests beside the design tests (ADR-226). It
+      writes one per operation of another module that the specification
+      calls. The call is through a calls entry of an operation, a job or a
+      gateway, or the source of a list page or a picker. The test names
+      every place that calls the operation. It names the calling and the
+      called module with their versions, and the dependency. It names the
+      method and path and the caller's time limit. Each test runs the golden
+      path. The golden path uses the operation's permission and the input of
+      the called module's golden design test of the operation. The harness
+      fills every required value that the input does not give. It checks the
+      success status and every field that the answer requires. Each test
+      also runs the red paths that the operation implies:
+
+      - denied without its permission;
+      - each required query, header or body field left out;
+      - each other answer that it declares;
+      - the module failing;
+      - the module not answering within the time limit.
+
+      Each red path checks the status that the operation declares for it:
+      403 for denied, and 400 or 422 for a missing field. When the operation
+      declares none, it checks for a refusal. The tests of the calls into
+      one module go into one file named after the module. The harness that
+      they share goes into the file of the design tests. So a change in one
+      module's contract changes that module's file only. A comment in the
+      design tests' file names a call into a module that the run does not
+      give, with its place and the module.
+
+      An element's mapping in the implementation file can name a stakeholder
+      under `ownedBy`. Then that stakeholder owns the element (ADR-046). A
+      plug-in that builds code or data writes nothing for it, or for
+      anything under its pointer. An element that refers to it still refers
+      to it. The tests target checks and does not build, so it keeps the
+      element. The gate does not look at the mark. So a question that blocks
+      an owned element still holds the target up.
 
       `generate tests --package <environment>` writes a test package in
-      place of a stack's tests, built in and through no plug-in, since it
-      belongs to no stack (ADR-233). It takes one specification, `--out`
-      and the key of one of its environments, and refuses with status 2
-      another target, no `--out`, an environment the specification does
-      not have (naming the ones it has), several specifications, and
-      `--estate` or `--environment`. It writes one file,
-      `specarch-test-package.yaml`, with the generated header and, for a
-      draft, the draft notice as comment lines, then: the format version;
-      the specification's title, version, meta-model, digest and draft
-      notice; the environment; the servers that answer requests in it,
-      each server of a deployment of an implementation file whose
-      `environment` is that one, of kind service or of no kind, no
-      dependency, with an http or https address, by deployment, name and
-      address; and the cases. Each test of the specification is a case,
-      named after it, with its element `#/tests/<name>`; each chosen case
-      no test covers is a case too, drafted as `specarch derive` drafts it,
-      named as derive names it, marked derived, with the element of its
-      subject. A case carries its subject, scenario, covers, given, when
-      and then, and either the reason it cannot run from outside, or its
-      request: the method, the path with the path parameters of its input
-      written in, the query parameters as the query, the header and cookie
-      parameters as headers, the other fields as the JSON body when the
-      operation takes one, and named as not sent when it takes none, each property at every depth named as
-      `info.wireNames` puts it on the wire while a parameter keeps its
-      name (ADR-062); the caller's role; the fixture's records as
-      JSON; the status and the body fields expected, with the fields to
-      compare as numbers; and the state and messages expected, named as
-      not checked. A case cannot run from outside when its test does not
-      apply, gives no request (a derived case whose call derive does not
-      draft says so), leaves a path parameter of its path without a value
-      (its answer would be the server's for a path it does not serve), is about a command or a page, travels in a
-      handshake, streams a file, gives the caller's properties, expects
-      only what is left behind, covers a denied case with no caller (a
-      request with none is refused as not signed in), or calls an API
-      served in the dxlib dialect, whose envelope a package does not
-      write. No credential and no address
-      other than the deployment's goes into the package.
+      place of a stack's tests (ADR-233). It is built in and runs through no
+      plug-in, since it belongs to no stack. It takes one specification,
+      `--out` and the key of one of its environments. It refuses with status
+      2 in these cases: another target, no `--out`, or several
+      specifications. It also refuses `--estate` or `--environment`, and an
+      environment that the specification does not have; it names the ones it
+      has.
+
+      It writes one file, `specarch-test-package.yaml`. The file starts with
+      the generated header and, for a draft, the draft notice, as comment
+      lines. Then it holds these parts:
+
+      - the format version;
+      - the specification's title, version, meta-model, digest and draft
+        notice;
+      - the environment;
+      - the servers that answer requests in it, by deployment, name and
+        address. Such a server belongs to a deployment of an implementation
+        file whose `environment` is that one. It is of kind service or of no
+        kind, it is no dependency, and it has an http or https address;
+      - the cases.
+
+      Each test of the specification is a case, named after it, with its
+      element `#/tests/<name>`. Each chosen case that no test covers is a
+      case too. The package drafts it as `specarch derive` drafts it, and
+      names it as derive names it. It marks it derived, with the element of
+      its subject. A case carries its subject, scenario, covers, given, when
+      and then. It also carries either the reason why it cannot run from
+      outside, or its request. The request holds these parts:
+
+      - the method, and the path with the path parameters of its input
+        written in;
+      - the query parameters as the query, and the header and cookie
+        parameters as headers;
+      - the other fields as the JSON body when the operation takes one.
+        When the operation takes none, they are named as not sent;
+      - each property at every depth, named as `info.wireNames` puts it on
+        the wire. A parameter keeps its name (ADR-062);
+      - the caller's role, and the fixture's records as JSON;
+      - the status and the body fields expected, with the fields to
+        compare as numbers;
+      - the state and messages expected, named as not checked.
+
+      A case cannot run from outside in these cases:
+
+      - its test does not apply;
+      - it gives no request. A derived case whose call derive does not
+        draft says so;
+      - it leaves a path parameter of its path without a value. Its answer
+        would be the server's for a path that it does not serve;
+      - it is about a command or a page;
+      - it travels in a handshake, or it streams a file;
+      - it gives the caller's properties, or it expects only what is left
+        behind;
+      - it covers a denied case with no caller. A request with none is
+        refused as not signed in;
+      - it calls an API served in the dxlib dialect, whose envelope a
+        package does not write.
+
+      No credential, and no address other than the deployment's, goes into
+      the package.
 
       An open must or should question that blocks nothing but tests holds
-      back those tests alone: each is left out of the cases and listed
-      under `held` with the questions, and on standard error, and joins
-      the package once they are answered. The derived cases of rank
-      other no test covers, which the test plan lists as left out, are
-      listed under `leftOut` with their subject, case and reason, and not
-      run. Every other open question, and
-      the approval, gate the package as they gate every target, and
-      `--unapproved` makes it a draft. Prints one line per test held back
-      and the counts: the cases, how many are derived, how many run, how
-      many are skipped with a reason, how many tests are held back and how
-      many derived cases are left out.
+      back those tests alone. The package leaves each one out of the cases
+      and lists it under `held` with the questions. It also names it on
+      standard error. The test joins the package once the questions are
+      answered. The test plan lists as left out the derived cases of rank
+      other that no test covers. The package lists them under `leftOut` with
+      their subject, case and reason, and does not run them. Every other
+      open question, and the approval, gate the package as they gate every
+      target. `--unapproved` makes it a draft. It prints one line per test
+      held back, and then the counts. The counts are the cases, how many are
+      derived, how many run, and how many are skipped with a reason. They
+      are also how many tests are held back and how many derived cases are
+      left out.
     permission: public
     arguments:
       - name: target
@@ -267,41 +330,37 @@ commands:
         description: Make the output in memory and fail when the files on disk differ. Writes nothing.
         schema: { type: boolean, default: false }
       estate:
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/estate/description]
-        description: An estate file whose modules the run reads beside the folders given, so a reference into one of them is written rather than refused; the modules are checked with the estate and none is generated unless a folder names it; repeated, one per estate.
+        description: An estate file whose modules the run reads beside the folders given. So it writes a reference into one of them and does not refuse it. It checks the modules with the estate, and it generates none unless a folder names it. Repeat it, one per estate.
         schema: { type: array, items: { type: string } }
       environment:
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 68 words, more than 25 for a description; sentence 4 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/environment/description]
         description: >-
-          The key of the environment the build is for. When that environment's
-          entry says `trace: true`, the output shows the trace to its testers
-          (ADR-222): the web UI carries each page's, section's, field's, column's
-          and action's pointer into the specification in `data-specarch-element` attributes and loads
-          an overlay showing the pointer under the focus, the build's version and
-          digest, and a remark to copy as the start of a change request; the Go
-          server sends `Specarch-Element` on every answer. A key that is not an
-          environment of a specification given is refused with status 2. Without
-          it nothing shows the trace, and that untraced output is what the
-          implementation file's output folder holds: a build for an environment
-          that shows the trace is refused with status 2 unless `--out` names
-          its folder, since the two cannot share one folder under `--check`;
-          the refusal names the environment and the folder it would have
-          written into.
+          The key of the environment that the build is for. That
+          environment's entry can say `trace: true`. Then the output shows
+          the trace to its testers (ADR-222). The web UI carries the pointer
+          into the specification of each page, section, field, column and
+          action, in `data-specarch-element` attributes. It loads an
+          overlay. The overlay shows the pointer under the focus, the
+          build's version and digest, and a remark to copy as the start of a
+          change request. The Go server sends `Specarch-Element` on every
+          answer. A key that is not an environment of a specification given
+          is refused with status 2. Without it, nothing shows the trace, and
+          the implementation file's output folder holds that untraced
+          output. So it refuses a build for an environment that shows the
+          trace with status 2, unless `--out` names its folder. The two
+          cannot share one folder under `--check`. The refusal names the
+          environment and the folder that it would write into.
         schema: { type: string, pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }
       unapproved:
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/unapproved/description]
-        description: Write a draft from a specification that is not approved yet, because no approval record covers its files as they are or an open must or should question blocks what the target reads. The refusal is the default; with this, every file says it is a draft and why.
+        description: Write a draft from a specification that is not approved yet. No approval record covers its files as they are, or an open must or should question blocks what the target reads. The refusal is the default. With this, every file says that it is a draft and why.
         schema: { type: boolean, default: false }
       dry-run:
         description: Run the plug-in and write nothing; print each file it would write, as would write <path>. Not with --check.
         schema: { type: boolean, default: false }
       as-is:
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/as-is/description]
-        description: Give the plug-in each workflow's as-is in the workflow's place, for a build of the process the business runs today while it moves to the to-be. Without it every plug-in gets each workflow's to-be, with no asIs; a workflow that keeps no as-is is the same either way (ADR-236).
+        description: Give the plug-in each workflow's as-is in the workflow's place. This is for a build of the process that the business runs today, while it moves to the to-be. Without it, every plug-in gets each workflow's to-be, with no asIs. A workflow that keeps no as-is is the same either way (ADR-236).
         schema: { type: boolean, default: false }
       package:
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/options/package/description]
-        description: "With the tests target and --out: write a test package for this environment of the specification, every test and every derived case no test covers as a request to its servers, in place of a stack's tests (ADR-233). Not with --estate, --environment or --as-is."
+        description: "With the tests target and --out: write a test package for this environment of the specification, in place of a stack's tests (ADR-233). Every test, and every derived case that no test covers, becomes a request to its servers. Not with --estate, --environment or --as-is."
         schema: { type: string, pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }
     reads:
       - { path: "{paths}", description: The specifications and their implementation files. }
@@ -329,15 +388,14 @@ commands:
       "2": "Put the plug-in specarch-gen-<target> on PATH, name an output folder for the target in an implementation file, give --out for a build that shows the trace, or correct the command line, and run it again."
     algorithm: checkStatus
     satisfies: [SA-7, SA-8, SA-14, SA-20, SA-31, SA-120, SA-46, SA-58, SA-59, SA-61, SA-65, SA-66, SA-102, SA-116, SA-57, SA-130, SA-128]
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/commands/generate.yaml#/commands/generate/why]
     why: |
-      One program with verbs, and generators as plug-ins found on PATH, is
-      the pattern of protoc, git and kubectl: one name to learn and install,
-      one parser, one diagnostic format and one version shared by every
-      target, and new targets added without changing the program. Letting
-      the program write the files, as protoc does, keeps `--check` and the
-      rule "only into its folder" true for every plug-in without each one
-      having to implement them.
+      One program with verbs, with generators as plug-ins found on PATH, is
+      the pattern of protoc, git and kubectl. Every target shares one name
+      to learn and install, one parser, one diagnostic format and one
+      version. New targets come without a change to the program. The program
+      writes the files, as protoc does. So `--check` and the rule "only into
+      its folder" hold for every plug-in, and no plug-in has to implement
+      them.
     cites:
       - source: protoc-plugins
         says: "A plug-in reads a CodeGeneratorRequest from standard input and writes a CodeGeneratorResponse to standard output; the file names it answers are relative to the output directory, and protoc writes them."

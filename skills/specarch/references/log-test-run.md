@@ -7,82 +7,102 @@ specarch log test-run <folder> [--results <results>] [--environment <environment
 Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification, each result mapped to its test.
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Reads
-the JUnit XML file `--results` names, which must be under
-`records/` beside the specification's folder (such as
-`records/evidence/`), a `testsuites` or a `testsuite` element
-holding `testcase` elements, and writes one test-run record,
-`records/test-runs/TR-<n>.yaml`, under the next number after the
-largest any test-run record carries: the environment
-(`--environment`), the version (`--version`, a release record), the
-build (`--build`) and the specification's digest (`--digest`) when
-known, the instant (`--at`, with its offset), the role that ran it
-(`--by`), the results file as evidence with its media type and
-SHA-256, and one result per testcase in the file's order, with the
-name as the file writes it, the outcome (passed, failed, error or
-skipped, from the testcase's failure, error or skipped child) and
-the failure's message. Nothing else is read from the file: its
-timestamp has no offset, and its hostname is no environment of the
-specification. Every one of the results file, the environment, the
-instant and the role that is not given comes back as a line on
-standard output saying what to ask, and nothing is written, with
-exit 1; with `--json` under `log.missing` (ADR-220).
+specification. Then it works on what it could read (ADR-065). It reads
+the JUnit XML file that `--results` names. The file must be under
+`records/` beside the specification's folder, such as
+`records/evidence/`. It holds a `testsuites` or a `testsuite` element
+with `testcase` elements. The command writes one test-run record,
+`records/test-runs/TR-<n>.yaml`. The number is the next one after the
+largest that any test-run record carries. The record holds these
+parts:
 
-Each result names the test of the specification it maps to: the
-testcase's name, cut at the first `/` (a subtest) and with a
-trailing argument list such as `()` taken off, is the test's name,
-or `Test` or `test` followed by the name in Pascal case (the
-functions specarch-gen-tests-go and specarch-gen-tests-swift
-write), or begins with the name and a colon (the display name of
-the Swift and Dart tests). A testcase that runs the worked examples
-of an algorithm or of a call mapping, which no test names, names
-that element under `element` instead: its cut name is a function
-the generators write for them (`TestAlgorithm` or `testAlgorithm`
-and the algorithm's name in Pascal case; `TestMapping` and the
-operation and the call in Pascal case, or `testMapping` with them
-and `Sent` or `Kept`), or its name is or begins with their display
-name (`algorithm <name>`, or `mapping of <operation>'s call to
-<call>`) and a colon or a space; the element is
-`#/algorithms/<name>`, or the path of the operation,
-`#/paths/<path>`. A testcase that maps to neither, and whose name is
-the name `specarch derive` gives a chosen case no test covers, as a
-test package names such a case, names the element of that case's
-subject under `element` (ADR-233). A testcase that maps to no test and no element,
-or to two of them, is kept in the record without either and
-printed as a line `unmapped: <name>: <why>` on standard output,
-under `log.unmapped` with `--json`; the validator warns
-`test_unmapped` at it until its test or element is named
-(ADR-230).
+- the environment (`--environment`);
+- the version (`--version`, a release record), the build (`--build`)
+  and the specification's digest (`--digest`), when known;
+- the instant (`--at`, with its offset);
+- the role that ran it (`--by`);
+- the results file as evidence, with its media type and SHA-256;
+- one result per testcase, in the file's order. Each has the name as
+  the file writes it and the outcome: passed, failed, error or
+  skipped. The outcome comes from the testcase's failure, error or
+  skipped child. A failure also has its message.
 
-`--open-defect <test>`, repeatable, opens a defect for a test that
-failed or errored in the run, with `--severity` and `--phase`
-given: `records/defects/DEF-<n>.yaml`, status reported, reported by
-the run's role on the date of the run's instant, violating the
-requirements the test verifies, or the element the test is about
-when it verifies none (the path of its operation, or the command,
-page, job, process, route, gateway, workflow, flow, algorithm or
-entity it names, the element the testruns document counts it for), naming the test, observed from the first
-failure's message and expected from the test's then; for the
-acceptance and production phases its environment is the run's, and
-for acceptance its build is the run's version, digest and build.
-Each failed result of that test links the defect. A failure no
-`--open-defect` names opens nothing, and a worked example's
-failure, which names no test, opens none.
+It reads nothing else from the file. Its timestamp has no offset, and
+its hostname is no environment of the specification. Each of the
+results file, the environment, the instant and the role can be
+missing. Then it comes back as a line on standard output that says
+what to ask. The command then writes nothing and exits 1. With
+`--json`, the lines come under `log.missing` (ADR-220).
 
-Refuses, with exit 1 and nothing written, a results file that is
-not under `records/`, cannot be read, is not JUnit XML, holds no
-testcase or holds a testcase without a name; an environment, a version or a role the specification
-and its records do not have; a digest not written as sha256: and 64
-hexadecimal digits; an instant not written as RFC 3339 with its
-offset; an `--open-defect` for a test that is not one of the
-specification's or that did not fail in the run, one without
-`--severity` or `--phase`, a severity or phase outside their values,
-an acceptance defect without `--version`, and a test that verifies
-nothing and is about no element. Prints on standard output the
-unmapped lines, then the record's path and the path of each defect
-opened; with `--json` the record under `log.record` and `log.id`,
-the unmapped testcases under `log.unmapped` and the defects under
-`log.defects`. With `--dry-run` it prints the records it would write and
+Each result names the test of the specification that it maps to. The
+command cuts the testcase's name at the first `/` (a subtest). It
+takes off a trailing argument list such as `()`. The cut name maps to
+a test in three ways. It is the test's name. Or it is `Test` or `test`
+followed by the name in Pascal case; specarch-gen-tests-go and
+specarch-gen-tests-swift write such functions. Or it begins with the
+name and a colon; this is the display name of the Swift and Dart
+tests.
+
+A testcase can run the worked examples of an algorithm or of a call
+mapping, which no test names. Such a testcase names that element under
+`element` instead. Its cut name is a function that the generators
+write for them. That is `TestAlgorithm` or `testAlgorithm` and the
+algorithm's name in Pascal case. Or it is `TestMapping` and the
+operation and the call in Pascal case. Or it is `testMapping` with
+them and `Sent` or `Kept`. Else its name is or begins with their
+display name, and then a colon or a space. The display name is
+`algorithm <name>`, or `mapping of <operation>'s call to <call>`. The
+element is `#/algorithms/<name>`, or the path of the operation,
+`#/paths/<path>`.
+
+A testcase can map to neither, with a name that `specarch derive`
+gives a chosen case that no test covers. A test package names such a
+case so. Then the testcase names the element of that case's subject
+under `element` (ADR-233). A testcase can map to no test and no
+element, or to two of them. The record keeps it without either. The
+command prints it as a line `unmapped: <name>: <why>` on standard
+output, or under `log.unmapped` with `--json`. The validator warns
+`test_unmapped` at it until its test or element is named (ADR-230).
+
+`--open-defect <test>`, which can repeat, opens a defect for a test
+that failed or errored in the run. It needs `--severity` and
+`--phase`. The defect is `records/defects/DEF-<n>.yaml`, with status
+reported. The run's role reported it on the date of the run's instant.
+It violates the requirements that the test verifies. When the test
+verifies none, it violates the element that the test is about. That is
+the path of its operation, or the command, page, job, process, route,
+gateway, workflow, flow, algorithm or entity that it names. It is the
+element that the testruns document counts the test for. The defect
+names the test. Its observed text comes from the first failure's
+message, and its expected text from the test's then. For the
+acceptance and production phases, its environment is the run's. For
+acceptance, its build is the run's version, digest and build. Each
+failed result of that test links the defect. A failure that no
+`--open-defect` names opens nothing. A worked example's failure names
+no test, so it opens none.
+
+It refuses these, with exit 1 and nothing written:
+
+- a results file that is not under `records/`, cannot be read, or is
+  not JUnit XML;
+- a results file that holds no testcase, or holds a testcase without
+  a name;
+- an environment, a version or a role that the specification and its
+  records do not have;
+- a digest not written as sha256: and 64 hexadecimal digits;
+- an instant not written as RFC 3339 with its offset;
+- an `--open-defect` for a test that is not one of the
+  specification's, or that did not fail in the run;
+- an `--open-defect` without `--severity` or `--phase`, or a
+  severity or phase outside their values;
+- an acceptance defect without `--version`;
+- a test that verifies nothing and is about no element.
+
+It prints on standard output the unmapped lines, then the record's
+path and the path of each defect that it opened. With `--json`, it
+gives the record under `log.record` and `log.id`, the unmapped
+testcases under `log.unmapped` and the defects under `log.defects`.
+With `--dry-run`, it prints the records that it would write, and it
 writes nothing.
 
 ## Arguments

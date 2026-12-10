@@ -7,40 +7,52 @@ specarch log <folder> [--direction <direction>] [--from <from>] [--to <to>] [--a
 Record one communication with a stakeholder, from what the analyst reports in chat, as a record beside the specification.
 
 Validates its input first and prints the errors of an invalid
-specification, then works on what could be read (ADR-065). Writes
-one communication record, `records/communications/COM-<n>.yaml`
-beside the specification's folder, under the next number after the
-largest any communication record carries, from the options alone:
-who said it and to whom (`--from`, `--to`, roles), when (`--at`, an
-instant with its offset), how (`--channel`), what it is (`--type`),
-the words (`--words`, with `--form` saying whether they are verbatim
-or a summary), who wrote it down (`--recorded-by`), and what it
-touches (`--question`, `--decision`, `--element`, `--change`,
-`--defect`, `--idea`, each repeatable). The command guesses
-nothing: every one of who, when, how, what and what was said that is
-not given comes back as a line on standard output, one per missing
-option, saying what to ask the analyst and the option to give it
-with, and nothing is written, with exit 1; with `--json` the same
-under `log.missing`, each with its option, the question to put and
-the choices the specification offers (ADR-220).
+specification. Then it works on what it could read (ADR-065). It
+writes one communication record,
+`records/communications/COM-<n>.yaml`, beside the specification's
+folder. The number is the next one after the largest that any
+communication record carries. It writes the record from the options
+alone:
 
-Refuses, with exit 1 and nothing written, a role that is not a
-stakeholder, an instant not written as RFC 3339 with its offset, a
-channel, type, form or direction outside their values, a question
-that is neither open nor answered by a decision, a decision,
-element, change, defect, idea, session or source the specification
-and its records do not have, an answer (`--type answer`) that names
-no question, a reply on a record that is not a question, and an
-evidence file that is not under `records/`. Each evidence file is
-read and its SHA-256 and media type written into the record, the
-media type from the file's extension or given after `=` as
-`--evidence <path>=<media type>`; the validator later refuses a
-record whose file no longer matches (`evidence`).
+- who said it and to whom (`--from`, `--to`, roles);
+- when (`--at`, an instant with its offset);
+- how (`--channel`);
+- what it is (`--type`);
+- the words (`--words`), with `--form` saying whether they are
+  verbatim or a summary;
+- who wrote it down (`--recorded-by`);
+- what it touches (`--question`, `--decision`, `--element`,
+  `--change`, `--defect`, `--idea`, each repeatable).
 
-Prints on standard output the record's path, and for an answer the
-`specarch decide` line that records it as the decision, citing the
-record with `--record`. With `--dry-run` it prints the record it
-would write and writes nothing.
+The command guesses nothing. Each of who, when, how, what and what was
+said can be missing. Then it comes back as a line on standard output,
+one per missing option. The line says what to ask the analyst, and the
+option to give it with. The command then writes nothing and exits 1.
+With `--json`, the same lines come under `log.missing` (ADR-220). Each
+has its option, the question to put and the choices that the
+specification offers.
+
+It refuses these, with exit 1 and nothing written:
+
+- a role that is not a stakeholder;
+- an instant not written as RFC 3339 with its offset;
+- a channel, type, form or direction outside their values;
+- a question that is neither open nor answered by a decision;
+- a decision, element, change, defect, idea, session or source that
+  the specification and its records do not have;
+- an answer (`--type answer`) that names no question;
+- a reply on a record that is not a question;
+- an evidence file that is not under `records/`.
+
+It reads each evidence file and writes its SHA-256 and media type into
+the record. The media type comes from the file's extension, or from
+what follows `=` in `--evidence <path>=<media type>`. The validator
+later refuses a record whose file no longer matches (`evidence`).
+
+It prints on standard output the record's path. For an answer, it also
+prints the `specarch decide` line that records it as the decision,
+citing the record with `--record`. With `--dry-run`, it prints the
+record that it would write, and it writes nothing.
 
 ## Arguments
 
@@ -51,7 +63,7 @@ would write and writes nothing.
 - `--direction <direction>` (one of `in`, `out`): in when the stakeholder said it to the project, out when the project said it to the stakeholder.
 - `--from <from>`: Who said it, by role; a stakeholder of the specification, never a person.
 - `--to <to>`: Who it was said to, by role.
-- `--at <at>`: When it was said, an instant with its offset as RFC 3339 writes it, such as 2026-10-31T10:15:00+07:00; the date and the offset are asked for when the analyst gave a time alone.
+- `--at <at>`: When it was said: an instant with its offset, as RFC 3339 writes it, such as 2026-10-31T10:15:00+07:00. When the analyst gave a time alone, the command asks for the date and the offset.
 - `--channel <channel>` (one of `meeting`, `chat`, `email`, `call`, `document`): How it was said: meeting, chat, email, call or document.
 - `--type <type>` (one of `answer`, `question`, `request`, `information`, `objection`): What it is: answer (to a question of the specification), question (the stakeholder asked), request, information or objection.
 - `--words <words>`: What was said, as given or summarised.

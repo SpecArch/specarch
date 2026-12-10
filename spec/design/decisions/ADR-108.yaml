@@ -4,96 +4,115 @@ decisions:
     title: Inside a trust domain the application is checked at every hop in a Transaction Token's tctx, a call crossing a domain follows identity chaining, and the confused-deputy cases take their Txn-Token forms
     status: accepted
     date: "2026-10-14"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/context]
     context: |
-      docs/caller-context.md, the owner's decisions 3 and 6. The design
-      as first proposed checked the application only where the person's
-      own token is accepted, because after a token exchange RFC 8693
-      makes client_id the service that requested the token and no
-      standard claim carries the application on; later hops were to
-      trust the first through the chain of act claims. The owner wants
-      the application checked at every hop, with the Transaction Tokens
-      draft of the OAuth working group, and the two confused-deputy
-      cases derived at every operation for people once a service exists.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 5 has 62 words, more than 25 for a description; sentence 7 has 125 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/decision]
+      docs/caller-context.md, the owner's decisions 3 and 6. The design as
+      first proposed checked the application only where the person's own
+      token is accepted. After a token exchange, RFC 8693 makes client_id
+      the service that requested the token. No standard claim carries the
+      application on. So later hops were to trust the first through the
+      chain of act claims.
+
+      The owner wants the application checked at every hop, with the
+      Transaction Tokens draft of the OAuth working group. The owner also
+      wants the two confused-deputy cases derived at every operation for
+      people, once a service exists.
     decision: |
-      Inside a trust domain a call on a person's behalf carries one
-      Transaction Token (draft-ietf-oauth-transaction-tokens, cited as a
-      draft) from the edge to the last hop. The edge, the hop that
-      accepted the person's own access token, requests it from the
-      identity module's exchange operation with the token type
-      urn:ietf:params:oauth:token-type:txn_token, and the issuer writes
-      the application's software_id into tctx under the name
-      application: tctx is the claim the draft makes immutable through
-      the call chain, so the value every hop reads is the one the edge
-      had. A role's through is checked at every hop naming the
-      permission: against client_id on an access token, against
-      tctx.application on a Txn-Token. The token's sub is the person,
-      req_wl the edge workload, txn the transaction's identifier, aud the
-      trust domain (ADR-109), and scope, which the draft requires, holds
-      the permission the edge operation checked, in that module's wire
-      form; each later hop checks that scope is the permission of an edge
-      operation whose chain, derived by ADR-111, reaches it.
+      Inside a trust domain, a call on a person's behalf carries one
+      Transaction Token from the edge to the last hop. The source is
+      draft-ietf-oauth-transaction-tokens, cited as a draft. The edge is the
+      hop that accepted the person's own access token. It requests the token
+      from the identity module's exchange operation, with the token type
+      urn:ietf:params:oauth:token-type:txn_token. The issuer writes the
+      application's software_id into tctx under the name application. tctx
+      is the claim that the draft makes immutable through the call chain. So
+      the value that every hop reads is the one that the edge had.
+
+      Every hop that names the permission checks a role's through. On an
+      access token, it checks against client_id. On a Txn-Token, it checks
+      against tctx.application.
+
+      The token's other claims are these:
+
+      - sub is the person;
+      - req_wl is the edge workload;
+      - txn is the transaction's identifier;
+      - aud is the trust domain (ADR-109);
+      - scope, which the draft requires, holds the permission that the
+        edge operation checked, in that module's wire form.
+
+      Each later hop checks that scope is the permission of an edge
+      operation whose chain reaches it. ADR-111 derives that chain.
+
       A call that leaves the trust domain follows OAuth identity chaining
-      (draft-ietf-oauth-identity-chaining, cited as a draft): the hop at
-      the boundary obtains a JWT authorisation grant from its own issuer
-      and presents it to the other domain's issuer for an access token
-      of that domain, which may carry act as RFC 8693 registers it; a
-      Txn-Token is never presented outside its domain. act nested inside
-      a domain is not used.
+      (draft-ietf-oauth-identity-chaining, cited as a draft). The hop at the
+      boundary obtains a JWT authorisation grant from its own issuer. It
+      presents it to the other domain's issuer for an access token of that
+      domain. That token may carry act, as RFC 8693 registers it. A
+      Txn-Token is never presented outside its domain. act nested inside a
+      domain is not used.
+
       The confused-deputy cases are derived at every operation for people
-      once any service is declared, whether or not via is written, each
-      a security event of ADR-109: refused for a service's own token (a
-      hop calls on with its own proof or machine token and no
-      Txn-Token, and the person is lost with their rows, roles and
-      through); and refused for a person's token requested by a service
-      with no actor, which on an access token is client_id naming a
-      service with no act, and on a Txn-Token takes two forms, req_wl
-      naming a workload that is not an edge, and txn differing from the
-      one the hop received, since a hop passes the token on unmodified
-      and never mints a transaction of its own.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/consequences]
+      once any service is declared, whether or not via is written. Each is a
+      security event of ADR-109:
+
+      - Refused for a service's own token. A hop calls on with its own
+        proof or machine token and no Txn-Token. Then the person is lost,
+        with their rows, roles and through.
+      - Refused for a person's token requested by a service with no actor.
+        On an access token, that is client_id that names a service with no
+        act.
+
+      On a Txn-Token, the second case takes two forms. One is req_wl that
+      names a workload that is not an edge. The other is txn that differs
+      from the one that the hop received. A hop passes the token on
+      unmodified, and never mints a transaction of its own.
     consequences: |
-      Every hop checks the application and the person with one token
-      and no exchange per hop, and the core's techspec says what it
-      checks the application against. The identity module holds the
-      transaction token service, and its exchange operation's response
-      is the Txn-Token. An estate with two trust domains writes the
-      boundary hop's outbound call as identity chaining and its inbound
-      token as an access token with act. The draft's claim names are
-      taken at version 11 and are revisited when it is published.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 64 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/why]
+      Every hop checks the application and the person with one token, and no
+      exchange per hop. The core's techspec says what it checks the
+      application against. The identity module holds the transaction token
+      service. Its exchange operation's response is the Txn-Token.
+
+      An estate with two trust domains writes the boundary hop's outbound
+      call as identity chaining. It writes its inbound token as an access
+      token with act. The draft's claim names are taken at version 11, and
+      are revisited when it is published.
     why: |
-      Every hop rather than the edge only, because the owner's rule is
-      that no hop trusts another for the application, and the first
-      design's reason for stopping at the edge, that no standard claim
-      carries the application on, no longer holds once a Txn-Token's
-      tctx does: the draft exists for "context that remains immutable
-      throughout the Call Chain", which is exactly this fact. The
-      application rides in tctx and not in rctx, because the draft calls
-      only tctx immutable and makes rctx the issuer's environmental
-      context, and under a name the design fixes, application, because
-      the draft defines no member for it and two issuers naming it two
-      ways would be two ways to say one thing. scope holds the edge's
-      permission because the draft requires scope, says it captures the
-      transaction's purpose as narrowly as possible, and the permission
-      the person was admitted for is the narrowest purpose the
-      specification names; a token minted to read invoices is then
-      refused at a delete. Identity chaining at a boundary rather than
-      act nesting, because the draft defers crossing a domain to that
-      draft and says a Txn-Token is accepted only inside the domain its
-      aud names; act nesting inside a domain lost because one Txn-Token
-      per transaction is the draft's design and a chain of exchanges per
-      hop would mint a token per hop with no immutable context. The
-      deputy cases take Txn-Token forms because the first design keyed
-      them on client_id and act, which a Txn-Token lacks; req_wl and txn
-      are what it has, and the draft's rule that a hop passes the token
-      on unmodified is what a differing txn breaks. Compiler test: a
-      Txn-Token declared without tctx.application where a through
-      exists is an error at the token and the token is still read.
+      Every hop, and not the edge only. The owner's rule is that no hop
+      trusts another for the application. The first design stopped at the
+      edge, because no standard claim carries the application on. That no
+      longer holds once a Txn-Token's tctx does. The draft exists for
+      "context that remains immutable throughout the Call Chain", which is
+      exactly this fact.
+
+      The application rides in tctx and not in rctx. The draft calls only
+      tctx immutable, and makes rctx the issuer's environmental context. It
+      rides under a name that the design fixes, application. The draft
+      defines no member for it, and two issuers that named it two ways would
+      be two ways to say one thing.
+
+      scope holds the edge's permission, because the draft requires scope.
+      The draft says that scope captures the transaction's purpose as
+      narrowly as possible. The permission that the person was admitted for
+      is the narrowest purpose that the specification names. A token minted
+      to read invoices is then refused at a delete.
+
+      Identity chaining at a boundary, and not act nesting. The draft defers
+      the crossing of a domain to that draft. It says that a Txn-Token is
+      accepted only inside the domain that its aud names. act nesting inside
+      a domain lost. One Txn-Token per transaction is the draft's design. A
+      chain of exchanges per hop would mint a token per hop with no
+      immutable context.
+
+      The deputy cases take Txn-Token forms. The first design keyed them on
+      client_id and act, which a Txn-Token lacks. req_wl and txn are what it
+      has. The draft's rule that a hop passes the token on unmodified is
+      what a differing txn breaks.
+
+      Compiler test: a Txn-Token declared without tctx.application, where a
+      through exists, is an error at the token, and the token is still read.
       Acceptance test: "only from the administration application" is one
-      line on the role and holds at every hop, and the call diagram
-      draws one token across the domain.
+      line on the role, and holds at every hop. The call diagram draws one
+      token across the domain.
     cites:
       - source: ietf-oauth-transaction-tokens
         says: "tctx holds values that remain immutable throughout the Call Chain; aud identifies the Trust Domain and a Txn-Token MUST NOT be accepted outside it; scope, sub, req_wl, txn, iat and exp are REQUIRED; a workload passes the Txn-Token on unmodified; for cross-domain access implementers SHOULD use OAuth Identity and Authorization Chaining Across Domains."

@@ -4,76 +4,96 @@ decisions:
     title: An estate is the file specarch-estate.yaml that lists each module's specification by its info.name with its folder and the version held, brings every module into the run, and checks each against its entry as module
     status: accepted
     date: "2026-10-14"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/context]
     context: |
-      Point 2 of docs/estate.md, build item 6: an estate of modules owned
-      by different teams is specified one module at a time (ADR-112), and
-      its consistency is to be checked where the estate is, in an umbrella
-      repository that holds the modules as submodules and commits to none
-      of them. ADR-112 resolves the references between two specifications
-      named in one run; nothing listed which specifications make up the
-      estate, pinned the version of each, or checked that the name a
+      Point 2 of docs/estate.md, build item 6. An estate of modules owned by
+      different teams is specified one module at a time (ADR-112). Its
+      consistency is to be checked where the estate is. That is an umbrella
+      repository that holds the modules as submodules and commits to none of
+      them.
+
+      ADR-112 resolves the references between two specifications named in
+      one run. Nothing listed which specifications make up the estate, or
+      pinned the version of each. Nothing checked that the name that a
       dependency gives is the module's.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 5 has 85 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 6 is in the passive voice ("are printed by"); put who acts first; sentence 7 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/decision]
     decision: |
-      An estate is a file of its own kind, specarch-estate.yaml, with
-      specarchEstate 0.1, info (title, version, description) and modules:
-      each keyed by its specification's info.name in kebab case, with its
-      location, the folder that holds its specarch.yaml relative to the
-      estate file, and the version the estate holds. It has no stages and
-      holds nothing of a module.
-      validate, gaps, document, generate and the other verbs that read
-      specifications take an estate as a file named or found under a
-      folder, and read each module whose folder holds a specification as
-      if it were named, once however often it is reached, so references
-      between modules resolve as ADR-112 says. The estate is an input of
-      validate's count. Each module is checked against its entry with the
-      rule module: a folder that does not exist or holds no specarch.yaml
-      at its location; a specification with no info.name, or one that is
-      not the key, at the module; an info.version that is not the version
-      listed at its version; and a module whose operations' or jobs' calls
-      come back to it through the modules their dependencies name, at each
-      module on the cycle, with the shortest such cycle from the smallest
-      name on it. The estate's problems are printed by validate, by gaps
-      before the modules' documents, and by document, and make the status
-      1; an estate has no problems file of its own.
-      document techspec given an estate also writes estate.md, the module
-      map, into --out or else docs beside the estate file: the modules with
-      the version held and a link to each specification, the estate's
-      problems, and each dependency that names a specification as an edge
-      of a flowchart and a row of a table, a specification the estate does
-      not list drawn apart.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 60 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/why]
+      An estate is a file of its own kind, specarch-estate.yaml. It holds
+      specarchEstate 0.1, info (title, version, description) and modules.
+      The key of each module is its specification's info.name in kebab case.
+      It has its location, the folder that holds its specarch.yaml relative
+      to the estate file, and the version that the estate holds. The estate
+      has no stages and holds nothing of a module.
+
+      validate, gaps, document and generate, and the other verbs that read
+      specifications, take an estate as a file named or found under a
+      folder. They read each module whose folder holds a specification as if
+      it were named, once however often it is reached. So references between
+      modules resolve as ADR-112 says. The estate is an input of validate's
+      count.
+
+      Each module is checked against its entry with the rule module. These
+      are refused:
+
+      - a folder that does not exist, or holds no specarch.yaml, at its
+        location;
+      - a specification with no info.name, or one that is not the key, at
+        the module;
+      - an info.version that is not the version listed, at its version;
+      - a module whose operations' or jobs' calls come back to it through
+        the modules that their dependencies name.
+
+      A cycle is reported at each module on it. The cycle reported is the
+      shortest one, from the smallest name on it.
+
+      validate prints the estate's problems. gaps prints them before the
+      modules' documents, and document prints them. They make the status 1.
+      An estate has no problems file of its own.
+
+      document techspec, given an estate, also writes estate.md, the module
+      map. It writes it into --out, or else into docs beside the estate
+      file. The map holds these:
+
+      - the modules, with the version held and a link to each
+        specification;
+      - the estate's problems;
+      - each dependency that names a specification, as an edge of a
+        flowchart and a row of a table.
+
+      A specification that the estate does not list is drawn apart.
     why: |
-      A file of its own kind, rather than a specification with a modules
-      section, because an estate has no stages, requirements or design of
-      its own, and a specification that held none would be one with every
-      stage empty; the fixed name lets a folder search find it as it finds
-      specarch.yaml. The key is the module's info.name, so the name is said
-      in the module and checked where it is repeated, as ADR-112 does for
-      a dependency's specification; the version listed is checked the same
-      way, so moving a module to a new version is a change to the estate
-      file a reviewer sees. The estate lists and pins and copies nothing,
-      so each team's specification stays the one truth of its module and
-      the estate cannot drift from it.
-      A cycle of calls is an error because each call in it waits on the
-      next, so one slow module makes every module on the cycle give up at
-      its time limit; a cycle through a dependency named but not called,
-      such as one module keeping another's key, is not one. It is reported
-      at every module on it, since any of their owners may break it, with
-      one cycle chosen the same way in both builds.
-      An estate's problems are about its listing, not about any module, so
-      they go in no module's problems file and are printed wherever the
-      estate is read; by the compiler test the estate is still read, every
-      module that is there is checked, and a module that is not found is
-      an error at its entry, never a run refused. The module map goes to
-      docs beside the estate file because the estate has no implementation
-      file to name an output folder (ADR-073), and the umbrella is where
-      the estate's reader looks.
+      A file of its own kind, and not a specification with a modules
+      section. An estate has no stages, requirements or design of its own. A
+      specification that held none would be one with every stage empty. The
+      fixed name lets a folder search find it, as it finds specarch.yaml.
+
+      The key is the module's info.name. So the name is said in the module
+      and checked where it is repeated, as ADR-112 does for a dependency's
+      specification. The version listed is checked the same way. So a move
+      of a module to a new version is a change to the estate file that a
+      reviewer sees. The estate lists and pins and copies nothing. So each
+      team's specification stays the one truth of its module, and the estate
+      cannot drift from it.
+
+      A cycle of calls is an error, because each call in it waits on the
+      next. So one slow module makes every module on the cycle give up at
+      its time limit. A cycle through a dependency named but not called is
+      not one. An example is one module that keeps another's key. It is
+      reported at every module on it, since any of their owners may break
+      it. Both builds choose the one cycle the same way.
+
+      An estate's problems are about its listing, not about any module. So
+      they go in no module's problems file, and are printed wherever the
+      estate is read. By the compiler test, the estate is still read, and
+      every module that is there is checked. A module that is not found is
+      an error at its entry, never a run refused.
+
+      The module map goes to docs beside the estate file. The estate has no
+      implementation file to name an output folder (ADR-073). The umbrella
+      is where the estate's reader looks.
+
       Acceptance test: the estate is shown as one map of the modules and
-      their references, made from the specifications as they stand, and a
-      module moved to a new version is checked against the others in one
-      run before the estate's version changes.
+      their references, made from the specifications as they stand. A module
+      moved to a new version is checked against the others in one run,
+      before the estate's version changes.
     consequences: |
       validate, gaps and document on an umbrella folder read every module
       in one run and resolve every reference between them. A module alone

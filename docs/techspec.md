@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 584 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 550 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -12559,67 +12559,73 @@ SpecArch writes stay in English.
 Status: accepted, 2026-10-14.
 
 Context: docs/caller-context.md, the owner's decision 1. A role may hold a
-permission only through one application, and an estate wants to
-refuse an application whose version is too old. The design as first
-proposed named a client by a key of its own and said nothing of its
-version. The owner asked for the standard's names: RFC 7591
-registers a client with client_id, software_id, software_version
-and a software_statement, and a hop that refuses an old version
-needs a value to check and a place to check it, since no claim of a
-token names the version.
+permission only through one application. An estate wants to refuse an
+application whose version is too old. The design as first proposed
+named a client by a key of its own, and said nothing of its version.
 
-Decision: clients is keyed by the software_id of RFC 7591: the name the
-publisher gives the software, the same across its versions, in
-kebab-case like every key; through, via and callers name it. The
-client_id is issued by the authorisation server per registration and
-differs per environment, so it is a deployment value of the
-implementation file (deployments.<environment>.clients.<name>.clientId),
-never a design key. Each client says its kind, application (where a
-person signs in) or service (a program that calls on its own account
-or carries a person's call); a kind outside the two is refused
-(client). A client may say softwareVersion, the versions it is
-admitted at: a lower bound included and an upper bound excluded,
-each a Semantic Versioning 2.0.0 version, written ">=1.2.0 <2.0.0";
-and softwareStatement true when the version is the publisher's,
-asserted in the signed statement of RFC 7591, section 2.3, which the
-issuer verified at registration.
-The version is checked once, at the edge: the hop that accepts the
-client's own request, a person's access token or the client's own
-proof. It is read from the claim softwareVersion of that token,
-which the issuer fills from the registration; a specification with
-a softwareVersion on any client whose edge token declares no such
-claim is refused (software_version). No later hop checks it: a
-Txn-Token carries no version, and the chain of ADR-111 binds every
-later hop to the edge that did. A refusal is 403 with the problem
-type the design declares for it, never 426. With softwareStatement
-the techspec marks the check as security; without it the version is
-self-asserted (RFC 7591, section 5) and the check is marked
-compatibility. A native application whose installs run different
-versions registers each instance, the per-instance registration RFC
-8252, section 8.4, names RFC 7591 for; a browser application has the
-version it was deployed at, and its registration is updated when
-that changes. Derived red case at the edge, for every client with
-softwareVersion: refused with a version outside the admitted range,
-with the security event of ADR-109.
+The owner asked for the standard's names. RFC 7591 registers a client
+with client_id, software_id, software_version and a
+software_statement. A hop that refuses an old version needs a value to
+check and a place to check it. No claim of a token names the version.
+
+Decision: The key of clients is the software_id of RFC 7591. That is the name
+that the publisher gives the software, the same across its versions,
+in kebab-case like every key. through, via and callers name it. The
+authorisation server issues the client_id per registration, and it
+differs per environment. So it is a deployment value of the
+implementation file
+(deployments.<environment>.clients.<name>.clientId), never a design
+key.
+
+Each client says its kind:
+
+- application, where a person signs in;
+- service, a program that calls on its own account or carries a
+  person's call.
+
+A kind outside the two is refused (client).
+
+A client may say softwareVersion, the versions that it is admitted at.
+It is a lower bound included and an upper bound excluded, each a
+Semantic Versioning 2.0.0 version, written ">=1.2.0 <2.0.0". A client
+may also say softwareStatement true. That means that the version is
+the publisher's, asserted in the signed statement of RFC 7591, section
+2.3, which the issuer verified at registration.
+
+The version is checked once, at the edge. The edge is the hop that
+accepts the client's own request, a person's access token or the
+client's own proof. The hop reads it from the claim softwareVersion of
+that token, which the issuer fills from the registration. Take a
+specification with a softwareVersion on any client whose edge token
+declares no such claim. The validator refuses it (software_version).
+
+No later hop checks it. A Txn-Token carries no version, and the chain
+of ADR-111 binds every later hop to the edge that did. A refusal is
+403 with the problem type that the design declares for it, never 426.
+With softwareStatement, the techspec marks the check as security.
+Without it, the version is self-asserted (RFC 7591, section 5), and
+the check is marked compatibility.
+
+A native application whose installs run different versions registers
+each instance. RFC 8252, section 8.4, names RFC 7591 for that
+per-instance registration. A browser application has the version that
+it was deployed at, and its registration is updated when that changes.
+
+The derived red case at the edge, for every client with
+softwareVersion, is refused with a version outside the admitted range.
+It comes with the security event of ADR-109.
 
 Consequences: A client's name in a specification is the one that survives a
-re-registration and an environment, and the per-environment
-identifier sits with the other deployment values. Which hop checks
-the version is written, and a reader of the core's code expects no
-version check there. An estate that wants the version trusted
-registers its applications with a software statement; one that
-does not is told, in the techspec, that the check is for
-compatibility.
+re-registration and an environment. The per-environment identifier
+sits with the other deployment values. The specification says which
+hop checks the version, and a reader of the core's code expects no
+version check there.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-106.yaml#/decisions/ADR-106/context]
+An estate that wants the version trusted registers its applications
+with a software statement. The techspec tells an estate that does not
+that the check is for compatibility.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 1 is in the passive voice ("is keyed by"); put who acts first; sentence 2 has 29 words, more than 25 for a description; sentence 2 is in the passive voice ("is issued by"); put who acts first; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 10 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-106.yaml#/decisions/ADR-106/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-106.yaml#/decisions/ADR-106/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 111 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-106.yaml#/decisions/ADR-106/why]
-
-**Insight:** software_id rather than client_id as the key, because RFC 7591 makes client_id the server's issue per registration, so a design keyed by it would change at every environment and re-registration, and software_id "SHOULD remain the same across multiple updates or versions of the same piece of software": a name that is the software's is the name a grant is written against. The version is checked at the edge and nowhere else because a claim is the only thing a hop can check, no claim of a Txn-Token carries the version, and a check whose input is not on the wire would be pretending; the alternative, every hop checking a version the client reports in a request header, lost because a header the client writes is self-asserted at every hop and could never be the trusted form, where the registration is where the standard puts the version and RFC 7591 itself draws the line the owner drew: a software statement's claims may be trusted, everything else "MUST treat all client metadata as self-asserted". A range of versions rather than a list, because an estate admits "this version and later, before the next major" and a list would be rewritten at every release; Semantic Versioning gives the order RFC 7591's string equality does not. 403 and not 426 because RFC 9110 reserves 426 for a server that "refuses to perform the request using the current protocol", and an application's version is not the protocol; 403 is the server that "understood the request but refuses to fulfill it", with the problem document saying why. Compiler test: a version range that does not parse, a client with a version and no claim to check it against, and a kind outside the two are each an error at the client, and the client stays read with its roles and proof. Acceptance test: the techspec's client table shows each client's admitted versions and whether the check is security or compatibility, one line per client.
+**Insight:** software_id is the key, and not client_id. RFC 7591 makes client_id the server's issue per registration. So a design keyed by it would change at every environment and re-registration. software_id "SHOULD remain the same across multiple updates or versions of the same piece of software". A name that is the software's is the name to write a grant against. The version is checked at the edge and nowhere else. A claim is the only thing that a hop can check, and no claim of a Txn-Token carries the version. A check whose input is not on the wire would be pretending. The other way was that every hop checks a version that the client reports in a request header. It lost, because a header that the client writes is self-asserted at every hop. It could never be the trusted form. The registration is where the standard puts the version. RFC 7591 itself draws the line that the owner drew. A software statement's claims may be trusted. For everything else, a server "MUST treat all client metadata as self-asserted". A range of versions, and not a list. An estate admits "this version and later, before the next major". A list would be rewritten at every release. Semantic Versioning gives the order that RFC 7591's string equality does not. 403 and not 426. RFC 9110 reserves 426 for a server that "refuses to perform the request using the current protocol". An application's version is not the protocol. 403 is the server that "understood the request but refuses to fulfill it", with the problem document that says why. Compiler test: each of these is an error at the client, and the client stays read with its roles and proof. They are a version range that does not parse and a kind outside the two. The third is a client with a version and no claim to check it against. Acceptance test: the techspec's client table shows each client's admitted versions, and whether the check is security or compatibility, one line per client.
 
 **Note:** From RFC 7591, OAuth 2.0 Dynamic Client Registration Protocol, 2015: software_id SHOULD remain the same across multiple updates or versions of the same piece of software; client_id is issued by the authorization server; apart from a software statement's claims, the server MUST treat all client metadata as self-asserted. <https://www.rfc-editor.org/rfc/rfc7591>
 
@@ -12635,35 +12641,43 @@ Status: accepted, 2026-10-14.
 
 Context: docs/caller-context.md, the owner's decision 2, with the estate's
 decision 2 (docs/estate.md). A role's grant through one application
-names a permission of the service that enforces it, and a call
-passes through services in several modules, each with a
-specification of its own. The owner's first answer put the clients
-and the roles in the umbrella; the umbrella lists and pins the
-modules and holds nothing of their design (docs/estate.md, section
-2), so they needed a module of their own. The first design also
-checked the permission at the last hop only, with the earlier hops
-forwarding.
+names a permission of the service that enforces it. A call passes
+through services in several modules, each with a specification of its
+own.
 
-Decision: One module of the estate is the identity module: a specification
-like any other, holding trustDomain (the URI that names the trust
-domain), clients and roles, and the exchange operation that issues
-the estate's tokens. Every other module declares it as a dependency
-with specification and version, and names its clients and roles by
-reference, identity#/clients/<name> and identity#/roles/<name>, in
-through, via and callers; a role's permissions and through name
-each permission in the module that enforces it, core#/permissions/<name>.
-The reference targets of the estate's decision 2 widen by three:
+The owner's first answer put the clients and the roles in the
+umbrella. The umbrella lists and pins the modules, and holds nothing
+of their design (docs/estate.md, section 2). So they needed a module
+of their own. The first design also checked the permission at the last
+hop only, and the earlier hops forwarded.
+
+Decision: One module of the estate is the identity module. It is a specification
+like any other. It holds trustDomain (the URI that names the trust
+domain), clients and roles, and the exchange operation that issues the
+estate's tokens.
+
+Every other module declares it as a dependency, with specification and
+version. It names its clients and roles by reference,
+identity#/clients/<name> and identity#/roles/<name>, in through, via
+and callers. A role's permissions and through name each permission in
+the module that enforces it, core#/permissions/<name>. The reference
+targets of the estate's decision 2 widen by three:
 #/permissions/<name>, #/clients/<name> and #/roles/<name>. The
 umbrella still lists and pins, nothing more.
-Every hop's route has a permission of its own, so a call through
-the front ends' backend, the middleware and the core checks three
-permissions, one in each module; a route with none is the schema
-error it is today. A module validated alone counts a permission
-granted only by a referenced role as an unresolved reference in its
-summary line, beside the open questions; the umbrella run resolves
-every reference and refuses a permission no role grants and a
-through, via or callers naming a client or a role the identity
-module does not hold (reference), at the entry.
+
+Every hop's route has a permission of its own. So a call through the
+front ends' backend, the middleware and the core checks three
+permissions, one in each module. A route with none is the schema error
+that it is today.
+
+A module validated alone counts a permission granted only by a
+referenced role as an unresolved reference in its summary line, beside
+the open questions. The umbrella run resolves every reference. It
+refuses these at the entry (reference):
+
+- a permission that no role grants;
+- a through, via or callers that names a client or a role that the
+  identity module does not hold.
 
 Consequences: An estate has one place where its clients and roles are written and
 one trust domain, and the modules that enforce permissions keep
@@ -12673,82 +12687,85 @@ umbrella run. A route that forwarded a call without a permission of
 its own is now an error, which is the fail-closed rule applied at
 every hop.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 6 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/why]
-
-**Insight:** A module rather than the umbrella, because the estate's decision 2 made the umbrella a list of modules with their versions and nothing copied into it, and a clients object in it would be the one exception, with a second place for a thing the modules reference; an identity service is a module of the estate already, with the exchange operation ADR-097 gives it, so its specification is where the clients and the roles belong. A permission per hop rather than one at the last, because a hop with no permission admits every caller that reaches it, which is the fail-open SA-5 refuses, and because the front ends' backend and the middleware are services with routes of their own that the reader extracts like any. The references take the estate's form rather than a copy of the role into each module, because a copy is a second place to say one thing. Compiler test: a reference the validator cannot resolve alone is a counted gap and the module is still read; a reference the umbrella run cannot resolve is an error at the entry. Acceptance test: the identity module's techspec shows the one client table and the one matrix for the estate, and each module's techspec shows which of its permissions each referenced role reaches.
+**Insight:** A module, and not the umbrella. The estate's decision 2 made the umbrella a list of modules with their versions, and nothing copied into it. A clients object in it would be the one exception, with a second place for a thing that the modules reference. An identity service is a module of the estate already, with the exchange operation that ADR-097 gives it. So its specification is where the clients and the roles belong. A permission per hop, and not one at the last. A hop with no permission admits every caller that reaches it, which is the fail-open that SA-5 refuses. The front ends' backend and the middleware are services with routes of their own, which the reader extracts like any. The references take the estate's form, and the role is not copied into each module. A copy is a second place to say one thing. Compiler test: a reference that the validator cannot resolve alone is a counted gap, and the module is still read. A reference that the umbrella run cannot resolve is an error at the entry. Acceptance test: the identity module's techspec shows the one client table and the one matrix for the estate. Each module's techspec shows which of its permissions each referenced role reaches.
 
 ### ADR-108: Inside a trust domain the application is checked at every hop in a Transaction Token's tctx, a call crossing a domain follows identity chaining, and the confused-deputy cases take their Txn-Token forms
 
 Status: accepted, 2026-10-14.
 
-Context: docs/caller-context.md, the owner's decisions 3 and 6. The design
-as first proposed checked the application only where the person's
-own token is accepted, because after a token exchange RFC 8693
-makes client_id the service that requested the token and no
-standard claim carries the application on; later hops were to
-trust the first through the chain of act claims. The owner wants
-the application checked at every hop, with the Transaction Tokens
-draft of the OAuth working group, and the two confused-deputy
-cases derived at every operation for people once a service exists.
+Context: docs/caller-context.md, the owner's decisions 3 and 6. The design as
+first proposed checked the application only where the person's own
+token is accepted. After a token exchange, RFC 8693 makes client_id
+the service that requested the token. No standard claim carries the
+application on. So later hops were to trust the first through the
+chain of act claims.
 
-Decision: Inside a trust domain a call on a person's behalf carries one
-Transaction Token (draft-ietf-oauth-transaction-tokens, cited as a
-draft) from the edge to the last hop. The edge, the hop that
-accepted the person's own access token, requests it from the
-identity module's exchange operation with the token type
-urn:ietf:params:oauth:token-type:txn_token, and the issuer writes
-the application's software_id into tctx under the name
-application: tctx is the claim the draft makes immutable through
-the call chain, so the value every hop reads is the one the edge
-had. A role's through is checked at every hop naming the
-permission: against client_id on an access token, against
-tctx.application on a Txn-Token. The token's sub is the person,
-req_wl the edge workload, txn the transaction's identifier, aud the
-trust domain (ADR-109), and scope, which the draft requires, holds
-the permission the edge operation checked, in that module's wire
-form; each later hop checks that scope is the permission of an edge
-operation whose chain, derived by ADR-111, reaches it.
+The owner wants the application checked at every hop, with the
+Transaction Tokens draft of the OAuth working group. The owner also
+wants the two confused-deputy cases derived at every operation for
+people, once a service exists.
+
+Decision: Inside a trust domain, a call on a person's behalf carries one
+Transaction Token from the edge to the last hop. The source is
+draft-ietf-oauth-transaction-tokens, cited as a draft. The edge is the
+hop that accepted the person's own access token. It requests the token
+from the identity module's exchange operation, with the token type
+urn:ietf:params:oauth:token-type:txn_token. The issuer writes the
+application's software_id into tctx under the name application. tctx
+is the claim that the draft makes immutable through the call chain. So
+the value that every hop reads is the one that the edge had.
+
+Every hop that names the permission checks a role's through. On an
+access token, it checks against client_id. On a Txn-Token, it checks
+against tctx.application.
+
+The token's other claims are these:
+
+- sub is the person;
+- req_wl is the edge workload;
+- txn is the transaction's identifier;
+- aud is the trust domain (ADR-109);
+- scope, which the draft requires, holds the permission that the
+  edge operation checked, in that module's wire form.
+
+Each later hop checks that scope is the permission of an edge
+operation whose chain reaches it. ADR-111 derives that chain.
+
 A call that leaves the trust domain follows OAuth identity chaining
-(draft-ietf-oauth-identity-chaining, cited as a draft): the hop at
-the boundary obtains a JWT authorisation grant from its own issuer
-and presents it to the other domain's issuer for an access token
-of that domain, which may carry act as RFC 8693 registers it; a
-Txn-Token is never presented outside its domain. act nested inside
-a domain is not used.
+(draft-ietf-oauth-identity-chaining, cited as a draft). The hop at the
+boundary obtains a JWT authorisation grant from its own issuer. It
+presents it to the other domain's issuer for an access token of that
+domain. That token may carry act, as RFC 8693 registers it. A
+Txn-Token is never presented outside its domain. act nested inside a
+domain is not used.
+
 The confused-deputy cases are derived at every operation for people
-once any service is declared, whether or not via is written, each
-a security event of ADR-109: refused for a service's own token (a
-hop calls on with its own proof or machine token and no
-Txn-Token, and the person is lost with their rows, roles and
-through); and refused for a person's token requested by a service
-with no actor, which on an access token is client_id naming a
-service with no act, and on a Txn-Token takes two forms, req_wl
-naming a workload that is not an edge, and txn differing from the
-one the hop received, since a hop passes the token on unmodified
-and never mints a transaction of its own.
+once any service is declared, whether or not via is written. Each is a
+security event of ADR-109:
 
-Consequences: Every hop checks the application and the person with one token
-and no exchange per hop, and the core's techspec says what it
-checks the application against. The identity module holds the
-transaction token service, and its exchange operation's response
-is the Txn-Token. An estate with two trust domains writes the
-boundary hop's outbound call as identity chaining and its inbound
-token as an access token with act. The draft's claim names are
-taken at version 11 and are revisited when it is published.
+- Refused for a service's own token. A hop calls on with its own
+  proof or machine token and no Txn-Token. Then the person is lost,
+  with their rows, roles and through.
+- Refused for a person's token requested by a service with no actor.
+  On an access token, that is client_id that names a service with no
+  act.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 52 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/context]
+On a Txn-Token, the second case takes two forms. One is req_wl that
+names a workload that is not an edge. The other is txn that differs
+from the one that the hop received. A hop passes the token on
+unmodified, and never mints a transaction of its own.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 5 has 62 words, more than 25 for a description; sentence 7 has 125 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/decision]
+Consequences: Every hop checks the application and the person with one token, and no
+exchange per hop. The core's techspec says what it checks the
+application against. The identity module holds the transaction token
+service. Its exchange operation's response is the Txn-Token.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/consequences]
+An estate with two trust domains writes the boundary hop's outbound
+call as identity chaining. It writes its inbound token as an access
+token with act. The draft's claim names are taken at version 11, and
+are revisited when it is published.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 64 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-108.yaml#/decisions/ADR-108/why]
-
-**Insight:** Every hop rather than the edge only, because the owner's rule is that no hop trusts another for the application, and the first design's reason for stopping at the edge, that no standard claim carries the application on, no longer holds once a Txn-Token's tctx does: the draft exists for "context that remains immutable throughout the Call Chain", which is exactly this fact. The application rides in tctx and not in rctx, because the draft calls only tctx immutable and makes rctx the issuer's environmental context, and under a name the design fixes, application, because the draft defines no member for it and two issuers naming it two ways would be two ways to say one thing. scope holds the edge's permission because the draft requires scope, says it captures the transaction's purpose as narrowly as possible, and the permission the person was admitted for is the narrowest purpose the specification names; a token minted to read invoices is then refused at a delete. Identity chaining at a boundary rather than act nesting, because the draft defers crossing a domain to that draft and says a Txn-Token is accepted only inside the domain its aud names; act nesting inside a domain lost because one Txn-Token per transaction is the draft's design and a chain of exchanges per hop would mint a token per hop with no immutable context. The deputy cases take Txn-Token forms because the first design keyed them on client_id and act, which a Txn-Token lacks; req_wl and txn are what it has, and the draft's rule that a hop passes the token on unmodified is what a differing txn breaks. Compiler test: a Txn-Token declared without tctx.application where a through exists is an error at the token and the token is still read. Acceptance test: "only from the administration application" is one line on the role and holds at every hop, and the call diagram draws one token across the domain.
+**Insight:** Every hop, and not the edge only. The owner's rule is that no hop trusts another for the application. The first design stopped at the edge, because no standard claim carries the application on. That no longer holds once a Txn-Token's tctx does. The draft exists for "context that remains immutable throughout the Call Chain", which is exactly this fact. The application rides in tctx and not in rctx. The draft calls only tctx immutable, and makes rctx the issuer's environmental context. It rides under a name that the design fixes, application. The draft defines no member for it, and two issuers that named it two ways would be two ways to say one thing. scope holds the edge's permission, because the draft requires scope. The draft says that scope captures the transaction's purpose as narrowly as possible. The permission that the person was admitted for is the narrowest purpose that the specification names. A token minted to read invoices is then refused at a delete. Identity chaining at a boundary, and not act nesting. The draft defers the crossing of a domain to that draft. It says that a Txn-Token is accepted only inside the domain that its aud names. act nesting inside a domain lost. One Txn-Token per transaction is the draft's design. A chain of exchanges per hop would mint a token per hop with no immutable context. The deputy cases take Txn-Token forms. The first design keyed them on client_id and act, which a Txn-Token lacks. req_wl and txn are what it has. The draft's rule that a hop passes the token on unmodified is what a differing txn breaks. Compiler test: a Txn-Token declared without tctx.application, where a through exists, is an error at the token, and the token is still read. Acceptance test: "only from the administration application" is one line on the role, and holds at every hop. The call diagram draws one token across the domain.
 
 **Note:** From Transaction Tokens, an Internet-Draft of the IETF OAuth working group (draft-ietf-oauth-transaction-tokens-11), 11, 30 July 2026: tctx holds values that remain immutable throughout the Call Chain; aud identifies the Trust Domain and a Txn-Token MUST NOT be accepted outside it; scope, sub, req_wl, txn, iat and exp are REQUIRED; a workload passes the Txn-Token on unmodified; for cross-domain access implementers SHOULD use OAuth Identity and Authorization Chaining Across Domains. <https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/>
 
@@ -12761,68 +12778,75 @@ taken at version 11 and are revisited when it is published.
 Status: accepted, 2026-10-14.
 
 Context: docs/caller-context.md, the owner's decision 4. The design as first
-proposed required aud with const or enum on every accepted token
-and, in the umbrella, refused two modules accepting one aud value.
-A Transaction Token's aud names the trust domain, one value for
-every hop in it, so that rule would refuse every Txn-Token domain.
+proposed required aud with const or enum on every accepted token. In
+the umbrella, it refused two modules that accept one aud value. A
+Transaction Token's aud names the trust domain, one value for every
+hop in it. So that rule would refuse every Txn-Token domain.
+
 The owner also wants every refusal of a caller logged to a separate
 append-only store in a standard form, with severities and an alarm
-channel, and first asked that the validator refuse a refusal with
-no event declared.
+channel. The owner first asked that the validator refuse a refusal
+with no event declared.
 
 Decision: A token accepted without a fixed audience is an error
-(token_audience), and what fixed means is per token kind: an
-access token declares aud with const or enum naming the service
-that accepts it, as RFC 9068, section 4, and RFC 7519, section
-4.1.3, require; a Txn-Token (tokenType txn_token, ADR-111)
-declares no aud, since its audience is the identity module's
-trustDomain by the draft's rule, and aud written on one is refused
-as a second way to say it. The estate's check that two modules do
-not accept one aud value runs over access tokens only. A Txn-Token
-captured at one hop and replayed at another is refused not by its
-audience but by the workload identity of the immediate caller,
-which via binds to the caller's proof (ADR-111).
-Every refusal of a caller derives a security event with the case:
-nobody writes one per case, and a refusal with no event cannot
-exist. The event has a fixed name per rule, the identifier URI
-<trustDomain>/events/<rule>, and a fixed severity:
-a token for another audience, high; an immediate caller not listed
-in via, high; the confused deputy in each form, high; a caller not
-in callers, medium; an application not in through, medium; a
-version outside the admitted range, medium with a software
-statement and low without; an expired token, low. The identity
-module declares securityEvents with store, the dependency that is
-the separate append-only store every module writes to, and alarm,
-the dependency that is the alarm channel; an estate with a client
-and no securityEvents is refused (security_events). An event is a
-Security Event Token (RFC 8417): events keyed by the identifier
-URI, jti, iat, toe, txn always, and in the event the rule, the
-severity, the operation, the client, sub, req_wl, the jti of the
-refused token and the SHA-256 of it; never the token. An event
-of severity high, or a repeat of any event for one client within
-a window, goes to the alarm channel too; the count and the window
-are deployment values of the implementation file. The validator
-derives the event beside the red case; the techspec lists the
-events with their severities under a Security events heading.
+(token_audience). What fixed means depends on the token kind:
 
-Consequences: A Txn-Token domain validates, and the replay the audience check
-refuses for access tokens is refused for Txn-Tokens by the caller's
-identity, which the design says in so many words. Every refusal
-of this design and of ADR-096 and ADR-097 is logged in one form,
-with one transaction identifier across the chain, to a store the
-specification names, and a reviewer reads the list of events in
-the techspec without reading the code. A project logs the token
-itself nowhere.
+- An access token declares aud with const or enum that names the
+  service that accepts it. RFC 9068, section 4, and RFC 7519, section
+  4.1.3, require that.
+- A Txn-Token (tokenType txn_token, ADR-111) declares no aud. Its
+  audience is the identity module's trustDomain by the draft's rule.
+  aud written on one is refused as a second way to say it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-109.yaml#/decisions/ADR-109/context]
+The estate's check that two modules do not accept one aud value runs
+over access tokens only. Take a Txn-Token captured at one hop and
+replayed at another. Its audience does not refuse it. The workload
+identity of the immediate caller refuses it, which via binds to the
+caller's proof (ADR-111).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 79 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-109.yaml#/decisions/ADR-109/decision]
+Every refusal of a caller derives a security event with the case.
+Nobody writes one per case, and a refusal with no event cannot exist.
+The event has a fixed name per rule, the identifier URI
+<trustDomain>/events/<rule>. It has a fixed severity:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-109.yaml#/decisions/ADR-109/consequences]
+- a token for another audience: high;
+- an immediate caller not listed in via: high;
+- the confused deputy in each form: high;
+- a caller not in callers: medium;
+- an application not in through: medium;
+- a version outside the admitted range: medium with a software
+  statement, and low without;
+- an expired token: low.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 8 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-109.yaml#/decisions/ADR-109/why]
+The identity module declares securityEvents with store and alarm.
+store is the dependency that is the separate append-only store that
+every module writes to. alarm is the dependency that is the alarm
+channel. An estate with a client and no securityEvents is refused
+(security_events).
 
-**Insight:** Per token kind rather than one rule, because the draft says a Txn-Token's aud "MUST identify the Trust Domain" and the first design's rule, right for access tokens, would have made every Txn-Token domain an error; the alternative, exempting Txn-Tokens from the audience rule altogether, lost because a token with no audience at all is the replay the rule exists to refuse, and the trust domain is an audience, checked at every hop. Events derived rather than declared, because the first form, "the validator errors when a refusal has no event declared", cannot hold for the derived cases nobody writes, and a case that someone could forget to log is the gap ASVS V16 exists to close: 16.3.2 wants failed authorisation attempts logged, every one. A fixed name per rule and a fixed table of severities, because two projects then log one refusal under one name at one severity, and a severity written per case would be a placeholder nobody fills; the identifier is a URI under the trust domain because RFC 8417 makes each event's member name a URI. The SET format because it is the published form of a security event as a JWT with txn, which the Txn-Token draft takes from the same RFC, so one identifier joins the refusal to the transaction it refused. jti and a hash and never the token, because the draft's security considerations say complete Txn-Tokens must not be logged verbatim and ASVS 16.2.5 allows a session token only hashed or masked. The author declares only the store and the channel because those are what the estate must provide, the interface boundary's test: operators depend on the store existing and on where an alarm arrives; the count and the window are tuning, per deployment. "alarm" is the owner's word. Compiler test: a refusal whose event the project does not write is a derived red case that fails, never a silent gap, and a missing securityEvents is one error at the identity module with every token still read. Acceptance test: the techspec's event table is the list a security reviewer asks for, one line per rule.
+An event is a Security Event Token (RFC 8417). It holds events keyed
+by the identifier URI, jti, iat, toe, and always txn. In the event, it
+holds the rule, the severity, the operation, the client, sub and
+req_wl. It also holds the jti of the refused token, with the SHA-256
+of it. It never holds the token.
+
+An event of severity high also goes to the alarm channel. So does a
+repeat of any event for one client within a window. The count and the
+window are deployment values of the implementation file. The validator
+derives the event beside the red case. The techspec lists the events
+with their severities under a Security events heading.
+
+Consequences: A Txn-Token domain validates. For access tokens, the audience check
+refuses a replay. For Txn-Tokens, the caller's identity refuses it,
+and the design says so in so many words.
+
+Every refusal of this design, and of ADR-096 and ADR-097, is logged in
+one form. It has one transaction identifier across the chain, and goes
+to a store that the specification names. A reviewer reads the list of
+events in the techspec, without reading the code. A project logs the
+token itself nowhere.
+
+**Insight:** Per token kind, and not one rule. The draft says that a Txn-Token's aud "MUST identify the Trust Domain". The first design's rule, right for access tokens, would have made every Txn-Token domain an error. The other way was to exempt Txn-Tokens from the audience rule altogether. It lost, because a token with no audience at all is the replay that the rule exists to refuse. The trust domain is an audience, checked at every hop. Events are derived, and not declared. The first form was "the validator errors when a refusal has no event declared". It cannot hold for the derived cases that nobody writes. A case that someone could forget to log is the gap that ASVS V16 exists to close. 16.3.2 wants failed authorisation attempts logged, every one. A fixed name per rule, and a fixed table of severities. Then two projects log one refusal under one name at one severity. A severity written per case would be a placeholder that nobody fills. The identifier is a URI under the trust domain, because RFC 8417 makes each event's member name a URI. The SET format, because it is the published form of a security event as a JWT with txn. The Txn-Token draft takes txn from the same RFC. So one identifier joins the refusal to the transaction that it refused. jti and a hash, and never the token. The draft's security considerations say that complete Txn-Tokens must not be logged verbatim. ASVS 16.2.5 allows a session token only hashed or masked. The author declares only the store and the channel, because those are what the estate must provide. That is the test of the interface boundary. Operators depend on the store existing, and on where an alarm arrives. The count and the window are tuning, per deployment. "alarm" is the owner's word. Compiler test: a refusal whose event the project does not write is a derived red case that fails, never a silent gap. A missing securityEvents is one error at the identity module, with every token still read. Acceptance test: the techspec's event table is the list that a security reviewer asks for, one line per rule.
 
 **Note:** From Transaction Tokens, an Internet-Draft of the IETF OAuth working group (draft-ietf-oauth-transaction-tokens-11), 11, 30 July 2026: aud MUST identify the Trust Domain; complete Txn-Tokens MUST NOT be logged verbatim, log a hash or the payload without the signature. <https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/>
 
@@ -12837,115 +12861,126 @@ itself nowhere.
 Status: accepted, 2026-10-14.
 
 Context: docs/caller-context.md, the owner's decision 5, and the estate's
-question 3. A route both people and a service call, the reporting
-service reading the list people read, was left out of meta-model
-0.3 (two operations with one handler), and the design as first
-proposed recommended callers all, reported in the techspec as every
-client with a granting role. ADR-096 has callers clients for a
-machine route and nothing for people, who are admitted when it is
+question 3. A route that both people and a service call was left out
+of meta-model 0.3 (two operations with one handler). An example is the
+reporting service that reads the list that people read. The design as
+first proposed recommended callers all, reported in the techspec as
+every client with a granting role. ADR-096 has callers clients for a
+machine route, and nothing for people, who are admitted when it is
 left out.
 
-Decision: callers is a list, the explicit subset of who may call: people,
-the reserved word for anyone signed in, and clients by name
-(identity#/clients/reporting). Left out, it is [people], as
-today. Which people is the roles' business, never callers'. The
-validator refuses, as callers at the entry, an empty list, a name
-that is neither people nor a declared client, a client twice, a
-service with no roles (it only carries a person's call and never
-calls on its own account), and a client none of whose roles grants
-the operation's permission, directly or by implies. ADR-096's
-callers clients is written [reporting], naming the clients. There
-is no all. A client listed with a granting role is admitted on
-its own account, and the derived cases of ADR-096 follow: refused
-for a signed-in person where people is absent, refused for every
-caller not listed.
+Decision: callers is a list, the explicit subset of who may call. It holds
+people, the reserved word for anyone signed in, and clients by name
+(identity#/clients/reporting). When it is left out, it is [people], as
+today. Which people may call is the roles' business, never callers'.
 
-Consequences: A route people and one service share is one operation that says
-so, and the OpenAPI document keeps one path. A client not listed
-is refused whatever its roles grant, and a client listed must hold
-a role that grants the permission, so the list and the matrix
-agree by construction. A route meant for machines names them.
+The validator refuses these, as callers at the entry:
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-110.yaml#/decisions/ADR-110/context]
+- an empty list;
+- a name that is neither people nor a declared client;
+- a client twice;
+- a service with no roles, because it only carries a person's call
+  and never calls on its own account;
+- a client none of whose roles grants the operation's permission,
+  directly or by implies.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 57 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-110.yaml#/decisions/ADR-110/decision]
+ADR-096's callers clients is written [reporting], with the clients
+named. There is no all. A client listed with a granting role is
+admitted on its own account. The derived cases of ADR-096 follow:
+refused for a signed-in person where people is absent, and refused for
+every caller not listed.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-110.yaml#/decisions/ADR-110/consequences]
+Consequences: A route that people and one service share is one operation that says
+so. The OpenAPI document keeps one path. A client not listed is
+refused, whatever its roles grant. A client listed must hold a role
+that grants the permission. So the list and the matrix agree by
+construction. A route meant for machines names them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-110.yaml#/decisions/ADR-110/why]
-
-**Insight:** A subset rather than all, because all would admit a client added later with a granting role without anyone writing it on the operation, the fail-open the estate declined pattern permissions for; the list is as long as the callers and no longer. people reserved rather than a flag beside the list, because nobody is a reserved word on the same scale already (ADR-096) and a flag would be a second way to say who may call. A listed service with no granting role is an error rather than a warning, because a name on an operation that no grant backs is a list and a matrix saying two things, and the fail-closed rule is one rule. Compiler test: a wrong name in callers is an error at the operation and the operation stays read with its permission. Acceptance test: the techspec's matrix row for the service shows the operation beside the roles that reach it, which the policy rows never showed.
+**Insight:** A subset, and not all. all would admit a client added later with a granting role, without anyone writing it on the operation. That is the fail-open for which the estate declined pattern permissions. The list is as long as the callers, and no longer. people is reserved, and is not a flag beside the list. nobody is a reserved word on the same scale already (ADR-096). A flag would be a second way to say who may call. A listed service with no granting role is an error, and not a warning. A name on an operation that no grant backs makes the list and the matrix say two things. The fail-closed rule is one rule. Compiler test: a wrong name in callers is an error at the operation, and the operation stays read with its permission. Acceptance test: the techspec's matrix row for the service shows the operation beside the roles that reach it. The policy rows never showed that.
 
 ### ADR-111: A token says its kind with tokenType, via on each operation names its immediate callers and is required wherever a Txn-Token or an act token is accepted, the validator derives the chain by induction, and every service in a chain proves a workload identity
 
 Status: accepted, 2026-10-14.
 
-Context: docs/caller-context.md, the owner's decision 7. The design as
-first proposed put via on the token as the default, listing whole
-chains in call order, with via on an operation to narrow, and
-accepted every chain the issuer signed when both were left out. A
-Transaction Token records no chain, only req_wl, the workload that
-requested it, so the last hop cannot verify a whole chain from the
-token; the first design keyed the rule on act, which a Txn-Token
-lacks; and the services it named declared no proof, where the
-draft says a workload must not authenticate itself with a
-Txn-Token.
+Context: docs/caller-context.md, the owner's decision 7. The design as first
+proposed put via on the token as the default, and listed whole chains
+in call order. via on an operation narrowed it. When both were left
+out, the design accepted every chain that the issuer signed.
 
-Decision: A token declares tokenType: access_token, the default when left
-out, or txn_token, the suffix of the OAuth token type identifier.
-A txn_token has format jwt, is carried in the Txn-Token header and
-never in Authorization, which generate openapi writes as an apiKey
-scheme in that header for every operation accepting it, and
+That design had three faults:
+
+- A Transaction Token records no chain, only req_wl, the workload
+  that requested it. So the last hop cannot verify a whole chain from
+  the token.
+- The first design keyed the rule on act, which a Txn-Token lacks.
+- The services that it named declared no proof. The draft says that
+  a workload must not authenticate itself with a Txn-Token.
+
+Decision: A token declares tokenType: access_token, the default when left out,
+or txn_token. Each is the suffix of the OAuth token type identifier. A
+txn_token has format jwt, and is carried in the Txn-Token header,
+never in Authorization. generate openapi writes that as an apiKey
+scheme in that header for every operation that accepts it. A txn_token
 declares the claims of ADR-108.
-via is written on an operation only: the list of the clients that
-may be its immediate caller on a person's behalf, each a service.
-It is required on every operation whose accepted token is a
-txn_token or declares act, and missing there is the error via;
-on an operation accepting neither it is refused, and so are an
-empty list, a client not declared, an application, a client twice
-and a client without a workload-identity proof. There is no
-default on the token and no "left out means every chain the
-issuer signed". The validator derives the chain by induction
-across the estate: for each client in an operation's via, the
-operation of that client's module that calls this one (the calls
-of its dependency) must either accept a txn_token with a via of
-its own or be the edge, accepting an access token; a hop whose
-via does not name the caller that calls it, or a caller with no
-via where one is required, is a gap, the error via at that hop.
-The middleware's delete lists the front ends' backend, the core's
-lists the middleware, and the chain is the induction.
-Every client a via names declares a proof of a workload-identity
-kind: mutualTls (RFC 8705), spiffe (an X.509 or JWT SVID carrying
-the SPIFFE ID) or wimse (the Workload Identity Token of the WIMSE
-drafts, bound to a key the workload proves it holds); a token
-proof there is refused, and a proof of kind token naming a
-txn_token is refused anywhere (proof). via binds to that proof:
-the hop checks that the immediate caller's workload identity is
-the one the implementation file's deployments map for the named
-client, and the Txn-Token's req_wl is the edge, not the caller.
-Derived red case at every operation with via: refused with a
-caller not listed in via, which the test gives as the edge calling
-the last hop directly; each refusal is the security event of
-ADR-109.
+
+via is written on an operation only. It is the list of the clients
+that may be its immediate caller on a person's behalf, each a service.
+It is required on every operation whose accepted token is a txn_token
+or declares act. When it is missing there, that is the error via.
+
+The validator refuses these:
+
+- via on an operation that accepts neither;
+- an empty list;
+- a client not declared;
+- an application;
+- a client twice;
+- a client without a workload-identity proof.
+
+There is no default on the token, and no "left out means every chain
+the issuer signed".
+
+The validator derives the chain by induction across the estate. Take
+each client in an operation's via. The operation of that client's
+module that calls this one (the calls of its dependency) must do one
+of two things. It must accept a txn_token with a via of its own, or be
+the edge, which accepts an access token. Two cases are a gap, the
+error via at that hop. One is a hop whose via does not name the caller
+that calls it. The other is a caller with no via where one is
+required. The middleware's delete lists the front ends' backend, and
+the core's lists the middleware. The chain is the induction.
+
+Every client that a via names declares a proof of a workload-identity
+kind:
+
+- mutualTls (RFC 8705);
+- spiffe: an X.509 or JWT SVID that carries the SPIFFE ID;
+- wimse: the Workload Identity Token of the WIMSE drafts, bound to a
+  key that the workload proves that it holds.
+
+A token proof there is refused. A proof of kind token that names a
+txn_token is refused anywhere (proof).
+
+via binds to that proof. The hop checks that the immediate caller's
+workload identity is the one that the implementation file's
+deployments map for the named client. The Txn-Token's req_wl is the
+edge, not the caller.
+
+The derived red case at every operation with via is refused with a
+caller not listed in via. The test gives it as the edge that calls the
+last hop directly. Each refusal is the security event of ADR-109.
 
 Consequences: Each hop's specification says who may call it and what the caller
-proves, and the estate's chain is checked once, in the umbrella
-run, from those local facts. A service forgotten in a chain is an
-error at the hop that would admit it, not a token the issuer
-signed. A specification declares which header a token rides in by
-its kind, and the OpenAPI document shows it. The identity module's
-exchange operation issues a txn_token for a call inside the
-domain and an access token with act for one that leaves it.
+proves. The umbrella run checks the estate's chain once, from those
+local facts. A service forgotten in a chain is an error at the hop
+that would admit it. It is not a token that the issuer signed.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; sentence 3 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-111.yaml#/decisions/ADR-111/context]
+A specification declares by a token's kind which header the token
+rides in, and the OpenAPI document shows it. The identity module's
+exchange operation issues a txn_token for a call inside the domain. It
+issues an access token with act for a call that leaves it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 6 has 82 words, more than 25 for a description; sentence 8 has 63 words, more than 25 for a description; sentence 9 has 36 words, more than 25 for a description; sentence 10 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-111.yaml#/decisions/ADR-111/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-111.yaml#/decisions/ADR-111/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 61 words, more than 25 for a description; sentence 6 has 63 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 8 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-111.yaml#/decisions/ADR-111/why]
-
-**Insight:** The immediate caller rather than a whole chain, because the draft keeps the call chain out of the token (only req_wl names a workload) so the last hop has nothing to verify a chain against, while its immediate caller's workload identity is something it can check; the chain then holds by induction, each hop vouching for the one before, and the validator is where the induction is checked, since it reads every module. On the operation only, not the token, because a token is minted once for the whole domain and accepted at every hop, so a via on it would say one thing for every hop where each hop's caller differs; the first design's token-level default lost with it. No "every chain the issuer signed" default, because an issuer's may_act policy is a second place for the rule and a hop would admit a chain nobody wrote, the fail-open the estate declined pattern permissions for. The rule keys on tokenType and act rather than act alone, because a Txn-Token has no act and via would otherwise not be required at the hops the owner wants it on; tokenType is the token's own word for what it is, taken from the OAuth token type identifiers so that the exchange request and the specification say it one way. The Txn-Token header because the draft says the Authorization header MUST NOT be used, workloads use it for other purposes. Proof is mandatory on a chain's services because the draft says a workload MUST NOT use a Txn-Token to authenticate itself, so a hop with no proof has nothing a via could bind to; the three kinds are the published forms of a workload's identity, and an estate that has none is told so at the client rather than at the first breach. Compiler test: a missing via, a gap in the chain and a service with no proof are each an error at the entry and the operation stays read with its permission. Acceptance test: via is one line per operation that reads as the call is drawn, and the techspec's call diagram draws the chain the induction found with the token on each arrow.
+**Insight:** The immediate caller, and not a whole chain. The draft keeps the call chain out of the token: only req_wl names a workload. So the last hop has nothing to verify a chain against. It can check its immediate caller's workload identity. The chain then holds by induction, with each hop that vouches for the one before. The validator checks the induction, since it reads every module. On the operation only, not the token. A token is minted once for the whole domain and accepted at every hop. So a via on it would say one thing for every hop, where each hop's caller differs. The first design's token-level default lost with it. No default of "every chain the issuer signed". An issuer's may_act policy is a second place for the rule. A hop would admit a chain that nobody wrote. That is the fail-open for which the estate declined pattern permissions. The rule keys on tokenType and act, and not on act alone. A Txn-Token has no act. Otherwise via would not be required at the hops where the owner wants it. tokenType is the token's own word for what it is. It is taken from the OAuth token type identifiers, so that the exchange request and the specification say it one way. The Txn-Token header, because the draft says that the Authorization header MUST NOT be used. Workloads use it for other purposes. Proof is mandatory on a chain's services. The draft says that a workload MUST NOT use a Txn-Token to authenticate itself. So a hop with no proof has nothing that a via could bind to. The three kinds are the published forms of a workload's identity. An estate that has none learns so at the client, and not at the first breach. Compiler test: a missing via, a gap in the chain, and a service with no proof are each an error at the entry. The operation stays read with its permission. Acceptance test: via is one line per operation that reads as the call is drawn. The techspec's call diagram draws the chain that the induction found, with the token on each arrow.
 
 **Note:** From Transaction Tokens, an Internet-Draft of the IETF OAuth working group (draft-ietf-oauth-transaction-tokens-11), 11, 30 July 2026: A Txn-Token is carried in the Txn-Token header, one per request; the Authorization header MUST NOT be used; a workload MUST NOT use a transaction token to authenticate itself to another workload; the token type is urn:ietf:params:oauth:token-type:txn_token; req_wl identifies the workload that requested the Txn-Token. <https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/>
 
@@ -12960,119 +12995,152 @@ domain and an access token with act for one that leaves it.
 Status: accepted, 2026-10-14.
 
 Context: Point 2 of docs/estate.md, build item 5, and the owner's decision 2
-there: a reference is <dependency>#/<pointer> through dependencies,
-in $ref's own URI form. An estate of modules owned by different teams
-is specified one module at a time, and a module keeps another's
-customer number, picks from another's list and calls another's
-operations; $ref reached only the same specification, and calls
-named a system, not an element of it. The plan named a dependency's
-specification as the key the umbrella lists it under, which is build
-item 6, while this item has to resolve two specifications given
-together without one. The dispatcher added the open point of
-ADR-099: merge took info.roleNames from whichever tree stated it and
-asked nothing when another tree read its roles as named.
+there: a reference is <dependency>#/<pointer> through dependencies, in
+$ref's own URI form. An estate of modules owned by different teams is
+specified one module at a time. A module keeps another's customer
+number, picks from another's list and calls another's operations. $ref
+reached only the same specification, and calls named a system, not an
+element of it.
 
-Decision: info gains name, the specification's name in kebab case. A
-dependency gains specification, another specification's info.name,
-and version, the info.version its references were written against,
-each only with the other. A reference is the dependency's name, #,
-and a JSON pointer into that specification; it stands in a field's
-$ref (an entity, enum, view or schema), a many-to-one or one-to-one
-relation's target and a list page's entity (an entity), and a
-picker's source, a list page's source and an entry of calls (an
-operation, as #/paths/<path>/<method> with the path's slashes
-written ~1). A bare calls entry names the system, as before, and is
-not a reference.
-validate, gaps, document and generate read every specification they
-are given before checking any. Given the specification alone, the
-validator refuses, as reference at the entry, a name that is not a
-dependency, a dependency with no specification, a one-to-many or
-many-to-many relation to another specification's entity, another
-specification's list on a page that is not a list, and a page or
-picker whose entity and list are not of one dependency; every other
-reference is counted in the summary line as unresolved, listed in
-gaps and the questions document with where it stands, and the
-specification validates with no error for it. Given the specification
-the dependency names in the same run, each reference resolves there:
-an element it does not have, a list that does not list the entity it
-is read for, a column, filter, shown or filled field the entity does
-not have, and a dependency whose version is not the other's
-info.version are reference errors at the entry; a reference to an
-element a must question blocks there waits on that question, named in
-gaps. Two specifications given under one name make every reference to
-the name an error.
-Generators read one specification. generate sql writes the column a
-relation to another specification's entity keeps, typed as its own
-via field, with no foreign key and a comment naming the
-specification, version and dependency, and a later migration adds or
-drops no foreign key for it. A field typed by another specification's
-element is refused as reference at the field by every code target
-that would write it (sql only for entities and views), and the UI
-targets refuse a list page or picker reading another specification's
-list; the idiom contract does not ask a row for such a field. The
-techspec names each reference with the specification and version.
-merge leaves info.roleNames out and asks one must question blocking
-roles when two trees whose roles grant permissions differ: one says
-upper_snake and another says nothing of it. info.wireNames is taken
-as before.
+The plan named a dependency's specification as the key that the
+umbrella lists it under, which is build item 6. This item has to
+resolve two specifications given together without one. The dispatcher
+added the open point of ADR-099. merge took info.roleNames from
+whichever tree stated it. It asked nothing when another tree read its
+roles as named.
 
-Consequences: A module validates alone, with its references counted and listed,
-and is checked against another by naming both. A specification with
+Decision: info gains name, the specification's name in kebab case. A dependency
+gains specification, another specification's info.name, and version,
+the info.version that its references were written against. Each comes
+only with the other.
+
+A reference is the dependency's name, #, and a JSON pointer into that
+specification. It stands in these places:
+
+- a field's $ref (an entity, enum, view or schema);
+- a many-to-one or one-to-one relation's target, and a list page's
+  entity (an entity);
+- a picker's source, a list page's source, and an entry of calls (an
+  operation, as #/paths/<path>/<method>, with the path's slashes
+  written ~1).
+
+A bare calls entry names the system, as before, and is not a
+reference.
+
+validate, gaps, document and generate read every specification that
+they are given before they check any. Given the specification alone,
+the validator refuses these, as reference at the entry:
+
+- a name that is not a dependency;
+- a dependency with no specification;
+- a one-to-many or many-to-many relation to another specification's
+  entity;
+- another specification's list on a page that is not a list;
+- a page or picker whose entity and list are not of one dependency.
+
+Every other reference is counted in the summary line as unresolved.
+gaps and the questions document list it, with where it stands. The
+specification validates with no error for it.
+
+Given the specification that the dependency names in the same run,
+each reference resolves there. These are reference errors at the
+entry:
+
+- an element that it does not have;
+- a list that does not list the entity that it is read for;
+- a column, filter, shown or filled field that the entity does not
+  have;
+- a dependency whose version is not the other's info.version.
+
+A reference to an element that a must question blocks there waits on
+that question, which gaps names. Two specifications given under one
+name make every reference to the name an error.
+
+Generators read one specification. generate sql writes the column that
+a relation to another specification's entity keeps, typed as its own
+via field. It writes no foreign key, and a comment that names the
+specification, version and dependency. A later migration adds or drops
+no foreign key for it.
+
+Every code target that would write a field typed by another
+specification's element refuses it as reference at the field. sql does
+so only for entities and views. The UI targets refuse a list page or
+picker that reads another specification's list. The idiom contract
+does not ask a row for such a field. The techspec names each reference
+with the specification and version.
+
+merge leaves info.roleNames out, and asks one must question that
+blocks roles, when two trees whose roles grant permissions differ. One
+says upper_snake, and another says nothing of it. info.wireNames is
+taken as before.
+
+Consequences: A module validates alone, with its references counted and listed. It
+is checked against another when both are named. A specification with
 no reference validates, documents and generates byte for byte as
-before. Until estate generation, a module whose fields are typed by
-another's schema gets no OpenAPI document or Go code for them; its
-SQL and documents are written.
+before. Until estate generation, a module whose fields take their type
+from another's schema gets no OpenAPI document or Go code for them.
+Its SQL and documents are written.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-112.yaml#/decisions/ADR-112/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 61 words, more than 25 for a description; sentence 6 has 89 words, more than 25 for a description; sentence 7 has 77 words, more than 25 for a description; sentence 10 has 43 words, more than 25 for a description; sentence 11 has 54 words, more than 25 for a description; sentence 13 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-112.yaml#/decisions/ADR-112/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; sentence 2 has 60 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 3 is in the passive voice ("is named by"); put who acts first; sentence 4 has 41 words, more than 25 for a description; sentence 6 has 36 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 10 has 47 words, more than 25 for a description; sentence 11 has 31 words, more than 25 for a description; sentence 12 has 31 words, more than 25 for a description; sentence 12 is in the passive voice ("is checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-112.yaml#/decisions/ADR-112/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 27 words, more than 25 for a description; sentence 3 is in the passive voice ("are typed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-112.yaml#/decisions/ADR-112/consequences]
-
-**Insight:** The name is on the specification, not only in the umbrella, because two modules given to one run have to find each other without an umbrella, and a folder's name is not the module's (a module's specification sits in a folder named spec); the umbrella's key is then checked equal to info.name, so it is one name said once and checked where it is repeated, as version is. The pointer form is JSON Schema's own (a $ref is a URI reference, RFC 3986 section 4.1, whose fragment is a JSON pointer, RFC 6901), which the rule for new keywords asks for, with the dependency's name standing for the document: a dependency already is the other system and carries its time limit, so the reference adds no second registry. An operation is named by its path and method rather than its operationId because a pointer is a path into the document, and an operationId is a name the other team may change without moving the operation. Only to-one relations may cross, because their key is a field this module keeps; a one-to-many relation's via is in the other module's table and a many-to-many's join is in neither, so neither could be checked or generated across two databases. A page of another module's records is a list because a form or view loads and writes one record through this module's own operations. An unresolved reference is a counted gap and not an error by the compiler test: one module alone is readable and validates, and the error comes only where the other specification contradicts it, at the entry. A reference to a blocked element waits on the question rather than resolving, so the answer there is what unblocks it here. Generators refuse at the entry rather than guess: a column typed by a schema this run has not read would be a type made up, and inlining the schema needs the other specification, which arrives with generation over the estate (build item 6). The SQL column needs no foreign key across databases, which is the design the plan asked for. roleNames: a tree whose roles grant permissions was read from where a permission check reads them, so its silence on roleNames says the roles go on the wire as named; two such trees that differ are a disagreement, and a disagreement is a question, never a pick. A tree's silence on wireNames does not say the names go as written, since most readers (the database, documents, a router) never see a body, so it stays as it was. Acceptance test: a module is shown on its own, with its references listed as gaps, and two modules' consistency is checked by giving both in one run, before the umbrella exists.
+**Insight:** The name is on the specification, and not only in the umbrella. Two modules given to one run have to find each other without an umbrella. A folder's name is not the module's: a module's specification sits in a folder named spec. The umbrella's key is then checked equal to info.name. So it is one name, said once and checked where it is repeated, as version is. The pointer form is JSON Schema's own. A $ref is a URI reference (RFC 3986 section 4.1), whose fragment is a JSON pointer (RFC 6901). The rule for new keywords asks for that. The dependency's name stands for the document. A dependency already is the other system, and carries its time limit. So the reference adds no second registry. A reference names an operation by its path and method, and not by its operationId. A pointer is a path into the document. An operationId is a name that the other team may change without a move of the operation. Only to-one relations may cross, because their key is a field that this module keeps. A one-to-many relation's via is in the other module's table. A many-to-many's join is in neither. So neither could be checked or generated across two databases. A page of another module's records is a list, because a form or view loads and writes one record through this module's own operations. An unresolved reference is a counted gap and not an error, by the compiler test. One module alone is readable and validates. The error comes only where the other specification contradicts it, at the entry. A reference to a blocked element waits on the question, and does not resolve. So the answer there is what unblocks it here. Generators refuse at the entry, and do not guess. A column typed by a schema that this run has not read would be a type made up. An inlined schema needs the other specification, which arrives with generation over the estate (build item 6). The SQL column needs no foreign key across databases, which is the design that the plan asked for. roleNames: a tree whose roles grant permissions was read from where a permission check reads them. So its silence on roleNames says that the roles go on the wire as named. Two such trees that differ are a disagreement. A disagreement is a question, never a pick. A tree's silence on wireNames does not say that the names go as written. Most readers (the database, documents, a router) never see a body. So it stays as it was. Acceptance test: a module is shown on its own, with its references listed as gaps. Two modules' consistency is checked when both are given in one run, before the umbrella exists.
 
 ### ADR-113: An estate is the file specarch-estate.yaml that lists each module's specification by its info.name with its folder and the version held, brings every module into the run, and checks each against its entry as module
 
 Status: accepted, 2026-10-14.
 
-Context: Point 2 of docs/estate.md, build item 6: an estate of modules owned
-by different teams is specified one module at a time (ADR-112), and
-its consistency is to be checked where the estate is, in an umbrella
-repository that holds the modules as submodules and commits to none
-of them. ADR-112 resolves the references between two specifications
-named in one run; nothing listed which specifications make up the
-estate, pinned the version of each, or checked that the name a
+Context: Point 2 of docs/estate.md, build item 6. An estate of modules owned by
+different teams is specified one module at a time (ADR-112). Its
+consistency is to be checked where the estate is. That is an umbrella
+repository that holds the modules as submodules and commits to none of
+them.
+
+ADR-112 resolves the references between two specifications named in
+one run. Nothing listed which specifications make up the estate, or
+pinned the version of each. Nothing checked that the name that a
 dependency gives is the module's.
 
-Decision: An estate is a file of its own kind, specarch-estate.yaml, with
-specarchEstate 0.1, info (title, version, description) and modules:
-each keyed by its specification's info.name in kebab case, with its
-location, the folder that holds its specarch.yaml relative to the
-estate file, and the version the estate holds. It has no stages and
-holds nothing of a module.
-validate, gaps, document, generate and the other verbs that read
-specifications take an estate as a file named or found under a
-folder, and read each module whose folder holds a specification as
-if it were named, once however often it is reached, so references
-between modules resolve as ADR-112 says. The estate is an input of
-validate's count. Each module is checked against its entry with the
-rule module: a folder that does not exist or holds no specarch.yaml
-at its location; a specification with no info.name, or one that is
-not the key, at the module; an info.version that is not the version
-listed at its version; and a module whose operations' or jobs' calls
-come back to it through the modules their dependencies name, at each
-module on the cycle, with the shortest such cycle from the smallest
-name on it. The estate's problems are printed by validate, by gaps
-before the modules' documents, and by document, and make the status
-1; an estate has no problems file of its own.
-document techspec given an estate also writes estate.md, the module
-map, into --out or else docs beside the estate file: the modules with
-the version held and a link to each specification, the estate's
-problems, and each dependency that names a specification as an edge
-of a flowchart and a row of a table, a specification the estate does
-not list drawn apart.
+Decision: An estate is a file of its own kind, specarch-estate.yaml. It holds
+specarchEstate 0.1, info (title, version, description) and modules.
+The key of each module is its specification's info.name in kebab case.
+It has its location, the folder that holds its specarch.yaml relative
+to the estate file, and the version that the estate holds. The estate
+has no stages and holds nothing of a module.
+
+validate, gaps, document and generate, and the other verbs that read
+specifications, take an estate as a file named or found under a
+folder. They read each module whose folder holds a specification as if
+it were named, once however often it is reached. So references between
+modules resolve as ADR-112 says. The estate is an input of validate's
+count.
+
+Each module is checked against its entry with the rule module. These
+are refused:
+
+- a folder that does not exist, or holds no specarch.yaml, at its
+  location;
+- a specification with no info.name, or one that is not the key, at
+  the module;
+- an info.version that is not the version listed, at its version;
+- a module whose operations' or jobs' calls come back to it through
+  the modules that their dependencies name.
+
+A cycle is reported at each module on it. The cycle reported is the
+shortest one, from the smallest name on it.
+
+validate prints the estate's problems. gaps prints them before the
+modules' documents, and document prints them. They make the status 1.
+An estate has no problems file of its own.
+
+document techspec, given an estate, also writes estate.md, the module
+map. It writes it into --out, or else into docs beside the estate
+file. The map holds these:
+
+- the modules, with the version held and a link to each
+  specification;
+- the estate's problems;
+- each dependency that names a specification, as an edge of a
+  flowchart and a row of a table.
+
+A specification that the estate does not list is drawn apart.
 
 Consequences: validate, gaps and document on an umbrella folder read every module
 in one run and resolve every reference between them. A module alone
@@ -13081,77 +13149,81 @@ documents and generates byte for byte as before. Generators still
 read one specification at a time, each module of an estate given on
 its own; writing another module's schema inline waits.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 5 has 85 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 6 is in the passive voice ("are printed by"); put who acts first; sentence 7 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 60 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-113.yaml#/decisions/ADR-113/why]
-
-**Insight:** A file of its own kind, rather than a specification with a modules section, because an estate has no stages, requirements or design of its own, and a specification that held none would be one with every stage empty; the fixed name lets a folder search find it as it finds specarch.yaml. The key is the module's info.name, so the name is said in the module and checked where it is repeated, as ADR-112 does for a dependency's specification; the version listed is checked the same way, so moving a module to a new version is a change to the estate file a reviewer sees. The estate lists and pins and copies nothing, so each team's specification stays the one truth of its module and the estate cannot drift from it. A cycle of calls is an error because each call in it waits on the next, so one slow module makes every module on the cycle give up at its time limit; a cycle through a dependency named but not called, such as one module keeping another's key, is not one. It is reported at every module on it, since any of their owners may break it, with one cycle chosen the same way in both builds. An estate's problems are about its listing, not about any module, so they go in no module's problems file and are printed wherever the estate is read; by the compiler test the estate is still read, every module that is there is checked, and a module that is not found is an error at its entry, never a run refused. The module map goes to docs beside the estate file because the estate has no implementation file to name an output folder (ADR-073), and the umbrella is where the estate's reader looks. Acceptance test: the estate is shown as one map of the modules and their references, made from the specifications as they stand, and a module moved to a new version is checked against the others in one run before the estate's version changes.
+**Insight:** A file of its own kind, and not a specification with a modules section. An estate has no stages, requirements or design of its own. A specification that held none would be one with every stage empty. The fixed name lets a folder search find it, as it finds specarch.yaml. The key is the module's info.name. So the name is said in the module and checked where it is repeated, as ADR-112 does for a dependency's specification. The version listed is checked the same way. So a move of a module to a new version is a change to the estate file that a reviewer sees. The estate lists and pins and copies nothing. So each team's specification stays the one truth of its module, and the estate cannot drift from it. A cycle of calls is an error, because each call in it waits on the next. So one slow module makes every module on the cycle give up at its time limit. A cycle through a dependency named but not called is not one. An example is one module that keeps another's key. It is reported at every module on it, since any of their owners may break it. Both builds choose the one cycle the same way. An estate's problems are about its listing, not about any module. So they go in no module's problems file, and are printed wherever the estate is read. By the compiler test, the estate is still read, and every module that is there is checked. A module that is not found is an error at its entry, never a run refused. The module map goes to docs beside the estate file. The estate has no implementation file to name an output folder (ADR-073). The umbrella is where the estate's reader looks. Acceptance test: the estate is shown as one map of the modules and their references, made from the specifications as they stand. A module moved to a new version is checked against the others in one run, before the estate's version changes.
 
 ### ADR-114: A check skipped for one kind of caller is a gate with bypassedFor client in the permission table and on a permission check's binding, asked as one must question blocking the permission of every operation the check guards, and joined by merge
 
 Status: accepted, 2026-10-14.
 
-Context: Point 6 of docs/estate.md, build item 7: an estate's role check
-skips a machine-to-machine token entirely, so any service token
-passes every route the check guards. The permission table's gates
-(ADR-050) say only that a setting switches a check off, so a check
-switched off by the kind of caller was read as one that holds every
-caller to its roles, and nothing asked about it. The owner decided
-on 2026-10-14 (decision 3 of docs/estate.md) that a route both
-people and clients call is not given a keyword of its own in this
-build and that the gate's question is the record. The caller
-context designed the same day (docs/caller-context.md, ADR-110)
-answers that row of meta-model 0.3 with callers, the explicit list
-of who may call an operation, people and clients by name, with no
-all; this build keeps decision 3's gate and leaves callers to the
-caller context's own items.
+Context: Point 6 of docs/estate.md, build item 7. An estate's role check skips
+a machine-to-machine token entirely. So any service token passes every
+route that the check guards. The permission table's gates (ADR-050)
+say only that a setting switches a check off. A check can be switched
+off by the kind of caller. It was read as one that holds every caller
+to its roles, and nothing asked about it.
 
-Decision: A gate of the permission table names, in place of setting,
-bypassedFor: the kind of caller the check lets through whatever its
-roles grant. client, meta-model 0.3's word for a caller on its own
-account rather than a person's, is the one kind. A gate with both a
-setting and a kind, neither, no check or another kind is refused,
-naming the gate, and one listed twice is refused as a setting gate
-is. extract permissions prints a line for each and asks one must
-question per check, decided by the system owner and citing the
-table's gate: "The check C is skipped for every client: a client
-passes it whatever its roles grant. Is every client meant to reach
-each operation the check guards, or which ones are, and should the
-check hold the others to their roles' grants?". Given the route
-table with --routes, it blocks the permission of each operation the
-check guards: each route that names a permission other than public,
-and, where the check reads a policy of rules (ADR-100), every route,
-since the policy decides each one; a line counts them. Without the
-route table, or where the check guards no route, it blocks the
-roles.
+On 2026-10-14, the owner decided two things (decision 3 of
+docs/estate.md). A route that both people and clients call gets no
+keyword of its own in this build, and the gate's question is the
+record.
+
+The caller context designed the same day (docs/caller-context.md,
+ADR-110) answers that row of meta-model 0.3 with callers. callers is
+the explicit list of who may call an operation, people and clients by
+name, with no all. This build keeps decision 3's gate, and leaves
+callers to the caller context's own items.
+
+Decision: A gate of the permission table names bypassedFor in place of setting.
+That is the kind of caller that the check lets through, whatever its
+roles grant. client is the one kind. It is meta-model 0.3's word for a
+caller on its own account, and not a person's. A gate with both a
+setting and a kind, with neither, with no check, or with another kind
+is refused, with the gate named. One listed twice is refused, as a
+setting gate is.
+
+extract permissions prints a line for each. It asks one must question
+per check, decided by the system owner, and cites the table's gate.
+The question says two things:
+
+- "The check C is skipped for every client: a client passes it
+  whatever its roles grant."
+- a question: is every client meant to reach each operation that the
+  check guards, or which ones are? And should the check hold the
+  others to their roles' grants?
+
+The exact words of the question are in the conformance case
+extract-go-bypassed-check.
+
+
+Given the route table with --routes, the question blocks the
+permission of each operation that the check guards. That is each route
+that names a permission other than public. Where the check reads a
+policy of rules (ADR-100), it is every route, since the policy decides
+each one. A line counts them. Without the route table, or where the
+check guards no route, the question blocks the roles.
+
 The implementation file's bindings.http.permissionChecks item takes
-bypassedFor: client too, in the implementation schema, so both
+bypassedFor: client too, in the implementation schema. So both
 validator builds read it. extract go asks the same question, in the
-same words, with the check named by its function's name, the
-method's alone for Type.Method as a gate on a setting names it,
-blocking the permission of each operation that calls the check and
-citing the first call. merge asks the question once per check and
-kind, blocking every operation any tree says the check guards, with
-every tree's citation, and never leaves it out as answered.
+same words. It names the check by its function's name. For
+Type.Method, it uses the method's name alone, as a gate on a setting
+names it. The question blocks the permission of each operation that
+calls the check, and cites the first call.
 
-Consequences: A permission table without bypassedFor reads as before, and so does
-an implementation file without it; the counting line of extract
-permissions names a kind of caller beside a setting. The setting
-gate still blocks the roles. A printed tree and a parsed one that
-disagree on which operations the check guards are joined into their
-union; asking about the difference waits for a case that needs it.
+merge asks the question once per check and kind. It blocks every
+operation that any tree says that the check guards, with every tree's
+citation. It never leaves the question out as answered.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/context]
+Consequences: A permission table without bypassedFor reads as before, and so does an
+implementation file without it. The counting line of extract
+permissions names a kind of caller beside a setting. The setting gate
+still blocks the roles.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 5 has 47 words, more than 25 for a description; sentence 8 has 46 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/decision]
+A printed tree and a parsed one can disagree on which operations the
+check guards. Merge joins them into their union. A question about the
+difference waits for a case that needs it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 42 words, more than 25 for a description; sentence 9 has 54 words, more than 25 for a description; sentence 11 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-114.yaml#/decisions/ADR-114/consequences]
-
-**Insight:** A gate of its own form, beside the setting gate, because it is the same fact of the same check, a condition under which the check fails open, and the printer that declares one declares the other; a second list would be a second way to say it. The value is the caller kind rather than a token type or a header, because that is what the answer is about and what meta-model 0.3 names; client alone, because the other kind, people, is what the check is for, and a check skipped for people is a check that does nothing, which is not a gate but a missing check. Asked at every guarded operation rather than once at the roles, because the compiler test puts a problem at the entry it concerns: the operations are where a reviewer sees that a client reaches them unchecked, and the techspec marks each. One question per check, not one per operation, because it is one decision the owners make about one check, and a question per route would be twenty answers to one question. A route the check does not guard (one that names no permission or names public) is not blocked, since a client reaches it as anyone does. In extract go the skip is declared, not found: a test of the caller's kind is a comparison of a header, a claim or a token's prefix, written the project's way, and the setting gate's shape (an early return while a setting is empty) has no counterpart that syntax recognises without guessing. The implementation file already names the project's checks, so the person who names a check says there that it skips clients; it is a fact of the stack, not of the design. merge never leaves the question out as answered because ADR-049's rule (a question whose blocked keys another tree gives is answered) would drop it whenever the other tree gives the permissions, and giving a permission says nothing of who may skip it. The answer, where the owners say a client is meant to reach an operation, is the client named in that operation's callers once the caller context is built (docs/caller-context.md, ADR-110), which the validator refuses unless one of the client's roles grants the permission; where they say it is not, the check is to change. Until then the question is the record, which needs no keyword in a 0.2 tree. Acceptance test: the bypass shows at each operation of the first techspec made from the readers, so an owner looking at a route sees that every client reaches it, and the change asked for is one line, in the callers of that operation or in the check.
+**Insight:** A gate of its own form, beside the setting gate. It is the same fact of the same check, a condition under which the check fails open. The printer that declares one declares the other. A second list would be a second way to say it. The value is the caller kind, and not a token type or a header. That is what the answer is about, and what meta-model 0.3 names. client alone, because the other kind, people, is what the check is for. A check skipped for people does nothing. That is not a gate but a missing check. The question is asked at every guarded operation, and not once at the roles. The compiler test puts a problem at the entry that it concerns. The operations are where a reviewer sees that a client reaches them unchecked, and the techspec marks each. One question per check, and not one per operation. It is one decision that the owners make about one check. A question per route would be twenty answers to one question. A route that the check does not guard is not blocked, since a client reaches it as anyone does. Such a route names no permission, or names public. In extract go, the skip is declared, not found. A test of the caller's kind is a comparison of a header, a claim or a token's prefix, written the project's way. The setting gate's shape is an early return while a setting is empty. It has no counterpart that syntax recognises without a guess. The implementation file already names the project's checks. So the person who names a check says there that it skips clients. It is a fact of the stack, not of the design. merge never leaves the question out as answered. Under ADR-049's rule, a question whose blocked keys another tree gives is answered. That rule would drop it whenever the other tree gives the permissions. A given permission says nothing of who may skip it. The owners may say that a client is meant to reach an operation. Then the answer is the client named in that operation's callers, once the caller context is built (docs/caller-context.md, ADR-110). The validator refuses that unless one of the client's roles grants the permission. Where they say that it is not, the check is to change. Until then, the question is the record, which needs no keyword in a 0.2 tree. Acceptance test: the bypass shows at each operation of the first techspec made from the readers. So an owner who looks at a route sees that every client reaches it. The change asked for is one line, in the callers of that operation or in the check.
 
 ### ADR-115: The name of a page's schema file is the ui binding's schemaFile in the implementation file, page.schema.ts when left out, read by extract pages and written by the TypeScript UI generator
 

@@ -4,40 +4,46 @@ decisions:
     title: Clients, roles and the trust domain live in an identity module the other modules reference, every hop's route has its own permission, and permissions, clients and roles are reference targets
     status: accepted
     date: "2026-10-14"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/context]
     context: |
       docs/caller-context.md, the owner's decision 2, with the estate's
       decision 2 (docs/estate.md). A role's grant through one application
-      names a permission of the service that enforces it, and a call
-      passes through services in several modules, each with a
-      specification of its own. The owner's first answer put the clients
-      and the roles in the umbrella; the umbrella lists and pins the
-      modules and holds nothing of their design (docs/estate.md, section
-      2), so they needed a module of their own. The first design also
-      checked the permission at the last hop only, with the earlier hops
-      forwarding.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 5 has 40 words, more than 25 for a description; sentence 6 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/decision]
+      names a permission of the service that enforces it. A call passes
+      through services in several modules, each with a specification of its
+      own.
+
+      The owner's first answer put the clients and the roles in the
+      umbrella. The umbrella lists and pins the modules, and holds nothing
+      of their design (docs/estate.md, section 2). So they needed a module
+      of their own. The first design also checked the permission at the last
+      hop only, and the earlier hops forwarded.
     decision: |
-      One module of the estate is the identity module: a specification
-      like any other, holding trustDomain (the URI that names the trust
-      domain), clients and roles, and the exchange operation that issues
-      the estate's tokens. Every other module declares it as a dependency
-      with specification and version, and names its clients and roles by
-      reference, identity#/clients/<name> and identity#/roles/<name>, in
-      through, via and callers; a role's permissions and through name
-      each permission in the module that enforces it, core#/permissions/<name>.
-      The reference targets of the estate's decision 2 widen by three:
+      One module of the estate is the identity module. It is a specification
+      like any other. It holds trustDomain (the URI that names the trust
+      domain), clients and roles, and the exchange operation that issues the
+      estate's tokens.
+
+      Every other module declares it as a dependency, with specification and
+      version. It names its clients and roles by reference,
+      identity#/clients/<name> and identity#/roles/<name>, in through, via
+      and callers. A role's permissions and through name each permission in
+      the module that enforces it, core#/permissions/<name>. The reference
+      targets of the estate's decision 2 widen by three:
       #/permissions/<name>, #/clients/<name> and #/roles/<name>. The
       umbrella still lists and pins, nothing more.
-      Every hop's route has a permission of its own, so a call through
-      the front ends' backend, the middleware and the core checks three
-      permissions, one in each module; a route with none is the schema
-      error it is today. A module validated alone counts a permission
-      granted only by a referenced role as an unresolved reference in its
-      summary line, beside the open questions; the umbrella run resolves
-      every reference and refuses a permission no role grants and a
-      through, via or callers naming a client or a role the identity
-      module does not hold (reference), at the entry.
+
+      Every hop's route has a permission of its own. So a call through the
+      front ends' backend, the middleware and the core checks three
+      permissions, one in each module. A route with none is the schema error
+      that it is today.
+
+      A module validated alone counts a permission granted only by a
+      referenced role as an unresolved reference in its summary line, beside
+      the open questions. The umbrella run resolves every reference. It
+      refuses these at the entry (reference):
+
+      - a permission that no role grants;
+      - a through, via or callers that names a client or a role that the
+        identity module does not hold.
     consequences: |
       An estate has one place where its clients and roles are written and
       one trust domain, and the modules that enforce permissions keep
@@ -46,26 +52,27 @@ decisions:
       umbrella run. A route that forwarded a call without a permission of
       its own is now an error, which is the fail-closed rule applied at
       every hop.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-107.yaml#/decisions/ADR-107/why]
     why: |
-      A module rather than the umbrella, because the estate's decision 2
-      made the umbrella a list of modules with their versions and nothing
-      copied into it, and a clients object in it would be the one
-      exception, with a second place for a thing the modules reference;
-      an identity service is a module of the estate already, with the
-      exchange operation ADR-097 gives it, so its specification is where
-      the clients and the roles belong. A permission per hop rather than
-      one at the last, because a hop with no permission admits every
-      caller that reaches it, which is the fail-open SA-5 refuses, and
-      because the front ends' backend and the middleware are services
-      with routes of their own that the reader extracts like any. The
-      references take the estate's form rather than a copy of the role
-      into each module, because a copy is a second place to say one
-      thing. Compiler test: a reference the validator cannot resolve
-      alone is a counted gap and the module is still read; a reference
-      the umbrella run cannot resolve is an error at the entry.
-      Acceptance test: the identity module's techspec shows the one
-      client table and the one matrix for the estate, and each module's
-      techspec shows which of its permissions each referenced role
-      reaches.
+      A module, and not the umbrella. The estate's decision 2 made the
+      umbrella a list of modules with their versions, and nothing copied
+      into it. A clients object in it would be the one exception, with a
+      second place for a thing that the modules reference. An identity
+      service is a module of the estate already, with the exchange operation
+      that ADR-097 gives it. So its specification is where the clients and
+      the roles belong.
+
+      A permission per hop, and not one at the last. A hop with no
+      permission admits every caller that reaches it, which is the fail-open
+      that SA-5 refuses. The front ends' backend and the middleware are
+      services with routes of their own, which the reader extracts like any.
+
+      The references take the estate's form, and the role is not copied into
+      each module. A copy is a second place to say one thing.
+
+      Compiler test: a reference that the validator cannot resolve alone is
+      a counted gap, and the module is still read. A reference that the
+      umbrella run cannot resolve is an error at the entry. Acceptance test:
+      the identity module's techspec shows the one client table and the one
+      matrix for the estate. Each module's techspec shows which of its
+      permissions each referenced role reaches.
     satisfies: [SA-5]

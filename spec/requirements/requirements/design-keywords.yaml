@@ -295,7 +295,7 @@ requirements:
     needs: [NEED-1]
     why: Data passed around but never stored, a diagnostic, a summary or a token's claims, was written as an entity with a made-up key. So the generators gave it a table that nobody uses. A reader of the specification could not tell it from a stored record.
   SA-49:
-    statement: A specification shall be able to say one thing once for the whole interface. Its properties go on the wire in snake_case while it names them in camelCase. specarch validate shall refuse two properties of one object that would go on the wire under one name.
+    statement: A specification shall be able to say once, for the whole interface, that its properties go on the wire in snake_case. It still names them in camelCase. specarch validate shall refuse two properties of one object that would go on the wire under one name.
     kind: functional
     priority: should
     status: accepted
@@ -325,7 +325,7 @@ requirements:
     needs: [NEED-1]
     why: A member's address or a list of phone numbers is a value with no identity that a record holds. A design could only write its parts as loose fields of the entity, or make it an entity with a made-up key.
   SA-62:
-    statement: A specification shall be able to say one thing once for the whole system. Its roles go on the wire in upper snake case while it names them in kebab-case. specarch validate shall refuse two roles that would go on the wire under one name.
+    statement: A specification shall be able to say once, for the whole system, that its roles go on the wire in upper snake case. It still names them in kebab-case. specarch validate shall refuse two roles that would go on the wire under one name.
     kind: functional
     priority: should
     status: accepted

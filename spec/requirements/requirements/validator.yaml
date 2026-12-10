@@ -43,7 +43,7 @@ requirements:
     verification: test
     needs: [NEED-1]
   SA-5:
-    statement: Access shall be fail-closed. Every permission used is declared, and a role grants every declared permission, or the permission is public.
+    statement: Access shall be fail-closed. Every permission used is declared. Every declared permission is public, or a role grants it.
     kind: functional
     priority: must
     status: accepted

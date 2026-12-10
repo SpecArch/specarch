@@ -96,9 +96,9 @@ What the stakeholders said they need, before it was shaped into requirements, an
 | SA-55 | functional | should | accepted | specarch generate ui shall write, through specarch-gen-ui-typescript, on Next.js and Carbon, a form's child rows. It shall write the actions of a view that run an operation, with the confirmation and the reason they ask for. It shall write a form that starts an approval, and the inbox of an approval step. |
 | SA-56 | functional | should | accepted | specarch generate ui shall write, through specarch-gen-ui-typescript, on Next.js and Carbon, the server routes that forward the operations the pages call. It shall write the strings in the specification's language and every translation that the settings name. It shall write the theme as Carbon's tokens in light and dark. |
 | SA-48 | functional | should | accepted | A specification shall declare a value object under schemas: data passed around but not stored, and with no identity. A request body, a response, a message, another schema and an entity's field may refer to it. A relation may not. specarch validate shall check every use of one. |
-| SA-49 | functional | should | accepted | A specification shall be able to say one thing once for the whole interface. Its properties go on the wire in snake_case while it names them in camelCase. specarch validate shall refuse two properties of one object that would go on the wire under one name. |
+| SA-49 | functional | should | accepted | A specification shall be able to say once, for the whole interface, that its properties go on the wire in snake_case. It still names them in camelCase. specarch validate shall refuse two properties of one object that would go on the wire under one name. |
 | SA-50 | functional | should | accepted | An entity's field shall be able to hold a value object, one schema or a list of them. The value is stored in columns of the entity's row or as one JSON value, as the field's storage says. specarch validate shall refuse a value object that cannot be stored that way. |
-| SA-62 | functional | should | accepted | A specification shall be able to say one thing once for the whole system. Its roles go on the wire in upper snake case while it names them in kebab-case. specarch validate shall refuse two roles that would go on the wire under one name. |
+| SA-62 | functional | should | accepted | A specification shall be able to say once, for the whole system, that its roles go on the wire in upper snake case. It still names them in kebab-case. specarch validate shall refuse two roles that would go on the wire under one name. |
 | SA-63 | functional | must | accepted | A permission shall be able to imply other permissions. Every check of what a role grants shall count what its permissions imply. specarch extract permissions shall read a permission table's pattern rules into permissions named with a fixed rule. It reads them with the implications that pattern inclusion gives, and each route's one permission. |
 | SA-65 | functional | must | accepted | A specification shall be able to name an element of another specification through a dependency. specarch validate shall check such a reference against that specification when the same run gives it. When it does not, validate shall count the reference as unresolved, not as an error. |
 | SA-66 | functional | must | accepted | An estate file shall list the specifications of an estate's modules by name, each with its folder and the version that the estate holds. specarch validate, gaps and document techspec shall read every module through it, and check each against its entry. |
@@ -199,7 +199,7 @@ What the stakeholders said they need, before it was shaped into requirements, an
 | SA-2 | functional | must | accepted | Every reference inside a specification shall resolve to an object of the right kind in the same specification, wherever its file is in the tree. |
 | SA-3 | functional | must | accepted | Every check constraint, condition of a unique constraint and formula shall parse and type-check in the fixed expression language. |
 | SA-4 | functional | must | accepted | Every worked example's formula, evaluated on its inputs with exact arithmetic, shall give its expected value. |
-| SA-5 | functional | must | accepted | Access shall be fail-closed. Every permission used is declared, and a role grants every declared permission, or the permission is public. |
+| SA-5 | functional | must | accepted | Access shall be fail-closed. Every permission used is declared. Every declared permission is public, or a role grants it. |
 | SA-6 | interface | must | accepted | Every problem shall be reported, one line each, with file, line, YAML path and rule. The exit status is 0 when valid, 1 when invalid, and 2 on a usage or read error. |
 | SA-9 | constraint | must | accepted | A specification and its implementations shall be separate files; a specification holds no stack-specific key and an implementation file adds no design. |
 | SA-10 | functional | must | accepted | An implementation file's implements and pointers shall resolve in the specification it names, at the same version. |
@@ -775,7 +775,7 @@ Acceptance criteria:
 
 ### SA-49
 
-A specification shall be able to say one thing once for the whole interface. Its properties go on the wire in snake_case while it names them in camelCase. specarch validate shall refuse two properties of one object that would go on the wire under one name.
+A specification shall be able to say once, for the whole interface, that its properties go on the wire in snake_case. It still names them in camelCase. specarch validate shall refuse two properties of one object that would go on the wire under one name.
 
 Kind: functional; priority: should; status: accepted; verified by test; refines NEED-2.
 
@@ -809,7 +809,7 @@ Acceptance criteria:
 
 ### SA-62
 
-A specification shall be able to say one thing once for the whole system. Its roles go on the wire in upper snake case while it names them in kebab-case. specarch validate shall refuse two roles that would go on the wire under one name.
+A specification shall be able to say once, for the whole system, that its roles go on the wire in upper snake case. It still names them in kebab-case. specarch validate shall refuse two roles that would go on the wire under one name.
 
 Kind: functional; priority: should; status: accepted; verified by test; refines NEED-2.
 
@@ -2421,7 +2421,7 @@ Acceptance criteria:
 
 ### SA-5
 
-Access shall be fail-closed. Every permission used is declared, and a role grants every declared permission, or the permission is public.
+Access shall be fail-closed. Every permission used is declared. Every declared permission is public, or a role grants it.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-1.
 

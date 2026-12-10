@@ -1854,10 +1854,10 @@ The sources this build reads:
   `{}` becomes true. Values with no field that the meta-model holds
   become true, with a line.
 
-  A component schema of type object can have at least one property
+  Take a component schema of type object with at least one property
   that the meta-model can hold. It becomes an entity when an
-  operation's 201 response answers it. So does one that a path with a
-  parameter answers as it is. Its primary key is a must question, and
+  operation's 201 response answers it. It also becomes an entity when
+  a path with a parameter answers it as it is. Its primary key is a must question, and
   a reference to it is a reference to the entity. Any other such
   schema becomes a schema under `schemas`, with no question about a
   key (ADR-063, ADR-077). A reference to it is a reference to the
@@ -1897,9 +1897,9 @@ The sources this build reads:
   key.
 
   The reader reads an operation that carries `x-dxlib-endpoint-type`
-  in dxlib's dialect (ADR-076). Its permission is the one name that
-  its `x-dxlib-privileges` lists. The name must be lower-case words
-  joined by dots, and not `public`. The reader declares every such
+  in dxlib's dialect (ADR-076). Its `x-dxlib-privileges` can list one
+  name. When that name is lower-case words joined by dots and not
+  `public`, it is the permission. The reader declares every such
   permission, citing the first operation that checks it. Its
   description and the role that grants it are must questions.
 
@@ -1908,12 +1908,19 @@ The sources this build reads:
   `GLOBAL.SET_MAINTENANCE_MODE`, `EVERYTHING`). The fixed rule of
   ADR-076 maps it: the name in lower case, with every underscore a
   dot. The reader declares that permission as inferred, with the rule
-  as its why, citing the operation. Each of these is a must question
-  on the operation's permission, and the reader never writes it as
-  public. They are none, more than one, or a name of another form. So
-  is a name that the rule makes into no permission name, and two names
-  that give one permission. So are `public` and a value that is not a
-  list of names. A name listed twice counts once. The question on an
+  as its why, citing the operation.
+
+  These are each a must question on the operation's permission, and
+  the reader never writes the permission as public:
+
+  - no name, or more than one name;
+  - a name of another form;
+  - a name that the rule makes into no permission name;
+  - two names that give one permission;
+  - `public`;
+  - a value that is not a list of names.
+
+  A name listed twice counts once. The question on an
   operation with no privilege names its middlewares when
   `x-dxlib-middlewares` lists them.
 

@@ -13,18 +13,19 @@ the evaluator validate uses, and prints what it computed:
     min(decimal(daysLate, 0) * dailyRate, replacementCost) = "25.00"
     result "25.00", expected "25.00"
 
-A summary line first, then each example: its inputs, one line per
-operation and call of the formula in the order it was computed, and the
-result beside the expected value. A literal or a name is no step; the
-operand of && or || that is not read and the branch of ?: that is not
-taken are not printed. Each value is written as a worked example writes
-it, so it can be copied into one: a decimal in quotes at the scale the
-formula gives it, a date, an instant and a duration in quotes.
+A summary line comes first, then each example. It shows its inputs, one
+line per operation and call of the formula in computed order, and the
+result beside the expected value. A literal or a name is no step. The
+unread operand of && or || and the untaken branch of ?: are not printed.
+Each value is written as a worked example writes it, so you can copy it
+into one. A decimal is in quotes at the formula's scale. A date, instant
+and duration are in quotes.
 
-An example is pass, fail, cannot be computed (the formula fails, such as
-a division by zero, after the steps computed before it) or cannot be read
-(an input or the expected value does not fit its field). Any but pass
-exits 1, as do the errors of the specification, printed first.
+An example is pass, fail, cannot be computed or cannot be read. Cannot
+be computed means the formula fails, such as a division by zero, after
+the steps before it. Cannot be read means an input or the expected value
+does not fit its field. Any but pass exits 1, as do the errors of the
+specification, printed first.
 
   specarch try lateFee --example "one week late" spec/
 
@@ -33,20 +34,17 @@ evaluates one example by its name.
   specarch try lateFee --inputs '{ daysLate: 30, dailyRate: "0.50", replacementCost: "25.00" }' spec/
 
 evaluates the formula once on the inputs given, written as an example's
-inputs are, and prints the result with no expected value; to keep it,
-write it under the algorithm's examples with the expected value it should
-have.
+inputs are. It prints the result with no expected value. To keep it,
+write it under the algorithm's examples with its expected value.
 
   specarch try lateFee --file proposal.yaml spec/
 
 reads the algorithm from proposal.yaml, a design fragment holding
-algorithms, in place of the specification's: each key the file gives
-takes the place of the specification's key and the others are kept, so a
-file that gives only a new formula is tried on the examples the
-specification already holds. The specification is validated with it in
-place, so a problem of the proposal is a line at the file; nothing is
-written.
+algorithms, in place of the specification's. Each key the file gives
+replaces the specification's and the others are kept. So a file with
+only a new formula is tried on the specification's examples. The
+specification is validated with it in place, so a problem of the
+proposal is a line at the file; nothing is written.
 
-With --json the evaluations come as data under try: each with its
-inputs, its steps with their line and column in the file, its result,
-its expected value and its outcome.
+With --json the evaluations come as data under try. Each has its inputs,
+its steps with line and column, its result, expected value and outcome.

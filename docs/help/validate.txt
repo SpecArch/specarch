@@ -8,21 +8,23 @@ one line, the form compilers use:
 
   design/entities/order.yaml:12:17: error: /entities/Order/relations/customer/target: relation_target: Custmer is not an entity of the specification; did you mean Customer? [relation_target@design/entities/order.yaml#/entities/Order/relations/customer/target]
 
-file:line:column, the severity, the YAML path of the entry, the rule, one
-sentence saying what is wrong and how to fix it, and the problem's id,
-which stays the same while lines move. The last line, on standard error,
-gives the counts.
+file:line:column, the severity and the entry's YAML path, then the rule.
+One sentence says what is wrong and how to fix it. The problem's id
+stays the same while lines move. The last line, on standard error, gives
+the counts.
 
-The severities: error (invalid; document and generate refuse it, approve
-too), warning (valid, but something is missing or doubtful), question (an
-open question of the specification) and note.
+The severities are error, warning, question and note. error is invalid:
+document, generate and approve refuse it. warning is valid, but
+something is missing or doubtful. question is an open question of the
+specification.
 
-Beyond the JSON Schema, it checks references across the tree, fail-closed
-access (an operation with no permission is an error), the boundary
-between design and implementation, a binding the design has nothing for
-(technology_unjustified), expressions and their types, worked
-examples evaluated to the last digit, concrete integer types, the test
-scenarios each subject needs, citations and traceability.
+Beyond the JSON Schema, it checks references across the tree and
+fail-closed access, where an operation with no permission is an error.
+It checks the design and implementation boundary and a binding the
+design has nothing for (technology_unjustified). It checks expressions
+and their types, worked examples to the last digit and concrete integer
+types. It checks the test scenarios each subject needs, citations and
+traceability.
 
 An incomplete specification is still read: every gap is a problem, never
 a refusal to read the rest. Fix an error at the file and line it names,
@@ -36,10 +38,10 @@ confirms it writes, beside the stakeholders:
 
   stakeholdersComplete: { by: <stakeholder>, date: "YYYY-MM-DD", source: <source> }
 
-by is a stakeholder of the specification; source, when given, is a
-declared source, such as the kickoff interview, and a confirmation taken
-where no declared source records it leaves source out. A must question
-that blocks the stakeholders holds the warning and the banner. A
+by is a stakeholder of the specification. source, when given, is a
+declared source, such as the kickoff interview. Leave source out for a
+confirmation that no declared source records. A must question that
+blocks the stakeholders holds the warning and the banner. A
 specification that lists no stakeholders is told to list them first. A
 file on a meta-model before 1.0.0 is not warned, since its schema has no
 stakeholdersComplete.

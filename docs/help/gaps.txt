@@ -2,19 +2,19 @@ Open questions, decisions and approval
 
   specarch gaps <folder>...
 
-prints the open questions document: the counts by priority, the decisions
-each stakeholder must take and the material each must provide, then every
-question by stage, with who decides, what it blocks, its options and the
-decision that opened it; then the references into other specifications
-that do not resolve, and which documents and code targets are ready,
-drafts or waiting.
+prints the open questions document: the counts by priority, the
+decisions each stakeholder must take and the material each must provide.
+Then it prints every question by stage, with who decides, what it
+blocks, its options and the decision that opened it. Then come
+unresolved references into other specifications, and which documents and
+code targets are ready, drafts or waiting.
 
   specarch gaps --next <folder>...
 
 prints only the question to ask next in each specification, ranked by
-what its answer unblocks, with why it is asked, each option with what
-choosing it leads to (its consequences), and the decide command that
-records the answer; specarch help asking is how to put it to a person.
+what its answer unblocks. It gives why it is asked, each option with its
+consequences, and the decide command that records the answer. specarch
+help asking says how to put it to a person.
 
 A question is written in the specification, under questions, when a
 source does not say something or two sources disagree:
@@ -33,8 +33,8 @@ answers; the answer is recorded with
   specarch decide Q-1 --by writer --answer "30 days" spec/
 
 which writes the decision record design/decisions/<ID>.yaml under the
-next ID, takes the question out, and prints the entries the question
-blocked, to be written from the answer; the specification lists design
+next ID and takes the question out. It prints the entries the question
+blocked, to be written from the answer. The specification lists design
 among its stages and has a design/ folder. Then validate again.
 
 When the documents are written and read, the stakeholder who read them
@@ -42,13 +42,13 @@ approves:
 
   specarch approve --by writer --session SES-1 spec/
 
-It refuses a specification with errors, with an open must or should
-question, or whose documents differ from what it says now, and a role
-never heard (unheard: no communication, session, interview or decision
-names it). --session names the session, test session or communication
-record in which the role read the documents, which must list it
-(approval_session). It warns, going ahead, while no role has confirmed
-that the stakeholder list is complete (stakeholdersComplete; specarch
-help validate), and when no session is named. The record
-holds a digest of the files, so any later change voids it. generate runs
-only on an approved specification.
+It refuses a specification with errors or with an open must or should
+question. It refuses one whose documents differ from what it says now,
+and a role never heard. unheard means no communication, session,
+interview or decision names the role. --session names the session, test
+session or communication record in which the role read the documents,
+which must list it (approval_session). It warns, going ahead, while no
+role has confirmed that the stakeholder list is complete
+(stakeholdersComplete; specarch help validate), and when no session is
+named. The record holds a digest of the files, so any later change voids
+it. generate runs only on an approved specification.

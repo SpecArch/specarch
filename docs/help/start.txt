@@ -70,36 +70,35 @@ since each says something no other key says:
 
 The lean profile
 
-On full, the default, every test the design implies and nobody has
-written is an error: the success of each operation and command
-(test_golden_missing), and each case derived from it, such as a field
-missing, a value of the wrong form, or a caller without the permission
-(test_case_missing). The draft above has five. On lean they are warnings,
-so a small tool or an internal daemon can validate, be documented and
-be shown before its tests are written. Every other rule is as on full,
-and one warning at info.profile says the profile is lean and what it
-relaxes.
+On full, the default, every test the design implies and nobody wrote is
+an error. These are the success of each operation and command
+(test_golden_missing). They are also each case derived from it
+(test_case_missing), such as a missing field, a wrong form or a caller
+without the permission. The draft above has five. On lean they are
+warnings, so a small tool or an internal daemon can validate, be
+documented and be shown before its tests are written. Every other rule
+is as on full, and one warning at info.profile says the profile is lean
+and what it relaxes.
 
 A daemon or a scheduled program
 
-A program a service manager starts and watches, a daemon kept running or
-a loop started on a schedule, is a process under processes, not a
-command: it names no permission, since nobody calls it, and its tests
-are its start, its signals, a setting missing, its exit statuses, a
-restart after a crash and the crash loop it is given up after. The work
-it does is a job it runs, which keeps its role. specarch help format and
+A program a service manager starts and watches is a process under
+processes, not a command. It is a daemon kept running or a loop started
+on a schedule. It names no permission, since nobody calls it. Its tests
+are its start, signals, a missing setting, exit statuses, a restart
+after a crash and the crash loop it is given up after. The work it does
+is a job it runs, which keeps its role. specarch help format and
 docs/conventions.md (Processes) say how to write one.
 
 The application's document, its files and a health check
 
 A server that also serves a browser application answers a few GETs that
-are no operation: the application's document, the files under a folder
-and a health probe. Each is a route under routes: its path, what it
-serves (application, files or health), its permission and its caching;
-an application route carries the content security policy, with the word
-nonce where the nonce made for each response goes. Each route is a
-subject of tests. docs/conventions.md (Fixed routes) says how to write
-one.
+are no operation. They are the application's document, the files under a
+folder and a health probe. Each is a route under routes, with its path,
+what it serves (application, files or health), permission and caching.
+An application route carries the content security policy, with the word
+nonce where each response's nonce goes. Each route is a subject of
+tests. docs/conventions.md (Fixed routes) says how to write one.
 
 Writing the tests
 
@@ -113,7 +112,7 @@ Then
   specarch derive notes
 
 writes a draft test for each of them, with origin: inferred and the
-given, when and then the derivation words; complete each one and remove
+derivation words as given, when and then. Complete each one and remove
 what does not hold. derive refuses a specification that keeps its tests
 in specarch.yaml.
 

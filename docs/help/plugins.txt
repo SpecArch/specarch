@@ -2,9 +2,9 @@ Plug-ins
 
 Code targets are separate programs on PATH, named specarch-gen-<target>
 or specarch-gen-<target>-<stack>. specarch generate runs the first of
-that name found in PATH order, with the request on its standard input; a
-plug-in answers with JSON on standard output (the files, and the problems
-it found) and never touches the disk itself.
+that name in PATH order, with the request on standard input. A plug-in
+answers with JSON on standard output (the files and problems it found)
+and never touches the disk.
 
 Install each at the same release tag as specarch:
 
@@ -16,8 +16,9 @@ capabilities and this topic ask every plug-in found; one built before
 --capabilities existed is listed with the reason, and still generates.
 
 This release has sixteen: openapi, sql, seed, sqlc, scripts, register,
-deploy, go-dxlib, bpmn, tests-go, tests-swift, tests-dart (the tests
-target for each stack), ui (web, plain JavaScript), ui-typescript,
-ui-vue-htm and ui-swiftui (the ui target on Next.js with Carbon, on Vue's
-runtime-only build with htm and no build step, and SwiftUI for the
-iPhone).
+deploy, go-dxlib and bpmn. The others are tests-go, tests-swift,
+tests-dart (the tests target for each stack), ui (web, plain
+JavaScript), ui-typescript, ui-vue-htm and ui-swiftui. ui-typescript is
+the ui target on Next.js with Carbon. ui-vue-htm is it on Vue's
+runtime-only build with htm and no build step, and ui-swiftui is SwiftUI
+for the iPhone.

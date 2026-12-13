@@ -39,11 +39,11 @@ the first is
   specarch gaps notes/
   specarch document techspec --out notes/docs notes/
 
-4. Code needs more than this: an implementation file under
-implementation/<stack>/, listed in stages, naming the stack and each
-target's output folder (specarch help format), the plug-in on PATH
-(specarch help plugins), and an approved specification (specarch help
-gaps). Then
+4. Code needs more than this. It needs an implementation file under
+implementation/<stack>/, listed in stages. That file names the stack and
+each target's output folder (specarch help format). It needs the plug-in
+on PATH (specarch help plugins) and an approved specification (specarch
+help gaps). Then
 
   specarch generate sql --dry-run notes/
 

@@ -4,16 +4,17 @@ A system that exists already gets its specification from what it has:
 
   specarch extract <source> --out <folder> <path>...
 
-reads one surface into a partial specification tree. The sources:
-outline, database (a catalogue dump), router (a route table), documents
-(a Markdown, PDF, Word, PowerPoint, Excel or email file, each cited
-by its own clauses: a section number, a page, a slide, a cell range or
-an attachment), tables (CSV, TSV or Excel registers, one entity per
-register with the types inferred from every value of every file, the
-files of one register named by --entity, its template by --template
-and its instructions by --instructions), openapi, permissions (a
-permission table), pages (a file-system router), workflows (BPMN 2.0,
-or a workflow table with --table), gateway, systemd (service and timer
+reads one surface into a partial specification tree. The sources are
+outline, database (a catalogue dump), router (a route table) and
+documents. Documents are Markdown, PDF, Word, PowerPoint, Excel or email
+files, each cited by its own clauses. A clause is a section number, a
+page, a slide, a cell range or an attachment. The sources also are
+tables (CSV, TSV or Excel registers, one entity per register, types
+inferred from every value of every file). --entity names the files of
+one register, --template its template and --instructions its
+instructions. The rest are openapi, permissions (a permission table),
+pages (a file-system router) and workflows (BPMN 2.0, or a workflow
+table with --table). They are also gateway, systemd (service and timer
 units), go, swift, javascript and dart (code-facts dumps).
 
   specarch facts <language> <folder> <dump>
@@ -27,15 +28,15 @@ joins the trees into one, and validate and gaps show what is open.
 
 Every element carries its origin: stated, citing the document section or
 code line it came from; inferred, with the reason; or decided. What a
-source does not say is a question, never a guess; where a document and
+source does not say is a question, never a guess. Where a document and
 the code disagree, both are kept as a question for the owner. Nothing is
 invented to fill a gap.
 
   specarch check <specification> <dump>...
 
-compares the specification with the dumps of the running code later, and
-fails on a difference its allowlist does not name: the CI gate that keeps
-the two equal.
+compares the specification with the dumps of the running code later. It
+fails on a difference its allowlist does not name. That is the CI gate
+that keeps the two equal.
 
 extract and merge mark each problem in the tree they write, and write the
 draft tests derive would write for it.

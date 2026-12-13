@@ -28,12 +28,13 @@ language, libraries and their licences, package layout, mappings, the
 document and code targets with their output folders, build and test
 tasks.
 
-The keywords are those of existing standards where one exists: JSON
-Schema for fields (type, properties, required, enum, format, maxLength),
-OpenAPI for endpoints (paths, parameters, requestBody, responses),
-AsyncAPI for events, ISO/IEC/IEEE 29148 for requirements. Every element
-may say why it is so and cite the sources it rests on; design elements
-name the requirements they satisfy, tests the ones they verify.
+The keywords are those of existing standards where one exists. JSON
+Schema covers fields (type, properties, required, enum, format,
+maxLength). OpenAPI covers endpoints (paths, parameters, requestBody,
+responses), AsyncAPI events and ISO/IEC/IEEE 29148 requirements. Every
+element may say why it is so and cite the sources it rests on. Design
+elements name the requirements they satisfy, and tests the ones they
+verify.
 
 Versions. Each kind of file names its format's version on its first key:
 
@@ -41,10 +42,10 @@ Versions. Each kind of file names its format's version on its first key:
   specarchImplementation: "1.0.0"   an implementation file
   specarchRecord, specarchIdiom, specarchEstate, specarchVocabulary
 
-This program writes 1.0.0 and reads 1.0.0 and any later 1.0 patch, and
-every earlier version beside it with a warning naming specarch upgrade
-(specarch version lists them). From 1.0.0 the formats follow Semantic
-Versioning: a file valid on 1.0.0 stays valid on every 1.x.
+This program writes 1.0.0 and reads 1.0.0 and any later 1.0 patch. It
+reads every earlier version beside it with a warning naming specarch
+upgrade (specarch version lists them). From 1.0.0 the formats follow
+Semantic Versioning: a file valid on 1.0.0 stays valid on every 1.x.
 
 The schemas are built into the program, so validation needs nothing else.
 An editor checks the YAML as it is typed with this first line, at the

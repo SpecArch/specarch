@@ -4,12 +4,12 @@ One entry per situation: when it happens, what to run, and the help
 topic or command that explains it. The full guide, with a worked example
 and its output for each situation, is docs/guide-by-situation.md in the
 repository (in Indonesian, docs/id/guide-by-situation.md), under the same
-ids. Two realities run through every situation: requirements are never
-fixed, so an incomplete specification is read, every gap is a problem or
-a question, and a change is a record with its cause; and users attend
-late, so every result carries a trace to its element, a remark at the
-acceptance test is a change request naming it, and the validator warns of
-a role nobody has heard.
+ids. Two realities run through every situation. First, requirements are
+never fixed. So an incomplete specification is read, every gap is a
+problem or question, and a change is a record with its cause. Second,
+users attend late. So every result carries a trace to its element, and a
+remark at the acceptance test is a change request naming it. The
+validator warns of a role nobody has heard.
 
 [new-system] Starting a new system
   Nothing exists yet. specarch init --profile lean <folder>, then
@@ -30,9 +30,10 @@ a role nobody has heard.
 
 [existing-code] Capturing from existing code and databases
   The system runs and its specification is the code. specarch extract
-  database, router, openapi, permissions, pages, workflows, gateway and
-  go; specarch facts for swift, javascript and dart; specarch merge;
-  later specarch check against the running code's dumps. Topic: extract.
+  reads database, router, openapi, permissions, pages, workflows,
+  gateway and go. specarch facts reads swift, javascript and dart. Then
+  specarch merge, and later specarch check against the running code's
+  dumps. Topic: extract.
 
 [registers] Tabular registers
   A spreadsheet people fill in, one file per period. specarch extract
@@ -47,105 +48,108 @@ a role nobody has heard.
 
 [conversation-record] Recording a conversation and who was present
   The analyst reports what a stakeholder said. specarch log writes the
-  record and asks for what is missing; specarch decide --record cites it;
-  a session record says who was invited and present; specarch document
-  communications and timeline. Topic: asking (recording what the analyst
-  reports).
+  record and asks for what is missing. specarch decide --record cites
+  it. A session record says who was invited and present. Then specarch
+  document communications and timeline. Topic: asking (recording what
+  the analyst reports).
 
 [requirement-detailed] A requirement made more detailed
   One sentence becomes entities, operations, rules and tests. satisfies
-  and verifies keep the trace; specarch validate warns of a requirement
-  nothing verifies; specarch derive drafts the missing tests; specarch
-  try evaluates an algorithm's worked examples; specarch document
+  and verifies keep the trace. specarch validate warns of a requirement
+  nothing verifies. specarch derive drafts the missing tests, specarch
+  try evaluates an algorithm's examples, then specarch document
   traceability and testplan. Topics: validate, try.
 
 [draft-before-approval] Generating a draft before approval to show users
-  Users understand a screen before a document. specarch document html
-  and techspec with the problems marked; specarch generate --unapproved
-  for a marked draft; --environment with trace: true and --out for a
-  build whose screens name their elements. Topic: generate.
+  Users understand a screen before a document. Use specarch document
+  html and techspec with the problems marked. Use specarch generate
+  --unapproved for a marked draft. Use --environment with trace: true
+  and --out for a build whose screens name their elements. Topic:
+  generate.
 
 [approving] Approving the specification
-  Questions answered, documents read. specarch document, then specarch
-  approve --by <role> --session <ID>, run by the person; a role never
+  Questions answered, documents read. Run specarch document, then the
+  person runs specarch approve --by <role> --session <ID>. A role never
   heard is refused, the session names where it read the documents, and
-  the record holds the digest and the commit. Topic: gaps.
+  the record holds the digest and commit. Topic: gaps.
 
 [building] Building the system from the specification
   specarch generate sql, seed, sqlc, scripts, openapi, go-dxlib, tests,
-  ui, bpmn and register, each a plug-in on PATH, into the folders the
-  implementation file names; specarch idioms and idioms diff for the
-  overrides; --estate for the modules of an estate. Topics: generate,
-  plugins.
+  ui, bpmn and register, each a plug-in on PATH, writes into the folders
+  the implementation file names. Use specarch idioms and idioms diff for
+  the overrides, and --estate for the modules of an estate. Topics:
+  generate, plugins.
 
 [ci] Keeping the specification and the code equal in CI
-  specarch generate --check and document --check fail on a stale file;
+  specarch generate --check and document --check fail on a stale file.
   specarch check compares the specification with the running code's
-  dumps; specarch skill --check keeps the agent skill current. Topic:
+  dumps. specarch skill --check keeps the agent skill current. Topic:
   check.
 
 [test-scripts] Bringing in the test scripts a team already has
-  specarch extract tests reads Gherkin feature files and test sheets into
-  tests, with a must question for each test's subject and for each given,
-  step or expected result a script leaves out; specarch merge keeps them.
-  Topic: extract.
+  specarch extract tests reads Gherkin feature files and test sheets
+  into tests. It asks a must question for each test's subject and each
+  given, step or expected result a script leaves out. specarch merge
+  keeps them. Topic: extract.
 
 [test-package] Running the tests in a customer's environment
-  specarch generate tests --package <environment> writes every test and
-  every derived case no test covers as requests to that environment;
-  specarch run runs it with the callers' headers and writes JUnit XML that
-  specarch log test-run maps back. Topic: run.
+  specarch generate tests --package <environment> writes every test, and
+  every derived case no test covers, as requests to that environment.
+  specarch run runs it with the callers' headers and writes JUnit XML
+  that specarch log test-run maps back. Topic: run.
 
 [test-results] Keeping the test results of each build
   specarch log test-run records a JUnit XML file under records/ as a
-  test run, each testcase mapped to its test; one that maps to none is
+  test run, each testcase mapped to its test. One that maps to none is
   kept and warned. specarch document testruns writes the failures per
-  element and per requirement, run by run. Topic: log test-run.
+  element and requirement, run by run. Topic: log test-run.
 
 [comparing-implementations] Choosing between two implementations
   specarch compare writes one table of implementation files from their
-  test runs or JUnit XML, scans and measurements under records/, each
-  missing result a gap; --out writes comparison.md and comparison.json
-  and prints the sources entry a decision cites. Topic: compare.
+  test runs or JUnit XML, scans and measurements under records/. Each
+  missing result is a gap. --out writes comparison.md and
+  comparison.json and prints the sources entry a decision cites. Topic:
+  compare.
 
 [small-change] A small change
-  A change record with its affects and impact, the edit, specarch
-  validate, specarch generate --check, specarch diff against the approved
-  version, specarch document changes. Topic: diff.
+  Write a change record with its affects and impact and make the edit.
+  Run specarch validate, specarch generate --check, specarch diff
+  against the approved version and specarch document changes. Topic:
+  diff.
 
 [large-change-late] A large change late in the life cycle
-  Analyse before anyone says yes: specarch document changes shows what
-  an open change reaches; specarch decision rests shows what rests on a
-  decision it would overturn; the analysis ends in a decision, a
-  question or a rejection; specarch diff checks the version step.
-  Topics: diff, decision rests.
+  Analyse before anyone says yes. specarch document changes shows what
+  an open change reaches. specarch decision rests shows what rests on a
+  decision it would overturn. The analysis ends in a decision, question
+  or rejection. specarch diff checks the version step. Topics: diff,
+  decision rests.
 
 [absent-user-objects] A user who was absent objects at the acceptance test
   Before the test, specarch validate warns unheard of a role no record
-  shows was heard. At the test, specarch log the objection, raise a
+  shows was heard. At the test, specarch log the objection. Raise a
   change request with phase acceptance, the build, seenAt from the trace
-  and cause unheard; the decision names it; specarch decision why shows
-  the chain. Topics: asking, decision why.
+  and cause unheard. The decision names it, and specarch decision why
+  shows the chain. Topics: asking, decision why.
 
 [approve-again] Approving again, with diff
-  The approval holds the commit it was made at; specarch diff between it
-  and the working tree lists every changed element with the record that
-  covers it; the approver reads the list and runs specarch approve again.
+  The approval holds the commit it was made at. specarch diff between it
+  and the working tree lists every changed element with its covering
+  record. The approver reads the list and runs specarch approve again.
   Topic: diff.
 
 [release] Release and release notes
-  A planned release record, the pre-release tag dropped on release,
-  specarch diff between the tagged versions, specarch document releases,
-  deployment, commissioning, handover, manual, timeline and progress; a
-  deploy is a record. Topic: diff.
+  Keep a planned release record, and drop the pre-release tag on
+  release. Run specarch diff between the tagged versions. Run specarch
+  document releases, deployment, commissioning, handover, manual,
+  timeline and progress. A deploy is a record. Topic: diff.
 
 [formats-move] A release of SpecArch moves the formats
-  specarch version names what it reads; specarch upgrade --dry-run lists
-  the changes, specarch upgrade makes them; approve again; specarch skill
-  again. Topic: upgrade.
+  specarch version names what it reads. specarch upgrade --dry-run lists
+  the changes and specarch upgrade makes them. Then approve again and
+  run specarch skill again. Topic: upgrade.
 
 [agents] Agents driving SpecArch
-  specarch guide --agent, specarch capabilities --json, --json on every
-  command, --dry-run on every command that writes, specarch model for a
-  program, specarch mcp and specarch skill for an agent's client. Topics:
-  agents, conventions.
+  Use specarch guide --agent and specarch capabilities --json. Use
+  --json on every command and --dry-run on every command that writes.
+  Use specarch model for a program, and specarch mcp and specarch skill
+  for an agent's client. Topics: agents, conventions.

@@ -1,42 +1,41 @@
 # SpecArch menurut situasi
 
-Satu tempat yang mengatakan fitur mana dipakai pada situasi nyata yang
-mana, untuk orang dan untuk agen. Setiap situasi menyebutkan kapan ia
-terjadi, apa yang dijalankan, memperlihatkan contoh singkat beserta
-keluaran yang dicetak program, menyebutkan apa yang perlu diperhatikan,
-dan menunjuk dokumen yang lebih dalam. `specarch help situations`
-mencetak situasi yang sama sebagai indeks singkat yang dibangun ke dalam
-program; `specarch help <topik>` dan `specarch help <perintah>` mencetak
-setiap bidang dan setiap perintah secara lengkap. Panduan yang sama dalam
-bahasa Inggris adalah `docs/guide-by-situation.md`, dengan id situasi yang
-sama.
+Satu tempat ini mengatakan fitur mana dipakai pada situasi nyata tertentu.
+Tempat ini untuk orang dan untuk agen. Setiap situasi menyebutkan kapan ia
+terjadi dan apa yang dijalankan. Ia memperlihatkan contoh singkat beserta
+keluaran yang dicetak program. Ia juga menyebutkan apa yang perlu
+diperhatikan, dan menunjuk dokumen yang lebih dalam.
+`specarch help situations` mencetak situasi yang sama sebagai indeks singkat
+yang dibangun ke dalam program; `specarch help <topik>` dan
+`specarch help <perintah>` mencetak setiap bidang dan setiap perintah secara
+lengkap. Panduan yang sama dalam bahasa Inggris adalah
+`docs/guide-by-situation.md`, dengan id situasi yang sama.
 
-Contoh-contohnya dijalankan pada spesifikasi di repositori ini: contoh
-peminjaman perpustakaan (`examples/library-lending`, lengkap, dengan
-catatan di sampingnya), meja peminjaman (`examples/lending-desk`, dibaca
-dari sebuah manual dan kode yang saling bertentangan, dengan pertanyaan
-terbuka) dan pemantau rilis (`examples/release-watcher`, dua daemon di
-bawah systemd), serta pada kasus konformansi di bawah `spec/tests/`.
-Keluaran perintah diperlihatkan sebagaimana program mencetaknya; daftar
-yang panjang dipotong, dengan satu baris yang menyebutkan apa yang
-menyusul, dan path absolut yang dicetak program dipendekkan menjadi path
-dari folder kerja. Program berbicara dalam bahasa Inggris pada setiap
-bahasa panduan ini.
+Contoh-contohnya dijalankan pada spesifikasi di repositori ini. Ada contoh
+peminjaman perpustakaan (`examples/library-lending`, lengkap, dengan catatan
+di sampingnya). Ada meja peminjaman (`examples/lending-desk`), dibaca dari
+manual dan kode yang saling bertentangan, dengan pertanyaan terbuka. Ada
+pemantau rilis (`examples/release-watcher`, dua daemon di bawah systemd).
+Ada juga kasus konformansi di bawah `spec/tests/`. Keluaran perintah
+diperlihatkan sebagaimana program mencetaknya. Daftar panjang dipotong,
+dengan satu baris yang menyebutkan lanjutannya. Path absolut yang dicetak
+program dipendekkan menjadi path dari folder kerja. Program berbicara dalam
+bahasa Inggris pada setiap bahasa panduan ini.
 
 ## Dua kenyataan yang diperhitungkan setiap situasi
 
 Kebutuhan tidak pernah tetap. Orang melewatkan hal-hal, mengatakan sesuatu
 yang bukan maksud mereka, dan berubah pikiran begitu melihat sistemnya.
-Karena itu spesifikasi di sini tidak pernah ditolak karena belum lengkap:
-ia tetap dibaca, setiap celah menjadi masalah atau pertanyaan terbuka pada
-entrinya, dokumen dan draf tetap ditulis darinya, dan sebuah perubahan
-adalah catatan beserta sebabnya. Pengguna datang terlambat. Orang yang
-akan memakai sistem datang pada uji terima pengguna, bukan pada rapat
-kebutuhan, dan di sana meminta perubahan. Karena itu setiap hasil yang
-dibangkitkan membawa jejak kembali ke elemen asalnya, keberatan pada uji
-terima adalah permintaan perubahan yang menyebut elemen itu, dan validator
-memperingatkan peran yang belum pernah didengar sebelum uji terima,
-sehingga pengguna yang absen setidaknya ditanya.
+Karena itu spesifikasi di sini tidak pernah ditolak karena belum lengkap: ia
+tetap dibaca. Setiap celah menjadi masalah atau pertanyaan terbuka pada
+entrinya. Dokumen dan draf tetap ditulis darinya. Sebuah perubahan adalah
+catatan beserta sebabnya. Pengguna datang terlambat. Orang yang akan memakai
+sistem datang pada uji terima pengguna, bukan pada rapat kebutuhan, dan di
+sana meminta perubahan. Karena itu setiap hasil yang dibangkitkan membawa
+jejak kembali ke elemen asalnya. Keberatan pada uji terima adalah permintaan
+perubahan yang menyebut elemen itu. Validator memperingatkan peran yang
+belum pernah didengar sebelum uji terima. Jadi pengguna yang absen
+setidaknya ditanya.
 
 | Situasi | Id |
 |---|---|
@@ -75,24 +74,24 @@ yang tahu apa yang mereka butuhkan.
     specarch document intent --out notes/docs notes
     specarch document techspec --out notes/docs notes
 
-Tulis dulu kenapa sistem ini dibangun: `--problem`, `--goal` dan
+Tulis dulu kenapa sistem ini dibangun. `--problem`, `--goal` dan
 `--out-of-scope` menulis masalah, goal dan hal yang out of scope dari
-kalimat biasa, dan di terminal init menanyakannya kalau tidak ada yang
+kalimat biasa. Di terminal, init menanyakannya kalau tidak ada yang
 diberikan. `specarch gaps --next` menanyakan masalah yang belum ditulis
-lebih dulu, lalu goal yang belum punya measure atau target, dan
+lebih dulu, lalu goal yang belum punya measure atau target.
 `specarch document intent` menulis keempatnya dalam satu halaman, yang
 pertama dibaca reviewer.
 
-`specarch init` menulis spesifikasi terkecil yang lolos validasi, dan
-tidak lebih: setiap kunci di luar itu adalah keputusan yang belum diambil
-siapa pun. Profil lean menjadikan tes yang belum ada sebagai peringatan,
-sehingga alat kecil atau daemon internal bisa divalidasi, didokumentasikan
-dan diperlihatkan sebelum tesnya ditulis; pada profil full, bawaannya,
-setiap tes yang tersirat dari rancangan adalah kesalahan sampai ditulis.
-`specarch help start` memperlihatkan entitas dan operasi pertama serta
-apa yang dilonggarkan lean; `specarch help examples` adalah contoh dari
-folder kosong sampai berkas yang dibangkitkan; `specarch help format`
-adalah tata letak berkas; `specarch help conventions` kata kuncinya.
+`specarch init` menulis spesifikasi terkecil yang lolos validasi, dan tidak
+lebih: setiap kunci di luar itu adalah keputusan yang belum diambil siapa
+pun. Profil lean menjadikan tes yang belum ada sebagai peringatan. Jadi alat
+kecil atau daemon internal bisa divalidasi, didokumentasikan dan
+diperlihatkan sebelum tesnya ditulis. Pada profil full, bawaannya, setiap
+tes yang tersirat dari rancangan adalah kesalahan sampai ditulis.
+`specarch help start` memperlihatkan entitas dan operasi pertama serta apa
+yang dilonggarkan lean. `specarch help examples` adalah contoh dari folder
+kosong sampai berkas yang dibangkitkan. `specarch help format` adalah tata
+letak berkas. `specarch help conventions` adalah kata kuncinya.
 
 **Contoh.** Pada folder baru:
 
@@ -103,18 +102,19 @@ adalah tata letak berkas; `specarch help conventions` kata kuncinya.
     notes/specarch.yaml:7:12: warning: /info/profile: profile: the specification is on the lean profile, so a test specarch derive would write and nobody has is a warning, not an error (test_golden_missing, test_case_missing), and a missing problem is asked as the first question of specarch gaps --next, not warned (problem_missing); every other rule is as on full. Write profile: full, or remove the key, to make them errors, and run specarch derive to write the tests [profile@specarch.yaml#/info/profile]
     specarch: 1 input checked: 0 errors, 1 warning
 
-**Yang perlu diperhatikan.** Tulis pemangku kepentingan lebih dulu,
-menurut peran, karena setiap pertanyaan menyebut siapa yang memutuskan dan
-setiap catatan menyebut siapa yang berbicara; validate memberi warning
-`stakeholders_unconfirmed`, dan setiap dokumen membawa banner, sampai ada
-peran yang mengonfirmasi daftarnya sudah lengkap lewat
-`stakeholdersComplete` (by, date, dan source kalau ada), supaya peran yang terlewat
-terlihat sebelum acceptance test, bukan saat UAT berjalan. Lima hal yang dilewatkan
-draf pertama adalah kesalahan pada setiap profil: kunci utama entitas,
-ringkasan operasi, deskripsi setiap respons, satu izin yang dibutuhkan
-operasi (akses tertutup kecuali diberikan) dan bilangan bulat yang
-dibatasi. Sesuatu yang belum diketahui adalah pertanyaan terbuka di bawah
-`questions`, bukan placeholder di dalam nilai.
+**Yang perlu diperhatikan.** Tulis pemangku kepentingan lebih dulu, menurut
+peran. Setiap pertanyaan menyebut siapa yang memutuskan dan setiap catatan
+menyebut siapa yang berbicara. validate memberi warning
+`stakeholders_unconfirmed`, dan setiap dokumen membawa banner. Keduanya
+berhenti saat ada peran yang mengonfirmasi daftarnya sudah lengkap lewat
+`stakeholdersComplete` (by, date, dan source kalau ada). Dengan begitu peran
+yang terlewat terlihat sebelum acceptance test, bukan saat UAT berjalan.
+Lima hal yang dilewatkan draf pertama adalah kesalahan pada setiap profil.
+Itu adalah kunci utama entitas, ringkasan operasi dan deskripsi setiap
+respons. Juga satu izin yang dibutuhkan operasi (akses tertutup kecuali
+diberikan) dan bilangan bulat yang dibatasi. Sesuatu yang belum diketahui
+adalah pertanyaan terbuka di bawah `questions`, bukan placeholder di dalam
+nilai.
 
 **Lebih dalam.** `docs/principles.md` (untuk apa SpecArch dibuat),
 `docs/stages.md` (tujuh tahap), `docs/conventions.md` (pohon dan kata
@@ -133,13 +133,13 @@ berbincang dengan analis dan analis sedang berbincang dengan pelanggan.
     specarch decide Q-3 --by desk-manager --answer "<pilihan yang diambil, lengkap>" --source <wawancara> examples/lending-desk/spec
     specarch validate examples/lending-desk
 
-`specarch gaps` mencetak setiap pertanyaan terbuka menurut tahap, siapa
-yang memutuskan, apa yang ditahannya dan keluaran mana yang siap, draf
-atau menunggu; `specarch document questions` menulis hal yang sama
-sebagai dokumen. `gaps --next` memilih satu pertanyaan yang ditanyakan
+`specarch gaps` mencetak setiap pertanyaan terbuka menurut tahap dan siapa
+yang memutuskan. Ia mencetak apa yang ditahannya dan keluaran mana yang
+siap, draf atau menunggu. `specarch document questions` menulis hal yang
+sama sebagai dokumen. `gaps --next` memilih satu pertanyaan yang ditanyakan
 berikutnya: must sebelum should, lalu yang menahan lebih banyak keluaran.
-Prosedurnya, satu pertanyaan pada satu waktu dengan dua sampai lima
-pilihan dan satu yang direkomendasikan, ada di `specarch help asking`;
+Prosedurnya, satu pertanyaan pada satu waktu dengan dua sampai lima pilihan
+dan satu yang direkomendasikan, ada di `specarch help asking`;
 `specarch help gaps` menjelaskan pertanyaan, keputusan dan penyetujuan.
 
 **Contoh.** Meja peminjaman punya delapan pertanyaan terbuka:
@@ -166,14 +166,13 @@ keputusan tanpa sumber:
     $ specarch decide Q-3 examples/lending-desk/spec --dry-run --by desk-manager --answer "Each requirement is shown met by one test of the operation it names."
     specarch decide: examples/lending-desk/spec tracks origin, so the decision must cite where the answer came from; record the answer with specarch log and give its ID with --record, or declare it under sources in specarch.yaml, as an interview with its date, and give it with --source
 
-**Yang perlu diperhatikan.** Jangan pernah menjawab pertanyaan sendiri,
-dan jangan pernah memilih di antara dua sumber yang bertentangan: orangnya
-yang memilih. Jalankan `gaps --next` lagi setelah setiap jawaban; satu
-jawaban menyelesaikan atau membuka pertanyaan lain. Bila orang yang Anda
-ajak bicara bukan peran yang disebut pertanyaan, teruskan ke orang yang
-tepat. Jawaban yang diberikan lewat chat atau telepon adalah catatan
-komunikasi lebih dulu (`conversation-record`), dan `decide --record`
-mengutipnya.
+**Yang perlu diperhatikan.** Jangan pernah menjawab pertanyaan sendiri, dan
+jangan pernah memilih di antara dua sumber yang bertentangan: orangnya yang
+memilih. Jalankan `gaps --next` lagi setelah setiap jawaban; satu jawaban
+menyelesaikan atau membuka pertanyaan lain. Kalau lawan bicara Anda bukan
+peran yang disebut pertanyaan, teruskan ke orang yang tepat. Jawaban yang
+diberikan lewat chat atau telepon adalah catatan komunikasi lebih dulu
+(`conversation-record`), dan `decide --record` mengutipnya.
 
 **Lebih dalam.** `docs/refinement.md` (pertanyaan terbuka, asal,
 keputusan yang menutup pertanyaan), `docs/questions.md` (pertanyaan
@@ -198,17 +197,18 @@ itu di beberapa tempat saling bertentangan.
 
 `extract documents` membaca satu berkas Markdown, PDF, Word (.docx),
 PowerPoint (.pptx), Excel (.xlsx) atau email (.eml) menjadi spesifikasi
-parsial, setiap elemen mengutip klausanya: nomor bagian, halaman, slide,
+parsial. Setiap elemen mengutip klausanya: nomor bagian, halaman, slide,
 rentang sel atau lampiran. `--vocabulary` menyebut kata-kata yang dipakai
 dokumen untuk jenis kalimatnya (must, shall) dan `--language` bahasanya.
 `extract outline` mencatat berkas-berkas suatu permukaan yang belum ada
 pembacanya, masing-masing sebagai klausa tanpa elemen, sehingga `gaps`
-mendaftarnya sebagai tidak menghasilkan apa-apa, bukan hilang. `specarch
-merge` menggabungkan pohon-pohon itu, menyimpan kedua sisi suatu
-pertentangan sebagai pertanyaan, dan `document comparison` memperlihatkan
-dokumen lama terhadap spesifikasi yang sudah dimurnikan: apa yang
-dipertahankan dari setiap klausa, apa yang disimpulkan, apa yang
-ditambahkan sebuah keputusan, dan klausa yang tidak dikutip apa pun.
+mendaftarnya sebagai tidak menghasilkan apa-apa, bukan hilang.
+`specarch merge` menggabungkan pohon-pohon itu dan menyimpan kedua sisi
+pertentangan sebagai pertanyaan. `document comparison` memperlihatkan
+dokumen lama terhadap spesifikasi yang sudah dimurnikan. Ia memperlihatkan
+apa yang dipertahankan dari setiap klausa dan apa yang disimpulkan. Ia juga
+memperlihatkan apa yang ditambahkan sebuah keputusan, dan klausa yang tidak
+dikutip apa pun.
 
 **Contoh.** Manual meja peminjaman:
 
@@ -224,11 +224,12 @@ tebakan.
 
 **Yang perlu diperhatikan.** Sumbernya harus sudah di-commit: pembaca
 mencatat commit yang dibacanya, dan menolak berkas dengan perubahan yang
-belum di-commit. PDF terenkripsi, berkas yang bukan formatnya menurut
-ekstensi, atau dokumen dalam bahasa yang tidak dicakup kosakata mana pun
-berakhir dengan status keluar 1 beserta alasannya; `specarch help extract`
-mendaftarnya. Tidak ada yang dikarang untuk mengisi celah: pertanyaan
-adalah pekerjaan yang tersisa, dan `interviewing` adalah cara menutupnya.
+belum di-commit. PDF terenkripsi atau berkas yang bukan formatnya menurut
+ekstensi berakhir dengan status keluar 1 beserta alasannya. Begitu juga
+dokumen dalam bahasa yang tidak dicakup kosakata mana pun.
+`specarch help extract` mendaftarnya. Tidak ada yang dikarang untuk mengisi
+celah: pertanyaan adalah pekerjaan yang tersisa, dan `interviewing` adalah
+cara menutupnya.
 
 **Lebih dalam.** `docs/extraction.md` (permukaan dan pembacanya),
 `docs/from-sources.md` (prosedur yang diikuti agen, dokumen lebih dulu),
@@ -254,16 +255,17 @@ as-built, dan dokumen yang ada mengatakan hal lain.
     specarch extract gateway --out trees/gateway sources/gateway.yaml
     specarch merge --out spec trees/*
 
-Satu pembaca per permukaan: `database` membaca dump katalog, `router`
-tabel rute yang dicetak router yang sudah dibangun, `openapi` dokumen
-OpenAPI, `permissions` tabel yang dibaca pemeriksaan yang berjalan,
-`pages` folder router berbasis sistem berkas, `workflows` BPMN 2.0,
-`gateway` tabel sebuah gateway, dan `go` mengurai sumber Go pada dxlib,
-`net/http` dan router-router yang umum. Swift, JavaScript dan Dart dibaca
-lewat dump fakta kode yang ditulis `specarch facts <bahasa>` dari folder
-yang sudah di-commit, dibaca oleh `extract swift`, `extract javascript`
-dan `extract dart`. `examples/lending-desk/extract.sh` menjalankan setiap
-pembaca pada contoh itu dan menggabungkannya.
+Ada satu pembaca per permukaan. `database` membaca dump katalog, dan
+`router` membaca tabel rute yang dicetak router yang sudah dibangun.
+`openapi` membaca dokumen OpenAPI, dan `permissions` membaca tabel yang
+dibaca pemeriksaan yang berjalan. `pages` membaca folder router berbasis
+sistem berkas, `workflows` BPMN 2.0, dan `gateway` tabel sebuah gateway.
+`go` mengurai sumber Go pada dxlib, `net/http` dan router-router yang umum.
+Swift, JavaScript dan Dart dibaca lewat dump fakta kode.
+`specarch facts <bahasa>` menulisnya dari folder yang sudah di-commit, lalu
+`extract swift`, `extract javascript` dan `extract dart` membacanya.
+`examples/lending-desk/extract.sh` menjalankan setiap pembaca pada contoh
+itu dan menggabungkannya.
 
 **Contoh.** Penggabungan delapan pohon meja peminjaman:
 
@@ -276,11 +278,11 @@ pembaca pada contoh itu dan menggabungkannya.
     tree trees/database: Database of examples/lending-desk/sources/code/migrations, on the code, printed side: 6 elements and 4 questions
     tree trees/router: Routes of examples/lending-desk/sources/code, on the code, printed side: 12 elements and 15 questions
 
-Lalu merge.txt menyebutkan, satu baris masing-masing, pertanyaan mana
-dari satu pohon yang dijawab pohon lain (`answered: Q-2 of trees/manual,
-on #/entities/Members/primaryKey, is left out; Database of
-examples/lending-desk/sources/code/migrations gives it`), mana yang
-ditanyakan dua pohon sekaligus (`asked twice`), dan mana yang digabungkan.
+Lalu merge.txt menyebutkan, satu baris masing-masing, pertanyaan mana dari
+satu pohon yang dijawab pohon lain. Contohnya:
+`answered: Q-2 of trees/manual, on #/entities/Members/primaryKey, is left out; Database of examples/lending-desk/sources/code/migrations gives it`.
+Ia juga menyebut mana yang ditanyakan dua pohon sekaligus (`asked twice`),
+dan mana yang digabungkan.
 
 **Yang perlu diperhatikan.** Sumber yang dibaca pada satu commit terpaku
 padanya: dump yang dibuat ulang dari commit lain, clone dangkal atau path
@@ -298,10 +300,10 @@ diambil setiap pembaca bahasa dan apa yang tetap pada pencetak),
 <!-- situation: registers -->
 ## Register tabular
 
-**Kapan terjadi.** Sebagian sistem adalah spreadsheet yang diisi orang:
-register pinjaman per kuartal, daftar aset per lokasi, satu berkas per
-periode, dengan templat dan lembar petunjuk di suatu tempat. Kolomnya
-adalah entitas yang belum pernah ditulis siapa pun.
+**Kapan terjadi.** Sebagian sistem adalah spreadsheet yang diisi orang.
+Contohnya register pinjaman per kuartal atau daftar aset per lokasi: satu
+berkas per periode, dengan templat dan lembar petunjuk di suatu tempat.
+Kolomnya adalah entitas yang belum pernah ditulis siapa pun.
 
 **Apa yang dijalankan.**
 
@@ -311,12 +313,12 @@ adalah entitas yang belum pernah ditulis siapa pun.
     specarch check spec docs/loans-2026-q3.csv
 
 `extract tables` membaca berkas CSV, TSV dan Excel dari satu register
-menjadi satu entitas yang kolomnya adalah kolom-kolom register, tiap
-tipe, wajib atau tidak dan nilainya disimpulkan dari setiap nilai setiap
-berkas dan dikutip pada berkas, lembar dan kolomnya; templat dan petunjuk
+menjadi satu entitas. Kolom entitas adalah kolom-kolom register. Tiap tipe,
+wajib atau tidak dan nilainya disimpulkan dari setiap nilai setiap berkas.
+Semua itu dikutip pada berkas, lembar dan kolomnya. Templat dan petunjuk
 memberi pernyataan kolom-kolomnya. `generate register`, plug-in
-`specarch-gen-register`, menulis kembali register sebagai templat yang
-diisi orang, dan `specarch check` membandingkan berkas yang terisi dengan
+`specarch-gen-register`, menulis kembali register sebagai templat yang diisi
+orang, dan `specarch check` membandingkan berkas yang terisi dengan
 entitasnya.
 
 **Contoh.** Berkas satu kuartal, ditulis dengan byte order mark, akhir
@@ -344,11 +346,11 @@ ditolak.
 <!-- situation: daemons -->
 ## Daemon dan unit layanan
 
-**Kapan terjadi.** Sistem tidak punya pengguna di layar: ia adalah proses
-yang dijalankan dan diawasi pengelola layanan, pekerjaan yang dijalankan
-timer setiap malam, pemantau yang menanyai registri. Tak ada yang
-memanggilnya, jadi tak ada di dalamnya yang membutuhkan izin, dan yang
-dibutuhkannya adalah aturan restart, sinyalnya, status keluarnya,
+**Kapan terjadi.** Sistem tidak punya pengguna di layar. Ia adalah proses,
+dan pengelola layanan menjalankan serta mengawasinya. Contohnya pekerjaan
+yang dijalankan timer setiap malam, atau pemantau yang menanyai registri.
+Tak ada yang memanggilnya, jadi tak ada di dalamnya yang membutuhkan izin.
+Yang dibutuhkannya adalah aturan restart, sinyalnya, status keluarnya,
 setelannya dan sebuah monitor.
 
 **Apa yang dijalankan.**
@@ -358,10 +360,10 @@ setelannya dan sebuah monitor.
     specarch document operations --out docs spec
     specarch document deployment --out docs spec
 
-Sebuah proses ditulis di bawah `processes`: cara ia berjalan (selalu,
-terjadwal atau sesuai permintaan), pekerjaan yang dijalankannya, setelan
-yang dibacanya, sinyal dan status keluar yang dihormatinya, kapan ia
-di-restart dan batas setelah mana ia ditinggalkan, kesehatannya dan
+Sebuah proses ditulis di bawah `processes`. Isinya cara ia berjalan (selalu,
+terjadwal atau sesuai permintaan), pekerjaan yang dijalankannya dan setelan
+yang dibacanya. Juga sinyal dan status keluar yang dihormatinya, kapan ia
+di-restart, dan batas setelah mana ia ditinggalkan. Juga kesehatannya dan
 monitornya. `extract systemd` membaca unit `.service` dan `.timer` ke
 dalamnya, mengutip setiap baris. Panduan operasi menulis daftar periksa
 harian, setiap monitor beserta tanggapan ketika sasarannya terlewat, dan
@@ -379,12 +381,12 @@ host-nya.
     not derived: 6 draft tests for process releaseWatcher, held up by Q-2, Q-3; the validator warns for them until the questions are answered
 
 **Yang perlu diperhatikan.** Apa yang diserahkan unit kepada bawaan host
-menjadi pertanyaan: batas restart bila tidak ditulis, arti setiap status
-keluar, jadwal yang diberikan ekspresi kalender pada host yang jamnya UTC.
-`ExecStart=`, `User=` dan `WantedBy=` adalah cara satu host
-menjalankannya, yang tempatnya di deployment berkas implementasi, bukan di
-rancangan. Rahasia di berkas lingkungan menjadi setelan, tidak pernah
-nilainya. Profil lean cocok untuk daemon internal sampai tesnya ditulis.
+menjadi pertanyaan. Contohnya batas restart bila tidak ditulis, arti setiap
+status keluar, atau jadwal ekspresi kalender pada host yang jamnya UTC.
+`ExecStart=`, `User=` dan `WantedBy=` adalah cara satu host menjalankannya,
+yang tempatnya di deployment berkas implementasi, bukan di rancangan.
+Rahasia di berkas lingkungan menjadi setelan, tidak pernah nilainya. Profil
+lean cocok untuk daemon internal sampai tesnya ditulis.
 
 **Lebih dalam.** `examples/release-watcher/README.md`,
 `docs/conventions.md` (Processes), `docs/deployment.md`.
@@ -393,10 +395,10 @@ nilainya. Profil lean cocok untuk daemon internal sampai tesnya ditulis.
 ## Mencatat percakapan dan siapa yang hadir
 
 **Kapan terjadi.** Analis berbicara dengan pemangku kepentingan, lewat
-rapat, chat, email atau telepon, dan melaporkannya di chat dengan kata-kata
-bebas: "Saya tanya soal batasnya; ketua dewan menjawab lima pada 10:15
-lewat chat". Nanti seseorang akan bertanya apa yang dikatakan, oleh siapa,
-kapan, dan apakah orang yang memakai sistem pernah ada di ruangan.
+rapat, chat, email atau telepon. Ia melaporkannya di chat dengan kata-kata
+bebas: "Saya tanya soal batasnya; ketua dewan menjawab lima pada 10:15 lewat
+chat". Nanti seseorang akan bertanya apa yang dikatakan, oleh siapa, kapan,
+dan apakah orang yang memakai sistem pernah ada di ruangan.
 
 **Apa yang dijalankan.**
 
@@ -406,16 +408,17 @@ kapan, dan apakah orang yang memakai sistem pernah ada di ruangan.
     specarch document communications --out docs spec
     specarch document timeline --out docs spec
 
-`specarch log` menulis satu catatan komunikasi, `records/communications/
-COM-<n>.yaml`, dari opsinya saja: siapa (peran, dan label orang yang
-dibuang dari dokumen untuk semua orang), kapan (instan beserta offsetnya),
-bagaimana (saluran), apa (answer, question, request, information,
-objection), kata-katanya dan apakah verbatim atau ringkasan, berkas bukti
-di bawah `records/` beserta SHA-256-nya, dan apa yang disentuhnya. Rapat
-adalah catatan sesi dengan siapa yang diundang dan hadir; sesi uji dan
-deploy adalah catatan tersendiri. `document communications` adalah
-riwayat per pemangku kepentingan dan per kebutuhan; `document timeline`
-setiap peristiwa, dari catatan dan spesifikasi, dalam satu urutan waktu.
+`specarch log` menulis satu catatan komunikasi,
+`records/communications/ COM-<n>.yaml`, dari opsinya saja. Isinya siapa
+(peran, dan label orang yang dibuang dari dokumen untuk semua orang) dan
+kapan (instan beserta offsetnya). Lalu bagaimana (saluran) dan apa (answer,
+question, request, information, objection). Lalu kata-katanya, dan apakah
+verbatim atau ringkasan. Terakhir berkas bukti di bawah `records/` beserta
+SHA-256-nya, dan apa yang disentuhnya. Rapat adalah catatan sesi dengan
+siapa yang diundang dan hadir; sesi uji dan deploy adalah catatan
+tersendiri. `document communications` adalah riwayat per pemangku
+kepentingan dan per kebutuhan; `document timeline` setiap peristiwa, dari
+catatan dan spesifikasi, dalam satu urutan waktu.
 
 **Contoh.** Separuh fakta diberikan:
 
@@ -432,17 +435,17 @@ Semuanya diberikan, catatan ditulis dan baris keputusannya dicetak:
     records/communications/COM-1.yaml
     next: specarch decide Q-1 --by library-board --answer "Must: a release without the limit is not acceptable. It is shown met by refusing a sixth loan." --record COM-1 project
 
-**Yang perlu diperhatikan.** Perintah ini tidak menebak apa pun: waktu
-tanpa tanggal atau offset ditanyakan kembali, peran adalah salah satu
-pemangku kepentingan spesifikasi dan tidak pernah nama, dan agen
-menanyakan kepada analis persis apa yang dikatakan setiap baris `missing`.
-Berkas bukti yang berubah setelah dicatat gagal validasi dengan hash yang
-dimilikinya sekarang. Telepon tanpa notula tetap catatan, ditandai sebagai
-dicatat tanpa bukti. Sejak hari pertama, validate memperingatkan
-`unheard` pada pemangku kepentingan yang dibutuhkan kebutuhan yang
-diterima dan tidak ada catatan yang memperlihatkan ia pernah didengar
-(`absent-user-objects`); selama belum ada catatan sama sekali,
-peringatannya menyarankan untuk mulai dengan mencatat percakapan pertama.
+**Yang perlu diperhatikan.** Perintah ini tidak menebak apa pun. Waktu tanpa
+tanggal atau offset ditanyakan kembali. Peran adalah salah satu pemangku
+kepentingan spesifikasi dan tidak pernah nama. Agen menanyakan kepada analis
+persis apa yang dikatakan setiap baris `missing`. Berkas bukti yang berubah
+setelah dicatat gagal validasi dengan hash yang dimilikinya sekarang.
+Telepon tanpa notula tetap catatan, ditandai sebagai dicatat tanpa bukti.
+Sejak hari pertama, validate memperingatkan `unheard`
+(`absent-user-objects`). Peringatan itu untuk pemangku kepentingan yang
+dibutuhkan kebutuhan yang diterima dan belum pernah didengar menurut
+catatan. Selama belum ada catatan sama sekali, peringatannya menyarankan
+untuk mulai dengan mencatat percakapan pertama.
 
 **Lebih dalam.** `docs/maintenance.md` (Communications, sessions, test
 sessions and deploys), `specarch help asking` (mencatat apa yang
@@ -451,10 +454,11 @@ dilaporkan analis dari percakapan), `specarch help log`.
 <!-- situation: requirement-detailed -->
 ## Kebutuhan yang dirinci
 
-**Kapan terjadi.** Sebuah kebutuhan tadinya satu kalimat. Sekarang
-entitas yang dibutuhkannya, operasi yang melaksanakannya, aturan yang
-tersirat darinya dan tes yang memperlihatkan ia terpenuhi harus ditulis,
-dan kalimat itu harus tetap terlacak ke masing-masing.
+**Kapan terjadi.** Sebuah kebutuhan tadinya satu kalimat. Sekarang entitas,
+operasi, aturan dan tes untuk kebutuhan itu harus ditulis. Entitasnya adalah
+entitas yang dibutuhkannya, dan operasinya melaksanakannya. Aturannya
+tersirat darinya, dan tesnya memperlihatkan ia terpenuhi. Kalimat itu harus
+tetap terlacak ke masing-masing.
 
 **Apa yang dijalankan.**
 
@@ -465,17 +469,17 @@ dan kalimat itu harus tetap terlacak ke masing-masing.
     specarch document traceability --out docs spec
     specarch document testplan --out docs spec
 
-Entitas, operasi, algoritme atau halaman menyebut `satisfies: [LIB-5]`;
-tes menyebut `verifies: [LIB-5]`; validator memperingatkan
+Entitas, operasi, algoritme atau halaman menyebut `satisfies: [LIB-5]`; tes
+menyebut `verifies: [LIB-5]`; validator memperingatkan
 `requirement_unverified` pada kebutuhan yang tidak diverifikasi apa pun.
 `specarch derive` menulis draf tes untuk setiap kasus yang tersirat dari
-rancangan dan belum dicakup tes (kolom yang hilang, nilai dengan bentuk
-salah, pemanggil tanpa izin) dan `--fill` menambahkan fixture, input dan
-expect yang ditetapkan rancangan. Algoritme membawa contoh kerja, dan
-`specarch try` mengevaluasi rumusnya pada masing-masing dan mencetak
-setiap langkah. Dokumen traceability adalah matriks dari kebutuhan
-pemangku kepentingan lewat kebutuhan sampai elemen, tes dan pemeriksaan;
-rencana uji berisi kasus-kasusnya, golden dan red, terlacak ke kebutuhan.
+rancangan dan belum dicakup tes. Contohnya kolom yang hilang, nilai dengan
+bentuk salah, atau pemanggil tanpa izin. `--fill` menambahkan fixture, input
+dan expect yang ditetapkan rancangan. Algoritme membawa contoh kerja, dan
+`specarch try` mengevaluasi rumusnya pada masing-masing dan mencetak setiap
+langkah. Dokumen traceability adalah matriks yang berjalan dari pemangku
+kepentingan, ke kebutuhan, lalu ke elemen, tes dan pemeriksaan. Rencana uji
+berisi kasus-kasusnya, golden dan red, terlacak ke kebutuhan.
 
 **Contoh.** Kebutuhan yang belum punya tes, dan algoritme dengan empat
 contoh:
@@ -509,10 +513,9 @@ atas 2^53 di JavaScript.
 <!-- situation: draft-before-approval -->
 ## Membangkitkan draf sebelum penyetujuan untuk diperlihatkan ke pengguna
 
-**Kapan terjadi.** Spesifikasi baru setengah ditulis dan pertanyaannya
-masih terbuka, tetapi pengguna lebih memahami layar daripada dokumen, dan
-makin cepat mereka melihatnya makin cepat mereka mengatakan apa yang
-kurang.
+**Kapan terjadi.** Spesifikasi baru setengah ditulis dan pertanyaannya masih
+terbuka. Tetapi pengguna lebih memahami layar daripada dokumen, dan makin
+cepat mereka melihatnya makin cepat mereka mengatakan apa yang kurang.
 
 **Apa yang dijalankan.**
 
@@ -521,17 +524,16 @@ kurang.
     specarch generate ui --unapproved --out drafts/web spec
     specarch generate ui --unapproved --environment staging --out drafts/staging spec
 
-Dokumen ditulis untuk spesifikasi yang belum lengkap, setiap masalah dan
-setiap pertanyaan terbuka ditandai pada elemennya; `document html` adalah
-seluruh spesifikasi sebagai satu halaman tanpa server, dengan setiap layar
-yang dibangkitkan di dalamnya. `generate --unapproved` membuat kode dari
-spesifikasi yang belum disetujui, setiap berkas ditandai sebagai draf.
+Dokumen ditulis untuk spesifikasi yang belum lengkap, dengan setiap masalah
+dan setiap pertanyaan terbuka ditandai pada elemennya. `document html`
+adalah seluruh spesifikasi sebagai satu halaman tanpa server, dengan setiap
+layar yang dibangkitkan di dalamnya. `generate --unapproved` membuat kode
+dari spesifikasi yang belum disetujui, setiap berkas ditandai sebagai draf.
 Lingkungan yang entrinya menyebut `trace: true` menghasilkan build yang
-memperlihatkan jejak: UI web menamai elemen setiap halaman, bagian,
-kolom, lajur dan aksi, menggambar lapisan dengan elemen di bawah fokus,
-versi dan digest build-nya dan sebuah keberatan untuk disalin sebagai
-permintaan perubahan; server Go menjawab dengan header
-`Specarch-Element`.
+memperlihatkan jejak. UI web menamai elemen setiap halaman, bagian, kolom,
+lajur dan aksi. Ia menggambar lapisan dengan elemen di bawah fokus, versi
+dan digest build-nya, dan sebuah keberatan untuk disalin sebagai permintaan
+perubahan. Server Go menjawab dengan header `Specarch-Element`.
 
 **Contoh.** Lingkungan staging perpustakaan memperlihatkan jejak, dan
 build berjejak masuk ke folder tersendiri:
@@ -575,23 +577,23 @@ itu.
 Catatan penyetujuan, `records/approvals/<versi>.yaml`, menyimpan digest
 setiap berkas, sehingga perubahan apa pun sesudahnya membatalkannya, dan
 commit tempat ia dibuat bila setiap berkas sudah di-commit. `approve`
-menolak spesifikasi dengan kesalahan, dengan pertanyaan must atau should
-yang terbuka, atau yang dokumennya berbeda dari apa yang dikatakannya
-sekarang, dan role yang belum pernah didengar: belum ada communication,
-session, interview atau decision yang menyebutnya (rule `unheard`).
-`--session` menyebut record session, test session atau communication
-tempat role itu membaca dokumennya, dan record itu harus mencantumkan role
-tersebut; tanpa `--session`, `approve` memberi peringatan lalu tetap
-jalan. `document problems` menulis `problems.txt` dan `problems.sarif`,
-setiap kesalahan, peringatan dan pertanyaan terbuka satu baris
-masing-masing, untuk dibaca penyetuju lebih dulu. `document brd` menulis
-business requirements document, dan `document books` empat buku yang
-ditandatangani customer (business requirements, requirements, technical,
-test), sebagai PDF atau, dengan `--format docx`, sebagai Word,
-masing-masing dengan front matter, daftar isi, dan setiap gap ditandai
-serta didaftar; dokumen apa pun bisa ditulis sebagai Word atau PDF di
-samping Markdown-nya dengan `--format` (`docs/document-formats.md`). Sesudah disetujui,
-buku-buku itu memakai tanggal penyetujuan.
+menolak spesifikasi dengan kesalahan, atau dengan pertanyaan must atau
+should yang terbuka. Ia juga menolak spesifikasi yang dokumennya berbeda
+dari apa yang dikatakannya sekarang. Ia juga menolak role yang belum pernah
+didengar: belum ada communication, session, interview atau decision yang
+menyebutnya (rule `unheard`). `--session` menyebut record session, test
+session atau communication tempat role itu membaca dokumennya. Record itu
+harus mencantumkan role tersebut. Tanpa `--session`, `approve` memberi
+peringatan lalu tetap jalan. `document problems` menulis `problems.txt` dan
+`problems.sarif`, setiap kesalahan, peringatan dan pertanyaan terbuka satu
+baris masing-masing, untuk dibaca penyetuju lebih dulu. `document brd`
+menulis business requirements document. `document books` menulis empat buku
+yang ditandatangani customer (business requirements, requirements,
+technical, test). Ia menulisnya sebagai PDF atau, dengan `--format docx`,
+sebagai Word. Setiap buku punya front matter dan daftar isi, dengan setiap
+gap ditandai serta didaftar. Dokumen apa pun bisa ditulis sebagai Word atau
+PDF di samping Markdown-nya dengan `--format` (`docs/document-formats.md`).
+Sesudah disetujui, buku-buku itu memakai tanggal penyetujuan.
 
 **Contoh.**
 
@@ -601,10 +603,10 @@ buku-buku itu memakai tanggal penyetujuan.
 
 **Yang perlu diperhatikan.** Hanya kata orang itu sendiri yang menjalankan
 `approve`: agen bertanya dan berhenti. Penyetujuan adalah atas persis apa
-yang dibaca, seutuhnya: sebagian spesifikasi tidak bisa disetujui, dan
-biaya menyetujui lagi ditekan oleh `diff` (`approve-again`). Folder dengan
-perubahan yang belum di-commit mendapat penyetujuan tanpa commit, dengan
-satu baris di standard error yang menyebut alasannya.
+yang dibaca, seutuhnya. Sebagian spesifikasi tidak bisa disetujui. `diff`
+(`approve-again`) menekan biaya menyetujui lagi. Folder dengan perubahan
+yang belum di-commit mendapat penyetujuan tanpa commit, dengan satu baris di
+standard error yang menyebut alasannya.
 
 **Lebih dalam.** `docs/refinement.md` (Approval, The gate on code
 generation), `specarch help gaps`, `specarch help approve`.
@@ -633,28 +635,28 @@ ditulis darinya, bukan dengan tangan.
     specarch generate ui --estate estate/specarch-estate.yaml estate/reading-room
 
 Setiap target adalah plug-in di PATH, `specarch-gen-<target>` atau
-`specarch-gen-<target>-<stack>` untuk stack tersendiri:
-`specarch-gen-sql` (migrasi untuk PostgreSQL, SQL Server, Oracle atau
-MariaDB), `specarch-gen-seed` (baris pengembangan), `specarch-gen-sqlc`
-(kueri), `specarch-gen-scripts` (skrip data berpengaman),
-`specarch-gen-openapi`, `specarch-gen-go-dxlib` (pengikatan server Go),
+`specarch-gen-<target>-<stack>` untuk stack tersendiri. `specarch-gen-sql`
+menulis migrasi untuk PostgreSQL, SQL Server, Oracle atau MariaDB.
+`specarch-gen-seed` menulis baris pengembangan, `specarch-gen-sqlc` kueri,
+dan `specarch-gen-scripts` skrip data berpengaman. `specarch-gen-openapi`
+menulis OpenAPI dan `specarch-gen-go-dxlib` pengikatan server Go.
 `specarch-gen-tests-go`, `specarch-gen-tests-swift` dan
-`specarch-gen-tests-dart` (tes dari contoh kerja dan tes rancangan),
-`specarch-gen-ui` (JavaScript polos), `specarch-gen-ui-typescript`
-(Next.js dan Carbon), `specarch-gen-ui-swiftui` (iPhone),
-`specarch-gen-ui-vue-htm` (web tanpa langkah build), `specarch-gen-bpmn`
-(setiap alur kerja sebagai BPMN dan SVG), `specarch-gen-register`
-(`registers`) dan `specarch-gen-deploy` (setiap deployment sebagai berkas
-Compose, manifest Kubernetes atau berkas cloud-init per host, runbook
-release, rollback dan migrasi, serta skrip environment fresh yang
-mem-build, memuat, menguji dan membongkar deployment Compose, setiap
-secret dirujuk dan tidak pernah ditulis). Berkas implementasi di bawah `implementation/<stack>/`
-menyebut stack, folder keluaran setiap target dan idiom yang
-ditimpanya; `specarch idioms` mendaftarnya dan `idioms diff` mencetak
-bagian-bagian idiom bawaan di samping penimpanya. `--estate` membawa
-modul-modul suatu estate ke dalam jalannya, sehingga rujukan ke dalamnya
-terselesaikan. `specarch help plugins` mendaftar plug-in yang ditemukan di
-PATH dan apa yang ditulis dan tidak ditulis masing-masing.
+`specarch-gen-tests-dart` menulis tes dari contoh kerja dan tes rancangan.
+`specarch-gen-ui` menulis JavaScript polos, dan `specarch-gen-ui-typescript`
+Next.js dan Carbon. `specarch-gen-ui-swiftui` menulis aplikasi iPhone, dan
+`specarch-gen-ui-vue-htm` web tanpa langkah build. `specarch-gen-bpmn`
+menulis setiap alur kerja sebagai BPMN dan SVG, dan `specarch-gen-register`
+menulis `registers`. `specarch-gen-deploy` menulis setiap deployment sebagai
+berkas Compose, manifest Kubernetes atau berkas cloud-init per host. Ia juga
+menulis runbook release, rollback dan migrasi. Ia juga menulis skrip
+environment fresh yang mem-build, memuat, menguji dan membongkar deployment
+Compose. Setiap secret dirujuk dan tidak pernah ditulis. Berkas implementasi
+di bawah `implementation/<stack>/` menyebut stack, folder keluaran setiap
+target dan idiom yang ditimpanya. `specarch idioms` mendaftarnya, dan
+`idioms diff` mencetak bagian-bagian idiom bawaan di samping penimpanya.
+`--estate` membawa modul-modul suatu estate ke dalam jalannya, sehingga
+rujukan ke dalamnya terselesaikan. `specarch help plugins` mendaftar plug-in
+yang ditemukan di PATH dan apa yang ditulis dan tidak ditulis masing-masing.
 
 **Contoh.** Implementasi Go perpustakaan memakai lima belas idiom bawaan:
 
@@ -667,22 +669,22 @@ PATH dan apa yang ditulis dan tidak ditulis masing-masing.
 
 **Membagi pekerjaan.** `specarch plan spec` mengusulkan work package untuk
 requirement yang sudah accepted di release yang planned, urut menurut
-reference graph, sebagai record dengan status `proposed`; project manager
-menerima, memecah atau menggabungkannya. `specarch plan --next spec`
-menyebut package yang bisa mulai sekarang, `specarch plan --brief WP-3
-spec` mencetak satu halaman yang dipakai programmer atau agent untuk
-bekerja, dan `--export csv` serta `--import` menyelaraskan package dengan
-tracker, yang memegang status, assignee dan effort.
+reference graph. Setiap package adalah record dengan status `proposed`, dan
+project manager menerima, memecah atau menggabungkannya.
+`specarch plan --next spec` menyebut package yang bisa mulai sekarang.
+`specarch plan --brief WP-3 spec` mencetak satu halaman yang dipakai
+programmer atau agent untuk bekerja. `--export csv` serta `--import`
+menyelaraskan package dengan tracker, yang memegang status, assignee dan
+effort.
 
-**Yang perlu diperhatikan.** Plug-in menulis apa yang dicakup targetnya,
+**Yang perlu diperhatikan.** Plug-in menulis apa yang dicakup targetnya. Ia
 menandai setiap entri yang tidak bisa ditulisnya pada tempatnya, dan
-menyebut apa yang tidak pernah ditulisnya; sisanya ditulis dengan tangan,
-di berkas yang tidak ditulis target, karena `generate` menulis setiap
-berkas yang dijawab plug-in (sqlc dan scripts tidak pernah menimpa berkas
-yang tidak mereka tulis). `sql` menolak perubahan yang tidak bisa
-dibedakannya dari penulisan ulang, beserta apa yang harus dikerjakan
-dengan tangan. Tidak ada yang khusus stack masuk ke rancangan: tempatnya
-di berkas implementasi.
+menyebut apa yang tidak pernah ditulisnya. Sisanya ditulis dengan tangan, di
+berkas yang tidak ditulis target. `generate` menulis setiap berkas yang
+dijawab plug-in (sqlc dan scripts tidak pernah menimpa berkas yang tidak
+mereka tulis). `sql` menolak perubahan yang tidak bisa dibedakannya dari
+penulisan ulang, beserta apa yang harus dikerjakan dengan tangan. Tidak ada
+yang khusus stack masuk ke rancangan: tempatnya di berkas implementasi.
 
 **Lebih dalam.** `docs/generators.md` (setiap target dan protokol
 plug-in), `docs/idioms.md`, `docs/ui-design.md`, `docs/ui-nextjs-carbon.md`,
@@ -693,9 +695,9 @@ plug-in), `docs/idioms.md`, `docs/ui-design.md`, `docs/ui-nextjs-carbon.md`,
 ## Menjaga spesifikasi dan kode tetap sama di CI
 
 **Kapan terjadi.** Seseorang menyunting berkas yang dibangkitkan dengan
-tangan, atau mengubah basis data tanpa mengubah spesifikasi, dan tak
-seorang pun menyadari sampai pembangkitan berikutnya menimpanya atau rilis
-berikutnya merusak klien.
+tangan, atau mengubah basis data tanpa mengubah spesifikasi. Tak seorang pun
+menyadarinya sampai pembangkitan berikutnya menimpanya atau rilis berikutnya
+merusak klien.
 
 **Apa yang dijalankan.**
 
@@ -749,14 +751,14 @@ sebuah tree dan merge dengan tree yang lain:
     specarch gaps --next spec
 
 `extract tests` menulis satu test per scenario, example atau row, dengan
-level system, red kalau script-nya bilang negative atau expected
-result-nya menyebut penolakan atau error, `origin: inferred`, dan cites ke
-baris atau row asalnya. Setiap test dapat satu must question untuk
-subject yang di-test, dengan menyebut request yang disebut script
-(`POST /notes`), dan satu must question untuk setiap given, step atau
-expected result yang belum ditulis di script. `merge` menyimpan test ini
-utuh bersama question-nya. Jawab satu per satu dengan `specarch decide`,
-tulis apa yang diputuskan ke test-nya, dan test itu masuk ke test package.
+level system dan `origin: inferred`. Test itu red kalau script-nya bilang
+negative atau expected result-nya menyebut penolakan atau error. Ia cites ke
+baris atau row asalnya. Setiap test dapat satu must question untuk subject
+yang di-test, dengan menyebut request yang disebut script (`POST /notes`).
+Ia juga dapat satu must question untuk setiap given, step atau expected
+result yang belum ditulis di script. `merge` menyimpan test ini utuh bersama
+question-nya. Jawab satu per satu dengan `specarch decide`, tulis apa yang
+diputuskan ke test-nya, dan test itu masuk ke test package.
 
 **Contoh.** Scenario tanpa Then dan row sheet yang hanya berisi ID dan
 title (`spec/tests/extract-tests-incomplete-scripts`):
@@ -778,10 +780,10 @@ extract`, ADR-235.
 <!-- situation: test-package -->
 ## Menjalankan test di environment milik customer
 
-**Kapan terjadi.** Customer yang menjalankan environment acceptance,
-tidak memegang code maupun test harness project, dan ingin tahu path mana
-dari spesifikasi yang jalan di sana: golden path, red path, dan path yang
-belum ter-cover test.
+**Kapan terjadi.** Customer menjalankan environment acceptance, dan tidak
+memegang code maupun test harness project. Ia ingin tahu path mana dari
+spesifikasi yang jalan di sana: golden path, red path, dan path yang belum
+ter-cover test.
 
 **Apa yang dijalankan.** Buat package untuk environment itu, serahkan,
 dan biarkan yang menjalankan environment-nya me-run dengan credential
@@ -792,13 +794,13 @@ mereka sendiri:
     specarch log test-run --results records/evidence/TR-4-junit.xml --environment acceptance --at 2026-11-04T10:00:00+07:00 --by customer-it spec
 
 Package-nya, `specarch-test-package.yaml`, berisi semua test dan semua
-derived case yang belum ter-cover test, masing-masing sebagai request ke
-server di environment itu beserta apa yang harus ada di jawabannya, atau
-beserta alasan kenapa tidak bisa dijalankan dari luar. `callers.yaml`
-memetakan setiap role ke header untuk sign in; setup program menyiapkan
-record yang dibutuhkan sebuah case. Keduanya tidak masuk ke package
-maupun ke hasil. JUnit XML-nya di-map balik lewat `log test-run`, derived
-case ke elemen subject-nya.
+derived case yang belum ter-cover test. Masing-masing ditulis sebagai
+request ke server di environment itu beserta apa yang harus ada di
+jawabannya. Kalau tidak bisa dijalankan dari luar, alasannya ditulis.
+`callers.yaml` memetakan setiap role ke header untuk sign in; setup program
+menyiapkan record yang dibutuhkan sebuah case. Keduanya tidak masuk ke
+package maupun ke hasil. JUnit XML-nya di-map balik lewat `log test-run`,
+derived case ke elemen subject-nya.
 
 **Contoh.** Package untuk catatan yang disimpan
 (`spec/tests/generate-tests-package`), dan run-nya terhadap server yang
@@ -822,8 +824,8 @@ dengan `--server` atau berikan `--base-url`.
 ## Menyimpan hasil test setiap build
 
 **Kapan terjadi.** CI menjalankan test di setiap build lalu hasilnya
-dibuang. Saat user acceptance test, customer bertanya requirement mana
-yang sudah terbukti terpenuhi di build yang sedang mereka lihat, dan
+dibuang. Saat user acceptance test, customer bertanya requirement mana yang
+sudah terbukti terpenuhi di build yang sedang mereka lihat. Ia juga bertanya
 bagian sistem mana yang terus gagal dari satu build ke build berikutnya.
 
 **Apa yang dijalankan.** Taruh berkas JUnit XML dari test runner di bawah
@@ -832,15 +834,15 @@ bagian sistem mana yang terus gagal dari satu build ke build berikutnya.
     specarch log test-run --results records/evidence/TR-1-junit.xml --environment staging --version 0.2.0 --build "library-lending 0.2.0 at 5d3e8b1" --at 2026-10-14T09:30:00Z --by library-it spec
     specarch document testruns spec
 
-`log test-run` menulis `records/test-runs/TR-<n>.yaml`: environment,
-version, build dan waktu run, siapa yang menjalankan, berkas hasil sebagai
-evidence beserta SHA-256-nya, dan satu result per testcase yang di-map ke
-test di spesifikasi, sehingga ke elemen yang di-test dan requirement yang
-di-verify oleh test itu. `--open-defect <test>` bersama `--severity` dan
-`--phase` membuka defect untuk failure yang Anda nilai memang defect.
-`document testruns` menampilkan run-run tersebut dan jumlah failure per
-elemen dan per requirement, satu kolom per run; `timeline` menempatkan
-setiap run di waktunya.
+`log test-run` menulis `records/test-runs/TR-<n>.yaml`. Isinya environment,
+version, build dan waktu run, serta siapa yang menjalankan. Isinya juga
+berkas hasil sebagai evidence beserta SHA-256-nya. Isinya juga satu result
+per testcase yang di-map ke test di spesifikasi. Jadi result terhubung ke
+elemen yang di-test, dan ke requirement dari test itu.
+`--open-defect <test>` bersama `--severity` dan `--phase` membuka defect
+untuk failure yang Anda nilai memang defect. `document testruns` menampilkan
+run-run tersebut dan jumlah failure per elemen dan per requirement, satu
+kolom per run; `timeline` menempatkan setiap run di waktunya.
 
 **Contoh.** Run pertama di contoh library lending, di
 `examples/library-lending`:
@@ -861,18 +863,17 @@ dibuang (`spec/tests/log-test-run-writes-record`):
 
     unmapped: TestRenewal: no test of the specification is named so, nor Test or test and its name in Pascal case, nor does the name begin with a test's name and a colon; nor is it a test the generators write for an algorithm's or a call mapping's worked examples, nor a case no test covers as a test package names it
 
-**Yang perlu diperhatikan.** Testcase di-map lewat nama yang ditulis oleh
-generator test (`TestReturnLate`, `testReturnLate()`, `return-late: ...`),
-dan test hasil generate untuk worked example sebuah algorithm atau call
-mapping (`TestAlgorithmLateFee`, `algorithm lateFee: ...`) menyebut
-element-nya di `element`; runner yang menamai test dengan cara lain akan
-menyisakan result yang tidak ter-map, dan `validate` memberi warning
-`test_unmapped` di setiap result itu sampai `test` atau `element` ditulis
-di result-nya. Timestamp di berkas tidak
-dibaca karena tidak punya offset: isi `--at`. Failure tidak otomatis
-membuka defect, karena host yang tidak stabil juga bisa membuat test
-gagal. Simpan berkas hasil setelah dicatat: rule `evidence` gagal kalau
-berkas itu berubah.
+**Yang perlu diperhatikan.** Testcase di-map lewat nama dari generator test
+(`TestReturnLate`, `testReturnLate()`, `return-late: ...`). Test hasil
+generate untuk worked example sebuah algorithm atau call mapping menyebut
+element-nya di `element` (`TestAlgorithmLateFee`, `algorithm lateFee: ...`).
+Runner yang menamai test dengan cara lain akan menyisakan result yang tidak
+ter-map. `validate` memberi warning `test_unmapped` di setiap result itu
+sampai `test` atau `element` ditulis di result-nya. Timestamp di berkas
+tidak dibaca karena tidak punya offset: isi `--at`. Failure tidak otomatis
+membuka defect, karena host yang tidak stabil juga bisa membuat test gagal.
+Simpan berkas hasil setelah dicatat: rule `evidence` gagal kalau berkas itu
+berubah.
 
 **Lebih dalam.** `docs/maintenance.md` (Test runs), `specarch help log test-run`,
 ADR-230.
@@ -886,24 +887,24 @@ Evidence-nya tersebar di log CI, laporan scan, dan ingatan orang tentang
 masing-masing build, sehingga decision yang dipilih belum men-cite satu
 pun dari itu.
 
-**Apa yang dijalankan.** Simpan input setiap build di bawah `records/`:
-test run-nya (`specarch log test-run`) atau berkas JUnit XML-nya, JSON
-grype atau osv-scanner dari software bill of materials-nya, dan berkas
-measurements, JSON berisi `buildSeconds`, `linesOfCode`, `deploySteps`
-dan, per requirement, `latency` dan `throughput` sebagai
-`{value, unit, how}`. Lalu:
+**Apa yang dijalankan.** Simpan input setiap build di bawah `records/`.
+Inputnya adalah test run-nya (`specarch log test-run`) atau berkas JUnit
+XML-nya. Juga JSON grype atau osv-scanner dari software bill of
+materials-nya. Juga berkas measurements, JSON berisi `buildSeconds`,
+`linesOfCode`, `deploySteps` dan, per requirement, `latency` dan
+`throughput` sebagai `{value, unit, how}`. Lalu:
 
     specarch compare --test-run lending.go=TR-3 --results lending.swift=records/evidence/swift-junit.xml --scan lending.go=records/evidence/go-grype.json --scan lending.swift=records/evidence/swift-osv.json --measurements lending.go=records/evidence/go-measurements.json --measurements lending.swift=records/evidence/swift-measurements.json --out records/comparisons/lending spec spec/implementation/go/lending.go.specarch-implementation.yaml spec/implementation/swift/lending.swift.specarch-implementation.yaml
 
 Setiap option menyebut implementasi dengan nama berkasnya tanpa
 `.specarch-implementation.yaml`. `compare` menulis satu tabel, satu kolom
-per implementasi: derived case yang passed, hasil test, temuan scan per
-severity, library beserta licence-nya, waktu build, jumlah baris kode dan
-langkah deploy; lalu satu baris per derived case, per requirement yang
-diukur di samping statement-nya, per library dan per temuan; input beserta
-SHA-256-nya; dan gap-nya. Dengan `--out` perintah ini menulis
-`comparison.md` dan `comparison.json`, lalu mencetak entri `sources` yang
-dipakai decision untuk men-cite-nya.
+per implementasi. Isinya derived case yang passed, hasil test, temuan scan
+per severity, library beserta licence-nya, waktu build, jumlah baris kode
+dan langkah deploy. Lalu ada satu baris per derived case, per requirement
+yang diukur di samping statement-nya, per library dan per temuan. Terakhir
+ada input beserta SHA-256-nya dan gap-nya. Dengan `--out` perintah ini
+menulis `comparison.md` dan `comparison.json`, lalu mencetak entri `sources`
+yang dipakai decision untuk men-cite-nya.
 
 **Contoh.** `spec/tests/compare-two-implementations`:
 
@@ -917,15 +918,15 @@ dan di standard output:
     to cite the comparison from a decision, declare it under sources in specarch.yaml:
       comparison-lending: {kind: "document", title: "Comparison of lending.go and lending.swift", edition: "sha256:...", url: "../records/comparisons/lending/comparison.md"}
 
-**Yang perlu diperhatikan.** Hasil yang belum ada ditulis sebagai gap,
-bukan nol: di sel-nya tertulis `gap`, dan gap itu ada di daftar beserta
-option atau key yang bisa mengisinya, jadi baca bagian Gaps dulu sebelum
-summary. Latency dan throughput ditaruh di samping kalimat requirement-nya,
-tidak dinilai otomatis. Test run tidak menyebut implementasi, jadi Anda
-yang menentukan run mana milik implementasi mana setiap kali menjalankan.
-Input yang diberikan tapi salah ditolak dengan exit 1, tidak ditampilkan
-sebagai gap. Edition-nya adalah SHA-256 dari `comparison.json`: jalankan
-`compare` lagi kalau ada input yang berubah, lalu update entri-nya.
+**Yang perlu diperhatikan.** Hasil yang belum ada ditulis sebagai gap, bukan
+nol. Di sel-nya tertulis `gap`, dan gap itu ada di daftar beserta option
+atau key yang bisa mengisinya. Jadi baca bagian Gaps dulu sebelum summary.
+Latency dan throughput ditaruh di samping kalimat requirement-nya, tidak
+dinilai otomatis. Test run tidak menyebut implementasi. Jadi Anda menentukan
+pemilik setiap run setiap kali menjalankan. Input yang diberikan tapi salah
+ditolak dengan exit 1, tidak ditampilkan sebagai gap. Edition-nya adalah
+SHA-256 dari `comparison.json`: jalankan `compare` lagi kalau ada input yang
+berubah, lalu update entri-nya.
 
 **Lebih dalam.** `specarch help compare`, ADR-232.
 
@@ -943,14 +944,14 @@ perubahannya pekerjaan satu pagi.
     specarch generate sql --check spec
     specarch document changes --out docs spec
 
-Perubahan adalah catatan lebih dulu, `records/changes/CR-<n>.yaml`: siapa
-yang mengajukannya, kapan, fasenya (development, acceptance atau
-production), tipe dan urgensinya, `affects` menurut tahap dan `impact`
-(patch, minor atau major, menurut apa yang dilakukannya pada antarmuka
-publik). Lalu spesifikasi berubah, `validate` memeriksanya, `generate
---check` memperlihatkan berkas bangkitan mana yang kini basi, dan `diff`
-mendaftar apa yang berubah di antara dua versi spesifikasi dan memeriksa
-rilis di antaranya.
+Perubahan adalah catatan lebih dulu, `records/changes/CR-<n>.yaml`. Isinya
+siapa yang mengajukannya, kapan, dan fasenya (development, acceptance atau
+production). Isinya juga tipe dan urgensinya, `affects` menurut tahap, dan
+`impact`. `impact` adalah patch, minor atau major, menurut apa yang
+dilakukannya pada antarmuka publik. Lalu spesifikasi berubah dan `validate`
+memeriksanya. `generate --check` memperlihatkan berkas bangkitan mana yang
+kini basi. `diff` mendaftar apa yang berubah di antara dua versi spesifikasi
+dan memeriksa rilis di antaranya.
 
 **Contoh.** Tiga perubahan di antara dua versi sebuah kasus:
 
@@ -961,19 +962,18 @@ rilis di antaranya.
     specarch diff: 3 elements changed, 0 errors, 0 warnings
 
 **Yang perlu diperhatikan.** Penyetujuan tidak lagi berlaku begitu sebuah
-berkas berubah: perubahan dibaca dan disetujui lagi (`approve-again`),
-yang dibuat murah oleh `diff`. Sebelum 1.0.0 perubahan yang merusak
-menaikkan angka minor. Perubahan membawa alasannya; spesifikasi tidak
-membawa log perubahan di dalam berkas: keputusan mengatakan mengapa sebuah
-elemen seperti adanya, dan catatan serta git mengatakan apa yang berubah
-kapan.
+berkas berubah. Perubahan dibaca dan disetujui lagi (`approve-again`).
+`diff` membuat ini murah. Sebelum 1.0.0 perubahan yang merusak menaikkan
+angka minor. Perubahan membawa alasannya. Spesifikasi tidak membawa log
+perubahan di dalam berkas. Keputusan mengatakan mengapa sebuah elemen
+seperti adanya, dan catatan serta git mengatakan apa yang berubah kapan.
 
-Di proyek waterfall (`info.deliveryMode: waterfall`), perubahan pada
-berkas yang dikunci oleh sign-off sebuah gate menyebut berkas itu di
-`lockedFiles`, dan gate yang ditunggunya di `waitsFor`.
-`specarch log signoff` mencatat sign-off sebuah gate beserta digest setiap
-berkas yang dikunci. Warning `scope_lock` menandai berkas terkunci yang berubah tanpa
-change request yang sudah disetujui.
+Di proyek waterfall (`info.deliveryMode: waterfall`), sign-off sebuah gate
+mengunci berkas. Perubahan pada berkas itu menyebutnya di `lockedFiles`, dan
+gate yang ditunggunya di `waitsFor`. `specarch log signoff` mencatat
+sign-off sebuah gate beserta digest setiap berkas yang dikunci. Warning
+`scope_lock` menandai berkas terkunci yang berubah tanpa change request yang
+sudah disetujui.
 
 **Lebih dalam.** `docs/maintenance.md` (Change requests, Releases and
 versions, The diff verb), `docs/changes.md` (register SpecArch sendiri,
@@ -983,8 +983,8 @@ dibangkitkan), `docs/delivery-modes.md` (dua delivery mode).
 ## Perubahan besar di akhir siklus hidup
 
 **Kapan terjadi.** Beberapa minggu sebelum go-live, pelanggan meminta
-sesuatu yang menjangkau selusin elemen: jenis anggota kedua, langkah
-persetujuan baru di setiap alur kerja, sebuah kolom yang diperlihatkan
+sesuatu yang menjangkau selusin elemen. Contohnya jenis anggota kedua,
+langkah persetujuan baru di setiap alur kerja, atau kolom yang diperlihatkan
 setiap layar. Semua orang ingin tahu apa yang disentuhnya sebelum ada yang
 mengatakan ya.
 
@@ -998,14 +998,14 @@ mengatakan ya.
     specarch document releases --out docs spec
 
 Permintaan perubahan ditulis dan dianalisis: `affects` menyebut apa yang
-ditambah, diubah dan dihapusnya. Di bawah setiap perubahan terbuka,
-dokumen changes memperlihatkan apa yang dijangkaunya di spesifikasi
-sebagaimana adanya sekarang: elemen yang disebut pointer-nya, tes
-tentangnya, halaman, operasi, perintah dan saluran yang membaca entitas di
-antaranya, target kode yang mengambil bagian yang disentuhnya, dokumen
-yang memperlihatkannya, dan penyetujuan yang dibatalkannya. `decision
-rests` mencetak keputusan-keputusan yang bersandar pada keputusan yang
-akan dibatalkan perubahan itu. Analisis berakhir pada keputusan yang
+ditambah, diubah dan dihapusnya. Di bawah setiap perubahan terbuka, dokumen
+changes memperlihatkan apa yang dijangkaunya di spesifikasi sebagaimana
+adanya sekarang. Itu adalah elemen yang disebut pointer-nya dan tes
+tentangnya. Juga halaman, operasi, perintah dan saluran yang membaca entitas
+di antaranya. Juga target kode untuk bagian yang disentuhnya. Juga dokumen
+untuk memperlihatkannya, dan penyetujuan yang dibatalkannya.
+`decision rests` mencetak keputusan-keputusan yang bersandar pada keputusan
+yang akan dibatalkan perubahan itu. Analisis berakhir pada keputusan yang
 menyebut perubahan itu di bawah `answers`, pada pertanyaan terbuka yang
 disebut perubahan itu, atau pada penolakan di catatannya.
 
@@ -1019,8 +1019,8 @@ apa yang dijangkau perubahan terbuka:
     ADR-004: A waiver is a request of its own that names the amount and the reason, and the fee stands until the request is approved (accepted, 2026-10-25; rests on ADR-003)
 
 Dokumen changes perpustakaan mendaftar CR-3 di antara item terbuka beserta
-fase, tipe, urgensi, dampak dan sebabnya, dan di bawahnya apa yang
-dijangkau perubahan itu, sebelum apa pun berubah.
+fase, tipe, urgensi, dampak dan sebabnya. Di bawahnya ada apa yang dijangkau
+perubahan itu, sebelum apa pun berubah.
 
 **Yang perlu diperhatikan.** Perubahan dengan `impact: major` setelah
 1.0.0 menaikkan versi major, dan kenaikan versi rilis harus setidaknya
@@ -1049,20 +1049,20 @@ lipatan.
     specarch decide Q-12 --by library-board --answer "<pilihan yang diambil>" --record COM-5 spec
     specarch decision why ADR-005 spec
 
-Sebelum uji, `validate` memperingatkan `unheard` pada pemangku
-kepentingan yang diandalkan kebutuhan yang diterima atau halaman yang
-disetujui, yang tidak ada komunikasi, sesi, wawancara atau keputusan
-memperlihatkan ia pernah didengar. Pada uji, keberatan dicatat sebagai
-objection, lalu diajukan sebagai permintaan perubahan dengan `phase:
-acceptance`, build yang dimaksud (versi, lingkungan, digest, build),
-`seenAt` disalin dari jejak build, `observed` dan `expected` dengan
-kata-kata penguji, dan catatannya ditautkan. Analisisnya menulis `cause`:
-`omitted` (spesifikasi melewatkannya), `wrong` (spesifikasi
-mengatakannya, dan itu bukan yang dimaksud), `changed` (kebutuhannya
-bergeser) atau `unheard` (peran yang memakainya absen atau tidak pernah
-ditanya), dan berakhir pada keputusan yang menyebut perubahan itu,
-pertanyaan, atau penolakan. `decision why` mencetak rantai yang menjadi
-sandaran sebuah keputusan.
+Sebelum uji, `validate` memperingatkan `unheard` pada pemangku kepentingan
+dari kebutuhan yang diterima atau halaman yang disetujui. Ini berlaku kalau
+tidak ada komunikasi, sesi, wawancara atau keputusan yang memperlihatkan ia
+pernah didengar. Pada uji, keberatan dicatat sebagai objection, lalu
+diajukan sebagai permintaan perubahan dengan `phase: acceptance`. Ia memuat
+build yang dimaksud (versi, lingkungan, digest, build) dan `seenAt` yang
+disalin dari jejak build. Ia memuat `observed` dan `expected` dengan
+kata-kata penguji, dan menautkan catatannya. Analisisnya menulis `cause`:
+`omitted`, `wrong`, `changed` atau `unheard`. `omitted` berarti spesifikasi
+melewatkannya. `wrong` berarti spesifikasi mengatakannya, dan itu bukan yang
+dimaksud. `changed` berarti kebutuhannya bergeser. `unheard` berarti peran
+yang memakainya absen atau tidak pernah ditanya. Analisisnya berakhir pada
+keputusan yang menyebut perubahan itu, pertanyaan, atau penolakan.
+`decision why` mencetak rantai yang menjadi sandaran sebuah keputusan.
 
 **Contoh.** Spesifikasi yang disimpan dengan catatan, dua peran tidak
 pernah didengar:
@@ -1071,21 +1071,22 @@ pernah didengar:
     project/specarch.yaml:5:9: warning: /stakeholders/desk: unheard: desk was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement CASE-1 and page members-list rely on it; hear it before acceptance, and record what it said with specarch log [unheard@specarch.yaml#/stakeholders/desk]
     project/specarch.yaml:7:10: warning: /stakeholders/board: unheard: board was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement CASE-1 relies on it; hear it before acceptance, and record what it said with specarch log [unheard@specarch.yaml#/stakeholders/board]
 
-Pada contoh perpustakaan rantainya ada di timeline: SES-1, rapat
-perpanjangan, mendaftar `library-it` diundang dan absen; TS-1 adalah uji
-terima 0.2.0 di staging; COM-4 adalah keberatan meja di sana; CR-3 adalah
-permintaan perubahan terhadap build 0.2.0 di staging, `seenAt:
-["#/pages/loans-list"]`, dan ADR-005 adalah keputusan yang menyetujuinya:
+Pada contoh perpustakaan rantainya ada di timeline. SES-1, rapat
+perpanjangan, mendaftar `library-it` diundang dan absen. TS-1 adalah uji
+terima 0.2.0 di staging, dan COM-4 adalah keberatan meja di sana. CR-3
+adalah permintaan perubahan terhadap build 0.2.0 di staging,
+`seenAt: ["#/pages/loans-list"]`. ADR-005 adalah keputusan yang
+menyetujuinya:
 
     $ specarch decision why ADR-005 examples/library-lending
     ADR-005 rests on no decision
     ADR-005: The actions of the loans list stand in the order the desk uses them, Renew first (accepted, 2026-10-28)
 
-**Yang perlu diperhatikan.** Unheard dipisahkan dari omitted karena
-obatnya berbeda: bukan pena yang lebih baik, melainkan kursi di meja untuk
-peran yang disebut peringatan itu, sebelum uji. Keberatan diterapkan pada
+**Yang perlu diperhatikan.** Unheard dipisahkan dari omitted karena obatnya
+berbeda: bukan pena yang lebih baik, melainkan kursi di meja untuk peran
+yang disebut peringatan itu, sebelum uji. Keberatan diterapkan pada
 spesifikasi, tidak pernah pada kode yang dibangkitkan, yang ditimpa
-pembangkitan berikutnya; jejaklah yang memungkinkan keberatan menyebut
+pembangkitan berikutnya. Jejaklah yang memungkinkan keberatan menyebut
 elemennya. Cacat diukur terhadap spesifikasi; perubahan terhadap apa yang
 dibutuhkan pengguna, jadi keberatan yang sudah dijawab spesifikasi adalah
 cacat.
@@ -1107,12 +1108,12 @@ tidak akan membaca tiga ratus halaman lagi demi satu lajur.
     specarch decision why ADR-005 spec
     specarch approve --by librarian --session SES-2 spec
 
-Catatan penyetujuan menyimpan commit tempat ia dibuat. `diff` antara
-commit itu dan pohon kerja mendaftar setiap elemen yang berubah beserta
-permintaan perubahan atau cacat yang mencakupnya, pemeriksaan versinya
-dilewati bila kedua sisi membawa `info.version` yang sama dari versi
-yang belum dirilis. Penyetuju
-membaca daftarnya, bukan spesifikasinya, dan menyetujui lagi, seutuhnya.
+Catatan penyetujuan menyimpan commit tempat ia dibuat. `diff` antara commit
+itu dan pohon kerja mendaftar setiap elemen yang berubah beserta permintaan
+perubahan atau cacat yang mencakupnya. Pemeriksaan versinya dilewati bila
+kedua sisi membawa `info.version` yang sama dari versi yang belum dirilis.
+Penyetuju membaca daftarnya, bukan spesifikasinya, dan menyetujui lagi,
+seutuhnya.
 
 **Contoh.** Satu pra-rilis dibandingkan dengan dirinya sendiri, satu
 nilai enum ditambahkan:
@@ -1149,26 +1150,25 @@ memasangnya, cara mengembalikannya dan siapa yang menandatanganinya.
     specarch document timeline --out docs spec
     specarch document progress --out docs spec
 
-Selagi rilis dibangun, `info.version` membawa tag pra-rilis
-(`0.2.0-dev`) dan catatan rilis berstatus planned ada untuknya; pada
-rilis, tag itu dilepas dalam commit yang sama yang mengubah catatan
-menjadi released, menyebut permintaan perubahan dan cacat yang
-`includes`-nya. `diff` antara dua spesifikasi yang ditandai memeriksa
-kenaikan versi terhadap perubahan terbesar dan bahwa setiap elemen yang
-berubah tercakup. Catatan rilis mengelompokkan perubahan setiap rilis
-sebagai added, changed, removed dan fixed, dengan di mana masing-masing
-diajukan dan sebabnya, dan menghitung perubahan menurut sebab; prosedur
-commissioning adalah lembar tanda tangan; dokumen handover untuk para
-insinyur pelanggan yang menjalankan lingkungan dari sumber; manual
-pengguna untuk orang yang memakai sistem. Deploy adalah catatan,
-`DEP-<n>`, satu pemasangan pada satu lingkungan pada satu waktu.
-Laporan progress menghitung apa yang ada di spesifikasi dan catatannya:
-elemen per stage, open question per prioritas dan role yang memutuskan,
-role yang unheard, apakah daftar stakeholder sudah dikonfirmasi lengkap,
-jam yang dicatat sebuah change request di `effort` (`estimatedHours`,
-`spentHours`) dengan yang belum mencatat disebut sebagai missing, dan
-burn-up elemen yang approved dan generated per rilis. Tidak ada angka yang
-ditebak.
+Selagi rilis dibangun, `info.version` membawa tag pra-rilis (`0.2.0-dev`)
+dan catatan rilis berstatus planned ada untuknya. Pada rilis, tag itu
+dilepas dalam commit yang sama yang mengubah catatan menjadi released.
+Commit itu menyebut permintaan perubahan dan cacat yang `includes`-nya.
+`diff` antara dua spesifikasi yang ditandai memeriksa kenaikan versi
+terhadap perubahan terbesar dan bahwa setiap elemen yang berubah tercakup.
+Catatan rilis mengelompokkan perubahan setiap rilis sebagai added, changed,
+removed dan fixed, dengan tempat pengajuan dan sebabnya. Ia juga menghitung
+perubahan menurut sebab. Prosedur commissioning adalah lembar tanda tangan.
+Dokumen handover untuk para insinyur pelanggan yang menjalankan lingkungan
+dari sumber. Manual pengguna untuk orang yang memakai sistem. Deploy adalah
+catatan, `DEP-<n>`, satu pemasangan pada satu lingkungan pada satu waktu.
+Laporan progress menghitung apa yang ada di spesifikasi dan catatannya. Ia
+menghitung elemen per stage, open question per prioritas dan role yang
+memutuskan, dan role yang unheard. Ia menghitung apakah daftar stakeholder
+sudah dikonfirmasi lengkap. Ia menghitung jam yang dicatat sebuah change
+request di `effort` (`estimatedHours`, `spentHours`), dan yang belum
+mencatat disebut sebagai missing. Ia juga menghitung burn-up elemen yang
+approved dan generated per rilis. Tidak ada angka yang ditebak.
 
 **Contoh.** Catatan rilis perpustakaan:
 
@@ -1221,10 +1221,10 @@ catatan (`specarchRecord`), idiom (`specarchIdiom`), estate
     specarch skill --out .agents/skills
 
 `upgrade` hanya menulis ulang baris versi, petunjuk editor dan kunci yang
-diganti namanya oleh versi baru, di tempat, mempertahankan komentar,
-urutan dan tanda kutip; apa yang tidak bisa dikerjakannya secara mekanis
-didaftarnya sebagai langkah yang diserahkan kepada penulis dan keluar
-dengan status 1. Jalannya yang kedua tidak mengubah apa pun.
+namanya diganti versi baru. Ia menulisnya di tempat, dan mempertahankan
+komentar, urutan dan tanda kutip. Apa yang tidak bisa dikerjakannya secara
+mekanis didaftarnya sebagai langkah untuk penulis, lalu ia keluar dengan
+status 1. Jalannya yang kedua tidak mengubah apa pun.
 
 **Contoh.**
 
@@ -1255,9 +1255,8 @@ rilis SpecArch.
 ## Agen yang mengemudikan SpecArch
 
 **Kapan terjadi.** Agen di dalam chat, atau di pekerjaan CI, yang
-mengerjakannya: ia menulis spesifikasi dari sumber, mengajukan
-pertanyaan, mencatat jawaban dan membangkitkan kode, dan pemilik yang
-memutuskan.
+mengerjakannya. Ia menulis spesifikasi dari sumber, mengajukan pertanyaan,
+mencatat jawaban dan membangkitkan kode, dan pemilik yang memutuskan.
 
 **Apa yang dijalankan.**
 
@@ -1269,17 +1268,17 @@ memutuskan.
     specarch mcp
     specarch skill --out .agents/skills
 
-`guide --agent` mencetak urutan kerja, cara membaca masalah, kapan
-berhenti dan bertanya kepada pemilik, batasan dan konvensinya;
-`AGENTS.md` di repositori ini memuat teks yang sama. `capabilities --json`
-mendaftar setiap perintah sebagai tool dengan JSON Schema untuk
-masukannya, keluarannya dan kode keluarnya, dan plug-in di PATH. `--json`
-pada perintah mana pun mencetak satu objek; `--dry-run` pada perintah mana
-pun yang menulis mendaftar apa yang akan ditulisnya. `model` mencetak
-spesifikasi sebagai satu dokumen JSON untuk program. `mcp` melayani setiap
-perintah sebagai tool dari Model Context Protocol lewat standard input dan
-output; `skill` menulis skill agen beserta panduannya dan satu rujukan per
-perintah. `specarch help agents` menjelaskan kedua jalan masuk itu.
+`guide --agent` mencetak urutan kerja, cara membaca masalah, kapan berhenti
+dan bertanya kepada pemilik, batasan dan konvensinya; `AGENTS.md` di
+repositori ini memuat teks yang sama. `capabilities --json` mendaftar setiap
+perintah sebagai tool dengan JSON Schema untuk masukannya, keluarannya dan
+kode keluarnya, dan plug-in di PATH. `--json` pada perintah mana pun
+mencetak satu objek; `--dry-run` pada perintah mana pun yang menulis
+mendaftar apa yang akan ditulisnya. `model` mencetak spesifikasi sebagai
+satu dokumen JSON untuk program. `mcp` melayani setiap perintah sebagai tool
+dari Model Context Protocol lewat standard input dan output. `skill` menulis
+skill agen beserta panduannya dan satu rujukan per perintah.
+`specarch help agents` menjelaskan kedua jalan masuk itu.
 
 **Contoh.**
 
@@ -1290,14 +1289,14 @@ perintah. `specarch help agents` menjelaskan kedua jalan masuk itu.
 
 **Yang perlu diperhatikan.** Program tidak bertanya dan tidak meminta apa
 pun: langkah yang membutuhkan orang adalah perintah yang dijalankan orang
-itu (`decide`, `approve`). Agen berhenti dan bertanya pada setiap
-pertanyaan must atau should yang terbuka, pada pilihan apa pun di antara
-dua sumber yang bertentangan, sebelum menyetujui, sebelum membangkitkan
-draf untuk apa pun yang akan dipakai, dan sebelum menimpa berkas yang
-dibuat dengan tangan. Ia mencatat siapa mengatakan apa dengan `specarch
-log` dan tidak menebak siapa maupun kapan. Server MCP yang mendaftar
-tool-nya tanpa sesi, revisi tanpa-status protokol itu, akan datang; klien
-yang bisa keduanya kembali ke jabat tangan untuk sekarang.
+itu (`decide`, `approve`). Agen berhenti dan bertanya pada setiap pertanyaan
+must atau should yang terbuka, dan pada pilihan apa pun di antara dua sumber
+yang bertentangan. Ia berhenti sebelum menyetujui, dan sebelum membangkitkan
+draf untuk apa pun yang akan dipakai. Ia juga berhenti sebelum menimpa
+berkas yang dibuat dengan tangan. Ia mencatat siapa mengatakan apa dengan
+`specarch log` dan tidak menebak siapa maupun kapan. Server MCP yang
+mendaftar tool-nya tanpa sesi, revisi tanpa-status protokol itu, akan
+datang; klien yang bisa keduanya kembali ke jabat tangan untuk sekarang.
 
 **Lebih dalam.** `AGENTS.md`, `docs/from-sources.md` (5, The agent's
 instructions), `specarch help agents`, `specarch help conventions`,

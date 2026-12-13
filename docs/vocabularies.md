@@ -1,22 +1,21 @@
 # Vocabularies
 
-A vocabulary is the words of one language that `specarch extract
-documents` finds a commitment and reads a table of fields by, and that
-`specarch merge` reads a number of days in a requirement by (ADR-105).
-SpecArch ships English and Indonesian, and reads English when nothing
-else is named. A project that writes its documents in another language
-writes a vocabulary for it, keeps it in its specification repository,
-and names it with `--vocabulary`:
+A vocabulary is the words of one language. `specarch extract documents`
+finds a commitment and reads a table of fields by them. `specarch merge`
+reads a number of days in a requirement by them (ADR-105). SpecArch ships
+English and Indonesian, and reads English when you name nothing else. A
+project that writes its documents in another language writes a vocabulary
+for it. It keeps the vocabulary in its specification repository, and names
+it with `--vocabulary`:
 
     specarch extract documents --vocabulary de.specarch-vocabulary.yaml --out trees/handbook docs/handbuch.md
     specarch merge --vocabulary de.specarch-vocabulary.yaml --out spec trees/code trees/handbook
 
-`--language <tag>` names a language SpecArch ships a vocabulary for
-instead. Either way the reader prints a line naming the vocabulary and
-writes `language` on the source, so a reader of the tree knows which
-words were applied. merge reads each requirement by the vocabulary of
-the language of the source it cites first; a source with no `language`
-is English.
+`--language <tag>` names a language for which SpecArch ships a vocabulary
+instead. Either way the reader prints a line that names the vocabulary, and
+writes `language` on the source. So a reader of the tree knows which words
+were applied. merge reads each requirement by the vocabulary of the language
+of the source it cites first. A source with no `language` is English.
 
 ## The file
 
@@ -45,14 +44,21 @@ longer one is not found.
 | `types` | `string`, `date`, `dateTime`, `boolean`, `email`, `integer`, `decimal`, `uuid` and `integer64`, each a list | a Type column; a type with no word is left for a question; `integer64` is a whole number of 64 bits, carried as a string of format `int64` |
 
 `headers.values`, `types.integer`, `types.decimal`, `types.uuid` and
-`types.integer64` came after the format's first version and may be left
-out, which reads as an empty list.
-The file is checked when it is read, and refused with its line when any
-other key is missing or a key is unknown, a number is not a whole number, a unit is not an
-ISO 8601 duration, the tag is not a language tag, a word is twice in one
-list, or a word is in two lists of one group: two priorities, two
-headers, two sensitivities or two types. A word may be in two groups:
-English's `required` is both a header and a yes word.
+`types.integer64` came after the format's first version. You may leave them
+out, which reads as an empty list. SpecArch checks the file when it reads
+it. It refuses the file, with its line, in these cases:
+
+- any other key is missing
+- a key is unknown
+- a number is not a whole number
+- a unit is not an ISO 8601 duration
+- the tag is not a language tag
+- a word is twice in one list
+- a word is in two lists of one group: two priorities, two headers, two
+  sensitivities or two types
+
+A word may be in two groups: English's `required` is both a header and a yes
+word.
 
 ## The shipped vocabularies
 
@@ -66,13 +72,13 @@ SpecArch ships two vocabularies, embedded in the program:
     specarch extract documents --language id --out trees/panduan docs/panduan.md
 
 The Indonesian file takes `harus`, `wajib` and `akan` as must and
-`sebaiknya`, `seharusnya` and `hendaknya` as should, writes its time
-limits as phrases (`dalam waktu`, `paling lambat`), since the single
-word `dalam` is in nearly every sentence, and reads a time of day
-written with a dot (`09.00`) or a colon. Its table headers and type
-words hold the English words Indonesian teams write beside their own
-(`Field`, `Tipe`, `Wajib`, `Keterangan`; `timestamp`, `varchar`), so a
-table that mixes the two is read as a table of fields.
+`sebaiknya`, `seharusnya` and `hendaknya` as should. It writes its time
+limits as phrases (`dalam waktu`, `paling lambat`), since the single word
+`dalam` is in nearly every sentence. It reads a time of day written with a
+dot (`09.00`) or a colon. Its table headers and type words hold the English
+words that Indonesian teams write beside their own (`Field`, `Tipe`,
+`Wajib`, `Keterangan`; `timestamp`, `varchar`). So the reader reads a table
+that mixes the two as a table of fields.
 
 Either file is the example to start from for another language: copy
 it, change `language`, and replace the words. The language a document is

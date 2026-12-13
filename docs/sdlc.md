@@ -1,11 +1,11 @@
 # The delivery flow: from the business requirements to the deployment
 
-Every sprint of a project follows one flow in SpecArch, in six phases:
-the business requirements, the requirements, the technical specification,
-the code, the tests and the deployment (ADR-257). Each phase writes its
-part of one specification. Each phase hands to the next phase what that
-phase reads. A sprint runs the flow over the part of the system that it
-changes. It does not write the whole specification again.
+Every sprint of a project follows one flow in SpecArch (ADR-257). It has six
+phases: the business requirements, the requirements, the technical
+specification, the code, the tests and the deployment. Each phase writes its part of
+one specification. Each phase hands the next phase what that phase reads. A
+sprint runs the flow over the part of the system that it changes. It does
+not write the whole specification again.
 
 A product runs the flow in short cycles (simplified scrum). A client
 project runs it as phases with gates (simplified waterfall).
@@ -66,10 +66,10 @@ approve`. A draft can go to the next phase earlier: `specarch generate
 ## 4. Code
 
 The implementation file of each stack says how the design maps onto the
-stack: the language, the libraries, the layout, the bindings, the build and
-test tasks, and the real deployments. `specarch generate` writes the code
-that a target covers. People write the rest by hand, in files that no
-target writes. `specarch check` compares the code with the specification.
+stack. It gives the language, the libraries, the layout, the bindings, the
+build and test tasks, and the real deployments. `specarch generate` writes
+the code that a target covers. People write the rest by hand, in files that
+no target writes. `specarch check` compares the code with the specification.
 
 The phase hands built code to the tests.
 
@@ -91,11 +91,11 @@ how to release it and roll it back. The commissioning stage says which
 checks run in the real environment and who signs off. The operation stage
 says what the monitors measure and how to back up and restore the data.
 
-The phase hands a running, signed-off system to its users. Their remarks
-at the user acceptance test are change requests. `docs/acceptance.md`
-gives the way each remark goes back into the specification. A change
-request starts the next sprint at the phase it concerns: a new need at
-phase 1, a wrong requirement at phase 2, a wrong design at phase 3.
+The phase hands a running, signed-off system to its users. Their remarks at
+the user acceptance test are change requests. `docs/acceptance.md` gives the
+way each remark goes back into the specification. A change request starts
+the next sprint at the phase it concerns. A new need starts at phase 1, a
+wrong requirement at phase 2 and a wrong design at phase 3.
 
 ## The rules that hold in every phase
 
@@ -105,6 +105,6 @@ phase 1, a wrong requirement at phase 2, a wrong design at phase 3.
 - Write the text in Simplified Technical English, the default writing
   standard, or Indonesian text in Bahasa Indonesia Teknik Sederhana
   (`bits`) ("The writing standard" in `docs/conventions.md`).
-- Every element names what it rests on: a requirement its needs, a design
-  element its requirements, a test its requirements, a decision the
-  decisions it rests on.
+- Every element names what it rests on. A requirement names its needs, a
+  design element its requirements and a test its requirements. A decision
+  names the decisions it rests on.

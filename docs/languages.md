@@ -7,19 +7,19 @@ Indonesian, beside the English documents:
     specarch document techspec --language id --out docs/id spec
     specarch document html --language id --out site/id spec
 
-A language other than English needs `--out`: the folder the
-implementation files name holds the English documents, which `specarch
-approve` compares, so a document in another language is written beside
-them, never over them: an `--out` that is that folder is refused. It
-writes no region of `specarch.md`.
+A language other than English needs `--out`. The folder that the
+implementation files name holds the English documents, which
+`specarch approve` compares. So SpecArch writes a document in another
+language beside them, never over them. It refuses an `--out` that is that
+folder. It writes no region of `specarch.md`.
 
 ## What is translated
 
 The headings, table headers, sentences and diagram labels the documents
-write. The technical terms practitioners say in English stay as they
-are: requirement, stakeholder, entity, field, endpoint, deploy, release,
-rollback, test case, the priorities must, should and could, and the
-like. The rest is the Indonesian a colleague would say in a meeting.
+write. The technical terms that practitioners say in English stay as they
+are. Examples are requirement, stakeholder, entity, field, endpoint, deploy,
+release, rollback, test case and the priorities must, should and could. The
+rest is the Indonesian a colleague would say in a meeting.
 
 What stays as it is, in every language:
 
@@ -45,19 +45,18 @@ same:
   - "erDiagram\n"
 ```
 
-- `translations` gives each English text its translation. A text is a
-  format with its fmt verbs; a translation formats the same values with
-  the same verbs, and may reorder them with an explicit index, such as
-  `%[2]s`, or leave a word out with `%.0s`, as Indonesian leaves out the
-  copula.
-- `dynamic` gives the texts the code makes as it runs, such as a section
-  title made from its key, which no literal in the code names.
+- `translations` gives each English text its translation. A text is a format
+  with its fmt verbs. A translation formats the same values with the same
+  verbs. It may reorder them with an explicit index, such as `%[2]s`, or
+  leave a word out with `%.0s`, as Indonesian leaves out the copula.
+- `dynamic` gives the texts that the code makes as it runs, such as a
+  section title made from its key. No literal in the code names them.
 - `same` lists the English texts the language keeps as they are.
 
-A value the code sets before it writes it, such as the `yes` of a
-required column or the `none` of an empty list, goes through `tr` like
-any other text, and a table of texts is given by a function, never by a
-package variable, which is made before a language is chosen.
+A value that the code sets before it writes it goes through `tr` like any
+other text. Examples are the `yes` of a required column and the `none` of an
+empty list. A function gives a table of texts, never a package variable,
+because the program makes a package variable before it chooses a language.
 
 The tests hold a catalog to the code:
 
@@ -66,15 +65,17 @@ The tests hold a catalog to the code:
 - `TestCatalogVerbs` refuses a translation whose verbs differ from its
   English text.
 - `TestNoTrAtStartUp` refuses a call of `tr` in a package variable.
-- `TestDocumentsInEveryLanguage` writes every target in every language
-  and requires of each document that it differs from the English one,
-  that every text it gave `tr` is in the catalog, that every link to a
-  heading reaches one, and that no table cell or heading is an English
-  text the catalog translates. That last check finds a value that
-  reached the document without `tr`; it passes over the specification's
-  own keys and values and the names of derived cases, which a document
-  writes as they are, so an English word that is also one of those is
-  not seen there.
+- `TestDocumentsInEveryLanguage` writes every target in every language. For
+  each document it requires these things:
+  - the document differs from the English one
+  - every text that it gave `tr` is in the catalog
+  - every link to a heading reaches one
+  - no table cell or heading is an English text that the catalog translates
+
+  That last check finds a value that reached the document without `tr`. It
+  passes over the specification's own keys and values and the names of
+  derived cases, which a document writes as they are. So the check does not
+  see an English word that is also one of those.
 
 ## Adding a language
 
@@ -85,5 +86,5 @@ The tests hold a catalog to the code:
    `spec/design/commands/document.yaml`.
 4. Run `go test ./internal/generate ./cmd/specarch`.
 
-The vocabulary a document is read by is a separate file per language,
+The vocabulary that reads a document is a separate file per language,
 [`docs/vocabularies.md`](vocabularies.md).

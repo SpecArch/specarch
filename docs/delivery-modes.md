@@ -108,18 +108,23 @@ key is still in the record schema, so an editor shows it.
 | `effort` or `decision` of a change request, in a waterfall project | A schema finding at the key, and an approved request with no decision (`change_decision` in a scrum project) | `change_request_check` |
 | `info.deliveryMode` | A schema finding at the key | `delivery_mode_missing` |
 
-Examples of such a finding are a wrong type, a date that is not a date,
-a signer that is not kebab-case, a key that the record cannot have, a
-missing `specarchRecord` line, a file name that is not the ID and an
-entry that is not well-formed YAML. The message and the place are the
-ones that the same finding has in another record. A file in
-`records/cycles/` or `records/gate-signoffs/` whose `kind` cannot be read
-is a record of the kind of its folder.
+Examples of such a finding are:
 
-A rule that reads a value with a wrong shape does not use the value, and
-it does not warn a second time at the same place. A queue that is not a
-list holds no item. A sign-off date that is not a date is read as no
-date.
+- a wrong type
+- a date that is not a date
+- a signer that is not kebab-case
+- a key that the record cannot have
+- a missing `specarchRecord` line
+- a file name that is not the ID
+- an entry that is not well-formed YAML
+
+The message and the place are the ones that the same finding has in another
+record. A file in `records/cycles/` or `records/gate-signoffs/` whose `kind`
+cannot be read is a record of the kind of its folder.
+
+A rule that reads a value with a wrong shape does not use the value. It does
+not warn a second time at the same place. A queue that is not a list holds
+no item. The rule reads a sign-off date that is not a date as no date.
 
 The other keys of a work package and of a change request are shared with
 every project. They keep the rule and the severity that they have there.
@@ -146,10 +151,10 @@ rulesCodified:
 
 - `workPackages` is the cycle's specification queue. Each item is a
   work-package record.
-- A work package of a cycle states its `boundary` (the files, folders or
-  modules that the work stays inside), its `dataImpacts` (the data it
-  changes) and its `invariants` (the rules that must still hold). An
-  empty list says "none" on purpose.
+- A work package of a cycle states three things. Its `boundary` is the
+  files, folders or modules that the work stays inside. Its `dataImpacts` is
+  the data it changes. Its `invariants` are the rules that must still hold.
+  An empty list says "none" on purpose.
 - `rulesCodified` lists each repeated mistake and each gap in a
   specification that the cycle turned into a rule or a check. An empty
   list says that the cycle codified nothing.
@@ -162,10 +167,10 @@ The rule `cycle_check` gives a warning at the cycle when:
 3. An item states no `boundary`, `dataImpacts` or `invariants`, or one of
    its requirements has no acceptance criteria.
 4. `rulesCodified` names a work package that is not in the queue.
-5. The cycle is `closed` and an item is not `done` or `withdrawn`, a done
-   item has a test with no passed result, or the cycle has no
-   `rulesCodified` key. These are the checks that run before a cycle
-   closes.
+5. The cycle is `closed` and at least one of these is true. An item is not
+   `done` or `withdrawn`. A done item has a test with no passed result. The
+   cycle has no `rulesCodified` key. These are the checks that run before a
+   cycle closes.
 
 ## Simplified waterfall: gates, the scope lock and change requests
 
@@ -206,9 +211,9 @@ The rule `gate_signoff` gives a warning at a sign-off when:
 5. It has no `locked` key, so the scope lock has nothing to compare.
 
 The rule `scope_lock` compares the latest sign-off of each gate with the
-files on disk. It gives a warning at the sign-off for each locked file
-that is changed, removed or added after the sign-off, unless an approved
-change request covers it. A change request covers a file when:
+files on disk. It warns at the sign-off for each locked file that was
+changed, removed or added after it, unless an approved change request covers
+that file. A change request covers a file when:
 
 1. its `lockedFiles` names the file, and
 2. its `decision.outcome` is `approved`, and
@@ -265,7 +270,7 @@ A specification with no mode gets no `mode_bleed` warning. Its
 ## What the tool carries, and what it does not carry
 
 The tool carries the mode setting, the cycle and its close check, the gate
-sign-off with the scope lock, the change request keys,
+sign-off with the scope lock and the change request keys. It also carries
 `specarch log signoff` and the mode check. It does not carry these parts:
 
 1. The mode in an estate file, which each module takes when it names no
@@ -282,11 +287,14 @@ sign-off with the scope lock, the change request keys,
 
 The cases in `spec/tests/` run each mode with made-up data:
 
-- `validate-delivery-scrum-cycle` is a product with a closed cycle of
-  three work packages. One package is still in progress, so the close
-  check warns. Other cycles show a short queue, a closed cycle with no
-  codified rules, a requirement with no acceptance criteria, a test with
-  no passed result and a status that is not a cycle status.
+- `validate-delivery-scrum-cycle` is a product with a closed cycle of three
+  work packages. One package is still in progress, so the close check warns.
+  Other cycles show these cases:
+  - a short queue
+  - a closed cycle with no codified rules
+  - a requirement with no acceptance criteria
+  - a test with no passed result
+  - a status that is not a cycle status
 - `validate-delivery-waterfall-scope-lock` is a client project with a
   signed `specification-and-scope` gate. Three things happen after the
   sign-off:
@@ -298,11 +306,15 @@ The cases in `spec/tests/` run each mode with made-up data:
   - `fines.yaml` was added to a locked stage, so the scope lock warns.
   A second sign-off skips a gate and names a signer that is not a
   stakeholder, so `gate_signoff` warns.
-- `validate-delivery-scope-lock-errors` is a client project whose lock
-  names a removed file, a path that is now a folder, a path outside the
-  specification's folder, and a file changed under a change request
-  decided before the sign-off. Each gets a `scope_lock` warning. A gate
-  with a typing mistake and a sign-off with no gate get `gate_signoff`.
+- `validate-delivery-scope-lock-errors` is a client project whose lock names
+  these files:
+  - a removed file
+  - a path that is now a folder
+  - a path outside the specification's folder
+  - a file changed under a change request decided before the sign-off
+
+  Each gets a `scope_lock` warning. A gate with a typing mistake and a
+  sign-off with no gate get `gate_signoff`.
 - `validate-delivery-scope-lock-stage-not-folder` is a client project
   where `tests`, a stage of a signed gate, is a plain file. The scope
   lock warns with the error text `not a directory`, at the stage and at
@@ -313,19 +325,24 @@ The cases in `spec/tests/` run each mode with made-up data:
 - `validate-delivery-mode-missing` is a specification with no mode, one
   with a value that is not a mode, and one whose mode is a list.
 - `validate-delivery-signoff-shapes` is a client project whose sign-offs
-  break their shape: a date written `2 November 2026`, a signer that is
-  not kebab-case, a gate that is a list, a key that a sign-off cannot
-  have, a file name that is not the ID and an entry that is not
-  well-formed YAML. Each is a `gate_signoff` warning. The scope lock
-  still warns of the locked file that changed. A change request with
-  four wrong types gets `change_request_check`. So do a change request
-  whose effort is a text, an approved change request with no decision,
-  and one whose decision date is not a date. The scope lock says that
-  the last one cannot be placed after the sign-off. validate exits 0.
+  break their shape:
+  - a date written `2 November 2026`
+  - a signer that is not kebab-case
+  - a gate that is a list
+  - a key that a sign-off cannot have
+  - a file name that is not the ID
+  - an entry that is not well-formed YAML
+
+  Each is a `gate_signoff` warning. The scope lock still warns of the locked
+  file that changed. A change request with four wrong types gets
+  `change_request_check`. So do a change request whose effort is a text and
+  an approved change request with no decision. So does one whose decision
+  date is not a date. The scope lock says that it cannot place the last one
+  after the sign-off. validate exits 0.
 - `validate-delivery-cycle-shapes` is a product whose cycles and a work
-  package break their shape: a date in words, a queue written as one
-  text, a status that is a number and a `boundary` that is a text. Each
-  is a `cycle_check` warning, and validate exits 0.
+  package break their shape. The mistakes are a date in words and a queue written as one
+  text. They also include a status that is a number and a `boundary` that is a
+  text. Each is a `cycle_check` warning, and validate exits 0.
 - `log-signoff-writes-record` writes a sign-off with the digests.
   `log-signoff-refuses-gate`, `log-signoff-refuses-by` and
   `log-signoff-refuses-date` refuse a wrong option.

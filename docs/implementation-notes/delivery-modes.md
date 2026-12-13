@@ -57,8 +57,8 @@ trade-offs of the architecture.
 
 ## Mode 2: simplified waterfall, for client projects
 
-Use this mode when the work is governed by external stakeholders, fixed
-deliverables, schedules or compliance constraints.
+Use this mode when external stakeholders, fixed deliverables, schedules or
+compliance constraints govern the work.
 
 ```
 [1. Spec & Scope Lock] --> [2. Design & Contract] --> [3. Build & Gate QA] --> [4. UAT & Handover]

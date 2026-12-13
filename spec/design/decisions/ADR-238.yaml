@@ -4,115 +4,114 @@ decisions:
     title: A specification written on parallel branches takes each sequential ID from a reservation made outside the branches when the entry is written, so two branches never land the same decision or requirement number; SpecArch keeps ADR- and three or more digits, and specarch decide takes a reserved ID
     status: proposed
     date: "2026-11-04"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 8 has 61 words, more than 25 for a description; sentence 9 has 36 words, more than 25 for a description; sentence 9 is in the passive voice ("be done by"); put who acts first; sentence 12 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/context]
     context: |
-      A decision is ADR- and three or more digits, and specarch decide
-      writes the next one as the largest number any decision carries plus
-      one (ADR-155). Requirements, questions, needs, change records,
-      communication, test-run and defect records, and bugs are numbered the
-      same way, each by its own prefix. On one branch that is enough. When
-      several branches are written at once, each takes the largest number
-      it can see plus one, so two branches take the same number, and the
-      second to land meets the first's file in a conflict on the same path.
+      A decision is ADR- and three or more digits. specarch decide writes
+      the next one as the largest number that any decision carries, plus one
+      (ADR-155). Requirements, questions, needs, change records,
+      communication, test-run and defect records, and bugs take numbers in
+      the same way, each by its own prefix. On one branch, that is enough.
+      Sometimes people write several branches at once. Each branch takes the
+      largest number that it can see, plus one. So two branches take the
+      same number. The second branch to land meets the first branch's file
+      in a conflict on the same path.
 
-      The validator does not miss it: a decision ID held twice is the error
-      duplicate_key, and git stops the rebase on the two files of one name. The
-      cost is the rework. This specification's own history holds ten
-      commits that renumber a decision and its requirement after a rebase,
-      the decision and the requirement clashing together each time. One
-      such renumbering touched 21 files: the decision, the requirement, the
-      enum of document targets, the document command's design, the schema
-      text in the Go build and in the Swift build, the skill's reference, a
-      code comment in the progress generator, six test cases, two history
-      entries and the five generated documents, each then regenerated and
-      checked again by both builds. A
-      renumbering on a token that main also holds cannot be done by a plain
-      search and replace, since main's own ADR-NNN must stay where it is,
-      so it is done by hand, reference by reference.
+      The validator does not miss it. A decision ID held twice is the error
+      duplicate_key, and git stops the rebase on the two files of one name.
+      The cost is the rework. This specification's own history holds ten
+      commits that renumber a decision and its requirement after a rebase.
+      Each time, the decision and the requirement clashed together. One such
+      renumbering touched 21 files. These were the decision, the
+      requirement, the enum of document targets and the document command's
+      design. They were also the schema text in the Go build and in the
+      Swift build. They were also the skill's reference and a code comment
+      in the progress generator. They were also six test cases, two history
+      entries and the five generated documents. Each one was then
+      regenerated, and both builds checked it again. Sometimes main also
+      holds the token that a renumbering changes. Then a plain search and
+      replace cannot do the renumbering, since main's own ADR-NNN must stay
+      where it is. So a person does it by hand, reference by reference.
 
-      Two more things hold. A branch is reviewed before it lands, so no
-      branch can claim a number by putting it on main first. And a number
-      that is cited in a history entry or a commit message cannot be
-      changed there once it is pushed without rewriting history; a
-      renumbered decision leaves those citations naming another decision.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/decision]
+      Two more things hold. A branch is reviewed before it lands. So no
+      branch can claim a number by putting it on main first. A history entry
+      or a commit message can cite a number. Once it is pushed, nobody can
+      change the number there without rewriting history. A renumbered
+      decision leaves those citations naming another decision.
     decision: |
-      Proposed for the owner to choose; nothing is built until then.
+      This decision is proposed for the owner to choose. Nothing is built
+      until then.
 
-      The recommended way: each sequential ID is reserved when the entry is
-      written, from a counter kept outside the branches by the tool that
-      hands out the work, one counter per specification and per prefix
-      (ADR, the requirements' prefix, Q, CR and the rest). The counter
-      starts above the largest number on the base branch and on every open
-      branch, gives each number once, and is never moved back. A branch
-      writes the reserved number from the start, in the entry, every
-      reference, the history entry and the commit message, and keeps it
-      when it lands, so nothing is renumbered at landing.
+      The recommended way is this. Each sequential ID is reserved when the
+      entry is written. It comes from a counter that the tool that hands out
+      the work keeps outside the branches. There is one counter per
+      specification and per prefix (ADR, the requirements' prefix, Q, CR and
+      the rest). The counter starts above the largest number on the base
+      branch and on every open branch. It gives each number once, and it
+      never moves back. A branch writes the reserved number from the start.
+      It writes it in the entry, every reference, the history entry and the
+      commit message. It keeps the number when it lands, so nothing is
+      renumbered at landing.
 
-      SpecArch's own part is small and leaves the language as it is: the
-      ID patterns stay, the validator is unchanged in both builds, and a
-      duplicate is still the error duplicate_key, which catches a number taken
-      without a reservation. specarch decide takes the reserved ID with an
-      option of its own (--id), refused when the ID is held already, and
-      takes the largest number plus one as now when none is given, so a
-      team on one branch needs no counter. A number reserved by work that
-      is dropped is never used, and the numbers have gaps; nothing reads
-      the numbers as contiguous.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/why]
+      SpecArch's own part is small, and it leaves the language as it is. The
+      ID patterns stay, and the validator is unchanged in both builds. A
+      duplicate is still the error duplicate_key, which catches a number
+      taken without a reservation. specarch decide takes the reserved ID
+      with an option of its own (--id). It refuses the ID when the ID is
+      held already. When no ID is given, it takes the largest number plus
+      one, as now. So a team on one branch needs no counter. Work that is
+      dropped can have a reserved number. That number is never used, and the
+      numbers have gaps. Nothing reads the numbers as contiguous.
     why: |
-      A number that is right from the start is the only kind a history
-      entry and a commit message can cite truly, since both are written on
-      the branch and neither can be corrected once pushed. The clash is
-      prevented where the number is taken, not repaired where the branches
-      meet, so the hand merge and the second run of every check go away
-      rather than become cheaper. The specification keeps one way to write
-      each ID, so no rule, schema pattern or conformance case changes in
-      either validator build, and a specification written before reads the
-      same.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 is in the passive voice ("is renumbered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/consequences]
+      A number that is right from the start is the only kind that a history
+      entry and a commit message can cite truly. Both are written on the
+      branch, and neither can be corrected once pushed. The clash is
+      prevented where the number is taken. It is not repaired where the
+      branches meet. So the hand merge and the second run of every check go
+      away, and they do not only become cheaper. The specification keeps one
+      way to write each ID. So no rule, schema pattern or conformance case
+      changes in either validator build. A specification written before
+      reads the same.
     consequences: |
-      Numbers are given in the order work is taken, not the order it lands:
-      a decision may land before one with a lower number, and its date says
-      when it was taken. A team without a tool that hands out work keeps
-      taking the largest number plus one and meets the clash as now, which
-      the error duplicate_key reports. A contribution from outside the counter
-      is renumbered by its author or its reviewer before it lands. The
+      Numbers are given in the order that work is taken, not the order that
+      it lands. A decision may land before one with a lower number, and its
+      date says when it was taken. A team without a tool that hands out work
+      keeps taking the largest number plus one. It meets the clash as now,
+      and the error duplicate_key reports it. Its author or its reviewer
+      renumbers a contribution from outside the counter before it lands. The
       reservation itself is a change to the tool that hands out the work,
       outside this specification.
     alternatives:
       - option: A provisional ID on the branch, a name rather than a number (ADR-new-<name>), that the step that lands the branch replaces with the next free number in every reference
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/0/why]
         why: |
-          A name cannot clash, and a unique name is safe to replace by search,
-          but it costs the most and still leaves references wrong. Every ID
-          pattern changes, ADR- and three or more digits in about ten schema
-          files (the 0.3 fragments among them) and each other prefix that
-          clashes, in the Go and the Swift build and their conformance cases.
-          It is a second way to say one ID, so it needs a rule of its own, an
-          unnumbered entry reported in the problems file at the entry, and a
-          way to refuse it on the base branch, which SpecArch cannot tell from
-          any other. Landing becomes a command that rewrites the specification,
-          the code comments, the skill and the history entries, then a
-          regeneration and a full run of the checks, the run the clash costs
-          today. Commit messages on the branch keep the name, which then names
-          nothing.
+          A name cannot clash, and a unique name is safe to replace by
+          search. But it costs the most, and it still leaves references
+          wrong. Every ID pattern changes. That is ADR- and three or more
+          digits in about ten schema files (the 0.3 fragments among them),
+          and each other prefix that clashes. The change is in the Go and
+          the Swift build and their conformance cases. It is a second way to
+          say one ID. So it needs a rule of its own, an unnumbered entry
+          reported in the problems file at the entry. It also needs a way to
+          refuse it on the base branch, and SpecArch cannot tell the base
+          branch from any other. Landing becomes a command that rewrites the
+          specification, the code comments, the skill and the history
+          entries. Then a regeneration and a full run of the checks follow,
+          the run that the clash costs today. Commit messages on the branch
+          keep the name, which then names nothing.
       - option: A mechanical specarch renumber <old> <new> that rewrites a clashing ID in the key and every reference the specification holds, run when a rebase meets a clash
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/1/why]
         why: |
-          It makes a clash cheaper but does not prevent one, and the hard
-          part stays: text outside the specification, code comments, history
-          entries and commit messages, cites the old number beside main's own
-          use of the same token, so the command can only list those, and a
-          person settles each. Each clash still costs a regeneration and a
-          full run of both builds' checks. It is the fallback for a team with
-          no counter, and can be built later on its own.
+          It makes a clash cheaper, but it does not prevent one, and the
+          hard part stays. Text outside the specification cites the old
+          number beside main's own use of the same token. That text is code
+          comments, history entries and commit messages. So the command can
+          only list those, and a person settles each. Each clash still costs
+          a regeneration and a full run of both builds' checks. It is the
+          fallback for a team with no counter, and it can be built later on
+          its own.
       - option: IDs that cannot clash, numbered by the work item or by date and name (ADR-<date>-<name>)
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/2/why]
         why: |
-          It changes the convention every specification follows and every ID
-          written so far, with longer keys a reader has to copy exactly, and
-          the number no longer says which decision came first. The Low IQ Tax
-          asks for one short way to name a thing; the clash is a matter of
-          how numbers are handed out, which a counter settles without
-          changing what is written.
+          It changes the convention that every specification follows, and
+          every ID written so far. Its keys are longer, and a reader has to
+          copy them exactly. The number no longer says which decision came
+          first. The Low IQ Tax asks for one short way to name a thing. The
+          clash is a matter of how numbers are handed out. A counter settles
+          that without changing what is written.
     restsOn: [ADR-155]

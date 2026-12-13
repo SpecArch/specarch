@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 120 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 102 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -22090,107 +22090,99 @@ Status: proposed, 2026-11-04.
 
 Rests on: [ADR-155](#adr-155-specarch-decide-writes-the-decision-as-a-file-of-its-own-under-the-next-id-takes-the-question-out-of-its-file-as-text-prints-the-entries-to-write-rather-than-writing-them-and-asks-for-a-source-when-the-specification-tracks-origin).
 
-Alternatives not taken: A provisional ID on the branch, a name rather than a number (ADR-new-<name>), that the step that lands the branch replaces with the next free number in every reference: A name cannot clash, and a unique name is safe to replace by search,
-but it costs the most and still leaves references wrong. Every ID
-pattern changes, ADR- and three or more digits in about ten schema
-files (the 0.3 fragments among them) and each other prefix that
-clashes, in the Go and the Swift build and their conformance cases.
-It is a second way to say one ID, so it needs a rule of its own, an
-unnumbered entry reported in the problems file at the entry, and a
-way to refuse it on the base branch, which SpecArch cannot tell from
-any other. Landing becomes a command that rewrites the specification,
-the code comments, the skill and the history entries, then a
-regeneration and a full run of the checks, the run the clash costs
-today. Commit messages on the branch keep the name, which then names
-nothing. A mechanical specarch renumber <old> <new> that rewrites a clashing ID in the key and every reference the specification holds, run when a rebase meets a clash: It makes a clash cheaper but does not prevent one, and the hard
-part stays: text outside the specification, code comments, history
-entries and commit messages, cites the old number beside main's own
-use of the same token, so the command can only list those, and a
-person settles each. Each clash still costs a regeneration and a
-full run of both builds' checks. It is the fallback for a team with
-no counter, and can be built later on its own. IDs that cannot clash, numbered by the work item or by date and name (ADR-<date>-<name>): It changes the convention every specification follows and every ID
-written so far, with longer keys a reader has to copy exactly, and
-the number no longer says which decision came first. The Low IQ Tax
-asks for one short way to name a thing; the clash is a matter of
-how numbers are handed out, which a counter settles without
-changing what is written.
+Alternatives not taken: A provisional ID on the branch, a name rather than a number (ADR-new-<name>), that the step that lands the branch replaces with the next free number in every reference: A name cannot clash, and a unique name is safe to replace by
+search. But it costs the most, and it still leaves references
+wrong. Every ID pattern changes. That is ADR- and three or more
+digits in about ten schema files (the 0.3 fragments among them),
+and each other prefix that clashes. The change is in the Go and
+the Swift build and their conformance cases. It is a second way to
+say one ID. So it needs a rule of its own, an unnumbered entry
+reported in the problems file at the entry. It also needs a way to
+refuse it on the base branch, and SpecArch cannot tell the base
+branch from any other. Landing becomes a command that rewrites the
+specification, the code comments, the skill and the history
+entries. Then a regeneration and a full run of the checks follow,
+the run that the clash costs today. Commit messages on the branch
+keep the name, which then names nothing. A mechanical specarch renumber <old> <new> that rewrites a clashing ID in the key and every reference the specification holds, run when a rebase meets a clash: It makes a clash cheaper, but it does not prevent one, and the
+hard part stays. Text outside the specification cites the old
+number beside main's own use of the same token. That text is code
+comments, history entries and commit messages. So the command can
+only list those, and a person settles each. Each clash still costs
+a regeneration and a full run of both builds' checks. It is the
+fallback for a team with no counter, and it can be built later on
+its own. IDs that cannot clash, numbered by the work item or by date and name (ADR-<date>-<name>): It changes the convention that every specification follows, and
+every ID written so far. Its keys are longer, and a reader has to
+copy them exactly. The number no longer says which decision came
+first. The Low IQ Tax asks for one short way to name a thing. The
+clash is a matter of how numbers are handed out. A counter settles
+that without changing what is written.
 
-Context: A decision is ADR- and three or more digits, and specarch decide
-writes the next one as the largest number any decision carries plus
-one (ADR-155). Requirements, questions, needs, change records,
-communication, test-run and defect records, and bugs are numbered the
-same way, each by its own prefix. On one branch that is enough. When
-several branches are written at once, each takes the largest number
-it can see plus one, so two branches take the same number, and the
-second to land meets the first's file in a conflict on the same path.
+Context: A decision is ADR- and three or more digits. specarch decide writes
+the next one as the largest number that any decision carries, plus one
+(ADR-155). Requirements, questions, needs, change records,
+communication, test-run and defect records, and bugs take numbers in
+the same way, each by its own prefix. On one branch, that is enough.
+Sometimes people write several branches at once. Each branch takes the
+largest number that it can see, plus one. So two branches take the
+same number. The second branch to land meets the first branch's file
+in a conflict on the same path.
 
-The validator does not miss it: a decision ID held twice is the error
-duplicate_key, and git stops the rebase on the two files of one name. The
-cost is the rework. This specification's own history holds ten
-commits that renumber a decision and its requirement after a rebase,
-the decision and the requirement clashing together each time. One
-such renumbering touched 21 files: the decision, the requirement, the
-enum of document targets, the document command's design, the schema
-text in the Go build and in the Swift build, the skill's reference, a
-code comment in the progress generator, six test cases, two history
-entries and the five generated documents, each then regenerated and
-checked again by both builds. A
-renumbering on a token that main also holds cannot be done by a plain
-search and replace, since main's own ADR-NNN must stay where it is,
-so it is done by hand, reference by reference.
+The validator does not miss it. A decision ID held twice is the error
+duplicate_key, and git stops the rebase on the two files of one name.
+The cost is the rework. This specification's own history holds ten
+commits that renumber a decision and its requirement after a rebase.
+Each time, the decision and the requirement clashed together. One such
+renumbering touched 21 files. These were the decision, the
+requirement, the enum of document targets and the document command's
+design. They were also the schema text in the Go build and in the
+Swift build. They were also the skill's reference and a code comment
+in the progress generator. They were also six test cases, two history
+entries and the five generated documents. Each one was then
+regenerated, and both builds checked it again. Sometimes main also
+holds the token that a renumbering changes. Then a plain search and
+replace cannot do the renumbering, since main's own ADR-NNN must stay
+where it is. So a person does it by hand, reference by reference.
 
-Two more things hold. A branch is reviewed before it lands, so no
-branch can claim a number by putting it on main first. And a number
-that is cited in a history entry or a commit message cannot be
-changed there once it is pushed without rewriting history; a
-renumbered decision leaves those citations naming another decision.
+Two more things hold. A branch is reviewed before it lands. So no
+branch can claim a number by putting it on main first. A history entry
+or a commit message can cite a number. Once it is pushed, nobody can
+change the number there without rewriting history. A renumbered
+decision leaves those citations naming another decision.
 
-Decision: Proposed for the owner to choose; nothing is built until then.
+Decision: This decision is proposed for the owner to choose. Nothing is built
+until then.
 
-The recommended way: each sequential ID is reserved when the entry is
-written, from a counter kept outside the branches by the tool that
-hands out the work, one counter per specification and per prefix
-(ADR, the requirements' prefix, Q, CR and the rest). The counter
-starts above the largest number on the base branch and on every open
-branch, gives each number once, and is never moved back. A branch
-writes the reserved number from the start, in the entry, every
-reference, the history entry and the commit message, and keeps it
-when it lands, so nothing is renumbered at landing.
+The recommended way is this. Each sequential ID is reserved when the
+entry is written. It comes from a counter that the tool that hands out
+the work keeps outside the branches. There is one counter per
+specification and per prefix (ADR, the requirements' prefix, Q, CR and
+the rest). The counter starts above the largest number on the base
+branch and on every open branch. It gives each number once, and it
+never moves back. A branch writes the reserved number from the start.
+It writes it in the entry, every reference, the history entry and the
+commit message. It keeps the number when it lands, so nothing is
+renumbered at landing.
 
-SpecArch's own part is small and leaves the language as it is: the
-ID patterns stay, the validator is unchanged in both builds, and a
-duplicate is still the error duplicate_key, which catches a number taken
-without a reservation. specarch decide takes the reserved ID with an
-option of its own (--id), refused when the ID is held already, and
-takes the largest number plus one as now when none is given, so a
-team on one branch needs no counter. A number reserved by work that
-is dropped is never used, and the numbers have gaps; nothing reads
-the numbers as contiguous.
+SpecArch's own part is small, and it leaves the language as it is. The
+ID patterns stay, and the validator is unchanged in both builds. A
+duplicate is still the error duplicate_key, which catches a number
+taken without a reservation. specarch decide takes the reserved ID
+with an option of its own (--id). It refuses the ID when the ID is
+held already. When no ID is given, it takes the largest number plus
+one, as now. So a team on one branch needs no counter. Work that is
+dropped can have a reserved number. That number is never used, and the
+numbers have gaps. Nothing reads the numbers as contiguous.
 
-Consequences: Numbers are given in the order work is taken, not the order it lands:
-a decision may land before one with a lower number, and its date says
-when it was taken. A team without a tool that hands out work keeps
-taking the largest number plus one and meets the clash as now, which
-the error duplicate_key reports. A contribution from outside the counter
-is renumbered by its author or its reviewer before it lands. The
+Consequences: Numbers are given in the order that work is taken, not the order that
+it lands. A decision may land before one with a lower number, and its
+date says when it was taken. A team without a tool that hands out work
+keeps taking the largest number plus one. It meets the clash as now,
+and the error duplicate_key reports it. Its author or its reviewer
+renumbers a contribution from outside the counter before it lands. The
 reservation itself is a change to the tool that hands out the work,
 outside this specification.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 8 has 61 words, more than 25 for a description; sentence 9 has 36 words, more than 25 for a description; sentence 9 is in the passive voice ("be done by"); put who acts first; sentence 12 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 44 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 is in the passive voice ("is renumbered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-238.yaml#/decisions/ADR-238/alternatives/2/why]
-
-**Insight:** A number that is right from the start is the only kind a history entry and a commit message can cite truly, since both are written on the branch and neither can be corrected once pushed. The clash is prevented where the number is taken, not repaired where the branches meet, so the hand merge and the second run of every check go away rather than become cheaper. The specification keeps one way to write each ID, so no rule, schema pattern or conformance case changes in either validator build, and a specification written before reads the same.
+**Insight:** A number that is right from the start is the only kind that a history entry and a commit message can cite truly. Both are written on the branch, and neither can be corrected once pushed. The clash is prevented where the number is taken. It is not repaired where the branches meet. So the hand merge and the second run of every check go away, and they do not only become cheaper. The specification keeps one way to write each ID. So no rule, schema pattern or conformance case changes in either validator build. A specification written before reads the same.
 
 ### ADR-239: approve refuses a role never heard, and the approval names the session, test session or communication record in which the documents were read
 
@@ -22199,46 +22191,41 @@ Status: proposed, 2026-11-04.
 Rests on: [ADR-220](#adr-220-who-said-what-and-when-is-kept-as-records-beside-the-specification-a-communication-a-session-a-test-session-and-a-deploy-each-with-an-instant-and-its-offset-and-evidence-hashed-with-sha-256-a-citation-names-a-communication-record-specarch-log-writes-one-from-options-alone-and-asks-for-what-is-missing-the-validator-warns-of-a-role-nobody-heard-and-two-documents-the-communication-history-and-the-timeline-are-written-from-the-records), [ADR-224](#adr-224-does-approval-stay-whole-with-the-cost-of-approving-again-kept-down-by-diff-against-the-approval-or-may-part-of-a-specification-be-approved).
 
 Context: An approval record names the role that read the documents and the
-digest of what it read, but nothing in it shows that the role was
-ever heard, or where and with whom it read them. The validator warns
-unheard of a role no communication, session, interview or decision
-names, but only while something relies on it, and approve accepted
-any stakeholder, so a role nobody had talked to could approve, and
-be the first to object at acceptance.
+digest of what it read. But nothing in it shows that the role was ever
+heard, or where and with whom it read them. The validator warns
+unheard of a role that no communication, session, interview or
+decision names. But it warns only while something relies on the role.
+approve accepted any stakeholder. So a role that nobody had talked to
+could approve, and be the first to object at acceptance.
 
-Decision: specarch approve refuses, with exit 1, a --by role that no
-communication record names as from or to, no session or test
-session lists under present, no interview source lists among its
-participants and no decision names under decidedBy: the same
-definition of heard as the rule unheard, applied whether or not
-anything relies on the role. The refusal names the rule unheard,
-the records that would show the role was heard, and --session.
---session <ID> names the session, test session or communication
-record in which the role read the documents; approve checks it as
-validate does and writes it into the approval record as session.
-An ID that is no such record, or one held under two of those kinds,
-is the error record_ref; a session or test session whose present
-does not list the approving role, or a communication neither from
-nor to it, is the error approval_session; approve refuses both.
-Without --session approve prints a warning on standard error,
-writes the record and exits 0. validate checks the session of every
-approval record the same way, at its session key.
+Decision: specarch approve refuses a --by role that was never heard, with exit
+1. Such a role has none of these.
+- A communication record that names it as from or to.
+- A session or test session that lists it under present.
+- An interview source that lists it among its participants.
+- A decision that names it under decidedBy.
+That is the same definition of heard as the rule unheard, applied
+whether or not anything relies on the role. The refusal names the rule
+unheard, the records that would show that the role was heard, and
+--session. --session <ID> names the session, test session or
+communication record in which the role read the documents. approve
+checks it as validate does, and writes it into the approval record as
+session. An ID that is no such record, or one held under two of those
+kinds, is the error record_ref. A session or test session whose
+present does not list the approving role is the error
+approval_session. So is a communication that is neither from nor to
+the role. approve refuses both errors. Without --session, approve
+prints a warning on standard error, writes the record and exits 0.
+validate checks the session of every approval record in the same way,
+at its session key.
 
-Consequences: A specification is approved only after at least one record shows
-the approving role was heard, so the first approval of a project
+Consequences: A specification is approved only after at least one record shows that
+the approving role was heard. So the first approval of a project
 starts by logging a session or a conversation. An approval record
-without session stays valid, and approve says each time that it
-names none.
+without session stays valid, and approve says each time that it names
+none.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-239.yaml#/decisions/ADR-239/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 3 has 32 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-239.yaml#/decisions/ADR-239/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-239.yaml#/decisions/ADR-239/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-239.yaml#/decisions/ADR-239/why]
-
-**Insight:** A refusal rather than a warning for an unheard role, because an approval is the one act the role does itself: a role that approves without any record of being heard is the gap the approval exists to close, and recording one session costs a few lines. A warning rather than a refusal without --session, because a role may have been heard in a session and read the documents on their own later; the warning keeps that visible without stopping the work. A communication record as well as a session, because the documents are often read and approved in an e-mail or a chat, where from and to say who took part as present does in a session. One ID naming two kinds of record is an error, not a first match, since which record the approval rests on would then be a guess (the Low IQ Tax). The same definition of heard as unheard, so that the validator's warning and approve's refusal never disagree on a role.
+**Insight:** An unheard role gets a refusal, and not a warning. An approval is the one act that the role does itself. A role that approves without any record of being heard is the gap that the approval exists to close. Recording one session costs a few lines. A missing --session gets a warning, and not a refusal. A role may have been heard in a session and read the documents on their own later. The warning keeps that visible without stopping the work. A communication record counts as well as a session. People often read and approve the documents in an e-mail or a chat. There, from and to say who took part, as present does in a session. One ID that names two kinds of record is an error, and not a first match. Otherwise, which record the approval rests on would be a guess (the Low IQ Tax). The definition of heard is the same as for unheard. So the validator's warning and approve's refusal never disagree on a role.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
 
@@ -22246,95 +22233,84 @@ names none.
 
 Status: accepted, 2026-11-04.
 
-Context: ADR-105 made the words a document is read by a vocabulary file per
-language and shipped English, leaving which other languages ship
-to the first project that supplies one. The owner asked for
-Indonesian (2026-11-03): teams that deliver to Indonesian
+Context: ADR-105 put the words that the reader reads a document by into a
+vocabulary file per language, and shipped English. It left the choice
+of other languages to the first project that supplies one. The owner
+asked for Indonesian (2026-11-03). Teams that deliver to Indonesian
 customers receive their requirements, minutes and handbooks in
-Indonesian, and each would otherwise write and check the same file.
+Indonesian. Without a shipped file, each team would write and check
+the same file.
 
-Decision: `vocabularies/id.specarch-vocabulary.yaml` ships embedded, read
-with `--language id` by extract documents and extract tables, and
-by merge for a source whose `language` is id. Its commitment words
-are harus, wajib and akan (must) and sebaiknya, seharusnya and
-hendaknya (should); its time limits are phrases (dalam waktu,
-paling lambat, selambat-lambatnya) and the words sebelum, sesudah,
-setelah and sampai dengan; its frequencies are satu kali, dua kali
-and sekali sehari; a time of day is written with a dot or a colon;
-its number words include the two-word ones (dua belas, lima puluh);
-its units are hari, minggu, pekan, jam and menit. Its headers,
-yes words, sensitivities and types list the Indonesian words and
-the English ones written beside them in Indonesian tables (field,
-mandatory, timestamp, varchar).
+Decision: `vocabularies/id.specarch-vocabulary.yaml` ships embedded. extract
+documents and extract tables read it with `--language id`. merge reads
+it for a source whose `language` is id. Its words are these.
+- Its commitment words are harus, wajib and akan (must) and
+  sebaiknya, seharusnya and hendaknya (should).
+- Its time limits are phrases (dalam waktu, paling lambat,
+  selambat-lambatnya) and the words sebelum, sesudah, setelah and
+  sampai dengan.
+- Its frequencies are satu kali, dua kali and sekali sehari.
+- A time of day is written with a dot or a colon.
+- Its number words include the two-word ones (dua belas, lima
+  puluh).
+- Its units are hari, minggu, pekan, jam and menit.
+Its headers, yes words, sensitivities and types list the Indonesian
+words. They also list the English ones that Indonesian tables write
+beside them (field, mandatory, timestamp, varchar).
 
 Consequences: The Indonesian conformance case gives the counts, priorities,
 fields, sensitivities and questions of the German one. The
 questions and lines extract writes stay in English; the documents
 are written in Indonesian by document --language id (ADR-241).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 1 is in the passive voice ("is read by"); put who acts first; sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-240.yaml#/decisions/ADR-240/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 76 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-240.yaml#/decisions/ADR-240/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-240.yaml#/decisions/ADR-240/why]
-
-**Insight:** The single word dalam (in, within) is in nearly every Indonesian sentence, so as a time-limit word it would make most sentences a commitment and every one a requirement to review; the phrases carry the meaning without that cost. sekali alone also means very and is left out for the same reason; akan is kept as must because it is how many Indonesian requirement documents state what a system does, as will is in English, which ADR-105's English file reads as must. Indonesian writes 09.00, so the dot is a time separator; a version number such as 2.10 then reads as a time of day and is offered as a commitment, which a reviewer rejects in one step, while leaving the dot out would drop every opening hour. A table that writes Field and Tipe side by side is the common case in practice, so a vocabulary of dictionary words alone would leave it a could line. Compiler test: the vocabulary widens what is read and refuses nothing; a sentence it misreads is a requirement or a question in the problems file, never a dropped one.
+**Insight:** The single word dalam (in, within) is in nearly every Indonesian sentence. As a time-limit word, it would make most sentences a commitment, and every one a requirement to review. The phrases carry the meaning without that cost. sekali alone also means very, and it is left out for the same reason. akan stays as must. Many Indonesian requirement documents use it to state what a system does, as English uses will. ADR-105's English file reads will as must. Indonesian writes 09.00, so the dot is a time separator. A version number such as 2.10 then reads as a time of day, and the reader offers it as a commitment. A reviewer rejects that in one step. Leaving the dot out would drop every opening hour. In practice, a table often writes Field and Tipe side by side. A vocabulary of dictionary words alone would leave such a table a could line. Compiler test: the vocabulary widens what is read and refuses nothing. A sentence that it misreads is a requirement or a question in the problems file, and never a dropped one.
 
 ### ADR-241: document --language writes every document target in English or Indonesian from a catalog of the texts the code writes, the technical terms kept in English
 
 Status: accepted, 2026-11-04.
 
-Context: The owner asked (2026-11-03) that every document target can be
-written in English or Indonesian, with the technical terms kept as
-practitioners say them and English the default. The documents'
-text is in the generators' code: about sixteen hundred headings,
-table headers, sentences and fragments, each written as a Go string
-and joined with the specification's names and values.
+Context: The owner asked (2026-11-03) that every document target can be written
+in English or Indonesian. The technical terms stay as practitioners
+say them, and English is the default. The documents' text is in the
+generators' code. It is about sixteen hundred headings, table headers,
+sentences and fragments. Each is written as a Go string and joined
+with the specification's names and values.
 
-Decision: Every text a document writes goes through one lookup in the
-generators, keyed by the English text itself, a format with its
-fmt verbs. English is the code's own text and needs no catalog;
-each other language is a catalog embedded in the program,
-internal/generate/languages/<tag>/, one YAML file per generator
-file, that translates each English text or keeps it as it is (a
-Mermaid keyword, a WCAG criterion's name), and a dynamic part for
-the texts the code makes as it runs, such as a section title made
-from its key. A translation may reorder the values with explicit
-argument indexes and drop a word Indonesian does not say, such as
-the copula, with a zero-width verb, but it formats the same values
-with the same verbs. document takes --language en or id; a
-language other than English needs --out, like a document for
-everyone, and an --out that is the folder the implementation files
-name for the target is refused, for both; it writes no region of
-specarch.md. What is not the
-generators' text is written as it is: the specification's own
-words, the validator's, the approval's and the derived cases'
-messages, the problem lines of problems.txt and problems.sarif, the
-generated-file header, the Mermaid keywords and the element names.
-Indonesian follows how teams speak at work: requirement,
-stakeholder, entity, field, endpoint, deploy, release, rollback,
-test case and the priority words must, should and could stay in
-English, and the rest is the Indonesian a colleague would say in a
-meeting.
+Decision: Every text that a document writes goes through one lookup in the
+generators. Its key is the English text itself, a format with its fmt
+verbs. English is the code's own text and needs no catalog. Each other
+language is a catalog embedded in the program,
+internal/generate/languages/<tag>/, with one YAML file per generator
+file. The catalog translates each English text, or keeps it as it is
+(a Mermaid keyword, a WCAG criterion's name). It also has a dynamic
+part for the texts that the code makes as it runs, such as a section
+title made from its key. A translation may reorder the values with
+explicit argument indexes. It may drop a word that Indonesian does not
+say, such as the copula, with a zero-width verb. But it formats the
+same values with the same verbs. document takes --language en or id. A
+language other than English needs --out, like a document for everyone.
+document refuses an --out that is the folder that the implementation
+files name for the target, for both. It writes no region of
+specarch.md. What is not the generators' text is written as it is.
+That is the specification's own words, and the messages of the
+validator, the approval and the derived cases. It is also the problem
+lines of problems.txt and problems.sarif, the generated-file header,
+the Mermaid keywords and the element names. Indonesian follows how
+teams speak at work. Some words stay in English: requirement,
+stakeholder, entity, field, endpoint, deploy, release, rollback, test
+case, and the priority words must, should and could. The rest is the
+Indonesian that a colleague would say in a meeting.
 
 Consequences: A new language is one folder of catalog files and its tag in the
-option's enum; TestCatalogsComplete names every text it still
-lacks. A change to a generator's text changes its catalog entry in
-the same commit, or the test fails. TestDocumentsInEveryLanguage
-writes every target in every language from SpecArch's own
-specification and the examples, and requires each to differ from
-the English one, every text to come from the catalog and every link
-to reach a heading.
+option's enum. TestCatalogsComplete names every text that it still
+lacks. A change to a generator's text changes its catalog entry in the
+same commit, or the test fails. TestDocumentsInEveryLanguage writes
+every target in every language from SpecArch's own specification and
+the examples. It requires each one to differ from the English one. It
+requires every text to come from the catalog, and every link to reach
+a heading.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 67 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 76 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/consequences]
-
-**Insight:** A key that is the English text keeps the English output byte for byte the same, so every document check and approval stays as it was, and a translator reads the sentence they translate, not an identifier. Whole sentences are the unit, because Indonesian puts a noun before its modifier and has no plural: a fragment translated word by word reads wrong, so the generators write a sentence with its values as one format, and a count says one form for one and many. Gettext's message catalogs and ICU's MessageFormat solve the same problem with a tool chain and plural rules the program does not need for two languages; a YAML file per generator, checked by a test, keeps the catalog beside the code it translates, and the test refuses a text the code writes and the catalog lacks, a catalog entry no code writes, and a translation whose verbs differ from the English, so a mistranslation garbles no value. --out is required because approve compares the English documents in the folder the implementation files name, and an Indonesian document written over them would read as stale. The problem lines stay English because editors and the agent queue read their format, and the messages are the validator's, shared with validate's output. Compiler test: the language changes how a document is written, never what is read; an incomplete or wrong specification gives the same problems in every language, each marked at its entry.
+**Insight:** A key that is the English text keeps the English output the same, byte for byte. So every document check and approval stays as it was. A translator reads the sentence that they translate, not an identifier. Whole sentences are the unit. Indonesian puts a noun before its modifier and has no plural. A fragment translated word by word reads wrong. So the generators write a sentence with its values as one format, and a count says one form for one and for many. Gettext's message catalogs and ICU's MessageFormat solve the same problem. They use a tool chain and plural rules that the program does not need for two languages. A YAML file per generator, checked by a test, keeps the catalog beside the code that it translates. The test refuses three things. It refuses a text that the code writes and the catalog lacks. It refuses a catalog entry that no code writes. It refuses a translation whose verbs differ from the English. So a mistranslation garbles no value. --out is required, because approve compares the English documents in the folder that the implementation files name. An Indonesian document written over them would read as stale. The problem lines stay English, because editors and the agent queue read their format. The messages are the validator's, shared with validate's output. Compiler test: the language changes how a document is written, and never what is read. An incomplete or wrong specification gives the same problems in every language, each marked at its entry.
 
 ### ADR-242: A specification states its intent in the requirements stage (a problem, measured goals, what is out of scope and quality goals in rank order), the work is split into work-package records beside the release records, each naming requirements only, and specarch plan proposes, orders and briefs the packages and round-trips them with a tracker; every new rule is a warning, never a refusal
 

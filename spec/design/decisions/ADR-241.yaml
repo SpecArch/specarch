@@ -4,73 +4,68 @@ decisions:
     title: document --language writes every document target in English or Indonesian from a catalog of the texts the code writes, the technical terms kept in English
     status: accepted
     date: "2026-11-04"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/context]
     context: |
-      The owner asked (2026-11-03) that every document target can be
-      written in English or Indonesian, with the technical terms kept as
-      practitioners say them and English the default. The documents'
-      text is in the generators' code: about sixteen hundred headings,
-      table headers, sentences and fragments, each written as a Go string
-      and joined with the specification's names and values.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 67 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/decision]
+      The owner asked (2026-11-03) that every document target can be written
+      in English or Indonesian. The technical terms stay as practitioners
+      say them, and English is the default. The documents' text is in the
+      generators' code. It is about sixteen hundred headings, table headers,
+      sentences and fragments. Each is written as a Go string and joined
+      with the specification's names and values.
     decision: |
-      Every text a document writes goes through one lookup in the
-      generators, keyed by the English text itself, a format with its
-      fmt verbs. English is the code's own text and needs no catalog;
-      each other language is a catalog embedded in the program,
-      internal/generate/languages/<tag>/, one YAML file per generator
-      file, that translates each English text or keeps it as it is (a
-      Mermaid keyword, a WCAG criterion's name), and a dynamic part for
-      the texts the code makes as it runs, such as a section title made
-      from its key. A translation may reorder the values with explicit
-      argument indexes and drop a word Indonesian does not say, such as
-      the copula, with a zero-width verb, but it formats the same values
-      with the same verbs. document takes --language en or id; a
-      language other than English needs --out, like a document for
-      everyone, and an --out that is the folder the implementation files
-      name for the target is refused, for both; it writes no region of
-      specarch.md. What is not the
-      generators' text is written as it is: the specification's own
-      words, the validator's, the approval's and the derived cases'
-      messages, the problem lines of problems.txt and problems.sarif, the
-      generated-file header, the Mermaid keywords and the element names.
-      Indonesian follows how teams speak at work: requirement,
-      stakeholder, entity, field, endpoint, deploy, release, rollback,
-      test case and the priority words must, should and could stay in
-      English, and the rest is the Indonesian a colleague would say in a
-      meeting.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 76 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/why]
+      Every text that a document writes goes through one lookup in the
+      generators. Its key is the English text itself, a format with its fmt
+      verbs. English is the code's own text and needs no catalog. Each other
+      language is a catalog embedded in the program,
+      internal/generate/languages/<tag>/, with one YAML file per generator
+      file. The catalog translates each English text, or keeps it as it is
+      (a Mermaid keyword, a WCAG criterion's name). It also has a dynamic
+      part for the texts that the code makes as it runs, such as a section
+      title made from its key. A translation may reorder the values with
+      explicit argument indexes. It may drop a word that Indonesian does not
+      say, such as the copula, with a zero-width verb. But it formats the
+      same values with the same verbs. document takes --language en or id. A
+      language other than English needs --out, like a document for everyone.
+      document refuses an --out that is the folder that the implementation
+      files name for the target, for both. It writes no region of
+      specarch.md. What is not the generators' text is written as it is.
+      That is the specification's own words, and the messages of the
+      validator, the approval and the derived cases. It is also the problem
+      lines of problems.txt and problems.sarif, the generated-file header,
+      the Mermaid keywords and the element names. Indonesian follows how
+      teams speak at work. Some words stay in English: requirement,
+      stakeholder, entity, field, endpoint, deploy, release, rollback, test
+      case, and the priority words must, should and could. The rest is the
+      Indonesian that a colleague would say in a meeting.
     why: |
-      A key that is the English text keeps the English output byte for
-      byte the same, so every document check and approval stays as it
-      was, and a translator reads the sentence they translate, not an
-      identifier. Whole sentences are the unit, because Indonesian puts a
-      noun before its modifier and has no plural: a fragment translated
-      word by word reads wrong, so the generators write a sentence with
-      its values as one format, and a count says one form for one and
-      many. Gettext's message catalogs and ICU's MessageFormat solve the
-      same problem with a tool chain and plural rules the program does
-      not need for two languages; a YAML file per generator, checked by a
-      test, keeps the catalog beside the code it translates, and the test
-      refuses a text the code writes and the catalog lacks, a catalog
-      entry no code writes, and a translation whose verbs differ from the
-      English, so a mistranslation garbles no value. --out is required
-      because approve compares the English documents in the folder the
-      implementation files name, and an Indonesian document written over
-      them would read as stale. The problem lines stay English because
-      editors and the agent queue read their format, and the messages
-      are the validator's, shared with validate's output. Compiler test:
-      the language changes how a document is written, never what is
-      read; an incomplete or wrong specification gives the same problems
-      in every language, each marked at its entry.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-241.yaml#/decisions/ADR-241/consequences]
+      A key that is the English text keeps the English output the same, byte
+      for byte. So every document check and approval stays as it was. A
+      translator reads the sentence that they translate, not an identifier.
+      Whole sentences are the unit. Indonesian puts a noun before its
+      modifier and has no plural. A fragment translated word by word reads
+      wrong. So the generators write a sentence with its values as one
+      format, and a count says one form for one and for many. Gettext's
+      message catalogs and ICU's MessageFormat solve the same problem. They
+      use a tool chain and plural rules that the program does not need for
+      two languages. A YAML file per generator, checked by a test, keeps the
+      catalog beside the code that it translates. The test refuses three
+      things. It refuses a text that the code writes and the catalog lacks.
+      It refuses a catalog entry that no code writes. It refuses a
+      translation whose verbs differ from the English. So a mistranslation
+      garbles no value. --out is required, because approve compares the
+      English documents in the folder that the implementation files name. An
+      Indonesian document written over them would read as stale. The problem
+      lines stay English, because editors and the agent queue read their
+      format. The messages are the validator's, shared with validate's
+      output. Compiler test: the language changes how a document is written,
+      and never what is read. An incomplete or wrong specification gives the
+      same problems in every language, each marked at its entry.
     consequences: |
       A new language is one folder of catalog files and its tag in the
-      option's enum; TestCatalogsComplete names every text it still
-      lacks. A change to a generator's text changes its catalog entry in
-      the same commit, or the test fails. TestDocumentsInEveryLanguage
-      writes every target in every language from SpecArch's own
-      specification and the examples, and requires each to differ from
-      the English one, every text to come from the catalog and every link
-      to reach a heading.
+      option's enum. TestCatalogsComplete names every text that it still
+      lacks. A change to a generator's text changes its catalog entry in the
+      same commit, or the test fails. TestDocumentsInEveryLanguage writes
+      every target in every language from SpecArch's own specification and
+      the examples. It requires each one to differ from the English one. It
+      requires every text to come from the catalog, and every link to reach
+      a heading.
     satisfies: [SA-134]

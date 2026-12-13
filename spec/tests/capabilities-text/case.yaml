@@ -139,22 +139,22 @@ standardOutput: |
     none: put the specarch-gen-<target> executables on PATH to generate code.
 
   Limits
-  - No promise of complete generation: a plug-in writes what its target covers
-    from the specification, marks each problem at its entry, and names what it
-    does not write; the rest is written by hand.
-  - Hand-written islands: keep code written by hand in files a target does not
-    write, since generate writes every file its plug-in answers (sqlc and
-    scripts never write over a file they did not write); `generate --check`
-    reads a file without the generated header as built by hand and says
-    whether it matches the output but for the header; an element an
-    implementation file marks ownedBy a stakeholder is generated nowhere.
-  - A specification is never complete: an incomplete one is still read, and
+  - No promise of complete generation. A plug-in writes what its target
+    covers, marks each problem at its entry and names what it does not write.
+    You write the rest by hand.
+  - Hand-written islands: keep hand-written code in files a target does not
+    write, since generate writes every file its plug-in answers. sqlc and
+    scripts never write over a file they did not write. `generate --check`
+    reads a file without the generated header as hand-built. It says whether
+    it matches the output but for the header. An element an implementation
+    file marks ownedBy a stakeholder is generated nowhere.
+  - A specification is never complete. An incomplete one is still read, and
     every gap is a problem or a question rather than a refusal to read.
-  - The program never runs or deploys the code it generates; a plug-in is
-    found on PATH, answers on standard output and never touches the disk, and
+  - The program never runs or deploys the code it generates. A plug-in is
+    found on PATH, answers on standard output and never touches the disk.
     specarch writes its files.
   - Prompts: none. Every command runs without asking anything, so no --yes
-    exists; a step that needs a person is a command the person runs (decide,
+    exists. A step that needs a person is a command the person runs (decide,
     approve).
 
   specarch capabilities --json prints all of it, with each command's inputs as

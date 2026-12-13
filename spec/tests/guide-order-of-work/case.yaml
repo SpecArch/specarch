@@ -3,76 +3,77 @@ exitStatus: 0
 standardOutput: |
   SpecArch 1.8.3: the order of work
 
-  1. Pin the program: record the module version and checksum `go version -m`
-     prints for the installed specarch in the repository's agent instructions,
-     and check them at the start of each session; `specarch capabilities
-     --json` names the version, the formats and the plug-ins this install has.
+  1. Pin the program: record the version and checksum in the repository's
+     agent instructions. `go version -m` prints them for the installed
+     specarch. Check them at the start of each session. `specarch capabilities
+     --json` names the version, formats and plug-ins of this install.
   2. A new specification: `specarch init <folder>` writes the smallest one
-     that validates, and `--profile lean` makes a missing test a warning for a
-     small tool or an internal daemon; `specarch help start` shows a first
-     entity and operation, what lean relaxes and how to tighten it.
-  3. Specification first: change the specification (specarch.yaml, its stage
-     folders, the implementation files) before the code made from it, never a
-     generated file; a generated file's first lines say which command made it.
-  4. After every edit run `specarch validate <folder>`: exit 0 is valid, 1
+     that validates. `--profile lean` makes a missing test a warning for a
+     small tool or internal daemon. `specarch help start` shows a first entity
+     and operation, what lean relaxes and how to tighten it.
+  3. Specification first: change the specification before the code made from
+     it, never a generated file. That means specarch.yaml, its stage folders
+     and the implementation files. A generated file's first lines say which
+     command made it.
+  4. After every edit run `specarch validate <folder>`. Exit 0 is valid, 1
      lists the errors one per line, 2 is a usage or read error.
-  5. A case across the design, such as a member returning a book late and
-     paying the fee: write it as a scenario under scenarios, keyed SC-n, with
-     its stakeholder, topic and ordered steps, each step naming the operation,
-     requirements, entity or tests it exercises and a branch naming its
-     condition under when; validate checks every name it gives and warns of a
-     must requirement no scenario names, the requirements and techspec
-     documents show the scenarios by topic with a sequence diagram, and a test
-     names the scenarios it proves under proves.
+  5. Write a case across the design as a scenario under scenarios, keyed SC-n.
+     An example is a member who returns a book late and pays the fee. Give its
+     stakeholder, topic and ordered steps. Each step names the operation,
+     requirements, entity or tests it exercises. A branch names its condition
+     under when. validate checks every name and warns of a must requirement no
+     scenario names. The requirements and techspec documents show the
+     scenarios by topic with a sequence diagram. A test names the scenarios it
+     proves under proves.
   6. Write the text of a specification in Simplified Technical English, the
-     default writing standard: up to 20 words in a sentence of an instruction
-     (a step's action or check) and 25 in a description; one idea in each
-     sentence; the active voice and the simple present; the imperative for an
-     instruction; the articles written; one word for one thing, the same word
-     each time; no idioms or figures of speech; a list or a table for steps
-     and choices; technical names exactly as the code writes them. `specarch
-     validate` warns once at each text under writing_standard: a long
-     sentence, a passive with "by" and an idiom from its list; a person judges
-     the rest. Text in double quotes is a mention and is not read for the
-     passive or an idiom. `info.writingStandard: bits` checks Indonesian text
-     by Bahasa Indonesia Teknik Sederhana instead
-     (standards/bahasa-indonesia-teknik-sederhana), and `[ste, bits]` checks
-     each text by the standard of its language. `info.writingStandard: none`
-     turns the check off; "The writing standard" in docs/conventions.md has
-     the rules.
-  7. A sprint follows one flow: the business requirements (intent,
-     stakeholders, needs), the requirements, the technical specification
-     (design and decisions), the code (implementation files and generate), the
-     tests, and the deployment (deployment, commissioning, operation); each
-     phase hands the next what it reads, and a change request from acceptance
-     starts the next sprint at the phase it concerns. docs/sdlc.md names the
-     files and commands of each phase.
+     default writing standard. Use up to 20 words in a sentence of an
+     instruction and 25 in a description. An instruction is a step's action or
+     check. Put one idea in each sentence. Use the active voice, the simple
+     present and the imperative for an instruction. Write the articles. Use
+     one word for one thing, the same word each time. Do not use idioms or
+     figures of speech. Use a list or table for steps and choices. Write
+     technical names exactly as the code does. `specarch validate` warns once
+     at each text under writing_standard. It finds a long sentence, a passive
+     with "by" and an idiom from its list. A person judges the rest. Text in
+     double quotes is a mention, not read for the passive or an idiom.
+     `info.writingStandard: bits` checks Indonesian text by Bahasa Indonesia
+     Teknik Sederhana instead (standards/bahasa-indonesia-teknik-sederhana).
+     `[ste, bits]` checks each text by the standard of its language.
+     `info.writingStandard: none` turns the check off. "The writing standard"
+     in docs/conventions.md has the rules.
+  7. A sprint follows one flow of phases, and each hands the next what it
+     reads. The phases are the business requirements (intent, stakeholders,
+     needs), the requirements and the technical specification (design and
+     decisions). Then come the code (implementation files and generate), the
+     tests and the deployment (deployment, commissioning, operation). A change
+     request from acceptance starts the next sprint at the phase it concerns.
+     docs/sdlc.md names each phase's files and commands.
   8. Run `specarch gaps <folder>` for the open questions and what each holds
-     up; then ask: `specarch gaps --next <folder>` gives the one question to
-     put next, put it to the stakeholder it names with two to five options,
-     each explained with its consequences, and one recommended, record the
-     answer with `specarch decide`, and run `gaps --next` again; `specarch
-     help asking` is the procedure.
-  9. What a stakeholder said in a meeting, a chat, an email or a call:
-     `specarch log <folder>` with who, when, how, what and the words as
-     options writes the communication record beside the specification, prints
-     a line per missing option saying what to ask the analyst, and guesses
-     nothing; for an answer it prints the `specarch decide --record` line;
-     `specarch help asking` has the procedure.
+     up. Then ask: `specarch gaps --next <folder>` gives the one question to
+     put next. Put it to the stakeholder it names with two to five options.
+     Explain each with its consequences and recommend one. Record the answer
+     with `specarch decide`, and run `gaps --next` again. `specarch help
+     asking` is the procedure.
+  9. Record what a stakeholder said in a meeting, chat, email or call with
+     `specarch log <folder>`. Give who, when, how, what and the words as
+     options. It writes the communication record beside the specification. It
+     prints a line per missing option, saying what to ask the analyst. It
+     guesses nothing. For an answer it prints the `specarch decide --record`
+     line. `specarch help asking` has the procedure.
   10. Write what people read with `specarch document <target> --out <folder>
-      <folder>` (techspec, requirements, problems, questions, manual and the
-      others); once the owner has read them, they record the approval with
-      `specarch approve`.
-  11. Write code with `specarch generate <target> <folder>`; it refuses an
+      <folder>`. The targets are techspec, requirements, problems, questions,
+      manual and others. Once the owner has read them, they record the
+      approval with `specarch approve`.
+  11. Write code with `specarch generate <target> <folder>`. It refuses an
       unapproved specification unless `--unapproved` makes the output a draft.
-      `--dry-run` lists what it would write; `--check` fails when the files on
+      `--dry-run` lists what it would write. `--check` fails when the files on
       disk differ, so run it before each commit and in CI.
-  12. For a system that exists already: `specarch extract <source>` once per
-      surface (documents, database, router, code), `specarch merge` the trees,
-      then validate and gaps; `specarch check` compares the specification with
+  12. For an existing system, run `specarch extract <source>` once per surface
+      (documents, database, router, code). Then `specarch merge` the trees,
+      and validate and gaps. `specarch check` compares the specification with
       the code's own tables later.
-  13. When a release moves the formats: `specarch upgrade --dry-run <folder>`
-      lists the changes and the steps left to the author, `specarch upgrade
+  13. When a release moves the formats, `specarch upgrade --dry-run <folder>`
+      lists the changes and the steps left to the author. `specarch upgrade
       <folder>` makes them.
 
   Commands

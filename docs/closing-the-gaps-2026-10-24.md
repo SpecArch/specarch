@@ -2,8 +2,8 @@
 
 The owner's working model is this. A system analyst and a system designer
 write the specification. An agent fills in what is left, generates the code,
-runs the tests and takes the system to deployment. No step is done by hand
-between. This file follows the capability check of the same day
+runs the tests and takes the system to deployment. No person does a step by
+hand between. This file follows the capability check of the same day
 (`docs/capability-check-2026-10-24.md`, 32 gaps). That check covered three
 systems. They are a website from a design tool's file and an information
 system with single sign-on. The third is a multi-tenant office suite. This
@@ -313,8 +313,8 @@ with no warning. `specarch generate ui --unapproved job1/site` ran with a
 `language: en`. It wrote six files, `events.js`, `form.js`, `pages.js`,
 `service.js`, `transport.js` and `theme.css`. It has one page, `contact`,
 whose HTML page the project writes. That is a form on a static host, not a
-site. One authoring lesson came on the way. The generator refused at the
-page a request body that `required` the entity's read-only `id` ("whose
+site. One authoring lesson came on the way. A request body `required` the
+entity's read-only `id`. The generator refused it at the page ("whose
 request body requires id, which the page does not show"). That was the
 specification's mistake, and it was fixed there.
 

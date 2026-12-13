@@ -1045,7 +1045,7 @@ func (t *tabReader) readColumn(reg *tabRegister, col *tabColumn) (*yaml.Node, bo
 	if stated != "" {
 		words += " as the instructions say"
 	}
-	reg.why = append(reg.why, fmt.Sprintf("%s %s, %s, %s%s, %s", col.name, words, plural(len(col.values), "value"), blanks, distinct, where))
+	reg.why = append(reg.why, fmt.Sprintf("The field %s is %s: %s, %s%s, in %s", col.name, typeArticle(words), plural(len(col.values), "value"), blanks, distinct, where))
 	if len(f.Content) <= 8 {
 		f = flow(f)
 	}
@@ -1198,6 +1198,21 @@ func holds(n int) string {
 		return "holds"
 	}
 	return "hold"
+}
+
+// typeArticle puts the article before the words of a field's type, so
+// the field's fact reads as a sentence: an integer, a date, text, one of
+// a list.
+func typeArticle(words string) string {
+	switch {
+	case words == "" || strings.HasPrefix(words, "one of ") || strings.HasPrefix(words, "text"):
+		return words
+	case strings.HasPrefix(words, "uuid"):
+		return "a " + words
+	case strings.ContainsRune("aeiou", rune(words[0])):
+		return "an " + words
+	}
+	return "a " + words
 }
 
 func capitalise(s string) string {

@@ -7,7 +7,7 @@ entities:
       copies: {title: Copies, type: integer, format: int32}
     required: [loanId, member, copies]
     origin: inferred
-    why: Inferred from the values of loans.csv. loanId integer, 3 values, no blank, all distinct, column A. member text, 3 values, no blank, all distinct, column C. copies integer, 3 values, no blank, column E.
+    why: 'Inferred from the values of loans.csv. The field loanId is an integer: 3 values, no blank, all distinct, in column A. The field member is text: 3 values, no blank, all distinct, in column C. The field copies is an integer: 3 values, no blank, in column E.'
     cites:
       - {source: loans, clause: 'A1:E4', says: 'A register of 3 rows with the columns Loan ID, Column B, with no header, Member, member, Copies.'}
 questions:

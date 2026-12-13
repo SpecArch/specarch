@@ -86,7 +86,7 @@ questions:
     priority: must
     blocks: ['#/tests/share-a-note-1/when']
     decidedBy: system-owner
-    why: 'notes.feature, line 32: the Examples row on line 38 has no column for <time>. So the step keeps the placeholder as written.'
+    why: 'notes.feature, line 32: The Examples row on line 38 has no column for <time>. So the step keeps the placeholder as written.'
     cites:
       - {source: notes, clause: line 32, says: 'Scenario Outline: Share a note When the writer shares it with ann at <time> Then it answers 201'}
   # specarch-problem: question: open_question: (must, decision) Which operation, command, page or other subject of the specification does test share-a-note-2 exercise? The script names no operation, command or page it exercises. Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -106,7 +106,7 @@ questions:
     priority: must
     blocks: ['#/tests/share-a-note-2/when']
     decidedBy: system-owner
-    why: 'notes.feature, line 32: the Examples row on line 39 leaves <reader> blank. That may be an empty value on purpose, or one left out. the Examples row on line 39 has no column for <time>. So the step keeps the placeholder as written.'
+    why: 'notes.feature, line 32: The Examples row on line 39 leaves <reader> blank. That may be an empty value on purpose, or one left out. The Examples row on line 39 has no column for <time>. So the step keeps the placeholder as written.'
     cites:
       - {source: notes, clause: line 32, says: 'Scenario Outline: Share a note When the writer shares it with <reader> at <time> Then it answers <status>'}
   # specarch-problem: question: open_question: (must, decision) What value does test share-a-note-2 take for <status> in its then? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -116,7 +116,7 @@ questions:
     priority: must
     blocks: ['#/tests/share-a-note-2/then']
     decidedBy: system-owner
-    why: 'notes.feature, line 32: the Examples row on line 39 leaves <status> blank. That may be an empty value on purpose, or one left out. So the step keeps the placeholder as written.'
+    why: 'notes.feature, line 32: The Examples row on line 39 leaves <status> blank. That may be an empty value on purpose, or one left out. So the step keeps the placeholder as written.'
     cites:
       - {source: notes, clause: line 32, says: 'Scenario Outline: Share a note When the writer shares it with <reader> at <time> Then it answers <status>'}
   # specarch-problem: question: open_question: (must, decision) Which operation, command, page or other subject of the specification does test tc-1-delete-a-note exercise? The script names DELETE /notes/n1. Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]

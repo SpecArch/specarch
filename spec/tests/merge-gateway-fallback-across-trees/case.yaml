@@ -4,8 +4,8 @@ standardOutput: |
   tree static: Go source of ., on the code, parsed side: 8 elements and 28 questions
   tree go: Go source of ., on the code, parsed side: 8 elements and 28 questions
   tree gateway: Gateway api of gateway, on the code, printed side: 8 elements and 10 questions
-  answered: Q-29 of static, on gateways, is left out; Gateway api of gateway gives the gateway api
-  kept: Q-1 of go, on gateways, stays open; Gateway api of gateway gives 1 gateway, each gateway answers one question in the whole merge, every fallback handler's question in the merge before any catch-all route's, and none is left for it
+  kept: Q-29 of static, on gateways, stays open; Gateway api of gateway gives 1 gateway, each gateway answers one question in the whole merge, every fallback handler's question in the merge before any catch-all route's, and none is left for it
+  answered: Q-1 of go, on gateways, is left out; Gateway api of gateway gives the gateway api
   asked twice: Q-7 of go, on #/paths/~1api~1local/delete/permission, is left out; Q-7 of static asks it
   asked twice: Q-8 of go, on #/paths/~1api~1local/delete/summary, #/paths/~1api~1local/delete/responses, is left out; Q-8 of static asks it
   asked twice: Q-9 of go, on #/paths/~1api~1local/delete, is left out; Q-9 of static asks it
@@ -28,10 +28,10 @@ standardOutput: |
   merged 15 elements, each an entry of a section or an operation: 8 in more than one tree, and 0 keys the trees disagree on
   wrote 46 questions: 46 from the trees, numbered again in the order the trees are given, and 0 the merge asked
   derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers
-  not derived: 1 draft test for operation h, held up by Q-1, Q-2, Q-26, Q-29, Q-3, Q-30, Q-31, Q-32, Q-36, Q-4, Q-5, Q-6, Q-7; the validator warns for them until the questions are answered
-  not derived: 1 draft test for operation live, held up by Q-1, Q-10, Q-2, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4, Q-8, Q-9; the validator warns for them until the questions are answered
-  not derived: 1 draft test for operation metrics, held up by Q-1, Q-11, Q-12, Q-13, Q-2, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4; the validator warns for them until the questions are answered
-  not derived: 1 draft test for operation ready, held up by Q-1, Q-14, Q-15, Q-16, Q-2, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4; the validator warns for them until the questions are answered
-  not derived: 1 draft test for operation started, held up by Q-1, Q-17, Q-18, Q-19, Q-2, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4; the validator warns for them until the questions are answered
-  not derived: 1 draft test for operation version, held up by Q-1, Q-2, Q-20, Q-21, Q-22, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4; the validator warns for them until the questions are answered
-  not derived: 12 draft tests for gateway api, held up by Q-28, Q-37, Q-38, Q-39; the validator warns for them until the questions are answered
+  not derived: 1 draft test for operation h, held up by Q-2, Q-27, Q-29, Q-3, Q-30, Q-31, Q-32, Q-36, Q-4, Q-5, Q-6, Q-7, Q-8; the validator warns for them until the questions are answered
+  not derived: 1 draft test for operation live, held up by Q-10, Q-11, Q-2, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4, Q-5, Q-9; the validator warns for them until the questions are answered
+  not derived: 1 draft test for operation metrics, held up by Q-12, Q-13, Q-14, Q-2, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4, Q-5; the validator warns for them until the questions are answered
+  not derived: 1 draft test for operation ready, held up by Q-15, Q-16, Q-17, Q-2, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4, Q-5; the validator warns for them until the questions are answered
+  not derived: 1 draft test for operation started, held up by Q-18, Q-19, Q-2, Q-20, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4, Q-5; the validator warns for them until the questions are answered
+  not derived: 1 draft test for operation version, held up by Q-2, Q-21, Q-22, Q-23, Q-29, Q-3, Q-30, Q-31, Q-32, Q-4, Q-5; the validator warns for them until the questions are answered
+  not derived: 12 draft tests for gateway api, held up by Q-1, Q-37, Q-38, Q-39; the validator warns for them until the questions are answered

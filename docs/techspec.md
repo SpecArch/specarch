@@ -22957,7 +22957,7 @@ gofpdf family and its forks, gopdf, maroto on top of gofpdf, and
 pdfcpu. They lay out text or edit existing files. None writes the
 structure tree that a tagged PDF needs. The libraries that do are
 under the GPL or the AGPL, or need a commercial key. A document that
---check checks and a person approves has to be the same bytes on every
+--check checks and that is approved has to be the same bytes on every
 run. So nothing in it may come from the clock.
 
 Decision: 1. The command stays specarch document. brd and pdf are two more

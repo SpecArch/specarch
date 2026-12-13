@@ -10,7 +10,7 @@ entities:
       status: {title: Status, type: string, enum: [closed, open, overdue]}
     required: [loanId, member, dueDate, renewed, fee, status]
     origin: inferred
-    why: Inferred from the values of loans.xlsx (sheet Loans). loanId integer, 7 values, no blank, all distinct, column A. member text, 7 values, no blank, column B. dueDate date, 7 values, no blank, all distinct, column C. renewed boolean, 7 values, no blank, column D. fee text, since the values are mixed, 7 values, no blank, column E. status one of "closed", "open" and "overdue", 7 values, no blank, column F.
+    why: 'Inferred from the values of loans.xlsx (sheet Loans). The field loanId is an integer: 7 values, no blank, all distinct, in column A. The field member is text: 7 values, no blank, in column B. The field dueDate is a date: 7 values, no blank, all distinct, in column C. The field renewed is a boolean: 7 values, no blank, in column D. The field fee is text, since the values are mixed: 7 values, no blank, in column E. The field status is one of "closed", "open" and "overdue": 7 values, no blank, in column F.'
     cites:
       - {source: loans, clause: 'Loans!A1:F8', says: 'A register of 7 rows with the columns Loan ID, Member, Due date, Renewed, Fee, Status.'}
 questions:

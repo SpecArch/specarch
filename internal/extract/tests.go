@@ -208,7 +208,7 @@ func writeTests(res *Result, out string, r *Read, files []*scriptFile, tests []*
 			}
 			var names, whys []string
 			for _, g := range t.unfilled[part] {
-				names, whys = append(names, g.name), append(whys, g.why)
+				names, whys = append(names, g.name), append(whys, capitalise(g.why))
 			}
 			ask(fmt.Sprintf("What value does test %s take for %s in its %s?", name, strings.Join(names, " and "), part), ptr+"/"+part,
 				fmt.Sprintf("%s: %s. So the step keeps the placeholder as written.", where, strings.Join(whys, ". ")), cite)

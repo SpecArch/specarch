@@ -15,7 +15,7 @@ entities:
       renewed: {title: Renewed, type: boolean, description: Whether the loan was renewed.}
     required: [loanId, member, status, dueDate]
     origin: stated
-    why: The fields are the rules of the instructions at A1:F7 of rules.csv. What they do not give is inferred from the values of loans.tsv. loanId integer as the instructions say, 4 values, no blank, all distinct, column A. member text as the instructions say, 4 values, no blank, all distinct, column B. copies integer as the instructions say, 3 values, 1 blank, column C. status text as the instructions say, 4 values, no blank, column D. dueDate date as the instructions say, 0 values, no blank, no column. renewed boolean as the instructions say, 0 values, no blank, no column.
+    why: 'The fields are the rules of the instructions at A1:F7 of rules.csv. What they do not give is inferred from the values of loans.tsv. The field loanId is an integer as the instructions say: 4 values, no blank, all distinct, in column A. The field member is text as the instructions say: 4 values, no blank, all distinct, in column B. The field copies is an integer as the instructions say: 3 values, 1 blank, in column C. The field status is text as the instructions say: 4 values, no blank, in column D. The field dueDate is a date as the instructions say: 0 values, no blank, in no column. The field renewed is a boolean as the instructions say: 0 values, no blank, in no column.'
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
       - {source: loans, clause: 'A1:D5', says: 'A register of 4 rows with the columns Loan ID, Member, Copies, Status.'}

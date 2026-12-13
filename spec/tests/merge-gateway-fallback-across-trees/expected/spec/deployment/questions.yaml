@@ -1,12 +1,12 @@
 questions:
-  # specarch-problem: question: open_question: (must, decision) What is each setting for, where does its value come from, and is it a secret: SHADOW? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
-  Q-27:
+  # specarch-problem: question: open_question: (must, decision) What is each setting for, where does its value come from, and is it a secret: SHADOW? Decided by system-owner. Answer with a decision record that names Q-28 under answers. [Q-28]
+  Q-28:
     question: 'What is each setting for, where does its value come from, and is it a secret: SHADOW?'
     kind: decision
     priority: must
     blocks: ['#/configuration/shadow/description', '#/configuration/shadow/secret']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/questions.yaml#/questions/Q-27/why]
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/questions.yaml#/questions/Q-28/why]
     why: The source names the settings it reads and not what they are for; whether one is a secret is said only where the source marks it sensitive.
   # specarch-problem: question: open_question: (should, decision) Is each of these settings no secret, as an address is not: catalogueUrl, loansUrl? Decided by system-owner. Answer with a decision record that names Q-45 under answers. [Q-45]
   Q-45:

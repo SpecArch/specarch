@@ -15,7 +15,7 @@ entities:
         scale: 2
     required: [loanId, member, copies, dueDate, status, fee]
     origin: inferred
-    why: Inferred from the values of loans-2026-q1.csv. loanId integer, 12 values, no blank, all distinct, column A. member email, 12 values, no blank, column B. copies integer, 12 values, no blank, column C. dueDate date, 12 values, no blank, all distinct, column D. status one of "closed", "open" and "overdue", 12 values, no blank, column E. fee decimal of precision 3 and scale 2, 12 values, no blank, column F.
+    why: 'Inferred from the values of loans-2026-q1.csv. The field loanId is an integer: 12 values, no blank, all distinct, in column A. The field member is an email: 12 values, no blank, in column B. The field copies is an integer: 12 values, no blank, in column C. The field dueDate is a date: 12 values, no blank, all distinct, in column D. The field status is one of "closed", "open" and "overdue": 12 values, no blank, in column E. The field fee is a decimal of precision 3 and scale 2: 12 values, no blank, in column F.'
     cites:
       - {source: loans-2026-q1, clause: 'A1:F13', says: 'A register of 12 rows with the columns Loan ID, Member, Copies, Due date, Status, Fee.'}
 questions:

@@ -1259,7 +1259,7 @@ func (m *merger) pickGatewayAnswers() map[int]map[string]string {
 			if !gatewaysOnly(source.Items(source.Child(p.Value, "blocks"))) {
 				continue
 			}
-			if source.Str(source.Child(p.Value, "why")) == fallbackWhy {
+			if fallbackWhys[source.Str(source.Child(p.Value, "why"))] {
 				fallback[ti] = append(fallback[ti], p.Key.Value)
 			} else {
 				other[ti] = append(other[ti], p.Key.Value)

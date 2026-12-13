@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 238 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 215 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -19681,142 +19681,129 @@ as data, and the rule's example is the validator's.
 Status: proposed, 2026-10-28.
 
 Context: A dependency is a name, a kind, a protocol and a time limit, and an
-operation lists the dependencies it calls (ADR-134). Everything
-else about an integration was left to the code: how this system
-proves itself to the other one and where that secret is kept, how
-often it may call, what is sent and in which of their fields, what
-comes back and where it is kept, whether a lost answer can be
-tried again without acting twice, which answers are tried again,
-and what the caller is told when the other system refuses. These
-are the decisions that break an integration in production, and a
+operation lists the dependencies it calls (ADR-134). Everything else
+about an integration was left to the code. That is how this system
+proves itself to the other one, and where that secret is kept. It is
+how often it may call, what is sent, and in which of their fields. It
+is what comes back and where it is kept. It is whether a lost answer
+can be tried again without acting twice, and which answers are tried
+again. It is what the caller is told when the other system refuses.
+These are the decisions that break an integration in production, and a
 reader of the specification could neither take nor review them.
 
-Decision: A dependency may say auth, how this system proves itself to it:
-none, apiKey, basic (RFC 7617), bearer (RFC 6750),
+Decision: A dependency may say auth, how this system proves itself to it. The
+values are none, apiKey, basic (RFC 7617), bearer (RFC 6750),
 oauth2ClientCredentials (RFC 6749, 4.4), mutualTls (RFC 8705) or
-signedRequest. Any but none names credential, the setting under
-configuration, marked secret, that holds what is sent; the value is
+signedRequest. Any value but none names credential, the setting under
+configuration, marked secret, that holds what is sent. The value is
 never in a specification. rate says how many calls this system may
 make in a time, as an operation's limits.rate says what its callers
 may make. A dependency with no specification of its own may declare
-operations, each one level deep in OpenAPI's and AsyncAPI's words:
-method and path for a request or channel and message for a message
-sent, request, the fields sent, and responses by status, the ones
-that succeed with the fields they carry. A calls entry names one as
-<dependency>#/operations/<name>; a dependency with a specification
-is called through its paths.
+operations, each one level deep in OpenAPI's and AsyncAPI's words.
+Each one has method and path for a request, or channel and message for
+a message sent. It has request, the fields sent. It has responses by
+status, the ones that succeed with the fields that they carry. A calls
+entry names one as <dependency>#/operations/<name>. A dependency with
+a specification is called through its paths.
 
-A calls entry of an operation may be an object with call, the name
-it would be as a plain entry, and the call's contract: mapping.send
-gives each of their request's fields from an expression over the
-operation's parameters, its request body's fields and the fields of
-the record its guard names; mapping.receive gives each field of that
-record from an expression over their answer's fields. idempotencyKey
-gives the header and an expression whose value is the same whenever
-the same call is made again. retries gives limit, delay, backoff
-(fixed or exponential) and on, the statuses and timeout tried again.
-errors maps each of their statuses, or timeout, to a status the
-operation answers. mode is sync, async with a callback message, or
-fireAndForget. A plain entry is a sync call with none of these.
+A calls entry of an operation may be an object with call and the
+call's contract. call is the name that it would be as a plain entry.
+mapping.send gives each of their request's fields from an expression.
+The expression is over the operation's parameters, its request body's
+fields and the fields of the record that its guard names.
+mapping.receive gives each field of that record from an expression
+over their answer's fields. idempotencyKey gives the header, and an
+expression whose value is the same whenever the same call is made
+again. retries gives limit, delay, backoff (fixed or exponential) and
+on, the statuses and timeout tried again. errors maps each of their
+statuses, or timeout, to a status that the operation answers. mode is
+sync, async with a callback message, or fireAndForget. A plain entry
+is a sync call with none of these.
 
 The validator checks each against both sides, as integration at the
-key: a credential that is not a secret setting, a field sent their
-request lacks or one it requires left out, a value of the wrong
-type, a name both a parameter and a field of the record, a status
-their operation does not declare or one that succeeds, a status the
-operation does not answer, an answer mapped or kept from a call
-that does not wait, an async call with no callback. A post or patch
-retried with no idempotency key is a warning, and so is a value
-sent or kept that may be null where the field takes none. Each call
-derives cases, always written as a failing dependency's are: its
-retries used up, ending in the answer its own errors maps the first
-retried status to, and an answer its errors does not map, when
-errors maps a status other than timeout; each named by the
-dependency and the operation called, so two calls to one dependency
-have cases of their own, and by the call's place when two calls
-still read the same. The dependency's rate exceeded is a case too,
-and a timeout that errors maps is answered as it maps it. A call
-made fire and forget is not waited for, so its cases, and those of
-a dependency called only fire and forget, end with the operation
-succeeding all the same.
+key. It reports a credential that is not a secret setting. It reports
+a field sent that their request lacks, or one that it requires left
+out. It reports a value of the wrong type, and a name that is both a
+parameter and a field of the record. It reports a status that their
+operation does not declare, or one that succeeds. It reports a status
+that the operation does not answer. It reports an answer mapped or
+kept from a call that does not wait, and an async call with no
+callback. A post or patch retried with no idempotency key is a
+warning. So is a value sent or kept that may be null where the field
+takes none. Each call derives cases, always written as a failing
+dependency's cases are. One is its retries used up, which ends in the
+answer that its own errors maps the first retried status to. Another
+is an answer that its errors does not map, when errors maps a status
+other than timeout. The name of each case holds the dependency and the
+operation called, so two calls to one dependency have cases of their
+own. When two calls still read the same, each is also named by the
+call's place. The dependency's rate exceeded is a case too. A timeout
+that errors maps is answered as errors maps it. A call made fire and
+forget is not waited for. So its cases, and those of a dependency
+called only fire and forget, end with the operation succeeding all the
+same.
 
-Consequences: A plain calls entry is a sync call with nothing more said, and
-every reader of calls reads the name of an object entry from its
-call. Jobs and gateways keep plain entries: a job has no answer to
-map errors to, and a gateway's calls are lookups; a job or a
-gateway that calls a dependency with a rate derives the rate
-exceeded case too. The context diagram writes a dependency's auth
-and rate on its node, the technical specification lists each
-call's contract under its operation, and the workflow diagram
-draws each dependency an operation step calls, the edge naming the
-operation. Examples of a mapping run through specarch try are a
-later item. A mapping on a call through another specification's
-paths is read and not checked against that specification's fields;
-the path itself is checked as other references between
-specifications are.
+Consequences: A plain calls entry is a sync call with nothing more said. Every
+reader of calls reads the name of an object entry from its call. Jobs
+and gateways keep plain entries. A job has no answer to map errors to,
+and a gateway's calls are lookups. A job or a gateway that calls a
+dependency with a rate derives the rate exceeded case too. The context
+diagram writes a dependency's auth and rate on its node. The technical
+specification lists each call's contract under its operation. The
+workflow diagram draws each dependency that an operation step calls,
+and the edge names the operation. Examples of a mapping run through
+specarch try are a later item. A mapping on a call through another
+specification's paths is read. It is not checked against that
+specification's fields. The path itself is checked as other references
+between specifications are.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-200.yaml#/decisions/ADR-200/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 6 has 66 words, more than 25 for a description; sentence 12 has 85 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; sentence 14 has 76 words, more than 25 for a description; sentence 16 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-200.yaml#/decisions/ADR-200/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-200.yaml#/decisions/ADR-200/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 6 has 39 words, more than 25 for a description; sentence 7 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-200.yaml#/decisions/ADR-200/why]
-
-**Insight:** A call's contract is written on the call, not on the dependency, since the values mapped and the answer an error becomes are the calling operation's: two operations calling one ledger send it different fields and answer its refusal differently. The time limit stays on the dependency (one system has one limit wherever it is called), and so do auth and rate, which belong to the system, not to a call. An entry stays a plain name when it says nothing more, so the thousands of calls lists already written keep their meaning, and the object is the only way to say a contract; a second keyword beside calls, keyed by the entry, would put one call's facts in two places. retries takes the word and the limit that a job's and a workflow failure's retries already use, rather than a new retry, so one thing is said one way; its on list is written out, since which answers are safe to try again is the decision a reader must see. idempotencyKey on a call is an object with header and value, since on an operation the same word names only the header the caller sends: the call says what it sends and what it is made from. auth names the scheme's standard and nothing of its endpoint or token URL, which are deployment, and credential names a setting rather than holding a value, so the secret_value rule keeps values out as it does for every setting. A dependency's operations are one level deep: enough to check a mapping's names and types, and no second OpenAPI document inside a dependency; a system that needs more is specified on its own and named by specification.
+**Insight:** A call's contract is written on the call, not on the dependency. The values mapped and the answer that an error becomes are the calling operation's. Two operations that call one ledger send it different fields and answer its refusal differently. The time limit stays on the dependency (one system has one limit wherever it is called). So do auth and rate, which belong to the system, not to a call. An entry stays a plain name when it says nothing more. So the thousands of calls lists already written keep their meaning, and the object is the only way to say a contract. A second keyword beside calls, keyed by the entry, would put one call's facts in two places. retries takes the word and the limit that a job's and a workflow failure's retries already use, and not a new retry. So one thing is said one way. Its on list is written out, since which answers are safe to try again is the decision that a reader must see. idempotencyKey on a call is an object with header and value. On an operation, the same word names only the header that the caller sends. The call says what it sends and what it is made from. auth names the scheme's standard, and nothing of its endpoint or token URL, which are deployment. credential names a setting and does not hold a value. So the secret_value rule keeps values out, as it does for every setting. A dependency's operations are one level deep. That is enough to check a mapping's names and types, with no second OpenAPI document inside a dependency. A system that needs more is specified on its own and named by specification.
 
 ### ADR-206: A task page's answer may lead to the caller's home, navigate callerHome, the home of the first of the session's roles that has one, or the application's start when none of them has one
 
 Status: proposed, 2026-10-28.
 
 Context: A role names its home (ADR-197), and the screens open it at the
-application's start. A sign-in through a page of the
-specification's own still had to name one page its answer leads
-to, the same for every person: in an example where a librarian's
-home is the members list and a member's is their profile, a member
-signing in was led to the members list and refused there. Which
-role a person signs in as is known only once the answer has come
-back, so no page written in the specification is right for all of
-them.
+application's start. A sign-in through a page of the specification's
+own still had to name one page that its answer leads to. That page was
+the same for every person. Take an example where a librarian's home is
+the members list and a member's home is their profile. A member who
+signed in was led to the members list and refused there. Which role a
+person signs in as is known only once the answer has come back. So no
+page written in the specification is right for all of them.
 
-Decision: navigate callerHome is a reserved word of the page event: the home
-of the first of the caller's roles, in the order the session
-answers them, that has one. A page's name is kebab-case, so no page
-takes it, and the event's shape is unchanged.
+Decision: navigate callerHome is a reserved word of the page event. It is the
+home of the first of the caller's roles that has one, in the order in
+which the session answers them. A page's name is kebab-case, so no
+page takes it, and the event's shape does not change.
 
-It is taken on a task page's answer only, where the session may
-have changed; elsewhere it is flow at the event, as is with on it,
-since a home takes no route parameters, and a specification in
-which no role names a home. It takes a message, shown on the home
-it leads to. A flow whose step's answer leads to callerHome goes on
-at the actor's home. The derived case of that answer reads "leads
-to the caller's home".
+It is taken on a task page's answer only, where the session may have
+changed. Elsewhere it is flow at the event. So is with on it, since a
+home takes no route parameters. So is a specification in which no role
+names a home. It takes a message, shown on the home that it leads to.
+A flow whose step's answer leads to callerHome goes on at the actor's
+home. The derived case of that answer reads "leads to the caller's
+home".
 
-The UI generators read the session again after the answer, as they
-do after any task page's success, and open the home of its first
-role that has one; a person none of whose roles has one is led to
-the application's start, where the menu is. Where the generator
-keeps the page that sent the person to sign in (TypeScript and
-SwiftUI), that page is opened again first, as for any other answer.
-specarch-gen-ui leads to index.html, its start, which reads the
-session anew on loading; when it writes no index.html, since no
-role has a home it opens, it warns at the event and the answer
-stays on the page with its message. specarch-gen-ui-typescript
-reads the session in the task page and opens the home's route, or
-/; specarch-gen-ui-swiftui reads it through the session store and
-puts the home alone on the navigation stack, or empties it.
+The UI generators read the session again after the answer, as they do
+after any task page's success. They open the home of its first role
+that has one. A person none of whose roles has one is led to the
+application's start, where the menu is. Some generators keep the page
+that sent the person to sign in (TypeScript and SwiftUI). There that
+page is opened again first, as for any other answer. specarch-gen-ui
+leads to index.html, its start, which reads the session anew on
+loading. It writes no index.html when no role has a home that it
+opens. It then warns at the event, and the answer stays on the page
+with its message. specarch-gen-ui-typescript reads the session in the
+task page and opens the home's route, or /. specarch-gen-ui-swiftui
+reads it through the session store. It puts the home alone on the
+navigation stack, or empties the stack.
 
 Consequences: library-lending's sign-in and second-factor pages lead to
 callerHome. The techspec's page flowchart draws the caller's home
 as one node, and the manual says the person's home opens.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 54 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-206.yaml#/decisions/ADR-206/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; sentence 7 has 47 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 9 has 41 words, more than 25 for a description; sentence 10 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-206.yaml#/decisions/ADR-206/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-206.yaml#/decisions/ADR-206/why]
-
-**Insight:** A reserved word rather than a key beside navigate, because the event already says where it leads in one key, and signIn is said the same way (ADR-182): one way to say where an event leads. It has a capital, as signIn and signedIn do, so no specification written before it can have a page of that name, and reserving it in a 1.x minor turns no valid file into an error; home alone would fit the page name pattern and could already be a page. The first role with a home, in the session's order, is the rule the application's start already follows (ADR-197), so a person is shown the same page after signing in as when opening the application signed in. A task page's answer only, because that is where a session begins or changes; after an action or a selected row the caller is the one who opened the page, and the page they go to can be named. No role with a home is an error, not a warning, since the event would then lead nowhere and say it leads somewhere. The start for a person whose roles name no home, rather than staying on the sign-in page, because they are signed in and the page they stay on asks them to sign in again.
+**Insight:** It is a reserved word and not a key beside navigate. The event already says where it leads in one key, and signIn is said the same way (ADR-182). That is one way to say where an event leads. It has a capital, as signIn and signedIn do. So no specification written before it can have a page of that name. Reserving it in a 1.x minor turns no valid file into an error. home alone would fit the page name pattern and could already be a page. The first role with a home, in the session's order, is the rule that the application's start already follows (ADR-197). So a person is shown the same page after signing in as when opening the application signed in. It is on a task page's answer only, because that is where a session begins or changes. After an action or a selected row, the caller is the one who opened the page. The page that they go to can be named. No role with a home is an error, not a warning. The event would then lead nowhere and say that it leads somewhere. A person whose roles name no home goes to the start, and does not stay on the sign-in page. They are signed in, and the page that they stay on asks them to sign in again.
 
 ### ADR-207: A call's mapping holds worked examples of what is sent and what is kept, checked by validate, evaluated by specarch try under the operation's name, and turned into tests through a harness of their own
 
@@ -19824,74 +19811,66 @@ Status: proposed, 2026-10-28.
 
 Rests on: [ADR-195](#adr-195-specarch-try-prints-each-operation-and-call-of-a-formula-as-it-is-computed-written-in-the-subsets-own-form-with-the-value-as-a-worked-example-writes-it---file-takes-the-place-of-the-specifications-algorithm-key-by-key-and---inputs-is-written-as-an-examples-inputs-are), [ADR-200](#adr-200-a-dependency-says-how-it-is-reached-and-called-and-a-call-says-how-it-is-made-mapped-retried-and-answered).
 
-Context: A call's mapping says, as expressions, what of our values is sent
-in which of their fields and what of their answer is kept in which
-of our record's fields (ADR-200). The validator checks the names
-and the types, and nothing checks the values: a reader of
-`amount: lateFee` cannot see from it that a fee of 3.50 goes out as
-"3.50", or that a field kept from the answer is the one they meant.
-An algorithm's worked examples close the same gap for a formula: a
-person judges a case they recognise, the validator evaluates it and
-the test generators turn it into a test (ADR-004, ADR-195). ADR-200
-left examples of a mapping to a later item.
+Context: A call's mapping says, as expressions, what of our values is sent in
+which of their fields. It says what of their answer is kept in which
+of our record's fields (ADR-200). The validator checks the names and
+the types, and nothing checks the values. A reader of `amount:
+lateFee` cannot see from it that a fee of 3.50 goes out as "3.50".
+They cannot see that a field kept from the answer is the one that they
+meant. An algorithm's worked examples close the same gap for a
+formula. A person judges a case that they recognise. The validator
+evaluates it, and the test generators turn it into a test (ADR-004,
+ADR-195). ADR-200 left examples of a mapping to a later item.
 
-Decision: A mapping may hold examples, each with name and note as an
-algorithm's worked example has them, and four records of values:
-inputs, our values the send expressions read; sent, each field of
-their request as send gives it; answer, the fields of their answer
-that succeeds; kept, each field of our record as receive gives it.
-An example gives sent with inputs, kept with answer, or both.
+Decision: A mapping may hold examples, each with name and note as an algorithm's
+worked example has them. Each example has four records of values.
+inputs are our values that the send expressions read. sent is each
+field of their request as send gives it. answer is the fields of their
+answer that succeeds. kept is each field of our record as receive
+gives it. An example gives sent with inputs, kept with answer, or
+both.
 
-The validator reads each value at its field: an input at the
-parameter, request body field or record field of that name, a sent
-field at their request's field, an answer field at their answer's,
-a kept field at the record's. inputs gives every name the send
-expressions read, and answer every field the receive expressions
-read; sent and kept list exactly the fields send and receive give.
-It evaluates each send expression on inputs and each receive
-expression on answer, and reports a value that differs, or one
-that cannot be computed, under the rules an algorithm's examples
-are reported under (example_input, example_expected,
-example_mismatch, example_error) at the example. kept on a call
-that does not wait, or whose mapping has no receive, and sent on a
-mapping with no send, are integration errors at the key. On a call
-through another specification's paths the examples are read and
-not checked, as the mapping is not.
+The validator reads each value at its field. It reads an input at the
+parameter, request body field or record field of that name. It reads a
+sent field at their request's field, an answer field at their answer's
+field, and a kept field at the record's field. inputs gives every name
+that the send expressions read, and answer every field that the
+receive expressions read. sent and kept list exactly the fields that
+send and receive give. The validator evaluates each send expression on
+inputs and each receive expression on answer. It reports a value that
+differs, or one that cannot be computed, at the example. It uses the
+rules that an algorithm's examples are reported under (example_input,
+example_expected, example_mismatch, example_error). Some keys are
+integration errors at the key. These are kept on a call that does not
+wait or whose mapping has no receive, and sent on a mapping with no
+send. On a call through another specification's paths, the examples
+are read and not checked, as the mapping is not.
 
 specarch try takes an operation's operationId in place of an
-algorithm's name and evaluates every example of the mappings of its
-calls, or the one --example names, printing for each field its
-expression's steps and its value beside the expected one. Each
-call is headed by its name as the derived cases name it: the
-dependency and the operation called. --inputs and --file stay an
-algorithm's. With --json the evaluations are under tryOperation,
-and try's own object is unchanged.
+algorithm's name. It evaluates every example of the mappings of its
+calls, or the one that --example names. For each field, it prints its
+expression's steps and its value beside the expected one. The heading
+of each call is its name as the derived cases name it: the dependency
+and the operation called. --inputs and --file stay an algorithm's.
+With --json the evaluations are under tryOperation, and try's own
+object does not change.
 
-The test generators write a test per example: what the
-implementation sends for inputs and what it keeps from answer,
-each compared with the example, through MappingHarness, Send and
-Receive, which the project's harness gives beside Harness. The
-file asks for it only when the specification holds a mapping
-example, and a harness that lacks it fails those tests alone,
-naming what to add.
+The test generators write a test per example. The test checks what the
+implementation sends for inputs and what it keeps from answer, each
+compared with the example. It does so through MappingHarness, Send and
+Receive, which the project's harness gives beside Harness. The file
+asks for it only when the specification holds a mapping example. A
+harness that lacks it fails those tests alone, and names what to add.
 
-Consequences: A mapping's decisions, such as a constant sent or a field kept,
-are taken on cases a person reads, and each stays a test. The
-transitions of a state machine get examples of their own once
-their when and set are built (ADR-190); the same four records do
-not fit a transition, which has a state before and after and an
-event in place of a call and its answer. A proposed mapping is not
-yet tried from a file: --file reads an algorithm.
+Consequences: A mapping's decisions, such as a constant sent or a field kept, are
+taken on cases that a person reads, and each stays a test. The
+transitions of a state machine get examples of their own once their
+when and set are built (ADR-190). The same four records do not fit a
+transition. A transition has a state before and after, and an event in
+place of a call and its answer. A proposed mapping is not yet tried
+from a file: --file reads an algorithm.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-207.yaml#/decisions/ADR-207/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 9 is in the passive voice ("is headed by"); put who acts first; sentence 12 has 37 words, more than 25 for a description; sentence 13 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-207.yaml#/decisions/ADR-207/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-207.yaml#/decisions/ADR-207/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 6 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-207.yaml#/decisions/ADR-207/why]
-
-**Insight:** An example belongs to the mapping it checks, so it sits under mapping beside send and receive, as an algorithm's examples sit beside its formula; on the calls entry it would read as examples of the retries or the errors too. Its inputs are the names the send expressions read, not every name they may read: those are the operation's parameters, its body's fields and every field of the record its guard names, and an example that had to give a whole loan to show one amount sent would hide the case behind its padding. An algorithm's example gives every input since the formula may read any of them; a mapping's expressions say which they read. sent and kept must list every field send and receive give, so a field added to the mapping later leaves no example silently checking only part of it. try is the one command that shows a result, so a mapping is tried there rather than through a second command; an operationId and an algorithm's name are both lower camel case and may meet, so a name both have is refused and names both. The tests go through an interface of their own because Harness is written by hand in every project that has generated tests: a method added to it would stop every such project from compiling, mapping examples or not.
+**Insight:** An example belongs to the mapping that it checks. So it sits under mapping beside send and receive, as an algorithm's examples sit beside its formula. On the calls entry, it would read as examples of the retries or the errors too. Its inputs are the names that the send expressions read, not every name that they may read. The names that they may read are the operation's parameters, its body's fields and every field of the record that its guard names. An example that had to give a whole loan to show one amount sent would hide the case behind its padding. An algorithm's example gives every input, since the formula may read any of them. A mapping's expressions say which they read. sent and kept must list every field that send and receive give. So a field added to the mapping later leaves no example that silently checks only part of it. try is the one command that shows a result, so a mapping is tried there and not through a second command. An operationId and an algorithm's name are both lower camel case and may meet. So a name that both have is refused, and the refusal names both. The tests go through an interface of their own. Every project that has generated tests writes Harness by hand. A method added to it would stop every such project from compiling, with mapping examples or not.
 
 ### ADR-208: A question that blocks a decision is answered by a decision that rests on it; decide writes restsOn in the new record and leaves the blocked decision's origin as it is
 
@@ -19899,47 +19878,39 @@ Status: proposed, 2026-10-30.
 
 Rests on: [ADR-155](#adr-155-specarch-decide-writes-the-decision-as-a-file-of-its-own-under-the-next-id-takes-the-question-out-of-its-file-as-text-prints-the-entries-to-write-rather-than-writing-them-and-asks-for-a-source-when-the-specification-tracks-origin), [ADR-188](#adr-188-a-decision-names-the-decisions-it-rests-on-under-restson-in-the-decision-record-that-exists-the-validator-checks-the-chain-and-specarch-decision-why-and-rests-print-it).
 
-Context: decide prints, for every entry a question blocked, that the entry is
-to carry origin decided and decidedIn the new record (ADR-155). A
-question may block a decision, such as which engine to choose
-inside a stack an earlier decision set. The validator refuses
-origin decided on a decision, since a decision is not decided by
-another decision (origin_decision), so following decide's line
-made the specification invalid, and the record decide wrote said
-the same in its consequences.
+Context: decide prints a line for every entry that a question blocked. The line
+says that the entry is to carry origin decided and decidedIn the new
+record (ADR-155). A question may block a decision, such as which
+engine to choose inside a stack that an earlier decision set. The
+validator refuses origin decided on a decision (origin_decision),
+since another decision does not decide a decision. So following
+decide's line made the specification invalid. The record that decide
+wrote said the same in its consequences.
 
-Decision: For an entry of blocks that points into a decision the
-specification holds, decide writes restsOn with that decision in
-the new record, once for each decision, in the order of blocks, and
-prints that the new record rests on it, that the blocked decision
-keeps its own origin, and that, when the answer replaces it, the
-blocked decision is set to status superseded with supersededBy the
-new record. It prints no origin decided and no decidedIn for it,
-and the keys to write only when the pointer names keys of the
-decision that are missing. The record's consequences say that it
-rests on the blocked decisions, which stay as they are written
-unless it supersedes them.
+Decision: Take an entry of blocks that points into a decision that the
+specification holds. For it, decide writes restsOn with that decision
+in the new record, once for each decision, in the order of blocks. It
+prints that the new record rests on it, and that the blocked decision
+keeps its own origin. It prints that, when the answer replaces the
+blocked decision, that decision is set to status superseded with
+supersededBy the new record. It prints no origin decided and no
+decidedIn for it. It prints the keys to write only when the pointer
+names keys of the decision that are missing. The record's consequences
+say that it rests on the blocked decisions. Those stay as they are
+written, unless it supersedes them.
 
-A specification on a meta-model before 1.0 has no restsOn: decide
-writes none, and prints that the record's context names the
-blocked decision and that restsOn is added after specarch upgrade.
-A pointer into a decision the specification does not hold is
-printed as that: the new record rests on nothing.
+A specification on a meta-model before 1.0 has no restsOn. decide
+writes none. It prints that the record's context names the blocked
+decision, and that restsOn is added after specarch upgrade. A pointer
+into a decision that the specification does not hold is printed as
+that: the new record rests on nothing.
 
-Consequences: What decide prints for a blocked decision is what validate
-accepts, and the link between the two decisions is written by the
-command, so specarch decision why and rests show it at once. The
-validator's rule that no decision is decided by another stays.
+Consequences: What decide prints for a blocked decision is what validate accepts.
+The command writes the link between the two decisions, so specarch
+decision why and rests show it at once. The validator's rule stays: no
+decision decides another.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 1 is in the passive voice ("is superseded by"); put who acts first; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/why]
-
-**Insight:** The validator's rule protects the record model decide follows: a decision is superseded by a later one or built on by one, never edited into the consequence of another, and its origin says where the decision itself came from. Relaxing the rule would make decidedIn mean two things, the element an answer settled and the decision another builds on, and the second already has its key, restsOn, which runs from a later decision to the earlier ones (ADR-188). The question blocked the earlier decision because the answer settles what it left open, so the new record rests on it; that is derived from blocks, and decide writes what can be derived and prints what cannot (ADR-155). Whether the answer replaces the earlier decision is the reader's judgment of the answer, so the command prints the choice and does not supersede on its own.
+**Insight:** The validator's rule protects the record model that decide follows. A later decision supersedes a decision or builds on it. A decision is never edited into the consequence of another. Its origin says where the decision itself came from. If the rule were relaxed, decidedIn would mean two things. It would mean the element that an answer settled, and the decision that another builds on. The second already has its key, restsOn, which runs from a later decision to the earlier ones (ADR-188). The question blocked the earlier decision because the answer settles what it left open. So the new record rests on it. That is derived from blocks. decide writes what can be derived and prints what cannot (ADR-155). Whether the answer replaces the earlier decision is the reader's judgment of the answer. So the command prints the choice and does not supersede on its own.
 
 **Note:** From Documenting architecture decisions, 2011: A decision record holds the context, the decision and its consequences; a decision is superseded by a later one rather than edited. <https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions>
 
@@ -19949,60 +19920,56 @@ Status: proposed, 2026-10-31.
 
 Rests on: [ADR-155](#adr-155-specarch-decide-writes-the-decision-as-a-file-of-its-own-under-the-next-id-takes-the-question-out-of-its-file-as-text-prints-the-entries-to-write-rather-than-writing-them-and-asks-for-a-source-when-the-specification-tracks-origin).
 
-Context: SpecArch records answers well: a question names what it blocks and
-who decides, decide writes the record and takes the question out,
-and the record cites the source the answer came from. It gave the
-agent no method for asking. gaps prints every open question at
-once, by stage, which is a document for reading, not a way to put
-questions to a person, who answers a list worse than one question
-at a time. Spec Kit's clarify command asks one question at a time,
-each with two to five options and a recommended one the person
-can accept in a word, ranked by impact and uncertainty, and stops
-after five.
+Context: SpecArch records answers well. A question names what it blocks and who
+decides. decide writes the record and takes the question out. The
+record cites the source that the answer came from. SpecArch gave the
+agent no method for asking. gaps prints every open question at once,
+by stage. That is a document for reading, not a way to put questions
+to a person. A person answers a list worse than one question at a
+time. Spec Kit's clarify command asks one question at a time, ranked
+by impact and uncertainty, and stops after five. Each question has two
+to five options, and a recommended one that the person can accept in a
+word.
 
-Decision: specarch help asking holds the procedure, and the agent guide's
-workflow and its list of what to ask the owner point to it: run
-gaps --next; put the one question it prints to the person it names
-(decidedBy), with its options, or two to five the agent writes
-when it has none, and one of them recommended with its reason;
-record the answer with decide and an interview source, the option's
-full text when the person accepts it in a word; validate; run gaps
---next again, since an answer can settle or open other questions.
-Stop when no must or should question is left or the person stops;
-no number of questions is fixed. A material question is asked as a
-request for the file, recorded with the document received as its
+Decision: specarch help asking holds the procedure. The agent guide's workflow
+and its list of what to ask the owner point to it. The steps are
+these.
+- Run gaps --next.
+- Put the one question that it prints to the person that it names
+  (decidedBy), with its options. When it has none, the agent writes
+  two to five. One of them is recommended, with its reason.
+- Record the answer with decide and an interview source. When the
+  person accepts an option in a word, record the option's full text.
+- Validate.
+- Run gaps --next again, since an answer can settle or open other
+  questions.
+Stop when no must or should question is left, or the person stops. No
+number of questions is fixed. A material question is asked as a
+request for the file. It is recorded with the document received as its
 source.
 
-gaps --next prints, per specification given, the one open
-question ranked first: must before should before could; then the
-one holding up more outputs (the documents whose sections it
-blocks, and code generation); then the one blocking more entries;
-then the earlier stage in life-cycle order; then the lower ID, as
-gaps orders IDs. With it go who decides, what it blocks with the
-keys missing there, the outputs it holds up, the options, the
-Insight, how many questions are open, and the decide command with
-the question, the stakeholder and the interview source the
-specification declares. --json gives the same under next, with a
-recommendation of null: the program does not recommend, the agent
-does, in the object it passes on to whoever puts the question.
+gaps --next prints, per specification given, the one open question
+ranked first. must comes before should, and should before could. Then
+comes the one that holds up more outputs (the documents whose sections
+it blocks, and code generation). Then comes the one that blocks more
+entries. Then comes the earlier stage in life-cycle order. Then comes
+the lower ID, as gaps orders IDs. With it go who decides, what it
+blocks with the keys missing there, and the outputs that it holds up.
+The options, the Insight and how many questions are open also go with
+it. So does the decide command with the question, the stakeholder and
+the interview source that the specification declares. --json gives the
+same under next, with a recommendation of null. The program does not
+recommend. The agent does, in the object that it passes on to whoever
+puts the question.
 
-Consequences: An agent asks in the order that moves the most work, one question
-at a time, and every answer goes through decide, so it is recorded
-with its source and the elements it settles are named. The
-program still asks nothing itself: gaps --next prints and exits,
-and a person answers through the agent or runs decide. The
-exit status of gaps --next is that of gaps, so a script reads it
-the same way.
+Consequences: An agent asks in the order that moves the most work, one question at a
+time. Every answer goes through decide. So it is recorded with its
+source, and the elements that it settles are named. The program still
+asks nothing itself. gaps --next prints and exits, and a person
+answers through the agent or runs decide. The exit status of gaps
+--next is that of gaps, so a script reads it the same way.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 95 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/why]
-
-**Insight:** The order uses only what the specification holds. A must question leaves keys undefined and stops everything that reads them, so it comes first, as priority already says; among equals, the answer that releases more documents and code, then more entries, is worth more; an earlier stage shapes the later ones. Spec Kit weighs uncertainty too, but no key says how unsure the people are of an answer: certainty is set only on questions a reader asks about code. A score guessed by the program would put a guess first, so uncertainty is left to the agent, who says it in the reason of its recommendation. Spec Kit stops after five questions to keep a session short. A specification is never complete, and a must question left open leaves keys undefined; a fixed cap would leave such questions unasked with no reason given. The person ends the session, and gaps lists what is left. The recommendation is not a key of the question in the specification. That would change the meta-model, add a check to both validators, and write a guess into the design that the person has not seen; the decision record already keeps what was decided and its source. It is given in the output, as null, so that an agent passing the question on, to a queue or to the stakeholder's inbox, has one place for it.
+**Insight:** The order uses only what the specification holds. A must question leaves keys undefined and stops everything that reads them. So it comes first, as priority already says. Among equals, the answer that releases more documents and code, then more entries, is worth more. An earlier stage shapes the later ones. Spec Kit weighs uncertainty too. But no key says how unsure the people are of an answer. certainty is set only on questions that a reader asks about code. A score that the program guessed would put a guess first. So uncertainty is left to the agent, who says it in the reason of its recommendation. Spec Kit stops after five questions to keep a session short. A specification is never complete, and a must question left open leaves keys undefined. A fixed cap would leave such questions unasked with no reason given. The person ends the session, and gaps lists what is left. The recommendation is not a key of the question in the specification. That would change the meta-model and add a check to both validators. It would also write into the design a guess that the person has not seen. The decision record already keeps what was decided and its source. The output gives it, as null. So an agent that passes the question on, to a queue or to the stakeholder's inbox, has one place for it.
 
 **Note:** From Spec Kit: The clarify command asks one question at a time, each with a short set of options and a recommended answer the user can accept, ranked by impact and uncertainty, at most five per run. <https://github.com/github/spec-kit>
 
@@ -20015,64 +19982,56 @@ Status: proposed, 2026-10-31.
 Rests on: [ADR-055](#adr-055-meta-model-02-turns-a-derived-case-no-test-covers-into-an-error-except-where-an-open-question-holds-up-its-subject-and-reads-01-files-with-warnings-until-10), [ADR-096](#adr-096-machine-callers-are-clients-that-hold-roles-with-a-proof-per-request-after-rfc-9421-an-operation-says-callers-clients-and-nobody-is-a-reserved-permission-for-a-route-closed-on-purpose), [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every-specarch-format-read-beside-every-earlier-version-with-two-keys-renamed-and-deprecated-the-schemas-conditionals-made-to-require-the-key-they-read-and-specarch-upgrade-to-move-a-file).
 
 Context: The smallest specification, specarch and info with a title and a
-version, already validated, but nothing said so, and the step after
-it met a wall of errors. A first draft of one entity and one
-operation, written as a newcomer writes it, gave eight errors: three
-keys the schema requires (primaryKey, an operation's summary and
-permission, a response's description), an int64 sent as a JSON
-number, and three tests the design implies. With the keys written,
-the draft in specarch help start still gives five errors, all of
-them tests: the operation's success and four derived cases (the
+version, already validated. But nothing said so, and the step after it
+met a wall of errors. A newcomer wrote a first draft of one entity and
+one operation, and it gave eight errors. Three were keys that the
+schema requires: primaryKey, an operation's summary and permission,
+and a response's description. One was an int64 sent as a JSON number.
+Three were tests that the design implies. With the keys written, the
+draft in specarch help start still gives five errors, all of them
+tests. They are the operation's success and four derived cases (the
 missing permission, a malformed identifier, two missing fields). In
-the library lending example 198 of 283 YAML files are tests. A
-small tool or an internal daemon could not be validated, documented
-or shown until every test was written, which is the opposite of
-showing a result early (docs/acceptance.md). Spec Kit sets up a
-project in one command and asks nothing of a first draft; SpecArch
-checks far more, and that checking is why it is used, so the on-ramp
-lowers the first wall without hiding what is checked.
+the library lending example, 198 of 283 YAML files are tests. A small
+tool or an internal daemon could not be validated, documented or shown
+until every test was written. That is the opposite of showing a result
+early (docs/acceptance.md). Spec Kit sets up a project in one command
+and asks nothing of a first draft. SpecArch checks far more, and that
+checking is why people use it. So the on-ramp lowers the first wall
+without hiding what is checked.
 
-Decision: specarch init <folder> writes specarch.yaml: the $schema line pinned
-to the release, the meta-model version, and info with the title
-(--title, or the folder's own name) and version 0.1.0, and with
---profile the profile. It writes nothing else and never overwrites a
-specarch.yaml; a folder that holds one is exit 2. specarch help start
-shows the next step: a first entity and operation that validate, the
-five things a first draft often leaves out that every profile asks
-for and why, and the profile.
+Decision: specarch init <folder> writes specarch.yaml. It holds the $schema line
+pinned to the release and the meta-model version. It holds info with
+the title (--title, or the folder's own name) and version 0.1.0, and
+with --profile the profile. It writes nothing else and never
+overwrites a specarch.yaml. A folder that holds one is exit 2.
+specarch help start shows the next step. It shows a first entity and
+operation that validate, and the profile. It also shows the five
+things that a first draft often leaves out that every profile asks
+for, and why.
 
-info.profile takes lean or full; left out, the profile is full. On
-lean, the demands relaxed are exactly the tests specarch derive would
-write: test_golden_missing where the design gives the subject's
-success, and test_case_missing. Each is a warning there, as an open
-question holding up the subject already makes it, and one warning
-at info.profile (rule profile) names the rules relaxed and how to
-tighten. Every other rule is as on full: no schema-required key, no
-permission rule, no correctness rule is relaxed. Writing full, or
-removing the key, tightens the specification; specarch derive writes
-the drafts either way.
+info.profile takes lean or full. When it is left out, the profile is
+full. On lean, the demands relaxed are exactly the tests that specarch
+derive would write. These are test_golden_missing where the design
+gives the subject's success, and test_case_missing. Each one is a
+warning there, as an open question that holds up the subject already
+makes it. One warning at info.profile (rule profile) names the rules
+relaxed and how to tighten. Every other rule is as on full. No
+schema-required key, no permission rule and no correctness rule is
+relaxed. Writing full, or removing the key, tightens the
+specification. specarch derive writes the drafts either way.
 
-Consequences: A small tool's first draft validates, so its documents can be
-written and shown and its code generated as a draft, with every
-missing test listed as a warning in the problems file and at its
-entry. approve and generate refuse errors only, so a lean
-specification can be approved and generated with its tests
-missing; the profile warning and the test warnings say so in every
-output, and switching to full is one word. A lean specification
-shipped to people other than its builders should be switched to
-full first; the program does not decide that. Both validators read
-the profile; derive, gaps and the documents read the diagnostics
-as they are.
+Consequences: A small tool's first draft validates. So its documents can be written
+and shown, and its code generated as a draft. Every missing test is
+listed as a warning in the problems file and at its entry. approve and
+generate refuse errors only. So a lean specification can be approved
+and generated while its tests are missing. The profile warning and the test
+warnings say so in every output, and switching to full is one word. A
+lean specification shipped to people other than its builders should be
+switched to full first. The program does not decide that. Both
+validators read the profile. derive, gaps and the documents read the
+diagnostics as they are.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 45 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 9 has 26 words, more than 25 for a description; sentence 10 has 33 words, more than 25 for a description; sentence 11 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/why]
-
-**Insight:** The relaxed list is the one with a principle behind it: a test derive writes is a demand the program can meet itself, so leaving it for later costs one command, and nothing about the design is unknown while it is missing. Every other demand is a fact only a person can give. The schema-required keys stay required. An operation's permission is the fail-closed rule: access is closed unless granted, so a missing permission would read as open by omission, and public and signedIn already say open in one word (ADR-096, ADR-197). A response's description is OpenAPI's own requirement, kept so a specification's paths stay valid OpenAPI. summary and primaryKey are what the documents and the generators print and key by, and relaxing a required key on a root key would mean every definition of the schema written twice, once per profile. unsafe_integer and the other correctness rules catch a mistake, not a missing demand, and a mistake is an error on every profile. One warning at the key, not a suffix on each test warning, follows the meta-model 0.1 warning (ADR-186): the reason is said once at the place that causes it, and each test warning keeps the wording it has on full. Two values, not a scale: a third profile would be a second way to say which demands hold, and the Low IQ Tax rules that out. The profile is a key of the specification, not an option of validate, so every command and every reader sees the same rules and the choice is written down where it is reviewed. init writes no placeholder entity: a key nobody decided is a definition the validator reads as made, so the example lives in help start, kept equal to a conformance case that validates in both builds. The title from the folder's name is a fact, one word to change.
+**Insight:** The relaxed list is the one with a principle behind it. A test that derive writes is a demand that the program can meet itself. So leaving it for later costs one command, and nothing about the design is unknown while it is missing. Every other demand is a fact that only a person can give. The schema-required keys stay required. An operation's permission is the fail-closed rule: access is closed unless granted. So a missing permission would read as open by omission. public and signedIn already say open in one word (ADR-096, ADR-197). A response's description is OpenAPI's own requirement. It is kept, so a specification's paths stay valid OpenAPI. summary and primaryKey are what the documents and the generators print and key by. Relaxing a required key on a root key would mean every definition of the schema written twice, once per profile. unsafe_integer and the other correctness rules catch a mistake, not a missing demand. A mistake is an error on every profile. One warning at the key, and not a suffix on each test warning, follows the meta-model 0.1 warning (ADR-186). The reason is said once, at the place that causes it. Each test warning keeps the wording that it has on full. There are two values, not a scale. A third profile would be a second way to say which demands hold, and the Low IQ Tax rules that out. The profile is a key of the specification, not an option of validate. So every command and every reader sees the same rules. The choice is written down where it is reviewed. init writes no placeholder entity. The validator reads a key that nobody decided as a definition made. So the example lives in help start. It is kept equal to a conformance case that validates in both builds. The title from the folder's name is a fact, one word to change.
 
 **Note:** From Spec Kit: The init command sets up a project for specification-driven development in one step. <https://github.com/github/spec-kit>
 

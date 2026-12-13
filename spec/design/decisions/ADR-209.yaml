@@ -4,80 +4,79 @@ decisions:
     title: Questions are put to a person one at a time, the next one chosen by gaps --next from what its answer unblocks, with a recommended answer the agent gives and no fixed number of questions
     status: proposed
     date: "2026-10-31"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/context]
     context: |
-      SpecArch records answers well: a question names what it blocks and
-      who decides, decide writes the record and takes the question out,
-      and the record cites the source the answer came from. It gave the
-      agent no method for asking. gaps prints every open question at
-      once, by stage, which is a document for reading, not a way to put
-      questions to a person, who answers a list worse than one question
-      at a time. Spec Kit's clarify command asks one question at a time,
-      each with two to five options and a recommended one the person
-      can accept in a word, ranked by impact and uncertainty, and stops
-      after five.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 95 words, more than 25 for a description; sentence 4 has 54 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/decision]
+      SpecArch records answers well. A question names what it blocks and who
+      decides. decide writes the record and takes the question out. The
+      record cites the source that the answer came from. SpecArch gave the
+      agent no method for asking. gaps prints every open question at once,
+      by stage. That is a document for reading, not a way to put questions
+      to a person. A person answers a list worse than one question at a
+      time. Spec Kit's clarify command asks one question at a time, ranked
+      by impact and uncertainty, and stops after five. Each question has two
+      to five options, and a recommended one that the person can accept in a
+      word.
     decision: |
-      specarch help asking holds the procedure, and the agent guide's
-      workflow and its list of what to ask the owner point to it: run
-      gaps --next; put the one question it prints to the person it names
-      (decidedBy), with its options, or two to five the agent writes
-      when it has none, and one of them recommended with its reason;
-      record the answer with decide and an interview source, the option's
-      full text when the person accepts it in a word; validate; run gaps
-      --next again, since an answer can settle or open other questions.
-      Stop when no must or should question is left or the person stops;
-      no number of questions is fixed. A material question is asked as a
-      request for the file, recorded with the document received as its
+      specarch help asking holds the procedure. The agent guide's workflow
+      and its list of what to ask the owner point to it. The steps are
+      these.
+      - Run gaps --next.
+      - Put the one question that it prints to the person that it names
+        (decidedBy), with its options. When it has none, the agent writes
+        two to five. One of them is recommended, with its reason.
+      - Record the answer with decide and an interview source. When the
+        person accepts an option in a word, record the option's full text.
+      - Validate.
+      - Run gaps --next again, since an answer can settle or open other
+        questions.
+      Stop when no must or should question is left, or the person stops. No
+      number of questions is fixed. A material question is asked as a
+      request for the file. It is recorded with the document received as its
       source.
 
-      gaps --next prints, per specification given, the one open
-      question ranked first: must before should before could; then the
-      one holding up more outputs (the documents whose sections it
-      blocks, and code generation); then the one blocking more entries;
-      then the earlier stage in life-cycle order; then the lower ID, as
-      gaps orders IDs. With it go who decides, what it blocks with the
-      keys missing there, the outputs it holds up, the options, the
-      Insight, how many questions are open, and the decide command with
-      the question, the stakeholder and the interview source the
-      specification declares. --json gives the same under next, with a
-      recommendation of null: the program does not recommend, the agent
-      does, in the object it passes on to whoever puts the question.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/consequences]
+      gaps --next prints, per specification given, the one open question
+      ranked first. must comes before should, and should before could. Then
+      comes the one that holds up more outputs (the documents whose sections
+      it blocks, and code generation). Then comes the one that blocks more
+      entries. Then comes the earlier stage in life-cycle order. Then comes
+      the lower ID, as gaps orders IDs. With it go who decides, what it
+      blocks with the keys missing there, and the outputs that it holds up.
+      The options, the Insight and how many questions are open also go with
+      it. So does the decide command with the question, the stakeholder and
+      the interview source that the specification declares. --json gives the
+      same under next, with a recommendation of null. The program does not
+      recommend. The agent does, in the object that it passes on to whoever
+      puts the question.
     consequences: |
-      An agent asks in the order that moves the most work, one question
-      at a time, and every answer goes through decide, so it is recorded
-      with its source and the elements it settles are named. The
-      program still asks nothing itself: gaps --next prints and exits,
-      and a person answers through the agent or runs decide. The
-      exit status of gaps --next is that of gaps, so a script reads it
-      the same way.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 43 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 6 has 26 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-209.yaml#/decisions/ADR-209/why]
+      An agent asks in the order that moves the most work, one question at a
+      time. Every answer goes through decide. So it is recorded with its
+      source, and the elements that it settles are named. The program still
+      asks nothing itself. gaps --next prints and exits, and a person
+      answers through the agent or runs decide. The exit status of gaps
+      --next is that of gaps, so a script reads it the same way.
     why: |
       The order uses only what the specification holds. A must question
-      leaves keys undefined and stops everything that reads them, so it
-      comes first, as priority already says; among equals, the answer
-      that releases more documents and code, then more entries, is worth
-      more; an earlier stage shapes the later ones. Spec Kit weighs
-      uncertainty too, but no key says how unsure the people are of an
-      answer: certainty is set only on questions a reader asks about
-      code. A score guessed by the program would put a guess first, so
-      uncertainty is left to the agent, who says it in the reason of
-      its recommendation.
+      leaves keys undefined and stops everything that reads them. So it
+      comes first, as priority already says. Among equals, the answer that
+      releases more documents and code, then more entries, is worth more. An
+      earlier stage shapes the later ones. Spec Kit weighs uncertainty too.
+      But no key says how unsure the people are of an answer. certainty is
+      set only on questions that a reader asks about code. A score that the
+      program guessed would put a guess first. So uncertainty is left to the
+      agent, who says it in the reason of its recommendation.
 
       Spec Kit stops after five questions to keep a session short. A
-      specification is never complete, and a must question left open
-      leaves keys undefined; a fixed cap would leave such questions
-      unasked with no reason given. The person ends the session, and
-      gaps lists what is left.
+      specification is never complete, and a must question left open leaves
+      keys undefined. A fixed cap would leave such questions unasked with no
+      reason given. The person ends the session, and gaps lists what is
+      left.
 
-      The recommendation is not a key of the question in the
-      specification. That would change the meta-model, add a check to
-      both validators, and write a guess into the design that the
-      person has not seen; the decision record already keeps what was
-      decided and its source. It is given in the output, as null, so
-      that an agent passing the question on, to a queue or to the
-      stakeholder's inbox, has one place for it.
+      The recommendation is not a key of the question in the specification.
+      That would change the meta-model and add a check to both validators.
+      It would also write into the design a guess that the person has not
+      seen. The decision record already keeps what was decided and its
+      source. The output gives it, as null. So an agent that passes the
+      question on, to a queue or to the stakeholder's inbox, has one place
+      for it.
     cites:
       - source: spec-kit
         says: "The clarify command asks one question at a time, each with a short set of options and a recommended answer the user can accept, ranked by impact and uncertainty, at most five per run."

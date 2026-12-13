@@ -4,93 +4,88 @@ decisions:
     title: A short on-ramp, specarch init and specarch help start, and a lean profile under info.profile that makes only the missing tests derive writes warnings
     status: proposed
     date: "2026-10-31"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 45 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/context]
     context: |
       The smallest specification, specarch and info with a title and a
-      version, already validated, but nothing said so, and the step after
-      it met a wall of errors. A first draft of one entity and one
-      operation, written as a newcomer writes it, gave eight errors: three
-      keys the schema requires (primaryKey, an operation's summary and
-      permission, a response's description), an int64 sent as a JSON
-      number, and three tests the design implies. With the keys written,
-      the draft in specarch help start still gives five errors, all of
-      them tests: the operation's success and four derived cases (the
+      version, already validated. But nothing said so, and the step after it
+      met a wall of errors. A newcomer wrote a first draft of one entity and
+      one operation, and it gave eight errors. Three were keys that the
+      schema requires: primaryKey, an operation's summary and permission,
+      and a response's description. One was an int64 sent as a JSON number.
+      Three were tests that the design implies. With the keys written, the
+      draft in specarch help start still gives five errors, all of them
+      tests. They are the operation's success and four derived cases (the
       missing permission, a malformed identifier, two missing fields). In
-      the library lending example 198 of 283 YAML files are tests. A
-      small tool or an internal daemon could not be validated, documented
-      or shown until every test was written, which is the opposite of
-      showing a result early (docs/acceptance.md). Spec Kit sets up a
-      project in one command and asks nothing of a first draft; SpecArch
-      checks far more, and that checking is why it is used, so the on-ramp
-      lowers the first wall without hiding what is checked.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/decision]
+      the library lending example, 198 of 283 YAML files are tests. A small
+      tool or an internal daemon could not be validated, documented or shown
+      until every test was written. That is the opposite of showing a result
+      early (docs/acceptance.md). Spec Kit sets up a project in one command
+      and asks nothing of a first draft. SpecArch checks far more, and that
+      checking is why people use it. So the on-ramp lowers the first wall
+      without hiding what is checked.
     decision: |
-      specarch init <folder> writes specarch.yaml: the $schema line pinned
-      to the release, the meta-model version, and info with the title
-      (--title, or the folder's own name) and version 0.1.0, and with
-      --profile the profile. It writes nothing else and never overwrites a
-      specarch.yaml; a folder that holds one is exit 2. specarch help start
-      shows the next step: a first entity and operation that validate, the
-      five things a first draft often leaves out that every profile asks
-      for and why, and the profile.
+      specarch init <folder> writes specarch.yaml. It holds the $schema line
+      pinned to the release and the meta-model version. It holds info with
+      the title (--title, or the folder's own name) and version 0.1.0, and
+      with --profile the profile. It writes nothing else and never
+      overwrites a specarch.yaml. A folder that holds one is exit 2.
+      specarch help start shows the next step. It shows a first entity and
+      operation that validate, and the profile. It also shows the five
+      things that a first draft often leaves out that every profile asks
+      for, and why.
 
-      info.profile takes lean or full; left out, the profile is full. On
-      lean, the demands relaxed are exactly the tests specarch derive would
-      write: test_golden_missing where the design gives the subject's
-      success, and test_case_missing. Each is a warning there, as an open
-      question holding up the subject already makes it, and one warning
-      at info.profile (rule profile) names the rules relaxed and how to
-      tighten. Every other rule is as on full: no schema-required key, no
-      permission rule, no correctness rule is relaxed. Writing full, or
-      removing the key, tightens the specification; specarch derive writes
-      the drafts either way.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/consequences]
+      info.profile takes lean or full. When it is left out, the profile is
+      full. On lean, the demands relaxed are exactly the tests that specarch
+      derive would write. These are test_golden_missing where the design
+      gives the subject's success, and test_case_missing. Each one is a
+      warning there, as an open question that holds up the subject already
+      makes it. One warning at info.profile (rule profile) names the rules
+      relaxed and how to tighten. Every other rule is as on full. No
+      schema-required key, no permission rule and no correctness rule is
+      relaxed. Writing full, or removing the key, tightens the
+      specification. specarch derive writes the drafts either way.
     consequences: |
-      A small tool's first draft validates, so its documents can be
-      written and shown and its code generated as a draft, with every
-      missing test listed as a warning in the problems file and at its
-      entry. approve and generate refuse errors only, so a lean
-      specification can be approved and generated with its tests
-      missing; the profile warning and the test warnings say so in every
-      output, and switching to full is one word. A lean specification
-      shipped to people other than its builders should be switched to
-      full first; the program does not decide that. Both validators read
-      the profile; derive, gaps and the documents read the diagnostics
-      as they are.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 6 has 35 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 9 has 26 words, more than 25 for a description; sentence 10 has 33 words, more than 25 for a description; sentence 11 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-210.yaml#/decisions/ADR-210/why]
+      A small tool's first draft validates. So its documents can be written
+      and shown, and its code generated as a draft. Every missing test is
+      listed as a warning in the problems file and at its entry. approve and
+      generate refuse errors only. So a lean specification can be approved
+      and generated while its tests are missing. The profile warning and the test
+      warnings say so in every output, and switching to full is one word. A
+      lean specification shipped to people other than its builders should be
+      switched to full first. The program does not decide that. Both
+      validators read the profile. derive, gaps and the documents read the
+      diagnostics as they are.
     why: |
-      The relaxed list is the one with a principle behind it: a test
-      derive writes is a demand the program can meet itself, so leaving
+      The relaxed list is the one with a principle behind it. A test that
+      derive writes is a demand that the program can meet itself. So leaving
       it for later costs one command, and nothing about the design is
-      unknown while it is missing. Every other demand is a fact only a
+      unknown while it is missing. Every other demand is a fact that only a
       person can give.
 
-      The schema-required keys stay required. An operation's permission
-      is the fail-closed rule: access is closed unless granted, so a
-      missing permission would read as open by omission, and public and
-      signedIn already say open in one word (ADR-096, ADR-197). A
-      response's description is OpenAPI's own requirement, kept so a
-      specification's paths stay valid OpenAPI. summary and primaryKey
-      are what the documents and the generators print and key by, and
-      relaxing a required key on a root key would mean every definition
-      of the schema written twice, once per profile. unsafe_integer and
-      the other correctness rules catch a mistake, not a missing
-      demand, and a mistake is an error on every profile.
+      The schema-required keys stay required. An operation's permission is
+      the fail-closed rule: access is closed unless granted. So a missing
+      permission would read as open by omission. public and signedIn already
+      say open in one word (ADR-096, ADR-197). A response's description is
+      OpenAPI's own requirement. It is kept, so a specification's paths stay
+      valid OpenAPI. summary and primaryKey are what the documents and the
+      generators print and key by. Relaxing a required key on a root key
+      would mean every definition of the schema written twice, once per
+      profile. unsafe_integer and the other correctness rules catch a
+      mistake, not a missing demand. A mistake is an error on every profile.
 
-      One warning at the key, not a suffix on each test warning, follows
-      the meta-model 0.1 warning (ADR-186): the reason is said once at
-      the place that causes it, and each test warning keeps the wording
-      it has on full. Two values, not a scale: a third profile would be a
+      One warning at the key, and not a suffix on each test warning, follows
+      the meta-model 0.1 warning (ADR-186). The reason is said once, at the
+      place that causes it. Each test warning keeps the wording that it has
+      on full. There are two values, not a scale. A third profile would be a
       second way to say which demands hold, and the Low IQ Tax rules that
       out. The profile is a key of the specification, not an option of
-      validate, so every command and every reader sees the same rules
-      and the choice is written down where it is reviewed.
+      validate. So every command and every reader sees the same rules. The
+      choice is written down where it is reviewed.
 
-      init writes no placeholder entity: a key nobody decided is a
-      definition the validator reads as made, so the example lives in
-      help start, kept equal to a conformance case that validates in
-      both builds. The title from the folder's name is a fact, one word
-      to change.
+      init writes no placeholder entity. The validator reads a key that
+      nobody decided as a definition made. So the example lives in help
+      start. It is kept equal to a conformance case that validates in both
+      builds. The title from the folder's name is a fact, one word to
+      change.
     cites:
       - source: spec-kit
         says: "The init command sets up a project for specification-driven development in one step."

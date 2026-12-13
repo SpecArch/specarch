@@ -4,56 +4,52 @@ decisions:
     title: A question that blocks a decision is answered by a decision that rests on it; decide writes restsOn in the new record and leaves the blocked decision's origin as it is
     status: proposed
     date: "2026-10-30"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/context]
     context: |
-      decide prints, for every entry a question blocked, that the entry is
-      to carry origin decided and decidedIn the new record (ADR-155). A
-      question may block a decision, such as which engine to choose
-      inside a stack an earlier decision set. The validator refuses
-      origin decided on a decision, since a decision is not decided by
-      another decision (origin_decision), so following decide's line
-      made the specification invalid, and the record decide wrote said
-      the same in its consequences.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 69 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/decision]
+      decide prints a line for every entry that a question blocked. The line
+      says that the entry is to carry origin decided and decidedIn the new
+      record (ADR-155). A question may block a decision, such as which
+      engine to choose inside a stack that an earlier decision set. The
+      validator refuses origin decided on a decision (origin_decision),
+      since another decision does not decide a decision. So following
+      decide's line made the specification invalid. The record that decide
+      wrote said the same in its consequences.
     decision: |
-      For an entry of blocks that points into a decision the
-      specification holds, decide writes restsOn with that decision in
-      the new record, once for each decision, in the order of blocks, and
-      prints that the new record rests on it, that the blocked decision
-      keeps its own origin, and that, when the answer replaces it, the
-      blocked decision is set to status superseded with supersededBy the
-      new record. It prints no origin decided and no decidedIn for it,
-      and the keys to write only when the pointer names keys of the
-      decision that are missing. The record's consequences say that it
-      rests on the blocked decisions, which stay as they are written
-      unless it supersedes them.
+      Take an entry of blocks that points into a decision that the
+      specification holds. For it, decide writes restsOn with that decision
+      in the new record, once for each decision, in the order of blocks. It
+      prints that the new record rests on it, and that the blocked decision
+      keeps its own origin. It prints that, when the answer replaces the
+      blocked decision, that decision is set to status superseded with
+      supersededBy the new record. It prints no origin decided and no
+      decidedIn for it. It prints the keys to write only when the pointer
+      names keys of the decision that are missing. The record's consequences
+      say that it rests on the blocked decisions. Those stay as they are
+      written, unless it supersedes them.
 
-      A specification on a meta-model before 1.0 has no restsOn: decide
-      writes none, and prints that the record's context names the
-      blocked decision and that restsOn is added after specarch upgrade.
-      A pointer into a decision the specification does not hold is
-      printed as that: the new record rests on nothing.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("is written by"); put who acts first; sentence 2 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/consequences]
+      A specification on a meta-model before 1.0 has no restsOn. decide
+      writes none. It prints that the record's context names the blocked
+      decision, and that restsOn is added after specarch upgrade. A pointer
+      into a decision that the specification does not hold is printed as
+      that: the new record rests on nothing.
     consequences: |
-      What decide prints for a blocked decision is what validate
-      accepts, and the link between the two decisions is written by the
-      command, so specarch decision why and rests show it at once. The
-      validator's rule that no decision is decided by another stays.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 1 is in the passive voice ("is superseded by"); put who acts first; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-208.yaml#/decisions/ADR-208/why]
+      What decide prints for a blocked decision is what validate accepts.
+      The command writes the link between the two decisions, so specarch
+      decision why and rests show it at once. The validator's rule stays: no
+      decision decides another.
     why: |
-      The validator's rule protects the record model decide follows: a
-      decision is superseded by a later one or built on by one, never
-      edited into the consequence of another, and its origin says where
-      the decision itself came from. Relaxing the rule would make
-      decidedIn mean two things, the element an answer settled and the
-      decision another builds on, and the second already has its key,
-      restsOn, which runs from a later decision to the earlier ones
-      (ADR-188). The question blocked the earlier decision because the
-      answer settles what it left open, so the new record rests on it;
-      that is derived from blocks, and decide writes what can be derived
-      and prints what cannot (ADR-155). Whether the answer replaces the
-      earlier decision is the reader's judgment of the answer, so the
-      command prints the choice and does not supersede on its own.
+      The validator's rule protects the record model that decide follows. A
+      later decision supersedes a decision or builds on it. A decision is
+      never edited into the consequence of another. Its origin says where
+      the decision itself came from. If the rule were relaxed, decidedIn
+      would mean two things. It would mean the element that an answer
+      settled, and the decision that another builds on. The second already
+      has its key, restsOn, which runs from a later decision to the earlier
+      ones (ADR-188). The question blocked the earlier decision because the
+      answer settles what it left open. So the new record rests on it. That
+      is derived from blocks. decide writes what can be derived and prints
+      what cannot (ADR-155). Whether the answer replaces the earlier
+      decision is the reader's judgment of the answer. So the command prints
+      the choice and does not supersede on its own.
     cites:
       - source: adr-nygard
         says: "A decision record holds the context, the decision and its consequences; a decision is superseded by a later one rather than edited."

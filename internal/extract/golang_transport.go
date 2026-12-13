@@ -201,7 +201,7 @@ func (g *goReader) writeTransport(ep *goEndpoint, op *yaml.Node, regAt, label st
 				ct = "the content type " + d.contentType
 			}
 			g.question("must", fmt.Sprintf("%s registers %s as an upload stream with %s, and dxlib hands a handler the body unread, as a stream, only for application/octet-stream. Which media type does the upload take, and is it streamed?", regAt, label, ct),
-				[]string{ep.at + "/stream", ep.at + "/requestBody"}, "An upload stream is the request body passed through as it arrives, and dxlib does that for one content type; with another the type and the content type disagree.", g.at(regAt, "Registers "+label+" as an upload stream with "+ct+"."))
+				[]string{ep.at + "/stream", ep.at + "/requestBody"}, "An upload stream is the request body, passed through as it arrives. dxlib does that for one content type. With another, the type and the content type disagree.", g.at(regAt, "Registers "+label+" as an upload stream with "+ct+"."))
 			return
 		}
 		ep.stream = "upload"
@@ -274,7 +274,7 @@ func (g *goReader) streamResponses(ep *goEndpoint, declared *yaml.Node, codes *[
 		}
 		if ep.templated[c] {
 			g.question("should", fmt.Sprintf("%s registers %s as a download stream, whose %s response is the file's bytes, and its registration or handler gives that response a JSON body. Which does it answer?", regAt, label, c),
-				[]string{ep.at + "/responses/" + c + "/content"}, "A download stream writes the file to the response as dxlib's sender does, with no JSON body, so a body declared for it is what the running system does not send.", g.at(regAt, "Registers "+label+" as a download stream with a body on its "+c+" response."))
+				[]string{ep.at + "/responses/" + c + "/content"}, "A download stream writes the file to the response as dxlib's sender does, with no JSON body. So the running system does not send a body declared for it.", g.at(regAt, "Registers "+label+" as a download stream with a body on its "+c+" response."))
 		}
 		set(resp, "content", mapping("application/octet-stream", mapping("schema", flow(mapping("type", "string", "format", "binary")))))
 	}
@@ -311,15 +311,15 @@ func transportSays(ep *goEndpoint) string {
 func (g *goReader) writeHandshakes() {
 	out := mapping()
 	if regAt, used := g.handshakeAt[preKeyHandshake]; used {
-		h := mapping("description", "dxlib's pre-key exchange: the client sends its Ed25519 signing key and two X25519 agreement keys, receives the service's three and the pre-key's index, and both derive one shared key for requests and one for answers; every envelope after names the index.")
+		h := mapping("description", "dxlib's pre-key exchange. The client sends its Ed25519 signing key and two X25519 agreement keys. It receives the service's three and the pre-key's index. Both derive one shared key for requests and one for answers. Every envelope after that names the index.")
 		cites := []*yaml.Node{g.at(regAt, "Registers an endpoint with dxlib's pre-key envelope, EndPointTypeHTTPEndToEndEncryptionV2 or EndPointTypeHTTPDownloadStreamV2, whose type fixes X25519, Ed25519 and AES-256-CBC.")}
 		g.writeHandshake(out, preKeyHandshake, h, regAt, cites, "Registers an endpoint with dxlib's pre-key envelope.",
 			"How long is a pre-key of handshake %s accepted, and how many envelopes does one carry? The lifetime is the service's configuration (sessions.prekey_ttl_in_seconds in dxlib_module), and whether a pre-key is deleted after its first envelope is the service's own code.",
-			"The endpoint type EndPointTypeHTTPEndToEndEncryptionV2 is dxlib's pre-key envelope, packed by its datablock with X25519 shared keys, an Ed25519 signature and AES-256-CBC; the type fixes the primitives, and the registration that declares the exchange's parameters establishes it.")
+			"The endpoint type EndPointTypeHTTPEndToEndEncryptionV2 is dxlib's pre-key envelope. Its datablock packs it with X25519 shared keys, an Ed25519 signature and AES-256-CBC. The type fixes the primitives. The registration that declares the exchange's parameters establishes it.")
 	}
 	if regAt, used := g.handshakeAt[sessionHandshake]; used {
 		types := strings.Join(g.sessionTypes, " and ")
-		h := mapping("description", "The pre-key exchange's envelope carried through dxlib's persistent-session type: the client sends its Ed25519 signing key and two X25519 agreement keys, receives the service's three and an index, and every envelope after names the index, sealed and opened by the service's hooks with dxlib's datablock.")
+		h := mapping("description", "The pre-key exchange's envelope, carried through dxlib's persistent-session type. The client sends its Ed25519 signing key and two X25519 agreement keys. It receives the service's three and an index. Every envelope after that names the index. The service's hooks seal and open it with dxlib's datablock.")
 		cites := []*yaml.Node{g.at(regAt, "Registers an endpoint with "+types+", whose body dxlib hands to the hooks the service sets.")}
 		var versions []string
 		for _, t := range g.sessionTypes {
@@ -341,7 +341,7 @@ func (g *goReader) writeHandshakes() {
 		g.notHeld = append(g.notHeld, notHeld{text: fmt.Sprintf("%s: the endpoints of handshake %s are registered with %s, dxlib's persistent-session type, and which of dxlib's types serves a handshake is the stack's, not the design's; the implementation file serves it with %s (ADR-163)", regAt, sessionHandshake, types, setting), clause: regAt, blocks: []string{"#/handshakes/" + sessionHandshake}})
 		g.writeHandshake(out, sessionHandshake, h, regAt, cites, "Registers an endpoint with dxlib's persistent-session envelope.",
 			"How long is a handshake %s accepted, and how many envelopes does one carry? Both are the service's own code in the store its hooks read.",
-			"The module sets dxlib's persistent-session hooks to functions that open and seal dxlib's datablock, which packs the pre-key envelope with X25519 shared keys, an Ed25519 signature and AES-256-CBC; the datablock fixes the primitives, and the registration that declares the exchange's parameters establishes it.")
+			"The module sets dxlib's persistent-session hooks to functions that open and seal dxlib's datablock. The datablock packs the pre-key envelope with X25519 shared keys, an Ed25519 signature and AES-256-CBC. The datablock fixes the primitives. The registration that declares the exchange's parameters establishes it.")
 	}
 	if len(out.Content) > 0 {
 		g.handshakes = out
@@ -387,7 +387,7 @@ func (g *goReader) writeHandshake(out *yaml.Node, name string, h *yaml.Node, reg
 			[]string{at + "/establishedBy"}, "A handshake is established by one operation, and two registrations declare the exchange's parameters.", g.at(regAt, asked))
 	}
 	g.question("should", fmt.Sprintf(lifetime, name),
-		[]string{at + "/lifetime", at + "/uses"}, "dxlib's type fixes the exchange and the cipher, not how long a pre-key lives or how often it is used, and a client must know both.", g.at(regAt, asked))
+		[]string{at + "/lifetime", at + "/uses"}, "dxlib's type fixes the exchange and the cipher. It does not fix how long a pre-key lives or how often it is used, and a client must know both.", g.at(regAt, asked))
 	set(h, "origin", "inferred")
 	set(h, "why", why)
 	set(h, "cites", cites)

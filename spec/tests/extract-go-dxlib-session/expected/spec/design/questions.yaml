@@ -80,8 +80,7 @@ questions:
     priority: should
     blocks: ['#/handshakes/session/lifetime', '#/handshakes/session/uses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
-    why: dxlib's type fixes the exchange and the cipher, not how long a pre-key lives or how often it is used, and a client must know both.
+    why: dxlib's type fixes the exchange and the cipher. It does not fix how long a pre-key lives or how often it is used, and a client must know both.
     cites:
       - {source: code, clause: 'api/endpoints.go:30', says: Registers an endpoint with dxlib's persistent-session envelope.}
   # specarch-problem: question: open_question: (could, decision) Not held: api/endpoints.go:30: the endpoints of handshake session are registered with EndPointTypeHTTPEndToEndEncryptionV4, dxlib's persistent-session type, and which of dxlib's types serves a handshake is the stack's, not the design's; the implementation file serves it with targets.openapi.settings.envelopes: {session: v4} (ADR-163). Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]

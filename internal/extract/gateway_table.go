@@ -100,7 +100,7 @@ func GatewayTable(dumpPath, out, key string, implementationOut bool) (*Result, e
 		return nil, err
 	}
 	set(src, "reading", "printed")
-	description := fmt.Sprintf("The gateway %s, read from the gateway table %s, made at commit %s: the claim it forwards by, the services each value of it selects and the settings their addresses are read from. Which token the gateway verifies, and what it answers itself, the table does not show; each is a question.\n", t.Gateway, dumpName, r.Commit)
+	description := fmt.Sprintf("The gateway %s, read from the gateway table %s, made at commit %s. It holds the claim that the gateway forwards by, and the services that each value of it selects. It also holds the settings that their addresses are read from. The table does not show which token the gateway verifies, or what it answers itself. Each is a question.\n", t.Gateway, dumpName, r.Commit)
 	gr.res.Tree.put("specarch.yaml", rootFile("Gateway "+t.Gateway+" of "+t.Path, description, stages, mapping(key, src)))
 	return gr.res, nil
 }
@@ -236,7 +236,7 @@ func (gr *gatewayReader) gatewayElement() *yaml.Node {
 	gr.question(gr.design, "must", fmt.Sprintf("What does gateway %s do, in a sentence a reviewer can check?", gr.gateway),
 		[]string{at + "/description"}, "The gateway table is a lookup and says nothing of what the gateway is for.", nil)
 	gr.question(gr.design, "must", fmt.Sprintf("Which token does gateway %s verify before it reads %s, with its format, its signature algorithm and its claims?", gr.gateway, t.Claim),
-		[]string{at + "/token"}, "The gateway table shows a lookup by a claim and not the verifier that checks the token first; a claim read before the signature is checked is no gateway the meta-model holds.", nil)
+		[]string{at + "/token"}, "The gateway table shows a lookup by a claim, and not the verifier that checks the token first. A claim read before the signature is checked is no gateway that the meta-model holds.", nil)
 	gr.question(gr.design, "should", fmt.Sprintf("What does gateway %s answer itself, with which status and problem type, when the token is missing or wrong, when the %s names no service, and when the service fails or does not answer in time?", gr.gateway, t.Claim),
 		[]string{at + "/refusals"}, "The gateway table holds the services and not the gateway's own answers.", nil)
 	var shared []string
@@ -407,6 +407,6 @@ func (gr *gatewayReader) servers() {
 		set(d, "configuration", config)
 	}
 	gr.res.Implementation = mapping("deployments", mapping(*t.Environment, d))
-	gr.res.ImplementationNote = fmt.Sprintf("The servers specarch extract gateway read from the gateway table %s, made at commit %s: the address of each service the gateway %s forwards to in %s, and the settings that hold them. They go under deployments in an implementation file of the specification.", gr.dumpName, t.Commit, t.Gateway, *t.Environment)
+	gr.res.ImplementationNote = fmt.Sprintf("The servers that specarch extract gateway read from the gateway table %s, made at commit %s. They are the address of each service that the gateway %s forwards to in %s, and the settings that hold them. They go under deployments in an implementation file of the specification.", gr.dumpName, t.Commit, t.Gateway, *t.Environment)
 	gr.res.say("wrote the deployment %s: %s and %s", *t.Environment, plural(len(servers), "server"), plural(len(config.Content)/2, "setting value"))
 }

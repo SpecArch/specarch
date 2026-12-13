@@ -782,7 +782,7 @@ func (w *declaredWriter) request(ep *goEndpoint, op *yaml.Node, regAt, label str
 			where = ep.at + "/requestBody"
 		}
 		g.question("must", fmt.Sprintf("%s registers %s with the parameters %s, which %s, so the parameters it takes are not read. Which parameters does it take, with their types?", regAt, label, d.paramsText, d.paramsWhy),
-			[]string{where}, "The parameters an endpoint declares are what dxlib reads and checks before the handler runs, and syntax reads only a declaration it can follow to a literal.", g.at(regAt, "Declares its parameters with "+d.paramsText+"."))
+			[]string{where}, "dxlib reads and checks the parameters that an endpoint declares, before the handler runs. Syntax reads only a declaration that it can follow to a literal.", g.at(regAt, "Declares its parameters with "+d.paramsText+"."))
 		return
 	}
 	if !dxBodyMethods[ep.method] {
@@ -908,7 +908,7 @@ func (w *declaredWriter) request(ep *goEndpoint, op *yaml.Node, regAt, label str
 		// type is.
 	case decodeWhy != "":
 		g.question("must", fmt.Sprintf("%s declares no parameter where %s registers it, and %s, so its body is written as any object. Which fields does its body take, with their types?", label, regAt, decodeWhy),
-			[]string{schemaAt}, "dxlib reads and checks only the parameters that an endpoint declares. The handler's own decoding gives no fields that the reader can write. It decodes a value of no declared type, a map that names no field, a body that dxlib refuses, or one that the decode never sees.", g.at(decode.clause, "Decodes the body into "+decode.text+"."))
+			[]string{schemaAt}, "dxlib reads and checks only the parameters that an endpoint declares. The handler's own decoding gives no fields that the reader can write. It decodes a value of no declared type, or a map that names no field. Or it decodes a body that dxlib refuses, or one that the decode never sees.", g.at(decode.clause, "Decodes the body into "+decode.text+"."))
 	default:
 		g.question("must", fmt.Sprintf("%s declares no parameter where %s registers it, and its handler reads none by name (%s), so its body is written as any object. Which fields does its body take, with their types?", label, regAt, nonEmptyText(ep.handlerAt, "its handler is not found")),
 			[]string{schemaAt}, "dxlib reads and checks only the parameters that an endpoint declares. A handler can read its body in another way, such as decoding it itself. Then it gives its fields only in code that syntax does not follow.", g.at(regAt, "Declares no parameter."))

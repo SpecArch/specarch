@@ -683,7 +683,7 @@ func (sw *swiftReader) readClients() {
 		clause := sw.clause(f)
 		if u == nil {
 			sw.question("should", fmt.Sprintf("%s calls another system with %s at a URL that is not a literal. Which system and operation does it call?", clause, how),
-				[]string{"dependencies"}, "A URL computed at run time is not known by syntax, and a dependency is named by the system it calls.", sw.at(clause, "Calls "+how+" with a URL that is not a literal."))
+				[]string{"dependencies"}, "Syntax does not know a URL computed at run time. A dependency takes the name of the system that it calls.", sw.at(clause, "Calls "+how+" with a URL that is not a literal."))
 			return
 		}
 		text, params, ok := urlTemplate(u)
@@ -695,7 +695,7 @@ func (sw *swiftReader) readClients() {
 		parsed, err := url.Parse(strings.NewReplacer("{", "", "}", "").Replace(text))
 		if err != nil || parsed.Host == "" || parsed.Scheme != "http" && parsed.Scheme != "https" {
 			sw.question("should", fmt.Sprintf("%s calls %s %s, which names no host. Which system does it call?", clause, method, text),
-				[]string{"dependencies"}, "A dependency is named by the system it calls, and the URL does not name one.", sw.at(clause, fmt.Sprintf("Calls %s %s.", method, text)))
+				[]string{"dependencies"}, "A dependency takes the name of the system that it calls, and the URL does not name one.", sw.at(clause, fmt.Sprintf("Calls %s %s.", method, text)))
 			return
 		}
 		dep := camel(strings.ToLower(hostWord.ReplaceAllString(parsed.Hostname(), "_")))

@@ -357,7 +357,7 @@ func Dart(dumpPath, out, key, implementation string) (*Result, error) {
 	dr.readSettings()
 	if len(dr.widths) > 0 {
 		dr.question("must", "Which width does each of these numbers take: int32, int64 within 2^53 or carried as text, or a double or a decimal with its precision and scale?",
-			dr.widths, "A Dart int is 64 bits on the native platforms and a double on the web, and the meta-model needs a width; choosing one would be a guess.")
+			dr.widths, "A Dart int is 64 bits on the native platforms and a double on the web. The meta-model needs a width, and choosing one would be a guess.")
 	}
 	for _, p := range dr.order {
 		f := dr.files[p]
@@ -723,7 +723,7 @@ func (dr *dartReader) write(out string) (*Result, error) {
 			stages = append(stages, s)
 		}
 	}
-	description := fmt.Sprintf("The Dart source under %s, read at commit %s by the analyzer %s through the code-facts dump, by its syntax alone, resolving no package. Every element cites the line that declares it; what the source does not say as a literal, or through an idiom the reader knows, is a question, and so is what the meta-model cannot hold.\n", dr.dump.Path, dr.r.Commit, dartAnalyzerVersion)
+	description := fmt.Sprintf("The Dart source under %s at commit %s. The analyzer %s read it through the code-facts dump, by its syntax alone, and resolved no package. Every element cites the line that declares it. What the source does not say as a literal, or through an idiom that the reader knows, is a question. So is what the meta-model cannot hold.\n", dr.dump.Path, dr.r.Commit, dartAnalyzerVersion)
 	root := rootFile("Dart source of "+dr.dump.Path, description, stages, mapping(dr.key, src))
 	if dr.wireSnake {
 		set(child(root, "info"), "wireNames", wirename.SnakeCase)

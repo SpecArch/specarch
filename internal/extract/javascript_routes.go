@@ -908,7 +908,7 @@ func (js *jsReader) readHandler(rt *jsRoute, op *yaml.Node) string {
 		}
 		if bodyType.Object != nil {
 			js.question("should", fmt.Sprintf("The handler of %s declares its body as an object type written in place. Which schema is it?", label),
-				[]string{rt.at + "/requestBody"}, "A body is written by a named schema.", js.at(js.clause(rt.fact), "Declares its body in place."))
+				[]string{rt.at + "/requestBody"}, "A named schema writes a body.", js.at(js.clause(rt.fact), "Declares its body in place."))
 			return reply
 		}
 		if bodyType.Keyword == "" || (bodyType.Keyword != "any" && bodyType.Keyword != "unknown") {

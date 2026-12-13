@@ -645,6 +645,6 @@ func (sr *systemdReader) finish(src *yaml.Node, r *Read) {
 		plural(len(sr.processes.Content)/2, "process"), plural(sr.settingCount, "setting"), plural(asked+couldCount(oneQuestions(designQ), held), "question"))
 	askNotHeld(res, oneQuestions(designQ), &sr.nextID, sr.key, held)
 	res.Tree.put("design/questions.yaml", mapping("questions", designQ))
-	description := fmt.Sprintf("The processes the systemd units %s define at commit %s: how each runs, is restarted and given up, is stopped and reloaded, and the settings it reads. Every process cites its unit; what a unit leaves to the host's defaults or does not say is a question.\n", strings.Join(r.Paths, ", "), r.Commit)
+	description := fmt.Sprintf("The processes that the systemd units %s define at commit %s. They say how each runs, is restarted and given up, and is stopped and reloaded, and the settings that it reads. Every process cites its unit. What a unit leaves to the host's defaults, or does not say, is a question.\n", strings.Join(r.Paths, ", "), r.Commit)
 	res.Tree.put("specarch.yaml", rootFile("Processes of "+strings.Join(r.Paths, ", "), description, stages, mapping(sr.key, src)))
 }

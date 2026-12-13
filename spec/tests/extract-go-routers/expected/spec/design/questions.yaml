@@ -106,8 +106,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: A prefix computed at run time, or a router passed in from code the reader does not follow, is a guess for syntax; an operation's path is never written from a guess.
+    why: A prefix computed at run time, or a router passed in from code that the reader does not follow, is a guess for syntax. An operation's path is never written from a guess.
     cites:
       - {source: code, clause: 'chirouter/router.go:32', says: Registers GET /ping.}
   # specarch-problem: question: open_question: (must, decision) unused/routes.go:12 registers GET /orphans on a router whose place the reader does not know (unused/routes.go:11 is given the router r, and the reader found no call that passes it one whose path it knows). Under which path does the running system serve it? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -117,8 +116,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: A prefix computed at run time, or a router passed in from code the reader does not follow, is a guess for syntax; an operation's path is never written from a guess.
+    why: A prefix computed at run time, or a router passed in from code that the reader does not follow, is a guess for syntax. An operation's path is never written from a guess.
     cites:
       - {source: code, clause: 'unused/routes.go:12', says: Registers GET /orphans.}
   # specarch-problem: question: open_question: (must, decision) stdmux/mux.go:13: no implementation file names the project's permission check, so the reader does not know which permission GET / checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]

@@ -164,7 +164,7 @@ func (d *design) draftText(root *yaml.Node, s *subject, dc derivedCase, why stri
 	}
 	line("origin: inferred")
 	if s.renamed != "" {
-		why += "; " + s.renamed
+		why += ". " + strings.ToUpper(s.renamed[:1]) + s.renamed[1:]
 	}
 	line("why: %q", "Written by specarch derive: "+why+". A draft: complete the given, when and then, and remove what does not hold.")
 	for _, l := range d.draftData(s, dc).lines() {

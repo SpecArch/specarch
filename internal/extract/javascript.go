@@ -1040,7 +1040,7 @@ func (js *jsReader) write(out string) (*Result, error) {
 			stages = append(stages, s)
 		}
 	}
-	description := fmt.Sprintf("The JavaScript and TypeScript source under %s, read at commit %s by the TypeScript compiler %s through the code-facts dump, by its syntax and the types it declares, with the message catalogues there read as data. Every element cites the line that declares it; what the source does not say as a literal, or through an idiom the reader knows, is a question, and so is what the meta-model cannot hold.\n", js.dump.Path, js.r.Commit, typeScriptVersion)
+	description := fmt.Sprintf("The JavaScript and TypeScript source under %s at commit %s. The TypeScript compiler %s read it through the code-facts dump, by its syntax and the types that it declares. The message catalogues there are read as data. Every element cites the line that declares it. What the source does not say as a literal, or through an idiom that the reader knows, is a question. So is what the meta-model cannot hold.\n", js.dump.Path, js.r.Commit, typeScriptVersion)
 	root := rootFile("JavaScript and TypeScript source of "+js.dump.Path, description, stages, mapping(js.key, src))
 	res.Tree.put("specarch.yaml", root)
 	return res, nil

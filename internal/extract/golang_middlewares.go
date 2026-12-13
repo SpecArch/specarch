@@ -166,7 +166,7 @@ func chainNames(ep *goEndpoint) []string {
 func (g *goReader) writeChain(ep *goEndpoint, op *yaml.Node, regAt, label string) {
 	if !ep.chainKnown {
 		g.question("must", fmt.Sprintf("%s registers %s with the middlewares %s, which %s, so the steps a request passes before its handler are not read. Which middlewares does it run, in order?", regAt, label, ep.chainText, ep.chainWhy),
-			[]string{ep.at + "/middlewares"}, "The middlewares decide whether a caller must sign in, which permission is checked and what a refused request is answered; syntax reads only a chain it can follow to a literal.", g.at(regAt, "Names its middlewares with "+ep.chainText+"."))
+			[]string{ep.at + "/middlewares"}, "The middlewares decide whether a caller must sign in, which permission is checked and what a refused request is answered. Syntax reads only a chain that it can follow to a literal.", g.at(regAt, "Names its middlewares with "+ep.chainText+"."))
 		return
 	}
 	names := chainNames(ep)
@@ -178,7 +178,7 @@ func (g *goReader) writeChain(ep *goEndpoint, op *yaml.Node, regAt, label string
 			}
 		}
 		g.question("must", fmt.Sprintf("%s registers %s with the middlewares %s, of which %s %s no function the reader can name. Which middlewares does it run, in order?", regAt, label, strings.Join(ep.chain, ", "), joinAnd(odd), doOrDo(len(odd), "names", "name")),
-			[]string{ep.at + "/middlewares"}, "A middleware is declared by the name of its function, and an expression that is not one gives none.", g.at(regAt, "Names its middlewares with "+strings.Join(ep.chain, ", ")+"."))
+			[]string{ep.at + "/middlewares"}, "A middleware takes the name of its function, and an expression that is not one gives none.", g.at(regAt, "Names its middlewares with "+strings.Join(ep.chain, ", ")+"."))
 		return
 	}
 	set(op, "middlewares", flow(value(names)))

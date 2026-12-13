@@ -1,25 +1,23 @@
 permissions:
   notes.read:
     origin: inferred
-    why: 'dxlib names the privilege NOTES.READ, and by the rule of ADR-076 a privilege named in capitals, digits and underscores, in segments joined by dots, is the permission of that name in lower case with every underscore a dot: notes.read.'
+    why: 'dxlib names the privilege NOTES.READ. The rule of ADR-076 applies to a privilege named in capitals, digits and underscores, in segments joined by dots. Such a privilege is the permission of that name in lower case, with every underscore a dot: notes.read.'
     cites:
       - {source: code, clause: 'api/endpoints.go:48', says: POST /attachments/download and POST /vault/export check NOTES.READ in its privileges.}
   notes.write:
     origin: inferred
-    why: 'dxlib names the privilege NOTES.WRITE, and by the rule of ADR-076 a privilege named in capitals, digits and underscores, in segments joined by dots, is the permission of that name in lower case with every underscore a dot: notes.write.'
+    why: 'dxlib names the privilege NOTES.WRITE. The rule of ADR-076 applies to a privilege named in capitals, digits and underscores, in segments joined by dots. Such a privilege is the permission of that name in lower case, with every underscore a dot: notes.write.'
     cites:
       - {source: code, clause: 'api/endpoints.go:43', says: 'POST /attachments/upload, POST /forms/upload and POST /notes/add check NOTES.WRITE in its privileges.'}
 handshakes:
   preKey:
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths.yaml#/handshakes/preKey/description]
-    description: 'dxlib''s pre-key exchange: the client sends its Ed25519 signing key and two X25519 agreement keys, receives the service''s three and the pre-key''s index, and both derive one shared key for requests and one for answers; every envelope after names the index.'
+    description: dxlib's pre-key exchange. The client sends its Ed25519 signing key and two X25519 agreement keys. It receives the service's three and the pre-key's index. Both derive one shared key for requests and one for answers. Every envelope after that names the index.
     keyAgreement: x25519
     signature: ed25519
     cipher: aes-256-cbc
     establishedBy: prekey
     origin: inferred
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths.yaml#/handshakes/preKey/why]
-    why: The endpoint type EndPointTypeHTTPEndToEndEncryptionV2 is dxlib's pre-key envelope, packed by its datablock with X25519 shared keys, an Ed25519 signature and AES-256-CBC; the type fixes the primitives, and the registration that declares the exchange's parameters establishes it.
+    why: The endpoint type EndPointTypeHTTPEndToEndEncryptionV2 is dxlib's pre-key envelope. Its datablock packs it with X25519 shared keys, an Ed25519 signature and AES-256-CBC. The type fixes the primitives. The registration that declares the exchange's parameters establishes it.
     cites:
       - {source: code, clause: 'api/endpoints.go:32', says: 'Registers an endpoint with dxlib''s pre-key envelope, EndPointTypeHTTPEndToEndEncryptionV2 or EndPointTypeHTTPDownloadStreamV2, whose type fixes X25519, Ed25519 and AES-256-CBC.'}
       - {source: code, clause: 'api/endpoints.go:17', says: 'Registers POST /prekey with the parameters a0, a1 and a2, the client''s keys of the pre-key exchange, so it establishes the handshake.'}

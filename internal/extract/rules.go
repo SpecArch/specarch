@@ -394,7 +394,7 @@ func (pr *permissionReader) rulePermissionEntry(p *rulePermission) *yaml.Node {
 		set(e, "implies", p.implies)
 	}
 	set(e, "origin", "inferred")
-	set(e, "why", fmt.Sprintf("The permission table's rules reach %s with %s, and by the fixed rule of ADR-100 a pattern and method pair is the permission named by the pattern's literal words in lower case, then all for every method or the method: %s.", p.rows[0].pattern, methodText(p.method), p.name))
+	set(e, "why", fmt.Sprintf("The permission table's rules reach %s with %s. By the fixed rule of ADR-100, a pattern and method pair is a permission. Its name is the pattern's literal words in lower case, then all for every method, or the method: %s.", p.rows[0].pattern, methodText(p.method), p.name))
 	set(e, "cites", []*yaml.Node{citation(pr.key, pr.t.Path+" role "+p.rows[0].role, ruleSays(p))})
 	return e
 }

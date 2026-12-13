@@ -193,7 +193,7 @@ func (js *jsReader) writeSettings(settings map[string][]jsSetting) {
 	}
 	if len(secrets) > 0 {
 		js.question("must", fmt.Sprintf("Is each of these settings a secret: %s? Each name says it may hold a credential, and the source does not say.", strings.Join(secrets, ", ")),
-			secretBlocks, "A secret's value is never written in a specification, and the name alone does not say which a setting is; a value import.meta.env gives a browser is readable by anyone who loads the page.")
+			secretBlocks, "A secret's value is never written in a specification, and the name alone does not say which a setting is. Anyone who loads the page can read a value that import.meta.env gives a browser.")
 	}
 	if count(js.config) == 0 {
 		js.config = nil
@@ -343,7 +343,7 @@ func (js *jsReader) readClients() {
 		parsed, err := url.Parse(strings.NewReplacer("{", "", "}", "").Replace(text))
 		if err != nil || parsed.Host == "" || parsed.Scheme != "http" && parsed.Scheme != "https" {
 			js.question("should", fmt.Sprintf("%s calls %s %s, which names no host. Which system does it call, and is it an operation of this system?", clause, method, text),
-				[]string{"dependencies"}, "A dependency is named by the system it calls, and the URL does not name one; a path of this system's own is joined to its operation by method and path only once a question can carry them.", js.at(clause, fmt.Sprintf("Calls %s %s.", method, text)))
+				[]string{"dependencies"}, "A dependency takes the name of the system that it calls, and the URL does not name one. A path of this system's own joins its operation by method and path only once a question can carry them.", js.at(clause, fmt.Sprintf("Calls %s %s.", method, text)))
 			continue
 		}
 		dep := camel(strings.ToLower(hostWord.ReplaceAllString(parsed.Hostname(), "_")))

@@ -118,8 +118,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1import/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: dxlib reads and checks only the parameters that an endpoint declares. The handler's own decoding gives no fields that the reader can write. It decodes a value of no declared type, a map that names no field, a body that dxlib refuses, or one that the decode never sees.
+    why: dxlib reads and checks only the parameters that an endpoint declares. The handler's own decoding gives no fields that the reader can write. It decodes a value of no declared type, or a map that names no field. Or it decodes a body that dxlib refuses, or one that the decode never sees.
     cites:
       - {source: code, clause: 'api/handlers.go:104', says: Decodes the body into rows.}
   # specarch-problem: question: open_question: (must, decision) What does POST /tasks/import answer when it succeeds, and what does each response mean? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -221,8 +220,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1tag/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-24/why]
-    why: dxlib reads and checks only the parameters that an endpoint declares. The handler's own decoding gives no fields that the reader can write. It decodes a value of no declared type, a map that names no field, a body that dxlib refuses, or one that the decode never sees.
+    why: dxlib reads and checks only the parameters that an endpoint declares. The handler's own decoding gives no fields that the reader can write. It decodes a value of no declared type, or a map that names no field. Or it decodes a body that dxlib refuses, or one that the decode never sees.
     cites:
       - {source: code, clause: 'api/handlers.go:89', says: Decodes the body into req.}
   # specarch-problem: question: open_question: (must, decision) api/handlers.go:94: operation POST /tasks/tag, response 409 has the key field, which is not a literal. Which field is it, with its type? Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]
@@ -280,8 +278,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1update/post/responses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is keyed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-30/why]
-    why: A status held in a variable or computed is not known by syntax, and a response is keyed by its status.
+    why: Syntax does not know a status held in a variable or computed. A response has its status as its key.
     cites:
       - {source: code, clause: 'api/handlers.go:79', says: Answers with WriteResponseAsJSON and the status status.}
   # specarch-problem: question: open_question: (must, decision) The handler of POST /tasks/update answers 200 at api/handlers.go:74 and api/handlers.go:82 with bodies the reader cannot tell are one: utils.JSON{"task_id", "done"} and utils.JSON{"task_id"}. Which body does the response carry, or are they two outcomes that should have two statuses? Decided by system-owner. Answer with a decision record that names Q-31 under answers. [Q-31]

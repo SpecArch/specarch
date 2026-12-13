@@ -376,11 +376,11 @@ func (sw *swiftReader) writeSettings(settings map[string][]swSetting) {
 	}
 	if len(secrets) > 0 {
 		sw.question("must", fmt.Sprintf("Is each of these settings a secret: %s? Each name says it may hold a credential, and the source does not say.", strings.Join(secrets, ", ")),
-			secretBlocks, "A secret's value is never written in a specification, and the name alone does not say which a setting is; an app's Info.plist is readable by anyone who has the app.")
+			secretBlocks, "A secret's value is never written in a specification, and the name alone does not say which a setting is. Anyone who has the app can read its Info.plist.")
 	}
 	if len(unread) > 0 {
 		sw.question("should", fmt.Sprintf("Info.plist sets %s, and no code read reads %s by a literal name. Does the app read %s?", joinAnd(unread), itOrThem(len(unread)), itOrThem(len(unread))),
-			unreadBlocks, "A setting a file holds and no code reads may be read by a library, read by a computed name, or unused.")
+			unreadBlocks, "A library may read a setting that a file holds and no code reads. Code may read it by a computed name, or it may be unused.")
 	}
 	if count(sw.config) == 0 {
 		sw.config = nil
@@ -640,7 +640,7 @@ func (sw *swiftReader) writeCoreDataEntity(e cdEntity) {
 		key += fmt.Sprintf(", and the model makes %s unique", joinAnd(e.unique))
 	}
 	sw.question("must", fmt.Sprintf("Which field or fields identify a record of %s? %s.", name, key),
-		[]string{at + "/primaryKey"}, "A primary key is what a record is found by, and a Core Data entity declares none.", citation(sw.key, e.clause, says))
+		[]string{at + "/primaryKey"}, "A record is found through its primary key, and a Core Data entity declares none.", citation(sw.key, e.clause, says))
 	if len(relAsk) > 0 {
 		sw.question("must", fmt.Sprintf("For each relation of %s, which kind is it (one-to-one, one-to-many, many-to-one or many-to-many), and which field holds the key or points back?", name),
 			relAsk, "Core Data keeps a relationship by the related object, with no attribute that holds its key.", citation(sw.key, e.clause, says))

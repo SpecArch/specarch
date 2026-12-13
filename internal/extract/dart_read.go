@@ -1380,7 +1380,7 @@ func (dr *dartReader) readClients() {
 		parsed, err := url.Parse(strings.NewReplacer("{", "", "}", "").Replace(text))
 		if err != nil || parsed.Host == "" || parsed.Scheme != "http" && parsed.Scheme != "https" {
 			dr.question("should", fmt.Sprintf("%s calls %s %s, which names no host. Which system does it call, and is it an operation of this system?", clause, method, text),
-				[]string{"dependencies"}, "A dependency is named by the system it calls, and the URL does not name one.", dr.at(clause, fmt.Sprintf("Calls %s %s.", method, text)))
+				[]string{"dependencies"}, "A dependency takes the name of the system that it calls, and the URL does not name one.", dr.at(clause, fmt.Sprintf("Calls %s %s.", method, text)))
 			return
 		}
 		dep := camel(strings.ToLower(hostWord.ReplaceAllString(parsed.Hostname(), "_")))

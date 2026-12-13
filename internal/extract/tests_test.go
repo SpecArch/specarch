@@ -62,7 +62,7 @@ func TestReadFeature(t *testing.T) {
 		`Keep a note at 10:00 | red | a signed-in writer; an empty board | the writer sends POST /notes with: { "text": "hello" } | it answers 201; the board shows: text; hello | POST /notes | `,
 		`Read a note 1 |  | a signed-in writer; a note n1 | the writer reads it at 10:00 | it answers 200 |  | `,
 		`Read a note 2 |  | a signed-in writer; a note n9 | the writer reads it at <time> | it answers 404 |  | when the Examples row on line 32 has no column for <time>`,
-		`Read a note 3 |  | a signed-in writer; a note n8 | the writer reads it at <time> | it answers <status> |  | when the Examples row on line 33 has no column for <time>; then the Examples row on line 33 leaves <status> blank, which may be an empty value on purpose or one left out`,
+		`Read a note 3 |  | a signed-in writer; a note n8 | the writer reads it at <time> | it answers <status> |  | when the Examples row on line 33 has no column for <time>; then the Examples row on line 33 leaves <status> blank. That may be an empty value on purpose, or one left out`,
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("read\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))

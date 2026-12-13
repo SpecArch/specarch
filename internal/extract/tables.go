@@ -410,12 +410,12 @@ func (t *tabReader) readRegister(reg *tabRegister) {
 			from = append(from, "the rules of the instructions at "+reg.instructions.Range()+" of "+reg.instructions.File.Name)
 			cites = append([]*yaml.Node{t.cite(reg.instructions, -1)}, cites...)
 		}
-		why = fmt.Sprintf("The fields are %s; what they do not give is inferred from the values of %s: %s.", strings.Join(from, " and "), t.filesOf(reg), strings.Join(reg.why, "; "))
+		why = fmt.Sprintf("The fields are %s. What they do not give is inferred from the values of %s. %s.", strings.Join(from, " and "), t.filesOf(reg), strings.Join(reg.why, ". "))
 		if len(reg.why) == 0 {
 			why = fmt.Sprintf("The fields are %s, and the values of %s fit them.", strings.Join(from, " and "), t.filesOf(reg))
 		}
 	} else {
-		why = fmt.Sprintf("Inferred from the values of %s: %s.", t.filesOf(reg), strings.Join(reg.why, "; "))
+		why = fmt.Sprintf("Inferred from the values of %s. %s.", t.filesOf(reg), strings.Join(reg.why, ". "))
 	}
 	set(e, "origin", origin)
 	set(e, "why", why)
@@ -467,7 +467,7 @@ func (t *tabReader) headerQuestion(reg *tabRegister, tb *tabTable, i int, name s
 			left = "The column is left out."
 		}
 		t.question(reg, fmt.Sprintf("%s; what is the field? %s", text, left), "must", []string{at + "/properties"},
-			"A field is named by its header, in camelCase, and a header with no letter in it names none.", []*yaml.Node{t.cite(tb, i)})
+			"A field takes the name of its header, in camelCase, and a header with no letter in it names none.", []*yaml.Node{t.cite(tb, i)})
 	} else {
 		other := i
 		for j, o := range tb.Header[:i] {
@@ -898,7 +898,7 @@ func (t *tabReader) readColumn(reg *tabRegister, col *tabColumn) (*yaml.Node, bo
 				minority = append(minority, in.kinds[k]...)
 			}
 			t.question(reg, fmt.Sprintf("Column %s of %s reads %s (%s); which type is the field %s? It is kept as a string until decided.", col.header, reg.name, joinAnd(said), t.cellsOf(reg, minority, 5), col.name), "must", []string{at + "/type"},
-				"The values do not read as one type, and the reader does not choose between them; a string holds every value, so the field is read.", cites)
+				"The values do not read as one type, and the reader does not choose between them. A string holds every value, so the field is read.", cites)
 		case "empty":
 			t.question(reg, fmt.Sprintf("Column %s of %s holds no value in %s; which type is the field %s? It is kept as a string until decided.", col.header, reg.name, plural(len(col.blanks), "row"), col.name), "must", []string{at + "/type"},
 				"A column with no value gives nothing to infer a type from.", cites)
@@ -922,7 +922,7 @@ func (t *tabReader) readColumn(reg *tabRegister, col *tabColumn) (*yaml.Node, bo
 			enumWritten = true
 		} else {
 			t.question(reg, fmt.Sprintf("The instructions allow %s for %s of %s, whose type is %s, and %s %s read as it: %s. Is the list wrong, or the type? The allowed values are left out until decided.", joinAnd(quoteAll(rule.values)), col.name, reg.name, words, plural(len(wrong), "value"), doesNot(len(wrong)), joinAnd(quoteAll(wrong))), "must", []string{at + "/enum"},
-				"An allowed value is written as a value of the field's type, and one that does not read as it is either a wrong value or a wrong type, which the reader does not choose.", citeRule())
+				"An allowed value is written as a value of the field's type. One that does not read as such is either a wrong value or a wrong type, and the reader does not choose.", citeRule())
 		}
 		allowed := map[string]bool{}
 		for _, v := range rule.values {
@@ -969,7 +969,7 @@ func (t *tabReader) readColumn(reg *tabRegister, col *tabColumn) (*yaml.Node, bo
 				from = "The instructions name"
 			}
 			t.question(reg, fmt.Sprintf("%s the column %s of %s, and %s %s it; is the file incomplete, or is the column optional?", from, col.header, reg.name, joinAnd(lack), lacks(len(lack))), "must", []string{at},
-				"A column the template or the instructions name and the file lacks is either a missing column or a rule to take out, and the reader does not choose.", citeRule())
+				"The template or the instructions can name a column that the file lacks. That is either a missing column or a rule to take out, and the reader does not choose.", citeRule())
 		case rule != nil:
 			t.question(reg, fmt.Sprintf("Is %s a field of %s? %s %s the column, and %s %s it.", col.name, reg.name, joinAnd(have), hasHave(len(have)), joinAnd(lack), lacks(len(lack))), "must", []string{at},
 				"The files disagree on the columns, and the reader keeps the column and asks rather than drop it.", citeRule())
@@ -1410,7 +1410,7 @@ func (t *tabReader) write(entity string, template, instructions *tabFile) {
 		set(src, "clauses", clauses)
 		set(sources, f.Key, src)
 	}
-	description := fmt.Sprintf("The registers in %s, read at commit %s: each file is a document source cited as a spreadsheet program shows it (C17, or Register!C17 in a workbook), each register an entity whose fields are its columns, their types inferred from every value of every file unless a template or the instructions state them, and what the values do not settle a question.\n", t.filesList(files), t.read.Commit)
+	description := fmt.Sprintf("The registers in %s, read at commit %s. Each file is a document source, cited as a spreadsheet program shows it (C17, or Register!C17 in a workbook). Each register is an entity whose fields are its columns. Their types come from every value of every file, unless a template or the instructions state them. What the values do not settle is a question.\n", t.filesList(files), t.read.Commit)
 	t.res.Tree.put("specarch.yaml", rootFile(strings.Join(names, ", "), description, []string{"requirements", "design"}, sources))
 }
 

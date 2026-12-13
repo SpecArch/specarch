@@ -26,8 +26,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1forms~1upload/post/stream', '#/paths/~1forms~1upload/post/requestBody']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: An upload stream is the request body passed through as it arrives, and dxlib does that for one content type; with another the type and the content type disagree.
+    why: An upload stream is the request body, passed through as it arrives. dxlib does that for one content type. With another, the type and the content type disagree.
     cites:
       - {source: code, clause: 'api/endpoints.go:82', says: Registers POST /forms/upload as an upload stream with the content type application/json.}
   # specarch-problem: question: open_question: (must, decision) POST /forms/upload declares no parameter where api/endpoints.go:82 registers it, and its handler reads none by name (api/handlers.go:23), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -179,8 +178,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1vault~1export/post/responses/200/content']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
-    why: A download stream writes the file to the response as dxlib's sender does, with no JSON body, so a body declared for it is what the running system does not send.
+    why: A download stream writes the file to the response as dxlib's sender does, with no JSON body. So the running system does not send a body declared for it.
     cites:
       - {source: code, clause: 'api/endpoints.go:57', says: Registers POST /vault/export as a download stream with a body on its 200 response.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /vault/export? It is declared at api/endpoints.go:57, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]
@@ -216,8 +214,7 @@ questions:
     priority: should
     blocks: ['#/handshakes/preKey/lifetime', '#/handshakes/preKey/uses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-23/why]
-    why: dxlib's type fixes the exchange and the cipher, not how long a pre-key lives or how often it is used, and a client must know both.
+    why: dxlib's type fixes the exchange and the cipher. It does not fix how long a pre-key lives or how often it is used, and a client must know both.
     cites:
       - {source: code, clause: 'api/endpoints.go:32', says: Registers an endpoint with dxlib's pre-key envelope.}
   # specarch-problem: question: open_question: (must, decision) What is each problem's title, and when is it answered: attachment-not-found? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]

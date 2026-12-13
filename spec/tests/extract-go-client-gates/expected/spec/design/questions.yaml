@@ -94,8 +94,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1reconciliation~1loans/get/callers']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
-    why: Syntax shows that a check admits clients and not which ones, which a key or a token read at run time says. callers names who may call one by one, people and each client, with no word for every client, since a client added later would then be admitted without anyone writing it (ADR-110).
+    why: Syntax shows that a check admits clients, and not which ones. A key or a token read at run time says that. callers names who may call one by one, people and each client, with no word for every client. With such a word, a client added later would be admitted without anyone writing it (ADR-110).
     cites:
       - {source: code, clause: 'desk/server.go:26', says: 'Calls Server.RequireClient, which the implementation file names as a client check.'}
   # specarch-problem: question: open_question: (must, decision) The check VerifySignature verifies a request's signature, and it guards 1 operation. Which client signs the requests, with which algorithm, and over which parts of the request: the client's proof? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -184,7 +183,6 @@ questions:
     priority: must
     blocks: [tokens]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-20/why]
-    why: 'A token is design: its format, lifetime, signature algorithm, claims and checks are declared under tokens (ADR-097), and a call that mints one shows the claims it sets and none of the rest.'
+    why: A token is design. Its format, lifetime, signature algorithm, claims and checks are declared under tokens (ADR-097). A call that mints one shows the claims that it sets, and none of the rest.
     cites:
       - {source: code, clause: 'desk/server.go:75', says: 'Mints a token with the claims exp, role and sub.'}

@@ -15,8 +15,7 @@ entities:
       renewed: {title: Renewed, type: boolean, description: Whether the loan was renewed.}
     required: [loanId, member, status, dueDate]
     origin: stated
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 100 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/entities/Loans/why]
-    why: 'The fields are the rules of the instructions at A1:F7 of rules.csv; what they do not give is inferred from the values of loans.tsv: loanId integer as the instructions say, 4 values, no blank, all distinct, column A; member text as the instructions say, 4 values, no blank, all distinct, column B; copies integer as the instructions say, 3 values, 1 blank, column C; status text as the instructions say, 4 values, no blank, column D; dueDate date as the instructions say, 0 values, no blank, no column; renewed boolean as the instructions say, 0 values, no blank, no column.'
+    why: The fields are the rules of the instructions at A1:F7 of rules.csv. What they do not give is inferred from the values of loans.tsv. loanId integer as the instructions say, 4 values, no blank, all distinct, column A. member text as the instructions say, 4 values, no blank, all distinct, column B. copies integer as the instructions say, 3 values, 1 blank, column C. status text as the instructions say, 4 values, no blank, column D. dueDate date as the instructions say, 0 values, no blank, no column. renewed boolean as the instructions say, 0 values, no blank, no column.
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
       - {source: loans, clause: 'A1:D5', says: 'A register of 4 rows with the columns Loan ID, Member, Copies, Status.'}
@@ -39,8 +38,7 @@ questions:
     priority: must
     blocks: ['#/entities/Loans/properties/dueDate']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/questions/Q-2/why]
-    why: A column the template or the instructions name and the file lacks is either a missing column or a rule to take out, and the reader does not choose.
+    why: The template or the instructions can name a column that the file lacks. That is either a missing column or a rule to take out, and the reader does not choose.
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
   # specarch-problem: question: open_question: (must, decision) The instructions allow "yes" and "no" for renewed of Loans, whose type is boolean, and 2 values do not read as it: "yes" and "no". Is the list wrong, or the type? The allowed values are left out until decided. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -50,8 +48,7 @@ questions:
     priority: must
     blocks: ['#/entities/Loans/properties/renewed/enum']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/questions/Q-3/why]
-    why: An allowed value is written as a value of the field's type, and one that does not read as it is either a wrong value or a wrong type, which the reader does not choose.
+    why: An allowed value is written as a value of the field's type. One that does not read as such is either a wrong value or a wrong type, and the reader does not choose.
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
   # specarch-problem: question: open_question: (must, decision) The instructions name the column Renewed of Loans, and loans.tsv lacks it; is the file incomplete, or is the column optional? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -61,8 +58,7 @@ questions:
     priority: must
     blocks: ['#/entities/Loans/properties/renewed']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/entities.yaml#/questions/Q-4/why]
-    why: A column the template or the instructions name and the file lacks is either a missing column or a rule to take out, and the reader does not choose.
+    why: The template or the instructions can name a column that the file lacks. That is either a missing column or a rule to take out, and the reader does not choose.
     cites:
       - {source: rules, clause: 'A1:F7', says: 'A table of the fields: Loan ID, Member, Copies, Status, Due date, Renewed.'}
   # specarch-problem: question: open_question: (must, decision) Which fields identify one Loans record, its primary key? Candidates, required and distinct in every row of every file: loanId, member. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]

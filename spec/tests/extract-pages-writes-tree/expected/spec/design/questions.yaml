@@ -7,8 +7,7 @@ questions:
     blocks: ['#/pages/orders/source']
     decidedBy: system-owner
     names: listOrders
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: The schema names the operation and not its method or path, so the page's source waits for the tree that declares it; specarch merge writes it once one does.
+    why: The schema names the operation and not its method or path. So the page's source waits for the tree that declares it. specarch merge writes it once a tree does.
   # specarch-problem: question: open_question: (must, decision) For the page at /orders/{orderId}, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
   Q-2:
     question: For the page at /orders/{orderId}, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?

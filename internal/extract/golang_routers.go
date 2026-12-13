@@ -2405,13 +2405,13 @@ func (g *goReader) readClients() {
 			u, ok := g.stringValue(f, call.Args[spec.url])
 			if !ok {
 				g.question("should", fmt.Sprintf("%s calls another system with %s at a URL that is not a literal. Which system and operation does it call?", clause, sel.Sel.Name),
-					[]string{"dependencies"}, "A URL computed at run time is not known by syntax, and a dependency is named by the system it calls.", g.at(clause, "Calls "+sel.Sel.Name+" with a URL that is not a literal."))
+					[]string{"dependencies"}, "Syntax does not know a URL computed at run time. A dependency takes the name of the system that it calls.", g.at(clause, "Calls "+sel.Sel.Name+" with a URL that is not a literal."))
 				return true
 			}
 			parsed, err := url.Parse(u)
 			if err != nil || parsed.Host == "" || parsed.Scheme != "http" && parsed.Scheme != "https" {
 				g.question("should", fmt.Sprintf("%s calls %s %s, which names no host. Which system does it call?", clause, c.method, u),
-					[]string{"dependencies"}, "A dependency is named by the system it calls, and the URL does not name one.", g.at(clause, fmt.Sprintf("Calls %s %s.", c.method, u)))
+					[]string{"dependencies"}, "A dependency takes the name of the system that it calls, and the URL does not name one.", g.at(clause, fmt.Sprintf("Calls %s %s.", c.method, u)))
 				return true
 			}
 			c.dependency = camel(strings.ToLower(hostWord.ReplaceAllString(parsed.Hostname(), "_")))
@@ -2536,7 +2536,7 @@ func (g *goReader) writeRoutes(items map[string]*yaml.Node, uris *[]string, chec
 		label := r.method + " " + r.path
 		if unknown != "" {
 			g.question("must", fmt.Sprintf("%s registers %s on a router whose place the reader does not know (%s). Under which path does the running system serve it?", r.clause, label, unknown),
-				[]string{"paths"}, "A prefix computed at run time, or a router passed in from code the reader does not follow, is a guess for syntax; an operation's path is never written from a guess.", g.at(r.clause, "Registers "+label+"."))
+				[]string{"paths"}, "A prefix computed at run time, or a router passed in from code that the reader does not follow, is a guess for syntax. An operation's path is never written from a guess.", g.at(r.clause, "Registers "+label+"."))
 			continue
 		}
 		r.full = joinPath(prefix, r.path)

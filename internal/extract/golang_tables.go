@@ -279,7 +279,7 @@ func (g *goReader) modelTable(f *goFile, call *ast.CallExpr, stack []ast.Node) {
 			what = append(what, "name "+exprText(call.Args[1]))
 		}
 		g.question("must", fmt.Sprintf("%s declares a table whose %s the reader does not read as a literal. Which table does it declare?", clause, strings.Join(what, " and ")),
-			[]string{"entities"}, "A table's schema and name are read where they are literals, or a NewModelDBSchema call with a literal name assigned once; an entity is never named from a guess.", g.at(clause, "Calls NewModelDBTable with "+strings.Join(what, " and ")+"."))
+			[]string{"entities"}, "The reader reads a table's schema and name where they are literals, or a NewModelDBSchema call with a literal name assigned once. An entity never takes a name from a guess.", g.at(clause, "Calls NewModelDBTable with "+strings.Join(what, " and ")+"."))
 		return
 	}
 	qualified := schema + "." + name

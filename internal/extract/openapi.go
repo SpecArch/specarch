@@ -146,7 +146,7 @@ func OpenAPI(path, out, key string) (*Result, error) {
 		res.Tree.put("requirements/stakeholders.yaml", mapping("stakeholders", ownerStakeholder()))
 		res.Tree.put("design/questions.yaml", mapping("questions", o.questions))
 	}
-	description := fmt.Sprintf("The OpenAPI document %s, read at commit %s: every operation and component schema is a clause, every operation is written under its path citing it, every component schema of type object that an operation creates or a path with a parameter answers is an entity, and every other one a schema. What the document does not say is a question, and so is what the meta-model cannot hold.\n", r.Paths[0], r.Commit)
+	description := fmt.Sprintf("The OpenAPI document %s, read at commit %s. Every operation and component schema is a clause. Every operation is written under its path, and cites it. Some component schemas of type object are entities: those that an operation creates or a path with a parameter answers. Every other one is a schema. What the document does not say is a question, and so is what the meta-model cannot hold.\n", r.Paths[0], r.Commit)
 	root := rootFile(title, description, stages, mapping(key, src))
 	if o.snake {
 		set(child(root, "info"), "wireNames", wirename.SnakeCase)
@@ -673,7 +673,7 @@ func (o *openapiReader) dxlibMiddlewares(out, op *yaml.Node, label, pointer, at 
 		name := kebab(last)
 		if item.Kind != yaml.ScalarNode || len(parts) < 2 || closureName.MatchString(last) || !problemWord.MatchString(name) {
 			o.question(fmt.Sprintf("%s runs the middleware %s, which names no function the reader can name a middleware by, such as a function literal a call makes. Which middlewares does it run, in order?", label, inlineNode(item)),
-				[]string{at + "/middlewares"}, "A middleware is declared by the name of its function, and a closure is named only by the function that makes it.")
+				[]string{at + "/middlewares"}, "A middleware takes the name of its function, and a closure has only the name of the function that makes it.")
 			return
 		}
 		names = append(names, name)

@@ -525,7 +525,7 @@ func (rd *pageReader) writeRoutes() {
 				rd.question(
 					fmt.Sprintf("The server action %s has no path of its own: Next.js posts it to the page that shows its form, %s, naming the action in a header. Is %s the path it is called at, and is it called from anywhere else?", rf.action.Name, rf.path, label),
 					[]string{opAt},
-					"A server action is a function, and the router gives it no route; the path is where the page that calls it is served, which is what a client sees.",
+					"A server action is a function, and the router gives it no route. The path is where the page that calls it is served, and a client sees that path.",
 				)
 			}
 			if permission == "" && !rd.middlewareAsks(rf.path) {
@@ -621,7 +621,7 @@ func (rd *pageReader) askRouter() {
 		blocks = append(blocks, "paths")
 	}
 	text := fmt.Sprintf("Which framework serves the folder %s, Next.js or Nuxt? The reader read it as %s, since %s.", rd.base, rd.routerName(), rd.routerWhy)
-	why := "Next.js and Nuxt both serve pages from a folder named pages, by different rules, and the package that names the framework does not say which; the reader's choice is a guess, so it is asked."
+	why := "Next.js and Nuxt both serve pages from a folder named pages, by different rules. The package that names the framework does not say which. The reader's choice would be a guess, so the reader asks."
 	if rd.packageFile != "" {
 		rd.citedQuestion(text, blocks, why, rd.packageFile, "It does not name exactly one of next and nuxt among its dependencies.")
 		return
@@ -668,7 +668,7 @@ func (rd *pageReader) expandRouteFiles(pages map[string]*page) {
 				ms = append(ms, h.method)
 			}
 			rd.js.question("must", fmt.Sprintf("The handler of %s at %s serves %s, and %s. Which other methods does it serve, and what does each do?", rf.path, hs[0].at, joinAnd(ms), hs[0].others),
-				[]string{"paths"}, "An API route's handler serves every method the request comes with; the reader reads the methods it names by a literal, and not what the rest of its code does with the others.", rd.js.at(hs[0].at, "The handler of "+rf.path+"."))
+				[]string{"paths"}, "An API route's handler serves every method that the request comes with. The reader reads the methods that it names by a literal. It does not read what the rest of its code does with the others.", rd.js.at(hs[0].at, "The handler of "+rf.path+"."))
 		}
 		for i := range hs {
 			h := hs[i]
@@ -768,7 +768,7 @@ func (rd *pageReader) askReadMiddleware(mw *nextMiddleware) {
 		why = fmt.Sprintf("%s checks %s, and its matcher may or may not select these routes, since a route's parameter can take a matcher's literal segment.", mw.file, mw.permission)
 	}
 	rd.citedQuestion(fmt.Sprintf("%s runs before %s and may check who is signed in, send them elsewhere or answer by itself. %s Which permission does each of them check, or is it open to everyone (public)?", mw.file, joinAnd(routes), why), blocks,
-		"A check that runs before every route it covers is how a permission is usually given, so what the code does not say is asked, never assumed.",
+		"A check that runs before every route that it covers is how a permission is usually given. So the reader asks about what the code does not say, and never assumes.",
 		mw.file, "The router runs it before the routes its matcher selects.")
 }
 

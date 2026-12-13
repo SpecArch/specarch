@@ -6,8 +6,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1audit/post/middlewares']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: The middlewares decide whether a caller must sign in, which permission is checked and what a refused request is answered; syntax reads only a chain it can follow to a literal.
+    why: The middlewares decide whether a caller must sign in, which permission is checked and what a refused request is answered. Syntax reads only a chain that it can follow to a literal.
     cites:
       - {source: code, clause: 'api/endpoints.go:39', says: Names its middlewares with chainFor(...).}
   # specarch-problem: question: open_question: (must, decision) POST /desk/audit declares no parameter where api/endpoints.go:39 registers it, and its handler reads none by name (api/middleware.go:36), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
@@ -117,8 +116,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1sweep/post/middlewares']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is declared by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: A middleware is declared by the name of its function, and an expression that is not one gives none.
+    why: A middleware takes the name of its function, and an expression that is not one gives none.
     cites:
       - {source: code, clause: 'api/endpoints.go:47', says: 'Names its middlewares with RequireSession, a function literal.'}
   # specarch-problem: question: open_question: (must, decision) POST /desk/sweep declares no parameter where api/endpoints.go:47 registers it, and its handler reads none by name (api/middleware.go:36), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]

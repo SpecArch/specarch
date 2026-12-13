@@ -44,8 +44,7 @@ questions:
     priority: must
     blocks: ['#/configuration/shelfToken/secret']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/questions.yaml#/questions/Q-12/why]
-    why: A secret's value is never written in a specification, and the name alone does not say which a setting is; an app's Info.plist is readable by anyone who has the app.
+    why: A secret's value is never written in a specification, and the name alone does not say which a setting is. Anyone who has the app can read its Info.plist.
   # specarch-problem: question: open_question: (should, decision) Info.plist sets SHELF_FLAG and SHELF_RATIO, and no code read reads them by a literal name. Does the app read them? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
   Q-13:
     question: Info.plist sets SHELF_FLAG and SHELF_RATIO, and no code read reads them by a literal name. Does the app read them?
@@ -53,8 +52,7 @@ questions:
     priority: should
     blocks: ['#/configuration/shelfFlag', '#/configuration/shelfRatio']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be read by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/questions.yaml#/questions/Q-13/why]
-    why: A setting a file holds and no code reads may be read by a library, read by a computed name, or unused.
+    why: A library may read a setting that a file holds and no code reads. Code may read it by a computed name, or it may be unused.
   # specarch-problem: question: open_question: (could, decision) Not held: app/Info.plist:19: the key SHELF_HOSTS holds an array, and a setting holds one value; left out. Does the specification need it, written another way or described by hand? It blocks configuration. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
     question: 'Not held: app/Info.plist:19: the key SHELF_HOSTS holds an array, and a setting holds one value; left out. Does the specification need it, written another way or described by hand?'

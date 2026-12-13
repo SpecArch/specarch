@@ -176,7 +176,7 @@ func writeTests(res *Result, out string, r *Read, files []*scriptFile, tests []*
 			set(test, "then", oneLineText(strings.Join(t.then, "; ")))
 		}
 		set(test, "origin", "inferred")
-		set(test, "why", fmt.Sprintf("Read from %s (%s). The level is system, as a script exercises the system from outside; the scenario is %s, since %s.", where, oneLineText(t.title), scenario, scenarioWhy))
+		set(test, "why", fmt.Sprintf("Read from %s (%s). The level is system, as a script exercises the system from outside. The scenario is %s, since %s.", where, oneLineText(t.title), scenario, scenarioWhy))
 		set(test, "cites", []*yaml.Node{cite})
 		res.Tree.put("tests/"+name+"/test.yaml", test)
 
@@ -211,7 +211,7 @@ func writeTests(res *Result, out string, r *Read, files []*scriptFile, tests []*
 				names, whys = append(names, g.name), append(whys, g.why)
 			}
 			ask(fmt.Sprintf("What value does test %s take for %s in its %s?", name, strings.Join(names, " and "), part), ptr+"/"+part,
-				fmt.Sprintf("%s: %s, so the step keeps the placeholder as written.", where, strings.Join(whys, "; ")), cite)
+				fmt.Sprintf("%s: %s. So the step keeps the placeholder as written.", where, strings.Join(whys, ". ")), cite)
 			missing["placeholder"]++
 		}
 	}
@@ -231,7 +231,7 @@ func writeTests(res *Result, out string, r *Read, files []*scriptFile, tests []*
 		set(sources, f.Key, src)
 		names = append(names, f.Name)
 	}
-	description := fmt.Sprintf("The tests in %s, read at commit %s: each scenario of a feature file and each row of a test sheet is a test, inferred from the script, its precondition and test data as given, its steps as when and its expected result as then; each part the script leaves out, and the subject each test exercises, is a question.\n", strings.Join(names, ", "), r.Commit)
+	description := fmt.Sprintf("The tests in %s, read at commit %s. Each scenario of a feature file and each row of a test sheet is a test, inferred from the script. Its precondition and test data are as given, its steps are when and its expected result is then. Each part that the script leaves out, and the subject that each test exercises, is a question.\n", strings.Join(names, ", "), r.Commit)
 	res.Tree.put("specarch.yaml", rootFile("Tests in "+strings.Join(names, ", "), description, []string{"requirements", "tests"}, sources))
 }
 
@@ -333,7 +333,7 @@ func readFeature(f *scriptFile, text string) ([]*scriptTest, error) {
 						seen[h] = true
 						why := fmt.Sprintf("the Examples row on line %d has no column for <%s>", ex.line, h)
 						if columns[h] {
-							why = fmt.Sprintf("the Examples row on line %d leaves <%s> blank, which may be an empty value on purpose or one left out", ex.line, h)
+							why = fmt.Sprintf("the Examples row on line %d leaves <%s> blank. That may be an empty value on purpose, or one left out", ex.line, h)
 						}
 						t.unfilled[part] = append(t.unfilled[part], gap{"<" + h + ">", why})
 					}

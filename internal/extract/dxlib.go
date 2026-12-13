@@ -29,7 +29,7 @@ func privilegePermission(name string) string {
 
 // privilegeWhy is the why of a permission mapped from a privilege name.
 func privilegeWhy(name, permission string) string {
-	why := fmt.Sprintf("dxlib names the privilege %s, and by the rule of ADR-076 a privilege named in capitals, digits and underscores, in segments joined by dots, is the permission of that name in lower case with every underscore a dot: %s.", name, permission)
+	why := fmt.Sprintf("dxlib names the privilege %s. The rule of ADR-076 applies to a privilege named in capitals, digits and underscores, in segments joined by dots. Such a privilege is the permission of that name in lower case, with every underscore a dot: %s.", name, permission)
 	if name == "EVERYTHING" {
 		why += " dxlib_module lets a caller holding EVERYTHING through every check, so only a role granted EVERYTHING holds this permission."
 	}
@@ -110,7 +110,7 @@ func (pn *privilegeNames) grantProblem(role, name string) (question, why string)
 			"A grant of EVERYTHING is not expanded: the permissions it stands for change whenever one is added, and a role's list names each one (ADR-076)."
 	case p == "":
 		return fmt.Sprintf("%s is granted the privilege %s, which is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission does %s grant?", role, name, role),
-			"The meta-model names a permission in lower-case words joined by dots, and renaming the privilege by a rule of the reader's own would write a grant the code does not make."
+			"The meta-model names a permission in lower-case words joined by dots. A rule of the reader's own that renamed the privilege would write a grant that the code does not make."
 	case len(collides) > 0:
 		var others []string
 		for _, c := range collides {

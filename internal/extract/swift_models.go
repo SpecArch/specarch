@@ -386,7 +386,7 @@ func (sw *swiftReader) readModels() {
 				key += fmt.Sprintf(", and %s %s marked unique", joinAnd(unique), isOrAre(len(unique)))
 			}
 			sw.question("must", fmt.Sprintf("Which field or fields identify a record of %s? %s.", name, key),
-				[]string{at + "/primaryKey"}, "A primary key is what a record is found by, and a SwiftData model declares none.", sw.at(decl, says))
+				[]string{at + "/primaryKey"}, "A record is found through its primary key, and a SwiftData model declares none.", sw.at(decl, says))
 			if len(relAsk) > 0 {
 				sw.question("must", fmt.Sprintf("For each relation of %s, which kind is it (one-to-one, one-to-many, many-to-one or many-to-many), and which field holds the key or points back?", name),
 					relAsk, "SwiftData keeps a relation by the related model, with no field that holds its key.", sw.at(decl, says))

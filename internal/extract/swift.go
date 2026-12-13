@@ -691,7 +691,7 @@ func (sw *swiftReader) write(out string) (*Result, error) {
 			stages = append(stages, s)
 		}
 	}
-	description := fmt.Sprintf("The Swift source under %s, read at commit %s by SwiftSyntax %s through the code-facts dump, by its syntax alone, with the property lists, build settings and Core Data models there read as data. Every element cites the line that declares it; what the source does not say as a literal, or through an idiom the reader knows, is a question, and so is what the meta-model cannot hold.\n", sw.dump.Path, sw.r.Commit, swiftSyntaxVersion)
+	description := fmt.Sprintf("The Swift source under %s at commit %s. SwiftSyntax %s read it through the code-facts dump, by its syntax alone. The property lists, build settings and Core Data models there are read as data. Every element cites the line that declares it. What the source does not say as a literal, or through an idiom that the reader knows, is a question. So is what the meta-model cannot hold.\n", sw.dump.Path, sw.r.Commit, swiftSyntaxVersion)
 	root := rootFile("Swift source of "+sw.dump.Path, description, stages, mapping(sw.key, src))
 	if sw.wireSnake {
 		set(child(root, "info"), "wireNames", wirename.SnakeCase)

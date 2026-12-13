@@ -4,9 +4,8 @@ specarch: "1.0.0"
 info:
   title: Gateway api of gateway
   version: 0.1.0
-  # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
   description: |
-    The gateway api, read from the gateway table gateway-table.json, made at commit d8b6894bd326d1c8217e2edad2184cf5a7a7d112: the claim it forwards by, the services each value of it selects and the settings their addresses are read from. Which token the gateway verifies, and what it answers itself, the table does not show; each is a question.
+    The gateway api, read from the gateway table gateway-table.json, made at commit d8b6894bd326d1c8217e2edad2184cf5a7a7d112. It holds the claim that the gateway forwards by, and the services that each value of it selects. It also holds the settings that their addresses are read from. The table does not show which token the gateway verifies, or what it answers itself. Each is a question.
   tracksOrigin: true
 stages: [requirements, design, deployment]
 sources:

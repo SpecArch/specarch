@@ -85,7 +85,7 @@ func (g *goReader) mintedAt(f *goFile, call *ast.CallExpr, maps map[string]*ast.
 	if id, ok := arg.(*ast.Ident); ok && lit == nil {
 		lit = maps[id.Name]
 	}
-	why := "A token is design: its format, lifetime, signature algorithm, claims and checks are declared under tokens (ADR-097), and a call that mints one shows the claims it sets and none of the rest."
+	why := "A token is design. Its format, lifetime, signature algorithm, claims and checks are declared under tokens (ADR-097). A call that mints one shows the claims that it sets, and none of the rest."
 	if lit == nil {
 		g.question("must", fmt.Sprintf("%s mints a token with the claims %s, which is not a MapClaims literal, so the claims are not read. Which token is it, and which claims does it carry?", clause, exprText(arg)),
 			[]string{"tokens"}, why, g.at(clause, "Mints a token with "+exprText(arg)+"."))

@@ -1002,7 +1002,7 @@ func (d *dbReader) columnType(table, at, qualified, typ string, f *field) *yaml.
 		// question (ADR-077).
 		f.kind = "json"
 		d.ask("should", fmt.Sprintf("Which schema does the column %s hold? It is %s, and the catalogue does not say the shape of the JSON value in it.", qualified, typ), "decision", []string{at + "/properties/" + f.name},
-			"A JSON column holds any JSON value; the schema it holds is what the code that writes it or a document says, and an entity's field holding a schema says how it is kept (ADR-063).")
+			"A JSON column holds any JSON value. The code that writes it, or a document, says the schema that it holds. An entity's field that holds a schema says how it is kept (ADR-063).")
 		return mapping("type", "object")
 	case "bytea":
 		f.kind = "bytes"

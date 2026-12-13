@@ -912,7 +912,7 @@ func (w *declaredWriter) handlerResponses(ep *goEndpoint, responses *yaml.Node, 
 		status, ok := g.answerStatus(a.file, a.call.Args[0])
 		if !ok || status < 100 || status > 599 {
 			g.question("must", fmt.Sprintf("%s: the handler of %s answers with WriteResponseAsJSON the status %s, which is not a literal status. Which status does it answer, with which body, and when?", a.clause, label, exprText(a.call.Args[0])),
-				[]string{ep.at + "/responses"}, "A status held in a variable or computed is not known by syntax, and a response is keyed by its status.", g.at(a.clause, "Answers with WriteResponseAsJSON and the status "+exprText(a.call.Args[0])+"."))
+				[]string{ep.at + "/responses"}, "Syntax does not know a status held in a variable or computed. A response has its status as its key.", g.at(a.clause, "Answers with WriteResponseAsJSON and the status "+exprText(a.call.Args[0])+"."))
 			continue
 		}
 		code := strconv.Itoa(status)

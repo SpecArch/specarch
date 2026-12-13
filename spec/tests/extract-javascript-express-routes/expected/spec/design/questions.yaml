@@ -214,8 +214,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1api~1tickets~1{ticketId}~1state/put/requestBody']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-24/why]
-    why: A body is written by a named schema.
+    why: A named schema writes a body.
     cites:
       - {source: code, clause: 'server/src/routes/tickets.ts:19', says: Declares its body in place.}
   # specarch-problem: question: open_question: (must, decision) What does PUT /api/tickets/{ticketId}/state do, and what does it answer with each status code? Its handler declares that it answers #/schemas/Ticket. Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]

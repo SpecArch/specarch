@@ -26,8 +26,7 @@ questions:
     priority: must
     blocks: ['#/schemas/Note/properties/pages/format', '#/schemas/Shelf/properties/capacity/format']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: A Dart int is 64 bits on the native platforms and a double on the web, and the meta-model needs a width; choosing one would be a guess.
+    why: A Dart int is 64 bits on the native platforms and a double on the web. The meta-model needs a width, and choosing one would be a guess.
   # specarch-problem: question: open_question: (could, decision) Not held: app/lib/note.dart:37: Author.email goes on the wire as mail_address, which info.wireNames cannot give; written by its Dart name. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
   Q-4:
     question: 'Not held: app/lib/note.dart:37: Author.email goes on the wire as mail_address, which info.wireNames cannot give; written by its Dart name. Does the specification need it, written another way or described by hand?'

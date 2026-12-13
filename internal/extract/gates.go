@@ -312,7 +312,7 @@ func (w *gateWriter) writeGated(checkedBy map[string][]string) {
 		case c.gate == "client":
 			h.say("gate: %s names %s.%s as a client check, and it guards %s", h.file, c.pkg, c.function, guards)
 			h.question("must", fmt.Sprintf("The check %s admits only a client, a caller on its own account rather than a person's, and it guards %s. Which clients call each of them, and do people call any?", c.name(), guards),
-				b.at, "Syntax shows that a check admits clients and not which ones, which a key or a token read at run time says. callers names who may call one by one, people and each client, with no word for every client, since a client added later would then be admitted without anyone writing it (ADR-110).",
+				b.at, "Syntax shows that a check admits clients, and not which ones. A key or a token read at run time says that. callers names who may call one by one, people and each client, with no word for every client. With such a word, a client added later would be admitted without anyone writing it (ADR-110).",
 				h.at(b.clause, fmt.Sprintf("Calls %s, which the implementation file names as a client check.", c.function)))
 		case c.gate == "signature":
 			h.say("gate: %s names %s.%s as a signature check, and it guards %s", h.file, c.pkg, c.function, guards)

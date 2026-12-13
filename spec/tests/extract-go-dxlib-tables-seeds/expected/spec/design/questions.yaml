@@ -6,8 +6,7 @@ questions:
     priority: should
     blocks: ['#/entities/DeskLoans/properties/notes']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: A JSON column holds any JSON value; the schema it holds is what the code that writes it or a document says, and an entity's field holding a schema says how it is kept (ADR-063).
+    why: A JSON column holds any JSON value. The code that writes it, or a document, says the schema that it holds. An entity's field that holds a schema says how it is kept (ADR-063).
     cites:
       - {source: code, clause: 'db/model.go:23', says: Declares the column notes as jsonb.}
   # specarch-problem: question: open_question: (must, decision) Does the database hold table desk.loans? It is declared at db/model.go:17, and no catalogue of the running database was read with it. Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
@@ -57,8 +56,7 @@ questions:
     priority: must
     blocks: [entities]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: A table's schema and name are read where they are literals, or a NewModelDBSchema call with a literal name assigned once; an entity is never named from a guess.
+    why: The reader reads a table's schema and name where they are literals, or a NewModelDBSchema call with a literal name assigned once. An entity never takes a name from a guess.
     cites:
       - {source: code, clause: 'db/model.go:38', says: Calls NewModelDBTable with name tableName(...).}
   # specarch-problem: question: open_question: (must, decision) db/model.go:40 declares a table whose schema nil the reader does not read as a literal. Which table does it declare? It blocks entities. Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -68,8 +66,7 @@ questions:
     priority: must
     blocks: [entities]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
-    why: A table's schema and name are read where they are literals, or a NewModelDBSchema call with a literal name assigned once; an entity is never named from a guess.
+    why: The reader reads a table's schema and name where they are literals, or a NewModelDBSchema call with a literal name assigned once. An entity never takes a name from a guess.
     cites:
       - {source: code, clause: 'db/model.go:40', says: Calls NewModelDBTable with schema nil.}
   # specarch-problem: question: open_question: (must, decision) db/model.go:42 declares the table desk.archive with fields archiveFields, which the reader does not read as a literal map. Which columns does it have, and which identify a record? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]

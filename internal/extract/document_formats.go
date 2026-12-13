@@ -93,7 +93,7 @@ func documentFormatList() string {
 }
 
 const (
-	clausesByHeading = "every heading and numbered section is a clause"
+	clausesByHeading = "Every heading and numbered section is a clause"
 	countedMarkdown  = "every ATX heading, every paragraph that starts with a section number such as 3.1, every sentence of a paragraph or list item, and every table, outside fenced code"
 )
 
@@ -652,7 +652,7 @@ func readPPTX(_ string, data []byte, _ int) (*docInput, error) {
 		return nil, err
 	}
 	in := &docInput{title: ooxml.CoreTitle(files),
-		clauses: "every slide is a clause, as slide 3, and so are its speaker notes, as slide 3 notes",
+		clauses: "Every slide is a clause, as slide 3, and so are its speaker notes, as slide 3 notes",
 		counted: "every slide and its speaker notes as a heading, every sentence of a title, a text box or the notes, and every table"}
 	for i, s := range pres.Slides {
 		n := i + 1
@@ -863,7 +863,7 @@ func readXLSX(_ string, data []byte, _ int) (*docInput, error) {
 		return nil, err
 	}
 	in := &docInput{title: wb.Title,
-		clauses: "every sheet and every table of cells is a clause, as Sheet1!A1:C4, and so is every cell of text a citation names, as Sheet1!B4",
+		clauses: "Every sheet and every table of cells is a clause, as Sheet1!A1:C4. So is every cell of text that a citation names, as Sheet1!B4",
 		counted: "every sheet as a heading, every region of touching cells of two rows and two columns or more as a table, its first row the header, and every sentence of a cell of text"}
 	for _, name := range wb.NotRead {
 		in.blocks = append(in.blocks, docBlock{kind: blockNotHeld, place: "sheet " + name, text: fmt.Sprintf("the sheet %s is a chart or a dialog sheet, which holds no cells; it is not read", name)})
@@ -953,7 +953,7 @@ func readPDF(_ string, data []byte, _ int) (in *docInput, err error) {
 		return nil, fmt.Errorf("the PDF does not parse: %v", err)
 	}
 	in = &docInput{
-		clauses: "every heading and numbered section is a clause, and so is every page before the first heading, as page 2",
+		clauses: "Every heading and numbered section is a clause, and so is every page before the first heading, as page 2",
 		counted: "every line set larger than the body text, or in bold with a section number, as a heading, every page before the first heading, every paragraph that starts with a section number such as 3.1, and every sentence of a paragraph; a table the structure tree of a tagged PDF marks is read as its rows and cells, and any other table as its lines"}
 	if info := r.Trailer().Key("Info"); !info.IsNull() {
 		in.title = strings.TrimSpace(info.Key("Title").Text())
@@ -1442,7 +1442,7 @@ func readEML(_ string, data []byte, depth int) (*docInput, error) {
 		title = "the message"
 	}
 	in := &docInput{title: subject,
-		clauses: fmt.Sprintf("the message %q from %s to %s, sent %s: its body is a clause, as body, and so is every attachment, as its file name, whose own clauses follow its name, as rules.docx: 2.1", subject, orNone(from), orNone(to), sent),
+		clauses: fmt.Sprintf("It is the message %q from %s to %s, sent %s. Its body is a clause, as body. So is every attachment, as its file name, and its own clauses follow its name, as rules.docx: 2.1", subject, orNone(from), orNone(to), sent),
 		counted: "the body and every attachment as a heading, and every heading, paragraph, sentence and table of an attachment in a format this build reads, as that format's reader counts them",
 		says:    []string{fmt.Sprintf("message: from %s to %s, sent %s, subject %q, with %s", orNone(from), orNone(to), sent, subject, plural(len(attachments), "attachment"))}}
 	in.blocks = append(in.blocks, docBlock{kind: blockSection, level: 1, id: "body", title: title, place: "body"})

@@ -174,7 +174,7 @@ func Pages(root, out, key, facts, implementation string) (*Result, error) {
 	}
 	res.Tree.put("requirements/stakeholders.yaml", mapping("stakeholders", ownerStakeholder()))
 	res.Tree.put("design/questions.yaml", mapping("questions", rd.questions))
-	description := fmt.Sprintf("The pages and operations the file-system router rooted at %s serves, read from the files git tracks there at commit %s, with the content of each page that has a schema file from that file. Every page and operation cites its file; what the files' places and the schemas do not say is a question, and so is what the meta-model cannot hold.\n", rd.base, r.Commit)
+	description := fmt.Sprintf("The pages and operations that the file-system router rooted at %s serves. They are read from the files that git tracks there at commit %s. The content of each page that has a schema file comes from that file. Every page and operation cites its file. What the files' places and the schemas do not say is a question, and so is what the meta-model cannot hold.\n", rd.base, r.Commit)
 	title := "Pages of " + rd.base
 	if rd.router == routerNuxtServer {
 		title = "Routes of " + rd.base
@@ -302,7 +302,7 @@ func (rd *pageReader) read() error {
 	rd.adopt()
 	if rd.schemaFileAsk != "" {
 		rd.question(fmt.Sprintf("The implementation file %s gives %q as bindings.ui.schemaFile, which is not the name of a TypeScript or JavaScript file beside a page's file that the router does not serve itself. What is the name of the file that holds a page's schema?", rd.schemaFileAt, rd.schemaFileAsk),
-			[]string{"pages"}, "A page's content is read from its schema file, so with the name unknown every page whose schema has another name is read with no content.")
+			[]string{"pages"}, "The reader reads a page's content from its schema file. With the name unknown, every page whose schema has another name has no content.")
 	}
 	switch rd.router {
 	case routerApp:
@@ -867,7 +867,7 @@ func (rd *pageReader) askContent(pg *page) {
 		rd.namedQuestion(
 			fmt.Sprintf("The page at %s %s operation %s, which its schema names; this tree does not declare it, so it waits for the tree that does. Is it that operation?", pg.route, role, op),
 			[]string{at + k}, op,
-			fmt.Sprintf("The schema names the operation and not its method or path, so the page's %s waits for the tree that declares it; specarch merge writes it once one does.", k),
+			fmt.Sprintf("The schema names the operation and not its method or path. So the page's %s waits for the tree that declares it. specarch merge writes it once a tree does.", k),
 		)
 	}
 }

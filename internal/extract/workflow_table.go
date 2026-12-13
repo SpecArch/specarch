@@ -139,7 +139,7 @@ func WorkflowTable(dumpPath, out, key string) (*Result, error) {
 		return nil, err
 	}
 	set(src, "reading", "printed")
-	description := fmt.Sprintf("The workflows the engine loads from %s, read from the workflow table %s, made at commit %s, in the sequential subset the meta-model holds: approvals, operation steps and deadlines. Every workflow cites its definition; what the table does not say, or says outside the subset, is a question.\n", t.Path, dumpName, r.Commit)
+	description := fmt.Sprintf("The workflows that the engine loads from %s, read from the workflow table %s, made at commit %s. They are in the sequential subset that the meta-model holds: approvals, operation steps and deadlines. Every workflow cites its definition. What the table does not say, or says outside the subset, is a question.\n", t.Path, dumpName, r.Commit)
 	wr.finish(src, "Workflows of "+t.Path, description, "one workflow per workflow of the table, one role per approver, and one question per thing the table does not say or the subset does not hold",
 		"The workflow table names it as an approver and says nothing of what it may do.", "An approver in the workflow table is a name; the grants are where the running permission check reads them.", "The workflow table names the role and does not describe it.")
 	return wr.res, nil

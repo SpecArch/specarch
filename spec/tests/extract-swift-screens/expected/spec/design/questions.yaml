@@ -6,8 +6,7 @@ questions:
     priority: must
     blocks: ['#/entities/Item/primaryKey']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: A primary key is what a record is found by, and a SwiftData model declares none.
+    why: A record is found through its primary key, and a SwiftData model declares none.
     cites:
       - {source: code, clause: 'app/Item.swift:4', says: class Item is a SwiftData model.}
   # specarch-problem: question: open_question: (should, decision) ShelfListView at app/ShelfListView.swift:22 opens a view chosen by a branch with fullScreenCover. Which screen does it open? It blocks pages. Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]

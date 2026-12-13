@@ -6,8 +6,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: An API route's handler serves every method the request comes with; the reader reads the methods it names by a literal, and not what the rest of its code does with the others.
+    why: An API route's handler serves every method that the request comes with. The reader reads the methods that it names by a literal. It does not read what the rest of its code does with the others.
     cites:
       - {source: code, clause: 'web/pages/api/members/index.js:3', says: The handler of /api/members.}
   # specarch-problem: question: open_question: (must, decision) The handler of /api/members/{memberId} at web/pages/api/members/[memberId].js:10 serves DELETE, and it compares req.method with a value at web/pages/api/members/[memberId].js:4, and what follows the comparison runs for every other method. Which other methods does it serve, and what does each do? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
@@ -17,8 +16,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: An API route's handler serves every method the request comes with; the reader reads the methods it names by a literal, and not what the rest of its code does with the others.
+    why: An API route's handler serves every method that the request comes with. The reader reads the methods that it names by a literal. It does not read what the rest of its code does with the others.
     cites:
       - {source: code, clause: 'web/pages/api/members/[memberId].js:10', says: 'The handler of /api/members/{memberId}.'}
   # specarch-problem: question: open_question: (must, decision) For the page at /, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -94,7 +92,6 @@ questions:
     priority: must
     blocks: ['#/pages/root/permission', paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
-    why: A check that runs before every route it covers is how a permission is usually given, so what the code does not say is asked, never assumed.
+    why: A check that runs before every route that it covers is how a permission is usually given. So the reader asks about what the code does not say, and never assumes.
     cites:
       - {source: code, clause: web/proxy.js, says: The router runs it before the routes its matcher selects.}

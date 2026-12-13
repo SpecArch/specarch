@@ -132,9 +132,9 @@ func Permissions(dumpPath, routesPath, out, key string) (*Result, error) {
 		res.Tree.put("requirements/stakeholders.yaml", mapping("stakeholders", ownerStakeholder()))
 		res.Tree.put("design/questions.yaml", mapping("questions", pr.questions))
 	}
-	description := fmt.Sprintf("The roles and the permissions each grants, as the permission check built from %s reads them, from the permission table %s, made at commit %s. Every role and permission cites the table; what the table does not say is a question, and so is what the meta-model cannot hold.\n", t.Path, dumpName, t.Commit)
+	description := fmt.Sprintf("The roles and the permissions that each grants, as the permission check built from %s reads them. They come from the permission table %s, made at commit %s. Every role and permission cites the table. What the table does not say is a question, and so is what the meta-model cannot hold.\n", t.Path, dumpName, t.Commit)
 	if rd != nil {
-		description = fmt.Sprintf("The roles and the permissions each grants, as the permission check built from %s reads them, from the permission table %s, made at commit %s; and the routes the router built from %s registers, from the route table %s, made at commit %s, each route that checks no permission taking the one the table's rules give it. Every role, permission and operation cites its table; what the tables do not say is a question, and so is what the meta-model cannot hold.\n", t.Path, dumpName, t.Commit, rd.t.Path, routesName, rd.t.Commit)
+		description = fmt.Sprintf("The roles and the permissions that each grants, as the permission check built from %s reads them. They come from the permission table %s, made at commit %s. With them are the routes that the router built from %s registers, from the route table %s, made at commit %s. Each route that checks no permission takes the one that the table's rules give it. Every role, permission and operation cites its table. What the tables do not say is a question, and so is what the meta-model cannot hold.\n", t.Path, dumpName, t.Commit, rd.t.Path, routesName, rd.t.Commit)
 	}
 	root := rootFile("Permissions of "+t.Path, description, stages, mapping(key, src))
 	if rule := pr.roleNames.rule(); rule != "" && pr.roles != nil {
@@ -640,7 +640,7 @@ func (pr *permissionReader) throughOf(role string, by map[string][]string, plain
 			}
 			pr.question(fmt.Sprintf("Role %s is granted %s by one row through %s and by another through any client. Is the grant narrowed to %s, or does it hold through every client?", pr.wireOf[role], p, joinAnd(clients), joinAnd(clients)),
 				[]string{"#/roles/" + escapeToken(role) + "/through"},
-				"Two rows of the table disagree on whether the grant is narrowed, and the check reads one of them in an order the table does not show; through is never guessed.",
+				"Two rows of the table disagree on whether the grant is narrowed. The check reads one of them, in an order that the table does not show. The reader never guesses through.",
 				citation(pr.key, pr.t.Path+" role "+pr.wireOf[role], says))
 			continue
 		}
@@ -708,18 +708,18 @@ func (pr *permissionReader) writeClients(roleNames []string, clientRole map[stri
 		if r := clientRole[c]; r != "" && r != c {
 			pr.question(fmt.Sprintf("The table grants the client %s permissions directly and names a role %s too. Is the client meant to hold the role %s, or only the grants the table gives the client, which the reader writes as the role %s?", c, c, c, r),
 				[]string{"#/roles/" + escapeToken(r), "#/clients/" + escapeToken(c) + "/roles"},
-				fmt.Sprintf("A client and a role of one name are two subjects in the table; read as one, the client would hold every grant of the role. The reader keeps them apart, and the role %s is named for this.", r))
+				fmt.Sprintf("A client and a role of one name are two subjects in the table. Read as one, the client would hold every grant of the role. The reader keeps them apart, and the role %s is named for this.", r))
 		}
 		if clientRole[c] != "" && apps[c] {
 			pr.question(fmt.Sprintf("The table names %s as the subject of its own grants, a caller on its own account, and as the client a grant holds through, the application a person signs in through. Which is it?", c),
 				[]string{"#/clients/" + escapeToken(c)},
-				"One name is used as a caller and as a condition; a client is an application or a service, and the reader writes it as the service its own grants make it.")
+				"One name is used as a caller and as a condition. A client is an application or a service. The reader writes it as the service that its own grants make it.")
 		}
 	}
 	for _, c := range services {
 		pr.question(fmt.Sprintf("The client %s calls on its own account with the grants the table gives it. How does it prove itself on each request: its proof?", c),
 			[]string{"#/clients/" + escapeToken(c) + "/proof"},
-			"A client that calls on its own account must prove itself on each request (RFC 6749, section 4.4), and the table names its grants, not its credential.")
+			"A client that calls on its own account must prove itself on each request (RFC 6749, section 4.4). The table names its grants, not its credential.")
 	}
 	if len(services) > 0 {
 		var blocks, held []string

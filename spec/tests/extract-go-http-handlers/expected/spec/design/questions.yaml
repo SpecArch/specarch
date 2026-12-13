@@ -14,8 +14,7 @@ questions:
     priority: should
     blocks: [dependencies]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: A dependency is named by the system it calls, and the URL does not name one.
+    why: A dependency takes the name of the system that it calls, and the URL does not name one.
     cites:
       - {source: code, clause: 'desk/access.go:42', says: Calls GET /relative/path.}
   # specarch-problem: question: open_question: (should, decision) desk/server.go:93 calls another system with NewRequest at a URL that is not a literal. Which system and operation does it call? It blocks dependencies. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -25,8 +24,7 @@ questions:
     priority: should
     blocks: [dependencies]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: A URL computed at run time is not known by syntax, and a dependency is named by the system it calls.
+    why: Syntax does not know a URL computed at run time. A dependency takes the name of the system that it calls.
     cites:
       - {source: code, clause: 'desk/server.go:93', says: Calls NewRequest with a URL that is not a literal.}
   # specarch-problem: question: open_question: (should, decision) desk/server.go:79: the handler of GET /members/{cardNumber} reads a path parameter whose name name is not a literal. Which parameter does it read? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]

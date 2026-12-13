@@ -189,7 +189,7 @@ func Documents(path, out string, opts DocumentOptions) (*Result, error) {
 	if d.entities != nil || d.designQuestions != nil {
 		stages = append(stages, "design")
 	}
-	description := fmt.Sprintf("The document %s, read at commit %s: %s, every sentence that makes a commitment is a requirement citing its clause, and every table of fields is an entity's fields. What the document does not say is a question, and so is what the meta-model cannot hold.\n", r.Paths[0], r.Commit, in.clauses)
+	description := fmt.Sprintf("The document %s, read at commit %s. %s. Every sentence that makes a commitment is a requirement that cites its clause. Every table of fields is an entity's fields. What the document does not say is a question, and so is what the meta-model cannot hold.\n", r.Paths[0], r.Commit, in.clauses)
 	res.Tree.put("specarch.yaml", rootFile(title, description, stages, mapping(key, src)))
 	return res, nil
 }

@@ -66,8 +66,7 @@ questions:
     priority: must
     blocks: ['#/entities/Author/primaryKey']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
-    why: A primary key is what a record is found by, and a SwiftData model declares none.
+    why: A record is found through its primary key, and a SwiftData model declares none.
     cites:
       - {source: code, clause: 'app/Library.swift:5', says: class Author is a SwiftData model.}
   # specarch-problem: question: open_question: (must, decision) For each relation of Author, which kind is it (one-to-one, one-to-many, many-to-one or many-to-many), and which field holds the key or points back? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -117,8 +116,7 @@ questions:
     priority: must
     blocks: ['#/entities/Book/primaryKey']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: A primary key is what a record is found by, and a SwiftData model declares none.
+    why: A record is found through its primary key, and a SwiftData model declares none.
     cites:
       - {source: code, clause: 'app/Library.swift:39', says: class Book is a SwiftData model.}
   # specarch-problem: question: open_question: (must, decision) For each relation of Book, which kind is it (one-to-one, one-to-many, many-to-one or many-to-many), and which field holds the key or points back? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -168,8 +166,7 @@ questions:
     priority: must
     blocks: ['#/entities/Shelf/primaryKey']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
-    why: A primary key is what a record is found by, and a Core Data entity declares none.
+    why: A record is found through its primary key, and a Core Data entity declares none.
     cites:
       - {source: code, clause: 'app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:3', says: The Core Data model declares the entity Shelf.}
   # specarch-problem: question: open_question: (must, decision) For each relation of Shelf, which kind is it (one-to-one, one-to-many, many-to-one or many-to-many), and which field holds the key or points back? Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
@@ -189,8 +186,7 @@ questions:
     priority: must
     blocks: ['#/entities/Slot/primaryKey']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
-    why: A primary key is what a record is found by, and a Core Data entity declares none.
+    why: A record is found through its primary key, and a Core Data entity declares none.
     cites:
       - {source: code, clause: 'app/Store.xcdatamodeld/Store 2.xcdatamodel/contents:19', says: The Core Data model declares the entity Slot.}
   # specarch-problem: question: open_question: (must, decision) For each relation of Slot, which kind is it (one-to-one, one-to-many, many-to-one or many-to-many), and which field holds the key or points back? Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]

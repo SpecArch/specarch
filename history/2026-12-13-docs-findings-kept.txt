@@ -1,0 +1,59 @@
+Findings left in SpecArch's hand-written documents after the rewrite to the
+writing standard, 39 in 6 files (before: history/2026-12-13-docs-findings-before.txt).
+
+Reasons, per group:
+
+- AGENTS.md, lines 253 and after (27): the command entries. A test writes
+  them from the command definitions in spec/design/commands
+  (go test ./cmd/specarch -run TestAgentsFile -update). They are not
+  hand-written here; a change to them is a change to the specification.
+- AGENTS.md, the line that starts "21 days:" (1): a quotation, the worked
+  example of a good question.
+- BUG_HISTORY.md (2): quotations of the reader's error messages.
+- docs/help/asking.txt (3): quotations of the same worked example and of its
+  options.
+- docs/help/format.txt (1): a list of folders and their sections, not a
+  sentence.
+- docs/help/situations.txt (4): the entry title and the first sentence are
+  measured as one, since a title has no full stop.
+- docs/help/try.txt (1): the output the command prints, quoted.
+
+The findings:
+
+AGENTS.md:167: sentence 13 has 105 words, more than 25 for a description
+AGENTS.md:254: sentence 2 has 81 words, more than 25 for a description
+AGENTS.md:268: sentence 2 has 114 words, more than 25 for a description
+AGENTS.md:280: sentence 2 has 64 words, more than 25 for a description
+AGENTS.md:289: sentence 2 has 85 words, more than 25 for a description
+AGENTS.md:298: sentence 2 has 36 words, more than 25 for a description
+AGENTS.md:304: sentence 2 has 36 words, more than 25 for a description
+AGENTS.md:310: sentence 3 has 65 words, more than 25 for a description; sentence 3 is in the passive voice ("is taken by"); put who acts first
+AGENTS.md:320: sentence 2 has 36 words, more than 25 for a description
+AGENTS.md:327: sentence 2 has 167 words, more than 25 for a description
+AGENTS.md:344: sentence 2 has 675 words, more than 25 for a description
+AGENTS.md:397: sentence 2 has 102 words, more than 25 for a description
+AGENTS.md:407: sentence 2 has 47 words, more than 25 for a description
+AGENTS.md:414: sentence 2 has 108 words, more than 25 for a description
+AGENTS.md:439: sentence 2 has 33 words, more than 25 for a description
+AGENTS.md:444: sentence 2 has 29 words, more than 25 for a description
+AGENTS.md:449: sentence 2 has 47 words, more than 25 for a description
+AGENTS.md:457: sentence 2 has 42 words, more than 25 for a description
+AGENTS.md:464: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 73 words, more than 25 for a description
+AGENTS.md:479: sentence 2 has 100 words, more than 25 for a description
+AGENTS.md:494: sentence 2 has 55 words, more than 25 for a description
+AGENTS.md:502: sentence 2 has 62 words, more than 25 for a description
+AGENTS.md:511: sentence 2 has 51 words, more than 25 for a description
+AGENTS.md:518: sentence 2 has 90 words, more than 25 for a description
+AGENTS.md:529: sentence 2 has 56 words, more than 25 for a description
+AGENTS.md:537: sentence 2 has 37 words, more than 25 for a description
+BUG_HISTORY.md:175: sentence 3 has 36 words, more than 25 for a description
+BUG_HISTORY.md:403: sentence 3 has 27 words, more than 25 for a description
+docs/help/asking.txt:41: sentence 1 has 37 words, more than 20 for an instruction
+docs/help/asking.txt:44: sentence 1 has 22 words, more than 20 for an instruction
+docs/help/asking.txt:52: sentence 1 has 39 words, more than 25 for a description
+docs/help/format.txt:8: sentence 1 has 57 words, more than 25 for a description
+docs/help/situations.txt:76: sentence 1 has 33 words, more than 25 for a description
+docs/help/situations.txt:95: sentence 1 has 28 words, more than 25 for a description
+docs/help/situations.txt:101: sentence 1 has 28 words, more than 25 for a description
+docs/help/situations.txt:127: sentence 1 has 26 words, more than 25 for a description
+docs/help/try.txt:8: sentence 1 has 35 words, more than 25 for a description

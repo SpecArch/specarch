@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 203 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 191 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -20401,88 +20401,79 @@ Status: proposed, 2026-11-01.
 
 Rests on: [ADR-187](#adr-187-the-program-describes-itself-from-its-own-command-definitions-built-in---json-and---dry-run-are-conventions-of-every-command-plug-ins-answer---capabilities).
 
-Context: SpecArch already describes itself to a program: capabilities --json
-is a tool listing shaped as the Model Context Protocol's (ADR-187),
-every command takes --json and --dry-run, and guide --agent prints
-the order of work. An agent still has to be told that the program
-exists before it uses any of that. A comparison with Spec Kit, which
-reaches many coding agents by installing its commands and skills
-into each agent's own folder, showed the gap: SpecArch was easy for
-an agent to use and hard for it to find.
+Context: SpecArch already describes itself to a program. capabilities --json is
+a tool listing shaped as the Model Context Protocol's (ADR-187). Every
+command takes --json and --dry-run, and guide --agent prints the order
+of work. An agent still has to be told that the program exists before
+it uses any of that. A comparison with Spec Kit showed the gap. Spec
+Kit reaches many coding agents by installing its commands and skills
+into each agent's own folder. SpecArch was easy for an agent to use
+and hard for it to find.
 
-An agent's client finds tools in two ways: the MCP servers it is
-configured to start, whose tools it lists and calls, and the skills
-in its skills folder, whose descriptions it reads up front and whose
-bodies it loads when one applies. The Agent Skills format, a folder
-with SKILL.md and optional references/, is read by many agents; each
-agent's own command format differs from the next.
+An agent's client finds tools in two ways. One is the MCP servers that
+it is configured to start, whose tools it lists and calls. The other
+is the skills in its skills folder. It reads their descriptions up
+front and loads their bodies when one applies. The Agent Skills format
+is a folder with SKILL.md and optional references/, and many agents
+read it. Each agent's own command format differs from the next.
 
-MCP's revision 2025-11-25 starts a session with initialize; the
-revision 2026-07-28 drops it for a stateless server/discover, and
-tells a client that speaks both to try server/discover first and to
-fall back to initialize when the server does not know it.
+MCP's revision 2025-11-25 starts a session with initialize. The
+revision 2026-07-28 drops it for a stateless server/discover. It tells
+a client that speaks both to try server/discover first, and to fall
+back to initialize when the server does not know it.
 
 Decision: `specarch mcp` is a server of MCP revision 2025-11-25 on the stdio
-transport, written with the standard library alone: one JSON-RPC 2.0
-message per line in and out, nothing else on standard output, no
-batches. It answers initialize (also for 2025-06-18, 2025-03-26 and
-2024-11-05, the revision asked for when it is one of them), ping,
-tools/list and tools/call; every other method, server/discover among
-them, is the error -32601.
+transport, written with the standard library alone. It reads and
+writes one JSON-RPC 2.0 message per line, with nothing else on
+standard output and no batches. It answers initialize, also for
+2025-06-18, 2025-03-26 and 2024-11-05, the revision asked for when it
+is one of them. It also answers ping, tools/list and tools/call. Every
+other method, server/discover among them, is the error -32601.
 
 tools/list is capabilities --json's tools, from the same listing
-function, the mcp entry left out, cut to MCP's keys (name, title,
-description, inputSchema, annotations); the program's own keys
-(command, positional, the options in the order of the definition)
-stay inside the server, which uses them to make the command line.
+function, with the mcp entry left out. It is cut to MCP's keys (name,
+title, description, inputSchema, annotations). The program's own keys
+(command, positional, the options in the order of the definition) stay
+inside the server. The server uses them to make the command line.
 tools/call checks the inputs against the tool's schema for what a
-command line cannot carry (an input the tool does not take, a
-required one missing, a value of the wrong JSON type, an argument
-starting with -), and answers such a call as a tool error with
-isError, so the model reads the reason and can correct it, as
-revision 2025-11-25 asks. The rest of the schema (a pattern, an enum,
-a date) is left to the command, whose usage error names it with its
-remedy. The command runs in the program, through the same --json
-path as on the command line, in the order of its synopsis, since
-generate, document and extract read their target before any
-option. Exit status 0 and 1 are results; 2 is isError.
+command line cannot carry. That is an input that the tool does not
+take, a required one missing, and a value of the wrong JSON type. It
+is also an argument that starts with -. It answers such a call as a
+tool error with isError. So the model reads the reason and can correct
+it, as revision 2025-11-25 asks. The rest of the schema (a pattern, an
+enum, a date) is left to the command. Its usage error names the
+problem with its remedy. The command runs in the program, through the
+same --json path as on the command line, in the order of its synopsis.
+generate, document and extract read their target before any option.
+Exit status 0 and 1 are results, and 2 is isError.
 
-The input schemas name every enum's values: a command's argument
-that refers to an enum of the design, as document's target refers to
-DocumentTarget, is listed with the enum's values in place of the
+The input schemas name every enum's values. A command's argument can
+refer to an enum of the design, as document's target refers to
+DocumentTarget. It is listed with the enum's values in place of the
 reference, which no client could resolve (BUG-067).
 
 `specarch skill --out <folder>` writes `<folder>/specarch` in the
-Agent Skills format: SKILL.md with the name specarch and a
-description of when to use it, the body the agent guide's text up to
-the plug-ins found, and references/<command>.md, each command's
-reference made from its definition. The repository holds the skill
-the program writes, in `skills/specarch`, and a test fails when it
-differs, as for AGENTS.md.
+Agent Skills format. It writes SKILL.md with the name specarch and a
+description of when to use it. The body is the agent guide's text up
+to the plug-ins found. It writes references/<command>.md, each
+command's reference made from its definition. The repository holds the
+skill that the program writes, in `skills/specarch`. A test fails when
+it differs, as for AGENTS.md.
 
 Consequences: An agent's client configured with `specarch mcp` lists every command
-with its typed inputs, the plug-ins on PATH included, and calls them;
-an agent given the skill reads when to use SpecArch and how, and
-opens a command's reference only when it needs it. Neither needs a
-copy kept by hand: a command or an option added to a definition
-reaches both, and the tests fail when the repository's skill falls
-behind.
+with its typed inputs, the plug-ins on PATH included, and calls them.
+An agent given the skill reads when to use SpecArch and how. It opens
+a command's reference only when it needs it. Neither needs a copy kept
+by hand. A command or an option added to a definition reaches both,
+and the tests fail when the repository's skill falls behind.
 
 A client that speaks only revision 2026-07-28 cannot use the server
-until server/discover is served; a client that speaks both falls
-back to initialize. No command format of a particular agent is
-written, and the skill does not name the plug-ins of the machine.
-Calls are answered one at a time, in the order they come.
+until server/discover is served. A client that speaks both falls back
+to initialize. No command format of a particular agent is written, and
+the skill does not name the plug-ins of the machine. Calls are
+answered one at a time, in the order in which they come.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 is in the passive voice ("is read by"); put who acts first; sentence 6 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-214.yaml#/decisions/ADR-214/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 50 words, more than 25 for a description; sentence 4 has 62 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 9 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-214.yaml#/decisions/ADR-214/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-214.yaml#/decisions/ADR-214/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-214.yaml#/decisions/ADR-214/why]
-
-**Insight:** Two ways in, each the one an agent's client already reads, cover the finding without a format per agent; Spec Kit keeps one per agent, and every one is a copy to keep in step. The tool listing is the one capabilities --json prints, so the server adds no listing that could drift from the program; that is the rule ADR-187 protects. A server of the standard library adds no dependency to scan and pin, and JSON-RPC over lines is a few hundred lines of code. Revision 2025-11-25 is the one whose schema this server follows and whose clients are deployed; serving 2026-07-28's server/discover without its schema read would answer fields a client may refuse, and its fall-back rule keeps those clients working. Running the command in the program, rather than starting the binary again, gives the same result as the command line with no dependence on where the binary is, and a command never reads standard input, so it cannot take the server's messages. The inputs are checked only as far as a command line cannot carry them, since a second validator of the patterns and enums would be one more copy of the rules the commands hold; the schema the client sees still names them all. The skill's body is the agent guide itself, so the guide, AGENTS.md and the skill say one thing.
+**Insight:** Two ways in, each the one that an agent's client already reads, cover the finding without a format per agent. Spec Kit keeps one per agent, and every one is a copy to keep in step. The tool listing is the one that capabilities --json prints. So the server adds no listing that could drift from the program, which is the rule that ADR-187 protects. A server of the standard library adds no dependency to scan and pin. JSON-RPC over lines is a few hundred lines of code. Revision 2025-11-25 is the one whose schema this server follows and whose clients are deployed. Serving 2026-07-28's server/discover without its schema read would answer fields that a client may refuse. Its fall-back rule keeps those clients working. The command runs in the program, and the server does not start the binary again. That gives the same result as the command line, with no dependence on where the binary is. A command never reads standard input, so it cannot take the server's messages. The inputs are checked only as far as a command line cannot carry them. A second validator of the patterns and enums would be one more copy of the rules that the commands hold. The schema that the client sees still names them all. The skill's body is the agent guide itself, so the guide, AGENTS.md and the skill say one thing.
 
 **Note:** From Spec Kit, clause Supported AI agents: Spec Kit installs its commands for each supported coding agent, in the folder and format that agent reads. <https://github.com/github/spec-kit>
 
@@ -20498,132 +20489,134 @@ Status: proposed, 2026-11-01.
 
 Rests on: [ADR-212](#adr-212-extract-documents-reads-pdf-word-powerpoint-excel-and-email-messages-with-readers-of-its-own-not-through-a-conversion-to-markdown-and-every-reader-gives-the-markdown-readers-blocks-so-a-citation-names-the-clause-page-slide-cell-range-or-attachment-of-the-file-people-hold), [ADR-122](#adr-122-every-tree-a-command-writes-passes-validate-merge-keeps-a-type-where-the-trees-give-a-field-different-types-and-blocks-the-permissions-a-roles-disputed-grants-leave-ungranted-and-derive-names-a-draft-from-its-subject-made-a-valid-name), [ADR-105](#adr-105-the-words-a-document-is-read-by-are-a-vocabulary-a-data-file-per-language-english-shipped-a-source-names-its-language-and-the-small-points-of-the-documents-reader-go-with-it).
 
-Context: Many systems keep their data model in registers, spreadsheets with
-a header row and a record per row, long before any database holds
-it: a compliance records repository keeps its registers beside the
-controlled documents and the evidence, one file per period or per
-source, each filled from a template whose instructions sheet says
-what every column holds. extract documents read a workbook (ADR-212)
-for its text and its tables of fields, and SpecArch could read a
-register only as a could question naming its header.
+Context: Many systems keep their data model in registers long before any
+database holds it. A register is a spreadsheet with a header row and a
+record per row. A compliance records repository keeps its registers
+beside the controlled documents and the evidence. It has one file per
+period or per source. Each file is filled from a template whose
+instructions sheet says what every column holds. extract documents
+read a workbook (ADR-212) for its text and its tables of fields.
+SpecArch could read a register only as a could question that names its
+header.
 
-A register says more than its header: the values give each
-column's type, whether it is ever blank, which columns identify a
-row and which hold a closed set of values. They also disagree,
-between files of one register and between a filled file and its
-template, and a reader that chose one side by itself would write
-a guess into the design (docs/principles.md).
+A register says more than its header. The values give each column's
+type and whether it is ever blank. They show which columns identify a
+row and which hold a closed set of values. They also disagree, between
+files of one register, and between a filled file and its template. A
+reader that chose one side by itself would write a guess into the
+design (docs/principles.md).
 
-Decision: A new source of extract, tables, beside documents: one or more
-CSV, TSV or Excel files, each file a document source cited as a
-spreadsheet program shows it (C17, Loans!C17, a column as C1:C13),
-and each register an entity. A worksheet's table is its first
-rectangle of touching cells; a CSV or TSV file is one table. A
-register is named by its sheet or its file's name in PascalCase,
---entity names the one register every file belongs to, and a
-template's sheet names it; the files of one register give one
-entity with the union of their columns, citing each file.
+Decision: extract gains a new source, tables, beside documents. It reads one or
+more CSV, TSV or Excel files. Each file is a document source, cited as
+a spreadsheet program shows it (C17, Loans!C17, a column as C1:C13).
+Each register is an entity. A worksheet's table is its first rectangle
+of touching cells. A CSV or TSV file is one table. A register's name
+is its sheet or its file's name in PascalCase. --entity names the one
+register that every file belongs to, and a template's sheet names it.
+The files of one register give one entity with the union of their
+columns, citing each file.
 
-The types are inferred from every value of every file, by rules
-the design of extract states: whole numbers integer, int32 when
-every value fits and else carried as text in int64; numbers with
-a point decimal with the widest value's precision and scale; ISO
-8601 dates and date-times, a workbook's date cells, true and
-false and a workbook's boolean cells, email addresses and UUIDs by
-their form; a text column of at most ten distinct values, fewer
-than half as many as its values, an enum of them; everything else
-text, a leading zero included. The field has no origin of its own
-in the meta-model, so the entity carries origin inferred, its why
-says what each column's values gave, column by column, and its
-cites name each file's table. A column whose values read as two
-kinds is kept as a string with a must question at its type citing
-the cells of the rarer kinds, as merge keeps a type the trees
-disagree on (ADR-122), since a field is not read without one; a
-column of dates that read two ways, and one with no value, are
-the same. Required is a column with no blank; a column some files
-leave blank is left out of required with a should question, a
-column some files lack is kept with a must question, a value of an
-enum only some files hold stays with a should question, and the
-primary key is a must question listing the candidates, the
-required columns whose values are all distinct.
+The types are inferred from every value of every file, by rules that
+the design of extract states.
+- Whole numbers are integer: int32 when every value fits, and else
+  carried as text in int64.
+- Numbers with a point are decimal, with the widest value's
+  precision and scale.
+- ISO 8601 dates and date-times, and a workbook's date cells, are
+  dates and date-times, known by their form.
+- true and false, and a workbook's boolean cells, are booleans,
+  known by their form.
+- Email addresses and UUIDs are emails and UUIDs, known by their
+  form.
+- A text column of at most ten distinct values, fewer than half as
+  many as its values, is an enum of them.
+- Everything else is text, a leading zero included.
+The field has no origin of its own in the meta-model. So the entity
+carries origin inferred. Its why says what each column's values gave,
+column by column. Its cites name each file's table. A column whose
+values read as two kinds is kept as a string. It has a must question
+at its type that cites the cells of the rarer kinds. Merge keeps a
+type that the trees disagree on in the same way (ADR-122), since a
+field is not read without one. A column of dates that read two ways,
+and one with no value, are the same. A column with no blank is
+required. A column that some files leave blank is left out of
+required, with a should question. A column that some files lack is
+kept with a must question. A value of an enum that only some files
+hold stays, with a should question. The primary key is a must question
+that lists the candidates, the required columns whose values are all
+distinct.
 
-A template, --template, is a file holding the header row alone, or
-a workbook holding that sheet and an instructions sheet: a table
-of fields, as extract documents reads one, with a Values column
-for the allowed values. The instructions may also come as a file,
---instructions, or as a sheet of a data workbook, known by the
-vocabulary's Field word in its first cell. With either, the
-entity's fields are stated, citing the template and the
-instructions, with the type word, whether it is required, the
-sensitivity, the description and the allowed values each row
-gives, and the filled files are checked against them: a column the
-template lacks, a column the file lacks, a blank in a required
-column, a value outside the allowed values and a value not of the
-stated type are must questions citing the cells. The vocabulary
-gains the header key values and the type keys integer, decimal,
-uuid and integer64, each optional, so a vocabulary written before
-them reads as it did; extract documents reads them in a table of
-fields too, integer as int32, integer64 as a string of format
-int64, and decimal as a must question for its precision and
-scale. The words cover every type generate register writes, so a
-template's instructions read back as the entity they were written
-from. The allowed values are written as values of the type, and a
-row beyond the header's columns is a question in extract and a
-difference in check, so nothing a file holds passes unread.
+A template, --template, is a file that holds the header row alone. It
+can also be a workbook that holds that sheet and an instructions
+sheet. The instructions sheet is a table of fields, as extract
+documents reads one, with a Values column for the allowed values. The
+instructions may also come as a file, --instructions. They may also
+come as a sheet of a data workbook, known by the vocabulary's Field
+word in its first cell. With either, the entity's fields are stated,
+citing the template and the instructions. Each row gives the type
+word, whether it is required, the sensitivity, the description and the
+allowed values. The filled files are checked against them. Some
+differences are must questions that cite the cells. These are a column
+that the template lacks, a column that the file lacks, and a blank in
+a required column. They are also a value outside the allowed values,
+and a value not of the stated type. The vocabulary gains the header
+key values and the type keys integer, decimal, uuid and integer64,
+each optional. So a vocabulary written before them reads as it did.
+extract documents reads them in a table of fields too. It reads
+integer as int32, and integer64 as a string of format int64. It reads
+decimal as a must question for its precision and scale. The words
+cover every type that generate register writes. So a template's
+instructions read back as the entity that they were written from. The
+allowed values are written as values of the type. A row beyond the
+header's columns is a question in extract and a difference in check.
+So nothing that a file holds passes unread.
 
-A CSV or TSV file is read as RFC 4180 writes it (encoding/csv),
-in UTF-8 with or without a byte order mark and with LF or CRLF
-line ends; the delimiter is detected, the one of comma, semicolon,
-tab and bar that the most records hold the same number of times,
-outside quotes, as the header record does, and then the most often,
-so a ragged row does not hide it, a tab for .tsv and .tab; a line
-names the dialect read. A file that is not UTF-8, one with lone CR
-line ends, two delimiters that fit equally and a quote not closed
-are refused with the reason. Excel is read by internal/xlsx, the
-workbook reader of ADR-212.
+A CSV or TSV file is read as RFC 4180 writes it (encoding/csv). It is
+in UTF-8, with or without a byte order mark, and with LF or CRLF line
+ends. The delimiter is detected among comma, semicolon, tab and bar.
+It is the one that the most records hold the same number of times
+outside quotes, as the header record does. A tie goes to the one that
+comes the most often, so a ragged row does not hide it. The delimiter
+is a tab for .tsv and .tab. A line names the dialect read. Some files
+are refused with the reason. These are a file that is not UTF-8, one
+with lone CR line ends, and one where two delimiters fit equally. A
+file with a quote not closed is also refused. internal/xlsx, the
+workbook reader of ADR-212, reads Excel.
 
 specarch check takes a register file, known by its extension, and
-compares it with the entity of its name: a column no field has, a
-field the file lacks (a report when it is not required), a blank in
-a required column, a value outside the field's enum and a value
-not of its type, each at the cell, under the rules register_*.
-specarch generate register, the plug-in specarch-gen-register,
-writes each entity's template: the header row as CSV, the
-instructions as CSV in the English vocabulary's words, and a
-workbook holding both as the sheets <Entity> and Instructions,
-the primary key's fields first and the others by name; a field
-that holds a list or an object is no column and is named in a
-warning. A plug-in answers a file that is not text with its bytes
-in base64 under encoding, which generate decodes and --check
-compares byte for byte.
+compares it with the entity of its name. It reports at the cell, under
+the rules register_*. It reports a column that no field has, and a
+field that the file lacks (a report when it is not required). It
+reports a blank in a required column, a value outside the field's
+enum, and a value not of its type. specarch generate register, the
+plug-in specarch-gen-register, writes each entity's template. It
+writes the header row as CSV, and the instructions as CSV in the
+English vocabulary's words. It writes a workbook that holds both, as
+the sheets <Entity> and Instructions. The primary key's fields come
+first, and the others by name. A field that holds a list or an object
+is no column, and a warning names it. A plug-in answers a file that is
+not text with its bytes in base64 under encoding. generate decodes it,
+and --check compares it byte for byte.
 
-Consequences: A register enters the specification as an entity a reviewer
-corrects rather than writes: the types, the required list and the
-candidate keys come from the data, every doubt is a question at the
-field it concerns, and every citation names a cell or a column a
-person finds in the file. A register template written by generate
-register is read back by extract tables, so a project that starts
-from entities and one that starts from registers meet in the same
-files. The inference rules are fixed numbers (ten distinct values,
-fewer than half; int32's range) stated in the design, so the same
-files give the same tree, and a rule that fits a project badly is
-changed in the design, not guessed around. A column read as an
-enum from few values asks whether the list is closed, so a small
-register never fixes a set by accident. No dependency is added:
-encoding/csv and the workbook reader the program already holds.
-A register with a column of a type the rules do not name (a
-duration, a time of day) is read as text, with no question, since
-text holds it; naming more forms is a later change to the rules.
+Consequences: A register enters the specification as an entity that a reviewer
+corrects and does not write. The types, the required list and the
+candidate keys come from the data. Every doubt is a question at the
+field that it concerns. Every citation names a cell or a column that a
+person finds in the file. extract tables reads back a register
+template that generate register writes. So a project that starts from
+entities and one that starts from registers meet in the same files.
+The inference rules are fixed numbers (ten distinct values, fewer than
+half; int32's range) stated in the design. So the same files give the
+same tree. A rule that fits a project badly is changed in the design,
+not guessed around. A column read as an enum from few values asks
+whether the list is closed. So a small register never fixes a set by
+accident. No dependency is added: encoding/csv and the workbook reader
+are already in the program. A register can have a column of a type
+that the rules do not name (a duration, a time of day). It is read as
+text, with no question, since text holds it. Naming more forms is a
+later change to the rules.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-215.yaml#/decisions/ADR-215/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 3 is in the passive voice ("is named by"); put who acts first; sentence 4 has 96 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; sentence 7 has 66 words, more than 25 for a description; sentence 8 has 38 words, more than 25 for a description; sentence 9 has 27 words, more than 25 for a description; sentence 10 has 76 words, more than 25 for a description; sentence 11 has 59 words, more than 25 for a description; sentence 13 has 34 words, more than 25 for a description; sentence 14 has 83 words, more than 25 for a description; sentence 15 has 27 words, more than 25 for a description; sentence 16 is in the passive voice ("is read by"); put who acts first; sentence 17 has 63 words, more than 25 for a description; sentence 18 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-215.yaml#/decisions/ADR-215/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 52 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-215.yaml#/decisions/ADR-215/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-215.yaml#/decisions/ADR-215/why]
-
-**Insight:** Every value, not the first: a column typed by its first row is a guess the next row breaks, and a reader that reads them all can say which rows disagree. The thresholds for an enum are fixed and written down because any inference needs a line somewhere, and a line in the design is reviewed where one in the code is not; the should question on every inferred enum is what keeps the line from becoming a decision. A mixed column keeps the field as a string, rather than leaving it out as the documents reader leaves out a field of an unknown type, because the column exists for certain and only its type is in doubt, and a template or a check written without the column would be wrong; ADR-122 took the same way for merge. The entity carries the origin and the evidence because the meta-model gives a field none, and adding one would change both validators and every schema for a reader's convenience. Several files are one entity because a register kept per period is one register, and a reader that wrote one entity per file would leave the merge to the reviewer with no help from the data. A template names its register because the template is the stated thing and a period file's name is not. The vocabulary's new keys are optional because a project's vocabulary file is data the project owns, and a required key would refuse every file written before this item. The generator is a plug-in like every code target (ADR-013), with the workbook in base64 since the answer is JSON text and a zip is not. check reads the register without a commit because a data file names none and a filled register is compared as it is on disk.
+**Insight:** The reader reads every value, not the first. A column typed by its first row is a guess that the next row breaks. A reader that reads them all can say which rows disagree. The thresholds for an enum are fixed and written down. Any inference needs a line somewhere. People review a line in the design, and they do not review one in the code. The should question on every inferred enum keeps the line from becoming a decision. A mixed column keeps the field as a string. The documents reader leaves out a field of an unknown type, and this reader does not. The column exists for certain, and only its type is in doubt. A template or a check written without the column would be wrong. ADR-122 took the same way for merge. The entity carries the origin and the evidence, because the meta-model gives a field none. Adding one would change both validators and every schema for a reader's convenience. Several files are one entity, because a register kept per period is one register. A reader that wrote one entity per file would leave the merge to the reviewer, with no help from the data. A template names its register, because the template is the stated thing and a period file's name is not. The vocabulary's new keys are optional, because a project's vocabulary file is data that the project owns. A required key would refuse every file written before this item. The generator is a plug-in like every code target (ADR-013). The workbook is in base64, since the answer is JSON text and a zip is not. check reads the register without a commit, because a data file names none. A filled register is compared as it is on disk.
 
 **Note:** From RFC 4180, Common Format and MIME Type for Comma-Separated Values (CSV) Files, 2005, clause 2: Definition of the CSV format: records separated by CRLF, fields by commas, fields holding line breaks, double quotes or commas enclosed in double quotes with a double quote inside doubled. <https://www.rfc-editor.org/rfc/rfc4180>
 
@@ -20635,107 +20628,104 @@ Status: proposed, 2026-11-01.
 
 Rests on: [ADR-096](#adr-096-machine-callers-are-clients-that-hold-roles-with-a-proof-per-request-after-rfc-9421-an-operation-says-callers-clients-and-nobody-is-a-reserved-permission-for-a-route-closed-on-purpose), [ADR-182](#adr-182-a-person-signs-in-at-an-identity-provider-through-signin-openid-connects-authorisation-code-flow-with-pkce-whose-callback-is-an-operation-of-this-system-that-derives-a-refusal-per-check-navigate-signin-is-the-one-page-event-that-leaves-the-application-and-the-providers-issuer-keys-and-client_id-are-the-deployments), [ADR-211](#adr-211-a-long-running-process-is-a-design-element-of-its-own-under-processes-with-how-it-runs-the-jobs-it-runs-the-settings-it-reads-the-signals-and-exit-statuses-it-honours-how-it-is-restarted-and-when-it-is-given-up-its-health-and-the-monitors-that-watch-it-and-no-permission).
 
-Context: A service that serves a browser application answers a few GETs
-that are no operation: the document the application loads, with a
-content security policy whose nonce is made for each response; the
-scripts, styles and images under a folder; a health probe for the
-service manager or the load balancer. A project specified in
-SpecArch wrote them by hand beside the generated code, outside the
-permission checks and the derived tests, since the meta-model had
-no place for them: an operation needs an operationId, a summary and
-responses a client program reads, a folder is not one operation,
-and a document whose header changes per response has no schema. The
-sign-in callback and a health check can be written as operations;
-the callback is one already, by ADR-182, and the go-dxlib target
-names the GET surface dxlib lacks for it as the project's to write.
-OpenAPI has no keyword for a route that serves a document or a
-folder (the rule for new keywords in docs/conventions.md), so the
-keywords are SpecArch's, and the words inside them are the
-standards': CSP Level 3's directives and sources, RFC 9111's
-caching and RFC 8246's immutable.
+Context: A service that serves a browser application answers a few GETs that
+are no operation. One is the document that the application loads, with
+a content security policy whose nonce is made for each response.
+Others are the scripts, styles and images under a folder. Another is a
+health probe for the service manager or the load balancer. A project
+specified in SpecArch wrote them by hand beside the generated code.
+They were outside the permission checks and the derived tests, since
+the meta-model had no place for them. An operation needs an
+operationId, a summary and responses that a client program reads. A
+folder is not one operation. A document whose header changes per
+response has no schema. The sign-in callback and a health check can be
+written as operations. The callback is one already, by ADR-182. The
+go-dxlib target names the GET surface that dxlib lacks for it as the
+project's to write. OpenAPI has no keyword for a route that serves a
+document or a folder (the rule for new keywords in
+docs/conventions.md). So the keywords are SpecArch's, and the words
+inside them are the standards'. These are CSP Level 3's directives and
+sources, RFC 9111's caching and RFC 8246's immutable.
 
-Decision: A design section routes, keyed by kebab-case name, after paths in
-the layout. A route has a path, what it serves, its permission and
-its caching, and an application route its content security policy.
-serves is application, files or health: the application's document
-is answered at its path and at every path under it that no other
-route or operation answers, which is where the browser
-application's own routes live; the files are answered at every path
-under the prefix, a folder never listed; health is 200 while the
-service is healthy and 503 with the reason while it is not. An
-application route and a files route are a prefix and end with a
-slash, a health route is one path, and a path with a parameter is
-an operation. A route answers GET and HEAD alone, so no method is
+Decision: A design section routes, keyed by kebab-case name, comes after paths
+in the layout. A route has a path, what it serves, its permission and
+its caching. An application route also has its content security
+policy. serves is application, files or health. The application's
+document is answered at its path. It is also answered at every path
+under it that no other route or operation answers, which is where the
+browser application's own routes live. The files are answered at every
+path under the prefix, and a folder is never listed. health is 200
+while the service is healthy, and 503 with the reason while it is not.
+An application route and a files route are a prefix and end with a
+slash. A health route is one path, and a path with a parameter is an
+operation. A route answers GET and HEAD alone, so no method is
 written: a route of another method would be an operation. The line
-between the two is the contract: an operation has parameters, a
-body or a response a client program reads; a route answers a
-document, a file or a status alone. The sign-in callback takes
-parameters, calls the provider and answers a redirect, so it stays
-the operation signIn.callback names.
+between the two is the contract. An operation has parameters, a body
+or a response that a client program reads. A route answers a document,
+a file or a status alone. The sign-in callback takes parameters, calls
+the provider and answers a redirect. So it stays the operation that
+signIn.callback names.
 
-contentSecurityPolicy is a mapping of CSP Level 3 directives to
-their source expressions as the standard writes them, keywords in
-single quotes; the word nonce stands for the nonce the server makes
-for each response and is read where CSP reads a nonce. caching is
-store, false for no-store, true with maxAgeSeconds for max-age,
-public or private by the permission, and immutable when the file
+contentSecurityPolicy is a mapping of CSP Level 3 directives to their
+source expressions as the standard writes them, with keywords in
+single quotes. The word nonce stands for the nonce that the server
+makes for each response. It is read where CSP reads a nonce. caching
+is store, false for no-store, and true with maxAgeSeconds for max-age.
+It is public or private by the permission, and immutable when the file
 never changes while fresh.
 
-The rule route, in both validators: the path of the shape its kind
-needs, one route per path and none on an operation's path, a policy
-on an application route alone, each directive one CSP defines, a
-keyword quoted, no nonce value written, nonce only where it is
-read and never beside 'unsafe-inline', a document with a nonce
-never stored, caching keys that agree with store, and every page's
-route under an application route once one is declared; an
-application route with no policy is a warning, held by a must
-question that blocks the key, and a policy naming neither
-default-src nor script-src a warning. A route is a subject of
-tests, route: <name>, with its success, the denied cases of its
-permission, method not allowed, for files not found file and path
-outside the folder, for health unhealthy, the last two critical on
-their own; a test's expect.status is one the route answers, and
-derive writes the status of each case. A files route's test names
-the file it requests as input.file, what follows the prefix, since
-the prefix itself is a folder the route answers 404; the other
-routes take no input, and a generated test for a files route that
-names no file is a body to write by hand, saying so. The technical
-specification lists the routes with each policy as its header
-reads and its Cache-Control as the server sends it, public or
-private by the permission. The go-dxlib target writes a Routes
-type, one field per route for what only the service has, the
-document builder, the file system, the health check, and Allowed
-for the permission, and RegisterRoutes, which mounts each as a raw
-handler on dxlib's mux with the method check, the permission, the
-caching, the policy with a fresh nonce, the files with no listing
-and the health answer. Allowed says which refusal it is: an error
-that is or wraps ErrNotSignedIn is answered 401, the caller not
-signed in or the session expired, any other 403, and a route whose
-permission is signedIn answers 401 for every refusal, the statuses
-the validator gives the route.
+Both validators have the rule route. It checks these things.
+- The path has the shape that its kind needs.
+- There is one route per path, and none on an operation's path.
+- A policy is on an application route alone.
+- Each directive is one that CSP defines, and a keyword is quoted.
+- No nonce value is written. nonce is only where it is read, and
+  never beside 'unsafe-inline'.
+- A document with a nonce is never stored.
+- The caching keys agree with store.
+- Once an application route is declared, every page's route is under
+  an application route.
+An application route with no policy is a warning, held by a must
+question that blocks the key. A policy that names neither default-src
+nor script-src is a warning. A route is a subject of tests, route:
+<name>. Its cases are its success, the denied cases of its permission,
+and method not allowed. For files, they add not found file and path
+outside the folder. For health, they add unhealthy. The last two are
+critical on their own. A test's expect.status is one that the route
+answers, and derive writes the status of each case. A files route's
+test names the file that it requests as input.file, what follows the
+prefix. The prefix itself is a folder that the route answers 404. The
+other routes take no input. A generated test for a files route that
+names no file is a body to write by hand, and it says so. The
+technical specification lists the routes with each policy as its
+header reads. It lists its Cache-Control as the server sends it,
+public or private by the permission. The go-dxlib target writes a
+Routes type. It has one field per route for what only the service has:
+the document builder, the file system and the health check. It has
+Allowed for the permission. The target also writes RegisterRoutes,
+which mounts each route as a raw handler on dxlib's mux. The handler
+does the method check, the permission, the caching, the policy with a
+fresh nonce, the files with no listing and the health answer. Allowed
+says which refusal it is. An error that is or wraps ErrNotSignedIn is
+answered 401: the caller is not signed in, or the session expired. Any
+other error is answered 403. A route whose permission is signedIn
+answers 401 for every refusal. These are the statuses that the
+validator gives the route.
 
-Consequences: The GETs a browser application needs are in the design, with their
-permission and their tests, and the technical specification shows
-them; a project on dxlib fills three fields and mounts the routes
-instead of writing the handlers. A policy mistake CSP would accept
-silently, a keyword without quotes, a nonce beside 'unsafe-inline',
-a stored document with a nonce, is an error at the key. The other
-server stacks get no handlers yet, specarch check does not yet
-compare the routes with the code, and the sign-in callback's GET
-surface on dxlib is still the project's: each is in the roadmap.
-A page whose route falls under no application route is an error
-only once an application route is declared, so a specification
-without routes reads as before.
+Consequences: The GETs that a browser application needs are in the design, with
+their permission and their tests. The technical specification shows
+them. A project on dxlib fills three fields and mounts the routes, and
+does not write the handlers. Some policy mistakes CSP would accept
+silently. These are a keyword without quotes, a nonce beside
+'unsafe-inline', and a stored document with a nonce. Each one is an
+error at the key. The other server stacks get no handlers yet.
+specarch check does not yet compare the routes with the code. The
+sign-in callback's GET surface on dxlib is still the project's. Each
+of these is in the roadmap. A page whose route falls under no
+application route is an error only once an application route is
+declared. So a specification without routes reads as before.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 59 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-216.yaml#/decisions/ADR-216/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 67 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 9 has 26 words, more than 25 for a description; sentence 10 has 106 words, more than 25 for a description; sentence 11 has 57 words, more than 25 for a description; sentence 12 has 53 words, more than 25 for a description; sentence 13 has 27 words, more than 25 for a description; sentence 14 has 66 words, more than 25 for a description; sentence 15 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-216.yaml#/decisions/ADR-216/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-216.yaml#/decisions/ADR-216/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-216.yaml#/decisions/ADR-216/why]
-
-**Insight:** A section of its own, not a kind of operation under paths: every key of an operation, operationId, summary, responses, parameters, is about a contract a client program reads, and none fits a folder or a document whose header changes per response; making them optional for one kind would weaken the fail-closed operation for all. Health as a route, not an operation: a probe has no caller, no body and no response a program reads beyond the status, and processes already keeps what healthy means as design and the probe as the stack's. The callback stays an operation because it has what a route does not, parameters and a call, and ADR-182 settled it. No method key: a fixed value is a placeholder the Low IQ Tax rules out, and a POST route is an operation. The word routes beside a page's route: both are a path and what answers it, the server's document answering the page's path, one meaning in two places, as via is on an operation and a relation (docs/meta-model-1.0.0.md). The nonce as a word, not a value: a value written in the design would be the same for every response, which is no nonce. Quotes on keywords: CSP reads an unquoted self as a host named self, so the typo passes the browser and opens the policy. nonce never stored: a stored document carries a nonce the next response's policy does not name, and its scripts are refused, a failure that appears only behind a cache. The section goes into the 1.0 schema as processes did (ADR-211): a key a file is free to leave out is an addition a 1.x may make, and a file without routes reads as before.
+**Insight:** It is a section of its own, not a kind of operation under paths. Every key of an operation, operationId, summary, responses and parameters, is about a contract that a client program reads. None fits a folder or a document whose header changes per response. Making them optional for one kind would weaken the fail-closed operation for all. Health is a route, not an operation. A probe has no caller, no body and no response that a program reads beyond the status. processes already keeps what healthy means as design, and the probe as the stack's. The callback stays an operation, because it has what a route does not, parameters and a call. ADR-182 settled it. There is no method key. A fixed value is a placeholder, which the Low IQ Tax rules out, and a POST route is an operation. The word routes sits beside a page's route. Both are a path and what answers it, with the server's document answering the page's path. That is one meaning in two places, as via is on an operation and a relation (docs/meta-model-1.0.0.md). The nonce is a word, not a value. A value written in the design would be the same for every response, which is no nonce. Keywords take quotes. CSP reads an unquoted self as a host named self. So the typo passes the browser and opens the policy. nonce is never stored. A stored document carries a nonce that the next response's policy does not name, and its scripts are refused. That failure appears only behind a cache. The section goes into the 1.0 schema as processes did (ADR-211). A key that a file is free to leave out is an addition that a 1.x may make. A file without routes reads as before.
 
 **Note:** From Content Security Policy Level 3: A nonce-source expression matches a script or style element whose nonce attribute equals the nonce; when a nonce or hash source is present, 'unsafe-inline' is ignored by browsers that support them. <https://www.w3.org/TR/CSP3/>
 

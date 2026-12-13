@@ -1,26 +1,27 @@
 # Idioms: one way to do each recurring thing
 
-An idiom is a named, versioned statement of how one recurring implementation
-concern is done: how an endpoint validates and refuses, how a list pages and
-filters, how a row is audited and soft-deleted, how a secret reaches a
-process, how a personal value is masked in a log. SpecArch ships a set of
-them, versioned with SpecArch. An implementation file uses the shipped set
-by default and may override an idiom, whole or part by part, in a file of
-its own; every override is recorded, reasoned and reported. The validator,
-the documents and the generators follow the idiom that results. This is the
-owner's decision of 2026-10-08, and this document is the design of it: what
-an idiom is, its file, where it lives, how an implementation file uses and
-overrides one, how a project learns that a newer template exists, what the
-validator checks, and the first set, written from dxlib.
+An idiom is a named, versioned statement of how to do one recurring
+implementation concern. Examples are how an endpoint validates and refuses,
+how a list pages and filters, and how a system audits and soft-deletes a
+row. Others are how a secret reaches a process and how a log masks a
+personal value. SpecArch ships a set of them, versioned with SpecArch. An
+implementation file uses the shipped set by default. It may override an
+idiom, whole or part by part, in a file of its own. SpecArch records every
+override, with its reason, and reports it. The validator, the documents and
+the generators follow the idiom that results. This is the owner's decision
+of 2026-10-08, and this document is its design. It says what an idiom is,
+its file and where it lives. It says how an implementation file uses and
+overrides one, and how a project learns that a newer template exists. It
+says what the validator checks, and the first set, written from dxlib.
 
 The reason for idioms is the second principle of `docs/principles.md`: keep
 the changing apart from the fixed. A project's design changes with the
-project; how a Go service pages a list does not, and should be written once,
-read by every generator and every agent, and changed on purpose. Without
-idioms every implementation file restates the same conventions in prose, each
-slightly differently, and a generator or an agent has nothing to follow but
-that prose. dxlib is the proof that the conventions are stable: a dozen of
-them have carried every service the owner built on it, unchanged.
+project. How a Go service pages a list does not. So write it once, let every
+generator and agent read it, and change it on purpose. Without idioms, every
+implementation file restates the same conventions in prose, each slightly
+differently. A generator or an agent then has nothing to follow but that
+prose. dxlib is the proof that the conventions are stable: a dozen of them
+have carried every service that the owner built on it, unchanged.
 
 ## What an idiom is
 
@@ -29,31 +30,31 @@ An idiom belongs to the implementation side of the boundary in
 operation or a permission. It reads the design, through keywords it names,
 and says how one stack carries what the design says. It has three parts:
 
-1. **The contract**: statements that hold on every stack, each checkable by
-   the validator or a generator where that is possible, and marked as
-   guidance where it is not. A guidance statement is for the agent or
-   person writing the code; a checkable one is enforced.
+1. **The contract**: statements that hold on every stack. The validator or a
+   generator can check each where that is possible. Otherwise it is marked
+   as guidance. A guidance statement is for the agent or person
+   who writes the code. SpecArch enforces a checkable one.
 2. **The renderings**: per stack, the libraries, the settings, the derived
    names and the code shape that carry the contract. A stack is a language,
-   a dialect or a UI framework: `go`, `swift`, `dart`, `sql` with one
-   rendering per dialect, or `nextjs-carbon` for the screens of a web front
-   end.
-3. **The tests**: the design-test cases the idiom implies for every element
-   it applies to, derived the way `docs/test-generation.md` derives cases
-   from the design.
+   a dialect or a UI framework. Examples are `go`, `swift` and `dart`.
+   Another is `sql` with one rendering per dialect. Another is
+   `nextjs-carbon` for a web front end.
+3. **The tests**: the design-test cases that the idiom implies for every
+   element it applies to. They are derived the way `docs/test-generation.md`
+   derives cases from the design.
 
-The rule from `docs/extraction.md` applies to every idiom: a keyword no tool
-checks is a defect. A contract statement therefore says what checks it, and
-an idiom whose every statement is guidance is still an idiom, but the
-document says so, so a reader knows it is advice and not a gate.
+The rule from `docs/extraction.md` applies to every idiom: a keyword that no
+tool checks is a defect. A contract statement therefore says what checks it.
+An idiom whose every statement is guidance is still an idiom. But the
+document says so, so a reader knows that it is advice and not a gate.
 
 ## The file
 
-An idiom is one YAML file, `<name>.specarch-idiom.yaml`, root key
-`specarchIdiom: "1.0.0"`, with its own JSON Schema,
-`schema/specarch-idiom-1.0.schema.json`, closed like the other two; an
-idiom on 0.1 is checked against `specarch-idiom-0.1.schema.json`, the same
-in shape.
+An idiom is one YAML file, `<name>.specarch-idiom.yaml`, with root key
+`specarchIdiom: "1.0.0"`. It has its own JSON Schema,
+`schema/specarch-idiom-1.0.schema.json`, closed like the other two. The
+validator checks an idiom on 0.1 against `specarch-idiom-0.1.schema.json`,
+the same in shape.
 
     specarchIdiom: "1.0.0"
     name: paginated-list
@@ -136,12 +137,13 @@ file without `overrides`, under a name no shipped idiom has.
 
 ## Where idioms live
 
-The shipped set is in this repository under `idioms/<concern>/<name>.specarch-idiom.yaml`,
-embedded into the `specarch` binary the way `schema/` is, so a project that
-installs one SpecArch release has one idiom set. The set is versioned with
-SpecArch: a release tag fixes both, and a project pins the tag, as it pins
-the schema. There is no second version axis; a project does not pin one
-idiom at an older version while running a newer SpecArch, it overrides it.
+The shipped set is in this repository under
+`idioms/<concern>/<name>.specarch-idiom.yaml`. It is embedded into the
+`specarch` binary the way `schema/` is, so a project that installs one
+SpecArch release has one idiom set. The set is versioned with SpecArch. A
+release tag fixes both, and a project pins the tag, as it pins the schema.
+There is no second version axis. A project does not pin one idiom at an
+older version while it runs a newer SpecArch: it overrides it.
 
 A project's overrides and its own idioms live beside its implementation
 file, under `spec/implementation/<stack>/idioms/`, one file per idiom, named
@@ -165,44 +167,56 @@ and the usual case. It declares only what deviates, under `idioms`:
 folder, which carries `overrides` with the parts it replaces. A key under
 `idioms` that names neither a shipped nor a project idiom is refused.
 
-Because the defaults apply silently, two things make them visible, so that
-no reader is surprised: `specarch idioms <folders>` lists, per
-implementation file, every idiom that applies, its version, whether it is
-shipped, overridden or the project's own, and which parts an override
-replaces; and the techspec's implementation chapter carries the same as an
-Idioms table, with each override's `why` as an Insight.
+The defaults apply silently, so two things make them visible and no reader
+gets a surprise. `specarch idioms <folders>` lists, per implementation file,
+every idiom that applies. It gives its version, whether it is shipped,
+overridden or the project's own, and which parts an override replaces. The
+techspec's implementation chapter carries the same as an Idioms table, with
+each override's `why` as an Insight.
 
 ## Stacks and type rows
 
-An implementation file's stacks are its language, from its file name
-(`<name>.go.specarch-implementation.yaml` is `go`), the `dialect` of each
-of its targets, and the `framework` of each target that draws screens. A
-dialect is `postgresql`, `sqlserver`, `oracle` or `mariadb`, and a target
-named `sql` or `scripts` without one is `postgresql`. A framework is, for instance,
-`nextjs-carbon`; a target that names none has `plain-javascript` on
-platform web and `swiftui` on platform iphone. A UI framework is to the
-screens what a dialect is to SQL: it, not the language, decides the
+An implementation file's stacks are:
+
+- its language, from its file name (`<name>.go.specarch-implementation.yaml`
+  is `go`)
+- the `dialect` of each of its targets
+- the `framework` of each target that draws screens
+
+A dialect is `postgresql`, `sqlserver`, `oracle` or `mariadb`. A target
+named `sql` or `scripts` without one is `postgresql`. A framework is, for
+instance, `nextjs-carbon`. A target that names none has `plain-javascript`
+on platform web and `swiftui` on platform iphone. A UI framework is to the
+screens what a dialect is to SQL. It, not the language, decides the
 components, so a TypeScript file on another framework does not inherit
-Carbon's. An idiom applies to the file
-when it renders one of those stacks, or `any`, and the specification uses
-one of the keywords under its `reads`, as a section (`entities`) or as a key
-anywhere inside one (`listOf` on an operation). An override may render only those stacks and
-`any` (`idiom_stack`).
+Carbon's. An idiom applies to the file when it renders one of those stacks,
+or `any`. The specification must also use one of the keywords under its
+`reads`.
+A keyword is a section (`entities`) or a key anywhere inside one (`listOf`
+on an operation). An override may render only those stacks and `any`
+(`idiom_stack`).
 
 A part that renders types carries `rows` per stack. A row matches a field on
-its JSON type (with `null` dropped from a type list; a `$ref` to an enum is
-an enum string, to an entity an object), its `format`, `enum: true`,
-`maxLengthAtMost`, `precisionAtMost`, and for an array `itemsType` and
-`itemsFormat`. The rows are tried in order and the first that matches
-renders the field. A row without a `format` matches only a format that no
-row of the rendering names, so a decimal or a UUID never falls through to
-the row for plain text. Words in braces in `render`, such as
-`VARCHAR({maxLength})`, are filled from the field by a generator; they are a
-function of the field, never left in output, and so not a placeholder. The
-validator checks that every entity field has a row for every stack of the
-file the idiom renders (`idiom_contract`), and reports a missing row at the
-stack's key in the implementation file: `stack` for the language, the
-target's `dialect` for a SQL dialect.
+these:
+
+- its JSON type (with `null` dropped from a type list; a `$ref` to an enum
+  is an enum string, to an entity an object)
+- its `format`
+- `enum: true`
+- `maxLengthAtMost`
+- `precisionAtMost`
+- for an array, `itemsType` and `itemsFormat`
+
+SpecArch tries the rows in order, and the first that matches renders the
+field. A row without a `format` matches only a format that no row of the
+rendering names. So a decimal or a UUID never falls through to the row for
+plain text. A generator fills words in braces in `render`, such as
+`VARCHAR({maxLength})`, from the field. They are a function of the field,
+never left in output, and so not a placeholder. The validator checks that
+every entity field has a row for every stack of the file that the idiom
+renders (`idiom_contract`). It reports a missing row at the stack's key in
+the implementation file: `stack` for the language, the target's `dialect`
+for a SQL dialect.
 
 An idiom file declares the sources it cites under `sources`, in the shape of
 a specification's, since it is read on its own.
@@ -217,41 +231,43 @@ the first of:
 3. the part in the shipped idiom under `any`, when the part has no rendering
    for the stack.
 
-A part the override does not name comes from the template, so an override
-is as small as the difference. `whole: true` replaces every part. An
-override may add contract statements and may not remove or weaken a shipped
-one: the contract is what makes the idiom the same across projects, and a
-project that needs a different contract excludes the shipped idiom and
-writes its own under another name, with the reason. A statement the override
-repeats must be identical in `statement` and `check`; one it changes is
-refused (`idiom_contract`).
+A part that the override does not name comes from the template, so an
+override is as small as the difference. `whole: true` replaces every part.
+An override may add contract statements and may not remove or weaken a
+shipped one. The contract is what makes the idiom the same across projects.
+A project that needs a different contract excludes the shipped idiom and
+writes its own under another name, with the reason. A statement that the
+override repeats must be identical in `statement` and `check`. The validator
+refuses one that it changes (`idiom_contract`).
 
 ## Noticing a newer template
 
-Every override file records the shipped version it was copied from. On every
-validation the validator compares that with the version it ships. When the
-shipped one is newer it warns, `idiom_version_behind`, naming both versions
-and the parts the override replaces, and `specarch idioms diff <name> <folders>`
-prints, for each part the override replaces and each stack it renders, the
-shipped rendering beside the override's. The warning repeats until
-the project either moves the override to the new version, by copying the
-changed parts it wants and updating `version`, or sets `staysBehind: true`
-under `overrides` and says why, which silences the warning and leaves the
-reason in the Idioms table. An idiom whose shipped `version` changed but whose
-override replaced none of the changed parts gets the same warning, because
-the contract or the tests may have moved.
+Every override file records the shipped version that it was copied from. On
+every validation the validator compares that with the version it ships. When
+the shipped one is newer, it warns, `idiom_version_behind`, and names both
+versions and the parts that the override replaces.
+`specarch idioms diff <name> <folders>` prints, for each part that the
+override replaces and each stack it renders, the shipped rendering beside
+the override's. The warning repeats until the project does one of two
+things. It moves the override to the new version, by copying the changed
+parts it wants and updating `version`. Or it sets `staysBehind: true` under
+`overrides` and says why, which silences the warning and leaves the reason
+in the Idioms table. An idiom whose shipped `version` changed, but whose
+override replaced none of the changed parts, gets the same warning. The
+contract or the tests may have moved.
 
 ## Approved technologies
 
-A binding of an implementation file names the framework for one
-interface kind, and the design says whether it has anything of that kind
-(`docs/conventions.md`, Design and implementation). A binding the design
-does not need is warned about, `technology_unjustified`, unless a
-decision justifies it against a simpler alternative or an idiom approves
-it. The approval is the organisation's baseline, decided once for every
-project, which is what an idiom is: a small file of concern
-`technologies`, with no contract or parts, in the project's idioms folder
-beside the implementation file, or a shipped idiom that carries the key.
+A binding of an implementation file names the framework for one interface
+kind. The design says whether it has anything of that kind
+(`docs/conventions.md`, Design and implementation). The validator warns
+about a binding that the design does not need, `technology_unjustified`. It
+does not warn if a decision justifies the binding against a simpler
+alternative, or an idiom approves it. The approval is the organisation's
+baseline, decided once for every project, which is what an idiom is. It is a
+small file of concern `technologies`, with no contract or parts. It sits in
+the project's idioms folder beside the implementation file, or is a shipped
+idiom that carries the key.
 
     specarchIdiom: "1.0.0"
     name: platform-messaging
@@ -266,20 +282,19 @@ beside the implementation file, or a shipped idiom that carries the key.
         why: Decided for the platform as a whole; a service that publishes an event uses it and needs no decision of its own.
         names: [github.com/segmentio/kafka-go, kafkajs]
 
-Each technology has a kebab-case name, `why` the organisation chose it,
-and `names`, the strings implementation files write it under, as a
-binding's `framework` names it. An idiom that renders one of the file's
-stacks approves its technologies whatever the design reads: an approval
-is about the stack, not the design, so an idiom of this concern needs no
-`reads`. A binding on an approved name is not warned about, whatever
-the design has. An excluded idiom approves nothing, and neither does an
-override: it is not applied as an idiom of its own, so `technologies` on
-a file with `overrides` is an error, `idiom_part_unknown`, and the
-approval goes in an idiom of its own beside it (ADR-231). An idiom
-that only approves technologies reads nothing of the design, so
-`specarch idioms` and the technical specification's Idioms table do not
-list it yet, although it silences the warning; listing it is a
-follow-up.
+Each technology has a kebab-case name, `why` the organisation chose it, and
+`names`. These are the strings that implementation files write it under, as
+a binding's `framework` names it. An idiom that renders one of the file's
+stacks approves its technologies whatever the design reads. An approval is
+about the stack, not the design, so an idiom of this concern needs no
+`reads`. The validator does not warn about a binding on an approved name,
+whatever the design has. An excluded idiom approves nothing, and neither
+does an override. An override is not applied as an idiom of its own. So
+`technologies` on a file with `overrides` is an error, `idiom_part_unknown`,
+and the approval goes in an idiom of its own beside it (ADR-231). An idiom
+that only approves technologies reads nothing of the design. So
+`specarch idioms` and the technical specification's Idioms table do not list
+it yet, although it silences the warning. Listing it is a follow-up.
 
 ## What the validator checks
 
@@ -300,14 +315,14 @@ code on it.
 
 ## The first set, from dxlib
 
-All fifteen ship, under `idioms/<concern>/`. Each row names the idiom,
-which part of its contract a tool checks, and the Go rendering taken from
-dxlib. The stack-neutral contract is written first; the Go rendering second;
-Swift and Dart renderings when the first project on each stack exists. The
-dxlib files each is read from are in `docs/dxlib-lessons.md`. A `document`
-check on a table's columns is made by `specarch-gen-sql`'s `--check`; the
-identifiers' columns are not written by it, since a design's own primary
-key is rendered as declared, and their row says so.
+All fifteen ship, under `idioms/<concern>/`. Each row names the idiom, which
+part of its contract a tool checks, and the Go rendering taken from dxlib.
+The stack-neutral contract comes first, the Go rendering second. Swift and
+Dart renderings come when the first project on each stack exists.
+`docs/dxlib-lessons.md` gives the dxlib files that each is read from. The
+`--check` of `specarch-gen-sql` makes a `document` check on a table's
+columns. It does not write the identifiers' columns, since it renders a
+design's own primary key as declared, and their row says so.
 
 | Idiom | Contract, checked | Contract, guidance | Go rendering from dxlib |
 |---|---|---|---|
@@ -327,43 +342,50 @@ key is rendered as declared, and their row says so.
 | `encrypted-column` | an `atRest: encrypted` field renders through the idiom or fails (`document`, checked by `specarch-gen-sql`) | encryption in the engine with a session key from locked memory; a salted hash companion when the field must stay searchable | `EncryptionColumnDef` with `HashFieldName`, the per-dialect expressions of `databases/db/encryption_expression.go` |
 | `health-endpoint` | | a public operation answers the service's name and version | `GET /ping` of `dxlib_module/module/oam` |
 
-Three of these, `transactions`, `configuration-and-secrets` beyond its one
-rule, and `health-endpoint`, are guidance only, or nearly; the operation a
-health check answers cannot be told from its design alone. They are kept, because an
-agent writing a service needs the sentence as much as a generator needs the
-table, and the document marks them as what they are.
+Three of these are guidance only, or nearly: `transactions`,
+`configuration-and-secrets` beyond its one rule, and `health-endpoint`. You
+cannot tell the operation that a health check answers from its design alone.
+SpecArch keeps them, because an agent that writes a service needs the
+sentence as much as a generator needs the table. The document marks them as
+what they are.
 
 ## The screens: ui-components
 
-`ui-components` says what draws each page kind and field type of a
-front end: on the web, Next.js's app router and IBM's Carbon design
-system, the stack `nextjs-carbon`, which `docs/ui-nextjs-carbon.md`
-reads, or Vue's runtime-only build with htm and no build step, the stack
-`vue-htm`, which `docs/ui-vue-htm.md` reads; on the iPhone, SwiftUI, the
-stack `swiftui`, which `docs/ui-swiftui.md` reads. It applies to a file
-with one of those frameworks whose specification has `pages`. Its parts are one per thing drawn: `application` (the
-packages every screen imports, and where the components that read the
-schemas live), `list-page`, `form-page`, `view-page`, `task-page`, a part
-per field type (`text-field`, `text-area-field`, `email-field`, `password-field`,
-`number-field`, `date-field`, `select-field`, `checkbox-field`,
-`lookup-field`, and `value-field` and `value-list-field` for a field
-holding a value object or a list of them), `confirm-dialog`, `notification`, `language-choice` and
-`menu`. Each names,
-under `names`, the component, the schema type it takes, the Carbon or
-SwiftUI components it is built on and the keys of its schema; `names`
-stays a flat map of strings, a key per role. The shipped renderings draw
-with plain Carbon, with plain SwiftUI and, for `vue-htm`, with HTML
-elements on Vue and htm alone, so an example builds with public packages
-only, and the SwiftUI one with none; on `vue-htm` the `list-page` part
-names the table component and its module (`table`, `tableModule`), the
-contract its `code` states, so a project's virtual table replaces the
-shipped plain table by an override of that part alone. A project that
-draws through a library of its own overrides the parts it changes, naming
-its package under `import`, its component, schema type and keys, and
-records that library with SPDX's `LicenseRef-<name>` when its own
-organisation writes it; a name the override leaves out is the shipped
-part's, so an override is as small as the keys that differ. A project whose
-schema shape `names` cannot say installs its own
+`ui-components` says what draws each page kind and field type of a front
+end. On the web, the stack is `nextjs-carbon` (Next.js's app router and
+IBM's Carbon design system), which `docs/ui-nextjs-carbon.md` reads. Or it
+is `vue-htm` (Vue's runtime-only build with htm and no build step), which
+`docs/ui-vue-htm.md` reads. On the iPhone it is `swiftui`, which
+`docs/ui-swiftui.md` reads. The idiom applies to a file with one of those
+frameworks whose specification has `pages`. Its parts are one per thing
+drawn:
+
+- `application` (the packages that every screen imports, and where the
+  components that read the schemas live)
+- `list-page`, `form-page`, `view-page`, `task-page`
+- a part per field type (`text-field`, `text-area-field`, `email-field`,
+  `password-field`, `number-field`, `date-field`, `select-field`,
+  `checkbox-field`, `lookup-field`)
+- `value-field` and `value-list-field`, for a field that holds a value
+  object or a list of them
+- `confirm-dialog`, `notification`, `language-choice` and `menu`
+
+Each names, under `names`, the component and the schema type it takes. It
+also names the Carbon or SwiftUI components it is built on and the keys of
+its schema.
+`names` stays a flat map of strings, a key per role. The shipped renderings
+draw with plain Carbon, with plain SwiftUI and, for `vue-htm`, with HTML
+elements on Vue and htm alone. So an example builds with public packages
+only, and the SwiftUI one with none. On `vue-htm` the `list-page` part names
+the table component and its module (`table`, `tableModule`), the contract
+its `code` states. So a project's virtual table replaces the shipped plain
+table by an override of that part alone. A project that draws through a
+library of its own overrides the parts it changes. It names its package
+under `import`, its component, schema type and keys. It records that library
+with SPDX's `LicenseRef-<name>` when its own organisation writes it. A name
+that the override leaves out is the shipped part's, so an override is as
+small as the keys that differ. Some projects have a schema shape that
+`names` cannot say. Such a project installs its own
 `specarch-gen-ui-typescript`, `specarch-gen-ui-vue-htm` or
 `specarch-gen-ui-swiftui` ahead of the shipped one.
 
@@ -374,22 +396,21 @@ schema shape `names` cannot say installs its own
 ## The theme: design-tokens
 
 `design-tokens` says how the theme's design tokens become the tokens of a
-stack's component library. The design holds values and names only;
-which token plays which part (text, background, accent, link, danger,
-border) is the `ui` target's `settings.tokens`, and the idiom names, per
-part, the library's token that takes it, and the library's own themes
-the colours are laid over in each mode. It applies to a file whose
-framework it renders and whose specification has a `theme`. The shipped
-rendering for `nextjs-carbon` has the part `themes` name Carbon's `white`
-and `g100` themes and the Sass modules that hold them, and the part
-`tokens` map each Carbon theme token to the part it takes, such as
-`text-primary` from text and `interactive`, `focus` and
-`border-interactive` from accent. Carbon's component tokens and its hover
-and active shades keep Carbon's values. The rendering for `swiftui` names
-the light and dark modes and a `Color` of `Theme.swift` per part, each the
-light or the dark mode's colour by the environment's colour scheme;
-SwiftUI's own controls keep the system's colours but for the accent, the
-app's tint. The plain JavaScript generator
+stack's component library. The design holds values and names only. The `ui`
+target's `settings.tokens` says which token plays which part (text,
+background, accent, link, danger, border). The idiom names, per part, the
+library's token that takes it, and the library's own themes over which the
+colours are laid in each mode. It applies to a file whose framework it
+renders and whose specification has a `theme`. In the shipped rendering for
+`nextjs-carbon`, the part `themes` names Carbon's `white` and `g100` themes
+and the Sass modules that hold them. The part `tokens` maps each Carbon
+theme token to the part it takes, such as `text-primary` from text and
+`interactive`, `focus` and `border-interactive` from accent. Carbon's
+component tokens and its hover and active shades keep Carbon's values. The
+rendering for `swiftui` names the light and dark modes and a `Color` of
+`Theme.swift` per part. Each is the light or the dark mode's colour by the
+environment's colour scheme. SwiftUI's own controls keep the system's
+colours but for the accent, the app's tint. The plain JavaScript generator
 writes the theme as CSS custom properties directly (ADR-040).
 
 | Contract, checked | Contract, guidance |
@@ -401,13 +422,13 @@ writes the theme as CSS custom properties directly (ADR-040).
 In order; each changes the specification of `specarch` first, both validator
 builds where it adds a rule, and the conformance cases.
 
-Items 1 and 2 are built, and of item 3 the two verbs and the Idioms table;
-not yet built are each idiom's contract in the techspec's chapter 8, and the
-cases under an idiom's `tests` joining the derived cases
+Items 1 and 2 are built, and of item 3 the two verbs and the Idioms table.
+Not yet built are each idiom's contract in the techspec's chapter 8, and the
+cases under an idiom's `tests` that join the derived cases
 (`test_case_missing`).
 
 1. The idiom schema, `schema/specarch-idiom-1.0.schema.json`, and the file
-   format above; the shipped folder `idioms/` embedded into the binary; the
+   format above. The shipped folder `idioms/` embedded into the binary. The
    `idioms` section and the `idioms/` folder of an implementation file in
    the implementation schema and the layout rule.
 2. The validator: resolution by the lookup order, the rules of the table

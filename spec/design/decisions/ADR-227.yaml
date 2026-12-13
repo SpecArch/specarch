@@ -4,173 +4,173 @@ decisions:
     title: generate deploy writes each deployment as a Compose file, Kubernetes manifests or a cloud-init file per host, the procedures of the deployment stage as runbooks, and a fresh environment's script for a Compose deployment, with every secret referenced and never written
     status: proposed
     date: "2026-11-03"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/context]
     context: |
-      A specification says where the system is installed (environments),
-      what it reads at run time (configuration, with which settings are
-      secrets), what each release changes in stored data (migrations) and
-      how it goes in and comes back out (release, rollback), and an
-      implementation file says what each deployment is: its servers with
-      their kinds, ports and links, the values of the settings there, how
-      the build is made and how it is put on the hosts. A team writes all
-      of it again by hand as a compose file, a set of manifests or a host
-      image, and the copy drifts from the specification at the next
-      setting, server or port. The full regression of a release is run on
-      an environment an earlier test left behind, so a test passes or
-      fails on what that test wrote, and a secret ends up in a file
-      because the quickest way to run a thing is to write its password
-      next to it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 48 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 81 words, more than 25 for a description; sentence 4 is in the passive voice ("is written by"); put who acts first; sentence 5 has 52 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; sentence 8 has 73 words, more than 25 for a description; sentence 9 has 58 words, more than 25 for a description; sentence 11 has 84 words, more than 25 for a description; sentence 12 has 147 words, more than 25 for a description; sentence 15 has 42 words, more than 25 for a description; sentence 16 has 48 words, more than 25 for a description; sentence 17 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/decision]
+      A specification says where the system is installed (environments). It
+      says what the system reads at run time (configuration, with which
+      settings are secrets). It says what each release changes in stored
+      data (migrations). It says how the system goes in and comes back out
+      (release, rollback). An implementation file says what each deployment
+      is. That is its servers with their kinds, ports and links, and the
+      values of the settings there. It is also how the build is made and how
+      it is put on the hosts. A team writes all of it again by hand as a
+      compose file, a set of manifests or a host image. The copy drifts from
+      the specification at the next setting, server or port. The full
+      regression of a release runs on an environment that an earlier test
+      left behind. So a test passes or fails on what that test wrote. A
+      secret ends up in a file, because the quickest way to run a thing is
+      to write its password next to it.
     decision: |
       specarch generate deploy, through specarch-gen-deploy, writes the
-      files that put the system into each deployment of an implementation
-      file that names the deploy target. The target's settings say, under
-      deployments.<key>.form, which form each deployment is written in,
-      compose, kubernetes or cloud-init, under images.<server> the image
-      each server runs, under storage.<server> the size of a database
-      server's volume claim on Kubernetes, and under fresh the Compose
-      deployments a fresh environment is written for. A deployment with
-      no form, a form that is none of the three, a server with no image
-      and a Kubernetes database with no storage are each an error at the
-      target; the files of the other deployments are written, and the
-      server left out is named in a comment where it would be.
+      files that put the system into each deployment. It does this for an
+      implementation file that names the deploy target. The target's
+      settings say these things. deployments.<key>.form says which form each
+      deployment is written in: compose, kubernetes or cloud-init.
+      images.<server> says the image that each server runs. storage.<server>
+      says the size of a database server's volume claim on Kubernetes. fresh
+      says the Compose deployments that a fresh environment is written for.
+      Some things are each an error at the target. These are a deployment
+      with no form, a form that is none of the three, and a server with no
+      image. A Kubernetes database with no storage is also one. The files of
+      the other deployments are written. A comment names the server left
+      out, where it would be.
 
       A compose deployment is <deployment>/compose.yaml beside
-      <deployment>/<deployment>.env: one service per server that runs
-      something of the implementation, the database server as a container
-      of the sql target's dialect (postgresql or mariadb; any other
-      dialect is an error at the target and its service is written by
-      hand) with a named volume, the ports it listens on published, the
-      links from a server as depends_on, and the env file holding the
-      value of every non-secret setting, the deployment's or the schema's
-      default. A kubernetes deployment is <deployment>/kubernetes.yaml: a
-      Namespace <system>-<deployment>, a ConfigMap of the values, a
-      Deployment and a Service per service server, a StatefulSet with a
-      volume claim and a Service per database server, and a NetworkPolicy
-      for each server a link leads to, allowing those links on their ports
-      and nothing else. A cloud-init deployment is one
-      <deployment>/<server>.cloud-init.yaml per server that runs something
-      of the implementation: the host installs podman and runs the
-      server's image under systemd through a Quadlet unit, with the values
-      in /etc/<system>/<deployment>.env. A server that is a dependency of
-      the design is named in a comment with its URL and gets no container
-      in any form.
+      <deployment>/<deployment>.env. There is one service per server that
+      runs something of the implementation. The database server is a
+      container of the sql target's dialect (postgresql or mariadb), with a
+      named volume. Any other dialect is an error at the target, and a
+      person writes its service by hand. The ports that it listens on are
+      published. The links from a server are depends_on. The env file holds
+      the value of every non-secret setting, the deployment's value or the
+      schema's default. A kubernetes deployment is
+      <deployment>/kubernetes.yaml. It holds a Namespace
+      <system>-<deployment> and a ConfigMap of the values. It holds a
+      Deployment and a Service per service server. It holds a StatefulSet
+      with a volume claim and a Service per database server. It holds a
+      NetworkPolicy for each server that a link leads to. The policy allows
+      those links on their ports and nothing else. A cloud-init deployment
+      is one <deployment>/<server>.cloud-init.yaml per server that runs
+      something of the implementation. The host installs podman and runs the
+      server's image under systemd through a Quadlet unit. The values are in
+      /etc/<system>/<deployment>.env. A server that is a dependency of the
+      design is named in a comment with its URL, and gets no container in
+      any form.
 
-      A secret setting is referenced where each form reads it from the
-      host and is never written: in Compose as ${NAME:?reason}, a variable
-      of the environment Compose runs in that it refuses to run without;
-      on Kubernetes as a secretKeyRef into the Secret <system>-secrets,
-      which the operator makes; in cloud-init as /etc/<system>/secrets.env,
-      which the operator writes on the host and whose variables the unit
-      checks before it starts, naming each one it misses. A database's
-      password is such a secret too, <SERVER>_PASSWORD in every form: the
-      image reads its own variable (POSTGRES_PASSWORD,
-      MARIADB_ROOT_PASSWORD), which Compose and Kubernetes set from it,
-      and on a host the unit copies that one line of secrets.env under the
-      image's name into /run/<system>/<server>.env, which root alone reads
-      and the container's environment file is, before it starts. A
-      setting's variable is its key in upper snake case, dailyRate as
-      DAILY_RATE, in every form.
+      A secret setting is referenced where each form reads it from the host,
+      and is never written. In Compose it is ${NAME:?reason}, a variable of
+      the environment that Compose runs in. Compose refuses to run without
+      it. On Kubernetes it is a secretKeyRef into the Secret
+      <system>-secrets, which the operator makes. In cloud-init it is
+      /etc/<system>/secrets.env, which the operator writes on the host. The
+      unit checks its variables before it starts, and names each one that it
+      misses. A database's password is such a secret too, <SERVER>_PASSWORD
+      in every form. The image reads its own variable (POSTGRES_PASSWORD,
+      MARIADB_ROOT_PASSWORD), which Compose and Kubernetes set from it. On a
+      host, the unit copies that one line of secrets.env under the image's
+      name into /run/<system>/<server>.env before it starts. Only root reads
+      that file, and it is the container's environment file. A setting's
+      variable is its key in upper snake case, dailyRate as DAILY_RATE, in
+      every form.
 
       The release, the rollback and each migration of the deployment stage
-      are written once, at the output's root, as release.sh, rollback.sh
-      and migrations/<name>.sh: a runbook that prints each step with its
-      action and its check, in the stage's order, and goes on only when
-      the person running it answers yes; --yes answers every step for a
-      run whose checks are made elsewhere, and a migration's --rollback
-      runs its rollback steps, or is refused with the description that
-      says why the migration cannot be reversed.
+      are written once, at the output's root. They are release.sh,
+      rollback.sh and migrations/<name>.sh. Each one is a runbook that
+      prints each step with its action and its check, in the stage's order.
+      It goes on only when the person who runs it answers yes. --yes answers
+      every step, for a run whose checks are made elsewhere. A migration's
+      --rollback runs its rollback steps. Or it is refused with the
+      description that says why the migration cannot be reversed.
 
       For a compose deployment named under fresh, <deployment>/fresh.sh
-      builds an environment from nothing and tears it down: it runs the
-      build task (the deployment's build.task, or the task named build),
-      starts the Compose project under a name made for the run alone,
-      waits for the database, creates on postgresql each role of the
-      design as the database role the sql target's policies name, which
-      no migration creates, loads the sql target's migrations in order
-      and the seed target's seed.sql into it through the container's own
-      client, runs the implementation's testing.run with the settings'
-      values in the environment, and on any exit takes the project down
-      with its volumes, an interrupt, a termination or a hang-up included:
+      builds an environment from nothing and tears it down. It runs these
+      steps.
+      - It runs the build task (the deployment's build.task, or the task
+        named build).
+      - It starts the Compose project under a name made for the run alone,
+        and waits for the database.
+      - On postgresql, it creates each role of the design as the database
+        role that the sql target's policies name. No migration creates these
+        roles.
+      - It loads the sql target's migrations in order, and the seed
+        target's seed.sql, through the container's own client.
+      - It runs the implementation's testing.run, with the settings'
+        values in the environment.
+      - On any exit, it takes the project down with its volumes. That
+        includes an interrupt, a termination or a hang-up.
       dash, /bin/sh on Debian and Ubuntu, runs no exit trap when a signal
-      ends the shell, so the script turns each of those signals into an
-      exit with the signal's status. The secrets of the run, and the throwaway
-      database's password, come from the environment the script runs in.
-      The script sits in the deployment's folder and names the migrations
-      and the seed relative to it. The run publishes the deployment's own
-      ports, as its Compose file does, so the suite reaches each server at
-      localhost on its port, and one fresh run at a time fits on a host,
-      not beside a running project of the deployment. A fresh environment is written for a compose deployment alone: a
-      Compose project is built and torn down on one host with no
-      provisioner, where a cluster or a set of hosts needs one; naming a
-      kubernetes or cloud-init deployment under fresh is an error at the
-      target.
+      ends the shell. So the script turns each of those signals into an exit
+      with the signal's status. The secrets of the run, and the throwaway
+      database's password, come from the environment that the script runs
+      in. The script sits in the deployment's folder, and names the
+      migrations and the seed relative to it. The run publishes the
+      deployment's own ports, as its Compose file does. So the suite reaches
+      each server at localhost on its port. One fresh run at a time fits on
+      a host, and not beside a running project of the deployment. A fresh
+      environment is written for a compose deployment alone. A Compose
+      project is built and torn down on one host with no provisioner, where
+      a cluster or a set of hosts needs one. Naming a kubernetes or
+      cloud-init deployment under fresh is an error at the target.
 
-      Every file starts with the generated header and, in a draft, the
-      draft notice; each element the file shows carries its pointer as a
-      comment (an environment, a setting, a step), and the problems are
-      marked at them, so a remark from acceptance names the entry.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/consequences]
+      Every file starts with the generated header and, in a draft, the draft
+      notice. Each element that the file shows carries its pointer as a
+      comment (an environment, a setting, a step). The problems are marked
+      at them, so a remark from acceptance names the entry.
     consequences: |
-      The implementation file is the one place a deployment is described,
-      and generate --check reads a stale compose file or manifest as it
-      reads a stale migration. The image, the form and the storage are
-      settings of the target rather than keys of the deployment, since
-      they are the deploy target's choices for its own output and no
-      other target reads them. A database is run as a container in every
-      form, on a host as well, so the three forms share one image set and
-      no form installs an engine from packages; a dialect the plug-in does
-      not run is written by hand beside the generated files. The runbooks
-      run nothing by themselves: a step of the deployment stage is prose,
-      and the script holds the person to its order and its checks rather
-      than guessing a command for it. A fresh run needs a runner that can
-      build the image and run Compose, and the secrets of the run in its
-      environment; nothing of a run is kept, so a failure is read from the
-      run's own output.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 75 words, more than 25 for a description; sentence 4 is in the passive voice ("is read by"); put who acts first; sentence 5 has 56 words, more than 25 for a description; sentence 5 is in the passive voice ("is named by"); put who acts first; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; sentence 8 has 63 words, more than 25 for a description; sentence 9 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/why]
+      The implementation file is the one place where a deployment is
+      described. generate --check reads a stale compose file or manifest as
+      it reads a stale migration. The image, the form and the storage are
+      settings of the target, and not keys of the deployment. They are the
+      deploy target's choices for its own output, and no other target reads
+      them. A database runs as a container in every form, on a host as well.
+      So the three forms share one image set, and no form installs an engine
+      from packages. A person writes a dialect that the plug-in does not run
+      by hand, beside the generated files. The runbooks run nothing by
+      themselves. A step of the deployment stage is prose. The script holds
+      the person to its order and its checks, and does not guess a command
+      for it. A fresh run needs a runner that can build the image and run
+      Compose. It also needs the secrets of the run in its environment.
+      Nothing of a run is kept, so a failure is read from the run's own
+      output.
     why: |
-      The deployment is derived from the specification for the same
-      reason the migrations and the OpenAPI document are: a copy by hand
-      drifts, and a derived file is checked against its source in CI. The
-      form is a setting and not read from method.tool because method.tool
-      is prose for a reader (podman-compose 1.4, kubectl 1.33) and a
-      generator that guessed from it would write the wrong form for a
-      tool it does not know; one key, with three values, is cheaper to
-      review. A secret is referenced rather than written because the
-      specification never holds a value for it and the validator refuses
-      one in a deployment, so the generated file is the one place a value
-      could enter; each form has its own way to read one from the host,
-      and each refuses to run without it, so a missing secret is a named
-      refusal and not a service that starts with an empty password. The
-      database's password keeps one name, <SERVER>_PASSWORD, in every form
-      because an operator who moves a deployment from Compose to hosts
-      writes the same secret store; the host form copies it under the
-      image's name through a file in /run rather than a variable on the
-      podman command line, since a command line is read by anyone on the
-      host through ps, and the database's container reads that one line
-      and not the services' secrets. A fresh run keeps the deployment's
-      own ports rather than ephemeral ones because the suite reaches the
-      database through a secret, such as a database URL, set before the
-      run with its port, and an override file adds to a service's
-      published ports rather than replacing them; a busy port is named by
-      compose up itself. A fresh run creates the roles because they are
-      cluster state, which the migrations leave to the operator, and a
-      cluster built from nothing has none: the row policies of the
-      migrations name them and the service sets them on each request. A
-      fresh environment is torn down with its volumes because a full
-      regression is only trusted on data no earlier test touched: the
-      seed is the same bytes on every run, and the migrations are applied
-      from nothing, so a failure is the release's and not a leftover's.
-      The runbooks keep the stage's steps instead of a command per step
-      because a step such as "install on staging" is a decision taken by
-      a person at a moment, and a script that pretended to run it would
-      hide the check behind an exit status; printing the check and
-      waiting for yes keeps the person in the loop and the order fixed.
-      An incomplete specification stays readable (docs/principles.md): a
-      deployment without a form or a server without an image is marked
-      and the rest is written, and a stage without a release or a
-      migration gets no runbook and no error, since a stage is filled in
-      as the project reaches it.
+      The deployment is derived from the specification for the same reason
+      that the migrations and the OpenAPI document are. A copy by hand
+      drifts, and CI checks a derived file against its source. The form is a
+      setting, and is not read from method.tool. method.tool is prose for a
+      reader (podman-compose 1.4, kubectl 1.33). A generator that guessed
+      from it would write the wrong form for a tool that it does not know.
+      One key, with three values, is cheaper to review. A secret is
+      referenced and not written. The specification never holds a value for
+      it, and the validator refuses one in a deployment. So the generated
+      file is the one place where a value could enter. Each form has its own
+      way to read one from the host, and each refuses to run without it. So
+      a missing secret is a named refusal, and not a service that starts
+      with an empty password. The database's password keeps one name,
+      <SERVER>_PASSWORD, in every form. An operator who moves a deployment
+      from Compose to hosts writes the same secret store. The host form
+      copies it under the image's name through a file in /run, and not a
+      variable on the podman command line. Anyone on the host can read a
+      command line through ps. The database's container reads that one line,
+      and not the services' secrets. A fresh run keeps the deployment's own
+      ports, and not ephemeral ones. The suite reaches the database through
+      a secret, such as a database URL, set before the run with its port. An
+      override file adds to a service's published ports, and does not
+      replace them. compose up itself names a busy port. A fresh run creates
+      the roles, because they are cluster state, which the migrations leave
+      to the operator. A cluster built from nothing has none. The row
+      policies of the migrations name them, and the service sets them on
+      each request. A fresh environment is torn down with its volumes. A
+      full regression is only trusted on data that no earlier test touched.
+      The seed is the same bytes on every run, and the migrations are
+      applied from nothing. So a failure is the release's, and not a
+      leftover's. The runbooks keep the stage's steps, and not a command per
+      step. A step such as "install on staging" is a decision that a person
+      takes at a moment. A script that pretended to run it would hide the
+      check behind an exit status. Printing the check and waiting for yes
+      keeps the person in the loop and the order fixed. An incomplete
+      specification stays readable (docs/principles.md). A deployment
+      without a form, or a server without an image, is marked, and the rest
+      is written. A stage without a release or a migration gets no runbook
+      and no error. A stage is filled in as the project reaches it.
     satisfies: [SA-121]
     restsOn: [ADR-129, ADR-136, ADR-137, ADR-086]
     cites:

@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 162 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 150 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -21298,76 +21298,72 @@ Status: proposed, 2026-11-03.
 
 Rests on: [ADR-184](#adr-184-generate-reads-the-modules-of-the-estate-a-specifications-dependencies-name-imports-the-schema-entity-or-enum-a-field-is-typed-by-under-its-own-name-and-writes-a-page-or-picker-over-another-modules-list-at-the-address-the-ui-targets-settings-give-the-dependency), [ADR-207](#adr-207-a-calls-mapping-holds-worked-examples-of-what-is-sent-and-what-is-kept-checked-by-validate-evaluated-by-specarch-try-under-the-operations-name-and-turned-into-tests-through-a-harness-of-their-own), [ADR-213](#adr-213-specarch-derive-drafts-the-fixture-input-and-expect-the-design-fixes---fill-adds-them-to-tests-that-have-none-and-the-test-plan-counts-the-tests-generated-with-a-body).
 
-Context: An estate's modules are owned by different teams, and what breaks
-at the system integration test is most often a call between two of
-them: a request the called module no longer takes, an answer it no
-longer gives, a permission the caller does not hold, a failure or a
-time limit the caller does not expect. The design already says each
-call: a calls entry of an operation, a job or a gateway naming
-<dependency>#/paths/<path>/<method>, and a list page or a picker
-whose source is such an operation, where the dependency names the
-other module's specification and version. The called module's
-design says the operation's request, its answers and its
-permission; the caller's says the time limit. The tests target
-writes the tests of one specification, and reads no other.
+Context: Different teams own an estate's modules. What breaks at the system
+integration test is most often a call between two of them. It can be a
+request that the called module no longer takes, or an answer that it
+no longer gives. It can be a permission that the caller does not hold,
+or a failure or a time limit that the caller does not expect. The
+design already says each call. A calls entry of an operation, a job or
+a gateway names <dependency>#/paths/<path>/<method>. A list page or a
+picker can have such an operation as its source. The dependency names
+the other module's specification and version. The called module's
+design says the operation's request, its answers and its permission.
+The caller's design says the time limit. The tests target writes the
+tests of one specification, and reads no other.
 
-Decision: tests becomes a target that reads the specifications the run gives
-(ADR-184): with the module's folder and --estate <estate>, the
-plug-in gets each dependency's specification and writes, beside the
-design tests, one integration test per call into another module,
-in the language of the calling module's implementation file. A
-call is an operation of the other module, named by a calls entry
-(an operation's, a job's or a gateway's) or by the source of a list
-page or a picker; one operation called from several places is one
-test, naming every place. Each test pins the calling module and the
-called module with their info.name and info.version, the
-dependency, the operation, its method and path, and the caller's
-time limit, and runs these paths: the golden one, a caller holding
-the operation's permission and the values of the called module's
-golden design test of that operation, answered with its success
-status and every field its answer requires; denied without the
-permission; each required query, header or body field left out;
-each other answer the operation declares, in a state the harness
-arranges; the called module failing; and the called module not
-answering within the time limit. When the called module's design
-gives no golden input, or leaves out values the contract requires,
-the harness fills every required value the input does not give, and
-a field left out is named to the harness, which leaves it out of
-the request it makes; a name required in two places, a query
-parameter and a body field, is one path, left out of every place,
-since two paths of one name would be two tests of one name, which
-Swift and Dart refuse. The status checked is the one the
-operation declares for the path, 403 for a denied call, 400 or 422
-for a missing field (docs/test-generation.md, as derive drafts
-them); when it declares none, the check is that the call is
-refused. The tests of the calls into one module go into one file
-named after that module, and what every file shares, the harness
-and the checks, into the file of the design tests. A call into a
-module the run does not give is not written, and the file of the
-design tests names it, the place and the module, in a comment.
+Decision: tests becomes a target that reads the specifications that the run
+gives (ADR-184). With the module's folder and --estate <estate>, the
+plug-in gets each dependency's specification. Beside the design tests,
+it writes one integration test per call into another module. The test
+is in the language of the calling module's implementation file. A call
+is an operation of the other module. A calls entry names it (an
+operation's, a job's or a gateway's), or the source of a list page or
+a picker does. One operation called from several places is one test,
+which names every place. Each test pins the calling module and the
+called module, with their info.name and info.version. It also pins the
+dependency, the operation, its method and path, and the caller's time
+limit. It runs these paths.
+- The golden path is a caller that holds the operation's permission,
+  with the values of the called module's golden design test of that
+  operation. It is answered with its success status and every field
+  that its answer requires.
+- Denied without the permission.
+- Each required query, header or body field left out.
+- Each other answer that the operation declares, in a state that the
+  harness arranges.
+- The called module failing.
+- The called module not answering within the time limit.
+The called module's design can give no golden input, or leave out
+values that the contract requires. Then the harness fills every
+required value that the input does not give. A field left out is named
+to the harness, which leaves it out of the request that it makes. A
+name can be required in two places, a query parameter and a body
+field. That is one path, left out of every place. Two paths of one
+name would be two tests of one name, which Swift and Dart refuse. The
+status checked is the one that the operation declares for the path. It
+is 403 for a denied call, and 400 or 422 for a missing field
+(docs/test-generation.md, as derive drafts them). When the operation
+declares none, the check is that the call is refused. The tests of the
+calls into one module go into one file named after that module. What
+every file shares, the harness and the checks, goes into the file of
+the design tests. A call into a module that the run does not give is
+not written. The file of the design tests names it, the place and the
+module, in a comment.
 
 Consequences: A contract change in one module changes only the file of the calls
-into it, in every module that calls it, and the file's header names
-the version it was written from, so a reviewer of the change sees
+into it, in every module that calls it. The file's header names the
+version that it was written from. So a reviewer of the change sees
 which callers it touches. The project writes one more harness,
-IntegrationHarness, which makes the call as the caller makes it,
-against a running instance of the called module, and arranges the
-called module's state, failure and delay. The plug-in decides
-nothing the two designs do not say: it does not test what the
-caller does with an answer, which the caller's own design tests
-check through its derived dependency cases. A module whose
-implementation file has no tests target, or a stack with no tests
-plug-in, gets no integration tests, as it gets no design tests.
+IntegrationHarness. It makes the call as the caller makes it, against
+a running instance of the called module. It arranges the called
+module's state, failure and delay. The plug-in decides nothing that
+the two designs do not say. It does not test what the caller does with
+an answer. The caller's own design tests check that, through its
+derived dependency cases. A module whose implementation file has no
+tests target gets no integration tests, as it gets no design tests.
+The same holds for a stack with no tests plug-in.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 1 is in the passive voice ("are owned by"); put who acts first; sentence 2 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-226.yaml#/decisions/ADR-226/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 44 words, more than 25 for a description; sentence 3 has 104 words, more than 25 for a description; sentence 4 has 85 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-226.yaml#/decisions/ADR-226/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-226.yaml#/decisions/ADR-226/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-226.yaml#/decisions/ADR-226/why]
-
-**Insight:** The tests are generated from the caller's side because the caller knows what it calls and with which time limit, and the called module may not know its callers; a test generated in the called module from every caller of the estate would put each caller's test in a repository its team does not own. One file per called module, rather than one file for all calls, is what keeps a change in one module's contract to that module's file in the review: a single file would change for every module's change and hide which contract moved. The red paths are those the called module's design implies and nothing more, the permission, the required fields, the declared answers, failure and time limit, because a path the design does not say is a guess, and a generated guess is a test someone has to argue with (docs/principles.md, no placeholders). A path parameter is not left out, since a request without it is another path. The statuses follow derive's rule, so a derived case and an integration test of the same call agree; 403 for a denied call is RFC 9110's status for a caller who is known and not allowed. A call into a module the run does not give is named in the output, not dropped, since validate already counts the reference as unresolved and the output marks it where the test would be (the compiler rule of docs/principles.md); refusing the whole run would stop a module alone from getting its design tests.
+**Insight:** The tests come from the caller's side. The caller knows what it calls and with which time limit. The called module may not know its callers. The called module could make a test from every caller of the estate. That would put each caller's test in a repository that its team does not own. There is one file per called module, and not one file for all calls. That keeps a change in one module's contract to that module's file in the review. A single file would change for every module's change, and hide which contract moved. The red paths are those that the called module's design implies, and nothing more. These are the permission, the required fields, the declared answers, failure and time limit. A path that the design does not say is a guess. A generated guess is a test that someone has to argue with (docs/principles.md, no placeholders). A path parameter is not left out, since a request without it is another path. The statuses follow derive's rule. So a derived case and an integration test of the same call agree. 403 for a denied call is RFC 9110's status for a caller who is known and not allowed. A call into a module that the run does not give is named in the output, not dropped. validate already counts the reference as unresolved. The output marks it where the test would be (the compiler rule of docs/principles.md). Refusing the whole run would stop a module alone from getting its design tests.
 
 **Note:** From RFC 9110, HTTP Semantics, 2022, clause 15.5.4: The 403 (Forbidden) status code indicates that the server understood the request but refuses to fulfill it. <https://www.rfc-editor.org/rfc/rfc9110>
 
@@ -21377,135 +21373,134 @@ Status: proposed, 2026-11-03.
 
 Rests on: [ADR-129](#adr-129-an-environment-says-who-runs-it-and-one-the-customer-runs-is-handed-over-as-source-with-a-handover-section-and-a-handover-document), [ADR-136](#adr-136-a-server-of-a-deployment-has-a-name-a-kind-what-of-the-implementation-it-runs-or-the-dependency-it-is-in-that-environment-and-the-deployment-guide-and-technical-specification-draw-the-deployment-diagram-from-them), [ADR-137](#adr-137-a-server-says-its-zone-and-what-it-listens-on-a-deployment-lists-its-allowed-links-as-firewall-rules-the-validator-checks-every-declared-call-has-a-link-and-the-documents-draw-the-network-diagram-from-them), [ADR-086](#adr-086-generated-code-sql-openapi-tests-and-ui-carry-every-problem-at-its-entry-a-draft-is-written-while-questions-are-open-or-approval-is-missing-and-an-entry-a-target-cannot-express-is-marked-while-the-rest-is-written).
 
-Context: A specification says where the system is installed (environments),
-what it reads at run time (configuration, with which settings are
-secrets), what each release changes in stored data (migrations) and
-how it goes in and comes back out (release, rollback), and an
-implementation file says what each deployment is: its servers with
-their kinds, ports and links, the values of the settings there, how
-the build is made and how it is put on the hosts. A team writes all
-of it again by hand as a compose file, a set of manifests or a host
-image, and the copy drifts from the specification at the next
-setting, server or port. The full regression of a release is run on
-an environment an earlier test left behind, so a test passes or
-fails on what that test wrote, and a secret ends up in a file
-because the quickest way to run a thing is to write its password
-next to it.
+Context: A specification says where the system is installed (environments). It
+says what the system reads at run time (configuration, with which
+settings are secrets). It says what each release changes in stored
+data (migrations). It says how the system goes in and comes back out
+(release, rollback). An implementation file says what each deployment
+is. That is its servers with their kinds, ports and links, and the
+values of the settings there. It is also how the build is made and how
+it is put on the hosts. A team writes all of it again by hand as a
+compose file, a set of manifests or a host image. The copy drifts from
+the specification at the next setting, server or port. The full
+regression of a release runs on an environment that an earlier test
+left behind. So a test passes or fails on what that test wrote. A
+secret ends up in a file, because the quickest way to run a thing is
+to write its password next to it.
 
 Decision: specarch generate deploy, through specarch-gen-deploy, writes the
-files that put the system into each deployment of an implementation
-file that names the deploy target. The target's settings say, under
-deployments.<key>.form, which form each deployment is written in,
-compose, kubernetes or cloud-init, under images.<server> the image
-each server runs, under storage.<server> the size of a database
-server's volume claim on Kubernetes, and under fresh the Compose
-deployments a fresh environment is written for. A deployment with
-no form, a form that is none of the three, a server with no image
-and a Kubernetes database with no storage are each an error at the
-target; the files of the other deployments are written, and the
-server left out is named in a comment where it would be.
+files that put the system into each deployment. It does this for an
+implementation file that names the deploy target. The target's
+settings say these things. deployments.<key>.form says which form each
+deployment is written in: compose, kubernetes or cloud-init.
+images.<server> says the image that each server runs. storage.<server>
+says the size of a database server's volume claim on Kubernetes. fresh
+says the Compose deployments that a fresh environment is written for.
+Some things are each an error at the target. These are a deployment
+with no form, a form that is none of the three, and a server with no
+image. A Kubernetes database with no storage is also one. The files of
+the other deployments are written. A comment names the server left
+out, where it would be.
 
 A compose deployment is <deployment>/compose.yaml beside
-<deployment>/<deployment>.env: one service per server that runs
-something of the implementation, the database server as a container
-of the sql target's dialect (postgresql or mariadb; any other
-dialect is an error at the target and its service is written by
-hand) with a named volume, the ports it listens on published, the
-links from a server as depends_on, and the env file holding the
-value of every non-secret setting, the deployment's or the schema's
-default. A kubernetes deployment is <deployment>/kubernetes.yaml: a
-Namespace <system>-<deployment>, a ConfigMap of the values, a
-Deployment and a Service per service server, a StatefulSet with a
-volume claim and a Service per database server, and a NetworkPolicy
-for each server a link leads to, allowing those links on their ports
-and nothing else. A cloud-init deployment is one
-<deployment>/<server>.cloud-init.yaml per server that runs something
-of the implementation: the host installs podman and runs the
-server's image under systemd through a Quadlet unit, with the values
-in /etc/<system>/<deployment>.env. A server that is a dependency of
-the design is named in a comment with its URL and gets no container
-in any form.
+<deployment>/<deployment>.env. There is one service per server that
+runs something of the implementation. The database server is a
+container of the sql target's dialect (postgresql or mariadb), with a
+named volume. Any other dialect is an error at the target, and a
+person writes its service by hand. The ports that it listens on are
+published. The links from a server are depends_on. The env file holds
+the value of every non-secret setting, the deployment's value or the
+schema's default. A kubernetes deployment is
+<deployment>/kubernetes.yaml. It holds a Namespace
+<system>-<deployment> and a ConfigMap of the values. It holds a
+Deployment and a Service per service server. It holds a StatefulSet
+with a volume claim and a Service per database server. It holds a
+NetworkPolicy for each server that a link leads to. The policy allows
+those links on their ports and nothing else. A cloud-init deployment
+is one <deployment>/<server>.cloud-init.yaml per server that runs
+something of the implementation. The host installs podman and runs the
+server's image under systemd through a Quadlet unit. The values are in
+/etc/<system>/<deployment>.env. A server that is a dependency of the
+design is named in a comment with its URL, and gets no container in
+any form.
 
-A secret setting is referenced where each form reads it from the
-host and is never written: in Compose as ${NAME:?reason}, a variable
-of the environment Compose runs in that it refuses to run without;
-on Kubernetes as a secretKeyRef into the Secret <system>-secrets,
-which the operator makes; in cloud-init as /etc/<system>/secrets.env,
-which the operator writes on the host and whose variables the unit
-checks before it starts, naming each one it misses. A database's
-password is such a secret too, <SERVER>_PASSWORD in every form: the
-image reads its own variable (POSTGRES_PASSWORD,
-MARIADB_ROOT_PASSWORD), which Compose and Kubernetes set from it,
-and on a host the unit copies that one line of secrets.env under the
-image's name into /run/<system>/<server>.env, which root alone reads
-and the container's environment file is, before it starts. A
-setting's variable is its key in upper snake case, dailyRate as
-DAILY_RATE, in every form.
+A secret setting is referenced where each form reads it from the host,
+and is never written. In Compose it is ${NAME:?reason}, a variable of
+the environment that Compose runs in. Compose refuses to run without
+it. On Kubernetes it is a secretKeyRef into the Secret
+<system>-secrets, which the operator makes. In cloud-init it is
+/etc/<system>/secrets.env, which the operator writes on the host. The
+unit checks its variables before it starts, and names each one that it
+misses. A database's password is such a secret too, <SERVER>_PASSWORD
+in every form. The image reads its own variable (POSTGRES_PASSWORD,
+MARIADB_ROOT_PASSWORD), which Compose and Kubernetes set from it. On a
+host, the unit copies that one line of secrets.env under the image's
+name into /run/<system>/<server>.env before it starts. Only root reads
+that file, and it is the container's environment file. A setting's
+variable is its key in upper snake case, dailyRate as DAILY_RATE, in
+every form.
 
 The release, the rollback and each migration of the deployment stage
-are written once, at the output's root, as release.sh, rollback.sh
-and migrations/<name>.sh: a runbook that prints each step with its
-action and its check, in the stage's order, and goes on only when
-the person running it answers yes; --yes answers every step for a
-run whose checks are made elsewhere, and a migration's --rollback
-runs its rollback steps, or is refused with the description that
-says why the migration cannot be reversed.
+are written once, at the output's root. They are release.sh,
+rollback.sh and migrations/<name>.sh. Each one is a runbook that
+prints each step with its action and its check, in the stage's order.
+It goes on only when the person who runs it answers yes. --yes answers
+every step, for a run whose checks are made elsewhere. A migration's
+--rollback runs its rollback steps. Or it is refused with the
+description that says why the migration cannot be reversed.
 
 For a compose deployment named under fresh, <deployment>/fresh.sh
-builds an environment from nothing and tears it down: it runs the
-build task (the deployment's build.task, or the task named build),
-starts the Compose project under a name made for the run alone,
-waits for the database, creates on postgresql each role of the
-design as the database role the sql target's policies name, which
-no migration creates, loads the sql target's migrations in order
-and the seed target's seed.sql into it through the container's own
-client, runs the implementation's testing.run with the settings'
-values in the environment, and on any exit takes the project down
-with its volumes, an interrupt, a termination or a hang-up included:
+builds an environment from nothing and tears it down. It runs these
+steps.
+- It runs the build task (the deployment's build.task, or the task
+  named build).
+- It starts the Compose project under a name made for the run alone,
+  and waits for the database.
+- On postgresql, it creates each role of the design as the database
+  role that the sql target's policies name. No migration creates these
+  roles.
+- It loads the sql target's migrations in order, and the seed
+  target's seed.sql, through the container's own client.
+- It runs the implementation's testing.run, with the settings'
+  values in the environment.
+- On any exit, it takes the project down with its volumes. That
+  includes an interrupt, a termination or a hang-up.
 dash, /bin/sh on Debian and Ubuntu, runs no exit trap when a signal
-ends the shell, so the script turns each of those signals into an
-exit with the signal's status. The secrets of the run, and the throwaway
-database's password, come from the environment the script runs in.
-The script sits in the deployment's folder and names the migrations
-and the seed relative to it. The run publishes the deployment's own
-ports, as its Compose file does, so the suite reaches each server at
-localhost on its port, and one fresh run at a time fits on a host,
-not beside a running project of the deployment. A fresh environment is written for a compose deployment alone: a
-Compose project is built and torn down on one host with no
-provisioner, where a cluster or a set of hosts needs one; naming a
-kubernetes or cloud-init deployment under fresh is an error at the
-target.
+ends the shell. So the script turns each of those signals into an exit
+with the signal's status. The secrets of the run, and the throwaway
+database's password, come from the environment that the script runs
+in. The script sits in the deployment's folder, and names the
+migrations and the seed relative to it. The run publishes the
+deployment's own ports, as its Compose file does. So the suite reaches
+each server at localhost on its port. One fresh run at a time fits on
+a host, and not beside a running project of the deployment. A fresh
+environment is written for a compose deployment alone. A Compose
+project is built and torn down on one host with no provisioner, where
+a cluster or a set of hosts needs one. Naming a kubernetes or
+cloud-init deployment under fresh is an error at the target.
 
-Every file starts with the generated header and, in a draft, the
-draft notice; each element the file shows carries its pointer as a
-comment (an environment, a setting, a step), and the problems are
-marked at them, so a remark from acceptance names the entry.
+Every file starts with the generated header and, in a draft, the draft
+notice. Each element that the file shows carries its pointer as a
+comment (an environment, a setting, a step). The problems are marked
+at them, so a remark from acceptance names the entry.
 
-Consequences: The implementation file is the one place a deployment is described,
-and generate --check reads a stale compose file or manifest as it
-reads a stale migration. The image, the form and the storage are
-settings of the target rather than keys of the deployment, since
-they are the deploy target's choices for its own output and no
-other target reads them. A database is run as a container in every
-form, on a host as well, so the three forms share one image set and
-no form installs an engine from packages; a dialect the plug-in does
-not run is written by hand beside the generated files. The runbooks
-run nothing by themselves: a step of the deployment stage is prose,
-and the script holds the person to its order and its checks rather
-than guessing a command for it. A fresh run needs a runner that can
-build the image and run Compose, and the secrets of the run in its
-environment; nothing of a run is kept, so a failure is read from the
-run's own output.
+Consequences: The implementation file is the one place where a deployment is
+described. generate --check reads a stale compose file or manifest as
+it reads a stale migration. The image, the form and the storage are
+settings of the target, and not keys of the deployment. They are the
+deploy target's choices for its own output, and no other target reads
+them. A database runs as a container in every form, on a host as well.
+So the three forms share one image set, and no form installs an engine
+from packages. A person writes a dialect that the plug-in does not run
+by hand, beside the generated files. The runbooks run nothing by
+themselves. A step of the deployment stage is prose. The script holds
+the person to its order and its checks, and does not guess a command
+for it. A fresh run needs a runner that can build the image and run
+Compose. It also needs the secrets of the run in its environment.
+Nothing of a run is kept, so a failure is read from the run's own
+output.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 48 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 81 words, more than 25 for a description; sentence 4 is in the passive voice ("is written by"); put who acts first; sentence 5 has 52 words, more than 25 for a description; sentence 6 has 34 words, more than 25 for a description; sentence 8 has 73 words, more than 25 for a description; sentence 9 has 58 words, more than 25 for a description; sentence 11 has 84 words, more than 25 for a description; sentence 12 has 147 words, more than 25 for a description; sentence 15 has 42 words, more than 25 for a description; sentence 16 has 48 words, more than 25 for a description; sentence 17 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 3 is in the passive voice ("is written by"); put who acts first; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 75 words, more than 25 for a description; sentence 4 is in the passive voice ("is read by"); put who acts first; sentence 5 has 56 words, more than 25 for a description; sentence 5 is in the passive voice ("is named by"); put who acts first; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 48 words, more than 25 for a description; sentence 8 has 63 words, more than 25 for a description; sentence 9 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-227.yaml#/decisions/ADR-227/why]
-
-**Insight:** The deployment is derived from the specification for the same reason the migrations and the OpenAPI document are: a copy by hand drifts, and a derived file is checked against its source in CI. The form is a setting and not read from method.tool because method.tool is prose for a reader (podman-compose 1.4, kubectl 1.33) and a generator that guessed from it would write the wrong form for a tool it does not know; one key, with three values, is cheaper to review. A secret is referenced rather than written because the specification never holds a value for it and the validator refuses one in a deployment, so the generated file is the one place a value could enter; each form has its own way to read one from the host, and each refuses to run without it, so a missing secret is a named refusal and not a service that starts with an empty password. The database's password keeps one name, <SERVER>_PASSWORD, in every form because an operator who moves a deployment from Compose to hosts writes the same secret store; the host form copies it under the image's name through a file in /run rather than a variable on the podman command line, since a command line is read by anyone on the host through ps, and the database's container reads that one line and not the services' secrets. A fresh run keeps the deployment's own ports rather than ephemeral ones because the suite reaches the database through a secret, such as a database URL, set before the run with its port, and an override file adds to a service's published ports rather than replacing them; a busy port is named by compose up itself. A fresh run creates the roles because they are cluster state, which the migrations leave to the operator, and a cluster built from nothing has none: the row policies of the migrations name them and the service sets them on each request. A fresh environment is torn down with its volumes because a full regression is only trusted on data no earlier test touched: the seed is the same bytes on every run, and the migrations are applied from nothing, so a failure is the release's and not a leftover's. The runbooks keep the stage's steps instead of a command per step because a step such as "install on staging" is a decision taken by a person at a moment, and a script that pretended to run it would hide the check behind an exit status; printing the check and waiting for yes keeps the person in the loop and the order fixed. An incomplete specification stays readable (docs/principles.md): a deployment without a form or a server without an image is marked and the rest is written, and a stage without a release or a migration gets no runbook and no error, since a stage is filled in as the project reaches it.
+**Insight:** The deployment is derived from the specification for the same reason that the migrations and the OpenAPI document are. A copy by hand drifts, and CI checks a derived file against its source. The form is a setting, and is not read from method.tool. method.tool is prose for a reader (podman-compose 1.4, kubectl 1.33). A generator that guessed from it would write the wrong form for a tool that it does not know. One key, with three values, is cheaper to review. A secret is referenced and not written. The specification never holds a value for it, and the validator refuses one in a deployment. So the generated file is the one place where a value could enter. Each form has its own way to read one from the host, and each refuses to run without it. So a missing secret is a named refusal, and not a service that starts with an empty password. The database's password keeps one name, <SERVER>_PASSWORD, in every form. An operator who moves a deployment from Compose to hosts writes the same secret store. The host form copies it under the image's name through a file in /run, and not a variable on the podman command line. Anyone on the host can read a command line through ps. The database's container reads that one line, and not the services' secrets. A fresh run keeps the deployment's own ports, and not ephemeral ones. The suite reaches the database through a secret, such as a database URL, set before the run with its port. An override file adds to a service's published ports, and does not replace them. compose up itself names a busy port. A fresh run creates the roles, because they are cluster state, which the migrations leave to the operator. A cluster built from nothing has none. The row policies of the migrations name them, and the service sets them on each request. A fresh environment is torn down with its volumes. A full regression is only trusted on data that no earlier test touched. The seed is the same bytes on every run, and the migrations are applied from nothing. So a failure is the release's, and not a leftover's. The runbooks keep the stage's steps, and not a command per step. A step such as "install on staging" is a decision that a person takes at a moment. A script that pretended to run it would hide the check behind an exit status. Printing the check and waiting for yes keeps the person in the loop and the order fixed. An incomplete specification stays readable (docs/principles.md). A deployment without a form, or a server without an image, is marked, and the rest is written. A stage without a release or a migration gets no runbook and no error. A stage is filled in as the project reaches it.
 
 **Note:** From ISO/IEC/IEEE 12207, Systems and software engineering, Software life cycle processes, 2017, clause 6.4.10: The transition process establishes the capability to provide the service in its operational environment. <https://www.iso.org/standard/63712.html>
 
@@ -21516,104 +21511,103 @@ Status: proposed, 2026-11-03.
 Rests on: [ADR-220](#adr-220-who-said-what-and-when-is-kept-as-records-beside-the-specification-a-communication-a-session-a-test-session-and-a-deploy-each-with-an-instant-and-its-offset-and-evidence-hashed-with-sha-256-a-citation-names-a-communication-record-specarch-log-writes-one-from-options-alone-and-asks-for-what-is-missing-the-validator-warns-of-a-role-nobody-heard-and-two-documents-the-communication-history-and-the-timeline-are-written-from-the-records).
 
 Context: The tests of a specification say what is checked and which
-requirements each verifies; whether they pass is known only to the
-build that ran them, in a results file that a CI job writes and
-throws away. A team that delivers to a customer is asked which
-requirements were shown met on the build that went to acceptance,
-which elements keep failing from one build to the next, and where
-the defects sit, and answers from memory or a spreadsheet. A test
-session record (ADR-220) says a person tested a build and the
-session passed or failed, not which test failed; a defect record
-names the test that shows its fix, not the runs it failed in. Most
-test runners write, or can be made to write, a JUnit XML file:
-testsuites holding testsuite elements holding testcase elements,
-each with a name and a classname and a failure, error or skipped
-child when it did not pass.
+requirements each one verifies. Only the build that ran them knows
+whether they pass. It knows from a results file that a CI job writes
+and throws away. A team that delivers to a customer is asked three
+things. These are which requirements were shown met on the build that
+went to acceptance, and which elements keep failing from one build to
+the next. The third is where the defects sit. The team answers from
+memory or a spreadsheet. A test session record (ADR-220) says that a
+person tested a build and the session passed or failed. It does not
+say which test failed. A defect record names the test that shows its
+fix, not the runs that it failed in. Most test runners write, or can
+be made to write, a JUnit XML file. In it, testsuites holds testsuite
+elements, which hold testcase elements. Each testcase has a name and a
+classname. It has a failure, error or skipped child when it did not
+pass.
 
 Decision: A test run, records/test-runs/TR-<n>.yaml, is one execution of the
-tests on one build: the environment, the version (a release record)
-when the build is one, the build (a commit or an image tag), the
-digest of the specification the build was generated from (as the
-approval and a defect's against keep it), at (an instant with its
-offset), by (the role that ran it), the results file as evidence
-(its path under records/, media type and SHA-256), and the results,
-one per testcase in the file's order: the name as the file writes
-it, the test of the specification it maps to, or the element whose
-worked examples it runs, the outcome (passed,
-failed, error, skipped), the failure's message, and the defect it
-opened. specarch log test-run --results <file> writes it from a
-JUnit XML file under records/, with --environment, --at and --by
-required and --version, --build and --digest when known; nothing
-is read from the file but the testcases, since its timestamp has no
-offset and its hostname is no environment of the specification. A
-testcase maps to a test when its name, cut at the first / (a
-subtest) and with a trailing argument list such as () taken off, is
-the test's name, or Test or test followed by the name in Pascal case
-(the functions specarch-gen-tests-go and specarch-gen-tests-swift
-write), or begins with the name and a colon (the display name the
-Swift and Dart generators write). The generators also write a test
-for the worked examples of each algorithm and of each call mapping,
-which no entry under tests names: a testcase whose cut name is one
-of those functions (TestAlgorithm or testAlgorithm and the
-algorithm's name in Pascal case; TestMapping and the operation and
-the call in Pascal case, or testMapping with them and Sent or Kept),
-or whose name is or begins with their display name (algorithm
-<name>, or mapping of <operation>'s call to <call>) and a colon or a
-space, names as its element the algorithm, #/algorithms/<name>, or
-the path of the operation, #/paths/<path>, and no test. A testcase
-that maps to no test and no element, or to two of them, stays in
-the record without either, is printed as a line saying why, under
-log.unmapped with --json, and is warned by the validator at the
-result (test_unmapped) until someone names its test or element. A
-failed
-or errored result opens a defect only when --open-defect names its
-test, with --severity and --phase given: the defect, reported, by
-the run's role on the run's date, violates the requirements the
-test verifies, or the element it is about when it verifies none,
-names the test, says what was observed with the failure's message
-and what was expected with the test's then; for acceptance its
-against is the run's version, digest and build; --open-defect names
-a test, so a worked example's failure opens none. The element a
-test is about is the path of its operation, or the command, page,
-job, process, route, gateway, workflow, flow, algorithm or entity it
-names, one function for the defect and the document. The validator
-checks the run's environment, version, role, evidence, each
-result's test, element and defect (record_ref). The testruns
-document lists the runs, oldest first, with their counts, then a
-table per element and per requirement with one column per run
-holding the failures of the tests about it in that run, and on an
-element's row of the results naming it as their element, and the
-open defects; then the results that map to no test, and each run's
-results. A document for everyone (--audience external) leaves out
-a result whose test, the element that test is about, or whose
-element is internal, and counts the results that map to nothing
-without naming them, since nothing tells whether one runs an
-internal element (ADR-119). The timeline places each run at its
-instant.
+tests on one build. It holds these things.
+- The environment.
+- The version (a release record), when the build is one.
+- The build (a commit or an image tag).
+- The digest of the specification that the build came from, as the
+  approval and a defect's against keep it.
+- at, an instant with its offset, and by, the role that ran it.
+- The results file as evidence: its path under records/, media type
+  and SHA-256.
+- The results, one per testcase in the file's order.
+Each result has the name as the file writes it. It has the test of the
+specification that it maps to, or the element whose worked examples it
+runs. It has the outcome (passed, failed, error, skipped), the
+failure's message, and the defect that it opened. specarch log
+test-run --results <file> writes it from a JUnit XML file under
+records/. --environment, --at and --by are required. --version,
+--build and --digest are given when known. Nothing is read from the
+file but the testcases. Its timestamp has no offset, and its hostname
+is no environment of the specification.
+A testcase maps to a test by its name. First the name is cut at the
+first / (a subtest), and a trailing argument list such as () is taken
+off. The cut name can be the test's name. It can be Test or test
+followed by the name in Pascal case (the functions that
+specarch-gen-tests-go and specarch-gen-tests-swift write). It can
+begin with the name and a colon (the display name that the Swift and
+Dart generators write). The generators also write a test for the
+worked examples of each algorithm and of each call mapping. No entry
+under tests names these. A testcase can have one of those functions as
+its cut name. These are TestAlgorithm or testAlgorithm and the
+algorithm's name in Pascal case. They are also TestMapping and the
+operation and the call in Pascal case, or testMapping with them and
+Sent or Kept. A testcase can also have a name that is or begins with
+their display name and a colon or a space. The display name is
+algorithm <name>, or mapping of <operation>'s call to <call>. Such a
+testcase names an element and no test. The element is the algorithm,
+#/algorithms/<name>, or the path of the operation, #/paths/<path>. A
+testcase can map to no test and no element, or to two of them. It
+stays in the record without either, and is printed as a line that says
+why, under log.unmapped with --json. The validator warns at the result
+(test_unmapped) until someone names its test or element.
+A failed or errored result opens a defect only when --open-defect
+names its test, with --severity and --phase given. The defect is
+reported, with the run's role as reportedBy and the run's date. It
+violates the requirements that the test verifies, or the element that
+it is about when it verifies none. It names the test. It says what was
+observed, with the failure's message, and what was expected, with the
+test's then. For acceptance, its against is the run's version, digest
+and build. --open-defect names a test, so a worked example's failure
+opens none. The element that a test is about is the path of its
+operation. Otherwise it is the command, page, job, process, route,
+gateway, workflow, flow, algorithm or entity that it names. One
+function finds it for the defect and the document. The validator
+checks the run's environment, version, role and evidence. It checks
+each result's test, element and defect (record_ref). The testruns
+document lists the runs, oldest first, with their counts. Then it has
+a table per element and per requirement, with one column per run. A
+cell holds the failures of the tests about the element in that run. On
+an element's row, it also holds the results that name it as their
+element. The table also shows the open defects. Then come the results
+that map to no test, and each run's results. A document for everyone
+(--audience external) leaves out some results. These are a result
+whose test is internal, whose test's element is internal, or whose
+element is internal. It counts the results that map to nothing, and
+does not name them. Nothing tells whether one of them runs an internal
+element (ADR-119). The timeline places each run at its instant.
 
-Consequences: What a build showed is kept beside the specification and checked
-like the other records: a results file changed after the import
-fails validate with its new hash, a test renamed in the
-specification shows as record_ref at every result that named it,
-and a testcase the specification does not know is a warning, not a
-line lost. Which requirement was shown met on which build, and
-which element fails run after run, is read from the testruns
-document instead of from memory. A team whose runner names tests
-some other way edits test into the result by hand, or names its
-tests as the generators do; SpecArch does not learn a mapping file.
-A defect is never opened by a failure alone: a test fails for a
-flaky host as well as for a fault, and the person who runs the
-import decides which failures are defects and how severe.
+Consequences: What a build showed is kept beside the specification and checked like
+the other records. A results file changed after the import fails
+validate, with its new hash. A test renamed in the specification shows
+as record_ref at every result that named it. A testcase that the
+specification does not know is a warning, not a line lost. The
+testruns document says which requirement was shown met on which build,
+and which element fails run after run. The team no longer reads this
+from memory. A team whose runner names tests some other way edits test
+into the result by hand. Or it names its tests as the generators do.
+SpecArch does not learn a mapping file. A failure alone never opens a
+defect. A test fails for a flaky host as well as for a fault. The
+person who runs the import decides which failures are defects, and how
+severe.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-230.yaml#/decisions/ADR-230/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 124 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; sentence 4 has 104 words, more than 25 for a description; sentence 5 has 49 words, more than 25 for a description; sentence 5 is in the passive voice ("is warned by"); put who acts first; sentence 6 has 87 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; sentence 9 has 64 words, more than 25 for a description; sentence 10 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-230.yaml#/decisions/ADR-230/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-230.yaml#/decisions/ADR-230/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 49 words, more than 25 for a description; sentence 4 has 52 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; sentence 11 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-230.yaml#/decisions/ADR-230/why]
-
-**Insight:** The results file is the evidence of the run, under records/ with its SHA-256, rather than a path outside the records, because a run that cannot be shown is a claim, and the existing evidence check then holds the file and the record together without a new rule. The option is --results, not --from as the request named it, because in specarch log --from is the role that said something, and one option meaning a role in one form and a file in another is two ways to read one word. The mapping follows the names the generators already write instead of a mapping file or a fuzzy match, because a fuzzy match that maps a testcase to the wrong test reads as a fact in every document after it, and a result kept unmapped and warned costs one edit. A worked example's result names its element rather than a test, since the example belongs to the algorithm or the call mapping and no test of the specification runs it; a warning on it would ask for a test nobody needs, and counting it for its element is what the trend asks. A name that matches a test and a worked example is ambiguous like one that matches two tests. A result is kept when it maps to nothing, in place of being dropped or refused, because a compiler for specifications never silently drops what it read (docs/principles.md), and a failure of a test the specification does not have yet is the first sign of a requirement nobody wrote. Several results may map to one test, since subtests and parameterised cases run one test many times; a result that maps to two tests is ambiguous and stays unmapped. JUnit XML is read rather than each runner's own format because it is the one most runners write or convert to; TAP and the others can be converted to it. Its timestamp is not read as the run's instant because it carries no offset, and specarch log guesses no instant (ADR-220). The digest is the specification's digest, the same as a defect's against and the approval keep, so a run is tied to the specification it was generated from; an image digest goes in build. The trend is counted per element and per requirement and not per test, because the question a team is asked is which part of the system keeps failing and which requirement is not yet shown met, and a test is the way it is asked.
+**Insight:** The results file is the evidence of the run, under records/ with its SHA-256, and not a path outside the records. A run that cannot be shown is a claim. The existing evidence check then holds the file and the record together, without a new rule. The option is --results, not --from as the request named it. In specarch log, --from is the role that said something. One option that means a role in one form and a file in another is two ways to read one word. The mapping follows the names that the generators already write, and not a mapping file or a fuzzy match. A fuzzy match that maps a testcase to the wrong test reads as a fact in every document after it. A result kept unmapped and warned costs one edit. A worked example's result names its element and not a test. The example belongs to the algorithm or the call mapping, and no test of the specification runs it. A warning on it would ask for a test that nobody needs. Counting it for its element is what the trend asks. A name that matches a test and a worked example is ambiguous, like one that matches two tests. A result that maps to nothing is kept, and not dropped or refused. A compiler for specifications never silently drops what it read (docs/principles.md). A failure of a test that the specification does not have yet is the first sign of a requirement that nobody wrote. Several results may map to one test, since subtests and parameterised cases run one test many times. A result that maps to two tests is ambiguous, and stays unmapped. JUnit XML is read, and not each runner's own format, because it is the one that most runners write or convert to. TAP and the others can be converted to it. Its timestamp is not read as the run's instant, because it carries no offset. specarch log guesses no instant (ADR-220). The digest is the specification's digest, the same as a defect's against and the approval keep. So a run is tied to the specification that it came from. An image digest goes in build. The trend is counted per element and per requirement, and not per test. A team is asked which part of the system keeps failing, and which requirement is not yet shown met. A test is the way that the question is asked.
 
 **Note:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 8: Actual results, test results and the test execution log are dynamic test documentation items: what was run, when, and with what outcome. <https://www.iso.org/standard/79429.html>
 

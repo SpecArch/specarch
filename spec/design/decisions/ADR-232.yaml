@@ -4,103 +4,106 @@ decisions:
     title: specarch compare writes one table of alternative implementation files from their test results, scans and measurements, each input paired with its implementation on the command line, every missing result a gap in its cell, and the comparison cited by a decision as a document source
     status: proposed
     date: "2026-11-04"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 60 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/context]
     context: |
-      A specification may have several implementation files, one per
-      stack or one per alternative of a stack, and a team often builds
-      two before choosing one. The choice is a decision, and its evidence
-      is scattered: the test results of each build, the scan of each
-      software bill of materials, the libraries and their licences, and
-      what only a person or a CI job measures, such as the build time,
-      the lines of code, the steps of a deploy and the latency and
-      throughput under load. A test-run record (ADR-230) names its
-      environment and build but not an implementation file. No element of
-      the meta-model states a latency or a throughput as a number: a
-      requirement of kind quality states it in words, a monitor's
-      objective is a sentence, and an implementation file's
-      testing.performance is prose. A decision cites a source declared
-      under sources, or a communication record (ADR-220, ADR-221).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 73 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/decision]
+      A specification may have several implementation files, one per stack
+      or one per alternative of a stack. A team often builds two before it
+      chooses one. The choice is a decision, and its evidence is in many
+      places. It is in the test results of each build and the scan of each
+      software bill of materials. It is in the libraries and their licences.
+      It is also in what only a person or a CI job measures. Examples are
+      the build time, the lines of code, the steps of a deploy, and the
+      latency and throughput under load. A test-run record (ADR-230) names
+      its environment and build but not an implementation file. No element
+      of the meta-model states a latency or a throughput as a number. A
+      requirement of kind quality states it in words. A monitor's objective
+      is a sentence. An implementation file's testing.performance is prose.
+      A decision cites a source declared under sources, or a communication
+      record (ADR-220, ADR-221).
     decision: |
       specarch compare <folder> <implementation>... reads implementation
-      files of the specification, each named by its file name without
-      .specarch-implementation.yaml, and for each the inputs its options
-      give as <name>=<value>, once per implementation: --test-run, a
-      test-run record, or --results, a JUnit XML file mapped as log
-      test-run maps it; --scan, grype's or osv-scanner's JSON; and
-      --measurements, a JSON file holding buildSeconds, linesOfCode,
-      deploySteps and, per requirement, latency and throughput as a value,
-      a unit and how it was measured. Every input file is under records/,
-      and the comparison keeps the path and SHA-256 of each. The table
-      has a summary, then one row per derived case that is chosen or
-      covered (failed over passed over skipped, from the results of the
-      tests covering it), per measured requirement and quantity with the
-      requirement's statement, per library, per scan finding, then the
-      inputs and the gaps. A missing result is a gap: written gap in its
-      cell, with its reason, and listed with the option that fills it; it
-      never stops the command. An input that is given but wrong (outside
-      records/, not of its format, naming what the specification does not
-      have) is refused with exit 1, as log test-run refuses it. Without
-      --out the Markdown goes to standard output; with --out the command
-      writes comparison.md and comparison.json and prints the sources
-      entry, kind document, with the SHA-256 of comparison.json as its
-      edition, that a decision's cites names.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/consequences]
+      files of the specification. The command names each one by its file
+      name without .specarch-implementation.yaml. For each one, its options
+      give the inputs as <name>=<value>, once per implementation.
+      - --test-run gives a test-run record.
+      - --results gives a JUnit XML file, mapped as log test-run maps it.
+      - --scan gives grype's or osv-scanner's JSON.
+      - --measurements gives a JSON file. It holds buildSeconds,
+        linesOfCode and deploySteps. Per requirement, it holds latency and
+        throughput, each as a value, a unit and how it was measured.
+      Every input file is under records/, and the comparison keeps the path
+      and SHA-256 of each. The table has a summary first. Then it has rows
+      in this order.
+      - One row per derived case that is chosen or covered. Its result
+        comes from the results of the tests that cover it. A failure goes
+        over a pass, and a pass goes over a skip.
+      - One row per measured requirement and quantity, with the
+        requirement's statement.
+      - One row per library.
+      - One row per scan finding.
+      - The inputs and the gaps.
+      A missing result is a gap. Its cell holds the word gap, with its
+      reason. The gap is also listed with the option that fills it. A gap
+      never stops the command. An input can be given but wrong. It is
+      outside records/, not of its format, or it names what the
+      specification does not have. The command refuses it with exit 1, as
+      log test-run refuses it. Without --out, the Markdown goes to standard
+      output. With --out, the command writes comparison.md and
+      comparison.json. It then prints the sources entry that a decision's
+      cites names. That entry has kind document, with the SHA-256 of
+      comparison.json as its edition.
     consequences: |
-      A choice between implementations rests on one table whose every
-      cell names where it came from, and whose empty cells say what is
-      missing instead of reading as zero. The decision cites the
-      comparison like any document; its edition, the SHA-256 of the JSON,
-      tells a reader whether the file beside the specification is the one
-      the decision read. The validator does not check that hash, nor
-      that the url names a file: a comparison is a document, and a
-      document source is checked as one. Latency and throughput are shown
-      beside the requirement's statement, not judged against it: a person
-      reads the two. A test-run record names no implementation, so the
-      person running compare says which run belongs to which
-      implementation each time.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 50 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 9 has 77 words, more than 25 for a description; sentence 10 has 62 words, more than 25 for a description; sentence 11 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/why]
+      A choice between implementations rests on one table. Every cell of it
+      names where it came from. Its empty cells say what is missing, and
+      they do not read as zero. The decision cites the comparison like any
+      document. Its edition is the SHA-256 of the JSON. It tells a reader
+      whether the file beside the specification is the one that the decision
+      read. The validator does not check that hash, nor that the url names a
+      file. A comparison is a document, and the validator checks a document
+      source as one. Latency and throughput are shown beside the
+      requirement's statement, and not judged against it. A person reads the
+      two. A test-run record names no implementation. So the person who runs
+      compare says each time which run belongs to which implementation.
     why: |
       The inputs are paired on the command line, by the implementation's
-      name, rather than through a new key in the test-run record or a new
-      record kind: either is a change to the record format, checked by
-      both validator builds, for a link only the comparison reads, and a
-      test run of one build may be compared again later with a third
-      implementation. The name is the file's own, unique among a
-      specification's implementation files (one folder per stack, the
-      stack in the name), so the option and the column say the same
-      thing. The test-run record is read first and JUnit XML is the
-      fallback, as the request asked, through the same mapping log
-      test-run uses, so a testcase maps to the same test either way. A
-      derived case comes from the validator's own derivation, the cases
-      the tests' covers name, so the comparison and the test plan count
-      the same cases. A failure wins over a pass in a case's cell, since
-      one failing test of a case means the case is not shown met. The
-      measurements are a plain JSON file read only by this command, with
-      every key fixed and no other read, rather than a versioned format
-      or a record kind: they are an input of one command, and a value of
-      a person's own measuring; the command definition holds the shape.
-      JSON and not YAML, because every YAML file under records/ is read
-      as a record and would fail the validator, and a CI job writes JSON
-      as readily.
-      Latency and throughput are not parsed from a requirement's words
-      into a threshold, because a parse that misreads a sentence makes a
-      verdict that reads as a fact; the value stands beside the
-      statement. A scan is read in the two formats the release scan
-      already writes, grype's and osv-scanner's JSON; osv-scanner gives a
-      CVSS score, read into the qualitative scale of CVSS v3.1 so both
-      columns speak the same words; its None, a score of 0.0, is written
-      negligible, grype's word for a finding of no practical severity,
-      because one list of words counts both scanners' findings and a
-      finding a scanner lists is still a row the reader sees. The comparison is cited as a source of
-      kind document rather than as a record: a citation of a record is
-      for what a stakeholder said (ADR-220), and docs/maintenance.md
-      allows the specification to point back at records only there and
-      for a change request a decision answers (ADR-221); a comparison is
-      evidence written from records, which is what a document source is.
-      A given input that is wrong is refused, not shown as a gap, because
-      a wrong file read as missing would hide the mistake behind a mark
-      the reader takes as known.
+      name. They are not paired through a new key in the test-run record or
+      a new record kind. Either one is a change to the record format, which
+      both validator builds check. That change would be for a link that only
+      the comparison reads. Also, a test run of one build may be compared
+      again later with a third implementation. The name is the file's own.
+      It is unique among a specification's implementation files (one folder
+      per stack, the stack in the name). So the option and the column say
+      the same thing. The test-run record is read first, and JUnit XML is
+      the fallback, as the request asked. Both go through the same mapping
+      that log test-run uses. So a testcase maps to the same test either
+      way. A derived case comes from the validator's own derivation, the
+      cases that the tests' covers name. So the comparison and the test plan
+      count the same cases. A failure wins over a pass in a case's cell. One
+      failing test of a case means that the case is not shown met. The
+      measurements are a plain JSON file, and only this command reads it.
+      Every key is fixed, and the command reads no other key. It is not a
+      versioned format or a record kind. It is an input of one command, and
+      a value of a person's own measuring. The command definition holds the
+      shape. It is JSON and not YAML, because the validator reads every YAML
+      file under records/ as a record. A measurements file in YAML would
+      fail the validator. A CI job writes JSON as readily.
+      The command does not parse latency and throughput from a requirement's
+      words into a threshold. A parse that misreads a sentence makes a
+      verdict that reads as a fact. The value stands beside the statement. A
+      scan is read in the two formats that the release scan already writes,
+      grype's and osv-scanner's JSON. osv-scanner gives a CVSS score. The
+      command reads it into the qualitative scale of CVSS v3.1, so both
+      columns speak the same words. Its None, a score of 0.0, is written
+      negligible. That is grype's word for a finding of no practical
+      severity. One list of words counts the findings of both scanners. A
+      finding that a scanner lists is still a row that the reader sees. The
+      comparison is cited as a source of kind document, and not as a record.
+      A citation of a record is for what a stakeholder said (ADR-220).
+      docs/maintenance.md allows the specification to point back at records
+      only there, and for a change request that a decision answers
+      (ADR-221). A comparison is evidence written from records, and that is
+      what a document source is. The command refuses a given input that is
+      wrong, and does not show it as a gap. A wrong file read as missing
+      would hide the mistake behind a mark that the reader takes as known.
     satisfies: [SA-127]
     restsOn: [ADR-230, ADR-221]
     cites:

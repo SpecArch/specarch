@@ -4,85 +4,83 @@ decisions:
     title: A binding the design does not need is warned about unless a decision justifies it against a simpler alternative or an idiom of the file's stacks approves it under technologies
     status: proposed
     date: "2026-11-03"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/context]
     context: |
-      A team adopts a message broker, an RPC framework, a query language
-      or a web framework for reasons that are not in the specification:
-      the last project used it, a tutorial showed it, or a simpler thing
-      was not considered. The cost lands late, in delivery: another
-      service to run, another client library to keep current, another
-      failure mode nobody wrote a test for. An implementation file names
-      such a technology under bindings, the framework per interface kind,
-      and nothing checked that the design has anything of that kind. A
-      decision record could say why, but nothing asked it to name the
-      simpler option it rejected, which is the part a reviewer needs.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/decision]
+      A team adopts a message broker, an RPC framework, a query language or
+      a web framework. The reasons for that choice are not in the
+      specification. The last project used it, a tutorial showed it, or
+      nobody considered a simpler thing. The cost lands late, in delivery.
+      It is another service to run, another client library to keep current,
+      and another failure mode that nobody wrote a test for. An
+      implementation file names such a technology under bindings, the
+      framework per interface kind. Nothing checked that the design has
+      anything of that kind. A decision record could say why. But nothing
+      asked it to name the simpler option that it rejected, and a reviewer
+      needs that part.
     decision: |
       The validator warns, technology_unjustified, at a binding whose
-      framework the design does not need: no element of its kind (http:
-      paths, routes or gateways; messaging: channels or a dependency of
-      kind messageBroker; cli: commands; ui: pages; storage: entities or
-      views), no idiom of the file's stacks approving the framework, and
-      no decision that justifies it. A decision justifies a binding when
-      the binding names it under decidedIn (origin decided, as any
-      element) and the decision satisfies a requirement and names under
+      framework the design does not need. Such a binding has none of these
+      three things.
+      - An element of its kind. For http, that is paths, routes or
+        gateways. For messaging, it is channels or a dependency of kind
+        messageBroker. For cli, it is commands. For ui, it is pages. For
+        storage, it is entities or views.
+      - An idiom of the file's stacks that approves the framework.
+      - A decision that justifies it.
+      A decision justifies a binding when the binding names it under
+      decidedIn (origin decided, as any element). The decision must also
+      satisfy a requirement. It must also name the simpler options
+      considered and not taken, each with why. It names them under
       alternatives, a new key of a decision in the design and in an
-      implementation file, the simpler options considered and not taken,
-      each with why. An idiom approves technologies under a new key,
-      technologies: each by a kebab-case name with why and the names
-      implementation files write it under; an idiom that renders one of
-      the file's stacks approves them whatever the design reads, so a
-      project's own idiom of concern technologies in the idioms folder
-      beside the implementation file is the organisation's baseline. A
-      binding on the standard library adopts nothing and is left alone.
-      An override of a shipped idiom approves nothing: it is not applied
-      as an idiom of its own, so technologies on it is an error,
-      idiom_part_unknown, rather than a key read nowhere. The warning names what the design lacks and the three ways to
-      justify the binding, or the gaps of the decision it names.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/consequences]
+      implementation file. An idiom approves technologies under a new key,
+      technologies. Each technology has a kebab-case name, a why, and the
+      names that implementation files write it under. An idiom that renders
+      one of the file's stacks approves them, whatever the design reads. So
+      a project's own idiom of concern technologies is the organisation's
+      baseline. That idiom is in the idioms folder beside the implementation
+      file. A binding on the standard library adopts nothing, and the rule
+      leaves it alone. An override of a shipped idiom approves nothing. It
+      is not applied as an idiom of its own. So technologies on it is an
+      error, idiom_part_unknown, rather than a key read nowhere. The warning
+      names what the design lacks and the three ways to justify the binding.
+      Or it names the gaps of the decision that the binding names.
     consequences: |
-      A binding that the design does not need is visible at once, with
-      what would justify it, and a specification whose implementation
-      files pass without the warning traces every framework to a design
-      element, a decision with its rejected alternative or the
-      organisation's baseline. A decision that justifies a technology
-      has to name a requirement and an alternative, so a decision record
-      written after the fact says what the technology is for. Libraries
-      under libraries and servers of a deployment are not checked by this
-      rule: a library is a package name the validator cannot classify,
-      and a server of kind messageBroker without a dependency is a later
-      rule once a server can name its decision.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 62 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/why]
+      A binding that the design does not need is visible at once, with what
+      would justify it. Some implementation files of a specification pass
+      without the warning. Then every framework of those files traces to one
+      of three things. These are a design element, a decision with its
+      rejected alternative, or the organisation's baseline. A decision that
+      justifies a technology has to name a requirement and an alternative.
+      So a decision record written after the fact says what the technology
+      is for. This rule does not check the libraries under libraries or the
+      servers of a deployment. A library is a package name that the
+      validator cannot classify. A server of kind messageBroker without a
+      dependency is a later rule, once a server can name its decision.
     why: |
-      The binding is the subject, not the library, because a binding is
-      where an implementation file says what a framework is for, and the
-      design says whether it has anything of that kind; a library is a
-      package name, and a rule that warned at every library the design
-      does not name would warn at a YAML parser as loudly as at a broker,
-      which is the noise that gets a warning turned off. The rule asks a
-      decision for a requirement and a rejected alternative because those
-      are the two things a reviewer of a technology choice needs: what it
-      is for, and what simpler thing would not do; MADR's considered
-      options are the model, and a decision that names none has not
-      considered the simpler thing. The baseline is an idiom, under the
-      idiom folder's lookup and the stacks filter the idioms already
-      have, rather than a file kind of its own, because an organisation's
+      The binding is the subject, not the library. A binding is where an
+      implementation file says what a framework is for. The design says
+      whether it has anything of that kind. A library is a package name. A
+      rule could warn at every library that the design does not name. That
+      rule would warn at a YAML parser as loudly as at a broker. That noise
+      gets a warning turned off. The rule asks a decision for a requirement
+      and a rejected alternative. A reviewer of a technology choice needs
+      those two things: what it is for, and what simpler thing would not do.
+      MADR's considered options are the model. A decision that names none
+      has not considered the simpler thing. The baseline is an idiom, and
+      not a file kind of its own. It uses the idiom folder's lookup and the
+      stacks filter that the idioms already have. An organisation's
       technology choice is one more thing decided once for every project,
-      which is what an idiom is; it applies whatever the design reads,
-      since an approval is about the stack, not the design. It is a
-      warning, not an error, because the binding is not wrong, only
-      unjustified, and an incomplete specification stays readable
-      (docs/principles.md); the message names each way to justify it so
-      the next step is a line in the file, not a search. An incomplete
-      definition stays readable: a decidedIn naming no decision is the
-      origin check's error alone, and the binding is otherwise read as it
-      is.
+      and that is what an idiom is. It applies whatever the design reads,
+      since an approval is about the stack, not the design. It is a warning,
+      not an error. The binding is not wrong, only unjustified, and an
+      incomplete specification stays readable (docs/principles.md). The
+      message names each way to justify it. So the next step is a line in
+      the file, not a search. An incomplete definition stays readable. A
+      decidedIn that names no decision is the origin check's error alone.
+      The validator otherwise reads the binding as it is.
     alternatives:
       - option: Warn at every library under libraries that no element of the design names
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/alternatives/0/why]
-        why: A library is a package name the validator cannot classify, so the rule would warn at a YAML parser as loudly as at a message broker, and a warning that loud gets turned off; the binding is where a file says what a framework is for.
+        why: A library is a package name that the validator cannot classify. So the rule would warn at a YAML parser as loudly as at a message broker, and a warning that loud gets turned off. The binding is where a file says what a framework is for.
       - option: Keep the approved technologies in a file kind of their own
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/alternatives/1/why]
-        why: An organisation's technology choice is one more thing decided once for every project, which is what an idiom is; a file kind of its own would need its own lookup, schema and stacks filter, which the idioms folder already has.
+        why: An organisation's technology choice is one more thing decided once for every project, and that is what an idiom is. A file kind of its own would need its own lookup, schema and stacks filter. The idioms folder already has them.
     satisfies: [SA-126]
     restsOn: [ADR-028, ADR-188]

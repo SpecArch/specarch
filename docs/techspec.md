@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 150 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 136 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -21617,66 +21617,60 @@ Status: proposed, 2026-11-03.
 
 Rests on: [ADR-028](#adr-028-an-idioms-statement-says-what-checks-it-today-or-that-it-is-guidance), [ADR-188](#adr-188-a-decision-names-the-decisions-it-rests-on-under-restson-in-the-decision-record-that-exists-the-validator-checks-the-chain-and-specarch-decision-why-and-rests-print-it).
 
-Alternatives not taken: Warn at every library under libraries that no element of the design names: A library is a package name the validator cannot classify, so the rule would warn at a YAML parser as loudly as at a message broker, and a warning that loud gets turned off; the binding is where a file says what a framework is for. Keep the approved technologies in a file kind of their own: An organisation's technology choice is one more thing decided once for every project, which is what an idiom is; a file kind of its own would need its own lookup, schema and stacks filter, which the idioms folder already has.
+Alternatives not taken: Warn at every library under libraries that no element of the design names: A library is a package name that the validator cannot classify. So the rule would warn at a YAML parser as loudly as at a message broker, and a warning that loud gets turned off. The binding is where a file says what a framework is for. Keep the approved technologies in a file kind of their own: An organisation's technology choice is one more thing decided once for every project, and that is what an idiom is. A file kind of its own would need its own lookup, schema and stacks filter. The idioms folder already has them.
 
-Context: A team adopts a message broker, an RPC framework, a query language
-or a web framework for reasons that are not in the specification:
-the last project used it, a tutorial showed it, or a simpler thing
-was not considered. The cost lands late, in delivery: another
-service to run, another client library to keep current, another
-failure mode nobody wrote a test for. An implementation file names
-such a technology under bindings, the framework per interface kind,
-and nothing checked that the design has anything of that kind. A
-decision record could say why, but nothing asked it to name the
-simpler option it rejected, which is the part a reviewer needs.
+Context: A team adopts a message broker, an RPC framework, a query language or
+a web framework. The reasons for that choice are not in the
+specification. The last project used it, a tutorial showed it, or
+nobody considered a simpler thing. The cost lands late, in delivery.
+It is another service to run, another client library to keep current,
+and another failure mode that nobody wrote a test for. An
+implementation file names such a technology under bindings, the
+framework per interface kind. Nothing checked that the design has
+anything of that kind. A decision record could say why. But nothing
+asked it to name the simpler option that it rejected, and a reviewer
+needs that part.
 
 Decision: The validator warns, technology_unjustified, at a binding whose
-framework the design does not need: no element of its kind (http:
-paths, routes or gateways; messaging: channels or a dependency of
-kind messageBroker; cli: commands; ui: pages; storage: entities or
-views), no idiom of the file's stacks approving the framework, and
-no decision that justifies it. A decision justifies a binding when
-the binding names it under decidedIn (origin decided, as any
-element) and the decision satisfies a requirement and names under
+framework the design does not need. Such a binding has none of these
+three things.
+- An element of its kind. For http, that is paths, routes or
+  gateways. For messaging, it is channels or a dependency of kind
+  messageBroker. For cli, it is commands. For ui, it is pages. For
+  storage, it is entities or views.
+- An idiom of the file's stacks that approves the framework.
+- A decision that justifies it.
+A decision justifies a binding when the binding names it under
+decidedIn (origin decided, as any element). The decision must also
+satisfy a requirement. It must also name the simpler options
+considered and not taken, each with why. It names them under
 alternatives, a new key of a decision in the design and in an
-implementation file, the simpler options considered and not taken,
-each with why. An idiom approves technologies under a new key,
-technologies: each by a kebab-case name with why and the names
-implementation files write it under; an idiom that renders one of
-the file's stacks approves them whatever the design reads, so a
-project's own idiom of concern technologies in the idioms folder
-beside the implementation file is the organisation's baseline. A
-binding on the standard library adopts nothing and is left alone.
-An override of a shipped idiom approves nothing: it is not applied
-as an idiom of its own, so technologies on it is an error,
-idiom_part_unknown, rather than a key read nowhere. The warning names what the design lacks and the three ways to
-justify the binding, or the gaps of the decision it names.
+implementation file. An idiom approves technologies under a new key,
+technologies. Each technology has a kebab-case name, a why, and the
+names that implementation files write it under. An idiom that renders
+one of the file's stacks approves them, whatever the design reads. So
+a project's own idiom of concern technologies is the organisation's
+baseline. That idiom is in the idioms folder beside the implementation
+file. A binding on the standard library adopts nothing, and the rule
+leaves it alone. An override of a shipped idiom approves nothing. It
+is not applied as an idiom of its own. So technologies on it is an
+error, idiom_part_unknown, rather than a key read nowhere. The warning
+names what the design lacks and the three ways to justify the binding.
+Or it names the gaps of the decision that the binding names.
 
-Consequences: A binding that the design does not need is visible at once, with
-what would justify it, and a specification whose implementation
-files pass without the warning traces every framework to a design
-element, a decision with its rejected alternative or the
-organisation's baseline. A decision that justifies a technology
-has to name a requirement and an alternative, so a decision record
-written after the fact says what the technology is for. Libraries
-under libraries and servers of a deployment are not checked by this
-rule: a library is a package name the validator cannot classify,
-and a server of kind messageBroker without a dependency is a later
-rule once a server can name its decision.
+Consequences: A binding that the design does not need is visible at once, with what
+would justify it. Some implementation files of a specification pass
+without the warning. Then every framework of those files traces to one
+of three things. These are a design element, a decision with its
+rejected alternative, or the organisation's baseline. A decision that
+justifies a technology has to name a requirement and an alternative.
+So a decision record written after the fact says what the technology
+is for. This rule does not check the libraries under libraries or the
+servers of a deployment. A library is a package name that the
+validator cannot classify. A server of kind messageBroker without a
+dependency is a later rule, once a server can name its decision.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 3 has 62 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-231.yaml#/decisions/ADR-231/alternatives/1/why]
-
-**Insight:** The binding is the subject, not the library, because a binding is where an implementation file says what a framework is for, and the design says whether it has anything of that kind; a library is a package name, and a rule that warned at every library the design does not name would warn at a YAML parser as loudly as at a broker, which is the noise that gets a warning turned off. The rule asks a decision for a requirement and a rejected alternative because those are the two things a reviewer of a technology choice needs: what it is for, and what simpler thing would not do; MADR's considered options are the model, and a decision that names none has not considered the simpler thing. The baseline is an idiom, under the idiom folder's lookup and the stacks filter the idioms already have, rather than a file kind of its own, because an organisation's technology choice is one more thing decided once for every project, which is what an idiom is; it applies whatever the design reads, since an approval is about the stack, not the design. It is a warning, not an error, because the binding is not wrong, only unjustified, and an incomplete specification stays readable (docs/principles.md); the message names each way to justify it so the next step is a line in the file, not a search. An incomplete definition stays readable: a decidedIn naming no decision is the origin check's error alone, and the binding is otherwise read as it is.
+**Insight:** The binding is the subject, not the library. A binding is where an implementation file says what a framework is for. The design says whether it has anything of that kind. A library is a package name. A rule could warn at every library that the design does not name. That rule would warn at a YAML parser as loudly as at a broker. That noise gets a warning turned off. The rule asks a decision for a requirement and a rejected alternative. A reviewer of a technology choice needs those two things: what it is for, and what simpler thing would not do. MADR's considered options are the model. A decision that names none has not considered the simpler thing. The baseline is an idiom, and not a file kind of its own. It uses the idiom folder's lookup and the stacks filter that the idioms already have. An organisation's technology choice is one more thing decided once for every project, and that is what an idiom is. It applies whatever the design reads, since an approval is about the stack, not the design. It is a warning, not an error. The binding is not wrong, only unjustified, and an incomplete specification stays readable (docs/principles.md). The message names each way to justify it. So the next step is a line in the file, not a search. An incomplete definition stays readable. A decidedIn that names no decision is the origin check's error alone. The validator otherwise reads the binding as it is.
 
 ### ADR-232: specarch compare writes one table of alternative implementation files from their test results, scans and measurements, each input paired with its implementation on the command line, every missing result a gap in its cell, and the comparison cited by a decision as a document source
 
@@ -21684,67 +21678,66 @@ Status: proposed, 2026-11-04.
 
 Rests on: [ADR-230](#adr-230-a-test-run-is-a-record-beside-the-specification-with-each-result-mapped-to-a-test-of-the-specification-specarch-log-test-run-imports-a-junit-xml-file-under-records-as-its-evidence-keeps-a-result-that-maps-to-no-test-and-reports-it-and-opens-a-defect-for-a-failure-only-when-asked-the-testruns-document-writes-the-runs-and-the-failures-per-element-and-per-requirement-run-by-run), [ADR-221](#adr-221-does-a-decision-name-the-change-request-it-settles-under-answers-a-link-from-the-specification-to-a-record-or-does-the-changes-decision-name-the-decision-record-while-the-specification-stays-silent-about-records).
 
-Context: A specification may have several implementation files, one per
-stack or one per alternative of a stack, and a team often builds
-two before choosing one. The choice is a decision, and its evidence
-is scattered: the test results of each build, the scan of each
-software bill of materials, the libraries and their licences, and
-what only a person or a CI job measures, such as the build time,
-the lines of code, the steps of a deploy and the latency and
-throughput under load. A test-run record (ADR-230) names its
-environment and build but not an implementation file. No element of
-the meta-model states a latency or a throughput as a number: a
-requirement of kind quality states it in words, a monitor's
-objective is a sentence, and an implementation file's
-testing.performance is prose. A decision cites a source declared
-under sources, or a communication record (ADR-220, ADR-221).
+Context: A specification may have several implementation files, one per stack
+or one per alternative of a stack. A team often builds two before it
+chooses one. The choice is a decision, and its evidence is in many
+places. It is in the test results of each build and the scan of each
+software bill of materials. It is in the libraries and their licences.
+It is also in what only a person or a CI job measures. Examples are
+the build time, the lines of code, the steps of a deploy, and the
+latency and throughput under load. A test-run record (ADR-230) names
+its environment and build but not an implementation file. No element
+of the meta-model states a latency or a throughput as a number. A
+requirement of kind quality states it in words. A monitor's objective
+is a sentence. An implementation file's testing.performance is prose.
+A decision cites a source declared under sources, or a communication
+record (ADR-220, ADR-221).
 
 Decision: specarch compare <folder> <implementation>... reads implementation
-files of the specification, each named by its file name without
-.specarch-implementation.yaml, and for each the inputs its options
-give as <name>=<value>, once per implementation: --test-run, a
-test-run record, or --results, a JUnit XML file mapped as log
-test-run maps it; --scan, grype's or osv-scanner's JSON; and
---measurements, a JSON file holding buildSeconds, linesOfCode,
-deploySteps and, per requirement, latency and throughput as a value,
-a unit and how it was measured. Every input file is under records/,
-and the comparison keeps the path and SHA-256 of each. The table
-has a summary, then one row per derived case that is chosen or
-covered (failed over passed over skipped, from the results of the
-tests covering it), per measured requirement and quantity with the
-requirement's statement, per library, per scan finding, then the
-inputs and the gaps. A missing result is a gap: written gap in its
-cell, with its reason, and listed with the option that fills it; it
-never stops the command. An input that is given but wrong (outside
-records/, not of its format, naming what the specification does not
-have) is refused with exit 1, as log test-run refuses it. Without
---out the Markdown goes to standard output; with --out the command
-writes comparison.md and comparison.json and prints the sources
-entry, kind document, with the SHA-256 of comparison.json as its
-edition, that a decision's cites names.
+files of the specification. The command names each one by its file
+name without .specarch-implementation.yaml. For each one, its options
+give the inputs as <name>=<value>, once per implementation.
+- --test-run gives a test-run record.
+- --results gives a JUnit XML file, mapped as log test-run maps it.
+- --scan gives grype's or osv-scanner's JSON.
+- --measurements gives a JSON file. It holds buildSeconds,
+  linesOfCode and deploySteps. Per requirement, it holds latency and
+  throughput, each as a value, a unit and how it was measured.
+Every input file is under records/, and the comparison keeps the path
+and SHA-256 of each. The table has a summary first. Then it has rows
+in this order.
+- One row per derived case that is chosen or covered. Its result
+  comes from the results of the tests that cover it. A failure goes
+  over a pass, and a pass goes over a skip.
+- One row per measured requirement and quantity, with the
+  requirement's statement.
+- One row per library.
+- One row per scan finding.
+- The inputs and the gaps.
+A missing result is a gap. Its cell holds the word gap, with its
+reason. The gap is also listed with the option that fills it. A gap
+never stops the command. An input can be given but wrong. It is
+outside records/, not of its format, or it names what the
+specification does not have. The command refuses it with exit 1, as
+log test-run refuses it. Without --out, the Markdown goes to standard
+output. With --out, the command writes comparison.md and
+comparison.json. It then prints the sources entry that a decision's
+cites names. That entry has kind document, with the SHA-256 of
+comparison.json as its edition.
 
-Consequences: A choice between implementations rests on one table whose every
-cell names where it came from, and whose empty cells say what is
-missing instead of reading as zero. The decision cites the
-comparison like any document; its edition, the SHA-256 of the JSON,
-tells a reader whether the file beside the specification is the one
-the decision read. The validator does not check that hash, nor
-that the url names a file: a comparison is a document, and a
-document source is checked as one. Latency and throughput are shown
-beside the requirement's statement, not judged against it: a person
-reads the two. A test-run record names no implementation, so the
-person running compare says which run belongs to which
-implementation each time.
+Consequences: A choice between implementations rests on one table. Every cell of it
+names where it came from. Its empty cells say what is missing, and
+they do not read as zero. The decision cites the comparison like any
+document. Its edition is the SHA-256 of the JSON. It tells a reader
+whether the file beside the specification is the one that the decision
+read. The validator does not check that hash, nor that the url names a
+file. A comparison is a document, and the validator checks a document
+source as one. Latency and throughput are shown beside the
+requirement's statement, and not judged against it. A person reads the
+two. A test-run record names no implementation. So the person who runs
+compare says each time which run belongs to which implementation.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 60 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 73 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 26 words, more than 25 for a description; sentence 6 has 50 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 34 words, more than 25 for a description; sentence 9 has 77 words, more than 25 for a description; sentence 10 has 62 words, more than 25 for a description; sentence 11 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-232.yaml#/decisions/ADR-232/why]
-
-**Insight:** The inputs are paired on the command line, by the implementation's name, rather than through a new key in the test-run record or a new record kind: either is a change to the record format, checked by both validator builds, for a link only the comparison reads, and a test run of one build may be compared again later with a third implementation. The name is the file's own, unique among a specification's implementation files (one folder per stack, the stack in the name), so the option and the column say the same thing. The test-run record is read first and JUnit XML is the fallback, as the request asked, through the same mapping log test-run uses, so a testcase maps to the same test either way. A derived case comes from the validator's own derivation, the cases the tests' covers name, so the comparison and the test plan count the same cases. A failure wins over a pass in a case's cell, since one failing test of a case means the case is not shown met. The measurements are a plain JSON file read only by this command, with every key fixed and no other read, rather than a versioned format or a record kind: they are an input of one command, and a value of a person's own measuring; the command definition holds the shape. JSON and not YAML, because every YAML file under records/ is read as a record and would fail the validator, and a CI job writes JSON as readily. Latency and throughput are not parsed from a requirement's words into a threshold, because a parse that misreads a sentence makes a verdict that reads as a fact; the value stands beside the statement. A scan is read in the two formats the release scan already writes, grype's and osv-scanner's JSON; osv-scanner gives a CVSS score, read into the qualitative scale of CVSS v3.1 so both columns speak the same words; its None, a score of 0.0, is written negligible, grype's word for a finding of no practical severity, because one list of words counts both scanners' findings and a finding a scanner lists is still a row the reader sees. The comparison is cited as a source of kind document rather than as a record: a citation of a record is for what a stakeholder said (ADR-220), and docs/maintenance.md allows the specification to point back at records only there and for a change request a decision answers (ADR-221); a comparison is evidence written from records, which is what a document source is. A given input that is wrong is refused, not shown as a gap, because a wrong file read as missing would hide the mistake behind a mark the reader takes as known.
+**Insight:** The inputs are paired on the command line, by the implementation's name. They are not paired through a new key in the test-run record or a new record kind. Either one is a change to the record format, which both validator builds check. That change would be for a link that only the comparison reads. Also, a test run of one build may be compared again later with a third implementation. The name is the file's own. It is unique among a specification's implementation files (one folder per stack, the stack in the name). So the option and the column say the same thing. The test-run record is read first, and JUnit XML is the fallback, as the request asked. Both go through the same mapping that log test-run uses. So a testcase maps to the same test either way. A derived case comes from the validator's own derivation, the cases that the tests' covers name. So the comparison and the test plan count the same cases. A failure wins over a pass in a case's cell. One failing test of a case means that the case is not shown met. The measurements are a plain JSON file, and only this command reads it. Every key is fixed, and the command reads no other key. It is not a versioned format or a record kind. It is an input of one command, and a value of a person's own measuring. The command definition holds the shape. It is JSON and not YAML, because the validator reads every YAML file under records/ as a record. A measurements file in YAML would fail the validator. A CI job writes JSON as readily. The command does not parse latency and throughput from a requirement's words into a threshold. A parse that misreads a sentence makes a verdict that reads as a fact. The value stands beside the statement. A scan is read in the two formats that the release scan already writes, grype's and osv-scanner's JSON. osv-scanner gives a CVSS score. The command reads it into the qualitative scale of CVSS v3.1, so both columns speak the same words. Its None, a score of 0.0, is written negligible. That is grype's word for a finding of no practical severity. One list of words counts the findings of both scanners. A finding that a scanner lists is still a row that the reader sees. The comparison is cited as a source of kind document, and not as a record. A citation of a record is for what a stakeholder said (ADR-220). docs/maintenance.md allows the specification to point back at records only there, and for a change request that a decision answers (ADR-221). A comparison is evidence written from records, and that is what a document source is. The command refuses a given input that is wrong, and does not show it as a gap. A wrong file read as missing would hide the mistake behind a mark that the reader takes as known.
 
 **Note:** From Common Vulnerability Scoring System v3.1, Specification Document, 3.1, clause 5: The qualitative severity rating scale: None 0.0, Low 0.1 to 3.9, Medium 4.0 to 6.9, High 7.0 to 8.9, Critical 9.0 to 10.0. <https://www.first.org/cvss/v3.1/specification-document>
 
@@ -21754,72 +21747,72 @@ Status: proposed, 2026-11-04.
 
 Rests on: [ADR-062](#adr-062-a-specification-names-how-its-properties-go-on-the-wire-with-one-rule-infowirenames-snake_case-which-the-validator-extract-openapi-merge-and-generate-openapi-all-apply-through-one-function), [ADR-213](#adr-213-specarch-derive-drafts-the-fixture-input-and-expect-the-design-fixes---fill-adds-them-to-tests-that-have-none-and-the-test-plan-counts-the-tests-generated-with-a-body), [ADR-230](#adr-230-a-test-run-is-a-record-beside-the-specification-with-each-result-mapped-to-a-test-of-the-specification-specarch-log-test-run-imports-a-junit-xml-file-under-records-as-its-evidence-keeps-a-result-that-maps-to-no-test-and-reports-it-and-opens-a-defect-for-a-failure-only-when-asked-the-testruns-document-writes-the-runs-and-the-failures-per-element-and-per-requirement-run-by-run).
 
-Context: The tests target writes a stack's tests, which run through a
-harness the project writes: they insert records, sign a caller in
-and send a request from inside the project. A system delivered to a
-customer is accepted in the customer's environment, run by people
-who have neither the project's code nor its harness, and who are
-asked to show which paths of the specification work there: the
-golden paths, the red paths and the paths no test covers yet.
-Their answer is usually a spreadsheet of manual checks. The
-specification already holds what such a run needs: each test's
-input and expected answer in the design's vocabulary, and, for a
-case no test covers, the draft derive writes with the call the
-design fixes (ADR-213). A deployment of an implementation file
-names, per environment, the servers and their addresses (ADR-136).
+Context: The tests target writes a stack's tests. They run through a harness
+that the project writes. They insert records, sign a caller in and
+send a request from inside the project. A system delivered to a
+customer is accepted in the customer's environment. The people who run
+that test have neither the project's code nor its harness. They must
+show which paths of the specification work there. These are the golden
+paths, the red paths and the paths that no test covers yet. Their
+answer is usually a spreadsheet of manual checks. The specification
+already holds what such a run needs. It holds each test's input and
+expected answer in the design's vocabulary. For a case that no test
+covers, it holds the draft that derive writes, with the call that the
+design fixes (ADR-213). A deployment of an implementation file names,
+per environment, the servers and their addresses (ADR-136).
 
-Decision: specarch generate tests --package <environment> --out <folder>
-writes one file, specarch-test-package.yaml, built into the program
-and through no plug-in, since a package belongs to no stack. Its
-cases are every test of the specification and every chosen derived
-case no test covers, drafted as derive drafts it and named as derive
-names it, each with its element: the test, or for a derived case
-the element of its subject. A case is a request, the method, the
-path with its path parameters written in, the query, the header and
-cookie parameters and the JSON body, with the caller's role, the
-fixture's records and the status and body fields expected; or the
-reason it cannot run from outside: no request the specification
-gives, a command or a page, a handshake's envelope, a streamed file,
-a caller with properties of its own, an outcome only the state
-after shows, a denied case with no caller, or an API served in the
-dxlib dialect. A body's properties are named as info.wireNames puts
-them on the wire (ADR-062). The state after and the messages emitted are named as
-not checked. The servers are those of the deployments in that
+Decision: specarch generate tests --package <environment> --out <folder> writes
+one file, specarch-test-package.yaml. The program has it built in, and
+it uses no plug-in, since a package belongs to no stack. Its cases are
+every test of the specification and every chosen derived case that no
+test covers. A derived case is drafted as derive drafts it and named
+as derive names it. Each case has its element: the test, or for a
+derived case the element of its subject. A case is a request, with
+these parts.
+- The method.
+- The path, with its path parameters written in.
+- The query, the header and cookie parameters, and the JSON body.
+- The caller's role and the fixture's records.
+- The status and body fields expected.
+Or a case is the reason why it cannot run from outside. These are the
+reasons.
+- The specification gives no request.
+- It is a command or a page.
+- It is a handshake's envelope or a streamed file.
+- It has a caller with properties of its own.
+- It has an outcome that only the state after shows.
+- It is a denied case with no caller.
+- It is an API served in the dxlib dialect.
+A body's properties are named as info.wireNames puts them on the wire
+(ADR-062). The package names the state after and the messages emitted
+as not checked. The servers are those of the deployments in that
 environment that answer requests. A question that blocks only tests
-holds back those tests, listed under held, and every other gate is
-the target's own.
+holds back those tests, listed under held. Every other gate is the
+target's own.
 
-specarch run <package> --results <file> runs the cases in order
-against --base-url, the server --server names, or the package's one
-server. A role signs in with the headers a --callers file gives it;
-a case that needs records runs the program --setup names first,
-with the records as JSON on its standard input. A case without
-what it needs is skipped, naming what is missing. The results are
-JUnit XML, one testcase per case named as the case, with no time,
-and specarch log test-run maps a derived case's name to its
-subject's element.
+specarch run <package> --results <file> runs the cases in order. It
+runs them against --base-url, the server that --server names, or the
+package's one server. A role signs in with the headers that a
+--callers file gives it. A case can need records. Then the program
+that --setup names runs first, with the records as JSON on its
+standard input. A case without what it needs is skipped, and the
+results name what is missing. The results are JUnit XML, with one
+testcase per case named as the case, and with no time. specarch log
+test-run maps a derived case's name to its subject's element.
 
 Consequences: A customer's tester runs the specification's paths with one program
-and two files of their own: the callers file and, when a case needs
-records, the setup program. Nothing of theirs goes into the package,
-and nothing of the specification but what the run needs goes to
-them. A case the package cannot run is in the results as skipped
-with its reason, so the results say what was not shown and why. A
-derived case runs as derive drafts it, so its result shows what the
-design fixes before anyone writes the test; once a person writes the
-test under the same name, the same result maps to it. The package is
-as current as the specification it was made from, and generate
---check compares it as every target's output.
+and two files of their own. These are the callers file and, when a
+case needs records, the setup program. Nothing of theirs goes into the
+package. Of the specification, only what the run needs goes to them. A
+case that the package cannot run is in the results as skipped, with
+its reason. So the results say what was not shown and why. A derived
+case runs as derive drafts it. So its result shows what the design
+fixes before anyone writes the test. Later a person can write the test
+under the same name. Then the same result maps to it. The package is
+as current as the specification that it was made from. generate
+--check compares it as it compares every target's output.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-233.yaml#/decisions/ADR-233/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 92 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 11 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-233.yaml#/decisions/ADR-233/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 4 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-233.yaml#/decisions/ADR-233/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 76 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; sentence 8 has 50 words, more than 25 for a description; sentence 9 has 42 words, more than 25 for a description; sentence 10 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-233.yaml#/decisions/ADR-233/why]
-
-**Insight:** The package is data run by the specarch program rather than a script of its own, because a script needs an interpreter on the customer's host and a request with a JSON body checked field by field needs a parser: a POSIX shell with curl has none, and Python or a Go source file needs a runtime the customer's hosts may not allow, while the specarch program is one static binary already released for each platform. It is built in, because a plug-in is looked up by the stack of an implementation file and a package that runs from outside belongs to none. Derived cases are run, not only listed, because the request asked that every derived path run, and a draft's call is what the design fixes (ADR-213); a draft whose call derive does not draft is skipped with that reason. No credential goes into the package because it is handed to people outside the team and kept beside the results; the callers file and the setup program stay with whoever runs the environment. The results are JUnit XML, the format log test-run reads (ADR-230). JUnit XML has no published standard; Ant's schema, the one most tools follow, requires time, timestamp and hostname, to show how long each test took and when and where the suite ran. The file leaves them out: the instant is what log test-run records with its offset (--at), which Ant's timestamp lacks; the host is no environment of the specification; and the durations are on the progress lines. Without them the file changes only with the outcomes and the answers, so a conformance case can compare it and its digest in the test-run record says what was shown; the readers it is for, log test-run and the CI servers that show JUnit XML, read a file without them. The derived cases of rank other are listed as left out, with why, and not run, as the test plan lists them: running every case of every subject is the exhaustive testing the sampling by risk exists to avoid (ISO/IEC/IEEE 29119-1, 4.1.6). A held test is listed rather than run as far as it goes, because a test with a part still undecided would show a result for a path nobody has agreed on.
+**Insight:** The package is data that the specarch program runs, and not a script of its own. A script needs an interpreter on the customer's host. A request with a JSON body, checked field by field, needs a parser. A POSIX shell with curl has none. Python or a Go source file needs a runtime that the customer's hosts may not allow. The specarch program is one static binary, already released for each platform. It is built in, because the run looks up a plug-in by the stack of an implementation file. A package that runs from outside belongs to no stack. Derived cases are run, not only listed. The request asked that every derived path run, and a draft's call is what the design fixes (ADR-213). A draft whose call derive does not draft is skipped with that reason. No credential goes into the package. The package goes to people outside the team, and they keep it beside the results. The callers file and the setup program stay with the person who runs the environment. The results are JUnit XML, the format that log test-run reads (ADR-230). JUnit XML has no published standard. Ant's schema is the one that most tools follow. It requires time, timestamp and hostname, to show how long each test took and when and where the suite ran. The file leaves them out, for three reasons. The instant is what log test-run records with its offset (--at), and Ant's timestamp lacks that offset. The host is no environment of the specification. The durations are on the progress lines. Without them, the file changes only with the outcomes and the answers. So a conformance case can compare it. Its digest in the test-run record says what was shown. Its readers are log test-run and the CI servers that show JUnit XML. They read a file without those attributes. The derived cases of rank other are listed as left out, with why, and not run, as the test plan lists them. Running every case of every subject is exhaustive testing. The sampling by risk exists to avoid that (ISO/IEC/IEEE 29119-1, 4.1.6). A held test is listed, and not run as far as it goes. A test with a part still undecided would show a result for a path that nobody has agreed on.
 
 **Note:** From ISO/IEC/IEEE 29119-3, Software and systems engineering, Software testing, Part 3, Test documentation, 2021, clause 8: Actual results, test results and the test execution log are dynamic test documentation items: what was run, when, and with what outcome. <https://www.iso.org/standard/79429.html>
 

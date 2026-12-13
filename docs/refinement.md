@@ -2,12 +2,13 @@
 
 A specification is rarely written from nothing. Most start from what exists:
 a prose document, a running system, a folder of code. SpecArch reads such a
-source into a specification that says exactly what the source supports, marks
-how each element is known, lists what is still unknown as questions to the
-people who can answer them, and refuses to generate code until the questions
-are answered and the people the system is for have read and approved the
-result in document form. This document is the design of that path. Most of it is built; the
-last section says what is built and what the dispatcher queues next.
+source into a specification that says exactly what the source supports. It
+marks how each element is known. It lists what is still unknown as questions
+to the people who can answer them. It refuses to generate code until the
+questions have answers. It also refuses until the people the system is for
+have read the result as documents and approved it. This document is the
+design of that path. Most of it is built; the last section says what is
+built and what the dispatcher queues next.
 
 The path is:
 
@@ -35,46 +36,47 @@ The path is:
   specification, open questions marked in place. The stakeholders read
   them. That is how a specification is reviewed: in the form its readers
   will use.
-- Code: `specarch approve` records that a stakeholder read current
-  documents and approves this exact specification; `specarch generate` refuses to run
+- Code: `specarch approve` records that a stakeholder read current documents
+  and approves this exact specification. `specarch generate` refuses to run
   without that record, or while a question blocks what the target reads.
 - Acceptance: a build, a marked draft or the approved output, is put in
-  front of the people who will use the system, who see it there first and
-  not in the documents. A remark is a change request or a defect record
-  with the build it is against, where it was seen, what was observed and
-  expected, and its cause; it comes back into the specification as a
-  decision, a question or a rejection, and the next build carries the
+  front of the people who will use the system. They see the system there
+  first and not in the documents. A remark is a change request or a defect
+  record. It holds the build it is against, where it was seen, what was
+  observed and expected, and its cause. It comes back into the specification
+  as a decision, a question or a rejection. The next build carries the
   change (`docs/acceptance.md`). The path is a loop, not a line, because a
   specification is never complete.
 
-The standards behind it are ISO/IEC/IEEE 29148:2018, whose rule for a complete
-set of requirements is that it holds no "to be defined", "to be specified" or
-"to be resolved" clause, and that resolving them is iterative within a time
-set by risk (5.2.6); the same standard counts closure of such items as a
-measure of the requirements work (6.6.3) and makes requirements validation
-subject to approval by the project authority and the key stakeholders
-(6.3.3.6). IEEE Std 830-1998, which 29148 replaced, said what a "to be
-determined" item must carry: why it is open, what must be done to close it,
-who is responsible and by when (4.3.3). An open question in SpecArch is that
-item, with those fields. The decision that closes one is an architecture
-decision record in the form of Michael Nygard.
+The standard behind it is ISO/IEC/IEEE 29148:2018. Its rule for a complete
+set of requirements is that the set holds no "to be defined", "to be
+specified" or "to be resolved" clause. It says that you resolve them
+iteratively within a time set by risk (5.2.6). It counts closure of such
+items as a measure of the requirements work (6.6.3). It makes requirements
+validation subject to approval by the project authority and the key
+stakeholders (6.3.3.6). 29148 replaced IEEE Std 830-1998. That standard said
+what a "to be determined" item must carry. That is why it is open, what must
+be done to close it, who is responsible and by when (4.3.3). An open
+question in SpecArch is that item, with those fields. The decision that
+closes one is an architecture decision record in the form of Michael Nygard.
 
 ## Why a question, and not a placeholder
 
-The Low IQ Tax principle (`docs/principles.md`, rule 6) forbids placeholders:
-nothing half-defined is accepted as defined. A value typed in to make the
-schema pass ("TBD", "14 days (check this)", a made-up permission) is exactly
-the thing the rule is against, because it looks like data and every tool
-downstream treats it as data.
+The Low IQ Tax principle (`docs/principles.md`, rule 6) forbids
+placeholders: nothing half-defined is accepted as defined. Someone can type
+in a value to make the schema pass ("TBD", "14 days (check this)", a made-up
+permission). The rule is against exactly this, because it looks like data
+and every tool downstream treats it as data.
 
 An open question is the opposite of a placeholder. It says, in the
 specification itself, that something is not known, what it is, who decides
 it, and what cannot be finished until it is. The validator treats the
-question as the only licence for an element to be incomplete: a required key
+question as the only licence for an element to be incomplete. A required key
 may be missing exactly where a question says it is unknown, and nowhere
-else. So the "partial mode" the requirement asked for needs no switch. A specification with
-open questions is a partial specification; one without is complete. There is
-nothing to turn on, and no second set of rules to learn (principle 8).
+else. So the "partial mode" the requirement asked for needs no switch. A
+specification with open questions is a partial specification; one without is
+complete. There is nothing to turn on, and no second set of rules to learn
+(principle 8).
 
 ## Open questions
 
@@ -92,18 +94,18 @@ object whose key is an ID in the usual form, such as `Q-12` or `OPEN-3`.
 | `names` | for a question that blocks one key a reader left out: the name the source gives there, such as the operation a workflow's trigger names, which only another surface declares; `specarch merge` writes it at the key and leaves the question out once a tree declares an element of that name |
 | `why`, `cites` | why the question arises, and where in the source the ambiguity is |
 
-The three priorities follow 29148's note that the time to resolve an open
-item is set by risk and dependency. `must` is the item everything depends
+29148 notes that risk and dependency set the time to resolve an open item.
+The three priorities follow that note. `must` is the item everything depends
 on, `could` the one nothing does.
 
 ### Where a question is written
 
-A question is written in the folder of the stage it is about, with the
-elements it blocks: a question about a requirement under `requirements/`,
-one about an entity under `design/`. A stage that has no folder has its
-questions in the root file, like its other sections. `questions` is the one
-section that every stage folder may hold; the loader merges them into one
-section, and the validator checks that a question sits in the stage of what
+You write a question in the folder of the stage it is about, with the
+elements it blocks. A question about a requirement is under `requirements/`,
+and one about an entity is under `design/`. A stage that has no folder has
+its questions in the root file, like its other sections. `questions` is the
+one section that every stage folder may hold. The loader merges them into
+one section. The validator checks that a question sits in the stage of what
 it blocks (`question_stage`). A question that blocks two stages is two
 questions.
 
@@ -122,18 +124,18 @@ questions.
   the element. A response's `problem`, which a response must name once the
   specification declares problem types, is such a key.
 
-An element that is not even known by name is not blocked by pointer; the
-question blocks its section and names it in the question text. Writing an
-element as an empty mapping and blocking it, or blocking its section, are
-not two ways to say one thing: the first says the element exists and is
-referred to (a relation may target it), the second says the section is not
-yet complete.
+An element can be unknown even by name. Such an element is not blocked by a
+pointer. The question blocks its section and names it in the question text.
+You can write an element as an empty mapping and block it, or block its
+section. These are not two ways to say one thing. The first says that the
+element exists and something refers to it (a relation may target it). The
+second says that the section is not yet complete.
 
-The pointer's section and name must resolve; after them, the key tokens must
-resolve down to at most one missing leaf, which is the key the question is
-about (`question_block`). The covering applies to `must` questions only: a
-`should` question is about an element that is written, so a key missing at
-its pointer is an ordinary error.
+The section and name of the pointer must resolve. After them, the key tokens
+must resolve down to at most one missing leaf, which is the key that the
+question is about (`question_block`). The covering applies to `must`
+questions only. A `should` question is about an element that is written, so
+a key missing at its pointer is an ordinary error.
 
 ### What the validator does with them
 
@@ -141,22 +143,23 @@ its pointer is an ordinary error.
   after every edit, and a list of a hundred known questions would bury
   the errors. The count goes into the summary line on standard error:
   `specarch: 1 input checked: 0 errors, 2 warnings, 12 open questions`.
-- A required key missing at or under a pointer a `must` question blocks is
-  covered: it is not reported, and `gaps` lists it under the question
-  instead. A pointer to an element, written out in part or only by name,
-  covers what is missing at or under it; a pointer to a key that is not
-  there covers that key alone. So is a
-  warning about the blocked element (its acceptance criteria, its
-  traceability, its missing test cases), a permission no role grants when
-  the question blocks that permission, and a schema or a view named like
-  an entity, or a schema like a view, when the question blocks that schema
-  or view, as `merge` writes and asks it (ADR-132). A wrong value next to
-  the gap is still an error.
-- The rules: `question_block` (every `blocks` entry is a stage, a section,
-  or a pointer that resolves as described), `stakeholder` (`decidedBy` is a
-  stakeholder of the specification), `question_stage` (the question sits in
-  the stage of what it blocks) and `question_answered` (an accepted decision
-  that `answers` a question which is still open; below).
+- A required key can be missing at or under a pointer that a `must` question
+  blocks. Such a key is covered: it is not reported, and `gaps` lists it
+  under the question instead. A pointer to an element, written out in part
+  or only by name, covers what is missing at or under it. A pointer to a key
+  that is not there covers that key alone. So is a warning about the blocked
+  element (its acceptance criteria, its traceability, its missing test
+  cases). So is a permission that no role grants, when the question blocks
+  that permission. So are a schema or view named like an entity, and a
+  schema like a view, when the question blocks that schema or view. `merge`
+  writes and asks it that way (ADR-132). A wrong value next to the gap is
+  still an error.
+- The rules are these. `question_block`: every `blocks` entry is a stage, a
+  section, or a pointer that resolves as described. `stakeholder`:
+  `decidedBy` is a stakeholder of the specification. `question_stage`: the
+  question sits in the stage of what it blocks. `question_answered`: an
+  accepted decision that `answers` a question which is still open (see
+  below).
 
 ## Origin: how an element is known
 
@@ -168,23 +171,23 @@ Every element that may carry `why` and `cites` may carry `origin`:
 | `inferred` | the source does not say it; it was concluded from evidence, such as code, data or the source's silence | `why`, saying from what and how (`origin_reason`) |
 | `decided` | a stakeholder decided it, answering a question or correcting the source | `decidedIn`, the decision record (`origin_decision`) |
 
-The three words the requirement used were stated, inferred and missing. Missing is not a
-value of `origin`, because a missing element has no element to put the value
-on: the open question is the missing mark, and it carries what a mark could
-not (who decides, what it blocks). The third value is instead `decided`,
-which is where every answered question ends up, so that a reader can tell
-what the source said from what a stakeholder settled.
+The three words the requirement used were stated, inferred and missing.
+Missing is not a value of `origin`, because a missing element has no element
+to put the value on. The open question is the missing mark. It carries what
+a mark could not: who decides and what it blocks. The third value is instead
+`decided`, which is where every answered question ends up. So a reader can
+tell what the source said from what a stakeholder settled.
 
 An element without `origin` was written spec-first, as every element of
-SpecArch's own specification is. A specification built from sources says
-so once, in its root file, with `info.tracksOrigin: true`; from then on every
-element of a section that has no `origin` is reported, as a warning
-(`origin_missing`), since the stage's unfinished work is to say where each
-thing came from. The trigger is declared, not inferred from the presence of
-one `origin` somewhere, so that one marked element never turns a quiet
+SpecArch's own specification is. A specification built from sources says so
+once, in its root file, with `info.tracksOrigin: true`. From then on, every
+element of a section that has no `origin` gets a warning (`origin_missing`).
+The unfinished work of the stage is to say where each thing came from. You
+declare the trigger. The validator does not infer it from the presence of
+one `origin` somewhere. So one marked element never turns a quiet
 specification into three hundred warnings. The warning covers the named
-objects of the sections, and a section that is one element, such as
-`caller` or `session`, as that element; a field, a parameter or a step
+objects of the sections. It covers a section that is one element, such as
+`caller` or `session`, as that element. A field, a parameter or a step
 inherits the origin of the element that holds it unless it says otherwise.
 `theme` and `accessibility`, which carry neither `why` nor `cites`, have no
 origin and are not covered.
@@ -203,89 +206,92 @@ decision records the specification already keeps, with two more fields:
 | `answers` | the questions this decision answers, by ID |
 | `decidedBy` | the stakeholder who decided, by key; required with `answers` |
 
-The record's `context` carries the question, `decision` the answer,
-`consequences` the elements written or changed because of it, `date` when,
-and `cites` the material the answer rests on. An answer the stakeholder gave
-in words, typed in the agent queue's panel or said in a meeting, is declared
-as a source of kind `interview` with its date; a document they provided is a
-source of kind `document`. The affected elements then carry
-`origin: decided` and `decidedIn: ADR-021`, and the question is removed from
-the specification, because it is no longer true that the thing is unknown.
+The `context` of the record carries the question, and `decision` carries the
+answer. `consequences` carries the elements written or changed because of
+it. `date` says when, and `cites` names the material that the answer rests
+on. A stakeholder can give an answer in words, typed in the panel of the
+agent queue or said in a meeting. It is declared as a source of kind
+`interview` with its date. A document that they provided is a source of kind
+`document`. The affected elements then carry `origin: decided` and
+`decidedIn: ADR-021`. The question is removed from the specification,
+because it is no longer true that the thing is unknown.
 
-So who, when and from what are the decision's `decidedBy`, `date` and
-`cites`; the question's ID lives on in `answers`, as text, since the question
-itself is gone. The validator refuses an accepted decision that `answers` a
-question still present (`question_answered`): either the question is open,
-and the decision is `proposed`, or it is answered, and the question goes.
+So who, when and from what are the `decidedBy`, `date` and `cites` of the
+decision. The ID of the question lives on in `answers`, as text, since the
+question itself is gone. The validator refuses an accepted decision that
+`answers` a question which is still present (`question_answered`). Either
+the question is open and the decision is `proposed`, or it is answered and
+the question goes.
 
 `specarch decide` does the two edits in one step (ADR-155):
 
     specarch decide Q-12 --by head-librarian --answer "14 days, as for an ordinary copy." --source head-librarian-interview spec
 
 It writes the record as `design/decisions/<ID>.yaml`, a file of its own
-under the next ID (`ADR-` and the largest number any decision carries
-plus one, at least three digits), accepted and dated `--date` or today:
-the question as its title, the question with its options, what it blocked
-and its Insight as the context, the answer as the decision, the entries
-to be written from it as the consequences, the question's ID under
-`answers` and the role under `decidedBy`; with `--source` the record is
-stated and cites that source with the answer as what it says. It takes the
-question's entry out of the file that holds it by editing the text, the
-way the marks are written: the lines from the problem marks above its key
-to the last line of its value, and the `questions` key with them when the
-entry was its only one; a file left with nothing but blank and comment
-lines is removed, and an entry not in block style is refused with its
-line, to be taken out by hand. Then it prints one line per entry the
-question blocked, with the file and line of the deepest entry that exists
-and the keys missing there, and what the entry is to carry:
+under the next ID. The ID is `ADR-` and the largest number that any decision
+carries plus one, at least three digits. The record is accepted and dated
+`--date` or today. Its title is the question. Its context is the question
+with its options, what it blocked and its Insight. Its decision is the
+answer. Its consequences are the entries to be written from it. `answers`
+holds the ID of the question and `decidedBy` holds the role. With
+`--source`, the record is stated and cites that source with the answer as
+what it says. It takes the entry of the question out of the file that holds
+it by editing the text, the way it writes the marks. It removes the lines
+from the problem marks above its key to the last line of its value. It also
+removes the `questions` key with them when the entry was its only one. It
+removes a file that is left with nothing but blank and comment lines. It
+refuses an entry that is not in block style, with its line, so that you take
+it out by hand. Then it prints one line per entry that the question blocked.
+The line has the file and line of the deepest entry that exists and the keys
+missing there, and what the entry is to carry:
 
     requirements/all.yaml:4: #/requirements/CASE-1/priority: write priority from ADR-002; mark #/requirements/CASE-1 with origin: decided and decidedIn: ADR-002
 
 A question may block a decision, such as which engine to use inside a stack
-an earlier decision set. No decision is decided by another
-(`origin_decision`), so the new record rests on the blocked one instead:
-decide writes `restsOn` with it in the record, and prints that the blocked
-decision keeps its own origin, or is set to `status: superseded` with
-`supersededBy` the new record when the answer replaces it (ADR-208). A
-specification on a meta-model before 1.0 has no `restsOn`, and the line says
-to add it after `specarch upgrade`:
+an earlier decision set. No decision decides another (`origin_decision`), so
+the new record rests on the blocked one instead. decide writes `restsOn`
+with it in the record. It prints that the blocked decision keeps its own
+origin. When the answer replaces it, it sets it to `status: superseded` with
+`supersededBy` the new record (ADR-208). A specification on a meta-model
+before 1.0 has no `restsOn`, and the line says to add it after
+`specarch upgrade`:
 
     design/all.yaml:10: #/decisions/ADR-001: ADR-002 rests on ADR-001, written as restsOn in its record; ADR-001 keeps its own origin, since a decision is not decided by another decision, or, when ADR-002 replaces it, set status: superseded and supersededBy: ADR-002 on ADR-001
 
-The command writes nothing into those entries: the answer is prose and the
-entry is data, so what the answer becomes there is the agent's reading of
-it, which the validator checks. From that run on, the keys a `must`
-question covered are errors at their entries until they are written. It
-refuses a question ID the specification does not hold, naming the open
-ones, a `--by` that is not a stakeholder, a `--source` the root file does
-not declare, and, when the specification tracks origin, a run without
-`--source`, since the record would be the one element without an origin;
-and it refuses a specification whose `stages` do not list design, where
-decisions live, rather than editing the root file.
+The command writes nothing into those entries. The answer is prose and the
+entry is data. So the agent reads what the answer becomes there, and the
+validator checks it. From that run on, the keys a `must` question covered
+are errors at their entries until they are written. It refuses a question ID
+that the specification does not hold, and names the open ones. It refuses a
+`--by` that is not a stakeholder and a `--source` that the root file does
+not declare. When the specification tracks origin, it refuses a run without
+`--source`, since the record would be the one element without an origin. It
+also refuses a specification whose `stages` do not list design, where
+decisions live. It does not edit the root file.
 
-A decision taken on top of earlier ones names them under `restsOn`, and
-`specarch decision why` and `specarch decision rests` print the chain
-each way (`docs/conventions.md`, Why, citations and origin).
+A decision taken on top of earlier ones names them under `restsOn`.
+`specarch decision why` and `specarch decision rests` print the chain each
+way (`docs/conventions.md`, Why, citations and origin).
 
-Decisions follow Nygard's form because they already did, and because the
-form fits: an answered question is a decision with a context (the question),
-a decision (the answer) and consequences (what changed). A decision is
-specification, not a record under `records/`, for the same reason the
-existing decisions are: it describes why the system is as it is now, and a
-later decision supersedes it rather than editing it. A change to an approved
-specification is a change request, as `docs/maintenance.md` designs; an
-answer to an open question of an unapproved one is not, since nothing was
-promised yet.
+Decisions follow the form of Nygard because they already did, and because
+the form fits. An answered question is a decision with a context (the
+question), a decision (the answer) and consequences (what changed). A
+decision is specification, not a record under `records/`, for the same
+reason as the existing decisions. It describes why the system is as it is
+now, and a later decision supersedes it rather than editing it. A change to
+an approved specification is a change request, as `docs/maintenance.md`
+designs. An answer to an open question of an unapproved one is not, since
+nothing was promised yet.
 
 ## Asking a person
 
-A question is recorded well; it also has to be asked well. People answer
-one question with a choice better than a list, so the agent asks one at a
-time, in the order that moves the most work, with an answer it
-recommends, and records each answer before it asks the next (ADR-209). The
-method comes from Spec Kit's clarify command (github.com/github/spec-kit,
-MIT), with two differences: the order is computed from the specification,
-and there is no fixed number of questions.
+A question is recorded well; it also has to be asked well. People answer one
+question with a choice better than a list. So the agent asks one at a time,
+in the order that moves the most work, with an answer that it recommends. It
+records each answer before it asks the next (ADR-209). The method comes from
+the clarify command of Spec Kit (github.com/github/spec-kit, MIT), with two
+differences. SpecArch computes the order from the specification, and there
+is no fixed number of questions.
 
     specarch gaps --next spec
 
@@ -299,12 +305,14 @@ prints, per specification given, the one open question ranked first:
 | earlier stage first | an answer in requirements shapes design, not the other way |
 | lower ID, as gaps orders IDs | so the order is the same on every run |
 
-With it go who decides, what it blocks with the keys missing there, the
-outputs it holds up, why it is asked (the question's `why`), the options,
-each with its consequences or what to explain when none is written
-(ADR-255), how many questions are open, and the `decide` line that records the answer, with `--source`
-naming the interview source the root file declares (a document source for
-a material question), or a line saying which to declare or choose:
+With it go who decides and what it blocks, with the keys missing there. It
+also shows the outputs that it holds up and why it is asked (the `why` of
+the question). It shows the options, each with its consequences, or what to
+explain when none is written (ADR-255). It shows how many questions are
+open. It gives the `decide` line that records the answer, with `--source`
+naming the interview source that the root file declares. For a material
+question it names a document source. Or it prints a line that says which
+source to declare or choose:
 
     Next question in Case (spec/specarch.yaml), ranked first of 3 open questions: Q-1 (must, decision)
 
@@ -325,13 +333,13 @@ a material question), or a line saying which to declare or choose:
 
 That is the case `gaps-next-json` as text, its folder named `spec`.
 
-With `--json` the same is under `next`, one entry per specification: the
-root file, the title, `openQuestions`, and `question` (null when none is
-open) with its fields, `consequences` keyed by the option's text beside
-`options`, `holdsUp`, `decide` as arguments and
-`recommendation: null`. The program does not recommend: the agent fills
-`recommendation` with an answer and its reason before it passes the
-object on, to a queue or to the stakeholder.
+With `--json` the same is under `next`, one entry per specification. It has
+the root file, the title, `openQuestions` and `question` (null when none is
+open). `question` has its fields, `consequences` keyed by the text of the
+option beside `options`, `holdsUp`, `decide` as arguments and
+`recommendation: null`. The program does not recommend. The agent fills
+`recommendation` with an answer and its reason before it passes the object
+on, to a queue or to the stakeholder.
 
 The procedure, which `specarch help asking` prints:
 
@@ -339,52 +347,50 @@ The procedure, which `specarch help asking` prints:
    the person at hand is not that role, pass the question on.
 2. Put that one question alone, in its own words, with what it is about
    and what it blocks.
-3. Give two to five options, the question's own or ones written from the
-   specification and its sources, each with its meaning and what choosing
-   it leads to, one marked recommended with its reason and how sure the
-   agent is, so the person can accept it in a word once every option has
-   been explained.
-4. Record the answer with the printed `decide` line: the full text of the
-   option chosen, never "yes" or "2", and `--source` the interview.
+3. Give two to five options, from the question itself or written from the
+   specification and its sources. Give each its meaning and what choosing it
+   leads to. Mark one as recommended, with its reason and how sure you are.
+   Then the person can accept it in a word after every option is explained.
+4. Record the answer with the printed `decide` line. Use the full text of
+   the option chosen, never "yes" or "2", and `--source` the interview.
 5. Write the entries `decide` lists, then `specarch validate`.
-6. Run `specarch gaps --next` again: an answer can settle other questions
-   or open new ones, so a second question is never asked from the first
-   ranking.
+6. Run `specarch gaps --next` again. An answer can settle other questions or
+   open new ones. So you never ask a second question from the first ranking.
 
 An option is never put by its ID alone: "is A-1 ok?" cannot be answered,
-since the person knows neither what A-1 is nor what choosing it leads to.
-In the message the person reads, the agent says what the question is
-about and why it must be decided now, what each option is in the
-system's own terms, what each leads to (what changes, what it costs, what
-it makes easier or harder later, what is hard to undo, who is affected),
-and which it recommends and why, and only then asks. What each option
-leads to is written once beside the question, under `consequences` keyed
-by the option's text, so every agent and every person who asks tells the
-same thing and a reviewer reads it with the specification; validate warns
-of an option of a `must` or `should` decision question without it
-(`question_consequences`, ADR-255). The rule is in the agent guide,
-AGENTS.md and the skill that `specarch skill --out` writes into a
-project, so a new project's agents have it from the start.
+since the person knows neither what A-1 is nor what choosing it leads to. In
+the message that the person reads, the agent says what the question is about
+and why it must be decided now. It says what each option is in the terms of
+the system, and what each leads to. That means what changes, what it costs
+and what it makes easier or harder later. It also means what is hard to undo
+and who is affected. It says which option it recommends and why, and only
+then asks. You write what each option leads to once beside the question,
+under `consequences` keyed by the text of the option. So every agent and
+every person who asks tells the same thing, and a reviewer reads it with the
+specification. validate warns of an option of a `must` or `should` decision
+question without it (`question_consequences`, ADR-255). The rule is in the
+agent guide, AGENTS.md and the skill that `specarch skill --out` writes into
+a project. So the agents of a new project have it from the start.
 
 It stops when no `must` or `should` question is left, or when the person
-stops. Spec Kit stops after five questions to keep a session short;
-SpecArch has no cap, since a specification is never complete and a must
-question left unasked leaves keys undefined, and `gaps` lists what is
-left. A material question is asked the same way, as a request for the
-file, and recorded with the document received as its source.
+stops. Spec Kit stops after five questions to keep a session short. SpecArch
+has no cap, since a specification is never complete and an unasked must
+question leaves keys undefined. `gaps` lists what is left. A material
+question is asked the same way, as a request for the file, and recorded with
+the document received as its source.
 
 How unsure the people are of an answer is not in the specification:
 `certainty` is set only on questions a reader asks about code. So the
 program ranks on what an answer unblocks, and the agent states its
-uncertainty in the reason of its recommendation. The recommendation is not
-a key of the question either: it would change the meta-model and write a
-guess into the design that no person has seen, and the decision record
-already keeps what was decided and where it came from.
+uncertainty in the reason of its recommendation. The recommendation is not a
+key of the question either. A key would change the meta-model and write a
+guess into the design that no person has seen. The decision record already
+keeps what was decided and where it came from.
 
 ## Approval
 
-A specification is approved by reading its documents. The approval is a
-record, since it happens once per version:
+Stakeholders approve a specification by reading its documents. The approval
+is a record, since it happens once per version:
 
     records/approvals/<version>.yaml
 
@@ -398,58 +404,58 @@ record, since it happens once per version:
     digest: sha256:9f86d081...
 
 `specarch approve --by <stakeholder> [--session <ID>] [--date <date>] <folder>`
-writes it, after checking that the specification has no error, that no
-`must` or `should` question is open, that `--by` is a stakeholder of the
-specification and was heard (a communication, session, test session,
-interview or decision names it, as the rule `unheard` reads it), that the
-record `--session` names is a session, test session or communication that
-lists that role (ADR-239), and that at least one document target is configured and every configured
-document on disk is what the specification generates now, so that what the
-approver read is what is approved. The date is today unless given. The record
-lives beside the specification's folder, under `records/`, where the
+writes it after its checks. The specification has no error and no open
+`must` or `should` question. `--by` is a stakeholder of the specification
+and was heard. A communication, session, test session, interview or decision
+names that stakeholder, as the rule `unheard` reads it. The record that
+`--session` names is a session, test session or communication that lists
+that role (ADR-239). At least one document target is configured, and every
+configured document on disk is what the specification generates now. So what
+the approver read is what is approved. The date is today unless given. The
+record lives beside the specification's folder, under `records/`, where the
 commissioning records and the records of `docs/maintenance.md` live.
 
-The digest is over the specification's files, not its version: the version
-does not change while a specification is being written, and an approval must
-be void the moment a file changes. It is the SHA-256 of every `.yaml` file
-under the specification's folder, taken in byte order of their paths
-relative to that folder, each as its path, a zero byte, its bytes and a zero
-byte. Any edit to any of those files, a comment included, voids the
-approval, and the approver reads and approves again.
+The digest is over the files of the specification, not its version. The
+version does not change while a specification is being written, and an
+approval must be void the moment a file changes. It is the SHA-256 of every
+`.yaml` file under the folder of the specification, in byte order of their
+paths relative to that folder. Each goes in as its path, a zero byte, its
+bytes and a zero byte. Any edit to any of those files, a comment included,
+voids the approval, and the approver reads and approves again.
 
-In 29148's words, the approved specification is a baseline (clause 3, a
-formally approved version of a configuration item), and requirements
-validation is subject to approval by the project authority and the key
-stakeholders (6.3.3.6). The record names the role that gave it.
+In the words of 29148, the approved specification is a baseline (clause 3, a
+formally approved version of a configuration item). Requirements validation
+is subject to approval by the project authority and the key stakeholders
+(6.3.3.6). The record names the role that gave it.
 
-The record's shape is checked by `approve`, which writes it, and by
-`generate`, which reads it. The record schema that `docs/maintenance.md`
-plans will hold it beside the other kinds; until then the shape is fixed here
-and in `docs/conventions.md`.
+`approve`, which writes the record, and `generate`, which reads it, check
+the shape of the record. The record schema that `docs/maintenance.md` plans
+will hold it beside the other kinds; until then the shape is fixed here and
+in `docs/conventions.md`.
 
 ## The gate on code generation
 
 `specarch generate <target>` validates first, as it always did, then:
 
-1. If a `must` or `should` question blocks a section or element the target
-   reads, it refuses with status 1 and names the questions. What a target
-   reads is declared in the implementation file, under `targets.<name>.reads`,
-   as a list of sections; a target that does not declare it reads every
-   section. The plug-in protocol has no word for what a plug-in reads, so the
-   declaration sits with the target's other settings, where the person who
-   installed the plug-in writes it.
-2. If `records/approvals/<version>.yaml` is missing, or its digest is not the
-   digest of the files now, it refuses with status 1 and says why, and how to
-   approve.
+1. A `must` or `should` question can block a section or element that the
+   target reads. It then refuses with status 1 and names the questions. The
+   implementation file declares what a target reads, under
+   `targets.<name>.reads`, as a list of sections. A target that does not
+   declare it reads every section. The plug-in protocol has no word for what
+   a plug-in reads. So the declaration sits with the other settings of the
+   target, where the person who installed the plug-in writes it.
+2. If `records/approvals/<version>.yaml` is missing, or its digest is not
+   the digest of the files now, it refuses with status 1. It says why, and
+   how to approve.
 
-`--unapproved` lets a run through both, on purpose and visibly; the
-refusal is the default. What it writes is a draft: every file says it is
-one, names the questions that block what the target reads and the
-approval's state, and carries each gap's mark at its entry (ADR-066,
-ADR-086). A specification with such a question cannot be approved, so the
-two refusals are one case, output from a specification not approved yet.
+`--unapproved` lets a run through both, on purpose and visibly; the refusal
+is the default. What it writes is a draft. Every file says that it is one.
+It names the questions that block what the target reads and the state of the
+approval. It carries the mark of each gap at its entry (ADR-066, ADR-086). A
+specification with such a question cannot be approved, so the two refusals
+are one case, output from a specification not approved yet.
 
-`could` questions hold nothing. The documents are never refused: a
+`could` questions hold nothing. The documents are never refused. A
 specification with open questions is exactly what the documents must show,
 so that the people who decide can see them.
 
@@ -461,65 +467,64 @@ summary first:
 - the counts: open questions by priority, and when the specification tracks
   origin, the elements by origin and the elements without one;
 - the questions, grouped by stage in life-cycle order and within a stage by
-  priority then ID, each with its kind, who decides, what it blocks (and for
+  priority then ID. Each has its kind, who decides, what it blocks (and for
   a blocked element, which keys are missing), its options, its Insight and
   Notes;
-- the outputs: one row per document target and per code target the
-  implementation files name, saying whether it is ready, a draft (the
-  questions that concern it), or waits (the questions, and the approval that
-  is missing or void).
+- the outputs: one row per document target and per code target that the
+  implementation files name. The row says if the output is ready, a draft
+  (the questions that concern it), or waits. A waiting output lists the
+  questions, and the approval that is missing or void.
 
-A specification with errors is listed all the same: its errors come after
-the summary as problem lines, its questions are those of what could be
-read, a document is a draft while an error is in what it reads, and code
-generation waits on every error. It exits 0 when no `must` or
-`should` question is open and there is no error, 1 when one is open or
-the specification has errors, and 2 on a usage error. The same text is the
-document target `questions`, written as `questions.md` into the documents'
-folder by `specarch document questions`, so that the open questions are
-handed over with the other documents and read by the stakeholders who decide
-them. A specification without open questions gets a one-paragraph document
-saying so; that is a fact worth handing over, not a placeholder.
+A specification with errors is listed all the same. Its errors come after
+the summary as problem lines. Its questions are those of what could be read.
+A document is a draft while an error is in what it reads, and code
+generation waits on every error. It exits 0 when no `must` or `should`
+question is open and there is no error. It exits 1 when one is open or the
+specification has errors, and 2 on a usage error. The same text is the
+document target `questions`. `specarch document questions` writes it as
+`questions.md` into the documents folder. So you hand over the open
+questions with the other documents, and the stakeholders who decide them
+read them. A specification without open questions gets a one-paragraph
+document saying so; that is a fact worth handing over, not a placeholder.
 
 ## The documents during refinement
 
 Every document shows the open questions where they bite:
 
-- Under an element's heading, or after a table labelled with the row, after
-  the Origin line and before the Insight: `Open question Q-12 (must,
-  decision): What is the loan period for a reference copy? Decided by the
-  head librarian.` One paragraph per question that blocks the element or a
-  key of it.
+- It goes under the heading of an element, or after a table labelled with
+  the row. It comes after the Origin line and before the Insight:
+  `Open question Q-12 (must, decision): What is the loan period for a reference copy? Decided by the head librarian.`
+  Each question that blocks the element or a key of it has one paragraph.
 - At the top of a document whose sections a question blocks, after the
   summary paragraph: `Draft: 3 open questions concern this document (Q-3,
   Q-7, Q-12); see the open questions document, or run specarch gaps.`
 
-Which sections a document reads is fixed in the documentor: the requirements
-specification reads the requirements stage; the test plan the tests and the
-requirements; the traceability matrix the needs, requirements, tests, checks,
-monitors and every design section; the deployment guide the deployment
-stage and the monitors; the commissioning procedure the checks and the
-sign-off; the technical specification everything. A question that blocks a
-stage concerns every document that reads a section of it.
+The documentor fixes which sections a document reads. The requirements
+specification reads the requirements stage. The test plan reads the tests
+and the requirements. The traceability matrix reads the needs, requirements,
+tests, checks, monitors and every design section. The deployment guide reads
+the deployment stage and the monitors. The commissioning procedure reads the
+checks and the sign-off. The technical specification reads everything. A
+question that blocks a stage concerns every document that reads a section of
+it.
 
 ## Fit with the agent queue
 
 The agent that builds a specification from a source writes the questions as
-it goes, and ends its item with `specarch gaps`. To ask, it follows Asking
-a person above: `specarch gaps --next --json` gives the one question to put
-next, which it passes on with its recommendation filled. A dispatcher
-that takes them all at once turns each
-`must` and `should` question into one question to the person it is for,
-with the options when the question has them, the `decidedBy` role saying
-whose answer it is, and `blocks` saying what waits. The answer comes back
-to the agent, which records the decision and removes the question with
-`specarch decide`, edits the elements the command printed and validates;
-nothing is re-extracted. A `could` question is listed in the
-report and asked when there is time for it.
+it goes, and ends its item with `specarch gaps`. To ask, it follows Asking a
+person above: `specarch gaps --next --json` gives the one question to put
+next, which it passes on with its recommendation filled. A dispatcher that
+takes them all at once turns each `must` and `should` question into one
+question to the person it is for. It gives the options when the question has
+them. The `decidedBy` role says whose answer it is, and `blocks` says what
+waits. The answer comes back to the agent. The agent records the decision
+and removes the question with `specarch decide`, edits the elements that the
+command printed and validates. Nothing is extracted again. A `could`
+question is listed in the report and asked when there is time for it.
 
-For that the report has a machine-readable form: `problems.sarif`, which
-`specarch document problems` writes beside `problems.txt`
-(`docs/diagnostics.md`, section 4), holds every question as a result of
+For that the report has a machine-readable form.
+`specarch document problems` writes `problems.sarif` beside `problems.txt`
+(`docs/diagnostics.md`, section 4). It holds every question as a result of
 kind `open`. The interface is the property bags, and their keys stay: a
 later release adds a key and never renames or takes one away (ADR-156).
 
@@ -540,13 +545,13 @@ later release adds a key and never renames or takes one away (ADR-156).
 | | `blocks` | the `blocks` entries as written, a stage, a section or a pointer each |
 | | `why` | the question's Insight, why it is open; absent when there is none |
 
-The agent queue's side reads the log after `specarch document problems`,
-takes every result of kind `open`, and for each `must` and `should` one
-puts `question` and `options` to the person who holds the role
-`decidedBy`, with `blocks` saying what waits and `why` saying why it is
-asked; a `could` one it lists and asks when there is time. With the answer
-it declares the answer as a source of kind `interview` in the root file,
-and runs, in the folder `specification` resolved from the log's folder:
+The side of the agent queue reads the log after `specarch document problems`
+and takes every result of kind `open`. For each `must` and `should` one, it
+puts `question` and `options` to the person who holds the role `decidedBy`.
+`blocks` says what waits and `why` says why it is asked. It lists a `could`
+one and asks when there is time. With the answer it declares the answer as a
+source of kind `interview` in the root file. Then it runs this in the folder
+`specification`, resolved from the folder of the log:
 
     specarch decide <specarchId/v1> --by <decidedBy> --answer "<the answer>" --source <that source> .
 
@@ -568,16 +573,16 @@ derived from what this design adds, without a separate comparison format:
 | added or corrected | elements with `origin: decided`, each with its decision and the decision's `why`: corrected when the element cites a source other than an interview, since that source said something at that place; added otherwise |
 | dropped | clauses of the old document that no element cites; a clause only a question cites is named as asked about, and a decision's citation does not count, since the decisions are not compared |
 
-The fourth bucket needs the outline of the old document, so that an
-uncited clause can be found. A source lists it as its `clauses`, each a
-number and a title; `specarch gaps` shows, per source, the elements each
-clause produced, and the comparison the clauses that produced nothing
-(`docs/from-sources.md`). A citation that names a clause the source does
-not list is the warning `source_clause`. The decisions and the questions
-are not compared: they are the refinement's own record. The comparison
-is a refinement document like the questions document and the problems
-files: never a draft, not in the outputs table, and not among the
-documents an approval is of.
+The fourth bucket needs the outline of the old document, so that an uncited
+clause can be found. A source lists it as its `clauses`, each a number and a
+title. `specarch gaps` shows, per source, the elements that each clause
+produced. The comparison shows the clauses that produced nothing
+(`docs/from-sources.md`). A citation that names a clause the source does not
+list is the warning `source_clause`. The decisions and the questions are not
+compared: they are the refinement's own record. The comparison is a
+refinement document like the questions document and the problems files. It
+is never a draft, it is not in the outputs table, and it is not among the
+documents that an approval is of.
 
 ## Stack-neutral and stack-specific
 
@@ -606,21 +611,22 @@ documents an approval is of.
 
 ## The Go and the Swift build
 
-Everything the validator does is in both builds, with the same output: the
-loader's handling of `questions`, the seven rules, the covering of missing
-keys and warnings, and the count of open questions. `gaps`, `approve` and
-the `questions` document are verbs in the family of `document` and
-`generate`, which the Swift build does not have; it answers them with status
-2, as it does those, and its implementation file says so.
+Everything that the validator does is in both builds, with the same output.
+That covers the handling of `questions` by the loader, the seven rules and
+the covering of missing keys and warnings. It covers the count of open
+questions. `gaps`, `approve` and the `questions` document are verbs in the
+family of `document` and `generate`. The Swift build does not have them. It
+answers them with status 2, as it does those, and its implementation file
+says so.
 
 ## Implementation items
 
 Built in the item that wrote this design, specification first:
 
-1. The schema: `questions`, `origin`, `decidedIn`, `tracksOrigin`,
-   `answers`, `decidedBy` and `reads`; both validator builds read
-   `questions` from any stage folder; the seven rules, the covering, the
-   count; conformance cases for each.
+1. The schema has `questions`, `origin`, `decidedIn`, `tracksOrigin`,
+   `answers`, `decidedBy` and `reads`. Both validator builds read
+   `questions` from any stage folder. They have the seven rules, the
+   covering and the count, with conformance cases for each.
 2. `specarch gaps` and the document target `questions`; the Origin line, the
    open-question paragraphs and the draft notice in every document.
 3. `specarch approve`, the approval record and the gate in `generate`, with
@@ -633,14 +639,14 @@ For the dispatcher to queue, in this order:
 1. `specarch decide` is built (ADR-155, `spec/tests/decide-*`), as The
    decision that closes a question describes it.
 2. SpecArch's side of the dispatcher reading `problems.sarif` is built
-   (ADR-156): the log carries what Fit with the agent queue lists. The
-   dispatcher's reading of it, and its putting the questions to the people
-   who decide, is the agent queue's own item.
+   (ADR-156): the log carries what Fit with the agent queue lists. The agent
+   queue has its own item for this. It covers how the dispatcher reads it
+   and asks the people who decide.
 3. The document target `comparison` is built (ADR-157,
-   `spec/tests/document-writes-comparison`); the rule for a citation that
+   `spec/tests/document-writes-comparison`). The rule for a citation that
    names a clause its source does not list is `source_clause`.
-4. The approval record in the record schema of `docs/maintenance.md`, when
-   that schema is built (its item 2), with the rule that an approval's
-   version is the specification's.
-5. `reads` declared by a plug-in itself, in its answer to a probe request,
-   once a plug-in exists that would use it.
+4. Build the approval record in the record schema of `docs/maintenance.md`
+   when that schema is built (its item 2). Add the rule that the version of
+   an approval is the version of the specification.
+5. A plug-in declares `reads` itself, in its answer to a probe request, when
+   a plug-in exists that would use it.

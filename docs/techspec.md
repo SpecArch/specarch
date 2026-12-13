@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 328 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 306 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -17917,124 +17917,132 @@ forms that yaml.v3 leaves as text, plain and under an explicit
 
 Status: accepted, 2026-10-22.
 
-Context: The model both builds print must be the same bytes (ADR-138), and
-so must validate's output. The Go build reads every document
-through yaml.v3: the parser gives each scalar a tag, the one
-written (other than `!`), `!!str` for a quoted or block scalar,
-or the one its text resolves to; the value is then decoded under
-that tag, and a text that does not fit it, such as `!!int 1.5` or
-`!!bool yes`, stays text. The Swift build matched its own patterns
-against the text, and fixing one form at a time (ADR-174 for
-integers, ADR-175 for floats with underscores) kept turning up the
-next: a hand-written `!!str`, a local tag such as `!custom`, `!!bool`
-with a YAML 1.1 spelling, `!!int _1`, `!!float 017`, `0b+1`, and
-timestamps such as `2001-12-14T21:59:43` with no zone or
-`2001-02-30` (BUG-055).
+Context: The model that both builds print must be the same bytes (ADR-138), and
+so must validate's output. The Go build reads every document through
+yaml.v3. The parser gives each scalar a tag. It is the one written
+(other than `!`), or `!!str` for a quoted or block scalar, or the one
+that its text resolves to. The value is then decoded under that tag. A
+text that does not fit it, such as `!!int 1.5` or `!!bool yes`, stays
+text.
+
+The Swift build matched its own patterns against the text. Fixes of
+one form at a time (ADR-174 for integers, ADR-175 for floats with
+underscores) kept turning up the next form:
+
+- a hand-written `!!str`;
+- a local tag such as `!custom`;
+- `!!bool` with a YAML 1.1 spelling;
+- `!!int _1`, `!!float 017`, and `0b+1`;
+- timestamps such as `2001-12-14T21:59:43` with no zone, or
+  `2001-02-30` (BUG-055).
 
 Decision: The Swift build reads a scalar as yaml.v3 does, in one place
-(`resolveScalar` in `Source.swift`), not by patterns of its own:
-- its tag is the tag written, `tag:yaml.org,2002:int` as `!!int`,
-  any other kept as written; with no tag or `!`, `!!str` for a
-  quoted or block scalar, and for a plain one the tag its text
-  resolves to;
-- a text resolves as yaml.v3's resolve has it: the null, bool and
-  infinity spellings of the core schema; a text that starts with a
-  dot is read by Go's ParseFloat; one that starts with a digit or
-  a sign is a timestamp when Go's time.Parse reads it by one of
-  yaml.v3's four layouts, otherwise, with its underscores dropped,
-  an integer by its prefix (a bare leading 0 octal), an unsigned
-  integer, a float of the core schema's form, or a 0b or 0o
-  integer with a sign after the prefix;
-- under an explicit `!!bool`, `!!int` or `!!float` the text must
-  resolve to that tag, an integer under `!!float` being its
-  float; otherwise it is text, as is any scalar under a tag other
-  than these and `!!null`, and a float that is not finite; any
-  text under `!!null` is null.
+(`resolveScalar` in `Source.swift`), and not by patterns of its own:
+
+- Its tag is the tag written: `tag:yaml.org,2002:int` as `!!int`,
+  and any other kept as written. With no tag or `!`, the tag is
+  `!!str` for a quoted or block scalar. For a plain one, it is the tag
+  that its text resolves to.
+- A text resolves as yaml.v3's resolve has it. The null, bool and
+  infinity spellings of the core schema resolve as such. Go's
+  ParseFloat reads a text that starts with a dot.
+- A text that starts with a digit or a sign is a timestamp when Go's
+  time.Parse reads it by one of yaml.v3's four layouts. Otherwise,
+  with its underscores dropped, it is an integer by its prefix (a bare
+  leading 0 octal), or an unsigned integer. Or it is a float of the
+  core schema's form, or a 0b or 0o integer with a sign after the
+  prefix.
+- Under an explicit `!!bool`, `!!int` or `!!float`, the text must
+  resolve to that tag. An integer under `!!float` is its float.
+  Otherwise it is text. So is any scalar under a tag other than these
+  and `!!null`, and a float that is not finite. Any text under
+  `!!null` is null.
+
 The Yams parser is given a resolver that leaves an untagged scalar
-marked untagged, so that its own resolver, which follows YAML 1.1
-and runs when a mapping's keys are compared, never takes the place
-of the tag written. A number in a worked example of a double
-field is read the same way. The case `model-scalar-forms` holds a
-table of every scalar form yaml.v3 tells apart, plain, quoted and
-under each core tag, and the conformance suite runs it against
-both builds.
+marked untagged. Yams' own resolver follows YAML 1.1, and runs when a
+mapping's keys are compared. So it never takes the place of the tag
+written. A number in a worked example of a double field is read the
+same way.
+
+The case `model-scalar-forms` holds a table of every scalar form that
+yaml.v3 tells apart: plain, quoted, and under each core tag. The
+conformance suite runs it against both builds.
 
 Consequences: The cases `model-scalar-forms` and `validate-example-double-forms`
 print the same bytes from both builds; a form either build reads
 differently fails the Swift conformance suite. ADR-174 and ADR-175
 describe two parts of this reader.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-176.yaml#/decisions/ADR-176/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 90 words, more than 25 for a description; sentence 3 is in the passive voice ("is read by"); put who acts first; sentence 4 has 50 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-176.yaml#/decisions/ADR-176/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-176.yaml#/decisions/ADR-176/why]
-
-**Insight:** YAML 1.2's core schema is the standard, and yaml.v3 departs from it in places: underscores, a bare leading 0 read as octal, a sign after 0b or 0o, timestamps, which the core schema does not have, and a decimal past 64 bits read as a float. The core schema's rules protect a reader from a text that one parser reads as a number and another as a string; here the danger is the same one between the two builds, and the Go build cannot be told to read by the core schema, since yaml.v3 resolves while it parses. The Swift build therefore follows yaml.v3 in every case, and a value that must stay text is quoted, as for any value YAML could read another way. Fixing one form at a time left the rest unchecked; one reader, ported from yaml.v3 as a whole and checked against a table of every form, ends the class.
+**Insight:** YAML 1.2's core schema is the standard. yaml.v3 departs from it in these places: - underscores; - a bare leading 0 read as octal; - a sign after 0b or 0o; - timestamps, which the core schema does not have; - a decimal past 64 bits read as a float. The core schema's rules protect a reader from a text that one parser reads as a number and another as a string. Here the danger is the same one, between the two builds. The Go build cannot be told to read by the core schema, since yaml.v3 resolves while it parses. So the Swift build follows yaml.v3 in every case. A value that must stay text is quoted, as for any value that YAML could read another way. Fixes of one form at a time left the rest unchecked. One reader, ported from yaml.v3 as a whole, and checked against a table of every form, ends the class.
 
 ### ADR-177: A YAML syntax error is reported in the validator's own words, the same in both builds, with the parser's message on standard error
 
 Status: accepted, 2026-10-22.
 
-Context: The Go build reads YAML with go.yaml.in/yaml/v3 and the Swift
-build with libyaml through Yams. Both come from libyaml and give
-one set of messages, and the problem line passed the parser's
-message through, with a plain sentence for four of them. For the
-same text the two parsers do not always give the same message:
-`[!!null]` is "did not find expected ',' or ']'" to yaml.v3, read
-as an unclosed [, and "did not find expected whitespace or line
-break" to libyaml; an alias with no anchor, a control character
-and a file with bytes that are not UTF-8 were printed by Yams with
-the offending line and a caret inside the problem line. Some texts
-one parser reads and the other refuses: yaml.v3 reads `!!str,` in
-`[!!str, a]` as a tag with a comma and the value a, where libyaml
-ends the tag before the comma and reads an empty value; yaml.v3
-ends a value at any ? in a [ ] or { } and refuses `{? c ? d}` and
-`[a?b]`, and reads `[?b]` as a mapping, where libyaml reads the ?
-as part of the value; and the Swift build decoded a file that is
-not UTF-8 with replacement characters, so it reported nothing
-(BUG-056). Both builds must print the same bytes for a broken file
-as for a valid one (ADR-138), and the problems file is written from
-the same lines.
+Context: The Go build reads YAML with go.yaml.in/yaml/v3, and the Swift build
+with libyaml through Yams. Both come from libyaml and give one set of
+messages. The problem line passed the parser's message through, with a
+plain sentence for four of them.
+
+For the same text, the two parsers do not always give the same
+message. `[!!null]` is "did not find expected ',' or ']'" to yaml.v3,
+read as an unclosed [. It is "did not find expected whitespace or line
+break" to libyaml. Yams printed three things with the offending line
+and a caret inside the problem line. They were an alias with no
+anchor, a control character, and a file with bytes that are not UTF-8.
+
+Some texts one parser reads and the other refuses:
+
+- yaml.v3 reads `!!str,` in `[!!str, a]` as a tag with a comma and
+  the value a. libyaml ends the tag before the comma, and reads an
+  empty value.
+- yaml.v3 ends a value at any ? in a [ ] or { }. It refuses `{? c ?
+  d}` and `[a?b]`, and reads `[?b]` as a mapping. libyaml reads the ?
+  as part of the value.
+- The Swift build decoded a file that is not UTF-8 with replacement
+  characters, so it reported nothing (BUG-056).
+
+Both builds must print the same bytes for a broken file as for a valid
+one (ADR-138). The problems file is written from the same lines.
 
 Decision: - A parser's message picks a class, and the problem line says the
-  class's sentence: what is wrong and what to do. One table, the
-  same in both builds (`internal/source/syntax.go`,
-  `swift/Sources/SpecArchKit/Syntax.swift`, and a Go test that
-  holds them equal), gives a class to every message either parser
-  has, and a message no class names reads "this is not well-formed
-  YAML; correct it at this line, and read the parser's own
-  message, printed on standard error".
-- The parser's own message is the problem's detail. validate and
-  every command that prints a problem line print it on standard
-  error after it, as `<file>:<line>:<column>: yaml parser
-  (<parser>): <message>`, with the parser named. It is never in
-  the problem line, the problems file, the SARIF log or the model.
-- In each flow collection, [ ] or { }, two texts are refused in
-  both builds, as yaml_syntax at the line where the innermost
-  collection that holds them starts: a tag followed by , [ ] { or }
-  with no space between (tag_runs_on), and a ? that is not a key's
-  ? at the start of an entry with a space after it
-  (question_in_flow). The validator reads the collection's text
-  for them after a parse, and to give a parser's refusal of one of
-  them its class; a quoted value and a comment are skipped. Whether
-  a collection is written in flow style is read from the text at
-  its position in both builds, since the Yams parser keeps the
-  style of a collection's end event, not its start. A block
-  mapping starts where its first key does, so a key written as
-  [ ] or { } does not stop the values after it from being read.
-  When a parser refuses a line that starts no collection of its
-  own, the collection that holds it is found by reading the file
-  from its top, skipping quoted values, comments and block
-  scalars, since the two parsers name different lines of a
-  collection written over several.
-- The Swift build reads a byte that is not UTF-8 as U+FFFE, which
-  libyaml refuses as yaml.v3 refuses the byte, so both report it
-  with one class at the entry that holds it; the Swift detail says
-  the file holds bytes that are not UTF-8.
-- An unclosed [ or { on the first line of a file is reported at
-  line 1; yaml.v3 names no line for it, and 1 was added to the
-  line 1 that stands for none.
+  class's sentence: what is wrong and what to do. One table gives a
+  class to every message that either parser has. The table is the same
+  in both builds (`internal/source/syntax.go`,
+  `swift/Sources/SpecArchKit/Syntax.swift`), and a Go test holds them
+  equal. For a message that no class names, the sentence is the
+  default. It reads "this is not well-formed YAML; correct it at this
+  line, and read the parser's own message, printed on standard error".
+- The parser's own message is the problem's detail. validate, and
+  every command that prints a problem line, print it on standard error
+  after it. The form is `<file>:<line>:<column>: yaml parser
+  (<parser>): <message>`, with the parser named. It is never in the
+  problem line, the problems file, the SARIF log or the model.
+- In each flow collection, [ ] or { }, both builds refuse two texts
+  as yaml_syntax. The line is where the innermost collection that
+  holds them starts. One text is a tag followed by , [ ] { or } with
+  no space between (tag_runs_on). The other is a ? that is not a key's
+  ? at the start of an entry with a space after it (question_in_flow).
+- The validator reads the collection's text for them after a parse.
+  It also does so to give a parser's refusal of one of them its class.
+  A quoted value and a comment are skipped.
+- Both builds read whether a collection is written in flow style
+  from the text at its position. The Yams parser keeps the style of a
+  collection's end event, not its start. A block mapping starts where
+  its first key does. So a key written as [ ] or { } does not stop the
+  values after it from being read.
+- A parser can refuse a line that starts no collection of its own.
+  Then the validator reads the file from its top to find the
+  collection that holds it. Quoted values, comments and block scalars
+  are skipped. The two parsers name different lines of a collection
+  written over several.
+- The Swift build reads a byte that is not UTF-8 as U+FFFE. libyaml
+  refuses that as yaml.v3 refuses the byte. So both report it with one
+  class at the entry that holds it. The Swift detail says that the
+  file holds bytes that are not UTF-8.
+- An unclosed [ or { on the first line of a file is reported at line
+  1. yaml.v3 names no line for it, and 1 was added to the line 1 that
+  stands for none.
 
 Consequences: The cases `validate-yaml-syntax-classes`, `validate-yaml-not-utf8`,
 `validate-yaml-tag-in-flow`, `validate-yaml-question-in-flow`,
@@ -18045,121 +18053,114 @@ names it. A tag running into a flow indicator, or a ? inside a
 value of a [ ] or { }, that one parser used to read is now an
 error in both; the fix is a space or quotes.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 3 has 70 words, more than 25 for a description; sentence 3 is in the passive voice ("were printed by"); put who acts first; sentence 4 has 43 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 53 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 9 has 31 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 12 is in the passive voice ("is found by"); put who acts first; sentence 13 has 45 words, more than 25 for a description; sentence 14 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/why]
-
-**Insight:** The two parsers' messages are their own, and the wording of one changes with its version; a problem line that passes them through differs between the builds whenever they read a text differently, and an owner cannot tell from it what to do. A sentence the validator owns is the same in both builds and says how to fix the text; the parser's message stays visible, on standard error, because the real reason is never hidden. Standard error is where it can differ: the conformance suite and the landing check compare standard output and the files written, which must be the same bytes. A text two parsers read in two ways is ambiguous, and ambiguity is an error (`docs/principles.md`): YAML 1.2 keeps flow indicators out of a tag and lets a ? stand inside a plain value, yaml.v3 does neither, and no choice between them is safe for a reader that may meet either parser, so both builds refuse the text and name the fix, a space after the tag or quotes around the value.
+**Insight:** The two parsers' messages are their own, and the wording of one changes with its version. A problem line that passes them through differs between the builds whenever they read a text differently. An owner cannot tell from it what to do. A sentence that the validator owns is the same in both builds, and says how to fix the text. The parser's message stays visible, on standard error, because the real reason is never hidden. Standard error is where it can differ. The conformance suite and the landing check compare standard output and the files written, which must be the same bytes. A text that two parsers read in two ways is ambiguous, and ambiguity is an error (`docs/principles.md`). YAML 1.2 keeps flow indicators out of a tag, and lets a ? stand inside a plain value. yaml.v3 does neither. No choice between them is safe for a reader that may meet either parser. So both builds refuse the text, and name the fix: a space after the tag, or quotes around the value.
 
 ### ADR-178: Every check and document reads an integer of a design as the schema check does, and says it in decimal
 
 Status: accepted, 2026-10-22.
 
-Context: The schema check reads a scalar by the tag YAML gives it (ADR-176),
-so `0x64`, `0o144`, `0b1100100`, `1_00` and `0144` are all the
-integer 100 and pass `type: integer`. The checks after it read the
-same values again from the text, each in its own way: the list_of
-and limits checks with a decimal conversion, which reads `0x64` as
-0 and `0144` as 144, separation of duties skipped a cardinality it
-could not read, and the derived case names, the request size, the
-rate and the documents put the written text in a sentence. A page
-size maximum of `0x64` was reported as "above the maximum of 0",
-and a maxLength of `2_00` named its cases "longer than 2_00
-characters", so tests that cover "longer than 200 characters" no
+Context: The schema check reads a scalar by the tag that YAML gives it
+(ADR-176). So `0x64`, `0o144`, `0b1100100`, `1_00` and `0144` are all
+the integer 100, and pass `type: integer`.
+
+The checks after it read the same values again from the text, each in
+its own way:
+
+- the list_of and limits checks used a decimal conversion, which
+  reads `0x64` as 0 and `0144` as 144;
+- separation of duties skipped a cardinality that it could not read;
+- the derived case names, the request size, the rate and the
+  documents put the written text in a sentence.
+
+A page size maximum of `0x64` was reported as "above the maximum of
+0". A maxLength of `2_00` named its cases "longer than 2_00
+characters". So tests that cover "longer than 200 characters" no
 longer matched (BUG-057, BUG-058).
 
 Decision: - One reader per build gives a design's integer: `source.Int` and
-  `source.IntText` in Go, `intValue` and `intText` in Swift
+  `source.IntText` in Go, and `intValue` and `intText` in Swift
   (`Source.swift`). A scalar is an integer only when its tag is
-  `!!int`, and its value is the one the schema check reads; a
-  quoted number, a float or a value past 64 bits is none.
+  `!!int`. Its value is the one that the schema check reads. A quoted
+  number, a float, or a value past 64 bits is none.
 - Every check that compares or counts an integer of a design reads
-  it there: the list_of page size, the rate's burst and requests,
-  a separation-of-duties cardinality, a decimal's scale in
-  expressions, the int64 bounds of unsafe_integer, a handler
-  record's lines, and the Swift build's idiom rows. A value that
-  is no integer is left to the schema check, never read as 0 and
-  compared.
-- Every text made from such a value says it in decimal: the
-  derived case names and their sentences (lengths, items, minimum
-  and maximum, page size, request size, rate, child rows), and the
-  technical specification, manual and site. A float keeps its
-  written text.
+  it there. These are the list_of page size, the rate's burst and
+  requests, and a separation-of-duties cardinality. They are also a
+  decimal's scale in expressions, the int64 bounds of unsafe_integer,
+  a handler record's lines, and the Swift build's idiom rows. A value
+  that is no integer is left to the schema check. It is never read as
+  0 and compared.
+- Every text made from such a value says it in decimal. That covers
+  the derived case names and their sentences: lengths, items, minimum
+  and maximum, page size, request size, rate, and child rows. It also
+  covers the technical specification, the manual and the site. A float
+  keeps its written text.
 
-Consequences: The case `validate-integer-forms` writes the integers of a page
-size, a query length, a request size, a rate, a cardinality and
-int64 bounds in every base, and both builds print the same bytes;
-a Go table holds every reader over the library lending example to
-the result of the decimal value. A quoted number under one of
-these keys is reported by the schema check alone, where the
-list_of and limits checks used to read it as well.
+Consequences: The case `validate-integer-forms` writes integers in every base. They
+are the integers of a page size, a query length, a request size, a
+rate, a cardinality and int64 bounds. Both builds print the same
+bytes. A Go table holds every reader over the library lending example
+to the result of the decimal value.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 65 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-178.yaml#/decisions/ADR-178/context]
+The schema check alone reports a quoted number under one of these
+keys. The list_of and limits checks used to read it as well.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 34 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 5 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-178.yaml#/decisions/ADR-178/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-178.yaml#/decisions/ADR-178/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 2 is in the passive voice ("is reported by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-178.yaml#/decisions/ADR-178/consequences]
-
-**Insight:** A value has one meaning, the one the schema check accepts it under; a check that reads it otherwise reports a problem that is not there, or misses one that is, and a case name that keeps the written text makes the same design need different tests depending on how a number was spelled. Reading through the parser's tag, as the model does, keeps the two builds on the same bytes without a second set of patterns. Floats are left as written because their shortest form is not always the text a person wrote (`0.50`), and nothing in a check compares one.
+**Insight:** A value has one meaning: the one that the schema check accepts it under. A check that reads it otherwise reports a problem that is not there, or misses one that is. A case name that keeps the written text makes the same design need different tests, depending on how a number was spelled. A read through the parser's tag, as the model does, keeps the two builds on the same bytes without a second set of patterns. Floats are left as written, because their shortest form is not always the text that a person wrote (`0.50`). Nothing in a check compares one.
 
 ### ADR-179: A tenant scope is said once, as tenant with the caller's property, the key every tenant-owned entity carries and the entities every tenant reads whole; the rows rule of every role over every such entity is derived from it, and an entity left out of both is an error
 
 Status: accepted, 2026-10-24.
 
-Context: In a multi-tenant system every record of an organisation is reached
-only by that organisation's callers. With a rows rule per role and
-entity (ADR-095), a suite of forty entities and six roles writes the
-same rule two hundred and forty times, and an entity whose rules are
-forgotten is reached whole by every tenant with no word from the
-validator: the one mistake the scope exists to prevent is the one the
-meta-model cannot see.
+Context: In a multi-tenant system, only an organisation's own callers reach its
+records. Take a rows rule per role and entity (ADR-095). A suite of
+forty entities and six roles then writes the same rule two hundred and
+forty times. An entity whose rules are forgotten is reached whole by
+every tenant, with no word from the validator. The one mistake that
+the scope exists to prevent is the one that the meta-model cannot see.
 
-Decision: - tenant is an object of the design stage with property, a property
-  of the caller; key, the field every tenant-owned entity carries;
-  and shared, the entities every tenant reads whole.
-- The document as read holds the rules: for every role and every
-  entity with a field named key that shared does not list, the
-  loader adds `roles.<role>.rows.<Entity>: <key> == caller.<property>`
-  at the position of tenant, unless the role writes its own rule for
-  that entity, which then stands alone. The file keeps the
-  shorthand; validate, derive, model, the documents and every
+Decision: - tenant is an object of the design stage. It has property, a
+  property of the caller; key, the field that every tenant-owned
+  entity carries; and shared, the entities that every tenant reads
+  whole.
+- The document as read holds the rules. Take every role, and every
+  entity with a field named key that shared does not list. The loader
+  adds `roles.<role>.rows.<Entity>: <key> == caller.<property>` at the
+  position of tenant. It does not when the role writes its own rule
+  for that entity, which then stands alone. The file keeps the
+  shorthand. validate, derive, model, the documents and every
   generator read the rules as if written.
-- An entity that carries no field named key, is not listed under
-  shared and is not limited by a rule of its own on every role is an
-  error at the entity: no rule limits its rows, so every tenant
-  would reach every record. An entity under shared that carries the
-  key, a shared name that is no entity, a property the caller does
-  not declare, and a key the entity cannot compare with the property
-  are errors too, each at its entry, under the rule tenant. A scope
-  in a specification with no roles is an error at tenant: there is
-  no role to derive a rule for, so no rule limits any entity.
-- A derived rule is checked once, at the entity, rather than once per
-  role at a rule nobody wrote.
+- An entity is an error at the entity when three things hold. It
+  carries no field named key. It is not listed under shared. A rule of
+  its own does not limit it on every role. No rule limits its rows, so
+  every tenant would reach every record.
+- These are errors too, each at its entry, under the rule tenant.
+  One is an entity under shared that carries the key. Another is a
+  shared name that is no entity. So are a property that the caller
+  does not declare, and a key that the entity cannot compare with the
+  property.
+- A scope in a specification with no roles is an error at tenant.
+  There is no role to derive a rule for, so no rule limits any entity.
+- A derived rule is checked once, at the entity, and not once per
+  role at a rule that nobody wrote.
 
-Consequences: A tenant scope is three lines, and a new entity is either a tenant's
-or shared by a decision someone wrote. The derived cases (shows only
-the rows, a record outside the rows is not found, a change outside
-the rows is refused, a job acts only on the rows) follow from the
-derived rules for every role that holds the operation's permission,
-and generate sql writes their row security policies. A rule of a
-role's own is the place for an exception, such as a role that sees
-every tenant's records, whose rule is true. How the caller's
+Consequences: A tenant scope is three lines. A new entity is either a tenant's, or
+shared by a decision that someone wrote.
+
+The derived cases follow from the derived rules for every role that
+holds the operation's permission. They are these:
+
+- shows only the rows;
+- a record outside the rows is not found;
+- a change outside the rows is refused;
+- a job acts only on the rows.
+
+generate sql writes their row security policies.
+
+A rule of a role's own is the place for an exception, such as a role
+that sees every tenant's records, whose rule is true. How the caller's
 property reaches the query is the implementation file's, as for any
 rows rule.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-179.yaml#/decisions/ADR-179/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-179.yaml#/decisions/ADR-179/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 42 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-179.yaml#/decisions/ADR-179/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-179.yaml#/decisions/ADR-179/consequences]
-
-**Insight:** Deny by default is a rule of the OWASP Authorization Cheat Sheet, and a scope written per entity is allow by default: the entity nobody wrote a rule for is open. Naming the shared entities turns the choice around, so that reaching an entity whole is something a person wrote down. The rule is derived into the document rather than read by each consumer, because the derived cases, the techspec, the model and the row security policies must agree on it, and one place that writes it is the one way they can. A role's own rule replaces the derived one rather than being added to it, because the rules of one role over one entity are one expression, and an organisation's own record, which carries its identifier as id and not as the key, is reached through a rule of its own on each role. An entity both shared and carrying the key is refused because it says two things, reached whole and reached by tenant, and which one wins would be a guess.
+**Insight:** Deny by default is a rule of the OWASP Authorization Cheat Sheet. A scope written per entity is allow by default: the entity that nobody wrote a rule for is open. A list of the shared entities turns the choice around. So a person writes down each entity that is reached whole. The rule is derived into the document, and not read by each consumer. The derived cases, the techspec, the model and the row security policies must agree on it. One place that writes it is the one way in which they can. A role's own rule replaces the derived one, and is not added to it. The rules of one role over one entity are one expression. An organisation's own record carries its identifier as id, and not as the key. So it is reached through a rule of its own on each role. An entity both shared and with the key is refused, because it says two things: reached whole, and reached by tenant. Which one wins would be a guess.
 
 **Note:** From OWASP Authorization Cheat Sheet: Deny by default, enforce authorisation on every record a caller names, and do not reveal through the answer whether a record the caller may not reach exists. <https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>
 
@@ -18169,66 +18170,66 @@ rows rule.
 
 Status: accepted, 2026-10-24.
 
-Context: generate sql writes a row security policy per rows rule on
-PostgreSQL (ADR-095), reading the caller's properties from
-connection settings and binding the policy to a database role. The
-service generate go-dxlib writes connects as the tables' owner,
-which row security does not bind, sets no setting and takes no role,
-so its list, read and create answered and changed the rows of every
-tenant. Two ways close it: the handler filters by the rule, or each
-request runs in a transaction that sets SET LOCAL ROLE and SET LOCAL
-specarch.caller.<property> so that the policies apply.
+Context: generate sql writes a row security policy per rows rule on PostgreSQL
+(ADR-095). It reads the caller's properties from connection settings,
+and binds the policy to a database role.
 
-Decision: - The generated file declares Caller, an interface with
-  HasRole(nameId string) bool, the role's name id as Roles names it,
-  and one method per caller property named after it in Go, typed as
-  the property, a pointer for a nullable one. The service writes
-  callerOf(aepr) (Caller, error) beside the file, from its session;
-  the compiler names it when it is missing, as it names a body.
-- Per entity with a rows rule the file declares rows<Entity>(Caller),
-  the condition the rows a caller reaches meet and its parameters:
-  the rule of every role the caller holds, joined with OR; no
-  condition when a role the caller holds has no rule over the
-  entity; and no row when the caller holds none of the roles. Each
-  rule is written in SQL that every engine dxlib serves reads: the
-  entity's fields as their columns, a comparison as =, <>, <, <=,
-  >, >=, a comparison with null as IS NULL or IS NOT NULL, &&, ||
-  and ! as AND, OR and NOT, a boolean field alone as the field
-  equal to true, and every caller property and every literal a
-  bound parameter, so that no value is ever written into the SQL.
-- The list adds the condition to the builder it pages with
-  (DoRequestSearchPagingList), the read by key selects the row by
-  its key and the condition, so a record outside the rows answers
-  the entity's not found, and the create inserts in a transaction,
-  selects the new row by its key and the condition, and when the
-  row is not found rolls back and answers 403 with
-  <ENTITY>_OUTSIDE_ROWS: the WITH CHECK side.
-- A rule outside that subset (arithmetic, a function, a comparison
-  with no column on either side) is applied nowhere for its entity:
-  the entity's handlers stay unfiltered and every rule over it keeps
-  the warning, with the reason. Any other operation over the entity
-  and every job acting as a role on it keep the warning too; when
-  the entity's rules are applied, the operation's warning names
-  rows<Entity> for its body.
+The service that generate go-dxlib writes connects as the tables'
+owner, which row security does not bind. It sets no setting, and takes
+no role. So its list, read and create answered and changed the rows of
+every tenant.
+
+Two ways close it. One is that the handler filters by the rule. The
+other is that each request runs in a transaction that sets SET LOCAL
+ROLE and SET LOCAL specarch.caller.<property>, so that the policies
+apply.
+
+Decision: - The generated file declares Caller, an interface. It has
+  HasRole(nameId string) bool, with the role's name id as Roles names
+  it. It has one method per caller property, named after it in Go,
+  typed as the property, and a pointer for a nullable one. The service
+  writes callerOf(aepr) (Caller, error) beside the file, from its
+  session. The compiler names it when it is missing, as it names a
+  body.
+- Per entity with a rows rule, the file declares
+  rows<Entity>(Caller). It gives the condition that the rows that a
+  caller reaches meet, and its parameters. The condition is the rule
+  of every role that the caller holds, joined with OR. There is no
+  condition when a role that the caller holds has no rule over the
+  entity. There is no row when the caller holds none of the roles.
+- Each rule is written in SQL that every engine that dxlib serves
+  reads. The entity's fields are their columns. A comparison is =, <>,
+  <, <=, >, >=, and a comparison with null is IS NULL or IS NOT NULL.
+  &&, || and ! are AND, OR and NOT. A boolean field alone is the field
+  equal to true. Every caller property and every literal is a bound
+  parameter, so that no value is ever written into the SQL.
+- The list adds the condition to the builder that it pages with
+  (DoRequestSearchPagingList). The read by key selects the row by its
+  key and the condition. So a record outside the rows answers the
+  entity's not found.
+- The create inserts in a transaction, and selects the new row by
+  its key and the condition. When the row is not found, it rolls back
+  and answers 403 with <ENTITY>_OUTSIDE_ROWS. That is the WITH CHECK
+  side.
+- A rule outside that subset is applied nowhere for its entity. Such
+  a rule has arithmetic, a function, or a comparison with no column on
+  either side. The entity's handlers stay unfiltered, and every rule
+  over it keeps the warning, with the reason.
+- Any other operation over the entity, and every job that acts as a
+  role on it, keep the warning too. When the entity's rules are
+  applied, the operation's warning names rows<Entity> for its body.
 
 Consequences: A tenant-scoped specification generates a service that answers each
-caller only the rows of the roles they hold, on any engine, with the
-service writing one function from its session. The round trip runs
-two tenants through it on PostgreSQL. A rule outside the subset, and
-every operation whose body the service writes, still warns, so the
-gap is seen where it is. Engines run the condition as the builder
-sends it, so a column whose name an engine reserves would need the
-mapping of another name.
+caller only the rows of the roles that they hold, on any engine. The
+service writes one function from its session. The round trip runs two
+tenants through it on PostgreSQL.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-180.yaml#/decisions/ADR-180/context]
+A rule outside the subset, and every operation whose body the service
+writes, still warns. So the gap is seen where it is. Engines run the
+condition as the builder sends it. So a column whose name an engine
+reserves would need the mapping of another name.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 3 has 57 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 35 words, more than 25 for a description; sentence 6 has 71 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-180.yaml#/decisions/ADR-180/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 56 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-180.yaml#/decisions/ADR-180/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-180.yaml#/decisions/ADR-180/consequences]
-
-**Insight:** The filter works on every engine dxlib serves, where the database's row security exists only on PostgreSQL and generate sql writes no policy elsewhere, saying the service's own filter is the only one. A caller holding several roles reaches the union of their rows (ADR-095), and SET LOCAL ROLE takes one role, so the policies' union would need a database role per combination. dxlib's paging list takes a builder the handler builds, and the builder binds named parameters, so the filter needs nothing dxlib lacks; the policies would need every statement of the request, the count of the paging list included, inside one transaction, which dxlib's paging does not open. The rule is written once in SQL rather than once in SQL for the read and once in Go for the create, so a stored default, a NULL and a comparison mean in the create what they mean in the read and in the policy, as WITH CHECK does; the cost is an insert rolled back. The engine is chosen when the service runs, so the condition keeps to the SQL every engine reads, and values travel as parameters because a value written into SQL text can change the statement. The policies stay: a connection that takes the role and sets the properties, such as a reporting tool, is still bound by them.
+**Insight:** The filter works on every engine that dxlib serves. The database's row security exists only on PostgreSQL. generate sql writes no policy elsewhere, and says that the service's own filter is the only one. A caller who holds several roles reaches the union of their rows (ADR-095). SET LOCAL ROLE takes one role. So the policies' union would need a database role per combination. dxlib's paging list takes a builder that the handler builds, and the builder binds named parameters. So the filter needs nothing that dxlib lacks. The policies would need every statement of the request, the count of the paging list included, inside one transaction. dxlib's paging does not open one. The rule is written once in SQL, and not once in SQL for the read and once in Go for the create. So a stored default, a NULL and a comparison mean the same in the create, the read and the policy, as WITH CHECK does. The cost is an insert rolled back. The engine is chosen when the service runs. So the condition keeps to the SQL that every engine reads. Values travel as parameters, because a value written into SQL text can change the statement. The policies stay. A connection that takes the role and sets the properties, such as a reporting tool, is still bound by them.
 
 **Note:** From PostgreSQL documentation, Row Security Policies and CREATE POLICY, 17: Superusers and roles with the BYPASSRLS attribute always bypass the row security system when accessing a table. Table owners normally bypass row security as well, though a table owner can choose to be subject to row security with ALTER TABLE ... FORCE ROW LEVEL SECURITY. <https://www.postgresql.org/docs/17/ddl-rowsecurity.html>
 
@@ -18238,73 +18239,70 @@ mapping of another name.
 
 Status: accepted, 2026-10-24.
 
-Context: A page was a list, a form or a view of an entity's records, or a
-task that submits to an operation. A website is mostly pages of
-copy, images and links, which have no entity and no operation, so
-such a site was written by hand around the generated forms, and its
-copy had no place among the strings a translation covers. sections
-already means a form's or a view's fields in titled groups.
+Context: A page was a list, a form or a view of an entity's records, or a task
+that submits to an operation. A website is mostly pages of copy,
+images and links, which have no entity and no operation. So people
+wrote such a site by hand around the generated forms. Its copy had no
+place among the strings that a translation covers. sections already
+means a form's or a view's fields in titled groups.
 
-Decision: - kind content, with blocks, an ordered list in which each block is
-  exactly one of heading (level 1 to 6 and text), text (a
-  paragraph), image (path and alternativeText) and link (page, a
-  page of the specification, or href, an address outside it, and
-  label). The page's title is the heading of level 1.
+Decision: - kind content, with blocks, an ordered list. Each block is exactly
+  one of these: heading (level 1 to 6, and text), or text (a
+  paragraph). Or it is image (path and alternativeText), or link (page
+  or href, and label). page is a page of the specification, and href
+  is an address outside it. The page's title is the heading of level
+  1.
 - A content page has no entity, source, submit, fields, sections,
-  columns, filters or actions, each refused at its key (page);
-  blocks on another kind of page are refused (page). Its route
-  takes no parameter, and a link opens a page that exists and
-  whose route takes none (page, flow): no record gives a parameter.
+  columns, filters or actions. Each is refused at its key (page).
+  blocks on another kind of page are refused (page). Its route takes
+  no parameter. A link opens a page that exists and whose route takes
+  none (page, flow), since no record gives a parameter.
 - href is https, http or mailto, by the schema. An image's path is
-  relative to the site's root with no scheme, no leading / or \,
-  no . or .. folder and no ?, #, % or space, by the schema, so it
-  stays on the site (a browser reads \ as / and drops a tab or a
-  line break inside a URL, so \host and /\host lead to another
-  host as //host does); the
-  Next.js generator writes it from the root, since a browser reads
-  a relative src against the page's own route.
+  relative to the site's root. By the schema, it has no scheme, no
+  leading / or \, no . or .. folder, and no ?, #, % or space. So it
+  stays on the site. A browser reads \ as / and drops a tab or a line
+  break inside a URL. So \host and /\host lead to another host, as
+  //host does.
+- The Next.js generator writes the image's path from the root, since
+  a browser reads a relative src against the page's own route.
 - Two links of one label that lead to different places are refused
-  (page): a reader tells links apart by their labels, and a flow
-  step names a link by its label and follows the first.
-- With an accessibility target, an image without its
-  alternativeText, a link without its label and a heading that
-  skips a level below the one before it are refused
-  (accessibility). The schema asks for neither the text nor the
-  label, so a page is read and every missing one reported.
-- A flow's step on a content page takes event action with the
-  label of a link, and leads where the link's page is. The derived
-  cases are those of a page that opens: the golden case, and
-  denied without its permission and, with a session, denied with
-  expired session when it is not public. The model holds a link's
-  page as a reference to that page.
+  (page). A reader tells links apart by their labels, and a flow step
+  names a link by its label and follows the first.
+- With an accessibility target, these are refused (accessibility):
+  an image without its alternativeText, and a link without its label.
+  So is a heading that skips a level below the one before it. The
+  schema asks for neither the text nor the label. So a page is read,
+  and every missing one is reported.
+- A flow's step on a content page takes event action, with the label
+  of a link. It leads where the link's page is.
+- The derived cases are those of a page that opens: the golden case,
+  and denied without its permission. With a session, it also has
+  denied with expired session when it is not public. The model holds a
+  link's page as a reference to that page.
 - The UI generators read the blocks through one function of
-  internal/genui, which refuses at the block an image without its
-  text, a link without its label and a link to no page or to a page
-  whose route takes a parameter. specarch-gen-ui writes a content
-  page as HTML alone, and refuses one that needs a permission;
-  specarch-gen-ui-typescript writes it as a schema and ContentPage,
-  every text a string key under <page>.blocks.<n>, behind the Guard
-  when it needs a permission, with a warning that its text reaches
-  the browser; specarch-gen-ui-swiftui refuses it by name and
-  writes nothing for it. ui-components 1.9.0 names the content-page
-  part for nextjs-carbon.
+  internal/genui. It refuses at the block an image without its text,
+  and a link without its label. It also refuses a link to no page, or
+  to a page whose route takes a parameter.
+- specarch-gen-ui writes a content page as HTML alone, and refuses
+  one that needs a permission.
+- specarch-gen-ui-typescript writes it as a schema and ContentPage,
+  with every text a string key under <page>.blocks.<n>. It writes it
+  behind the Guard when it needs a permission, with a warning that its
+  text reaches the browser.
+- specarch-gen-ui-swiftui refuses it by name, and writes nothing for
+  it.
+- ui-components 1.9.0 names the content-page part for nextjs-carbon.
 
-Consequences: A site of copy, images and links is written in the specification,
-and each web generator writes it beside the generated forms, its
-copy translated with the rest of the strings. Assets as files, a
-page's metadata for search engines, a sitemap and a static setting
-(G1.4 and G1.7) are left for later; the image's path is the
-project's, and nothing checks that the file is there.
+Consequences: A site of copy, images and links is written in the specification. Each
+web generator writes it beside the generated forms, with its copy
+translated with the rest of the strings.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; sentence 2 is in the passive voice ("was written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-181.yaml#/decisions/ADR-181/context]
+Some things are left for later: assets as files, a page's metadata for
+search engines, a sitemap, and a static setting (G1.4 and G1.7). The
+image's path is the project's, and nothing checks that the file is
+there.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 8 has 60 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 10 has 29 words, more than 25 for a description; sentence 13 has 31 words, more than 25 for a description; sentence 15 has 41 words, more than 25 for a description; sentence 16 has 57 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-181.yaml#/decisions/ADR-181/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 3 has 82 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; sentence 5 has 48 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-181.yaml#/decisions/ADR-181/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-181.yaml#/decisions/ADR-181/consequences]
-
-**Insight:** A kind of its own rather than optional parts on the other kinds, because the other kinds' rules (a required entity, a submit, fields of a body) are what a content page lacks, and one way to say one thing keeps sections to its meaning. A block holds one key so that its kind is the key a person writes, with no type field beside it. The image's text and the link's label are left optional in the schema and checked by the accessibility rule, because a draft without them is still read and every missing one is reported at its block, rather than the page refused as unreadable; the generators refuse what they cannot write as the design asks, since an image with an empty alt or an unlabelled link would pass a build and fail a person who cannot see it (WCAG 2.2, 1.1.1 and 2.4.4). WCAG does not forbid a skipped heading level outright; 1.3.1 asks that the structure the headings show can be read from the markup, and a skipped level tells a screen reader of a section that is not there, so the design holds headings to the order a person reads. The HTML standard runs a javascript: URL as script in the page, and a data: URL carries a document of its own, so an href from the specification is held to https, http and mailto; an address inside the site is a page, whose route the generator knows. Positional string keys follow the sections' <page>.sections.<n>: a block has no name, and naming every block would be a key the copy does not need; a reordered page moves its keys, which the project's translation file follows. A page that needs a permission cannot keep its text from a reader on the web: the text is in the files the browser loads, so the plain files, which have no guard, are refused, and the guarded Next.js page is written with the guard and a warning, since the guard still keeps the page from showing to who lacks the permission. The SwiftUI generator refuses rather than draws, because an app's copy screens are the app's own and no reference screen exists to check one against.
+**Insight:** A kind of its own, and not optional parts on the other kinds. The other kinds' rules (a required entity, a submit, fields of a body) are what a content page lacks. One way to say one thing keeps sections to its meaning. A block holds one key, so that its kind is the key that a person writes, with no type field beside it. The image's text and the link's label are left optional in the schema, and checked by the accessibility rule. A draft without them is still read, and every missing one is reported at its block. The page is not refused as unreadable. The generators refuse what they cannot write as the design asks. An image with an empty alt, or an unlabelled link, would pass a build. It would fail a person who cannot see it (WCAG 2.2, 1.1.1 and 2.4.4). WCAG does not forbid a skipped heading level outright. 1.3.1 asks that the structure that the headings show can be read from the markup. A skipped level tells a screen reader of a section that is not there. So the design holds headings to the order in which a person reads. The HTML standard runs a javascript: URL as script in the page. A data: URL carries a document of its own. So an href from the specification is held to https, http and mailto. An address inside the site is a page, whose route the generator knows. Positional string keys follow the sections' <page>.sections.<n>. A block has no name, and a name for every block would be a key that the copy does not need. A reordered page moves its keys, and the project's translation file follows them. A page that needs a permission cannot keep its text from a reader on the web. The text is in the files that the browser loads. So the plain files, which have no guard, are refused. The guarded Next.js page is written with the guard and a warning. The guard still keeps the page from a person who lacks the permission. The SwiftUI generator refuses, and does not draw. An app's copy screens are the app's own, and no reference screen exists to check one against.
 
 **Note:** From Web Content Accessibility Guidelines (WCAG) 2.2, 2023, clause 1.1.1, Non-text Content: All non-text content that is presented to the user has a text alternative that serves the equivalent purpose. <https://www.w3.org/TR/WCAG22/>
 

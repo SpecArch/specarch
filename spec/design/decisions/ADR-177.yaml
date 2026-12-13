@@ -4,86 +4,90 @@ decisions:
     title: A YAML syntax error is reported in the validator's own words, the same in both builds, with the parser's message on standard error
     status: accepted
     date: "2026-10-22"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 3 has 70 words, more than 25 for a description; sentence 3 is in the passive voice ("were printed by"); put who acts first; sentence 4 has 43 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/context]
     context: |
-      The Go build reads YAML with go.yaml.in/yaml/v3 and the Swift
-      build with libyaml through Yams. Both come from libyaml and give
-      one set of messages, and the problem line passed the parser's
-      message through, with a plain sentence for four of them. For the
-      same text the two parsers do not always give the same message:
-      `[!!null]` is "did not find expected ',' or ']'" to yaml.v3, read
-      as an unclosed [, and "did not find expected whitespace or line
-      break" to libyaml; an alias with no anchor, a control character
-      and a file with bytes that are not UTF-8 were printed by Yams with
-      the offending line and a caret inside the problem line. Some texts
-      one parser reads and the other refuses: yaml.v3 reads `!!str,` in
-      `[!!str, a]` as a tag with a comma and the value a, where libyaml
-      ends the tag before the comma and reads an empty value; yaml.v3
-      ends a value at any ? in a [ ] or { } and refuses `{? c ? d}` and
-      `[a?b]`, and reads `[?b]` as a mapping, where libyaml reads the ?
-      as part of the value; and the Swift build decoded a file that is
-      not UTF-8 with replacement characters, so it reported nothing
-      (BUG-056). Both builds must print the same bytes for a broken file
-      as for a valid one (ADR-138), and the problems file is written from
-      the same lines.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 53 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 9 has 31 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 12 is in the passive voice ("is found by"); put who acts first; sentence 13 has 45 words, more than 25 for a description; sentence 14 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/decision]
+      The Go build reads YAML with go.yaml.in/yaml/v3, and the Swift build
+      with libyaml through Yams. Both come from libyaml and give one set of
+      messages. The problem line passed the parser's message through, with a
+      plain sentence for four of them.
+
+      For the same text, the two parsers do not always give the same
+      message. `[!!null]` is "did not find expected ',' or ']'" to yaml.v3,
+      read as an unclosed [. It is "did not find expected whitespace or line
+      break" to libyaml. Yams printed three things with the offending line
+      and a caret inside the problem line. They were an alias with no
+      anchor, a control character, and a file with bytes that are not UTF-8.
+
+      Some texts one parser reads and the other refuses:
+
+      - yaml.v3 reads `!!str,` in `[!!str, a]` as a tag with a comma and
+        the value a. libyaml ends the tag before the comma, and reads an
+        empty value.
+      - yaml.v3 ends a value at any ? in a [ ] or { }. It refuses `{? c ?
+        d}` and `[a?b]`, and reads `[?b]` as a mapping. libyaml reads the ?
+        as part of the value.
+      - The Swift build decoded a file that is not UTF-8 with replacement
+        characters, so it reported nothing (BUG-056).
+
+      Both builds must print the same bytes for a broken file as for a valid
+      one (ADR-138). The problems file is written from the same lines.
     decision: |
       - A parser's message picks a class, and the problem line says the
-        class's sentence: what is wrong and what to do. One table, the
-        same in both builds (`internal/source/syntax.go`,
-        `swift/Sources/SpecArchKit/Syntax.swift`, and a Go test that
-        holds them equal), gives a class to every message either parser
-        has, and a message no class names reads "this is not well-formed
-        YAML; correct it at this line, and read the parser's own
-        message, printed on standard error".
-      - The parser's own message is the problem's detail. validate and
-        every command that prints a problem line print it on standard
-        error after it, as `<file>:<line>:<column>: yaml parser
-        (<parser>): <message>`, with the parser named. It is never in
-        the problem line, the problems file, the SARIF log or the model.
-      - In each flow collection, [ ] or { }, two texts are refused in
-        both builds, as yaml_syntax at the line where the innermost
-        collection that holds them starts: a tag followed by , [ ] { or }
-        with no space between (tag_runs_on), and a ? that is not a key's
-        ? at the start of an entry with a space after it
-        (question_in_flow). The validator reads the collection's text
-        for them after a parse, and to give a parser's refusal of one of
-        them its class; a quoted value and a comment are skipped. Whether
-        a collection is written in flow style is read from the text at
-        its position in both builds, since the Yams parser keeps the
-        style of a collection's end event, not its start. A block
-        mapping starts where its first key does, so a key written as
-        [ ] or { } does not stop the values after it from being read.
-        When a parser refuses a line that starts no collection of its
-        own, the collection that holds it is found by reading the file
-        from its top, skipping quoted values, comments and block
-        scalars, since the two parsers name different lines of a
-        collection written over several.
-      - The Swift build reads a byte that is not UTF-8 as U+FFFE, which
-        libyaml refuses as yaml.v3 refuses the byte, so both report it
-        with one class at the entry that holds it; the Swift detail says
-        the file holds bytes that are not UTF-8.
-      - An unclosed [ or { on the first line of a file is reported at
-        line 1; yaml.v3 names no line for it, and 1 was added to the
-        line 1 that stands for none.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 27 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-177.yaml#/decisions/ADR-177/why]
+        class's sentence: what is wrong and what to do. One table gives a
+        class to every message that either parser has. The table is the same
+        in both builds (`internal/source/syntax.go`,
+        `swift/Sources/SpecArchKit/Syntax.swift`), and a Go test holds them
+        equal. For a message that no class names, the sentence is the
+        default. It reads "this is not well-formed YAML; correct it at this
+        line, and read the parser's own message, printed on standard error".
+      - The parser's own message is the problem's detail. validate, and
+        every command that prints a problem line, print it on standard error
+        after it. The form is `<file>:<line>:<column>: yaml parser
+        (<parser>): <message>`, with the parser named. It is never in the
+        problem line, the problems file, the SARIF log or the model.
+      - In each flow collection, [ ] or { }, both builds refuse two texts
+        as yaml_syntax. The line is where the innermost collection that
+        holds them starts. One text is a tag followed by , [ ] { or } with
+        no space between (tag_runs_on). The other is a ? that is not a key's
+        ? at the start of an entry with a space after it (question_in_flow).
+      - The validator reads the collection's text for them after a parse.
+        It also does so to give a parser's refusal of one of them its class.
+        A quoted value and a comment are skipped.
+      - Both builds read whether a collection is written in flow style
+        from the text at its position. The Yams parser keeps the style of a
+        collection's end event, not its start. A block mapping starts where
+        its first key does. So a key written as [ ] or { } does not stop the
+        values after it from being read.
+      - A parser can refuse a line that starts no collection of its own.
+        Then the validator reads the file from its top to find the
+        collection that holds it. Quoted values, comments and block scalars
+        are skipped. The two parsers name different lines of a collection
+        written over several.
+      - The Swift build reads a byte that is not UTF-8 as U+FFFE. libyaml
+        refuses that as yaml.v3 refuses the byte. So both report it with one
+        class at the entry that holds it. The Swift detail says that the
+        file holds bytes that are not UTF-8.
+      - An unclosed [ or { on the first line of a file is reported at line
+        1. yaml.v3 names no line for it, and 1 was added to the line 1 that
+        stands for none.
     why: |
       The two parsers' messages are their own, and the wording of one
-      changes with its version; a problem line that passes them through
-      differs between the builds whenever they read a text differently,
-      and an owner cannot tell from it what to do. A sentence the
-      validator owns is the same in both builds and says how to fix the
-      text; the parser's message stays visible, on standard error,
-      because the real reason is never hidden. Standard error is where
-      it can differ: the conformance suite and the landing check compare
-      standard output and the files written, which must be the same
-      bytes. A text two parsers read in two ways is ambiguous, and
-      ambiguity is an error (`docs/principles.md`): YAML 1.2 keeps flow
-      indicators out of a tag and lets a ? stand inside a plain value,
-      yaml.v3 does neither, and no choice between them is safe for a
-      reader that may meet either parser, so both builds refuse the text
-      and name the fix, a space after the tag or quotes around the
-      value.
+      changes with its version. A problem line that passes them through
+      differs between the builds whenever they read a text differently. An
+      owner cannot tell from it what to do.
+
+      A sentence that the validator owns is the same in both builds, and
+      says how to fix the text. The parser's message stays visible, on
+      standard error, because the real reason is never hidden. Standard
+      error is where it can differ. The conformance suite and the landing
+      check compare standard output and the files written, which must be the
+      same bytes.
+
+      A text that two parsers read in two ways is ambiguous, and ambiguity
+      is an error (`docs/principles.md`). YAML 1.2 keeps flow indicators out
+      of a tag, and lets a ? stand inside a plain value. yaml.v3 does
+      neither. No choice between them is safe for a reader that may meet
+      either parser. So both builds refuse the text, and name the fix: a
+      space after the tag, or quotes around the value.
     consequences: |
       The cases `validate-yaml-syntax-classes`, `validate-yaml-not-utf8`,
       `validate-yaml-tag-in-flow`, `validate-yaml-question-in-flow`,

@@ -4,87 +4,82 @@ decisions:
     title: specarch extract tests reads Gherkin feature files and test sheets, complete or not, into tests inferred from them, with a must question for each test's subject and for each given, step or expected result the script leaves out; merge keeps such tests and the questions that block only them
     status: proposed
     date: "2026-11-04"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/context]
     context: |
-      Teams that deliver to a customer already have test cases, written
-      as Gherkin scenarios or as rows of a test sheet with a precondition,
-      steps, test data and an expected result. They are often incomplete:
-      a row with no expected result, a scenario that never says Then, a
-      sheet whose test data column is empty. Each says what a stakeholder
-      expects of the system, in the stakeholder's words, and none of it
-      reaches the specification, so the derived cases and the written
-      cases live apart. Gherkin (the Cucumber project's language) gives a
-      scenario Given, When and Then steps, which are the three parts a
-      design test has. merge took only the drafts derive writes from a
-      reader's tree, since every reader before this one read design, not
-      tests (ADR-055).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/decision]
+      Teams that deliver to a customer already have test cases. They write
+      them as Gherkin scenarios, or as rows of a test sheet with a
+      precondition, steps, test data and an expected result. They are often
+      incomplete. A row has no expected result, a scenario never says Then,
+      or a sheet's test data column is empty. Each says what a stakeholder
+      expects of the system, in the stakeholder's words. None of it reaches
+      the specification, so the derived cases and the written cases live
+      apart. Gherkin (the Cucumber project's language) gives a scenario
+      Given, When and Then steps. These are the three parts that a design
+      test has. merge took only the drafts that derive writes from a
+      reader's tree. Every reader before this one read design, not tests
+      (ADR-055).
     decision: |
       extract tests reads one or more feature files and CSV, TSV or Excel
-      test sheets of one repository at a commit. Each Scenario or Example
-      is a test, the Background's Given steps before its own, And and But
-      continuing the step before; a Scenario Outline is a test per row of
-      its Examples, a placeholder the row has no column for or leaves
-      blank kept as written in the step. Each row of a sheet is a test, its columns found by
-      the header's words: the ID and title, the operation, the
-      precondition, the test data, the steps, the expected result and the
-      type. A test is level system, red when the script says negative or
-      its expected result names a refusal or an error, golden otherwise,
-      origin inferred with why, and cites its line or its row's range. A
-      script names what it exercises in its own words, so each test has a
-      must question for its subject, which blocks the whole test since
-      the subject decides the rest of its keys; and one must question for
-      each part the script leaves out, its given, its step or its
-      expected result, or a placeholder of it its Examples row leaves
-      unfilled, which blocks that key. A test is named after its title,
-      with the first of -2, -3 and on that is free when an earlier test of
-      the read has the name. merge keeps a test that
-      cites a source of its tree whole, renamed with -2 when an earlier
-      tree has its name, and keeps a question that blocks only such tests
-      with its pointers renamed. The test package holds a test back while
-      those questions are open (ADR-233).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/consequences]
+      test sheets of one repository at a commit. Each Scenario or Example is
+      a test. The Background's Given steps come before its own. And and But
+      continue the step before. A Scenario Outline is a test per row of its
+      Examples. A placeholder that the row has no column for, or leaves
+      blank, stays as written in the step. Each row of a sheet is a test.
+      The reader finds its columns by the header's words. They are the ID
+      and title, the operation, the precondition, the test data, the steps,
+      the expected result and the type. A test is level system. It is red
+      when the script says negative or its expected result names a refusal
+      or an error, and golden otherwise. Its origin is inferred, with why,
+      and it cites its line or its row's range. A script names what it
+      exercises in its own words. So each test has a must question for its
+      subject. That question blocks the whole test, since the subject
+      decides the rest of its keys. Each test also has one must question for
+      each part that the script leaves out, and that question blocks that
+      key. Such a part is its given, its step or its expected result, or a
+      placeholder of it that its Examples row leaves unfilled. A test is
+      named after its title. An earlier test of the read can have that name.
+      Then the test takes the first of -2, -3 and on that is free. merge
+      keeps whole a test that cites a source of its tree. It renames the
+      test with -2 when an earlier tree has its name. It keeps a question
+      that blocks only such tests, with its pointers renamed. The test
+      package holds a test back while those questions are open (ADR-233).
     consequences: |
-      An incomplete test script becomes tests a person completes one
-      question at a time, with specarch decide, and each joins the test
+      An incomplete test script becomes tests that a person completes one
+      question at a time, with specarch decide. Each test joins the test
       package once its questions are answered and the answers written. A
-      test's words stay the script's words, cited to the line or the row,
-      so a reviewer reads what the stakeholder wrote beside what was
-      decided. A test is never given a part the script does not say, so
-      a red scenario inferred from a missing result is golden until the
-      question about it is answered. Steps written in a step-definition
-      language of a project's own (Cucumber expressions bound to code) are
-      read as their text, not run.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 7 has 53 words, more than 25 for a description; sentence 7 is in the passive voice ("is read by"); put who acts first; sentence 8 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/why]
+      test's words stay the script's words, cited to the line or the row. So
+      a reviewer reads what the stakeholder wrote beside what was decided. A
+      test never gets a part that the script does not say. So a red scenario
+      inferred from a missing result is golden until the question about it
+      is answered. Some steps are written in a step-definition language of a
+      project's own (Cucumber expressions bound to code). The reader reads
+      them as their text, and does not run them.
     why: |
-      The subject question blocks the whole test rather than its
-      operation key, because a test names its subject by one of eleven
-      keys and the schema asks for exactly one; a question on one key
-      would leave the others reported missing, while a question on the
-      element covers what the subject decides, as a field's type does
-      (docs/conventions.md, Open questions). A question's names key, which
-      lets merge write a name at a key once another tree declares it,
-      blocks one key only, so it is not used here; the subject question
-      names the request the script names in its text. Every missing part
-      is its own question rather than one per test, because each is a
-      separate decision a different person may take, and the request
-      asked for one per missing input, step or expected result. An
-      Outline placeholder its row leaves out or blank keeps its text
-      rather than becoming an empty string: an empty step reads as
-      complete and would join the test package unasked, while a blank
-      cell may be an empty value on purpose, which only a person can tell.
-      A name taken is renamed to the first number that is free, as merge
-      renames, because a title may itself end in a number and an earlier
-      test written under a name is never written over. Tests are
-      inferred, not stated, because the scenario and the level are
-      inferred from the script's words. Gherkin is read by its keywords
-      as the Cucumber project defines them (Feature, Rule, Background,
-      Scenario, Example, Scenario Outline, Examples, the step keywords,
-      doc strings and data tables, tags), English keywords only, since a
-      feature file's language header changes every keyword and a reader
-      of every language is a larger piece of work. merge keeps read tests
-      whole rather than merging two of them, because two scripts that
-      name one test are two tests a person reads side by side, and a
-      merge of their steps would invent a third.
+      The subject question blocks the whole test, and not its operation key.
+      A test names its subject by one of eleven keys, and the schema asks
+      for exactly one. A question on one key would leave the others reported
+      missing. A question on the element covers what the subject decides, as
+      a field's type does (docs/conventions.md, Open questions). A
+      question's names key lets merge write a name at a key once another
+      tree declares it. It blocks one key only, so it is not used here. The
+      subject question names the request that the script names in its text.
+      Every missing part is its own question, and not one per test. Each is
+      a separate decision that a different person may take. The request
+      asked for one per missing input, step or expected result. An Outline
+      placeholder that its row leaves out or blank keeps its text. It does
+      not become an empty string. An empty step reads as complete and would
+      join the test package unasked. A blank cell may be an empty value on
+      purpose, and only a person can tell. A name taken is renamed to the
+      first number that is free, as merge renames. A title may itself end in
+      a number. A test written earlier under a name is never written over.
+      Tests are inferred, not stated, because the scenario and the level are
+      inferred from the script's words. The reader reads Gherkin by its
+      keywords as the Cucumber project defines them. These are Feature,
+      Rule, Background, Scenario, Example, Scenario Outline, Examples, the
+      step keywords, doc strings and data tables, and tags. It reads English
+      keywords only. A feature file's language header changes every keyword,
+      and a reader of every language is a larger piece of work. merge keeps
+      read tests whole, and does not merge two of them. Two scripts that
+      name one test are two tests that a person reads side by side. A merge
+      of their steps would invent a third.
     satisfies: [SA-131]
     restsOn: [ADR-055, ADR-233]

@@ -4,97 +4,92 @@ decisions:
     title: A workflow keeps the as-is under asIs beside the to-be while a business process changes, checked by the workflow's rules, listed as a transition by the changes document and specarch diff, and generated only with --as-is
     status: proposed
     date: "2026-11-04"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 3 is in the passive voice ("was found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/context]
     context: |
-      A business process changes over weeks or months. While the team
-      builds the new process (the to-be), people still work by the old
-      one (the as-is), and both have to be read, reviewed and sometimes
-      built. A specification held one workflow under each name, so the
-      as-is lived in an older version or in prose, and what the move
-      adds, changes and removes, the steps, the approvers, the operations,
-      the pages and the tests it reaches, was found by reading two
-      versions side by side, and often late, in acceptance.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 40 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 8 has 107 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/decision]
+      A business process changes over weeks or months. While the team builds
+      the new process (the to-be), people still work by the old one (the
+      as-is). Both have to be read, reviewed and sometimes built. A
+      specification held one workflow under each name. So the as-is lived in
+      an older version or in prose. The move adds, changes and removes
+      steps, approvers, operations, pages and tests. People found these by
+      reading two versions side by side, and often late, in acceptance.
     decision: |
-      A workflow may hold asIs: the workflow as the business runs it
-      today, in the workflow's shape without asIs, so an as-is never
-      holds another. The workflow's own keys are the to-be. Both are
-      kept until the change is done; then asIs is removed.
+      A workflow may hold asIs, the workflow as the business runs it today.
+      asIs has the workflow's shape without asIs, so an as-is never holds
+      another. The workflow's own keys are the to-be. Both stay until the
+      change is done. Then asIs is removed.
 
       The validator checks the as-is by the workflow's rules, in both
-      builds, at its own pointer under /workflows/<name>/asIs and naming
-      it "the as-is of workflow <name>": its trigger, subject, steps,
-      approvers, performers, permissions, operations, messages and the
-      messages it publishes. It names operations, roles, permissions,
-      messages and an entity of the same specification, so whatever the
-      to-be stops using stays declared while the as-is is kept, and a
-      permission only the as-is checks counts as used. The derived cases
-      and the success come from the to-be only. A reference elsewhere,
-      a test's workflow or an inbox page's workflow and step, means the
-      to-be.
+      builds. It checks it at its own pointer under /workflows/<name>/asIs,
+      and names it "the as-is of workflow <name>". It checks its trigger,
+      subject, steps, approvers, performers, permissions, operations,
+      messages and the messages that it publishes. The as-is names
+      operations, roles, permissions, messages and an entity of the same
+      specification. So whatever the to-be stops using stays declared while
+      the as-is stays. A permission that only the as-is checks counts as
+      used. The derived cases and the success come from the to-be only. A
+      reference elsewhere means the to-be. Examples are a test's workflow,
+      or an inbox page's workflow and step.
 
-      The transition is listed from the specification as it is, per
-      workflow that keeps an as-is, by part: the workflow's trigger,
-      subject and messages; the steps added, removed and changed by
-      name, with the keys that differ, and the order of the steps both
-      keep when it changes; the approvers and performers added and
-      removed at each step; the operations it calls and no longer calls
-      (trigger, operation steps, compensatedBy); the forms that submit to
-      a trigger that changes and the inboxes of a step the to-be adds,
-      removes or changes; and the tests about the workflow or about an
-      operation it calls or no longer calls. specarch document changes
-      writes it as a section Transitions after the defects, only when a
-      workflow keeps an as-is; specarch diff prints it for the new
-      version after its change list, one line per part.
+      The transition is listed from the specification as it is, per workflow
+      that keeps an as-is, by part.
+      - The workflow's trigger, subject and messages.
+      - The steps added, removed and changed, by name, with the keys that
+        differ. Also the order of the steps that both keep, when it changes.
+      - The approvers and performers added and removed at each step.
+      - The operations that it calls and no longer calls (trigger,
+        operation steps, compensatedBy).
+      - The forms that submit to a trigger that changes, and the inboxes
+        of a step that the to-be adds, removes or changes.
+      - The tests about the workflow, or about an operation that it calls
+        or no longer calls.
+      specarch document changes writes it as a section Transitions after the
+      defects, only when a workflow keeps an as-is. specarch diff prints it
+      for the new version after its change list, one line per part.
 
-      Every generator is given each workflow's to-be, with no asIs, and
-      a problem inside an as-is is not marked in its output. specarch
-      generate --as-is gives each workflow's as-is in its place, with the
-      workflow's own satisfies, audience and decidedIn, and the problems
-      at the pointers the plug-in sees: one of the as-is at the
-      workflow's own pointer, one inside the to-be not marked; a
-      diagnostic it answers names the as-is's line. A workflow with no
-      as-is is the same either way. Every problem not marked in an output
-      is still in the problems file. The
-      documents describe the to-be, the technical specification saying
-      that the as-is is kept.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/consequences]
+      Every generator gets each workflow's to-be, with no asIs. A problem
+      inside an as-is is not marked in its output. specarch generate --as-is
+      gives each workflow's as-is in its place. The as-is takes the
+      workflow's own satisfies, audience and decidedIn. The problems are at
+      the pointers that the plug-in sees. A problem of the as-is is at the
+      workflow's own pointer. A problem inside the to-be is not marked. A
+      diagnostic that it answers names the as-is's line. A workflow with no
+      as-is is the same either way. Every problem not marked in an output is
+      still in the problems file. The documents describe the to-be. The
+      technical specification says that the as-is is kept.
     consequences: |
       A specification with no asIs reads, validates, documents, diffs and
-      generates as before: the Transitions section and the transition
-      lines appear only when a workflow keeps an as-is. The schema has
-      one optional key on a workflow and one definition, workflowAsIs,
-      so a file of 1.0 that holds no asIs gets no new error. An inbox
-      page of a step only the as-is has is an error, as any inbox of a
-      step the workflow lacks, since the pages are built for the to-be;
-      the transition list names it. Moving the requests already waiting
-      in the as-is to the to-be is the engine's and the migration's work
-      and is not specified here.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 87 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 has 49 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/why]
+      generates as before. The Transitions section and the transition lines
+      appear only when a workflow keeps an as-is. The schema has one
+      optional key on a workflow and one definition, workflowAsIs. So a file
+      of 1.0 that holds no asIs gets no new error. An inbox page of a step
+      that only the as-is has is an error, as any inbox of a step that the
+      workflow lacks. The pages are built for the to-be. The transition list
+      names it. The requests already waiting in the as-is move to the to-be
+      through the engine and the migration. This decision does not specify
+      that move.
     why: |
-      The to-be is the workflow's own keys and the as-is is nested, rather
-      than two entries of one name each carrying variant: as-is or
-      to-be. A mapping holds one value per key, so two entries of one
-      name would live in two files, and the loader's rule that a name is
-      defined once in the whole specification, in both builds, would have
-      to give way; one of the two would then live outside the merged
-      document, where the schema, the reference table, specarch diff and
-      specarch facts do not look unless each is taught to; and every
-      reference by name, a test's workflow, an inbox page's workflow and
-      step, would become ambiguous. Nested, each element has one pointer,
-      a problem in the as-is is marked at its own place, diff compares the
-      as-is as part of the workflow with no new rule, and every reader of
-      workflows already reads the to-be. The to-be, and not the as-is, is
-      the workflow's own keys because it is what the team builds: the
-      generators, the derived tests and the pages follow it, and removing
-      asIs when the change is done leaves the workflow as it should stay.
-      BPMN 2.0 names no construct for two versions of one process (its
-      Process chapter defines one process by its flow elements): a model
-      is one process, and versions are an engine's deployment of a
-      definition, so generate writes one variant per run, as a BPMN file
-      of that process. The derived cases come from the to-be alone,
-      because the tests are written for what is built; the as-is runs
-      today and has its tests in the code that runs it.
+      The to-be is the workflow's own keys and the as-is is nested. They are
+      not two entries of one name, each with variant: as-is or to-be. A
+      mapping holds one value per key. So two entries of one name would live
+      in two files. The loader's rule, in both builds, says that a name is
+      defined once in the whole specification. That rule would have to give
+      way. One of the two would then live outside the merged document. The
+      schema, the reference table, specarch diff and specarch facts do not
+      look there, unless each one learns to. Also, every reference by name
+      would become ambiguous, such as a test's workflow, or an inbox page's
+      workflow and step. Nested, each element has one pointer. A problem in
+      the as-is is marked at its own place. diff compares the as-is as part
+      of the workflow, with no new rule. Every reader of workflows already
+      reads the to-be. The to-be is the workflow's own keys, and not the
+      as-is, because the team builds the to-be. The generators, the derived
+      tests and the pages follow it. When the change is done, removing asIs
+      leaves the workflow as it should stay. BPMN 2.0 names no construct for
+      two versions of one process. Its Process chapter defines one process
+      by its flow elements. A model is one process, and versions are an
+      engine's deployment of a definition. So generate writes one variant
+      per run, as a BPMN file of that process. The derived cases come from
+      the to-be alone, because the tests are written for what is built. The
+      as-is runs today, and it has its tests in the code that runs it.
     satisfies: [SA-130]
     restsOn: [ADR-054, ADR-198, ADR-186]
     cites:

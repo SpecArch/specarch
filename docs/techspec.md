@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 136 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 120 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -21822,54 +21822,49 @@ Status: proposed, 2026-11-03.
 
 Rests on: [ADR-129](#adr-129-an-environment-says-who-runs-it-and-one-the-customer-runs-is-handed-over-as-source-with-a-handover-section-and-a-handover-document), [ADR-220](#adr-220-who-said-what-and-when-is-kept-as-records-beside-the-specification-a-communication-a-session-a-test-session-and-a-deploy-each-with-an-instant-and-its-offset-and-evidence-hashed-with-sha-256-a-citation-names-a-communication-record-specarch-log-writes-one-from-options-alone-and-asks-for-what-is-missing-the-validator-warns-of-a-role-nobody-heard-and-two-documents-the-communication-history-and-the-timeline-are-written-from-the-records).
 
-Context: A stakeholder nobody listed objects first at the acceptance test,
-when the change is dearest. The validator checks that every role a
-need, a question or a handover names is a stakeholder, and warns
-unheard of a role no record ever heard, but nothing says whether
-the list itself is complete, and nothing can: who has an interest
-in the system is a human finding, taken at a kickoff or an
-interview, not a rule a program can check. A specification is
-written in any order, and most start with the needs and the
-design long before every stakeholder is known.
+Context: A stakeholder that nobody listed objects first at the acceptance test,
+when the change costs the most. The validator checks that every role
+that a need, a question or a handover names is a stakeholder. It warns
+unheard of a role that no record ever heard. But nothing says whether
+the list itself is complete, and nothing can. Who has an interest in
+the system is a human finding, taken at a kickoff or an interview. It
+is not a rule that a program can check. A specification is written in
+any order. Most start with the needs and the design long before every
+stakeholder is known.
 
 Decision: The root holds stakeholdersComplete, a single section of the
-requirements stage beside the stakeholders, with by, the
-stakeholder who confirms that the list is complete, date, and, when
-a declared source records the confirmation, source, that source,
-such as the kickoff interview. by must be a stakeholder (the rule
-stakeholder) and source, when given, a declared source (the rule
-source), as a decision's decidedBy and cites are checked. Until the key is set, validate
-warns stakeholders_unconfirmed at /stakeholders, every document
-specarch document writes and the overview of the HTML site carry
-the banner Stakeholders unconfirmed under their title, and
-specarch approve prints the same warning on standard error, writes
-the approval record and exits 0. A must question that blocks the
-stakeholders holds the warning and the banner alike, since the
-gap is then already asked about and the documents name the
-question. A specification that lists no stakeholders is told to
-list them first, since by names one of them. A file on a meta-model
-before 1.0.0 gets neither the warning nor the banner, since its
-schema has no stakeholdersComplete and its meta_model_version
-warning already tells it to upgrade. The key is the refinement's own record, not an
-element of the system: diff and the comparison leave it out, and
+requirements stage beside the stakeholders. It has these keys.
+- by is the stakeholder who confirms that the list is complete.
+- date is the date of the confirmation.
+- source is the declared source that records the confirmation, such
+  as the kickoff interview. It is there only when such a source
+  exists.
+by must be a stakeholder (the rule stakeholder). source, when given,
+must be a declared source (the rule source). The validator checks them
+as it checks a decision's decidedBy and cites. Until the key is set,
+three things happen. validate warns stakeholders_unconfirmed at
+/stakeholders. Every document that specarch document writes, and the
+overview of the HTML site, carry the banner Stakeholders unconfirmed
+under their title. specarch approve prints the same warning on
+standard error, writes the approval record and exits 0. A must
+question that blocks the stakeholders holds back the warning and the
+banner alike. The gap is then already asked about, and the documents
+name the question. A specification that lists no stakeholders is told
+to list them first, since by names one of them. A file on a meta-model
+before 1.0.0 gets neither the warning nor the banner. Its schema has
+no stakeholdersComplete, and its meta_model_version warning already
+tells it to upgrade. The key is the refinement's own record, not an
+element of the system. So diff and the comparison leave it out, and
 origin tracking does not ask it for an origin.
 
-Consequences: Every specification on meta-model 1.0 without the key warns once, in validate and
-in each document, until a role confirms the list; the examples of
-this repository and its own specification show the warning until
-their lists are confirmed. The confirmation is one small object
-written once, and a role that was forgotten after it is a change
-request, not a reason to unset it.
+Consequences: Every specification on meta-model 1.0 without the key warns once, in
+validate and in each document. It warns until a role confirms the
+list. The examples of this repository and its own specification show
+the warning until their lists are confirmed. The confirmation is one
+small object, written once. A role that was forgotten after it is a
+change request, not a reason to unset it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/why]
-
-**Insight:** A warning rather than an error, because the list's completeness is a decision only a person can take, and a compiler for specifications reads what it is given and marks what is missing rather than refusing it; writing order stays free, as it does for every other gap. The banner on every document rather than on the requirements document alone, because the reader of a technical specification or a handover who relies on it has the same risk of a missing role as the reader of the requirements, and the banner is the one place that reader looks. A declared source rather than free text, because the confirmation then rests on the same kind of evidence a decision rests on, and specarch gaps and the comparison can show it. by, date and source as plain keys rather than a cites list, because there is one confirmation, by one role, on one day; a citation object with a clause and what it says is more than the fact needs (the Low IQ Tax). source optional rather than required, because a small specification confirms its list at a talk it never declared as a source, as specarch decide asks for a declared source only where origin is tracked; when it is given, it is checked. Held, the warning and the banner alike, by a must question that blocks the stakeholders, because a question on the list is the same gap already tracked, with a stakeholder to answer it, and two marks for one gap are noise: the documents name the question in their Draft notice, and a banner beside it would say the same thing twice. An incomplete specification stays readable: the key missing is a warning at the list and a banner, and nothing else changes.
+**Insight:** It is a warning rather than an error. The list's completeness is a decision that only a person can take. A compiler for specifications reads what it is given and marks what is missing, and does not refuse it. Writing order stays free, as it does for every other gap. The banner is on every document, and not on the requirements document alone. Some readers rely on a technical specification or a handover. They have the same risk of a missing role as the reader of the requirements. The banner is the one place where that reader looks. The source is a declared source, and not free text. The confirmation then rests on the same kind of evidence that a decision rests on, and specarch gaps and the comparison can show it. by, date and source are plain keys, and not a cites list. There is one confirmation, by one role, on one day. A citation object with a clause and what it says is more than the fact needs (the Low IQ Tax). source is optional, and not required. A small specification confirms its list at a talk that it never declared as a source. In the same way, specarch decide asks for a declared source only where origin is tracked. When source is given, the validator checks it. A must question that blocks the stakeholders holds back the warning and the banner alike. A question on the list is the same gap, already tracked, with a stakeholder to answer it. Two marks for one gap are noise. The documents name the question in their Draft notice, and a banner beside it would say the same thing twice. An incomplete specification stays readable. The key missing is a warning at the list and a banner, and nothing else changes.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.2: The stakeholders of the system are identified, so that every class of stakeholder with a legitimate interest in the system is represented. <https://www.iso.org/standard/72089.html>
 
@@ -21879,63 +21874,56 @@ Status: proposed, 2026-11-04.
 
 Rests on: [ADR-055](#adr-055-meta-model-02-turns-a-derived-case-no-test-covers-into-an-error-except-where-an-open-question-holds-up-its-subject-and-reads-01-files-with-warnings-until-10), [ADR-233](#adr-233-a-test-package-is-data-that-the-specarch-program-makes-with-generate-tests---package-environment-and-runs-with-specarch-run-it-holds-every-test-and-every-derived-case-no-test-covers-as-a-request-to-the-environments-servers-holds-back-a-test-an-open-question-holds-up-holds-no-credential-and-its-junit-xml-results-map-back-through-log-test-run).
 
-Context: Teams that deliver to a customer already have test cases, written
-as Gherkin scenarios or as rows of a test sheet with a precondition,
-steps, test data and an expected result. They are often incomplete:
-a row with no expected result, a scenario that never says Then, a
-sheet whose test data column is empty. Each says what a stakeholder
-expects of the system, in the stakeholder's words, and none of it
-reaches the specification, so the derived cases and the written
-cases live apart. Gherkin (the Cucumber project's language) gives a
-scenario Given, When and Then steps, which are the three parts a
-design test has. merge took only the drafts derive writes from a
-reader's tree, since every reader before this one read design, not
-tests (ADR-055).
+Context: Teams that deliver to a customer already have test cases. They write
+them as Gherkin scenarios, or as rows of a test sheet with a
+precondition, steps, test data and an expected result. They are often
+incomplete. A row has no expected result, a scenario never says Then,
+or a sheet's test data column is empty. Each says what a stakeholder
+expects of the system, in the stakeholder's words. None of it reaches
+the specification, so the derived cases and the written cases live
+apart. Gherkin (the Cucumber project's language) gives a scenario
+Given, When and Then steps. These are the three parts that a design
+test has. merge took only the drafts that derive writes from a
+reader's tree. Every reader before this one read design, not tests
+(ADR-055).
 
 Decision: extract tests reads one or more feature files and CSV, TSV or Excel
-test sheets of one repository at a commit. Each Scenario or Example
-is a test, the Background's Given steps before its own, And and But
-continuing the step before; a Scenario Outline is a test per row of
-its Examples, a placeholder the row has no column for or leaves
-blank kept as written in the step. Each row of a sheet is a test, its columns found by
-the header's words: the ID and title, the operation, the
-precondition, the test data, the steps, the expected result and the
-type. A test is level system, red when the script says negative or
-its expected result names a refusal or an error, golden otherwise,
-origin inferred with why, and cites its line or its row's range. A
-script names what it exercises in its own words, so each test has a
-must question for its subject, which blocks the whole test since
-the subject decides the rest of its keys; and one must question for
-each part the script leaves out, its given, its step or its
-expected result, or a placeholder of it its Examples row leaves
-unfilled, which blocks that key. A test is named after its title,
-with the first of -2, -3 and on that is free when an earlier test of
-the read has the name. merge keeps a test that
-cites a source of its tree whole, renamed with -2 when an earlier
-tree has its name, and keeps a question that blocks only such tests
-with its pointers renamed. The test package holds a test back while
-those questions are open (ADR-233).
+test sheets of one repository at a commit. Each Scenario or Example is
+a test. The Background's Given steps come before its own. And and But
+continue the step before. A Scenario Outline is a test per row of its
+Examples. A placeholder that the row has no column for, or leaves
+blank, stays as written in the step. Each row of a sheet is a test.
+The reader finds its columns by the header's words. They are the ID
+and title, the operation, the precondition, the test data, the steps,
+the expected result and the type. A test is level system. It is red
+when the script says negative or its expected result names a refusal
+or an error, and golden otherwise. Its origin is inferred, with why,
+and it cites its line or its row's range. A script names what it
+exercises in its own words. So each test has a must question for its
+subject. That question blocks the whole test, since the subject
+decides the rest of its keys. Each test also has one must question for
+each part that the script leaves out, and that question blocks that
+key. Such a part is its given, its step or its expected result, or a
+placeholder of it that its Examples row leaves unfilled. A test is
+named after its title. An earlier test of the read can have that name.
+Then the test takes the first of -2, -3 and on that is free. merge
+keeps whole a test that cites a source of its tree. It renames the
+test with -2 when an earlier tree has its name. It keeps a question
+that blocks only such tests, with its pointers renamed. The test
+package holds a test back while those questions are open (ADR-233).
 
-Consequences: An incomplete test script becomes tests a person completes one
-question at a time, with specarch decide, and each joins the test
+Consequences: An incomplete test script becomes tests that a person completes one
+question at a time, with specarch decide. Each test joins the test
 package once its questions are answered and the answers written. A
-test's words stay the script's words, cited to the line or the row,
-so a reviewer reads what the stakeholder wrote beside what was
-decided. A test is never given a part the script does not say, so
-a red scenario inferred from a missing result is golden until the
-question about it is answered. Steps written in a step-definition
-language of a project's own (Cucumber expressions bound to code) are
-read as their text, not run.
+test's words stay the script's words, cited to the line or the row. So
+a reviewer reads what the stakeholder wrote beside what was decided. A
+test never gets a part that the script does not say. So a red scenario
+inferred from a missing result is golden until the question about it
+is answered. Some steps are written in a step-definition language of a
+project's own (Cucumber expressions bound to code). The reader reads
+them as their text, and does not run them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 7 has 53 words, more than 25 for a description; sentence 7 is in the passive voice ("is read by"); put who acts first; sentence 8 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-235.yaml#/decisions/ADR-235/why]
-
-**Insight:** The subject question blocks the whole test rather than its operation key, because a test names its subject by one of eleven keys and the schema asks for exactly one; a question on one key would leave the others reported missing, while a question on the element covers what the subject decides, as a field's type does (docs/conventions.md, Open questions). A question's names key, which lets merge write a name at a key once another tree declares it, blocks one key only, so it is not used here; the subject question names the request the script names in its text. Every missing part is its own question rather than one per test, because each is a separate decision a different person may take, and the request asked for one per missing input, step or expected result. An Outline placeholder its row leaves out or blank keeps its text rather than becoming an empty string: an empty step reads as complete and would join the test package unasked, while a blank cell may be an empty value on purpose, which only a person can tell. A name taken is renamed to the first number that is free, as merge renames, because a title may itself end in a number and an earlier test written under a name is never written over. Tests are inferred, not stated, because the scenario and the level are inferred from the script's words. Gherkin is read by its keywords as the Cucumber project defines them (Feature, Rule, Background, Scenario, Example, Scenario Outline, Examples, the step keywords, doc strings and data tables, tags), English keywords only, since a feature file's language header changes every keyword and a reader of every language is a larger piece of work. merge keeps read tests whole rather than merging two of them, because two scripts that name one test are two tests a person reads side by side, and a merge of their steps would invent a third.
+**Insight:** The subject question blocks the whole test, and not its operation key. A test names its subject by one of eleven keys, and the schema asks for exactly one. A question on one key would leave the others reported missing. A question on the element covers what the subject decides, as a field's type does (docs/conventions.md, Open questions). A question's names key lets merge write a name at a key once another tree declares it. It blocks one key only, so it is not used here. The subject question names the request that the script names in its text. Every missing part is its own question, and not one per test. Each is a separate decision that a different person may take. The request asked for one per missing input, step or expected result. An Outline placeholder that its row leaves out or blank keeps its text. It does not become an empty string. An empty step reads as complete and would join the test package unasked. A blank cell may be an empty value on purpose, and only a person can tell. A name taken is renamed to the first number that is free, as merge renames. A title may itself end in a number. A test written earlier under a name is never written over. Tests are inferred, not stated, because the scenario and the level are inferred from the script's words. The reader reads Gherkin by its keywords as the Cucumber project defines them. These are Feature, Rule, Background, Scenario, Example, Scenario Outline, Examples, the step keywords, doc strings and data tables, and tags. It reads English keywords only. A feature file's language header changes every keyword, and a reader of every language is a larger piece of work. merge keeps read tests whole, and does not merge two of them. Two scripts that name one test are two tests that a person reads side by side. A merge of their steps would invent a third.
 
 ### ADR-236: A workflow keeps the as-is under asIs beside the to-be while a business process changes, checked by the workflow's rules, listed as a transition by the changes document and specarch diff, and generated only with --as-is
 
@@ -21943,78 +21931,70 @@ Status: proposed, 2026-11-04.
 
 Rests on: [ADR-054](#adr-054-a-request-that-finishes-after-people-approve-it-is-a-workflow-its-own-object-named-workflows-with-a-sequential-subset-of-bpmn-20-and-a-four-eyes-rule-on-every-approval), [ADR-198](#adr-198-a-workflow-step-may-be-a-decision-a-task-or-a-wait-an-operation-step-says-what-its-failure-does-and-which-operation-undoes-it-and-the-steps-still-run-forward-only), [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every-specarch-format-read-beside-every-earlier-version-with-two-keys-renamed-and-deprecated-the-schemas-conditionals-made-to-require-the-key-they-read-and-specarch-upgrade-to-move-a-file).
 
-Context: A business process changes over weeks or months. While the team
-builds the new process (the to-be), people still work by the old
-one (the as-is), and both have to be read, reviewed and sometimes
-built. A specification held one workflow under each name, so the
-as-is lived in an older version or in prose, and what the move
-adds, changes and removes, the steps, the approvers, the operations,
-the pages and the tests it reaches, was found by reading two
-versions side by side, and often late, in acceptance.
+Context: A business process changes over weeks or months. While the team builds
+the new process (the to-be), people still work by the old one (the
+as-is). Both have to be read, reviewed and sometimes built. A
+specification held one workflow under each name. So the as-is lived in
+an older version or in prose. The move adds, changes and removes
+steps, approvers, operations, pages and tests. People found these by
+reading two versions side by side, and often late, in acceptance.
 
-Decision: A workflow may hold asIs: the workflow as the business runs it
-today, in the workflow's shape without asIs, so an as-is never
-holds another. The workflow's own keys are the to-be. Both are
-kept until the change is done; then asIs is removed.
+Decision: A workflow may hold asIs, the workflow as the business runs it today.
+asIs has the workflow's shape without asIs, so an as-is never holds
+another. The workflow's own keys are the to-be. Both stay until the
+change is done. Then asIs is removed.
 
 The validator checks the as-is by the workflow's rules, in both
-builds, at its own pointer under /workflows/<name>/asIs and naming
-it "the as-is of workflow <name>": its trigger, subject, steps,
-approvers, performers, permissions, operations, messages and the
-messages it publishes. It names operations, roles, permissions,
-messages and an entity of the same specification, so whatever the
-to-be stops using stays declared while the as-is is kept, and a
-permission only the as-is checks counts as used. The derived cases
-and the success come from the to-be only. A reference elsewhere,
-a test's workflow or an inbox page's workflow and step, means the
-to-be.
+builds. It checks it at its own pointer under /workflows/<name>/asIs,
+and names it "the as-is of workflow <name>". It checks its trigger,
+subject, steps, approvers, performers, permissions, operations,
+messages and the messages that it publishes. The as-is names
+operations, roles, permissions, messages and an entity of the same
+specification. So whatever the to-be stops using stays declared while
+the as-is stays. A permission that only the as-is checks counts as
+used. The derived cases and the success come from the to-be only. A
+reference elsewhere means the to-be. Examples are a test's workflow,
+or an inbox page's workflow and step.
 
-The transition is listed from the specification as it is, per
-workflow that keeps an as-is, by part: the workflow's trigger,
-subject and messages; the steps added, removed and changed by
-name, with the keys that differ, and the order of the steps both
-keep when it changes; the approvers and performers added and
-removed at each step; the operations it calls and no longer calls
-(trigger, operation steps, compensatedBy); the forms that submit to
-a trigger that changes and the inboxes of a step the to-be adds,
-removes or changes; and the tests about the workflow or about an
-operation it calls or no longer calls. specarch document changes
-writes it as a section Transitions after the defects, only when a
-workflow keeps an as-is; specarch diff prints it for the new
-version after its change list, one line per part.
+The transition is listed from the specification as it is, per workflow
+that keeps an as-is, by part.
+- The workflow's trigger, subject and messages.
+- The steps added, removed and changed, by name, with the keys that
+  differ. Also the order of the steps that both keep, when it changes.
+- The approvers and performers added and removed at each step.
+- The operations that it calls and no longer calls (trigger,
+  operation steps, compensatedBy).
+- The forms that submit to a trigger that changes, and the inboxes
+  of a step that the to-be adds, removes or changes.
+- The tests about the workflow, or about an operation that it calls
+  or no longer calls.
+specarch document changes writes it as a section Transitions after the
+defects, only when a workflow keeps an as-is. specarch diff prints it
+for the new version after its change list, one line per part.
 
-Every generator is given each workflow's to-be, with no asIs, and
-a problem inside an as-is is not marked in its output. specarch
-generate --as-is gives each workflow's as-is in its place, with the
-workflow's own satisfies, audience and decidedIn, and the problems
-at the pointers the plug-in sees: one of the as-is at the
-workflow's own pointer, one inside the to-be not marked; a
-diagnostic it answers names the as-is's line. A workflow with no
-as-is is the same either way. Every problem not marked in an output
-is still in the problems file. The
-documents describe the to-be, the technical specification saying
-that the as-is is kept.
+Every generator gets each workflow's to-be, with no asIs. A problem
+inside an as-is is not marked in its output. specarch generate --as-is
+gives each workflow's as-is in its place. The as-is takes the
+workflow's own satisfies, audience and decidedIn. The problems are at
+the pointers that the plug-in sees. A problem of the as-is is at the
+workflow's own pointer. A problem inside the to-be is not marked. A
+diagnostic that it answers names the as-is's line. A workflow with no
+as-is is the same either way. Every problem not marked in an output is
+still in the problems file. The documents describe the to-be. The
+technical specification says that the as-is is kept.
 
 Consequences: A specification with no asIs reads, validates, documents, diffs and
-generates as before: the Transitions section and the transition
-lines appear only when a workflow keeps an as-is. The schema has
-one optional key on a workflow and one definition, workflowAsIs,
-so a file of 1.0 that holds no asIs gets no new error. An inbox
-page of a step only the as-is has is an error, as any inbox of a
-step the workflow lacks, since the pages are built for the to-be;
-the transition list names it. Moving the requests already waiting
-in the as-is to the to-be is the engine's and the migration's work
-and is not specified here.
+generates as before. The Transitions section and the transition lines
+appear only when a workflow keeps an as-is. The schema has one
+optional key on a workflow and one definition, workflowAsIs. So a file
+of 1.0 that holds no asIs gets no new error. An inbox page of a step
+that only the as-is has is an error, as any inbox of a step that the
+workflow lacks. The pages are built for the to-be. The transition list
+names it. The requests already waiting in the as-is move to the to-be
+through the engine and the migration. This decision does not specify
+that move.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 3 is in the passive voice ("was found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 40 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 8 has 107 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 11 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 87 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 has 49 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-236.yaml#/decisions/ADR-236/why]
-
-**Insight:** The to-be is the workflow's own keys and the as-is is nested, rather than two entries of one name each carrying variant: as-is or to-be. A mapping holds one value per key, so two entries of one name would live in two files, and the loader's rule that a name is defined once in the whole specification, in both builds, would have to give way; one of the two would then live outside the merged document, where the schema, the reference table, specarch diff and specarch facts do not look unless each is taught to; and every reference by name, a test's workflow, an inbox page's workflow and step, would become ambiguous. Nested, each element has one pointer, a problem in the as-is is marked at its own place, diff compares the as-is as part of the workflow with no new rule, and every reader of workflows already reads the to-be. The to-be, and not the as-is, is the workflow's own keys because it is what the team builds: the generators, the derived tests and the pages follow it, and removing asIs when the change is done leaves the workflow as it should stay. BPMN 2.0 names no construct for two versions of one process (its Process chapter defines one process by its flow elements): a model is one process, and versions are an engine's deployment of a definition, so generate writes one variant per run, as a BPMN file of that process. The derived cases come from the to-be alone, because the tests are written for what is built; the as-is runs today and has its tests in the code that runs it.
+**Insight:** The to-be is the workflow's own keys and the as-is is nested. They are not two entries of one name, each with variant: as-is or to-be. A mapping holds one value per key. So two entries of one name would live in two files. The loader's rule, in both builds, says that a name is defined once in the whole specification. That rule would have to give way. One of the two would then live outside the merged document. The schema, the reference table, specarch diff and specarch facts do not look there, unless each one learns to. Also, every reference by name would become ambiguous, such as a test's workflow, or an inbox page's workflow and step. Nested, each element has one pointer. A problem in the as-is is marked at its own place. diff compares the as-is as part of the workflow, with no new rule. Every reader of workflows already reads the to-be. The to-be is the workflow's own keys, and not the as-is, because the team builds the to-be. The generators, the derived tests and the pages follow it. When the change is done, removing asIs leaves the workflow as it should stay. BPMN 2.0 names no construct for two versions of one process. Its Process chapter defines one process by its flow elements. A model is one process, and versions are an engine's deployment of a definition. So generate writes one variant per run, as a BPMN file of that process. The derived cases come from the to-be alone, because the tests are written for what is built. The as-is runs today, and it has its tests in the code that runs it.
 
 **Note:** From Business Process Model and Notation (BPMN), Version 2.0, with its XML schemas, 2011, clause 10: A process is one definition of the flow elements and sequence flows that make it up. <https://www.omg.org/spec/BPMN/2.0/>
 
@@ -22024,89 +22004,83 @@ Status: proposed, 2026-11-03.
 
 Rests on: [ADR-220](#adr-220-who-said-what-and-when-is-kept-as-records-beside-the-specification-a-communication-a-session-a-test-session-and-a-deploy-each-with-an-instant-and-its-offset-and-evidence-hashed-with-sha-256-a-citation-names-a-communication-record-specarch-log-writes-one-from-options-alone-and-asks-for-what-is-missing-the-validator-warns-of-a-role-nobody-heard-and-two-documents-the-communication-history-and-the-timeline-are-written-from-the-records), [ADR-223](#adr-223-are-the-causes-of-a-change-omitted-wrong-and-changed-required-once-a-change-is-analysed), [ADR-234](#adr-234-the-stakeholder-list-is-confirmed-complete-by-a-role-under-stakeholderscomplete-and-until-then-the-validator-warns-every-document-carries-a-banner-and-approve-warns).
 
-Context: A team that delivers from a specification is asked, every week, how
-big the specification is, what is still open and who must answer
-it, whether every role was heard, how much the change requests cost
-and how far the delivery has come. The questions document lists each
-open question, the validator warns of each unheard role, and the
-release notes list what each release carries, but nothing counts
-them in one place, and nothing records how much effort a change
-request took. A tracker outside the specification can answer, and
-then its figures drift from what the specification says; a figure
-filled in by a tool where nobody recorded one is a guess presented
-as a fact.
+Context: People ask a team that delivers from a specification some questions
+every week. How big is the specification? What is still open, and who
+must answer it? Was every role heard? How much do the change requests
+cost? How far has the delivery come? The questions document lists each
+open question. The validator warns of each unheard role. The release
+notes list what each release carries. But nothing counts them in one
+place, and nothing records how much effort a change request took. A
+tracker outside the specification can answer. Then its figures drift
+from what the specification says. A tool can fill in a figure where
+nobody recorded one. That figure is a guess presented as a fact.
 
-Decision: The document target progress writes progress.md from the
-specification and the records beside it, a document made from the
-records as the release notes are, never a draft. It holds:
+Decision: The document target progress writes progress.md from the specification
+and the records beside it. It is a document made from the records, as
+the release notes are, and never a draft. It holds these sections.
 
-1. Size: the elements of each stage, by section, a section of named
-   elements counted by its entries and a single section as one.
+1. Size: the elements of each stage, by section. Size counts a
+   section of named elements by its entries, and a single section as
+   one.
 2. Open work: the open questions by priority (must, should, could)
-   and by the role that decides them, as a table of roles against
-   priorities. A priority that is not one of the three, which the
-   schema refuses, is counted in a column of its own and named below
-   the table with the value as written, and a question with no
-   decidedBy on a row that says no role is named, so every question
-   is in one cell and the rows add up to the total.
-3. Unheard roles: each role the validator warns unheard, with the
-   warning's text, taken from the warnings so the document and the
-   validator cannot disagree.
+   and by the role that decides them. It is a table of roles against
+   priorities. A priority that is not one of the three is counted in a
+   column of its own. The schema refuses such a priority. The document
+   names it below the table, with the value as written. A question
+   with no decidedBy is on a row that says that no role is named. So
+   every question is in one cell, and the rows add up to the total.
+3. Unheard roles: each role that the validator warns unheard, with
+   the warning's text. They come from the warnings, so the document
+   and the validator cannot disagree.
 4. The stakeholder list: the number of stakeholders and whether a
-   role has confirmed the list complete, read from
-   stakeholdersComplete (ADR-234): the role, the date and, when it
-   names one, the source, as written, with each problem the
-   validator marks on the key listed under it; with no key, the line
-   that the list is not confirmed, naming the open must questions
-   that block the stakeholders when there are any, since the
-   validator does not warn while one holds the list up. While the
-   list is unconfirmed and no must question holds it, the document
-   carries the stakeholders banner, as every generated document
-   does.
+   role has confirmed the list complete. The document reads this from
+   stakeholdersComplete (ADR-234). It shows the role, the date and,
+   when it names one, the source, as written. Each problem that the
+   validator marks on the key is listed under it. With no key, the
+   document says that the list is not confirmed. That line names the
+   open must questions that block the stakeholders, when there are
+   any. The validator does not warn while one of them holds the list
+   up. Sometimes the list is unconfirmed and no must question holds
+   it. Then the document carries the stakeholders banner, as every
+   generated document does.
 5. Effort: each change request, in a document for everyone too, as
-   the change register lists it, with its status and the hours
-   recorded on it, estimated and spent in two columns, and the word
-   missing where it records none; a value that is not a number above
-   0, which the schema refuses, shown as written and marked not
-   counted, never summed; the sums of each column, each over the
-   change requests that record that figure, said as such; and the
-   change requests with no counted figure, an effort with only
-   extension keys among them, counted and named as missing. No
-   average, forecast or filled-in figure is made.
-6. Burn-up: one point per release, in version order, each the
-   cumulative count of distinct elements the change requests it
-   includes name under affects adds and changes, each reference
-   counted as the element Size counts it under: a requirement ID as
-   the requirement's pointer, and a pointer inside an element cut to
-   the entry of its section, or to the section when it holds one
-   thing. A reference to what Size does not count, a question, an
-   extension key, a whole section or an element the specification
-   does not hold (a requirement of another specification among
-   them), is named below the table with why and not counted, so the
-   burn-up never passes the scope line it is drawn against. An
-   element is approved once the request's decision approves
-   it and the request is not withdrawn or rejected, and generated once
-   its status is implemented or released; beside them stand the
-   elements the specification holds now, as the scope line.
+   the change register lists it. It shows its status and the hours
+   recorded on it. Estimated and spent are in two columns. The word
+   missing is where it records none. The schema refuses a value that
+   is not a number above 0. The document shows such a value as
+   written, marks it not counted, and never sums it. The sums of each
+   column are each over the change requests that record that figure,
+   and the document says so. It counts and names as missing the change
+   requests with no counted figure. An effort with only extension keys
+   is among them. The document makes no average, forecast or filled-in
+   figure.
+6. Burn-up: one point per release, in version order. Each point is
+   the cumulative count of distinct elements that its change requests
+   name under affects adds and changes. Each reference counts as the
+   element that Size counts it under. A requirement ID counts as the
+   requirement's pointer. A pointer inside an element is cut to the
+   entry of its section, or to the section when it holds one thing.
+   Some references point at what Size does not count. These are a
+   question, an extension key, a whole section, or an element that the
+   specification does not hold. A requirement of another specification
+   is such an element. The document names such a reference below the
+   table, with why, and does not count it. So the burn-up never passes
+   the scope line that it is drawn against. An element is approved
+   once the request's decision approves it and the request is not
+   withdrawn or rejected. It is generated once its status is
+   implemented or released. Beside them stand the elements that the
+   specification holds now, as the scope line.
 
 A change record takes an optional effort mapping with estimatedHours
-and spentHours, each a positive number of hours; an empty effort is
+and spentHours. Each is a positive number of hours. An empty effort is
 an error.
 
 Consequences: A release with no recorded change request is a point that does not
-rise. A specification without records has a progress document with
-its size, its open work and its unheard roles, and empty effort and
-burn-up sections that say so.
+rise. A specification without records still has a progress document.
+It has its size, its open work and its unheard roles. Its effort and
+burn-up sections are empty, and they say so.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 7 has 81 words, more than 25 for a description; sentence 9 has 99 words, more than 25 for a description; sentence 11 has 65 words, more than 25 for a description; sentence 12 has 53 words, more than 25 for a description; sentence 13 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 7 is in the passive voice ("be named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/consequences]
-
-**Insight:** Every figure comes from a key a person wrote, so two readers who ask get the same answer and a figure can be traced to the record that gives it. Hours are the one unit: a day or a story point means a different amount in each team, and a mapping with the unit in each key's name cannot be read in the wrong unit. Estimated and spent are two keys, not one with a kind, because a change request carries the estimate taken at its analysis and the time spent after it is done, and the two must never be added together. An effort with only an extension key is read, as every extension key is, and records no hours; requiring one of the two keys in the schema instead would print two errors, one for each key as if both were missing, for one problem. A change request with no effort is shown as missing rather than as zero or as an average of the others, since a guess in a progress report is read as a fact and hides the gap the team must close; a refused value is shown, marked, rather than summed or dropped, as a compiler marks a problem at its entry. The burn-up counts elements, not change requests, because a change request may touch one element or twenty; it counts what the records name rather than a past specification's size, since only the current specification is at hand, and the scope line is today's size for that reason. A reference is counted as its element because one element may be named by its ID and its pointer, or by a pointer inside it, and counting each spelling would pass the scope line it is drawn against. A request withdrawn or rejected after its approval carries nothing into the delivery, so it adds nothing.
+**Insight:** Every figure comes from a key that a person wrote. So two readers who ask get the same answer, and a figure traces to the record that gives it. Hours are the one unit. A day or a story point means a different amount in each team. A mapping with the unit in each key's name cannot be read in the wrong unit. Estimated and spent are two keys, and not one key with a kind. A change request carries the estimate taken at its analysis, and the time spent after it is done. The two must never be added together. An effort with only an extension key is read, as every extension key is, and records no hours. The schema could require one of the two keys instead. Then it would print two errors for one problem, one for each key, as if both were missing. A change request with no effort is shown as missing. It is not shown as zero or as an average of the others. A guess in a progress report is read as a fact, and it hides the gap that the team must close. A refused value is shown and marked. It is not summed or dropped, in the same way that a compiler marks a problem at its entry. The burn-up counts elements, not change requests. A change request may touch one element or twenty. It counts what the records name, and not a past specification's size. Only the current specification is at hand. For that reason, the scope line is today's size. A reference counts as its element. A record may name one element by its ID and its pointer, or by a pointer inside it. Counting each spelling would pass the scope line that the burn-up is drawn against. A request withdrawn or rejected after its approval carries nothing into the delivery, so it adds nothing.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.4.3: Each requirement is traceable to its source: the stakeholder need or the document it comes from. <https://www.iso.org/standard/72089.html>
 

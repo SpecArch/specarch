@@ -4,77 +4,73 @@ decisions:
     title: The stakeholder list is confirmed complete by a role, under stakeholdersComplete, and until then the validator warns, every document carries a banner and approve warns
     status: proposed
     date: "2026-11-03"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 64 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/context]
     context: |
-      A stakeholder nobody listed objects first at the acceptance test,
-      when the change is dearest. The validator checks that every role a
-      need, a question or a handover names is a stakeholder, and warns
-      unheard of a role no record ever heard, but nothing says whether
-      the list itself is complete, and nothing can: who has an interest
-      in the system is a human finding, taken at a kickoff or an
-      interview, not a rule a program can check. A specification is
-      written in any order, and most start with the needs and the
-      design long before every stakeholder is known.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/decision]
+      A stakeholder that nobody listed objects first at the acceptance test,
+      when the change costs the most. The validator checks that every role
+      that a need, a question or a handover names is a stakeholder. It warns
+      unheard of a role that no record ever heard. But nothing says whether
+      the list itself is complete, and nothing can. Who has an interest in
+      the system is a human finding, taken at a kickoff or an interview. It
+      is not a rule that a program can check. A specification is written in
+      any order. Most start with the needs and the design long before every
+      stakeholder is known.
     decision: |
       The root holds stakeholdersComplete, a single section of the
-      requirements stage beside the stakeholders, with by, the
-      stakeholder who confirms that the list is complete, date, and, when
-      a declared source records the confirmation, source, that source,
-      such as the kickoff interview. by must be a stakeholder (the rule
-      stakeholder) and source, when given, a declared source (the rule
-      source), as a decision's decidedBy and cites are checked. Until the key is set, validate
-      warns stakeholders_unconfirmed at /stakeholders, every document
-      specarch document writes and the overview of the HTML site carry
-      the banner Stakeholders unconfirmed under their title, and
-      specarch approve prints the same warning on standard error, writes
-      the approval record and exits 0. A must question that blocks the
-      stakeholders holds the warning and the banner alike, since the
-      gap is then already asked about and the documents name the
-      question. A specification that lists no stakeholders is told to
-      list them first, since by names one of them. A file on a meta-model
-      before 1.0.0 gets neither the warning nor the banner, since its
-      schema has no stakeholdersComplete and its meta_model_version
-      warning already tells it to upgrade. The key is the refinement's own record, not an
-      element of the system: diff and the comparison leave it out, and
+      requirements stage beside the stakeholders. It has these keys.
+      - by is the stakeholder who confirms that the list is complete.
+      - date is the date of the confirmation.
+      - source is the declared source that records the confirmation, such
+        as the kickoff interview. It is there only when such a source
+        exists.
+      by must be a stakeholder (the rule stakeholder). source, when given,
+      must be a declared source (the rule source). The validator checks them
+      as it checks a decision's decidedBy and cites. Until the key is set,
+      three things happen. validate warns stakeholders_unconfirmed at
+      /stakeholders. Every document that specarch document writes, and the
+      overview of the HTML site, carry the banner Stakeholders unconfirmed
+      under their title. specarch approve prints the same warning on
+      standard error, writes the approval record and exits 0. A must
+      question that blocks the stakeholders holds back the warning and the
+      banner alike. The gap is then already asked about, and the documents
+      name the question. A specification that lists no stakeholders is told
+      to list them first, since by names one of them. A file on a meta-model
+      before 1.0.0 gets neither the warning nor the banner. Its schema has
+      no stakeholdersComplete, and its meta_model_version warning already
+      tells it to upgrade. The key is the refinement's own record, not an
+      element of the system. So diff and the comparison leave it out, and
       origin tracking does not ask it for an origin.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/consequences]
     consequences: |
-      Every specification on meta-model 1.0 without the key warns once, in validate and
-      in each document, until a role confirms the list; the examples of
-      this repository and its own specification show the warning until
-      their lists are confirmed. The confirmation is one small object
-      written once, and a role that was forgotten after it is a change
-      request, not a reason to unset it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-234.yaml#/decisions/ADR-234/why]
+      Every specification on meta-model 1.0 without the key warns once, in
+      validate and in each document. It warns until a role confirms the
+      list. The examples of this repository and its own specification show
+      the warning until their lists are confirmed. The confirmation is one
+      small object, written once. A role that was forgotten after it is a
+      change request, not a reason to unset it.
     why: |
-      A warning rather than an error, because the list's completeness
-      is a decision only a person can take, and a compiler for
-      specifications reads what it is given and marks what is missing
-      rather than refusing it; writing order stays free, as it does for
-      every other gap. The banner on every document rather than on the
-      requirements document alone, because the reader of a technical
-      specification or a handover who relies on it has the same risk of
-      a missing role as the reader of the requirements, and the banner
-      is the one place that reader looks. A declared source rather than
-      free text, because the confirmation then rests on the same kind
-      of evidence a decision rests on, and specarch gaps and the
-      comparison can show it. by, date and source as plain keys rather
-      than a cites list, because there is one confirmation, by one
-      role, on one day; a citation object with a clause and what it
-      says is more than the fact needs (the Low IQ Tax). source
-      optional rather than required, because a small specification
-      confirms its list at a talk it never declared as a source, as
-      specarch decide asks for a declared source only where origin is
-      tracked; when it is given, it is checked. Held, the warning and
-      the banner alike, by a must question that blocks the
-      stakeholders, because a question on the list is the same gap
-      already tracked, with a stakeholder to answer it, and two marks
-      for one gap are noise: the documents name the question in their
-      Draft notice, and a banner beside it would say the same thing
-      twice. An incomplete
-      specification stays readable: the key missing is a warning at the
-      list and a banner, and nothing else changes.
+      It is a warning rather than an error. The list's completeness is a
+      decision that only a person can take. A compiler for specifications
+      reads what it is given and marks what is missing, and does not refuse
+      it. Writing order stays free, as it does for every other gap. The
+      banner is on every document, and not on the requirements document
+      alone. Some readers rely on a technical specification or a handover.
+      They have the same risk of a missing role as the reader of the
+      requirements. The banner is the one place where that reader looks. The
+      source is a declared source, and not free text. The confirmation then
+      rests on the same kind of evidence that a decision rests on, and
+      specarch gaps and the comparison can show it. by, date and source are
+      plain keys, and not a cites list. There is one confirmation, by one
+      role, on one day. A citation object with a clause and what it says is
+      more than the fact needs (the Low IQ Tax). source is optional, and not
+      required. A small specification confirms its list at a talk that it
+      never declared as a source. In the same way, specarch decide asks for
+      a declared source only where origin is tracked. When source is given,
+      the validator checks it. A must question that blocks the stakeholders
+      holds back the warning and the banner alike. A question on the list is
+      the same gap, already tracked, with a stakeholder to answer it. Two
+      marks for one gap are noise. The documents name the question in their
+      Draft notice, and a banner beside it would say the same thing twice.
+      An incomplete specification stays readable. The key missing is a
+      warning at the list and a banner, and nothing else changes.
     satisfies: [SA-129]
     restsOn: [ADR-129, ADR-220]
     cites:

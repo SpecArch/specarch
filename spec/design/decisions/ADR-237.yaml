@@ -4,111 +4,107 @@ decisions:
     title: A progress document counts the specification's size, the open work, the unheard roles, the stakeholder list's confirmation, the effort the change requests record and a burn-up per release, from the specification and its records alone; effort is an optional estimatedHours and spentHours on a change record, and missing effort is shown as missing
     status: proposed
     date: "2026-11-03"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/context]
     context: |
-      A team that delivers from a specification is asked, every week, how
-      big the specification is, what is still open and who must answer
-      it, whether every role was heard, how much the change requests cost
-      and how far the delivery has come. The questions document lists each
-      open question, the validator warns of each unheard role, and the
-      release notes list what each release carries, but nothing counts
-      them in one place, and nothing records how much effort a change
-      request took. A tracker outside the specification can answer, and
-      then its figures drift from what the specification says; a figure
-      filled in by a tool where nobody recorded one is a guess presented
-      as a fact.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 7 has 81 words, more than 25 for a description; sentence 9 has 99 words, more than 25 for a description; sentence 11 has 65 words, more than 25 for a description; sentence 12 has 53 words, more than 25 for a description; sentence 13 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/decision]
+      People ask a team that delivers from a specification some questions
+      every week. How big is the specification? What is still open, and who
+      must answer it? Was every role heard? How much do the change requests
+      cost? How far has the delivery come? The questions document lists each
+      open question. The validator warns of each unheard role. The release
+      notes list what each release carries. But nothing counts them in one
+      place, and nothing records how much effort a change request took. A
+      tracker outside the specification can answer. Then its figures drift
+      from what the specification says. A tool can fill in a figure where
+      nobody recorded one. That figure is a guess presented as a fact.
     decision: |
-      The document target progress writes progress.md from the
-      specification and the records beside it, a document made from the
-      records as the release notes are, never a draft. It holds:
+      The document target progress writes progress.md from the specification
+      and the records beside it. It is a document made from the records, as
+      the release notes are, and never a draft. It holds these sections.
 
-      1. Size: the elements of each stage, by section, a section of named
-         elements counted by its entries and a single section as one.
+      1. Size: the elements of each stage, by section. Size counts a
+         section of named elements by its entries, and a single section as
+         one.
       2. Open work: the open questions by priority (must, should, could)
-         and by the role that decides them, as a table of roles against
-         priorities. A priority that is not one of the three, which the
-         schema refuses, is counted in a column of its own and named below
-         the table with the value as written, and a question with no
-         decidedBy on a row that says no role is named, so every question
-         is in one cell and the rows add up to the total.
-      3. Unheard roles: each role the validator warns unheard, with the
-         warning's text, taken from the warnings so the document and the
-         validator cannot disagree.
+         and by the role that decides them. It is a table of roles against
+         priorities. A priority that is not one of the three is counted in a
+         column of its own. The schema refuses such a priority. The document
+         names it below the table, with the value as written. A question
+         with no decidedBy is on a row that says that no role is named. So
+         every question is in one cell, and the rows add up to the total.
+      3. Unheard roles: each role that the validator warns unheard, with
+         the warning's text. They come from the warnings, so the document
+         and the validator cannot disagree.
       4. The stakeholder list: the number of stakeholders and whether a
-         role has confirmed the list complete, read from
-         stakeholdersComplete (ADR-234): the role, the date and, when it
-         names one, the source, as written, with each problem the
-         validator marks on the key listed under it; with no key, the line
-         that the list is not confirmed, naming the open must questions
-         that block the stakeholders when there are any, since the
-         validator does not warn while one holds the list up. While the
-         list is unconfirmed and no must question holds it, the document
-         carries the stakeholders banner, as every generated document
-         does.
+         role has confirmed the list complete. The document reads this from
+         stakeholdersComplete (ADR-234). It shows the role, the date and,
+         when it names one, the source, as written. Each problem that the
+         validator marks on the key is listed under it. With no key, the
+         document says that the list is not confirmed. That line names the
+         open must questions that block the stakeholders, when there are
+         any. The validator does not warn while one of them holds the list
+         up. Sometimes the list is unconfirmed and no must question holds
+         it. Then the document carries the stakeholders banner, as every
+         generated document does.
       5. Effort: each change request, in a document for everyone too, as
-         the change register lists it, with its status and the hours
-         recorded on it, estimated and spent in two columns, and the word
-         missing where it records none; a value that is not a number above
-         0, which the schema refuses, shown as written and marked not
-         counted, never summed; the sums of each column, each over the
-         change requests that record that figure, said as such; and the
-         change requests with no counted figure, an effort with only
-         extension keys among them, counted and named as missing. No
-         average, forecast or filled-in figure is made.
-      6. Burn-up: one point per release, in version order, each the
-         cumulative count of distinct elements the change requests it
-         includes name under affects adds and changes, each reference
-         counted as the element Size counts it under: a requirement ID as
-         the requirement's pointer, and a pointer inside an element cut to
-         the entry of its section, or to the section when it holds one
-         thing. A reference to what Size does not count, a question, an
-         extension key, a whole section or an element the specification
-         does not hold (a requirement of another specification among
-         them), is named below the table with why and not counted, so the
-         burn-up never passes the scope line it is drawn against. An
-         element is approved once the request's decision approves
-         it and the request is not withdrawn or rejected, and generated once
-         its status is implemented or released; beside them stand the
-         elements the specification holds now, as the scope line.
+         the change register lists it. It shows its status and the hours
+         recorded on it. Estimated and spent are in two columns. The word
+         missing is where it records none. The schema refuses a value that
+         is not a number above 0. The document shows such a value as
+         written, marks it not counted, and never sums it. The sums of each
+         column are each over the change requests that record that figure,
+         and the document says so. It counts and names as missing the change
+         requests with no counted figure. An effort with only extension keys
+         is among them. The document makes no average, forecast or filled-in
+         figure.
+      6. Burn-up: one point per release, in version order. Each point is
+         the cumulative count of distinct elements that its change requests
+         name under affects adds and changes. Each reference counts as the
+         element that Size counts it under. A requirement ID counts as the
+         requirement's pointer. A pointer inside an element is cut to the
+         entry of its section, or to the section when it holds one thing.
+         Some references point at what Size does not count. These are a
+         question, an extension key, a whole section, or an element that the
+         specification does not hold. A requirement of another specification
+         is such an element. The document names such a reference below the
+         table, with why, and does not count it. So the burn-up never passes
+         the scope line that it is drawn against. An element is approved
+         once the request's decision approves it and the request is not
+         withdrawn or rejected. It is generated once its status is
+         implemented or released. Beside them stand the elements that the
+         specification holds now, as the scope line.
 
       A change record takes an optional effort mapping with estimatedHours
-      and spentHours, each a positive number of hours; an empty effort is
+      and spentHours. Each is a positive number of hours. An empty effort is
       an error.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 44 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 6 has 47 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 7 is in the passive voice ("be named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/why]
     why: |
-      Every figure comes from a key a person wrote, so two readers who ask
-      get the same answer and a figure can be traced to the record that
-      gives it. Hours are the one unit: a day or a story point means a
-      different amount in each team, and a mapping with the unit in each
-      key's name cannot be read in the wrong unit. Estimated and spent are
-      two keys, not one with a kind, because a change request carries the
-      estimate taken at its analysis and the time spent after it is done,
-      and the two must never be added together. An effort with only an
-      extension key is read, as every extension key is, and records no
-      hours; requiring one of the two keys in the schema instead would
-      print two errors, one for each key as if both were missing, for one
-      problem. A change request with no
-      effort is shown as missing rather than as zero or as an average of
-      the others, since a guess in a progress report is read as a fact and
-      hides the gap the team must close; a refused value is shown, marked,
-      rather than summed or dropped, as a compiler marks a problem at its
-      entry. The burn-up counts elements, not
-      change requests, because a change request may touch one element or
-      twenty; it counts what the records name rather than a past
-      specification's size, since only the current specification is at
-      hand, and the scope line is today's size for that reason. A
-      reference is counted as its element because one element may be
-      named by its ID and its pointer, or by a pointer inside it, and
-      counting each spelling would pass the scope line it is drawn
-      against. A request withdrawn or rejected after its approval carries
-      nothing into the delivery, so it adds nothing.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-237.yaml#/decisions/ADR-237/consequences]
+      Every figure comes from a key that a person wrote. So two readers who
+      ask get the same answer, and a figure traces to the record that gives
+      it. Hours are the one unit. A day or a story point means a different
+      amount in each team. A mapping with the unit in each key's name cannot
+      be read in the wrong unit. Estimated and spent are two keys, and not
+      one key with a kind. A change request carries the estimate taken at
+      its analysis, and the time spent after it is done. The two must never
+      be added together. An effort with only an extension key is read, as
+      every extension key is, and records no hours. The schema could require
+      one of the two keys instead. Then it would print two errors for one
+      problem, one for each key, as if both were missing. A change request
+      with no effort is shown as missing. It is not shown as zero or as an
+      average of the others. A guess in a progress report is read as a fact,
+      and it hides the gap that the team must close. A refused value is
+      shown and marked. It is not summed or dropped, in the same way that a
+      compiler marks a problem at its entry. The burn-up counts elements,
+      not change requests. A change request may touch one element or twenty.
+      It counts what the records name, and not a past specification's size.
+      Only the current specification is at hand. For that reason, the scope
+      line is today's size. A reference counts as its element. A record may
+      name one element by its ID and its pointer, or by a pointer inside it.
+      Counting each spelling would pass the scope line that the burn-up is
+      drawn against. A request withdrawn or rejected after its approval
+      carries nothing into the delivery, so it adds nothing.
     consequences: |
       A release with no recorded change request is a point that does not
-      rise. A specification without records has a progress document with
-      its size, its open work and its unheard roles, and empty effort and
-      burn-up sections that say so.
+      rise. A specification without records still has a progress document.
+      It has its size, its open work and its unheard roles. Its effort and
+      burn-up sections are empty, and they say so.
     cites:
       - source: iso-29148
         clause: "6.4.3"

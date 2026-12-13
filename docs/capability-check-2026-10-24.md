@@ -1,44 +1,43 @@
 # Capability check, 2026-10-24: three jobs
 
-What SpecArch lacks for three jobs the owner starts today: a website
-from a design tool's file, an information system that signs in through
-single sign-on (SSO), and a multi-tenant office suite. Each job is
-walked from the first requirement to a deployed, tested system, as a
-system analyst, a system architect and a tester would walk it; at each
-step this file says what SpecArch specifies and generates today, what it
-cannot, and what the owner does by hand. Every claim cites the schema, a
-document or the code at the line it comes from; an assumption is marked
-as one. "Today" is release 0.7.5 and the main branch at 0.7.6-dev.
+This file lists what SpecArch lacks for three jobs the owner starts today.
+The jobs are a website from a design tool's file, a single sign-on (SSO)
+system and a multi-tenant office suite. This file walks each job from the
+first requirement to a deployed, tested system, as an analyst, architect and
+tester would. At each step it says what SpecArch specifies and generates
+today, what it cannot, and what the owner does by hand. Every claim cites
+the schema, a document or the code at the line it comes from; an assumption
+is marked as one. "Today" is release 0.7.5 and the main branch at 0.7.6-dev.
 
 ## Conclusion
 
-The three most blocking gaps per job, the most severe first and, at one
-severity, in the order the owner meets them, as the table below ranks
+The three most blocking gaps per job come first by severity. Gaps of one
+severity are in the order the owner meets them, as the table below ranks
 them:
 
 **Job 1, a website from a design file.**
 
 1. No page kind for content. A page is a list, a form, a view or a task
-   bound to an entity or an operation (G1.2); a website is mostly pages
-   of copy, images and links, and those have no element and no
-   generator. Blocks: the site itself is written by hand.
-2. No reader of a design file (G1.1). Frames, components and tokens are
-   read by eye and typed into pages and `theme.yaml`. Blocks the import;
-   the typing by hand is the workaround.
-3. The theme takes colour, dimension, font family and weight, duration
-   and number only (G1.3); typography, shadows, borders, images and
-   icons stay in the stack's own files. Workaround.
+   bound to an entity or an operation (G1.2). A website is mostly pages of
+   copy, images and links, and those have no element and no generator. That
+   blocks the job: you write the site itself by hand.
+2. No reader of a design file (G1.1). You read frames, components and tokens
+   by eye and type them into pages and `theme.yaml`. Blocks the import; the
+   typing by hand is the workaround.
+3. The theme takes colour, dimension, font family and weight, duration and
+   number only (G1.3). Typography, shadows, borders, images and icons stay
+   in the stack's own files. Workaround.
 
 **Job 2, an information system with SSO.**
 
-1. No element for the sign-in flow through an identity provider (G2.1):
-   the authorisation-code redirect, the callback with its code and
-   state, PKCE, the nonce, the identity token's checks, discovery and
-   the keys. What exists is a sign-in task page posting to an operation
-   of this system. Blocks the SSO proof: the flow and its red tests are
-   written by hand.
-2. No mapping from the provider's claims to this system's roles (G2.6):
-   a role is granted here, and a `groups` claim is only a claim.
+1. No element exists for the sign-in flow through an identity provider
+   (G2.1). The flow is the authorisation-code redirect, the callback with
+   its code and state, PKCE and the nonce. It also has the identity token's
+   checks, discovery and the keys. What exists is a sign-in task page
+   posting to an operation of this system. That blocks the SSO proof: you
+   write the flow and its red tests by hand.
+2. No mapping exists from the provider's claims to this system's roles
+   (G2.6). This system grants a role, and a `groups` claim is only a claim.
    Workaround.
 3. No sign-out (G2.2): the session has timeouts and nothing ends it;
    provider-initiated and back-channel logout and revocation have no
@@ -51,19 +50,19 @@ them:
    hundreds of lines, and one forgotten entity leaks across tenants.
    Blocks, as a safety matter.
 2. The editors (mail, documents, spreadsheets) and anything live
-   (collaboration, WebSocket) have no page kind and no interface beyond
-   HTTP, messaging and the command line (G3.7). Blocks: those screens
-   are built by hand, and today they cannot even be named in the design
-   so that the menu, the guard and the flows cover them.
-3. Screens that cross modules are refused (G3.4): a picker or a list
-   reading another module's records is the error `reference` in every
-   code target, and an office suite crosses modules on most screens.
-   Blocks for those screens.
+   (collaboration, WebSocket) have no page kind. They have no interface
+   beyond HTTP, messaging and the command line (G3.7). That blocks the job:
+   you build those screens by hand. Today you cannot even name them in the
+   design so that the menu, guard and flows cover them.
+3. SpecArch refuses screens that cross modules (G3.4). A picker or a list
+   reading another module's records is the error `reference` in every code
+   target. An office suite crosses modules on most screens. Blocks for those
+   screens.
 
-**Across the three jobs**, every gap of this file in one list: the
-blocking gaps first, then the workarounds, then the nice-to-haves, and
-within each group in the order the owner meets them, from the first
-hour of design to the deploy:
+**Across the three jobs**, here is every gap of this file in one list.
+Blocking gaps come first, then workarounds, then nice-to-haves. Within each
+group they are in the order the owner meets them, from first design to
+deploy:
 
 | Rank | Gap | Jobs | Met when | Severity |
 |---|---|---|---|---|
@@ -102,16 +101,16 @@ hour of design to the deploy:
 
 ## Method and legend
 
-Read for this check: the design schema and its definitions
-(`schema/specarch-design-0.3.schema.json`), the implementation and
-estate schemas, `docs/stages.md`, `docs/conventions.md`,
+Read for this check: the design schema
+(`schema/specarch-design-0.3.schema.json`), the implementation and estate
+schemas, `docs/stages.md` and `docs/conventions.md`. Also
 `docs/ui-design.md`, `docs/ui-nextjs-carbon.md`, `docs/ui-swiftui.md`,
-`docs/meta-model-0.3.md`, `docs/caller-context.md`, `docs/estate.md`,
-`docs/gateway.md`, `docs/generators.md`, `docs/test-generation.md`,
-`docs/traceability.md`, `docs/acceptance.md`, `docs/roadmap.md`, the
-idioms, the library-lending example, and the code where a claim rests
-on it (`internal/gensql/rows.go`, `internal/genui/genui.go`,
-`internal/validate/caller.go`, `cmd/specarch/main.go`). The handoff
+`docs/meta-model-0.3.md`, `docs/caller-context.md` and `docs/estate.md`.
+Also `docs/gateway.md`, `docs/generators.md`, `docs/test-generation.md`,
+`docs/traceability.md`, `docs/acceptance.md` and `docs/roadmap.md`. Also the
+idioms, the library-lending example, and the code where a claim rests on it.
+That code is `internal/gensql/rows.go`, `internal/genui/genui.go`,
+`internal/validate/caller.go` and `cmd/specarch/main.go`. The handoff
 mailbox was empty.
 
 Severity, per job:
@@ -124,20 +123,20 @@ Severity, per job:
 - **nice to have**: the job goes through; the gap costs review time or
   a later change.
 
-Release placement follows the version rule of `docs/maintenance.md:176-190`:
-before 1.0.0 an addition to the public interface takes the patch step
-and a breaking change the minor step. A keyword that adds to meta-model
-0.3 and breaks no file is a 0.7.x release (0.7.6 is planned,
-`records/releases/0.7.6.yaml`); a change that breaks an existing file
-moves the meta-model, as 0.2 and 0.3 did (`docs/meta-model-0.3.md:12-24`),
-and is 0.8.0. "Owner decision" marks a gap whose smallest close is a
-choice the owner has declined or deferred before, named where it was.
+Release placement follows the version rule of `docs/maintenance.md:176-190`.
+Before 1.0.0 an addition to the public interface takes the patch step, and a
+breaking change the minor step. A keyword that adds to meta-model 0.3 and
+breaks no file is a 0.7.x release (0.7.6 is planned,
+`records/releases/0.7.6.yaml`). A change that breaks an existing file moves
+the meta-model, as 0.2 and 0.3 did (`docs/meta-model-0.3.md:12-24`), and is
+0.8.0. "Owner decision" marks a gap whose smallest close is a choice the
+owner has declined or deferred before, named where it was.
 
 ## The path every job takes today
 
-The stages and what each holds are `docs/stages.md`; this is what the
-owner does at each, for all three jobs, and the gaps that are the same
-for all three (C1 to C6).
+The stages and what each holds are `docs/stages.md`. This is what the owner
+does at each, for all three jobs, and the gaps that are the same for all
+three (C1 to C6).
 
 | Step | SpecArch today | By hand |
 |---|---|---|
@@ -154,11 +153,11 @@ for all three (C1 to C6).
 
 Gaps common to the three jobs:
 
-- **C1. Server code on every stack but Go on dxlib is written by hand.**
+- **C1. You write by hand server code on every stack but Go on dxlib.**
   `generate openapi` writes the document and the stack's own OpenAPI
-  generator makes the interfaces; the handlers are hand-written, by
-  the rule in `docs/estate.md:524-531`. Workaround, by design, in every
-  job; each job's server effort is the owner's.
+  generator makes the interfaces. You write the handlers by hand, by the
+  rule in `docs/estate.md:524-531`. Workaround, by design, in every job;
+  each job's server effort is the owner's.
 - **C2. The test harness is hand-written** per stack: how a caller signs
   in, how a record is inserted, how an operation is called
   (`docs/generators.md:1030-1040`). Workaround; it is where every SSO
@@ -167,13 +166,13 @@ Gaps common to the three jobs:
   compose file or pipeline is generated; `build`, `method` and
   `infrastructure` are prose per deployment (`docs/stages.md:97-119`).
   Workaround, by design (`docs/roadmap.md:573-577`).
-- **C4. The acceptance loop is designed, not built.** A tester's remark
-  going back into the specification as a change request, with what it
-  reaches listed, is ADR-083, proposed; "nothing here is built yet
-  except the principle and the marked draft" (`docs/acceptance.md:10-11`).
-  Workaround: change requests are records written by hand.
-- **C5. Pages are not extracted**; an existing screen is read by hand
-  into a tree (`docs/from-sources.md:458-460`). Relevant only where a
+- **C4. The acceptance loop is designed, not built.** A tester's remark goes
+  back into the specification as a change request, with its reach listed.
+  That is ADR-083, proposed. "nothing here is built yet except the principle
+  and the marked draft" (`docs/acceptance.md:10-11`). Workaround: change
+  requests are records written by hand.
+- **C5. SpecArch does not extract pages**; you read an existing screen by
+  hand into a tree (`docs/from-sources.md:458-460`). Relevant only where a
   job starts from existing screens.
 - **C6. No real project's screen has checked the web generators**
   (`docs/roadmap.md:171-172`); the comparison with a hand-built screen
@@ -181,9 +180,9 @@ Gaps common to the three jobs:
 
 ## Job 1: a website from a design file
 
-The owner has a design file (frames per page and per breakpoint,
-components, variables for colour and type, assets, copy) and wants a
-public website with a few forms. The walkthrough:
+The owner has a design file and wants a public website with a few forms. The
+file has frames per page and per breakpoint, components, variables for
+colour and type, assets and copy. The walkthrough:
 
 | Step | Analyst | Architect | Tester | SpecArch today |
 |---|---|---|---|---|
@@ -198,28 +197,28 @@ public website with a few forms. The walkthrough:
 | Visual check | | | the page looks like the frame | none: `generate --check` compares a hand-built page's schema values (`docs/ui-nextjs-carbon.md:390-402`); accessibility checks cover labels and contrast (`docs/ui-design.md:261-281`) (G1.6) |
 | Deploy | | a static host or Next.js | smoke and end-to-end checks | commissioning checks with prose steps; the hosting by hand (C3) |
 
-**How the design file becomes spec elements today.** By hand, element
-by element. Tokens: the Design Tokens Community Group format is what
-`theme.yaml` takes (`docs/ui-design.md:94-104`), so a token export in
-that format is a JSON-to-YAML transcription; whether the design tool
-exports its variables in that format without a plug-in is an assumption
-this check did not verify (A1). Frames become pages only where a frame
-is a list, a form, a view or a task; every other frame is outside the
-specification. Components become an override of the `ui-components`
-idiom once the owner has built them in the stack; the idiom is the
-designed way for a project's own library (`docs/ui-nextjs-carbon.md:15-18`).
-Copy becomes page titles, labels and state messages, and nothing else.
+**How the design file becomes spec elements today.** By hand, element by
+element. Tokens: `theme.yaml` takes the Design Tokens Community Group format
+(`docs/ui-design.md:94-104`). So a token export in that format is a
+JSON-to-YAML transcription. This check did not verify that the design tool
+exports variables in that format without a plug-in (A1). Frames become pages
+only where a frame is a list, a form, a view or a task; every other frame is
+outside the specification. Components become an override of the
+`ui-components` idiom once the owner builds them in the stack. The idiom is
+the designed way for a project's own library
+(`docs/ui-nextjs-carbon.md:15-18`). Copy becomes page titles, labels and
+state messages, and nothing else.
 
 **How the spec becomes a website today.** Two web generators write
-application screens: plain JavaScript (`docs/generators.md:638-700`)
-and Next.js with Carbon (`docs/generators.md:777-972`). Both need an
-operation behind every page: a list needs `source`, a task `submit`
-(schema, `$defs/page`). A page event and a menu entry name a page of the
-specification, never a URL (schema lines 3386 and 6140), so nothing
-points outside the application. A site with no operations gives the
-generators nothing to write. For the forms the Next.js generator writes
-the route, the page, the server route that forwards to the service, the
-strings and the theme (`docs/ui-nextjs-carbon.md:374-390`).
+application screens: plain JavaScript (`docs/generators.md:638-700`) and
+Next.js with Carbon (`docs/generators.md:777-972`). Both need an operation
+behind every page: a list needs `source`, a task `submit` (schema,
+`$defs/page`). A page event and a menu entry name a page of the
+specification, never a URL (schema lines 3386 and 6140). So nothing points
+outside the application. A site with no operations gives the generators
+nothing to write. For the forms the Next.js generator writes the route, the
+page, the server route that forwards to the service, the strings and the
+theme (`docs/ui-nextjs-carbon.md:374-390`).
 
 ### Gaps, job 1
 
@@ -235,16 +234,16 @@ strings and the theme (`docs/ui-nextjs-carbon.md:374-390`).
 | G1.8 | Copy of a content page per language | workaround | with G1.2: every block's text a string key, translated as page strings are | 0.7.x | `docs/ui-nextjs-carbon.md:380-383` |
 | G1.9 | Components of the design file as the idiom's parts | workaround, by design | none: the idiom is overridden with the library the owner builds from the design; a reader (G1.1) could list the components to override | with G1.1 | `docs/ui-nextjs-carbon.md:15-18` |
 
-What the owner does by hand for job 1 today: the whole site except its
-forms; the theme's colours and spacing typed from the design file; the
-component library; the hosting; the visual review.
+The owner does this by hand for job 1 today: the whole site except its
+forms. That is the theme's colours and spacing typed from the design file,
+the component library, the hosting and the visual review.
 
 ## Job 2: an information system with single sign-on
 
-A new back-office system whose users sign in through an external
-identity provider (OpenID Connect, with SAML asked for by one customer),
-with roles here, a session in the browser, machine clients, and the
-failure paths tested. The walkthrough:
+This is a new back-office system whose users sign in through an external
+identity provider (OpenID Connect, one customer asking for SAML). It has
+roles here, a session in the browser, machine clients and tested failure
+paths. The walkthrough:
 
 | Step | Analyst | Architect | Tester | SpecArch today |
 |---|---|---|---|---|
@@ -262,15 +261,15 @@ failure paths tested. The walkthrough:
 | Tests | | the harness signs in through a stub of the provider | | the stub is `testing.mocks` prose and the harness is hand-written (C2; `schema/specarch-implementation-0.1.schema.json:1659`) |
 | Screens | | the route guard reads the session the settings name | a derived test per page opens it without its permission | the Next.js generator writes the guard and the server routes with the session cookie's value as the token header; `getSession` is the project's (`docs/ui-nextjs-carbon.md:334-337`, `374-378`) |
 
-**What is already proven by the derived cases** once the tokens and the
-clients are written: an expired token on every operation, a token for
-another audience, each claim check, a caller not in `callers`, a client
-with a bad signature, a grant used through the wrong application, a
-service calling with its own token, a dependency that fails or times out
-on the callback, and the security event each writes
+**The derived cases already prove** these, once you write the tokens and
+clients: an expired token on every operation and a token for another
+audience. They prove each claim check, a caller not in `callers` and a
+client with a bad signature. They prove a grant used through the wrong
+application and a service calling with its own token. They also prove a
+dependency that fails or times out on the callback, and each security event
 (`docs/conventions.md:1004-1013`). That is most of the red list a tester
-would write for a resource server. What is not proven is the sign-in
-flow itself.
+would write for a resource server. What is not proven is the sign-in flow
+itself.
 
 ### Gaps, job 2
 
@@ -284,9 +283,9 @@ flow itself.
 | G2.6 | The provider's claims to this system's roles: a `groups` or `roles` claim mapped to `roles`, or just-in-time provisioning of the person | workaround: an algorithm with worked examples maps the claim, and the harness applies it; or the provider is configured to send the role names, `info.roleNames` fixing their wire form | `roles.<role>.claim: { name: groups, value: "..." }`, checked against the token's claims, shown in the matrix, with the derived case `refused with a group that maps to no role` | 0.7.x | `docs/estate.md:228-254`; `docs/conventions.md:907-960` |
 | G2.7 | Sender-constrained tokens for people (DPoP) | nice to have | waits for a system that has one, as the design says | later | `docs/caller-context.md:779` |
 
-What the owner does by hand for job 2 today: the sign-in route and the
-callback handler with every check, the sign-out, the session cookie,
-the stub provider for the tests, the harness, the handlers (C1), the
+The owner does this by hand for job 2 today: the sign-in route, the callback
+handler with every check, and the sign-out. Also the session cookie, the
+stub provider for the tests, the harness and the handlers (C1). Also the
 mapping from the provider's groups to roles, and the SAML side entirely.
 
 ## Job 3: a multi-tenant office suite
@@ -326,10 +325,10 @@ walkthrough:
 | G3.9 | Search across modules; a suite-wide audit log a tenant's administrator reads | nice to have: `audited: true` gives every record its four fields; a central log is an entity fed by `emits` | an `auditLog` dependency kind, or a `securityEvents`-like `auditEvents` with a store, derived per write operation | later | `docs/conventions.md:1345-1355`; `docs/dxlib-lessons.md:344` |
 | G3.10 | Per-tenant encryption keys and data residency | nice to have: `atRest: encrypted` is per field, the key an idiom's | a `keyPer: tenant` on the encrypted-column idiom | later | `docs/conventions.md:1323-1344` |
 
-What the owner does by hand for job 3 today: every rows rule, the
-editors and anything live, the cross-module pickers, the shell, the
-proxy, the handlers (C1), the harness (C2), the images and CI (C3), and
-the per-tenant entitlement checks on the server.
+The owner does this by hand for job 3 today: every rows rule, the editors
+and anything live, and the cross-module pickers. Also the shell, the proxy,
+the handlers (C1) and the harness (C2). Also the images and CI (C3), and the
+per-tenant entitlement checks on the server.
 
 ## Assumptions
 
@@ -338,15 +337,15 @@ the per-tenant entitlement checks on the server.
   if it does not, G1.1's token half needs a conversion first.
 - A2. Job 2's provider offers OpenID Connect with the authorisation
   code flow and PKCE, and the SAML customer accepts a later release.
-- A3. Job 3's tenant is the `organisationId` the meta-model's example
-  uses, carried as a claim and filling the caller property; a tenant
-  switch within one session (a person in several tenants) is a new
-  token, not a new keyword.
+- A3. Job 3's tenant is the `organisationId` the meta-model's example uses,
+  carried as a claim and filling the caller property. A tenant switch within
+  one session (a person in several tenants) is a new token, not a new
+  keyword.
 - A4. Job 3 runs on PostgreSQL, so row security is written; on another
   engine G3.3 becomes a workaround for every entity.
-- A5. The office applications are built as web screens on the Next.js
-  generator or by hand, not on the plain JavaScript generator, which
-  writes no server routes.
+- A5. Build the office applications as web screens on the Next.js generator
+  or by hand. Do not use the plain JavaScript generator, which writes no
+  server routes.
 
 ## Left out
 

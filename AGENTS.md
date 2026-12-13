@@ -293,10 +293,11 @@ Error codes of --json:
   Answer an open question with a decision record and take the question out.
   exit 0: the record is written and the question taken out.
   exit 1: refused. The question, the stakeholder or the source is unknown.
-  Or the record is not an answer record that links the question and the
-  stakeholder said. Or the specification tracks origin and gets no source
-  and no record. Or design is not a stage, or decide cannot edit the entry
-  as text. Or decide wrote the record while the specification has errors.
+  Or the record is not an answer record that links the question. Or the
+  stakeholder did not say what the record holds. Or the specification tracks
+  origin and gets no source and no record. Or design is not a stage, or
+  decide cannot edit the entry as text. Or decide wrote the record while the
+  specification has errors.
   exit 2: usage error, or a file that could not be read or written.
 - `specarch decision rests <decision> <folder>`
   Print the decisions that rest on a decision, nearest first.
@@ -428,7 +429,8 @@ Error codes of --json:
   exit 2: usage error. Or the target has no generator (not built in and no
   plug-in on PATH). Or the plug-in failed or answered badly. Or no
   specification given names an output folder. Or a build for an environment
-  shows the trace without `--out`. Or a file could not be read or written.
+  that shows the trace has no `--out`. Or a file could not be read or
+  written.
 - `specarch guide [--agent]`
   Print the order of work, for a person or, with --agent, for an agent.
   exit 0: printed.

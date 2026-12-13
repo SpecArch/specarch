@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 102 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 81 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -22318,136 +22318,133 @@ Status: proposed, 2026-11-04.
 
 Rests on: [ADR-061](#adr-061-a-unique-constraint-may-hold-only-where-a-condition-does-an-element-may-be-switched-on-by-a-boolean-setting-and-a-requirement-may-name-its-release), [ADR-230](#adr-230-a-test-run-is-a-record-beside-the-specification-with-each-result-mapped-to-a-test-of-the-specification-specarch-log-test-run-imports-a-junit-xml-file-under-records-as-its-evidence-keeps-a-result-that-maps-to-no-test-and-reports-it-and-opens-a-defect-for-a-failure-only-when-asked-the-testruns-document-writes-the-runs-and-the-failures-per-element-and-per-requirement-run-by-run), [ADR-237](#adr-237-a-progress-document-counts-the-specifications-size-the-open-work-the-unheard-roles-the-stakeholder-lists-confirmation-the-effort-the-change-requests-record-and-a-burn-up-per-release-from-the-specification-and-its-records-alone-effort-is-an-optional-estimatedhours-and-spenthours-on-a-change-record-and-missing-effort-is-shown-as-missing).
 
-Alternatives not taken: A goal as a need with a level key, so the stakeholders section holds both: It adds no section, but a goal carries a measure, a baseline and
-a target that a need has no use for, and the need would stop
-being one stakeholder's wish in their own words; the analyst
-would have to learn when a need is a goal. Work packages as a section of the specification: It keeps everything in one tree, but a package changes with the
-delivery while the system it builds does not, so each change of
-plan would touch the specification and its approvals; the release
-records already live apart for that reason. problem_missing as a warning on every profile: It keeps the compiler rule without an exception, but on a small
-tool's lean specification it shows on every run, and a warning
-people learn to skip hides the ones that matter; the owner chose
-a gaps --next question there.
+Alternatives not taken: A goal as a need with a level key, so the stakeholders section holds both: It adds no section. But a goal carries a measure, a baseline and a
+target that a need has no use for. The need would stop being one
+stakeholder's wish in their own words. The analyst would have to
+learn when a need is a goal. Work packages as a section of the specification: It keeps everything in one tree. But a package changes with the
+delivery, while the system that it builds does not. So each change
+of plan would touch the specification and its approvals. The
+release records already live apart for that reason. problem_missing as a warning on every profile: It keeps the compiler rule without an exception. But on a small
+tool's lean specification, it shows on every run. A warning that
+people learn to skip hides the ones that matter. The owner chose a
+gaps --next question there.
 
-Context: A team that writes a full specification before development, golden
-and red paths included, still writes a product requirements
-document, for two reasons: to say why the system is built and what
-counts as success, and to split the work into an ordered sequence of
-pieces that programmers or agents take one at a time. Most of such a
-document is already in a specification: stakeholders with their
-concerns and needs, requirements with priority, status, harm and
-release, assumptions, constraints, questions and decisions. Writing
-those again in a second document makes two sources that drift.
-Four things have no home: the problem the system solves, the goals
-that say what success is and how it is measured, what is out of
-scope on purpose, and the quality goals in order, which decide a
-trade-off. A rejected need covers "asked and declined" only; harm is
-what a failure costs and priority what a release may go without,
-neither an order of qualities. Half of the work split exists: each
-requirement names its release (ADR-061), a release record can be
-planned, and document progress draws a burn-up per release
+Context: Some teams write a full specification before development, golden and
+red paths included. Such a team still writes a product requirements
+document, for two reasons. The first is to say why the system is built
+and what counts as success. The second is to split the work into an
+ordered sequence of pieces that programmers or agents take one at a
+time. Most of such a document is already in a specification. It has
+stakeholders with their concerns and needs, and requirements with
+priority, status, harm and release. It has assumptions, constraints,
+questions and decisions. Writing those again in a second document
+makes two sources that drift. Four things have no home. The first is
+the problem that the system solves. The second is the goals that say
+what success is and how it is measured. The third is what is out of
+scope on purpose. The fourth is the quality goals in order, which
+decide a trade-off. A rejected need covers "asked and declined" only.
+Harm is what a failure costs, and priority is what a release may go
+without. Neither is an order of qualities. Half of the work split
+exists. Each requirement names its release (ADR-061), and a release
+record can be planned. document progress draws a burn-up per release
 (ADR-237). What is missing is a unit smaller than a release, its
 order, and a check that a unit is ready to start. The design is
 written out in docs/intent-and-work-packages-2026-11-04.md.
 
-Decision: 1. Intent, in the requirements stage beside the stakeholders, all
-   keys optional in the 1.0 schemas:
-   - problem: one per specification, a statement, the stakeholders
-     it hurts, how things stand today, the sources it cites and why.
-   - goals: GOAL-n, an outcome the owner of the system wants, with
-     measure, baseline and target as plain sentences (a number with
-     its unit), the release it is meant by, priority and status in
-     the requirement's words, and the monitors that read the measure
-     on the live system when one does. A need names the goals it
-     serves, so the chain is goal, need, requirement, design element,
-     test, each link a plain list of IDs.
+Decision: 1. Intent is in the requirements stage beside the stakeholders. All
+   its keys are optional in the 1.0 schemas.
+   - problem: one per specification. It holds a statement, the
+     stakeholders that it hurts, how things stand today, the sources
+     that it cites, and why.
+   - goals: GOAL-n, an outcome that the owner of the system wants.
+     Its measure, baseline and target are plain sentences (a number
+     with its unit). It names the release that the goal is meant for.
+     Its priority and status use the requirement's words. It names the
+     monitors that read the measure on the live system, when one does.
+     A need names the goals that it serves. So the chain is goal,
+     need, requirement, design element, test, and each link is a plain
+     list of IDs.
    - outOfScope: OUT-n, what the system will not do, decided before
-     anyone asks, with why, the release it may come back in, and the
-     needs it rules out when they were asked; a need ruled out keeps
-     its own status.
+     anyone asks. It has why, and the release that it may come back
+     in. It names the needs that it rules out, when somebody asked for
+     them. A need ruled out keeps its own status.
    - qualityGoals: QG-n, the three to five qualities that matter
-     most, each with its rank, the quality, a statement and why. A
-     decision names the quality goals it weighed under weighs.
-2. Rules for intent, each a warning at the entry and in the problems
-   file: problem_missing (requirements and no problem), goal_unmeasured,
-   goal_unserved, need_without_goal (only once any goal exists, so an
-   existing specification upgrades with no new warning but
-   problem_missing), scope_conflict and quality_goal_rank. On the lean
-   profile problem_missing is not a warning but the first question
-   specarch gaps --next asks. A reference to a missing goal,
-   out-of-scope entry or quality goal is the usual unresolved-reference
-   error at the entry.
-3. Outputs for intent: document intent writes intent.md, about one
-   page; the techspec opens with an Intent chapter in the shape of
-   arc42 section 1; the traceability matrix gains a goal column;
-   gaps --next ranks a missing problem and an unmeasured goal first;
-   init asks for the problem, the goals and what is out of scope as
-   plain questions; document progress adds, per goal, the baseline,
-   the target, the latest value a monitor read and the share of its
-   requirements met.
+     most. Each has its rank, the quality, a statement and why. A
+     decision names under weighs the quality goals that it weighed.
+2. Rules for intent are each a warning at the entry and in the
+   problems file. They are problem_missing (requirements and no
+   problem), goal_unmeasured, goal_unserved and need_without_goal.
+   need_without_goal applies only once any goal exists. So an existing
+   specification upgrades with no new warning but problem_missing. The
+   other rules are scope_conflict and quality_goal_rank. On the lean
+   profile, problem_missing is not a warning. It is the first question
+   that specarch gaps --next asks. A reference to a missing goal,
+   out-of-scope entry or quality goal is the usual
+   unresolved-reference error at the entry.
+3. These are the outputs for intent. document intent writes
+   intent.md, about one page. The techspec opens with an Intent
+   chapter in the shape of arc42 section 1. The traceability matrix
+   gets a goal column. gaps --next ranks a missing problem and an
+   unmeasured goal first. init asks for the problem, the goals and
+   what is out of scope as plain questions. document progress adds
+   four things per goal. These are the baseline, the target, the
+   latest value that a monitor read, and the share of its requirements
+   met.
 4. Work packages are records beside the release records, one per
-   package: an ID, the release, a title, the requirements it holds
-   (its only content; its design elements are those that satisfy
-   them and its tests those that verify them), the packages it comes
-   after, who it is assigned to (a person or a team), its status
-   (proposed, planned, ready, in-progress, done, withdrawn), its
-   effort and why. Ready is checked as QA's entry criterion and done
-   as its exit criterion.
-5. Rules for work packages: work_package_cycle, an error at every
-   entry on the cycle, as decision_cycle; warnings for
-   work_package_order, work_package_overlap, work_package_release,
-   work_package_not_ready (only on a package marked ready),
-   work_package_unverified (only on a package marked done, read from
-   the test-run records of ADR-230) and work_package_unconfigured. An
-   accepted requirement of a planned release in no package is not a
-   problem; document progress lists it as unplanned.
-6. specarch plan proposes packages for the requirements of a release
-   that no package holds, ordered by the reference graph the diagrams
-   already walk, as records with status proposed for a person to
-   accept, split or merge; --next prints the first package whose
-   earlier packages are done and which passes the readiness check;
-   --brief writes one page per package, the same for a programmer and
-   an agent, with what it changes in operation for DevOps; --export
-   csv or json and --import round-trip with a tracker, the
-   specification owning requirements, after and release and the
-   tracker owning status, assignedTo and effort, a field changed on
-   the wrong side a warning naming both values. The test plan groups
-   a release's tests by package, and document progress becomes the
-   weekly report per goal and per package.
-7. The build comes in three phases, each its own decision and
-   requirements in spec/ before the code: intent; the work-package
-   records and their rules; specarch plan.
+   package. A package has an ID, the release, a title and the
+   requirements that it holds. These requirements are its only
+   content. Its design elements are those that satisfy them, and its
+   tests are those that verify them. It also has the packages that it
+   comes after, and who it is assigned to (a person or a team). It has
+   its status (proposed, planned, ready, in-progress, done,
+   withdrawn), its effort and why. Ready is checked as QA's entry
+   criterion, and done as its exit criterion.
+5. These are the rules for work packages. work_package_cycle is an
+   error at every entry on the cycle, as decision_cycle is. The
+   warnings are work_package_order, work_package_overlap and
+   work_package_release. work_package_not_ready applies only on a
+   package marked ready. work_package_unverified applies only on a
+   package marked done, and reads the test-run records of ADR-230. The
+   last warning is work_package_unconfigured. An accepted requirement
+   of a planned release in no package is not a problem. document
+   progress lists it as unplanned.
+6. specarch plan proposes packages for the requirements of a
+   release that no package holds. It orders them by the reference
+   graph that the diagrams already walk. It writes them as records
+   with status proposed, for a person to accept, split or merge.
+   --next prints the first package whose earlier packages are done and
+   which passes the readiness check. --brief writes one page per
+   package, the same for a programmer and an agent. The page says what
+   the package changes in operation, for DevOps. --export csv or json
+   and --import make a round trip with a tracker. The specification
+   owns requirements, after and release. The tracker owns status,
+   assignedTo and effort. A field changed on the wrong side is a
+   warning that names both values. The test plan groups a release's
+   tests by package. document progress becomes the weekly report per
+   goal and per package.
+7. The build comes in three phases. Each phase is its own decision,
+   with requirements in spec/ before the code. The phases are intent,
+   then the work-package records and their rules, then specarch plan.
 
-Consequences: No key, rule or output exists until the phase that builds it; this
-decision is the design they follow, and each phase records its own
-decision under the next free ADR number with its requirements in
+Consequences: No key, rule or output exists until the phase that builds it. This
+decision is the design that they follow. Each phase records its own
+decision under the next free ADR number. It puts its requirements in
 spec/ before the code, in both validator builds. Optional keys keep
-every existing specification valid, and need_without_goal stays
-silent until a goal is written, so an upgrade brings at most
-problem_missing. The documents say once that a work package is what a
-tracker may call an epic or a batch. Points the build settles: the
-work package's effort takes the change record's shape (estimatedHours
-and spentHours, ADR-237), its record kind is spelled work-package as
-the other hyphenated kinds are, the goal's dropped status is weighed
-against the requirement's rejected and retired, a quality goal names
-quality requirements rather than restating one, and the list of
-quality words is taken from ISO/IEC 25010.
+every existing specification valid. need_without_goal stays silent
+until a goal is written. So an upgrade brings at most problem_missing.
+The documents say once that a work package is what a tracker may call
+an epic or a batch. The build settles these points.
+- The work package's effort takes the change record's shape
+  (estimatedHours and spentHours, ADR-237).
+- Its record kind is spelled work-package, as the other hyphenated
+  kinds are.
+- The goal's dropped status is weighed against the requirement's
+  rejected and retired.
+- A quality goal names quality requirements, and does not restate
+  one.
+- The list of quality words comes from ISO/IEC 25010.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 50 words, more than 25 for a description; sentence 3 is in the passive voice ("is meant by"); put who acts first; sentence 5 has 39 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 11 has 80 words, more than 25 for a description; sentence 12 has 66 words, more than 25 for a description; sentence 14 has 43 words, more than 25 for a description; sentence 16 has 111 words, more than 25 for a description; sentence 18 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 5 is in the passive voice ("is answered by"); put who acts first; sentence 6 has 26 words, more than 25 for a description; sentence 7 has 46 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; sentence 12 has 40 words, more than 25 for a description; sentence 13 has 64 words, more than 25 for a description; sentence 14 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/alternatives/2/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 4 has 62 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-242.yaml#/decisions/ADR-242/consequences]
-
-**Insight:** The four intent parts are the business requirements of ISO/IEC/IEEE 29148 (9.3) and section 1 of arc42, which open a requirements set with its purpose, scope, goals and top quality goals because every later choice is judged against them; they go in the requirements stage because they are requirements, not design. Only the rows a specification has nothing for are added, after "one way to say one thing" (docs/principles.md): everything else a product requirements document holds is already a key, and a second copy would drift. A goal is its own section and not a need with a level (the owner's decision 1): a goal has a measure and an owner a need does not, and the analyst keeps needs in the stakeholders' own words (29148, 6.3). The measure follows Tom Gilb's Planguage (Competitive Engineering, 2005), a scale with a value today and a value wanted, because a goal without a number cannot be met or missed. An out-of-scope entry is not a rejected need: it is written before anyone asks, so a change request that asks for it is answered by a lookup. Quality goals take the characteristics of ISO/IEC 25010 as their words and carry a rank, because the order is what decides a trade-off before anyone argues. A work package describes the delivery, not the system: it changes when a programmer is ill or an agent finishes early, while the system does not, so it is a record, as the release records are kept apart for the same reason (the owner's decision 2). The word is the work package of ISO/IEC/IEEE 12207 and of a work breakdown structure, because batch, ticket and story each mean something else in some tracker. It names requirements only, since naming design elements as well would be a second way to say what the satisfy links say. assignedTo names a person or a team (the owner's decision 4): a project manager plans with names, a team name does not answer who is late, and a record is not the public specification. The tracker round trip lets the project manager keep one tool without the plan drifting: each side wins on its own fields. Compiler test: every new rule is a warning or, for a cycle, an error at the entry; nothing refuses a specification for missing intent or a missing plan, and a specification with none of it reads as it does today. The one place the problems file does not carry a problem is problem_missing on the lean profile (the owner's decision 3): on a small tool a warning that shows on every run gets ignored and teaches people to ignore the others, so it is asked as the first gaps --next question there instead; on the full profile it is a warning like the rest. Acceptance test: a missing problem or an unmeasured goal is the first gap shown, and a change request that asks for what is out of scope is answered from the specification.
+**Insight:** The four intent parts are the business requirements of ISO/IEC/IEEE 29148 (9.3) and section 1 of arc42. These open a requirements set with its purpose, scope, goals and top quality goals. Every later choice is judged against them. They go in the requirements stage because they are requirements, not design. Only the rows that a specification has nothing for are added, after "one way to say one thing" (docs/principles.md). Everything else that a product requirements document holds is already a key, and a second copy would drift. A goal is its own section, and not a need with a level (the owner's decision 1). A goal has a measure and an owner, and a need does not. The analyst keeps needs in the stakeholders' own words (29148, 6.3). The measure follows Tom Gilb's Planguage (Competitive Engineering, 2005). It is a scale with a value today and a value wanted. A goal without a number cannot be met or missed. An out-of-scope entry is not a rejected need. It is written before anyone asks. So a lookup answers a change request that asks for it. Quality goals take the characteristics of ISO/IEC 25010 as their words, and they carry a rank. The order is what decides a trade-off before anyone argues. A work package describes the delivery, not the system. It changes when a programmer is ill or an agent finishes early, while the system does not. So it is a record, and the release records are kept apart for the same reason (the owner's decision 2). The word is the work package of ISO/IEC/IEEE 12207 and of a work breakdown structure. Batch, ticket and story each mean something else in some tracker. It names requirements only. Naming design elements as well would be a second way to say what the satisfy links say. assignedTo names a person or a team (the owner's decision 4). A project manager plans with names. A team name does not answer who is late. A record is not the public specification. The tracker round trip lets the project manager keep one tool without the plan drifting. Each side wins on its own fields. Compiler test: every new rule is a warning or, for a cycle, an error at the entry. Nothing refuses a specification for missing intent or a missing plan. A specification with none of it reads as it does today. There is one place where the problems file does not carry a problem. That is problem_missing on the lean profile (the owner's decision 3). On a small tool, a warning that shows on every run gets ignored. It teaches people to ignore the others. So there it is asked as the first gaps --next question instead. On the full profile, it is a warning like the rest. Acceptance test: a missing problem or an unmeasured goal is the first gap shown. A change request that asks for what is out of scope is answered from the specification.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 9.3: The business requirements specification states the business purpose, the scope, the goals and the problem the system addresses, before the stakeholder and system requirements. <https://www.iso.org/standard/72089.html>
 
@@ -22463,74 +22460,79 @@ Rests on: [ADR-242](#adr-242-a-specification-states-its-intent-in-the-requiremen
 
 Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-2 (rank 2, interaction-capability).
 
-Alternatives not taken: One rule, intent_reference, for every reference the intent sections make: It groups the new links, but a reader looking up a goal's monitor
-that does not exist would find it under a rule other than
-monitor, and one thing would be said two ways. problem_missing anchored at line 1 of the root file: It names the root file where the problem may be written, but the
-requirements are what make the problem owed, and a mark beside
-them is where the analyst reads; a specification without
-requirements is not warned at all. init writing three must questions answered with specarch decide: It uses the question machinery, but a question needs a decidedBy
-stakeholder init has none of, so init would write a stakeholder
-nobody named, a placeholder.
+Alternatives not taken: One rule, intent_reference, for every reference the intent sections make: It groups the new links. But a reader can look up a goal's monitor
+that does not exist. That reader would find it under a rule other
+than monitor, and one thing would be said two ways. problem_missing anchored at line 1 of the root file: It names the root file where the problem may be written. But the
+requirements are what make the problem owed. A mark beside them is
+where the analyst reads. A specification without requirements is
+not warned at all. init writing three must questions answered with specarch decide: It uses the question machinery. But a question needs a decidedBy
+stakeholder, and init has none. So init would write a stakeholder
+that nobody named, a placeholder.
 
-Context: ADR-242 designs the intent of a specification and leaves to each
-phase the points its build settles. Phase 1 builds the four intent
-sections, goals on a need, weighs on a decision, the six rules and
-the outputs. Building it raised forks ADR-242 does not settle: what
-a reference to a missing goal or quality goal is reported as, where
-problem_missing stands when there is no problem to point at, which
-specifications it applies to, the words of a goal's status and of a
-quality, how gaps --next asks a gap that is no written question,
-how init asks for intent, and whether a specification without
-intent sees new chapters and columns.
+Context: ADR-242 designs the intent of a specification. It leaves to each phase
+the points that its build settles. Phase 1 builds the four intent
+sections, goals on a need, weighs on a decision, the six rules and the
+outputs. Building it raised forks that ADR-242 does not settle.
+- What is a reference to a missing goal or quality goal reported as?
+- Where does problem_missing stand when there is no problem to point
+  at?
+- Which specifications does it apply to?
+- What are the words of a goal's status and of a quality?
+- How does gaps --next ask a gap that is no written question?
+- How does init ask for intent?
+- Does a specification without intent see new chapters and columns?
 
-Decision: 1. The sections are problem (one object), goals (GOAL-n), outOfScope
-   (OUT-n) and qualityGoals (QG-n), in the requirements stage before
-   the stakeholders, in that order, every key optional in the 1.0
-   schemas. A goal's status is proposed, accepted, met or dropped; a
-   quality is one of the nine characteristics of ISO/IEC 25010:2023
-   (functional-suitability, performance-efficiency, compatibility,
+Decision: 1. The sections are problem (one object), goals (GOAL-n),
+   outOfScope (OUT-n) and qualityGoals (QG-n). They are in the
+   requirements stage before the stakeholders, in that order. Every
+   key is optional in the 1.0 schemas. A goal's status is proposed,
+   accepted, met or dropped. A quality is one of the nine
+   characteristics of ISO/IEC 25010:2023. These are
+   functional-suitability, performance-efficiency, compatibility,
    interaction-capability, reliability, security, maintainability,
-   flexibility, safety); a quality goal names its quality
-   requirements under requirements; the problem's cites, like every
+   flexibility and safety. A quality goal names its quality
+   requirements under requirements. The problem's cites, like every
    element's, are citations of declared sources.
-2. A reference that resolves to nothing is the error of the kind it
-   names, as every reference is today: stakeholder for the problem's
-   stakeholders, monitor for a goal's measuredBy, need for an
-   out-of-scope entry's needs, requirement for a quality goal's
-   requirements, and two new rules, goal for a need's goals and
-   quality_goal for a decision's weighs. A goal's by and an
-   out-of-scope entry's until are checked against the release
-   records as a requirement's release is (record_ref).
-3. problem_missing is gated as stakeholders_unconfirmed is: a file on
-   a meta-model before 1.0.0, whose schema has no problem, is not
-   warned, and a must question that blocks the problem holds it. It
-   stands at the requirements, the line of their first entry in the
-   file that holds them, with the pointer /requirements, so its mark in
-   the file stands above the requirements key. On the lean
-   profile it is not warned, and the profile warning says so.
+2. A reference that resolves to nothing is the error of the kind
+   that it names, as every reference is today. It is stakeholder for
+   the problem's stakeholders, and monitor for a goal's measuredBy. It
+   is need for an out-of-scope entry's needs, and requirement for a
+   quality goal's requirements. Two rules are new. They are goal for a
+   need's goals, and quality_goal for a decision's weighs. The
+   validator checks a goal's by and an out-of-scope entry's until
+   against the release records. It checks them as it checks a
+   requirement's release (record_ref).
+3. problem_missing has the same gate as stakeholders_unconfirmed. A
+   file on a meta-model before 1.0.0 gets no warning, since its schema
+   has no problem. A must question that blocks the problem holds the
+   warning back. The warning stands at the requirements, on the line
+   of their first entry in the file that holds them. Its pointer is
+   /requirements. So its mark in the file stands above the
+   requirements key. On the lean profile, it is not warned, and the
+   profile warning says so.
 4. gaps --next asks the intent before any open question, on every
-   profile: a missing problem first, then the first accepted goal
-   with no measure or target. The text names the gap, the question
-   in plain words, the key to write and where, and then the open
-   question it would have shown; --json gives it under intent, null
-   when there is none. Its exit status stays that of the open
-   questions and the errors alone.
-5. init takes --problem, --goal and --out-of-scope, the last two
-   repeatable, and writes problem.statement, GOAL-n with status
-   proposed and OUT-n into specarch.yaml; when standard input is a
-   terminal and none is given, it asks the three questions there on
-   standard error, an empty answer skipping one (the owner's choice,
-   2026-11-05).
-6. document intent writes intent.md, on a specification without
-   intent too, where it says what is missing and the key to add.
-   The intent parts at the head of the techspec's chapter 1,
-   Introduction and goals, and the traceability matrix's goal
-   column appear only when the specification states intent, so the
-   outputs of a specification without it are as they were. document
-   progress lists each goal with its baseline, target and the share
-   of the requirements serving it that are met; the latest value a
-   monitor read is printed as none recorded, since no record holds a
-   monitor's reading yet.
+   profile. It asks a missing problem first, then the first accepted
+   goal with no measure or target. The text names the gap and the
+   question in plain words. It names the key to write and where. Then
+   it names the open question that it would have shown. --json gives
+   it under intent, null when there is none. Its exit status stays
+   that of the open questions and the errors alone.
+5. init takes --problem, --goal and --out-of-scope, and the last
+   two can repeat. It writes problem.statement, GOAL-n with status
+   proposed, and OUT-n into specarch.yaml. Sometimes standard input is
+   a terminal and none of them is given. Then init asks the three
+   questions there, on standard error. An empty answer skips one (the
+   owner's choice, 2026-11-05).
+6. document intent writes intent.md, also on a specification
+   without intent. There it says what is missing and the key to add.
+   The techspec's chapter 1, Introduction and goals, holds the intent
+   parts at its head. The traceability matrix has a goal column. Both
+   appear only when the specification states intent. So the outputs of
+   a specification without it are as they were. document progress
+   lists each goal with its baseline, its target and the share of the
+   requirements serving it that are met. It prints the latest value
+   that a monitor read as none recorded. No record holds a monitor's
+   reading yet.
 
 Consequences: A specification upgrades with at most problem_missing; SpecArch's own
 specification states its intent and names a goal on every accepted
@@ -22539,19 +22541,7 @@ brief names the goals a package serves and the out-of-scope entries
 near it. No record holds a monitor's reading, so the progress line
 for a goal says none recorded until one does.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 5 has 31 words, more than 25 for a description; sentence 6 has 32 words, more than 25 for a description; sentence 8 has 26 words, more than 25 for a description; sentence 9 has 35 words, more than 25 for a description; sentence 11 has 49 words, more than 25 for a description; sentence 13 has 39 words, more than 25 for a description; sentence 14 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 5 has 27 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-244.yaml#/decisions/ADR-244/alternatives/2/why]
-
-**Insight:** One way to say one thing (docs/principles.md): a reference error already has a rule per kind it names, so a goal's monitor is the monitor rule, and only goal and quality_goal, which name kinds no rule covered, are new. The gate of problem_missing follows ADR-234 for the same reason: a file on 0.3 cannot follow the remedy, and an open must question already asks about the gap, so a second mark would say it twice. A goal is the owner's own outcome, never refused by a stakeholder, so it has no rejected; dropped covers what retired means on a requirement, and met stays as the record of what was reached. The quality words are the characteristics of ISO/IEC 25010:2023 because a quality goal decides between characteristics; a sub-characteristic is said in the statement. gaps --next keeps its exit status because nothing refuses a specification for missing intent, and a CI job running gaps must not start failing on an upgrade. init keeps working unchanged in a script, while a person at a terminal is asked in sentences. A chapter or column only where intent is stated keeps the promise that a specification without it reads as it did; the intent page itself is asked for by name, so it says what is missing.
+**Insight:** The rule is one way to say one thing (docs/principles.md). A reference error already has a rule per kind that it names. So a goal's monitor is the monitor rule. Only goal and quality_goal are new, because they name kinds that no rule covered. The gate of problem_missing follows ADR-234 for the same reason. A file on 0.3 cannot follow the remedy. An open must question already asks about the gap, so a second mark would say it twice. A goal is the owner's own outcome, and a stakeholder never refuses it. So it has no rejected. dropped covers what retired means on a requirement. met stays as the record of what was reached. The quality words are the characteristics of ISO/IEC 25010:2023, because a quality goal decides between characteristics. A sub-characteristic is said in the statement. gaps --next keeps its exit status, because nothing refuses a specification for missing intent. A CI job that runs gaps must not start failing on an upgrade. init keeps working unchanged in a script, while a person at a terminal gets the questions in sentences. A chapter or a column appears only where intent is stated. That keeps the promise that a specification without intent reads as it did. A person asks for the intent page itself by name, so it says what is missing.
 
 ### ADR-245: Intent phase 2 builds the work-package record (kind work-package in records/work-packages/, its effort in the change record's shape, assignedTo a free name), its references under record_ref, work_package_cycle as an error at each link on the cycle, six warnings held to live packages only and read from the design's reference graph, the test-run records and the deployments, and the Work packages section of document progress and the Tests by work package section of the test plan, both only once a package is recorded
 
@@ -22561,112 +22551,106 @@ Rests on: [ADR-242](#adr-242-a-specification-states-its-intent-in-the-requiremen
 
 Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-2 (rank 2, interaction-capability).
 
-Alternatives not taken: kind workPackage, as the design document's example writes it: It matches the example, but every other kind of more than one word
-is hyphenated (test-session, test-run), and a second spelling
-rule would be one thing said two ways; ADR-242 settles the spelling. assignedTo as a stakeholder role, as every other record names people: It keeps records free of names, but a role does not answer who is
-late, and the owner chose a person or a team (ADR-242, decision 4). work_package_order also for an element no package builds yet: It catches a gap earlier, but a plan written one package at a time
+Alternatives not taken: kind workPackage, as the design document's example writes it: It matches the example. But every other kind of more than one word
+is hyphenated (test-session, test-run). A second spelling rule
+would be one thing said two ways. ADR-242 settles the spelling. assignedTo as a stakeholder role, as every other record names people: It keeps records free of names. But a role does not answer who is
+late. The owner chose a person or a team (ADR-242, decision 4). work_package_order also for an element no package builds yet: It catches a gap earlier, but a plan written one package at a time
 would warn at every step; progress lists unplanned requirements
-instead. work_package_unconfigured on every specification, with or without a deployment: It shows the setting early, but before an implementation file
-gives any value every setting of every package would warn, a
-warning people learn to skip. Count a package's effort in the burn-up: The burn-up counts elements, not hours, so a package's hours have
-no column there; they stand in the package's row and the effort
-section stays the change requests'.
+instead. work_package_unconfigured on every specification, with or without a deployment: It shows the setting early. But before an implementation file
+gives any value, every setting of every package would warn. People
+learn to skip such a warning. Count a package's effort in the burn-up: The burn-up counts elements, not hours. So a package's hours have
+no column there. They stand in the package's row, and the effort
+section stays the change requests' section.
 
-Context: ADR-242 designs the work packages and leaves to each phase the points
-its build settles; phase 2 builds the record, its seven rules, the
-per-package lines of document progress and the test plan grouped by
-package. Building it raised forks ADR-242 does not settle: what a
-reference to a missing requirement, release or package is reported
-as, which packages the warnings hold to, what an element "needs"
-for the order rule, when a requirement's release differs from its
-package's, which questions keep a package from being ready, what a
-passing run is, which settings a requirement adds and when a missing
-value is worth a warning, and whether a specification without work
-packages sees new sections.
+Context: ADR-242 designs the work packages. It leaves to each phase the points
+that its build settles. Phase 2 builds the record, its seven rules,
+the per-package lines of document progress and the test plan grouped
+by package. Building it raised forks that ADR-242 does not settle.
+- What is a reference to a missing requirement, release or package
+  reported as?
+- Which packages do the warnings apply to?
+- What does an element "need" for the order rule?
+- What happens when a requirement's release differs from its
+  package's?
+- Which questions keep a package from being ready?
+- What is a passing run?
+- Which settings does a requirement add, and when is a missing value
+  worth a warning?
+- Does a specification without work packages see new sections?
 
 Decision: 1. A work package is a record of kind work-package in
-   records/work-packages/, named by its ID: id, title, requirements
-   (IDs, at least one) and status are required; release, after,
+   records/work-packages/, named after its ID. id, title, requirements
+   (IDs, at least one) and status are required. release, after,
    assignedTo, effort and why are optional. effort is the change
    record's effort, estimatedHours and spentHours, one shared
-   definition. assignedTo is a plain name of a person or a team, not
-   a stakeholder role, since the owner's decision 4 of ADR-242 asks
-   for a name a project manager plans with.
-2. A requirement that is not one of the specification or of a
-   declared requirement set, a requirement named by a #/ pointer, a
-   release with no record and an after entry with no record are
-   record_ref at the entry, as every reference a record makes is.
-3. work_package_cycle is an error at each after link whose chain comes
-   back to its package, naming the chain, as decision_cycle is. Every
-   other rule is a warning, and a withdrawn package is held to none of
-   them and counts for no other package's.
-4. work_package_order reads the reference graph the diagrams walk
-   (specarch model's references), each end cut to its element, without
-   satisfies, verifies and decidedIn, which say what an element meets,
-   not what it needs. An element satisfying a package's requirement
-   needs another element; when some live package builds that element
-   (holds a requirement it satisfies) and none of them is the package
-   or in its after chain, the requirement is warned. An element no
-   package builds is unplanned, not out of order. Only the
-   specification's own elements are read: an implementation file's
+   definition. assignedTo is a plain name of a person or a team, not a
+   stakeholder role. The owner's decision 4 of ADR-242 asks for a name
+   that a project manager plans with.
+2. Some references are record_ref at the entry, as every reference
+   that a record makes is. These are a requirement that is not one of
+   the specification or of a declared requirement set, and a
+   requirement named by a #/ pointer. They are also a release with no
+   record and an after entry with no record.
+3. work_package_cycle is an error at each after link whose chain
+   comes back to its package. It names the chain, as decision_cycle
+   does. Every other rule is a warning. A withdrawn package is held to
+   none of them, and it counts for no other package's.
+4. work_package_order reads the reference graph that the diagrams
+   walk (specarch model's references). It cuts each end to its
+   element. It leaves out satisfies, verifies and decidedIn, which say
+   what an element meets, not what it needs. An element that satisfies
+   a package's requirement can need another element. Some live package
+   can build that other element (hold a requirement that it
+   satisfies). When none of those packages is the package or in its
+   after chain, the rule warns at the requirement. An element that no
+   package builds is unplanned, not out of order. The rule reads only
+   the specification's own elements. An implementation file's
    satisfies says how one stack meets a requirement, not what the
    delivery builds first.
 5. work_package_release warns only when the requirement and the
-   package both name a release and they differ; a requirement with no
+   package both name a release and they differ. A requirement with no
    release takes its package's.
 6. work_package_not_ready, on a package marked ready, names each
-   reason in the order of its requirements: a requirement not
-   accepted, one with no acceptance criteria, an open question of any
-   priority whose #/ block is at or inside an element satisfying one,
-   and work_package_order on the package.
-7. work_package_unverified, on a package marked done, names each test
-   whose scenario is golden or red, that is not marked not applicable,
-   that verifies one of its requirements, and that no result of any
-   test-run record names with outcome passed.
-8. work_package_unconfigured warns at a requirement for each setting it
-   adds - a setting that satisfies it, or one an element satisfying it
-   names, such as a process's configuration - that is not secret, has
-   no default in its schema and that no deployment of any
-   implementation file gives a value; it is warned only once some
-   deployment gives a setting a value.
-9. document progress writes a Work packages section, with one row per
-   package (release, status, assignee, after, requirements, estimated
-   and spent hours, what blocks it: a package it comes after that is
-   neither done nor withdrawn, and the rules the validator warns it
-   of) and the accepted requirements of a
-   planned release no live package holds named as unplanned; the test
-   plan writes a Tests by work package section, per package its
-   requirements and the design tests that verify them, then the tests
-   no live package covers. Both sections appear only once a
-   work-package record exists. A document for everyone leaves out of
-   both the requirements it withholds (ADR-119), as it does
-   everywhere else, and the assignee's name. The burn-up keeps counting the elements
-   the change requests name; a package's effort is shown in its row.
+   reason in the order of its requirements. A reason is a requirement
+   that is not accepted, or one with no acceptance criteria. A reason
+   is also an open question of any priority whose #/ block is at or
+   inside an element that satisfies one. The last reason is
+   work_package_order on the package.
+7. work_package_unverified, on a package marked done, names some
+   tests. Each such test has scenario golden or red, and is not marked
+   not applicable. It verifies one of the package's requirements. No
+   result of any test-run record names it with outcome passed.
+8. work_package_unconfigured warns at a requirement for each
+   setting that it adds. Such a setting satisfies the requirement, or
+   an element that satisfies it names the setting, such as a process's
+   configuration. The rule warns when the setting is not secret and
+   has no default in its schema. It also needs that no deployment of
+   any implementation file gives the setting a value. The rule warns
+   only once some deployment gives a setting a value.
+9. document progress writes a Work packages section, with one row
+   per package. The row shows the release, status, assignee, after,
+   requirements, and estimated and spent hours. It also shows what
+   blocks the package. That is a package that it comes after that is
+   neither done nor withdrawn, and the rules that the validator warns
+   it of. The section names as unplanned the accepted requirements of
+   a planned release that no live package holds. The test plan writes
+   a Tests by work package section. Per package, it lists the
+   requirements and the design tests that verify them. Then it lists
+   the tests that no live package covers. Both sections appear only
+   once a work-package record exists. A document for everyone leaves
+   out of both the requirements that it withholds (ADR-119), as it
+   does everywhere else. It also leaves out the assignee's name. The
+   burn-up keeps counting the elements that the change requests name.
+   A package's effort is shown in its row.
 
-Consequences: A specification with no work-package record validates and documents
-as before. A project manager writes a package by hand until phase 3's
-specarch plan proposes them; the warnings show a plan that cannot be
-followed as it is written. Phase 3 reads the same plan: --next is the
-first package whose after packages are done and which warns neither
-work_package_not_ready nor work_package_order.
+Consequences: A specification with no work-package record validates and documents as
+before. A project manager writes a package by hand until phase 3's
+specarch plan proposes them. The warnings show a plan that people
+cannot follow as it is written. Phase 3 reads the same plan. --next is
+the first package whose after packages are done. That package also
+warns neither work_package_not_ready nor work_package_order.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; sentence 12 has 45 words, more than 25 for a description; sentence 13 has 39 words, more than 25 for a description; sentence 14 has 60 words, more than 25 for a description; sentence 15 has 86 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 7 is in the passive voice ("is reopened by"); put who acts first; sentence 8 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/alternatives/3/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/alternatives/4/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-245.yaml#/decisions/ADR-245/consequences]
-
-**Insight:** One way to say one thing (docs/principles.md): a record's reference to what does not exist is record_ref wherever it stands, and effort already has a shape the progress report reads (ADR-237). A cycle makes the plan impossible to follow, so it is an error, as a decision chain that rests on itself is; everything else is a plan that can still be followed with care, so it is a warning, and nothing refuses a specification for a plan (the compiler rule of ADR-242). A withdrawn package is no longer part of the delivery, so a warning about it, or because of it, would ask for work nobody plans. The order rule reads the same graph the diagrams draw, so what the analyst sees linked is what the rule judges; leaving out the meets links keeps an element from needing its own requirement. Warning an element no package builds would warn every package of a plan made one package at a time, while the progress report already lists it as unplanned. Any open question counts against ready because QA's entry criterion is that nothing about the work is undecided, whatever its priority. Any passed result counts as a passing run, since a later failure is the test-run document's to show and a done package is reopened by setting its status, not by the validator guessing which run is the current one. A secret's value never stands in a deployment (the validator refuses it as secret_value) and a default is a value, so neither is warned; before any deployment gives a value, the implementation is not yet written down and every setting would warn. New sections only where packages exist keep the promise that a specification without them reads as it did.
+**Insight:** The rule is one way to say one thing (docs/principles.md). A record's reference to what does not exist is record_ref, wherever it stands. effort already has a shape that the progress report reads (ADR-237). A cycle makes the plan impossible to follow. So it is an error, as a decision chain that rests on itself is. Everything else is a plan that people can still follow with care, so it is a warning. Nothing refuses a specification for a plan (the compiler rule of ADR-242). A withdrawn package is no longer part of the delivery. A warning about it, or because of it, would ask for work that nobody plans. The order rule reads the same graph that the diagrams draw. So what the analyst sees linked is what the rule judges. Leaving out the meets links keeps an element from needing its own requirement. A warning at an element that no package builds would warn every package of a plan made one package at a time. The progress report already lists such an element as unplanned. Any open question counts against ready. QA's entry criterion is that nothing about the work is undecided, whatever its priority. Any passed result counts as a passing run. A later failure is the test-run document's to show. A person reopens a done package by setting its status. The validator does not guess which run is the current one. A secret's value never stands in a deployment (the validator refuses it as secret_value). A default is a value. So the rule warns at neither. Before any deployment gives a value, the implementation is not yet written down, and every setting would warn. New sections appear only where packages exist. That keeps the promise that a specification without them reads as it did.
 
 ### ADR-246: Intent phase 3 builds specarch plan - proposals for the accepted requirements of a planned release that no live package holds, grouped by a common built element and ordered by the reference graph with mutually needing groups merged; --next by the validator's own readiness and order checks; --brief and --export on standard output; --import by the file's ending, writing only status, assignedTo and effort and warning on the command's output, not in the problems file
 

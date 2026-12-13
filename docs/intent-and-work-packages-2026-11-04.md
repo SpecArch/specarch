@@ -1,42 +1,42 @@
 # Intent and work packages: what a product requirements document still adds
 
 A team that writes a full specification before development, golden and red
-paths included, still writes a product requirements document for two
-reasons: to say why the system is built and what counts as success, and to
-split the work into an ordered sequence of pieces programmers or agents
-take one at a time. This document says what SpecArch already holds of
-both, what is missing, the smallest design that closes the gap, and a plan
-in phases. It changes no code, schema or generator.
+paths included, still writes a product requirements document. It does so for
+two reasons. One is to say why it builds the system and what counts as
+success. The other is to split the work into an ordered sequence of pieces.
+Programmers or agents take them one at a time. This document says what
+SpecArch already holds of
+both and what is missing. It gives the smallest design that closes the gap,
+and a plan in phases. It changes no code, schema or generator.
 
 In short:
 
-- Most of a product requirements document is already in a specification:
-  stakeholders with their concerns, needs, requirements with priority,
-  status, harm and release, assumptions, constraints, questions and
-  decisions. Writing those again in a second document makes two sources
-  that drift.
-- Four things have no home: the **problem** the system solves, the
-  **goals** that say what success is and how it is measured, what is
-  **out of scope** on purpose, and the **quality goals** in order, which
-  decide a trade-off. They are the business requirements of ISO/IEC/IEEE
-  29148 (9.3) and section 1 of arc42, and they go in the requirements
-  stage beside the stakeholders.
-- Half of the work split exists: each requirement names its `release`, a
+- A specification already holds most of a product requirements document:
+  stakeholders with their concerns, needs and assumptions. It also holds
+  requirements with priority, status, harm and release, and constraints,
+  questions and decisions. Writing those again in a second document makes
+  two sources that drift.
+- Four things have no home. The **problem** is what the system solves. The
+  **goals** say what success is and how to measure it. **Out of scope** is
+  what the team leaves out on purpose. The **quality goals** come in order,
+  and they decide a trade-off. They are the business requirements of
+  ISO/IEC/IEEE 29148 (9.3) and section 1 of arc42. They go in the
+  requirements stage beside the stakeholders.
+- Half of the work split exists. Each requirement names its `release`, a
   release record can be planned, and `specarch document progress` draws a
   burn-up per release (CR-41). What is missing is a unit smaller than a
   release, its order, and a check that a unit is ready to start. That unit
-  is a **work package**, a record beside the release records, naming
-  requirements only; its design elements and tests follow from the
+  is a **work package**. It is a record beside the release records that
+  names requirements only. Its design elements and tests follow from the
   satisfy and verify links.
-- `specarch plan` proposes the packages and their order from the
-  reference graph the diagrams already walk, and writes a brief per
-  package that a programmer or an agent can work from alone.
-- The users it is shaped for are the project manager, the system analyst,
-  the QA engineer and DevOps: the plan round-trips with the tracker the
-  project manager already uses, the analyst answers questions instead of
-  learning keys, a package is ready and done by QA's entry and exit
-  criteria, and DevOps sees what a package changes in operation before it
-  lands.
+- `specarch plan` proposes the packages and their order from the reference
+  graph that the diagrams already walk. It writes a brief per package that a
+  programmer or an agent can work from alone.
+- The plan is shaped for the project manager, the system analyst, the QA
+  engineer and DevOps. The plan round-trips with the tracker that the
+  project manager already uses. The analyst answers questions instead of
+  learning keys. QA's entry and exit criteria say when a package is ready
+  and done. DevOps sees what a package changes in operation before it lands.
 - Every new rule is a warning in the problems file, never a refusal. A
   specification without any of it reads as it does today.
 
@@ -81,12 +81,12 @@ anything else.
 
 ### 2.2 Goals
 
-An outcome the owner of the system wants, with how it is measured. A goal
-is not a need: a need is one stakeholder's wish in their own words before
-anyone shapes it (29148, 6.3); a goal is the owner's outcome for the whole
-system, served by many needs. The measure follows Planguage (Tom Gilb,
-*Competitive Engineering*, 2005): the scale counted, the value today and
-the value wanted, because a goal without a number cannot be met or missed.
+A goal is an outcome that the owner of the system wants, with how to measure
+it. A goal is not a need. A need is one stakeholder's wish in their own
+words before anyone shapes it (29148, 6.3). A goal is the owner's outcome
+for the whole system, served by many needs. The measure follows Planguage
+(Tom Gilb, *Competitive Engineering*, 2005): the scale counted, the value
+today and the value wanted. A goal without a number cannot be met or missed.
 
 ```yaml
 goals:
@@ -112,14 +112,14 @@ A need names the goals it serves: `goals: [GOAL-1]`. The chain becomes
 goal, need, requirement, design element, test, and each link is a plain
 list of IDs as today (`docs/traceability.md`).
 
-The decision it helps: when two needs compete for a release, the one
-serving a must goal wins; when a goal is met, the needs serving only it
-can wait.
+The decision it helps: when two needs compete for a release, the one that
+serves a must goal wins. When the system meets a goal, the needs that serve
+only it can wait.
 
 ### 2.3 Out of scope
 
-What the system will not do, decided before anyone asks, so a question or
-a change request that asks for it is answered by pointing here.
+The team decides what the system will not do before anyone asks. So it
+answers a question or a change request that asks for it by pointing here.
 
 ```yaml
 outOfScope:
@@ -139,7 +139,7 @@ decided this boundary". The second is written before anyone asks, so it is
 a different statement.
 
 The decision it helps: triage of a change request is a lookup, not a
-meeting, and an agent filling a gap does not build what was ruled out.
+meeting. An agent that fills a gap does not build what was ruled out.
 
 ### 2.4 Quality goals
 
@@ -182,8 +182,8 @@ missing intent.
 | `quality_goal_rank` | two quality goals share a rank |
 
 On the lean profile `problem_missing` is not a warning but the first
-question `specarch gaps --next` asks: on a small tool a warning that shows
-on every run gets ignored, and teaches people to ignore the others. On
+question that `specarch gaps --next` asks. On a small tool, people ignore a
+warning that shows on every run, and they learn to ignore the others. On
 full it is a warning.
 
 `need_without_goal` fires only once the specification has any goal, so an
@@ -200,8 +200,8 @@ usual unresolved-reference error at the entry.
 - The traceability matrix gains a goal column.
 - `specarch gaps --next` ranks a missing problem and an unmeasured goal
   first: every other answer rests on them. `specarch init` asks for the
-  problem, the goals and what is out of scope as plain questions, so the
-  analyst answers in sentences and the keys are written for them.
+  problem, the goals and what is out of scope as plain questions. So the
+  analyst answers in sentences, and SpecArch writes the keys for them.
 - `specarch document progress` adds, per goal, the baseline, the target,
   the latest value a monitor read, and the share of its requirements met.
 
@@ -209,14 +209,14 @@ usual unresolved-reference error at the entry.
 
 ### 3.1 Why a record and not the specification
 
-A work package describes the delivery, not the system: it changes when a
+A work package describes the delivery, not the system. It changes when a
 programmer is ill or an agent finishes early, while the system it builds
-does not. Release records are already kept apart for the same reason
-(`docs/maintenance.md`, Releases and versions). The word is the work
-package of ISO/IEC/IEEE 12207 and of a work breakdown structure, because
-"batch", "ticket" and "story" each mean something else in some tracker.
-The documents say once that a work package is what a tracker may call an
-epic or a batch, so a project manager maps it on first reading.
+does not. SpecArch already keeps release records apart for the same reason
+(`docs/maintenance.md`, Releases and versions). The word is the work package
+of ISO/IEC/IEEE 12207 and of a work breakdown structure. "batch", "ticket"
+and "story" each mean something else in some tracker. The documents say once
+that a work package is what a tracker may call an epic or a batch. So a
+project manager maps it on first reading.
 
 ```yaml
 specarchRecord: "1.0.0"
@@ -262,45 +262,44 @@ problem; `document progress` lists it as unplanned.
 ### 3.3 `specarch plan`
 
 - `specarch plan [--release <version>]` proposes packages for the
-  requirements of a release that no package holds: it sorts the reference
-  graph (entities before the paths that use them, a called module before
-  its caller, a path before the page that calls it, a job after what it
-  writes) and groups requirements that satisfy the same subject. It writes
-  records with `status: proposed` and prints them; a person accepts, splits
-  or merges them.
+  requirements of a release that no package holds. It sorts the reference
+  graph. Entities come before the paths that use them, and a called module
+  before its caller. A path comes before the page that calls it, and a job
+  after what it writes.
+  It groups requirements that satisfy the same subject. It writes records
+  with `status: proposed` and prints them. A person accepts, splits or
+  merges them.
 - `specarch plan --next` prints the first package whose `after` packages
   are done and which passes the readiness check.
 - `specarch plan --brief WP-3` writes one page for whoever takes the
-  package: its requirements with their acceptance criteria, the design
-  elements to build, the tests that must pass, the goals it serves, the
-  out-of-scope entries near it and the quality goals in order. A
-  programmer or an agent can work from it with nothing else, and the
-  brief is the same for both. For DevOps it lists what the package
-  changes in operation: settings, migrations, jobs, processes and
-  monitors.
+  package. It holds its requirements with their acceptance criteria, the
+  design elements to build and the tests that must pass. It also holds the
+  goals it serves, the out-of-scope entries near it and the quality goals in
+  order. A programmer or an agent can work from it with nothing else, and
+  the brief is the same for both. For DevOps it lists what the package
+  changes in operation: settings, migrations, jobs, processes and monitors.
 - `specarch plan --export csv|json` writes the packages for a tracker, and
   `--import` reads back what the tracker owns. The specification owns the
-  scope and the order (`requirements`, `after`, `release`); the tracker
-  owns `status`, `assignedTo` and `effort`. Each side wins on its own
-  fields, and a field changed on the wrong side is a warning naming both
-  values, so the project manager keeps one tool and the plan does not
-  drift.
+  scope and the order (`requirements`, `after`, `release`). The tracker owns
+  `status`, `assignedTo` and `effort`. Each side wins on its own fields. A
+  change of a field on the wrong side is a warning that names both values.
+  So the project manager keeps one tool and the plan does not drift.
 - The test plan groups a release's tests by package, so QA tests each
   package as it lands.
-- `document progress` is the weekly report: per goal the baseline, today
-  and the target; per package done, in progress, or blocked and by what;
-  and the open questions with the role that must answer.
+- `document progress` is the weekly report. Per goal it gives the baseline,
+  today and the target. Per package it says done, in progress, or blocked
+  and by what. It gives the open questions with the role that must answer.
 
 The decision it helps: who takes what next, and whether they can start
 now without waiting on an answer.
 
 ## 4. Plan in phases
 
-1. Intent: `problem`, `goals`, `outOfScope`, `qualityGoals`, `goals` on a
-   need, `weighs` on a decision, the six rules, `document intent`, the
-   techspec chapter, the goal column, and SpecArch's own specification
-   writing its intent first. Optional keys in the 1.0 schemas, a minor
-   toolchain release, both validator builds.
+1. Intent: add `problem`, `goals`, `outOfScope`, `qualityGoals`, `goals` on
+   a need and `weighs` on a decision. Add the six rules, `document intent`,
+   the techspec chapter and the goal column. SpecArch's own specification
+   writes its intent first. These are optional keys in the 1.0 schemas, a
+   minor toolchain release and both validator builds.
 2. Work package records, their seven rules, per-package lines in
    `document progress` and the test plan.
 3. `specarch plan` with `--next`, `--brief`, `--export` and `--import`.
@@ -313,9 +312,9 @@ in `spec/` before the code, and passes `specarch validate spec examples`.
 Taken by the owner on 2026-11-04, judged by the comfort of the project
 manager, the system analyst, the QA engineer and DevOps:
 
-1. Goals are their own section, not a need with a level: a goal has a
-   measure and an owner a need does not, and the analyst keeps needs in
-   the stakeholders' own words.
+1. Goals are their own section, not a need with a level. A goal has a
+   measure and an owner that a need does not have. The analyst keeps needs
+   in the stakeholders' own words.
 2. Work packages are records, round-tripping with the tracker (3.3).
 3. `problem_missing` is a warning on full and a `gaps --next` question on
    lean (2.5).

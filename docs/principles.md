@@ -1,38 +1,39 @@
 # Principles
 
-SpecArch follows three principles. It is a compiler for specifications: it
-reads every definition, however incomplete or wrong, lists every problem
-where the author can find and fix it, and is built for a specification
-that is never complete, so that a result is shown early and a remark on
-it finds its way back into the specification. It follows the Low IQ
-Tax: every file, key, message and document should cost its reader as
-little thinking as possible. And a change carries its reason at the entry
-it changes, so a review reads decisions, not lines of difference. All
-three serve one goal, set out first.
+SpecArch follows three principles. First, it is a compiler for
+specifications. It reads every definition, however incomplete or wrong, and
+lists every problem where the author can find and fix it. A specification is
+never complete, so SpecArch shows a result early, and a remark on it finds
+its way back into the specification. Second, it follows the Low IQ Tax:
+every file, key, message and document should cost its reader as little
+thinking as possible. Third, a change carries its reason at the entry it
+changes, so a review reads decisions, not lines of difference. All three
+serve one goal, set out first.
 
 ## Goal
 
-Code is more and more written by machines: generators, and assistants that
-write code from a description. What they cannot do is decide what the
-system should be. The people who design it and review it decide that, and
-their decisions are now the slow part of building a system. Handing those
-decisions to the machine as well does not remove them: it leaves them
-taken by guess, and the system delivered is not the one that was meant.
+Machines write more and more code: generators, and assistants that write
+code from a description. What they cannot do is decide what the system
+should be. The people who design it and review it decide that, and their
+decisions are now the slow part of a system's construction. Handing those
+decisions to the machine as well does not remove them. The machine then
+takes them by guess, and the system delivered is not the one that people
+meant.
 
 A specification is layered human decisions. Each rests on earlier ones: a
 permission on a role, a role on a stakeholder, a screen on an operation, a
 test on a requirement. SpecArch's goal is to make each decision cheap to
-take, cheap to review, and traceable to the decisions it rests on. Every
-change to the toolchain or the format is judged by that: does it make a
+take, cheap to review and traceable to the decisions it rests on. Judge
+every change to the toolchain or the format by one question: does it make a
 human decision faster, more accurate or traceable?
 
 The principles below serve that goal. The compiler never refuses an
-incomplete definition, so a decision can be taken early, before the rest
-is known, and corrected later. A specification is never complete, so a
+incomplete definition. So a person can take a decision early, before the
+rest is known, and correct it later. A specification is never complete. So a
 change asked for at the acceptance test is a decision too, taken back into
-the specification with what it reaches. The Low IQ Tax makes a decision
-read once and read correctly. And a change carries its reason, so a
-reviewer judges the decision rather than reconstructing it.
+the specification with what it reaches. The Low IQ Tax lets a person read a
+decision once and read it correctly. A change carries its reason, so a
+reviewer judges the decision and does not reconstruct it.
 
 ## A compiler for specifications
 
@@ -44,55 +45,57 @@ the part it cannot use, hides exactly what the author has to fix. So:
 1. SpecArch accepts an incomplete or wrong definition. It never refuses to
    read one and never silently drops any of it. What it cannot use is a
    problem, reported at the place it is.
-2. Every problem, whether an error, a warning or an open question, is
-   listed in one problems file the user can open. Each has a stable id,
-   the file, line and column of the entry, its JSON pointer, the source it
-   came from, and how to fix it.
-3. Every output SpecArch writes (specification fragments, documents, BPMN,
-   code, SQL, OpenAPI, tests, screens) marks the entry a problem touches, so
-   a reader sees at once that it is wrong or incomplete, and the problem's
-   id leads to the exact place.
+2. SpecArch lists every problem in one problems file that the user can open.
+   A problem is an error, a warning or an open question. Each has a stable
+   id and the file, line and column of the entry. It also has its JSON
+   pointer, its source and how to fix it.
+3. Every output that SpecArch writes marks the entry that a problem touches.
+   The outputs are specification fragments, documents, BPMN, code, SQL,
+   OpenAPI, tests and screens. So a reader sees at once that the entry is
+   wrong or incomplete. The problem's id leads to the exact place.
 
 Reading everything and not guessing go together. SpecArch does not pick a
-meaning for an ambiguous entry: it reads the entry, records the ambiguity
-as a problem, and leaves the choice to the author. Where these documents say
-a rule refuses something, the refusal is an error in that list, at that
-entry; it never leaves a definition unread. The validator's report, one line
-per problem with its file, line, YAML path, rule and message, is the start
-of the problems file.
+meaning for an ambiguous entry. It reads the entry, records the ambiguity as
+a problem, and leaves the choice to the author. Where these documents say
+that a rule refuses something, the refusal is an error in that list, at that
+entry. It never leaves a definition unread. The validator's report is the
+start of the problems file. It gives one line per problem with its file,
+line, YAML path, rule and message.
 
 ### A specification is never complete
 
-People never write a whole and complete specification. Something is
-always left out, and some of what is written is wrong in a way nobody
-sees until the system is in front of them. The people who will use the
-system rarely attend the requirements meetings; they attend the user
-acceptance test, look at a screen, and ask for a change. A specification
-that compiles can still be the wrong one, and the only way to find out is
-to show what it builds. So:
+People never write a whole and complete specification. They always leave
+something out. Some of what they write is wrong in a way that nobody sees
+until the system is in front of them. The people who will use the
+system rarely attend the requirements meetings. They attend the user
+acceptance test, look at a screen and ask for a change. A specification that
+compiles can still be the wrong one. The only way to find out is to show
+what it builds. So:
 
-4. SpecArch shows a result early. The documents are written for an
-   incomplete or invalid specification, marked where it is incomplete, and
-   code can be generated before approval for people to try, kept apart
-   from the approved output (`docs/acceptance.md`), so that people see
-   something long before the specification is finished.
-5. Everything SpecArch generates says which element of the specification
-   it came from, so that a person looking at a screen, an answer or a test
-   can name the exact element a remark is about.
-6. A remark from someone looking at the result is an input like any
-   other: a change request with who asked, when, against which build,
-   what they saw and what they expected. It goes back into the
-   specification as a decision, a question or a rejection, with what it
-   reaches shown before anything changes, and comes out again in the next
-   build. Both kinds of remark are normal and both are kept: the
-   specification was wrong or silent, or it was right and the need
-   changed.
+4. SpecArch shows a result early. It writes the documents for an incomplete
+   or invalid specification, marked where it is incomplete. It can generate
+   code before approval for people to try, kept apart from the approved
+   output (`docs/acceptance.md`). So people see something long before the
+   specification is finished.
+5. Everything that SpecArch generates says which element of the
+   specification it came from. So a person can look at a screen, an answer
+   or a test. That person can name the exact element of a remark.
+6. A remark from someone who looks at the result is an input like any other.
+   It is a change request. It says who asked, when and against which build.
+   It also says what they saw and expected. It goes back into the
+   specification as a decision, a question or a rejection. SpecArch shows
+   what it reaches before anything changes. It comes out again in the next
+   build. Both kinds of remark are normal. SpecArch keeps both: the
+   specification was wrong or silent, or right and the need changed.
 
-Every design choice and every decision record checks four things: does this
-keep the definition readable when it is incomplete, does every problem it
-can meet surface in the problems file and at the entry, does it make a
-result fast to show early, and is a change request from someone looking at
-that result cheap to take back into the specification?
+Every design choice and every decision record checks four things:
+
+- Does this keep the definition readable when it is incomplete?
+- Does every problem that it can meet surface in the problems file and at
+  the entry?
+- Does it make a result fast to show early?
+- Is a change request from someone who looks at that result cheap to take
+  back into the specification?
 
 ## The Low IQ Tax
 
@@ -104,19 +107,18 @@ understood in about five seconds.
 
 ### The rules
 
-1. Write for the tired reader. Simplicity over magic. If the core of a
-   file, a key or a message cannot be grasped in about five seconds, it is
-   too clever.
+1. Write for the tired reader. Simplicity over magic. A file, a key or a
+   message is too clever if its core takes more than five seconds to grasp.
 2. Keep the changing apart from the fixed. What changes often (definitions,
    configuration, endpoints, values) lives apart from the logic that rarely
-   changes, so changing what a system does never means wading through how it
-   does it. Put the needles in the needle box and the hay in the barn.
+   changes. So a change to what a system does never means reading through
+   how it does it. Put the needles in the needle box and the hay in the
+   barn.
 3. Clarity first, then brevity. Some repetition is fine when it makes a
    thing clearer.
-4. No magic and no cleverness: no hidden control flow, no side effects that
-   are not written down, no surprising defaults, no shorthand names. Full,
-   explicit names. One way to say one thing. Follow the patterns already in
-   use.
+4. No magic and no cleverness. Keep out hidden control flow, unwritten side
+   effects, surprising defaults and shorthand names. Use full, explicit
+   names. Say one thing one way. Follow the patterns already in use.
 5. No needless indirection: no empty folders, files or layers, and no
    abstraction added for later.
 6. No placeholders. No data means no line. Nothing half-defined is accepted
@@ -128,34 +130,36 @@ understood in about five seconds.
 9. Documents give the summary first and go from the big picture to the
    detail, in plain words, without decorative symbols.
 10. Be concrete where the machine is. A design so abstract that it ignores
-    register widths, languages and runtimes is only theory. Saying "number"
-    leaves every implementation to guess; saying "int64, carried as a string
-    in JSON" lets each one get it right.
-11. Before adopting a standard, or deviating from one, ask why it is the
-    way it is and what led its authors there. Write that reason next to the
-    choice. Never relax a standard's rule for convenience without saying
-    what the rule protects against and why that does not apply here.
+    register widths, languages and runtimes is only theory. A design that
+    says "number" leaves every implementation to guess. A design that says
+    "int64, carried as a string in JSON" lets each one get it right.
+11. Before you adopt a standard, or deviate from one, ask why. Find out why
+it is the way it is and what led its authors there. Write that reason next
+to the
+    choice. Never relax a standard's rule for convenience. If you do relax
+    one, say what the rule protects against and why that does not apply
+    here.
 
 ## A change carries its reason
 
 A change to a specification, to its implementation or to SpecArch itself
-carries, at each entry it changes, what the change is for and why it is
-done this way rather than another. A review then reads decisions, not
-lines of difference: the reviewer judges each reason against what was
-asked, and never has to work out from the text alone why it is the way it
-is and what it accomplishes. That working out is the Low IQ Tax paid by
-the reviewer, once for every change, and it is paid in full even where
-the choice was obvious, so an obvious choice and a real fork cost the
-same to read and the fork is easy to miss among them.
+carries its reason at each entry it changes. The reason says what the change
+is for and why it was done this way rather than another. A review then reads
+decisions, not lines of difference. The reviewer judges each reason against
+what was asked. The reviewer never has to work out from the text alone why
+it is the way it is and what it accomplishes. Working that out is the Low IQ
+Tax that the reviewer pays, once for every change. The reviewer pays it in
+full even where the choice was obvious. So an obvious choice and a real fork
+cost the same to read, and it is easy to miss the fork among them.
 
 Two things follow. An obvious choice, one with no other reasonable way to
-go, costs one line: what it does and where. A real fork costs a full
-record: the goal, the alternative considered and why it lost, where the
-change is, the proof that it works and how to undo it. And every way the
-change departs from what was asked, something left out, added or done
-differently, is listed first, before any decision, because it is what
-the person who asked must see and accept. The shape of the record is in
-`docs/conventions.md`, Change records.
+go, costs one line: what it does and where. A real fork costs a full record.
+It holds the goal, the alternative considered and why it lost, and where the
+change is. It also holds the proof that it works and how to undo it. Also,
+list first every way the
+change departs from what was asked: something left out, added or done
+differently. The person who asked must see and accept it. The shape of the
+record is in `docs/conventions.md`, Change records.
 
 ## How SpecArch applies them
 
@@ -178,15 +182,16 @@ bottom.
 
 ### Types
 
-Every value has a concrete type that says how wide it is: int32, int64,
-uint64, double, decimal with precision and scale, string, bool, bytes, date,
-timestamp, duration. The reason is practical. In JavaScript every number is
-a 64-bit float: an int64 above 2^53 loses its last digits without an error,
-and nothing in the language stops `1` and `"1"` from being mixed up. A design
-that says only "number" cannot prevent that; a design that says "int64,
-carried as a string in JSON" does. So the design also says how a value
-travels when implementations would differ: decimals and large integers as
-strings, and a string of digits stays a string.
+Every value has a concrete type that says how wide it is. The types are
+int32, int64, uint64, double, decimal with precision and scale, string,
+bool, bytes, date, timestamp and duration. The reason is practical. In
+JavaScript every number is
+a 64-bit float. An int64 above 2^53 loses its last digits without an error,
+and nothing in the language stops a mix-up of `1` and `"1"`. A design that
+says only "number" cannot prevent that. A design that says "int64, carried
+as a string in JSON" does. So the design also says how a value travels when
+implementations would differ. Decimals and large integers travel as strings,
+and a string of digits stays a string.
 
 ### Access
 
@@ -197,11 +202,11 @@ is no default that opens anything.
 ### Expressions
 
 The expression language is a small subset of CEL, the Common Expression
-Language, whose C-like syntax most programmers already read. It has a short,
-closed list of operators and functions, and CEL's strict types: an int, a
+Language. Most programmers already read its C-like syntax. It has a short,
+closed list of operators and functions, and CEL's strict types. An int, a
 double and a decimal never mix unless a conversion is written, because an
-implicit conversion is exactly where precision is lost unseen. Anything
-outside the list is refused with a message that names it.
+implicit conversion is exactly where precision is lost unseen. SpecArch
+refuses anything outside the list with a message that names it.
 
 ### The validator
 
@@ -219,9 +224,9 @@ they came from, and they are never edited by hand.
 ### Documents
 
 Design files, schemas, documents and the README always read as the current
-truth. A change log only grows, and the reader of a design wants the design
-as it is now, not the story of how it got there. So none of them says
-"previously", "changed from", "updated on" or "new in"; the history of
+truth. A change log only grows. The reader of a design wants the design as
+it is now, not the story of how it got there. So none of them says
+"previously", "changed from", "updated on" or "new in". The history of
 changes lives in `history/`, one file per day, and in git. Version numbers
 stay: they are facts about the current file.
 

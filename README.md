@@ -4,28 +4,28 @@
 life cycle.**
 
 SpecArch is a specification language for whole systems through their whole
-life cycle, and the `specarch` program that reads it, checks it and makes
-documents, diagrams and code from it. One folder tree describes the
-stakeholders and requirements, the data model, the API, the events, the
-screens, the permissions, the algorithms, the tests, the deployment and the
-commissioning checks, and the decisions behind them, each traced to the
-others. People read the files, and so do AI assistants. Gaps, sources that
-disagree and stakeholders nobody has heard are reported before code is
-written. Its goal is to make each human decision in a specification cheap to
-take, cheap to review and traceable to the decisions it rests on.
+life cycle. The `specarch` program reads it, checks it and makes documents,
+diagrams and code from it. One folder tree describes the stakeholders and
+requirements, the data model, the API and the events. It describes the
+screens, the permissions, the algorithms and the tests. It describes the
+deployment and the commissioning checks, and the decisions behind them. It
+traces each to the others. People read the files, and so do AI assistants.
+Gaps, sources that disagree and stakeholders nobody has heard are reported
+before code is written. Its goal is to make each human decision in a
+specification cheap to take, cheap to review and traceable to the decisions
+it rests on.
 
 SpecArch is personally owned and published under Apache-2.0. Anyone may use it
 under that licence, including for commercial work. See `NOTICE` for the name
 and for what you own in generated output.
 
 SpecArch is built on three principles, set out in `docs/principles.md`; the
-rest of SpecArch follows from them. It is a compiler for specifications: it
-reads an incomplete or wrong definition rather than refusing it, and every
-problem is reported at the place the author fixes it, with the entry it
-touches marked in what SpecArch writes.
-It follows the Low IQ Tax: every file, key and message should cost its
-reader as little thinking as possible. And a change carries its reason at
-the entry it changes, so a review reads decisions, not lines of
+rest of SpecArch follows from them. It is a compiler for specifications. It
+reads an incomplete or wrong definition rather than refusing it. It reports
+every problem where the author fixes it, and marks the entry it touches in
+its output. It follows the Low IQ Tax: every file, key and message should
+cost its reader as little thinking as possible. And a change carries its
+reason at the entry it changes, so a review reads decisions, not lines of
 difference.
 
 ## Why SpecArch
@@ -39,11 +39,11 @@ SpecArch treats the specification of a system like source code:
 
 - **A draft is read, never refused.** Start on the first day with what is
   known. SpecArch reports what is missing and where sources disagree as open
-  questions, each with a priority (`must`, `should` or `could`) and the
+  questions. Each has a priority (`must`, `should` or `could`) and the
   stakeholder role that decides it.
 - **Built on existing standards.** JSON Schema for data, OpenAPI 3.1 for
-  endpoints, AsyncAPI for events, BPMN 2.0 for workflows, and ISO/IEC/IEEE
-  29148 for requirements, 29119 for testing and 12207 for the life cycle.
+  endpoints, AsyncAPI for events and BPMN 2.0 for workflows. ISO/IEC/IEEE
+  29148 covers requirements, 29119 testing and 12207 the life cycle.
 - **Fail-closed and traced.** Design elements name the requirements they
   satisfy, and tests the requirements they verify; every gap is reported.
   An operation with no permission is a validation error, not a public
@@ -56,18 +56,17 @@ SpecArch treats the specification of a system like source code:
 A specification is written from scratch, or read out of what exists:
 
 - **Documents and data.** `extract documents` reads Markdown, PDF, Word,
-  PowerPoint, Excel and email files; `extract tables` reads CSV, TSV and
-  Excel registers into entities; `extract workflows` reads BPMN 2.0 files
-  and workflow tables; `extract tests` reads Gherkin feature files and test
-  sheets. What a stakeholder said in an interview, a meeting, a chat, an
-  email or a call is kept with `specarch log` and cited by the decisions it
-  supports.
-- **Existing code, as an as-built specification.** Readers for Go, Swift,
-  JavaScript and TypeScript (Vue included) and Dart, and for database
-  schemas, routers, OpenAPI documents, permission tables, pages, gateway
-  tables and systemd units. `specarch merge` joins what each reader wrote
-  into one specification, and `specarch check` compares a specification with
-  dumps of its code.
+  PowerPoint, Excel and email files. `extract tables` reads CSV, TSV and
+  Excel registers into entities. `extract workflows` reads BPMN 2.0 files
+  and workflow tables. `extract tests` reads Gherkin feature files and test
+  sheets. `specarch log` keeps what a stakeholder said in an interview, a
+  meeting, a chat, an email or a call. The decisions it supports cite it.
+- **Existing code, as an as-built specification.** It has readers for Go,
+  Swift, JavaScript and TypeScript (Vue included) and Dart. It also reads
+  database schemas, routers, OpenAPI documents, permission tables, pages,
+  gateway tables and systemd units. `specarch merge` joins what each reader
+  wrote into one specification, and `specarch check` compares a
+  specification with dumps of its code.
 
 ### 2. Validation, gaps and stakeholders: `specarch validate`, `specarch gaps`
 
@@ -78,10 +77,10 @@ twelfth month:
   things, both are kept with their citations and an open question asks
   which holds. In `examples/lending-desk/` the desk manual says a loan lasts
   21 days and the Go service (`lending/model.go:8`) says 14.
-- **Unheard stakeholders.** The `unheard` warning names every role an
-  accepted requirement or a page needs that no communication, session,
-  interview or decision shows was ever heard, so the risk of that role
-  objecting first at acceptance shows early.
+- **Unheard stakeholders.** The `unheard` warning names every role that an
+  accepted requirement or a page needs and no record shows was heard.
+  Records are communications, sessions, interviews and decisions. So the
+  risk of that role objecting first at acceptance shows early.
 - **Open questions.** `specarch gaps` lists every question by priority with
   what it holds up and which documents and code targets are ready, drafts or
   waiting. A specification with an open `must` or `should` question cannot be
@@ -98,22 +97,21 @@ twelfth month:
   marks a framework an implementation file brings in that no element of the
   design needs, no idiom approves and no decision justifies.
 - **Sign-off by role.** `specarch approve --by <role>` records an approval
-  only from a known stakeholder that the records show was heard, only with no
-  errors and no open `must` or `should` question, and only when the documents
-  are current.
+  only from a known stakeholder that the records show was heard. It needs no
+  errors, no open `must` or `should` question and current documents.
 
 ### 4. Planning the work: `specarch plan`
 
-A work package is a record under `records/work-packages/`: the accepted
-requirements of one release that one team builds together, with the
-packages it comes `after`, who it is `assignedTo`, its `status`
-(proposed, planned, ready, in-progress, done or withdrawn) and its
+A work package is a record under `records/work-packages/`. It holds the
+accepted requirements of one release that one team builds together. It has
+the packages it comes `after` and who it is `assignedTo`. It has its
+`status` (proposed, planned, ready, in-progress, done or withdrawn) and its
 `effort`. `examples/library-lending/` keeps three.
 
 - **Propose.** `specarch plan --release 0.2.0 <folder>` writes a package for
   each group of accepted requirements of that release that no package holds
-  yet, in the order of the reference graph, so what an element needs is
-  built before it.
+  yet. It orders them as the reference graph does, so what an element needs
+  is built before it.
 - **Take the next one.** `specarch plan --next <folder>` prints the first
   package that can start now, or what each one waits on; `--brief WP-2`
   prints one package's brief for whoever takes it.
@@ -122,14 +120,14 @@ packages it comes `after`, who it is `assignedTo`, its `status`
   and writes the status, assignee and effort the tracker changed.
 - **Checked by `specarch validate`.** `work_package_cycle` (an error) marks
   packages whose `after` entries come back to themselves. The rest are
-  warnings: `work_package_order` (a package built before what it needs),
-  `work_package_overlap` (a requirement held by two packages),
-  `work_package_release` (a requirement of another release),
-  `work_package_not_ready` (a package marked ready whose requirements are not
-  accepted, have no acceptance criteria or wait on an open question),
-  `work_package_unverified` (a package marked done whose tests have no passed
-  result in the test-run records) and `work_package_unconfigured` (a setting
-  the package needs that no deployment gives a value).
+  warnings. `work_package_order` is a package built before what it needs.
+  `work_package_overlap` is a requirement held by two packages.
+  `work_package_release` is a requirement of another release.
+  `work_package_not_ready` is a package marked ready whose requirements are
+  not accepted, have no acceptance criteria or wait on an open question.
+  `work_package_unverified` is a package marked done whose tests have no
+  passed result in the test-run records. `work_package_unconfigured` is a
+  setting the package needs that no deployment gives a value.
 
 ### 5. Code, data and deployment: `specarch generate`
 
@@ -139,19 +137,22 @@ specification, through sixteen plug-ins:
 - **Backend and API.** A Go service on
   [dxlib](https://github.com/donnyhardyanto/dxlib) (`go-dxlib`) and the
   OpenAPI 3.1 document (`openapi`).
-- **Screens.** The `ui` target writes the web in plain JavaScript, TypeScript
-  on Next.js and Carbon for a TypeScript implementation file, the web with no
-  build step on Vue and htm, or SwiftUI for the iPhone. With `--unapproved`
-  it writes draft screens from a specification not approved yet, every file
-  marked a draft, to show users early.
-- **Databases.** Migrations (`sql`) and a development seed (`seed`) for
-  PostgreSQL, SQL Server, Oracle and MariaDB; sqlc queries for PostgreSQL
-  (`sqlc`); guarded scripts for data changes on PostgreSQL and MariaDB
-  (`scripts`); a register template per entity (`register`).
+- **Screens.** The `ui` target writes the web in plain JavaScript. For a
+  TypeScript implementation file it writes TypeScript on Next.js and Carbon.
+  It also writes the web with no build step on Vue and htm, or SwiftUI for
+  the iPhone. With `--unapproved` it writes draft screens from a
+  specification not approved yet, every file marked a draft, to show users
+  early.
+- **Databases.** It writes migrations (`sql`) and a development seed
+  (`seed`) for PostgreSQL, SQL Server, Oracle and MariaDB. It writes sqlc
+  queries for PostgreSQL (`sqlc`) and guarded scripts for data changes on
+  PostgreSQL and MariaDB (`scripts`). It writes a register template per
+  entity (`register`).
 - **Workflows.** Each workflow as a BPMN 2.0 file with its diagram (`bpmn`).
-- **Deployment.** Compose files, Kubernetes manifests or a cloud-init file per
-  host, the release, rollback and migration runbooks, and a script that builds
-  a fresh Compose environment, tests it and tears it down (`deploy`).
+- **Deployment.** It writes Compose files, Kubernetes manifests or a
+  cloud-init file per host. It writes the release, rollback and migration
+  runbooks. It writes a script that builds a fresh Compose environment,
+  tests it and tears it down (`deploy`).
 - **Tests.** Go, Swift and Dart tests (`tests`), one per design test and per
   worked example of an algorithm.
 - **Drift check.** `specarch generate --check` writes nothing and exits 1 when
@@ -164,14 +165,14 @@ come from `specarch document`, below.
 ### 6. Tests and regression: `specarch derive`, `specarch run`, `specarch log test-run`
 
 - **Derived tests.** `specarch derive` writes a draft test for every subject
-  with no golden (success) test and for every derived case no test covers,
-  red paths included: denied, not found, a missing field, a value past its
-  limit.
+  with no golden (success) test. It also writes one for every derived case
+  no test covers, red paths included. Red paths are denied, not found, a
+  missing field and a value past its limit.
 - **A test loop with the customer.** `specarch generate tests --package
   <environment>` writes a test package for an environment, `specarch run`
-  runs it and writes JUnit XML, and `specarch log test-run` records the
-  results, each test case mapped back to its test and from there to the
-  elements and requirements.
+  runs it and writes JUnit XML. `specarch log test-run` records the results,
+  each test case mapped back to its test and from there to the elements and
+  requirements.
 
 ### 7. Change and comparison: `specarch diff`, `specarch compare`
 
@@ -183,7 +184,7 @@ come from `specarch document`, below.
   (the SpecArch Definition, SDF), and each stack is an implementation file
   (SIF). `specarch compare` puts several implementation files of one
   specification in one table, from their test results, scans and
-  measurements, so competing choices are measured against the same tests.
+  measurements. So the same tests measure competing choices.
 
 ## Seeing the specification
 
@@ -191,17 +192,17 @@ A specification is structured data, so what shows it is made from it and
 does not drift from it:
 
 - `specarch document html` writes the whole specification as one page to
-  open from the disk: the overview, every element under its own anchor, the
-  entity diagram, the workflows, the generated screens, the traceability
-  matrix, the open questions and the problems, linked both ways with the
-  entries they mark.
+  open from the disk. It has the overview, every element under its own
+  anchor, the entity diagram and the workflows. It has the generated
+  screens, the traceability matrix, the open questions and the problems. It
+  links each both ways with the entries it marks.
 - `specarch document techspec` draws Mermaid diagrams from the YAML: entity
   relations, state machines, request sequences and flows. Each workflow is
   also written as BPMN 2.0.
 - `specarch model` prints the specifications as one JSON document for an
   editor: the merged document, where every node came from, the references
-  and the layout problems. An editor can build live views on it, such as
-  readiness and open questions by role, the traceability matrix with the
+  and the layout problems. An editor can build live views on it. Examples
+  are readiness and open questions by role, the traceability matrix with the
   latest test results, and the elements a change to one element reaches.
 - The JSON Schema of the format gives an editor validation and completion
   (`yaml-language-server`, below).
@@ -248,15 +249,14 @@ current.
 
 ## Official languages
 
-The official languages of SpecArch are Simplified Technical English
-(`ste`) and Bahasa Indonesia Teknik Sederhana (`bits`). English text follows
-`ste`, and Indonesian text follows `bits`. The setting
-`info.writingStandard` in a specification's root file selects them: `ste`
-(the default), `bits`, the list `[ste, bits]` for a project with text in
-both languages, or `none`. `specarch validate` warns at each text that
-breaks a rule of the standard. SpecArch's own specification sets
-`[ste, bits]`. The rules are in `docs/conventions.md`, "The writing
-standard".
+The official languages of SpecArch are Simplified Technical English (`ste`)
+and Bahasa Indonesia Teknik Sederhana (`bits`). English text follows `ste`,
+and Indonesian text follows `bits`. The setting `info.writingStandard` in a
+specification's root file selects them. The values are `ste` (the default),
+`bits`, the list `[ste, bits]` for a project with text in both languages, or
+`none`. `specarch validate` warns at each text that breaks a rule of the
+standard. SpecArch's own specification sets `[ste, bits]`. The rules are in
+`docs/conventions.md`, "The writing standard".
 
 ## The format
 
@@ -274,8 +274,8 @@ stage is a folder of its name beside the root, in life-cycle order:
 | `commissioning/` | the checks run on the installed system before handover, and the sign-off |
 | `operation/` | monitors of the live system, backup and restore |
 
-A file under a stage folder holds one or a few objects of one section, and
-the folder names say what is inside, so a reader walks to a thing. A stage a
+A file under a stage folder holds one or a few objects of one section. The
+folder names say what is inside, so a reader walks to a thing. A stage a
 project has not reached yet has no folder; a tiny specification is the root
 file alone with its sections inside. The validator reads the tree as one
 document, so a reference is the plain name it always was, wherever the
@@ -285,18 +285,18 @@ what each stage holds and why.
 The design side, everything but `implementation/`, is the SpecArch
 Definition (SDF): neutral about language, framework and build tool. An
 implementation file (SIF), `<name>.<stack>.specarch-implementation.yaml`,
-names the specification and version it implements and holds the language,
-toolchain, libraries with their licences, package layout, mappings, document
-and code targets, build and test tasks, deployments and implementation
-decisions. One specification can have several. The split follows one rule:
-what a client of an interface must know is design; what only the builders or
-operators of one implementation need is implementation.
+names the specification and version it implements. It holds the language,
+toolchain, libraries with their licences, package layout and mappings. It
+holds document and code targets, build and test tasks, deployments and
+implementation decisions. One specification can have several. The split
+follows one rule. What a client of an interface must know is design. What
+only the builders or operators of one implementation need is implementation.
 
-Every element, at every stage, may say `why` it is the way it is, and
-`cites` the standards, regulations, documents and interviews it rests on,
-declared once under `sources` in the root file. Design elements name the
-requirements they `satisfies`; tests and commissioning checks name the ones
-they `verifies`; the validator reports every gap.
+Every element, at every stage, may say `why` it is the way it is. It `cites`
+the standards, regulations, documents and interviews it rests on, declared
+once under `sources` in the root file. Design elements name the requirements
+they `satisfies`; tests and commissioning checks name the ones they
+`verifies`; the validator reports every gap.
 
 The YAML uses the keywords of existing standards wherever one exists:
 
@@ -309,52 +309,53 @@ The YAML uses the keywords of existing standards wherever one exists:
 - ISO/IEC/IEEE 29148 for requirements and their attributes, ISO/IEC/IEEE
   29119 for test levels, ISO/IEC/IEEE 12207 for the stages.
 
-SpecArch adds keywords only where no standard has one: relations between
-entities, permissions on operations, command-line commands, pages,
-algorithms with worked examples, decision records, environments, release
-steps and commissioning checks. `docs/conventions.md` lists every keyword
-with its origin.
+SpecArch adds keywords only where no standard has one. These are relations
+between entities, permissions on operations, command-line commands, pages
+and algorithms with worked examples. They are also decision records,
+environments, release steps and commissioning checks. `docs/conventions.md`
+lists every keyword with its origin.
 
-Markdown carries the explanation and rationale. Mermaid carries the diagrams.
-Diagrams that show structure (entity relations, state machines, request
-sequences) are generated from the YAML, so they cannot drift from it; only
-explanatory pictures are drawn by hand.
+Markdown carries the explanation and rationale. Mermaid carries the
+diagrams. SpecArch generates from the YAML the diagrams that show structure
+(entity relations, state machines, request sequences), so they cannot drift
+from it. You draw by hand only explanatory pictures.
 
 SpecArch has no grammar and no parser of its own, apart from the small
-expression language of checks and formulas. The language is defined by three
-JSON Schema 2020-12 documents, the meta-model, in `schema/`: one for the
-specification, one for implementation files and one for the records kept
-beside a specification (change requests, defects, releases, incidents,
-commissioning runs, approvals, ideas, and who said what and when:
-communications, sessions, test sessions and deploys). The same schema gives editors
-validation and completion through `yaml-language-server`: put this on the
-first line of a root file and most editors pick it up.
+expression language of checks and formulas. Three JSON Schema 2020-12
+documents, the meta-model, in `schema/` define the language. One is for the
+specification and one for implementation files. One is for the records kept
+beside a specification. Those are change requests, defects, releases,
+incidents, commissioning runs, approvals and ideas. They also record who
+said what and when: communications, sessions, test sessions and deploys. The
+same schema gives editors validation and completion through
+`yaml-language-server`. Put this on the first line of a root file and most
+editors pick it up.
 
     # yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.8.3/schema/specarch-design-1.0.schema.json
 
 ## The rules SpecArch serves
 
 1. Spec first. The specification is written and reviewed before code. Code
-   is generated from it. Only algorithm bodies are written by hand, and only
-   after the algorithm is specified.
+   is generated from it. You write by hand only algorithm bodies, and only
+   after you specify the algorithm.
 2. One specification covers requirements, data, API, events, UI,
    permissions, algorithms, tests, deployment, commissioning and decisions.
 3. Spec and code stay in sync, enforced in CI (`docs/sync-gates.md`). If
-   code is ever written first, its spec is added in the same change and the
+   someone writes code first, they add its spec in the same change and the
    merge waits until they match.
 4. Algorithms are specified three ways: a formula, a worked numeric example
    and pseudocode. The worked examples become test cases.
 5. Generated UI reuses the target project's component library, so it looks
    like the hand-built screens around it.
-6. Existing code enters by extraction (`docs/extraction.md`). An as-built
-   spec is produced from the code, checked by regenerating and comparing, and
-   from then on changes go spec first.
+6. Existing code enters by extraction (`docs/extraction.md`). You produce an
+   as-built spec from the code and check it by regenerating and comparing.
+   From then on changes go spec first.
 
-Two design choices follow from lessons learned on an earlier in-house language.
-Access control is fail-closed: an operation with no permission is a validation
-error, not a public endpoint. And nothing in the language is "written but not
-enforced": a constraint, a formula or a worked example that no tool checks is
-a defect in the roadmap, not an accepted state.
+Two design choices follow from lessons learned on an earlier in-house
+language. Access control is fail-closed: an operation with no permission is
+a validation error, not a public endpoint. And nothing in the language is
+"written but not enforced". A constraint, a formula or a worked example that
+no tool checks is a defect in the roadmap, not an accepted state.
 
 ## Repository layout
 
@@ -471,12 +472,15 @@ target. Install them at the same tag as `specarch`:
 
 ### Commands
 
-Commands are named by direction: from the specification to something (`document`, `generate`), or from something
-to the specification (`extract`, `decide`, `log`). `specarch help <command>` explains each one, with every option.
-Every example below runs from the root of this repository, on its examples, in the order of the tables: the
-`extract` example writes the trees `merge` joins, and `merge` the specification `diff` compares. A test runs them,
-all but those that need the generators, a server, an agent's client or the repository's history, and fails when a
-command of the usage has no row here.
+A command's name shows its direction. It goes from the specification to
+something (`document`, `generate`), or from something to the specification
+(`extract`, `decide`, `log`). `specarch help <command>` explains each one,
+with every option. Run every example below from the root of this repository,
+on its examples, in the order of the tables. The `extract` example writes
+the trees `merge` joins, and `merge` the specification `diff` compares. A
+test runs them and fails when a command of the usage has no row here. It
+skips those that need the generators, a server, an agent's client or the
+repository's history.
 
 **Write and check a specification**
 
@@ -546,12 +550,16 @@ The document targets, each written into the folder the implementation file names
 | `facts <language>` | writes the code-facts dump `extract` reads, for a committed folder of JavaScript/TypeScript/Vue (`javascript`), Swift (`swift`) or Dart (`dart`) | `specarch facts javascript examples/room-booking/sources/ts ts.json` |
 | `check` | compares a specification with the route tables, permission tables, catalogue dumps and gateway tables of its code; fails on a difference its allowlist does not name, on an allowlist line that names none, and on one added since the revision `--since` names | `specarch check --allowlist examples/lending-desk/check-allowlist.txt examples/lending-desk/spec examples/lending-desk/sources/routes/routes.json` |
 
-`extract` reads: outline, database, router, documents (Markdown, PDF, Word, PowerPoint, Excel, email), tables (CSV,
-TSV, Excel registers), openapi, permissions, pages, workflows (BPMN 2.0, or a workflow table with `--table`),
-gateway, systemd and tests (Gherkin feature files and test sheets), plus Go (`go`), Swift (`swift`), JavaScript
-(`javascript`) and Dart (`dart`) code. The JavaScript/TypeScript/Vue reader is built into the program (no Node
-needed); the Swift and Dart readers ship with it and are built once in your cache with their own toolchains. Keep
-the trees in a folder of their own, as `trees/` here: a `records/` folder beside a tree is read as its records.
+`extract` reads outline, database, router, documents (Markdown, PDF, Word,
+PowerPoint, Excel, email), tables (CSV, TSV, Excel registers), openapi,
+permissions and pages. It reads workflows (BPMN 2.0, or a workflow table
+with `--table`), gateway, systemd and tests (Gherkin feature files and test
+sheets). It also reads Go (`go`), Swift (`swift`), JavaScript (`javascript`)
+and Dart (`dart`) code. The program has the JavaScript/TypeScript/Vue reader
+built in (no Node needed). The Swift and Dart readers ship with it and build
+once in your cache with their own toolchains. Keep the trees in a folder of
+their own, as `trees/` here: a `records/` folder beside a tree is read as
+its records.
 
 **Test and compare**
 
@@ -585,19 +593,22 @@ version) and nothing a person has not decided:
 
     specarch init --profile lean notes/
 
-`specarch help start` shows the next step, a first entity and operation that validate. The **lean** profile is for
-a small tool or an internal daemon: a test the design implies but nobody has written is a warning, not an error,
-and one warning at `info.profile` says so. Every other rule, a permission on every operation among them, is the
-same as on **full**, which `profile: full` or no profile at all chooses. `specarch derive` writes those missing
-tests into the tests stage's folder once `stages` lists it. The idea of setting a project up in one command comes
-from Spec Kit (github.com/github/spec-kit).
+`specarch help start` shows the next step, a first entity and operation that
+validate. The **lean** profile is for a small tool or an internal daemon. A
+test the design implies but nobody wrote is a warning, not an error. One
+warning at `info.profile` says so. Every other rule, a permission on every
+operation among them, is the same as on **full**, which `profile: full` or
+no profile at all chooses. `specarch derive` writes those missing tests into
+the tests stage's folder once `stages` lists it. The idea of setting a
+project up in one command comes from Spec Kit (github.com/github/spec-kit).
 
 Check it. A folder is searched for specifications; a folder holding `specarch.yaml` is one specification:
 
     specarch validate spec/ examples/
 
-Each problem is one line, in the form compilers use: file, line, column, severity, YAML path, rule, what is wrong and
-how to fix it, and an id in brackets that stays the same while lines move:
+Each problem is one line, in the form compilers use. It has file, line,
+column, severity, YAML path, rule, what is wrong and how to fix it. An id in
+brackets stays the same while lines move:
 
     design/entities/order.yaml:12:17: error: /entities/Order/relations/customer/target: relation_target: Custmer is not an entity of the specification; did you mean Customer? [relation_target@design/entities/order.yaml#/entities/Order/relations/customer/target]
 
@@ -609,19 +620,26 @@ how to fix it, and an id in brackets that stays the same while lines move:
 
 ### What `validate` checks
 
-The layout of the tree and the JSON Schema of the merged specification, then what a schema cannot express:
-references across files, fail-closed access, the design/implementation boundary, expressions and their types,
-worked examples evaluated to the last digit, concrete integer types, the test scenarios each subject needs,
-citations, environments and secrets, and traceability from needs to requirements, design and tests.
-`docs/conventions.md` describes every rule; the rule names are the `Rule` enum in `spec/design/enums/`.
+The validator checks the layout of the tree and the JSON Schema of the
+merged specification. Then it checks what a schema cannot express:
+references across files and fail-closed access. It checks the
+design/implementation boundary, expressions and their types, and worked
+examples to the last digit. It checks concrete integer types, the test
+scenarios each subject needs, citations, environments and secrets. It checks
+traceability from needs to requirements, design and tests.
+`docs/conventions.md` describes every rule; the rule names are the `Rule`
+enum in `spec/design/enums/`.
 
 ### Versions
 
-- **The format:** a specification names its meta-model version on its `specarch:` line (`"1.0.0"` today). From 1.0.0
-  it follows Semantic Versioning: a file valid on 1.0.0 stays valid and means the same on every 1.x; a 1.x only
-  adds, and a keyword is deprecated with a warning before a 2.0.0 removes it.
-- **Older files:** 0.3, 0.2 and 0.1 are still read by their own rules, with one warning at the version line.
-  `specarch upgrade` moves a file and those beside it to 1.0.0, editing only the version lines, editor hints and
+- **The format:** a specification names its meta-model version on its
+  `specarch:` line (`"1.0.0"` today). From 1.0.0 it follows Semantic
+  Versioning. A file valid on 1.0.0 stays valid and means the same on every
+  1.x. A 1.x only adds, and a 2.0.0 removes a keyword only after a
+  deprecation warning.
+- **Older files:** 0.3, 0.2 and 0.1 are still read by their own rules, with
+  one warning at the version line. `specarch upgrade` moves a file and those
+  beside it to 1.0.0. It edits only the version lines, editor hints and
   renamed keys, and lists what it cannot do by itself:
 
       specarch upgrade --dry-run spec/   # print every change, write nothing
@@ -631,9 +649,9 @@ citations, environments and secrets, and traceability from needs to requirements
 
 ## What the program says about itself
 
-An installed `specarch` explains itself with no checkout or docs folder,
-from text and command definitions built into it, so it describes exactly
-the commands it was built with:
+An installed `specarch` explains itself with no checkout or docs folder. It
+does so from text and command definitions built into it, so it describes
+exactly the commands it was built with:
 
     specarch help                  # the usage and the topics
     specarch help generate         # an area's guide, or a command's reference
@@ -644,26 +662,26 @@ the commands it was built with:
     specarch skill --out .agents/skills   # an agent skill, in the Agent Skills format
 
 The help topics are format, start, asking, situations, validate, gaps,
-generate, extract, upgrade, plugins, conventions, agents and examples, and
-every command by name (`specarch help` lists them all).
-`capabilities --json` is an MCP-compatible tool listing: one entry per
-command, and per target a plug-in on PATH writes, each with a `name`, a
-`description` and an `inputSchema` in JSON Schema draft 2020-12, beside
-its outputs, exit codes and remedies; each plug-in answers
-`--capabilities` with what it writes and what it does not. The entries are
-made from `spec/design/commands`, and a test fails when a command or an
-option has no definition there. `AGENTS.md` holds the agent guide, kept
-equal to `guide --agent` by a test.
+generate and extract. They are also upgrade, plugins, conventions, agents,
+examples and every command by name (`specarch help` lists them all).
+`capabilities --json` is an MCP-compatible tool listing. It has one entry
+per command, and per target a plug-in on PATH writes. Each has a `name`, a
+`description` and an `inputSchema` in JSON Schema draft 2020-12, beside its
+outputs, exit codes and remedies. Each plug-in answers `--capabilities` with
+what it writes and what it does not. The entries are made from
+`spec/design/commands`, and a test fails when a command or an option has no
+definition there. `AGENTS.md` holds the agent guide, kept equal to
+`guide --agent` by a test.
 
-For an agent to find SpecArch without being told, `specarch mcp` is a
-Model Context Protocol server on standard input and output whose tools are
-exactly the entries of `capabilities --json`, each call run with `--json`;
+An agent can find SpecArch without being told. `specarch mcp` is a Model
+Context Protocol server on standard input and output. Its tools are exactly
+the entries of `capabilities --json`, each call run with `--json`.
 `specarch skill --out <folder>` writes an agent skill, the agent guide and
-one reference per command, which `skills/specarch/` holds for this
-release. `specarch help agents` shows how to configure each. Shipping into
-the folders agents read follows Spec Kit, which installs its commands for
-each agent it supports; SpecArch writes one skill in the Agent Skills
-format and one server, both from the command definitions (ADR-214).
+one reference per command, which `skills/specarch/` holds for this release.
+`specarch help agents` shows how to configure each. Shipping into the
+folders agents read follows Spec Kit, which installs its commands for each
+agent it supports. SpecArch writes one skill in the Agent Skills format and
+one server, both from the command definitions (ADR-214).
 
 Every command takes `--json`: one JSON object on standard output and, on
 exit status 2, one error object with a stable code on standard error.
@@ -674,82 +692,83 @@ would write and writes nothing. No command asks anything.
 
     specarch document techspec examples/library-lending/
 
-writes `techspec.md`, an arc42 technical specification with Mermaid diagrams
-of the entities, states, operations, commands, pages and permissions, the
+writes `techspec.md`, an arc42 technical specification, into the folder the
+implementation file names (or `--out`). It has Mermaid diagrams of the
+entities, states, operations, commands, pages and permissions. It has the
 deployment and commissioning stages, the requirements and the traceability
-matrix, into the folder the implementation file names (or `--out`). It also
-refreshes the diagrams between `specarch:generate` markers in the
-hand-written `specarch.md` beside the root file. A specification with
-errors gets its documents too, with each error marked at its element,
-and the command exits 1. With `--check` it writes nothing and exits 1 when
-the committed output differs, which is how CI keeps the documents current.
+matrix. It also refreshes the diagrams between `specarch:generate` markers
+in the hand-written `specarch.md` beside the root file. A specification with
+errors gets its documents too, with each error marked at its element, and
+the command exits 1. With `--check` it writes nothing and exits 1 when the
+committed output differs, which is how CI keeps the documents current.
 `docs/techspec.md` is SpecArch's own, made from `spec/`.
 
 The other document targets work the same way; the table under Commands
-(Installing and running) names each one and the file it writes. `--language id`
-writes a document in Indonesian, and `--audience external` leaves out the
-internal elements. Wherever the specification says why an element is so, or
-cites a standard for it, the document shows an Insight or a Note next to
-the element; wherever it says how an element is known, an Origin line; and
-wherever an open question blocks an element, the question.
+(Installing and running) names each one and the file it writes.
+`--language id` writes a document in Indonesian, and `--audience external`
+leaves out the internal elements. The document shows an Insight or a Note
+wherever the specification says why an element is so or cites a standard. It
+shows an Origin line wherever the specification says how an element is
+known. It shows the question wherever an open question blocks an element.
 
-`specarch document html` writes `index.html`, the whole specification as
-one page to open from the disk: the overview first, then every element with
-its pointer as its id, so `index.html#/entities/Loan` opens at it, the
-entity diagram, the workflows and the generated screens, and the problems
-linked to the entries they mark. It needs no server and makes no request.
-The examples keep theirs in `site/`.
+`specarch document html` writes `index.html`, the whole specification as one
+page to open from the disk. It shows the overview first, then every element
+with its pointer as its id. So `index.html#/entities/Loan` opens at it. It
+has the entity diagram, the workflows, the generated screens and the
+problems linked to the entries they mark. It needs no server and makes no
+request. The examples keep theirs in `site/`.
 
-Every document above that is Markdown can be written as Word or PDF too:
+You can write every Markdown document above as Word or PDF too. Use
 `--format docx`, `--format pdf`, several separated by commas, or
-`--format all`, beside `<target>.md` in the same folder, or listed once
-under `formats` in the target's entry under `targets`. The Word and PDF
-forms are made from the Markdown, so they say the same and mark the same
-gaps, and each is a book of its own with front matter, a table of contents
-and the list of its problems and gaps.
+`--format all`. The files go beside `<target>.md` in the same folder. You
+can also list them once under `formats` in the target's entry under
+`targets`. The Word and PDF forms come from the Markdown, so they say the
+same and mark the same gaps. Each is a book of its own with front matter, a
+table of contents and the list of its problems and gaps.
 
 `specarch document books` writes the four books a project files and a
-customer signs, as PDF, or as Word with `--format docx`: the business requirements document, the
-requirements specification with its traceability matrix, the technical
-specification with the deployment and operations guides, and the test
-document with the matrix of what verifies each requirement. Each is made
-from the same Markdown the documents above are, opens with front matter
-dated from the approval or the release record of the version, then a table
-of contents, and ends with the list of every problem and gap the book
-marks, each linked to its mark. A specification with gaps still gets all
-four books, with the gaps shown where they are. The same specification
-writes the same bytes, so `--check` and `approve` compare the books like
-any document, in every format. `docs/document-formats.md` says what
-each format and each book holds.
+customer signs, as PDF, or as Word with `--format docx`. They are the
+business requirements document and the requirements specification with its
+traceability matrix. They are also the technical specification with the
+deployment and operations guides, and the test document. The test document
+has the matrix of what verifies each requirement. Each book comes from the
+same Markdown as the documents above. It opens with front matter dated from
+the approval or release record of the version. Then it has a table of
+contents, and it ends with every marked problem and gap, each linked to its
+mark. A specification with gaps still gets all four books, with the gaps
+shown where they are. The same specification writes the same bytes, so
+`--check` and `approve` compare the books like any document, in every
+format. `docs/document-formats.md` says what each format and each book
+holds.
 
-`specarch document problems` writes `problems.txt` and `problems.sarif`,
-every error, warning and open question as one compiler line each, and
-marks each one in the YAML files of the specification, hand-written or
-not: a `# specarch-problem:` comment line above the entry, with the
-problem's severity, rule, message and id. The next run takes out every
-such line and writes the marks of what it finds, so a fixed problem loses
-its mark and nothing else in the file changes. `extract` and `merge` mark
-the trees they write in the same way, and `derive` the drafts it writes.
-A mark is not part of what is approved: writing or removing one never
-voids an approval.
+`specarch document problems` writes `problems.txt` and `problems.sarif`, one
+compiler line per error, warning and open question. It marks each one in the
+specification's YAML files, hand-written or not. The mark is a
+`# specarch-problem:` comment line above the entry, with the problem's
+severity, rule, message and id. The next run takes out every such line and
+writes the marks of what it finds. So a fixed problem loses its mark and
+nothing else in the file changes. `extract` and `merge` mark the trees they
+write in the same way, and `derive` the drafts it writes. A mark is not part
+of what is approved: writing or removing one never voids an approval.
 
 ## From an old document to code
 
 A specification built from what exists, a prose document or running code,
-says what its sources support and asks about the rest: every element
-carries its `origin` (stated, with a citation; inferred, with a reason; or
-decided), and what is not known is an open question that names who decides
-and what it blocks. `specarch gaps` lists the questions by stage and says
-which documents and code targets are ready, drafts or waiting. The owner
-answers with decisions and material; `specarch decide <question> --by
+says what its sources support and asks about the rest. Every element carries
+its `origin`: stated with a citation, inferred with a reason, or decided.
+What is not known is an open question that names who decides and what it
+blocks. `specarch gaps` lists the questions by stage and says which
+documents and code targets are ready, drafts or waiting. The owner answers
+with decisions and material; `specarch decide <question> --by
 <stakeholder> --answer <text>` records each as a decision, takes the
-question out and prints the entries to write from it; what a stakeholder
-said in a meeting, a chat, an email or a call is kept with `specarch log`
-as a communication record the decision cites; the questions
-shrink, the documents are regenerated and read, and `specarch approve --by <stakeholder> --session <ID>` records
-the approval with a digest of the files and the session in which the
-documents were read, refusing a role no record shows was heard. `specarch generate` runs only
-then. `docs/refinement.md` is the design.
+question out and prints the entries to write from it. `specarch log` keeps
+what a stakeholder said in a meeting, a chat, an email or a call, as a
+communication record the decision cites. The questions shrink, you
+regenerate and read the documents, and
+`specarch approve --by <stakeholder> --session <ID>` records the approval.
+It records a digest of the files and the session in which someone read the
+documents. It refuses a role no record shows was heard. `specarch generate`
+runs only then. `docs/refinement.md` is the design.
 
 Code targets (OpenAPI, SQL, UI, tests) are plug-ins: `specarch generate
 <target>` runs `specarch-gen-<target>` from PATH, hands it the validated and
@@ -758,17 +777,19 @@ answers with. `docs/generators.md` has the protocol.
 
 ## Status
 
-Version 1.0.0 of the meta-model, October 2026, the first stable version;
-a file written against 0.3, 0.2 or 0.1 is read beside it with a warning, a
-0.1 file with its missing tests as warnings, and `specarch upgrade` moves
-it. Release 1.8.3 is the latest. The schemas, the tree layout and the seven stages, SpecArch's own
-specification, seven examples, the validator in Go and in Swift, twenty
-documents, open questions with the gaps report, `decide` and the
-comparison, the approval gate on generation, the extract readers with `merge`, `check`, `diff`, `derive`
-and the sixteen code plug-ins, the guarded scripts among them, exist; the rest is on the roadmap (`docs/roadmap.md`, which says where
-each entry stands). The meta-model will change: the first real
-projects written in SpecArch are expected to find concepts it cannot
-express, and those gaps define the next version.
+This is version 1.0.0 of the meta-model, October 2026, the first stable
+version. A file written against 0.3, 0.2 or 0.1 reads beside it with a
+warning. A 0.1 file's missing tests are warnings, and `specarch upgrade`
+moves it. Release 1.8.3 is the latest. These exist: the schemas, the tree
+layout, the seven stages, SpecArch's own specification, seven examples and
+the validator in Go and in Swift. So do twenty documents, open questions
+with the gaps report, `decide`, the comparison and the approval gate on
+generation. So do the extract readers with `merge`, `check`, `diff`,
+`derive` and the sixteen code plug-ins, with the guarded scripts. The rest
+is on the roadmap (`docs/roadmap.md`, which says where each entry stands).
+The meta-model will change. The first real projects written in SpecArch will
+probably find concepts it cannot express, and those gaps define the next
+version.
 
 ## Licence
 
@@ -776,17 +797,22 @@ Apache License 2.0. See `LICENSE` and `NOTICE`.
 
 ## Compliance and Security
 
-Every release's software bill of materials is committed in `sbom/<tag>/` at the root of this repository, in two
-formats from the same syft run: CycloneDX JSON (`<name>-<version>.cdx.json`) and SPDX JSON
-(`<name>-<version>.spdx.json`). Beside them are the report of each scanner that ran on the release's tree (grype
-on the SBOM, osv-scanner on the source, govulncheck for each Go module, and the repository's own scanners when
-it names any), `tools.json` with the scanners' versions and exit statuses, `allowlist-applied.json` with the
-accepted findings that applied, and a README.md naming the tag, the commit scanned, the date and the result.
-Where the repository's releases allow it, both SBOMs are also attached to the GitHub release.
+`sbom/<tag>/` at the root of this repository holds every release's software
+bill of materials. It comes in two formats from the same syft run: CycloneDX
+JSON (`<name>-<version>.cdx.json`) and SPDX JSON
+(`<name>-<version>.spdx.json`). Beside them are the report of each scanner
+that ran on the release's tree. These are grype on the SBOM, osv-scanner on
+the source, govulncheck for each Go module and the repository's own
+scanners. `tools.json` has the scanners' versions and exit statuses, and
+`allowlist-applied.json` the accepted findings that applied. A README.md
+names the tag, the commit scanned, the date and the result. Where the
+repository's releases allow it, both SBOMs are also attached to the GitHub
+release.
 
 To run the scan again for a tag: `sbom-record <tag>` from the repository's root. It scans the tag's tree,
 writes `sbom/<tag>/` and commits it.
 
-Accepted findings and licences, each with its reason, are in `.dependency-allowlist.json` (`vulnerabilities`,
-`licences`, `licence_exceptions`); a scanner's own ignore file (`osv-scanner.toml`, `.grype.yaml`,
+`.dependency-allowlist.json` has accepted findings and licences, each with
+its reason (`vulnerabilities`, `licences`, `licence_exceptions`). A
+scanner's own ignore file (`osv-scanner.toml`, `.grype.yaml`,
 `.trivyignore`) holds its entries where one exists.

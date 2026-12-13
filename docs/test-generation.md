@@ -2,61 +2,63 @@
 
 A specification already says what its tests must show. Every subject (an
 operation, a command, a page, a constraint, a transition) has a path that
-succeeds and paths that are refused, and the validator derives the refused
-ones from the limits, formats, permissions, relations, states and
-responses the design declares. This document is the design of the step
-after that: writing those derived cases as tests, choosing which red paths
-to write when there are too many, saying in the specification why each
-was chosen and what was left out, and turning the tests into runnable code
-on each stack. The first implementation item is built: harm, mistakes,
-the rank of each derived case, the narrowed warning, the left-out section
-of the test plan and the Harm column. The second is built too: the
-success case of every subject, the acceptance case per criterion, the
-paths of a state machine and the decision-table cases of a check
-constraint. So is the third: `fixture`, `input` and `expect` on a test,
-checked against the design. And the fourth: `specarch derive`, which
-writes the drafts. The fifth: the Go test plug-in. The sixth: the
-concepts the waiting red paths needed, dependencies with a time limit, an
-idempotency key, validity, sessions and guards, with their derived cases.
-And the seventh: the Swift and Dart test plug-ins, Dart serving Flutter.
-And the eighth: the drafts carry the call the design fixes, `--fill` adds
-it to tests that have none, and the test plan counts the bodies still
-written by hand. And the ninth: the test package that runs every path in a
-customer's environment, and test scripts read into the specification. The
-items are listed at the end.
+succeeds and paths that are refused. The validator derives the refused ones
+from what the design declares. These are the limits, formats, permissions,
+relations, states and responses. This document is the design of the step
+after that. The step writes those derived cases as tests and chooses which
+red paths to write when there are too many. It says in the specification why
+each was chosen and what was left out. It also turns the tests into runnable
+code on each stack. The first implementation item is built. It holds harm,
+mistakes, the rank of each derived case and the narrowed warning. It also
+holds the left-out section of the test plan and the Harm column. The second
+is built too. It holds the success case of every subject, the acceptance
+case per criterion and the paths of a state machine. It also holds the
+decision-table cases of a check constraint. So is the third: `fixture`,
+`input` and `expect` on a test, checked against the design. And the fourth:
+`specarch derive`, which writes the drafts. The fifth: the Go test plug-in.
+The sixth: the concepts the waiting red paths needed, dependencies with a
+time limit, an idempotency key, validity, sessions and guards, with their
+derived cases. And the seventh: the Swift and Dart test plug-ins, Dart
+serving Flutter. And the eighth: the drafts carry the call that the design
+fixes. `--fill` adds the call to tests that have none. The test plan counts
+the bodies still written by hand. And the ninth: the test package that runs
+every path in a customer's environment, and test scripts read into the
+specification. The items are listed at the end.
 
 The standards are ISO/IEC/IEEE 29119-4:2021 for the techniques and their
-coverage measures, and ISO/IEC/IEEE 29119-1:2022 for why a test set is a
-sample chosen by risk and not every combination (4.1.6, exhaustive
-testing and sampling; 4.2.2 and 4.2.3, risks and requirements as the basis
-of a test strategy).
+coverage measures. ISO/IEC/IEEE 29119-1:2022 says why a test set is a sample
+chosen by risk and not every combination. See 4.1.6 (exhaustive testing and
+sampling), and 4.2.2 and 4.2.3 (risks and requirements as the basis of a
+test strategy).
 
 ## What exists
 
-- Design tests: `tests/<name>/test.yaml`, one subject each, golden or red,
-  system or acceptance, `given`, `when` and `then` in plain words, `covers`
-  naming the derived cases the test covers, `verifies` naming the
-  requirements it shows met (`docs/conventions.md`, Tests).
-- Derived cases: the validator lists, per subject, the cases the rest of
-  the specification implies (missing required field, a value just outside
-  each limit and exactly on it, a value in the wrong form, not one of the
-  enum's values, not a valid format, denied without the permission (or
-  when not signed in, for `signedIn`), not found, duplicate, a channel that fails, each 4xx or 5xx response, each
-  non-zero exit code, a constraint violated, a move from the wrong state)
-  and warns for every one no test covers, with a test to copy.
+- Design tests are in `tests/<name>/test.yaml`, one subject each, golden or
+  red, system or acceptance. Each has `given`, `when` and `then` in plain
+  words. `covers` names the derived cases that the test covers. `verifies`
+  names the requirements that it shows met (`docs/conventions.md`, Tests).
+- Derived cases: the validator lists, per subject, the cases that the rest
+  of the specification implies. These are a missing required field, and a
+  value just outside each limit and exactly on it. They are also a value in
+  the wrong form, not one of the values of the enum, or not a valid format.
+  Next are a denial without the permission (or when not signed in, for
+  `signedIn`), not found and duplicate. Last are a channel that fails, each
+  4xx or 5xx response, each non-zero exit code, a constraint violated and a
+  move from the wrong state. The validator warns for every one that no test
+  covers, with a test to copy.
 - Worked examples: each algorithm's examples are checked against its
   formula, and the plan for the tests target is one unit test per example.
 - Documents: the test plan lists every test under its subject; the
   traceability matrix shows which requirement each test verifies.
 
-The derivation is already equivalence partitioning (29119-4, 5.2.1: one
-case per partition a limit or an enum creates), boundary value analysis
-(5.2.3: just outside and exactly on each limit), syntax testing (5.2.4:
-a pattern or a format broken) and the invalid half of state transition
-testing (5.2.8: a move from a state the transition does not leave). What
-is missing is the writing of the tests, the choice among the red cases,
-the golden path of a flow, structured data a generator can run, and the
-generator itself.
+The derivation is already equivalence partitioning (29119-4, 5.2.1: one case
+per partition that a limit or an enum creates). It is boundary value
+analysis (5.2.3: just outside and exactly on each limit) and syntax testing
+(5.2.4: a pattern or a format broken). It is also the invalid half of state
+transition testing (5.2.8: a move from a state that the transition does not
+leave). Some things are missing. These are the writing of the tests, the
+choice among the red cases and the golden path of a flow. They are also
+structured data that a generator can run, and the generator itself.
 
 ## What the specification says, so that tests can be derived
 
@@ -72,25 +74,26 @@ in the design's own vocabulary, for the generator:
 | `input` | what the call carries: for an operation, its parameters and body fields by name; for a command, its `arguments` and `options`; for a page, its route parameters and the action taken; for a files route, `file`, the path of the file under the prefix |
 | `expect` | the outcome: for an operation, the `status` and the fields of the `body` that matter; for a command, the `exit` status and lines of `standardOutput`; for a constraint or transition, the `state` after, as entity name to records; and `emits`, the messages published, or `emitsNothing` |
 
-A value has the type the design gives the field, written as worked
-examples write theirs (`docs/conventions.md`, Expressions): a decimal and
-an int64 carried as text as quoted strings, a date as a quoted date, a
-timestamp as a quoted RFC 3339 instant. The validator checks the keys
-against the design: a fixture's entity and fields exist and the values
-have their types, an input's names are the operation's parameters and body
-fields or the command's arguments and options, an expected status is one
-of the operation's responses, an expected exit is one of the command's
-exit codes, an expected message is one the subject emits. The same
-checker that evaluates worked examples evaluates the fixture against the
-entity's check constraints, so a fixture that could not exist is refused.
+A value has the type that the design gives the field. You write it as worked
+examples write theirs (`docs/conventions.md`, Expressions). A decimal and an
+int64 carried as text are quoted strings. A date is a quoted date and a
+timestamp is a quoted RFC 3339 instant. The validator checks the keys
+against the design. The entity and fields of a fixture exist and the values
+have their types. The names of an input are the parameters and body fields
+of the operation, or the arguments and options of the command. An expected
+status is one of the responses of the operation. An expected exit is one of
+the exit codes of the command. An expected message is one that the subject
+emits. The same checker that evaluates worked examples evaluates the fixture
+against the entity's check constraints, so a fixture that could not exist is
+refused.
 
-A test folder may still hold data files in the form the generated test
-code wants, for what the structure cannot say: a large document, a binary
-payload, a screenshot to compare. A generator reads the structured keys
-for what they cover and the files for the rest, never both for the same
-thing: a test with `input` has no `input/` folder, and a test with
-`expect` no `expected/` folder (`test_data`, a new rule), so there is one
-way to say each thing.
+A test folder may still hold data files in the form that the generated test
+code wants. They hold what the structure cannot say: a large document, a
+binary payload or a screenshot to compare. A generator reads the structured
+keys for what they cover and the files for the rest, never both for the same
+thing. A test with `input` has no `input/` folder, and a test with `expect`
+has no `expected/` folder (`test_data`, a new rule). So there is one way to
+say each thing.
 
 Written out, for an operation, a command and a constraint:
 
@@ -108,27 +111,27 @@ Written out, for an operation, a command and a constraint:
 
     expect: { state: { Loan: [{ status: returned }] }, emitsNothing: true }
 
-`caller` is a role of the specification or `public`. A record names only
-the fields that matter; the check constraints are evaluated on the ones
-it gives, and a constraint that names a field it leaves out is not
-evaluated. A command's `arguments` are its arguments by name, a list of
-values for a repeatable one, and its `options` its options by name. A
-page's input is its route parameters and `action`, the label of one of
-its actions. A files route's input is `file` alone, what follows the
-prefix, since the prefix itself is a folder the route answers 404; the
-other routes take no input. `status` and `exit` are whole numbers; `body` holds fields of
-the entity the response with that status returns, when it returns one.
-`emits` and `emitsNothing` are not both given. Every one of these checks
-reports as `test_data`.
+`caller` is a role of the specification or `public`. A record names only the
+fields that matter. The check constraints are evaluated on the fields that
+it gives. A constraint that names a left-out field is not evaluated. A
+command's `arguments` are its arguments by name, a list of values for a
+repeatable one, and its `options` its options by name. A page's input is its
+route parameters and `action`, the label of one of its actions. The input of
+a files route is `file` alone, which is what follows the prefix. The prefix
+itself is a folder that the route answers with 404. The other routes take no
+input. `status` and `exit` are whole numbers; `body` holds fields of the
+entity the response with that status returns, when it returns one. `emits`
+and `emitsNothing` are not both given. Every one of these checks reports as
+`test_data`.
 
 ### Error definitions
 
-The error definitions are the ones the design already has, and no second
-list is added: an operation's 4xx and 5xx responses with their
-descriptions, a command's non-zero exit codes with their meanings, a
-constraint's `message`, and the refusal of a transition from the wrong
-state. A derived red case names the one it expects; a generated test
-asserts it.
+The error definitions are the ones that the design already has, and you add
+no second list. These are the 4xx and 5xx responses of an operation with
+their descriptions, and the non-zero exit codes of a command with their
+meanings. They are also the `message` of a constraint and the refusal of a
+transition from the wrong state. A derived red case names the one it
+expects; a generated test asserts it.
 
 ### Criticality
 
@@ -141,33 +144,33 @@ A requirement may say what is at stake when it is not met:
 
 `harm` is a list from a fixed set: `data-loss`, `money`, `security`,
 `safety`, `privacy`, `availability`. A requirement is critical when its
-`harm` names any of them. `priority: must` is a release decision (a
-release without it is not acceptable) and does not make a requirement
-critical: a must requirement about the colour of a button has no harm,
-and a could requirement about a backup can lose data. The two values
-beyond the ones the requirement asked for, privacy and availability, are
-there because a regulation and an operations team ask about them in the
-same breath as the others; they are a decision made here, for review.
+`harm` names any of them. `priority: must` is a release decision (a release
+without it is not acceptable). It does not make a requirement critical. A
+must requirement about the colour of a button has no harm, and a could
+requirement about a backup can lose data. Privacy and availability are the
+two values beyond the ones that the requirement asked for. A regulation and
+an operations team ask about them in the same breath as the others. They are
+a decision made here, for review.
 
-A subject inherits the harm of the requirements its own `satisfies`
-names (a constraint or a transition does not take its entity's), and
-every derived case of a critical subject, golden or red, is critical. The
+A subject inherits the harm of the requirements that its own `satisfies`
+names (a constraint or a transition does not take that of its entity). Every
+derived case of a critical subject, golden or red, is critical. The
 traceability matrices show the harm in a Harm column once a requirement
 names one.
 
 ### How often users get a field wrong
 
-Most red cases are user mistakes, and some mistakes are made every day
-while others almost never happen. The default comes from a fixed table of
-case kinds, below, which is 29119-4's error guessing (5.4.1) written down
-once rather than guessed afresh per project. A field may say otherwise:
+Most red cases are user mistakes, and some mistakes are made every day while
+others almost never happen. The default comes from a fixed table of case
+kinds, below. The table is the error guessing of 29119-4 (5.4.1), written
+down once rather than guessed afresh per project. A field may say otherwise:
 
     fullName: { type: string, maxLength: 200, mistakes: rare }
     email: { type: string, format: email, mistakes: frequent }
 
-`mistakes` is `frequent` or `rare`, and moves every case about that field
-to that frequency. There is no override at the subject level: a subject's
-cases are about its fields, and a frequency that is not about a field is
+`mistakes` is `frequent` or `rare`, and moves every case about that field to
+that frequency. There is no override at the subject level. The cases of a
+subject are about its fields, and a frequency that is not about a field is
 not a user mistake.
 
 | Case kind | Default frequency | Why |
@@ -203,10 +206,9 @@ not a user mistake.
 | violates a check constraint | occasional | |
 | usage error, exit N | frequent | a command is typed by hand |
 
-A case that would stop a dependency (`dependency fails`, `dependency
-times out`) or that needs two writers at once (`concurrent write`) is
-treated as critical whatever the subject's harm, because it is the case
-nobody exercises by hand.
+Some cases stop a dependency (`dependency fails`, `dependency times out`) or
+need two writers at once (`concurrent write`). Such a case is treated as
+critical for any harm of the subject, because nobody exercises it by hand.
 
 ## Which red cases are written
 
@@ -219,26 +221,28 @@ Every derived case has a rank:
 | other | everything else |
 
 The cases written by default are the critical and the frequent ones. The
-others are left out and listed, not forgotten: the test plan gains a
-section "Derived cases left out", one row per case with its subject, its
-scenario and the reason in words ("occasional case, and operation
-createItem satisfies no requirement with a harm"), computed from the
-specification, so that writing a test for one removes its row. Every row
-has rank other, so the table names the scenario in its place. The validator's `test_case_missing` warning then
-names only the chosen cases that no test covers; the left-out ones are
-the test plan's to show. The owner adds a left-out case by writing its
-test, as today.
+others are left out and listed, not forgotten. The test plan gains a section
+"Derived cases left out". It has one row per case with its subject and its
+scenario. The row gives the reason in words ("occasional case, and operation
+createItem satisfies no requirement with a harm"). The reason is computed
+from the
+specification, so writing a test for a case removes its row. Every row has
+rank other, so the table names the scenario in its place. The validator's
+`test_case_missing` warning then names only the chosen cases that no test
+covers; the left-out ones are the test plan's to show. The owner adds a
+left-out case by writing its test, as today.
 
-The reason each written case was chosen is in the test itself: a derived
-test carries `origin: inferred` and a `why` that says the derivation and
-the rank ("Derived from the maximum of copiesOwned; frequent: a boundary
-users meet on every edit"). The specification therefore records both
-halves of what the requirement asked: why each red case is there, and
-what was left out and why.
+The test itself holds the reason that each written case was chosen. A
+derived test carries `origin: inferred` and a `why`. The `why` says the
+derivation and the rank ("Derived from the maximum of copiesOwned; frequent:
+a boundary users meet on every edit"). The specification therefore records
+both halves
+of what the requirement asked: why each red case is there, and what was left
+out and why.
 
-This is the sampling 29119-1 asks for (4.1.6): every combination cannot be
-run, so the sample is chosen by risk (4.2.2, 4.2.3), and the risk is read
-from the specification, not from a tester's memory.
+This is the sampling that 29119-1 asks for (4.1.6). You cannot run every
+combination, so you choose the sample by risk (4.2.2, 4.2.3). You read the
+risk from the specification, not from the memory of a tester.
 
 ## The golden paths
 
@@ -246,36 +250,39 @@ A golden test per subject exists today as a derived requirement (every
 subject needs one) without a derived body. Three golden paths are
 derivable:
 
-- Per subject: the success response of an operation (its 2xx response,
-  with a fixture that satisfies every constraint of the entity it touches
-  and a caller that holds the permission), the exit 0 of a command, the
-  page opened by a caller who may; `expect` from the design, `fixture`
-  and `input` from the entity's fields with a value inside every limit.
+- Per subject, the golden test is one of these. It is the success response
+  of an operation (its 2xx response), or the exit 0 of a command. It is also
+  the page opened by a caller who may. The fixture of an operation satisfies
+  every constraint of the entity
+  that it touches. Its caller holds the permission. `expect` comes from the
+  design. `fixture` and `input` come from the fields of the entity with a
+  value inside every limit.
 - Per requirement: one acceptance test per `acceptance` criterion of a
-  requirement, with `level: acceptance`, `verifies` naming the
-  requirement, and the criterion as its `then`. This is requirements-based
-  testing (29119-4, 5.2.12), and its coverage measure (6.2.12) is the
-  share of acceptance criteria that have a test, which the traceability
-  matrix already shows as the verified-by column.
-- Per flow: an entity with a state field is a state machine, and 29119-4's
-  scenario testing (5.2.9) gives one golden test per path from the initial
-  state (the `from` no transition reaches) to each terminal state (a `to`
-  no transition leaves), each step's trigger as a `when`. For the library
-  example that is open to returned, open to overdue to returned, open to
-  lost and open to overdue to lost. State transition coverage (6.2.8) at
-  0-switch is every valid transition exercised once, which these paths
-  reach, plus every invalid move from a state, which `from wrong state`
-  already covers. A process whose steps are not transitions of one entity
-  waits for `workflows`, step 3 of `docs/meta-model-0.2.md`.
+  requirement, with `level: acceptance`, `verifies` naming the requirement,
+  and the criterion as its `then`. This is requirements-based testing
+  (29119-4, 5.2.12). Its coverage measure (6.2.12) is the share of
+  acceptance criteria that have a test. The traceability matrix already
+  shows it as the verified-by column.
+- Per flow: an entity with a state field is a state machine. The scenario
+  testing of 29119-4 (5.2.9) gives one golden test per path from the initial
+  state to each terminal state. The initial state is the `from` that no
+  transition reaches. A terminal state is a `to` that no transition leaves.
+  The trigger of each step is a `when`. For the library example that is open
+  to returned, open to overdue to returned, open to lost and open to overdue
+  to lost. State transition coverage (6.2.8) at 0-switch is every valid
+  transition exercised once, which these paths reach. It is also every
+  invalid move from a state, which `from wrong state` already covers. A
+  process whose steps are not transitions of one entity waits for
+  `workflows`, step 3 of `docs/meta-model-0.2.md`.
 
-A check constraint with `&&` or `||` is a decision table (29119-4, 5.2.6):
-one red case per way the expression can be false, each clause of an `&&`
-false alone and every disjunct of an `||` false at once. The case names
-the false clauses in the expression's own text, such as
-`violates copies_in_range: copies >= 0 is false`, rather than in prose
-such as "copies below zero": prose would have to be written the same way
-by the Go and the Swift build from two parsers, and the source text is
-already the same in both. A constraint false in only one way, such as
+A check constraint with `&&` or `||` is a decision table (29119-4, 5.2.6).
+It has one red case per way that the expression can be false. Each clause of
+an `&&` is false alone, and every disjunct of an `||` is false at once. The
+case names the false clauses in the text of the expression itself, such as
+`violates copies_in_range: copies >= 0 is false`. It does not use prose such
+as "copies below zero". The Go and the Swift build would have to write that
+prose the same way from two parsers. The source text is already the same in
+both. A constraint false in only one way, such as
 `returnedAt == null || returnedAt >= loanedAt`, keeps the plain
 `violates <constraint>`. Decision table coverage (6.2.6) is each rule
 exercised once.
@@ -308,146 +315,157 @@ meta-model it is derived from (`docs/conventions.md` has each concept):
 | concurrency | the `guard` on the operation or command (`concurrent write`, and `guard precondition fails`) |
 | gateways | a gateway's token, claim and forwards (`forwarded to <dependency>`, golden, per forward; `refused with no token`, `refused with a bad signature`, `denied with expired <token>`, `refused with an unknown <claim>`, and `refused with a <claim> naming two forwarded services` for `aud` or a claim whose type is an array) and every dependency it forwards to or calls (`dependency fails`, `dependency times out`) |
 
-Each concept was chosen for what a test can set up from outside: a
-dependency that fails or stalls, a key sent twice, a record past its
-date, a session past its limit, a record changed under a writer. What a
-test cannot set up from outside, a guard's postcondition for one, is not
-derived; the guard's `recordsChanged` is for the emitted script that
+Each concept was chosen for what a test can set up from outside. That is a
+dependency that fails or stalls, a key sent twice or a record past its date.
+It is also a session past its limit, or a record changed under a writer.
+What a test
+cannot set up from outside is not derived, such as the postcondition of a
+guard. The `recordsChanged` of the guard is for the emitted script that
 checks it after the change.
 
 ## The verb that writes the tests
 
-`specarch derive <folder>...` writes, for every chosen derived case that no
-test covers, a test folder `tests/<name>/test.yaml` with the subject, the
-scenario, the level, `covers`, `given`, `when` and `then` as the
-derivation words them, `verifies` from the subject's `satisfies`,
-`origin: inferred` and the `why` above, and `fixture`, `input` and
-`expect` where the derivation can fill them (a missing field: the input
-without it; a boundary: the value on or past it; a wrong state: a fixture
-in another state; a success: the response and a fixture inside every
-limit). The name is the one the validator suggests. A draft whose name
-is taken, by another draft or by a test of another subject, is not
-written: derive names both on standard error and exits 1, since writing
-one of the two would leave the other unwritten with nothing said.
+`specarch derive <folder>...` writes a test folder `tests/<name>/test.yaml`
+for every chosen derived case that no test covers. It holds the subject, the
+scenario, the level, `covers`, and `given`, `when` and `then` as the
+derivation words them. It holds `verifies` from the `satisfies` of the
+subject, and `origin: inferred` with the `why` above. It also holds
+`fixture`, `input` and `expect` where the derivation can fill them. For a
+missing field, that is the input without it. For a boundary, it is the value
+on or past it. For a wrong state, it is a fixture in another state. For a
+success, it is the response and a fixture inside every limit. The name is
+the one the validator suggests. A draft is not written when another draft or
+a test of another subject takes its name. derive names both on standard
+error and exits 1. Writing one of the two would leave the other unwritten
+with nothing said.
 
-The verb goes from the specification to more specification, a direction
-ADR-013 does not have; `derive` names it, and it is one verb because the
-derivation is one. What it writes is a draft the author completes, not a
-generated output: no header, no `--check`, and it never overwrites a test
-folder that exists, so an edited test stays as the author left it. It
-skips a subject a must or should question blocks and names it on
-standard error, since a test of a half-defined element would be a
-placeholder. Writing tests changes the specification's files, so it
-voids an approval, as any edit does. Exit 0 when it wrote or had nothing
-to write, 1 when the specification has errors, 2 on a usage or read error
-or a specification that keeps its tests in its root file, since each
-derived test needs a folder of its own.
+The verb goes from the specification to more specification, a direction that
+ADR-013 does not have. `derive` names it, and it is one verb because the
+derivation is one. What it writes is a draft that the author completes, not
+a generated output. It has no header and no `--check`. It never overwrites a
+test folder that exists, so an edited test stays as the author left it. It
+skips a subject that a must or should question blocks and names it on
+standard error. A test of a half-defined element would be a placeholder.
+Writing tests changes the specification's files, so it voids an approval, as
+any edit does. Exit 0 means that it wrote or had nothing to write. Exit 1
+means that the specification has errors. Exit 2 means a usage or read error,
+or a specification that keeps its tests in its root file. Each derived test
+needs a folder of its own.
 
-The structured data it fills is what the design fixes (ADR-213), so that
-the `tests` target writes the test's body rather than a body to write by
-hand. For an operation's case it drafts the whole call when the operation
-declares the status the case answers: the success status, 403 for a
-denied case, 404 for a not-found case, 401 for one denied when not signed
-in, and 400, or 422 when there is no 400, for a missing field, a value of
-the wrong form or one on or past a limit. The call is a `caller` that
-holds the permission (for a denied case the first role by name that does
-not); a value inside every limit of each required parameter and body
-field, taken from its `example`, `default`, first `examples` item or
-enum's first value or made from its type, a UUID made from the field's
-name for a `uuid`; the field the case is about left out or set to the
-value on or past its limit or of the wrong form; and a record, by its
-one-field primary key, of each entity a body field's relation or a path
-parameter's name (`memberId` for `Member` keyed by `id`) names, but for
-the one a not-found case looks for. A value `test_data` would refuse, a
-malformed date or a value not of an enum, is never written, so such a
-case, a call with a required object, list or patterned field, and the
-cases whose set-up the data cannot say (`response <status>`, `repeated
-with the same <key>`, `denied with expired session`) keep the status and
-the caller alone. A command's success and exit cases carry their `exit`.
+The design fixes the structured data that derive fills (ADR-213). So the
+`tests` target writes the body of the test rather than leaving it for you to
+write by hand. For the case of an operation, it drafts the whole call when
+the operation declares the status that the case answers. These are the
+success status, 403 for a denied case and 404 for a not-found case. They are
+also 401 for one denied when not signed in, and 400, or 422 when there is no 400.
+The last two serve a missing field, a value of the wrong form, or a value on
+or past a limit. The call has a `caller` that holds the permission (for a
+denied case the first role by name that does not). It has a value inside
+every limit of each required parameter and body field. The value comes from
+the `example`, `default`, first `examples` item or first value of the enum,
+or from its type. A `uuid` comes from the name of the field. The field that
+the case is about is left out, or set to the value on or past its limit, or
+of the wrong form. The call also has a record, by its one-field primary key,
+of each entity that a relation or a path parameter names. That relation is
+the one of a body field, and `memberId` names `Member` keyed by `id`. The
+record that a not-found case looks for is left out. derive never writes a
+value that `test_data` would refuse, such as a malformed date or a value not
+of an enum. So such a case keeps the status and the caller alone. So does a
+call with a required object, list or patterned field. So do the cases whose
+set-up the data cannot say (`response <status>`,
+`repeated with the same <key>`, `denied with expired session`). A command's
+success and exit cases carry their `exit`.
 
-`specarch derive --fill` adds the same data to the tests that already
-exist and have none of `fixture`, `input` and `expect`, no `input/` or
-`expected/` folder and no `notApplicable`: the data of the case the test
-covers, or of the success when a golden test covers none. A test of
-several cases is filled when one case's data holds what the others give,
-as `not found memberId` holds `response 404`; one whose cases draft
-different data, four missing fields for one, or one of whose cases drafts
-nothing or keeps its status alone while another's data differs, is named
-with the reason and left as it is, since one call shows one case and the
-data of the others would leave that case unchecked. The reason names why
-such a case keeps its status alone: a value its field does not take, a
-value derive does not make, a required field derive can make no value
-for, no record the field names (a field names one only as a relation's
-`via` or as a path parameter named after an entity and its key, as
-`memberId` names `Member`), or no role holding the permission. A role the test's own
-`given` or `when` names is taken as the caller when it holds the
-permission as the drafted one does or does not. The lines go at the end
-of the file and nothing else in it changes; the author reads them against
-the test's words, which the data cannot read. The idea of turning every
-item of a specification into something that runs, rather than text to
-turn into code, comes from Spec Kit's tasks step.
+`specarch derive --fill` adds the same data to the existing tests that have
+none of `fixture`, `input` and `expect`, no `input/` or `expected/` folder
+and no `notApplicable`. It adds the data of the case that the test covers,
+or of the success when a golden test covers none. A test of several cases is
+filled when the data of one case holds what the others give, as
+`not found memberId` holds `response 404`. Some tests are named with the
+reason and left as they are. These are tests whose cases draft different
+data, such as four missing fields. They are also tests with a case that
+drafts nothing, or keeps its status alone while the data of another differs.
+One call shows one case, and the data of the others would leave that case
+unchecked. The reason names why such a case keeps its status alone. It can
+be a value that its field does not take, or a value that derive does not
+make. It can be a required field that derive can make no value for. It can
+be that no record has the name of the field. A field names a record only in
+two ways. One is as the `via` of a relation. The other is as a path
+parameter named after an entity and its key, as `memberId` names `Member`.
+It can be that no role holds the
+permission. derive takes a role that the `given` or `when` of the test names
+as the caller. The role must hold the permission as the drafted one does, or
+must lack it in the same way. The lines go at the end of the file and
+nothing else in it changes. The
+author reads them against the words of the test, which the data cannot read.
+The idea comes from the tasks step of Spec Kit. It turns every item of a
+specification into something that runs, rather than text to turn into code.
 
-When an implementation file declares the `tests` target, the test plan
-says how many of the tests that apply that target writes with their bodies and counts them by kind of subject, so the bodies
-still owed are a number, not a surprise when the suite is first run.
+When an implementation file declares the `tests` target, the test plan says
+how many of the tests that apply that target writes with their bodies. It
+counts them by kind of subject, so the bodies still owed are a number, not a
+surprise when the suite is first run.
 
 ## From the tests to code
 
 The code is a generator target, `tests`, a plug-in per stack as
-`docs/generators.md` describes, Go first: `specarch generate tests` runs
-`specarch-gen-tests-go` for an implementation file whose language is Go,
-since a plug-in named for the file's stack is looked up before the
-generic one. It reads the tests and the worked examples, the
-implementation file's `testing` (framework, how the suites run) and
-`mappings` (which type, table, handler or function each design element is
-on this stack), and writes one test per design test and one per worked
-example into the folder the target owns:
+`docs/generators.md` describes, Go first. `specarch generate tests` runs
+`specarch-gen-tests-go` for an implementation file whose language is Go. The
+reason is that `specarch` looks up a plug-in named for the stack of the file
+first. It reads the tests and the worked examples, and the
+`testing` and `mappings` of the implementation file. `testing` holds the
+framework and how the suites run. `mappings` says which type, table, handler
+or function each design element is on this stack. It writes one test per
+design test and one per worked example into the folder that the target owns:
 
-- `fixture` becomes the setup: records inserted through the entity's
-  mapping (a table, a repository, a constructor), the caller signed in as
-  the role; `input` becomes the call through the operation's mapping (an
-  HTTP request to the handler under test, a command run with its
-  arguments, a page opened, a route requested with GET at its path, a
-  files route at the prefix followed by `input.file`; a files route test
-  that names no file gets a body to write by hand, saying so);
-  `expect` becomes the assertions, each named
-  by the key it checks. `given`, `when` and `then` go in as comments, so
-  the generated test reads as the specification does.
-- A test without structured keys becomes a test with the three marked
-  steps and a body the implementation fills in, as `docs/generators.md`
-  says today; the generated file names it as needing a body, and the
-  implementation file's suite that runs it fails until one is written.
-- A worked example becomes a unit test that calls the algorithm's mapped
-  function with the inputs and asserts the expected value in its exact
-  type, decimals as decimals.
+- `fixture` becomes the setup. It inserts records through the mapping of the
+  entity (a table, a repository, a constructor). It signs in the caller as
+  the role. `input` becomes the call through the mapping of the operation.
+  That is an HTTP request to the handler under test, a command run with its
+  arguments or a page opened. It is also a route requested with GET at its
+  path. Last is a files route at the prefix followed by `input.file`. A
+  files route test
+  that names no file gets a body to write by hand, and it says so. `expect`
+  becomes the assertions, each named by the key that it checks. `given`,
+  `when` and `then` go in as comments, so the generated test reads as the
+  specification does.
+- A test without structured keys becomes a test with the three marked steps
+  and a body that the implementation fills in, as `docs/generators.md` says
+  today. The generated file names it as needing a body. The suite of the
+  implementation file that runs it fails until you write one.
+- A worked example becomes a unit test. The test calls the mapped function
+  of the algorithm with the inputs. It asserts the expected value in its
+  exact type, decimals as decimals.
 - A test marked `notApplicable` becomes no test; its reason goes in the
   file's header. A test of a subject that an open question blocks is not
   generated; the gate of `docs/refinement.md` already refuses the target.
 
-What is stack-specific stays in the implementation file: the framework
-and its assertion style, how a caller is signed in (a header, a token, a
-session), how records are inserted, where the generated files go. The
-Swift and Dart plug-ins, `specarch-gen-tests-swift` for Swift Testing and
-`specarch-gen-tests-dart` for `package:test` or `flutter_test`, read the
-specification into the same tests as the Go one and differ only there and
-in the language; a Flutter app's language is Dart. `docs/generators.md`
-has what each writes and what the project writes beside it, ADR-041 the
-reasons.
+What is stack-specific stays in the implementation file. That is the
+framework and its assertion style, and how a caller signs in (a header, a
+token, a session). It is also how records are inserted and where the
+generated files go. The
+Swift and Dart plug-ins are `specarch-gen-tests-swift` for Swift Testing and
+`specarch-gen-tests-dart` for `package:test` or `flutter_test`. They read
+the specification into the same tests as the Go one and differ only there
+and in the language. The language of a Flutter app is Dart.
+`docs/generators.md` has what each writes and what the project writes beside
+it, ADR-041 the reasons.
 
-Given the estate, the same target writes an integration test per call
-into another module, from the caller's side: the request and the answer
-the called module's design declares, the permission it needs, the fields
-it requires, the other answers it declares, its failure and the caller's
-time limit, one file per module called (ADR-226, `docs/generators.md`,
+Given the estate, the same target writes an integration test per call into
+another module, from the side of the caller. It holds the request and the
+answer that the design of the called module declares. It holds the
+permission that it needs, the fields that it requires and the other answers
+that it declares. It also holds its failure and the time limit of the
+caller. There is one file per module called (ADR-226, `docs/generators.md`,
 Integration tests across an estate).
 
 ## The test package
 
-The tests above run inside the project, through its harness. A system
-delivered to a customer is accepted in the customer's environment, by
-people who have neither the code nor the harness, and who are asked which
-paths of the specification work there: the golden paths, the red paths
-and the ones no test covers yet. The test package is those paths as data,
+The tests above run inside the project, through its harness. A customer
+accepts a delivered system in the environment of the customer. The people
+who accept it have neither the code nor the harness. They are asked which
+paths of the specification work there: the golden paths, the red paths and
+the ones that no test covers yet. The test package is those paths as data,
 made for one environment and run from outside (ADR-233):
 
     specarch generate tests --package acceptance --out package spec
@@ -455,67 +473,70 @@ made for one environment and run from outside (ADR-233):
     specarch log test-run --results records/evidence/TR-4-junit.xml --environment acceptance --at 2026-11-04T10:00:00+07:00 --by customer-it spec
 
 `generate tests --package <environment>` writes one file,
-`specarch-test-package.yaml`, built into `specarch`, since a package
-belongs to no stack. Its cases are every test of the specification and
-every chosen derived case no test covers, drafted as `specarch derive`
-drafts it and named as derive names it, so the paths no test covers run
-too. A case is a request, the method, the path with its path parameters
-written in, the query, the header and cookie parameters and the JSON body,
-with the caller's role, the records the fixture needs and the status and
-body fields its answer must show, a body's properties named as
-`info.wireNames` puts them on the wire; or the reason it cannot run from
-outside: no request the specification gives, a command or a page, a
-handshake's envelope, a streamed file, a caller with properties of its
-own, an outcome only the state shows, a denied case derive drafts no
-caller for, or an API served in the dxlib dialect, whose envelope the
-package does not write. What a request from outside cannot see, the state after and
-the messages emitted, is named as not checked. The servers are those of
-the environment's deployments that answer requests, from the
-implementation files. A test an open must or should question holds up is
-left out, listed with its questions, and joins the package once they are
-answered; every other open question and the approval gate the package as
-they gate every target. The derived cases of rank other are listed under
-`leftOut` with why, as the test plan lists them, and not run: the package
-runs the sample chosen by risk, not every case. The results carry no
-time, timestamp or host name, which Ant's JUnit schema asks for: the
-instant is what `log test-run --at` records with its offset, and the
-durations are on the progress lines (ADR-233).
+`specarch-test-package.yaml`, built into `specarch`, since a package belongs
+to no stack. Its cases are every test of the specification and every chosen
+derived case that no test covers. `specarch derive` drafts these cases and
+derive names them, so the paths that no test covers run too. A case is a
+request. It has the method, the path with its path parameters written in,
+the query, the header and cookie parameters and the JSON body. It has the
+role
+of the caller, the records that the fixture needs, and the status and body
+fields that its answer must show. `info.wireNames` names the properties of a
+body on the wire. A case can also be the reason that it cannot run from
+outside. That is: the specification gives no request, or the case is a
+command or a page, the envelope of a handshake or a streamed file. The
+reason can also be a caller with properties of its own, or an outcome that
+only the state shows. It can be a denied case without a drafted caller. Last
+is an API
+served in the dxlib dialect, because the package does not write its
+envelope. What a request from outside cannot see, the state after and the
+messages emitted, is named as not checked. The servers are those of the
+environment's deployments that answer requests, from the implementation
+files. A test that an open must or should question holds up is left out and
+listed with its questions. It joins the package when they are answered.
+Every other open question and the approval gate the package as they gate
+every target. The derived cases of rank other are listed under `leftOut`
+with why, as the test plan lists them, and are not run. The package runs the
+sample chosen by risk, not every case. The results carry no time, timestamp
+or host name, although the JUnit schema of Ant asks for it.
+`log test-run --at` records the instant with its offset. The progress lines
+show the durations (ADR-233).
 
-`specarch run` reads the package, never the specification, so it runs
-where the specification is not. A role signs in with the headers a
-callers file gives it, and a case that needs records runs a setup program
-first, with the records as JSON on its standard input; neither goes into
-the package or the results, and a case without what it needs is skipped
-with that reason. The results are JUnit XML, one testcase per case, which
-`log test-run` maps back to its test, or for a derived case to its
-subject's element, so the testruns document counts it there.
+`specarch run` reads the package, never the specification, so it runs where
+the specification is not. A role signs in with the headers that a callers
+file gives it. A case that needs records runs a setup program first, with
+the records as JSON on its standard input. Neither goes into the package or
+the results. A case without what it needs is skipped with that reason. The
+results are JUnit XML, one testcase per case. `log test-run` maps each back
+to its test, or for a derived case to the element of its subject, so the
+testruns document counts it there.
 
 | Stack-neutral, in the package | Given when it runs, never in the package |
 |---|---|
 | the requests, the expected statuses and body fields, the records a case needs, the roles | the address, when not the deployment's; the headers that sign each role in; the program that puts records in place |
 
-A test that comes from a script the team already had, read by `specarch
-extract tests` with a question for each part the script leaves out
-(`docs/extraction.md`, step 24), is held back the same way until its
-questions are decided, then runs with the rest.
+`specarch extract tests` reads a script that the team already had, with a
+question for each part that the script leaves out (`docs/extraction.md`,
+step 24). Such a test is held back the same way until its questions are
+decided. Then it runs with the rest.
 
 ## Traceability
 
-Nothing new is needed: a derived test carries `verifies` from its
-subject's `satisfies`, so the traceability matrix shows each requirement's
-tests, and the test plan shows each test under its subject with its
-`covers`. The two additions are the harm column in the matrix and the
+Nothing new is needed. A derived test carries `verifies` from the
+`satisfies` of its subject. So the traceability matrix shows the tests of
+each requirement, and the test plan shows each test under its subject with
+its `covers`. The two additions are the harm column in the matrix and the
 "Derived cases left out" section in the plan.
 
 ## Partial specifications
 
-`derive` and the `tests` target read every design section, so a must or
-should question that blocks an element holds up the tests of that
-element's subjects: `derive` skips them and says so, `generate tests`
-refuses as every target does, and `specarch gaps` shows the `tests` target
-as waiting on those questions. A subject whose elements carry
-`origin: inferred` gets its tests like any other; the tests then show the
-inference to the reviewer, which is one reason to write them early.
+`derive` and the `tests` target read every design section. So a must or
+should question that blocks an element holds up the tests of the subjects of
+that element. `derive` skips them and says so. `generate tests` refuses as
+every target does. `specarch gaps` shows the `tests` target as waiting on
+those questions. A subject whose elements carry `origin: inferred` gets its
+tests like any other. The tests then show the inference to the reviewer,
+which is one reason to write them early.
 
 ## Stack-neutral and stack-specific
 
@@ -531,55 +552,60 @@ inference to the reviewer, which is one reason to write them early.
 In order; each changes the specification of `specarch` first, both
 validator builds where it adds a rule, and the conformance cases.
 
-1. Built. `harm` on requirements, `mistakes` on fields, the rank of each derived
-   case and the "chosen" rule: `test_case_missing` warns for chosen cases
-   only, the test plan gains "Derived cases left out", the traceability
-   matrix gains the harm column. Both builds; the conformance case
-   `validate-derived-cases-listed` changes with it.
-2. Built. The golden derivations: the success case per subject with its
-   expected outcome, the acceptance test per criterion (a `requirement`
-   subject), the paths of a state machine (an `entity` subject alone), and
-   the decision-table cases of a check constraint. Both builds, with
-   cases; the test plan draws each state machine with its paths.
-3. Built. `fixture`, `input` and `expect` on a test, the rule
-   `test_data`, and their checks against the design, including a fixture
-   evaluated against the entity's constraints. Both builds.
+1. Built. `harm` is on requirements, `mistakes` is on fields, and each
+   derived case has a rank and the "chosen" rule. `test_case_missing` warns
+   for chosen cases only. The test plan gains "Derived cases left out", and
+   the traceability matrix gains the harm column. Both builds; the
+   conformance case `validate-derived-cases-listed` changes with it.
+2. Built. The golden derivations are the success case per subject with its
+   expected outcome. They are also the acceptance test per criterion (a
+   `requirement` subject). Last are the paths of a state machine (an
+   `entity` subject alone). Also the decision-table cases of a check
+   constraint. Both builds,
+   with cases; the test plan draws each state machine with its paths.
+3. Built. `fixture`, `input` and `expect` are on a test. The rule
+   `test_data` checks them against the design, including a fixture evaluated
+   against the constraints of the entity. Both builds.
 4. Built. `specarch derive`. Go only, like the other verbs that write.
-5. Built. The `tests` target for Go: `specarch-gen-tests-go`, mapping
+5. Built. The `tests` target for Go is `specarch-gen-tests-go`. It maps
    fixture, input and expect through the implementation file and a harness
-   the project writes; worked examples as unit tests. Until a real
-   project's hand-written test can serve as the acceptance test
-   `docs/generators.md` asks of every emitter, the tests of the library
-   lending example are compiled beside a harness that does nothing.
-6. Built. The concepts the waiting red paths needed: `dependencies` with
-   a `timeout` and `calls` on an operation, `idempotencyKey` on an
-   operation, `validity` on an entity, `session`, and `guard` on an
-   operation or a command, each with its rule and its derived cases.
-   Both builds, with cases; the techspec shows each.
-7. Built. The `tests` target for Swift and Dart: `specarch-gen-tests-swift`
-   for Swift Testing and `specarch-gen-tests-dart` for `package:test` or
-   `flutter_test`, with the Go plug-in's tests through a harness of the
-   same shape. No project on either stack has a hand-written test to serve
-   as the acceptance test yet, so, as for Go, the library lending example's
-   tests are built in Swift and analyzed in Dart beside a harness that does
-   nothing, and the first real project on each stack repeats the check
+   that the project writes. Worked examples become unit tests. A
+   hand-written test of a real project must serve as the acceptance test
+   that `docs/generators.md` asks of every emitter. Until then, the tests of
+   the library lending example are compiled beside a harness that does
+   nothing.
+6. Built. These are the concepts that the waiting red paths needed. An
+   operation has `dependencies` with a `timeout`, `calls` and
+   `idempotencyKey`. They are also `validity` on an entity,
+   `session`, and `guard` on an operation or a command. Each has its rule
+   and its derived cases. Both builds, with cases; the techspec shows each.
+7. Built. The `tests` target for Swift and Dart is
+   `specarch-gen-tests-swift` for Swift Testing and
+   `specarch-gen-tests-dart` for `package:test` or `flutter_test`. It uses
+   the tests of the Go plug-in through a harness of the same shape. No
+   project on either stack has a hand-written test to serve as the
+   acceptance test yet. So, as for Go, the tests of the library lending
+   example are built beside an idle harness. Swift builds them and Dart
+   analyzes them. The first real project on each stack repeats the check
    against its own test.
-8. Built. Draft data where the design fixes it, `specarch derive
-   --fill`, and the count of tests generated with a body in the test
-   plan (ADR-213). derive drafts no call for a page yet, though the
-   `tests` target writes the body of a page test that gives its input or
-   expect. The `tests` target still makes no call for a constraint, a
-   transition, a workflow, a job, a flow or a requirement; giving it one
-   is the next item, since it changes the harness each plug-in asks the
-   project for.
-9. Built. The test package and its run (ADR-233, SA-128): `generate tests
-   --package <environment>`, `specarch run`, and `log test-run` mapping a
-   derived case to its subject's element; with `extract tests` and
-   merge's read tests (ADR-235, SA-131), a test script the team already
-   had joins the package once its questions are decided. Cases
-   `spec/tests/generate-tests-package`, `run-package-skips`,
-   `run-package-no-answer`, `run-package-servers`, `run-usage-error` and
-   `log-test-run-maps-derived-cases`; `TestTestPackageRuns` runs a
-   package against a fixture service. Left out: a run of a command, a
-   page or a handshake from outside, and the state after, which only the
-   project's own suite checks.
+8. Built. Draft data comes where the design fixes it, with `specarch derive --fill`.
+   The test plan counts the tests that get a
+generated body (ADR-213). derive
+   drafts no call for a page yet. The `tests`
+   target writes the body of a page test that gives its input or expect. The
+   `tests` target still makes no call for some subjects. These are a
+   constraint, a transition, a workflow, a job, a flow and a requirement.
+   Giving it one is the next item,
+   since it changes the harness that each plug-in asks the project for.
+9. Built. These are the test package and its run (ADR-233, SA-128). The
+   commands are `generate tests --package <environment>`, `specarch run` and
+   `log test-run`. The last maps a derived case to the element of its
+   subject.
+   `extract tests` and merge read a test script that the team already had
+   (ADR-235, SA-131). It joins the package when its questions are decided.
+   Cases `spec/tests/generate-tests-package`,
+   `run-package-skips`, `run-package-no-answer`, `run-package-servers`,
+   `run-usage-error` and `log-test-run-maps-derived-cases`;
+   `TestTestPackageRuns` runs a package against a fixture service. Left out:
+   a run of a command, a page or a handshake from outside. Also left out is
+   the state after, which only the suite of the project checks.

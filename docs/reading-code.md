@@ -1,100 +1,107 @@
 # Reading source code
 
-What `specarch extract` reads from a system's source code, per language and
-per framework, what it leaves to a printer the running system writes, and
-how a tree read from source merges with the trees of the other readers.
-The rules every such reader shares are ADR-075; the dxlib services are
-ADR-076. The build steps are in `docs/extraction.md`, Building extract,
-from step 12.
+This file says what `specarch extract` reads from the source code of a
+system, per language and per framework. It says what `extract` leaves to a
+printer that the running system writes. It also says how a tree read from
+source merges with the trees of the other readers. ADR-075 holds the rules
+that every such reader shares. ADR-076 holds the dxlib services. The build
+steps are in `docs/extraction.md`, Building extract, from step 12.
 
 ## Summary
 
-- A surface the running system can print stays with its printer: the
-  routes it registers, the grants its check reads, the tables after every
-  migration. Source is read for what nothing prints: where a thing is
-  declared, what a handler reads and answers, screens and how one leads
-  to the next, client calls, settings read, models declared in code.
-- Each language is read by its own parser: Go by `go/parser` inside
-  `specarch`; Swift by SwiftSyntax, JavaScript and TypeScript by the
-  TypeScript compiler, Vue by `@vue/compiler-sfc`, Dart by the analyzer
-  package, each in a small program under `readers/` that writes a
-  committed code-facts dump.
+- A surface that the running system can print stays with its printer. That
+  is the routes that it registers, the grants that its check reads and the
+  tables after every migration. A reader reads source for what nothing
+  prints. That
+  is where a thing is declared and what a handler reads and answers. It is
+  the screens and how one leads to the next. It is the client calls, the
+  settings read and the models declared in code.
+- Each language has its own parser. Go uses `go/parser` inside
+  `specarch`. Swift uses SwiftSyntax. JavaScript and TypeScript use the
+  TypeScript compiler. Vue uses `@vue/compiler-sfc`. Dart uses the analyzer
+  package. Each of these runs in a small program under `readers/` that
+  writes a committed code-facts dump.
 - A reader writes a fact only where the syntax says it as a literal or
   through an idiom of a library it knows. Anything else on a surface it
   reads is a question at that file and line, never a value.
 - Every element cites `path:line` at the commit read. A parsed tree and a
-  printed tree of one surface merge into one element with two citations;
-  where they differ, or only one has it, a question says so.
-- Order: dxlib services' emitted document, then Go source (dxlib first,
-  then `net/http` and the common routers), then the file-system routers
-  that need no parser (Next.js `pages/` and route files, Nuxt `pages/` and
-  `server/`), then Swift, then JavaScript and TypeScript with the content
-  of Next.js files, then Vue and Nuxt, then Dart.
+  printed tree of one surface merge into one element with two citations.
+  Where they differ, or only one has the element, a question says so.
+- The order is: the emitted document of dxlib services, then Go source, then
+  the file-system routers, then Swift. Go source means dxlib first, then
+  `net/http` and the common routers. The file-system routers need no parser
+  (Next.js `pages/` and route files, Nuxt `pages/` and `server/`). Then come
+  JavaScript and TypeScript with the content of Next.js files, then Vue and
+  Nuxt, then Dart.
 
 ## The shared rules
 
 These are ADR-075, restated for a reader of this document.
 
 **Printed first, parsed beside it.** ADR-044 and ADR-050 chose a printer
-over a reader of Go for routes and grants, because a parser sees one way
-of writing a registration and misses the loop, the library and the
-setting. That holds. A parsed reader adds the citations and the facts a
-printer cannot give, and where a project has no printer yet its routes and
-grants are written with a must question each, asking whether the running
-system has them.
+over a reader of Go for routes and grants. A parser sees one way to write a
+registration and misses the loop, the library and the setting. That holds. A
+parsed reader adds the citations and the facts that a printer cannot give.
+Where a project has no printer yet, each of its routes and grants gets a
+must question. The question asks if the running system has them.
 
 **The language's own parser.** It accepts what the compiler accepts and
-nothing else. tree-sitter was weighed: its grammars follow each language
-at their own pace, its Go bindings need cgo, which ends the single static
-binary and its cross builds, and it gives no types. A program under
-`readers/<language>/` runs the parser in that language's toolchain, which a
-project in that language already has.
+nothing else. We weighed tree-sitter. Its grammars follow each language at
+their own pace. Its Go bindings need cgo, which ends the single static
+binary and its cross builds. It gives no types. A program under
+`readers/<language>/` runs the parser in the toolchain of that language. A
+project in that language already has that toolchain.
 
-**The code-facts dump.** The program writes a JSON object in a format
-SpecArch defines: `codeFacts: 1`, the language, the parser's name and
-version, the folder read, the commit that last changed it, and every fact
-as its kind, file, line, column and literal values, sorted by file, line
-and column. `tools/code-facts/dump-<language>.sh` runs it in a committed
-folder, refuses changes not committed, and adds the version, the path and
-the commit. The dump is committed beside the code, or in a repository
-that holds the code's as a submodule, when it also names that
-submodule's folder as `repository` and is read at the commit the
-gitlink pins (ADR-098). It is stale once that folder changes, and is
-refused when another parser version made it than the release pins. `specarch extract` turns facts into elements, so the
-rules of extract live in one place, in Go. Go itself needs no dump: the
-standard library's parser runs inside `specarch`.
+**The code-facts dump.** The program writes a JSON object in a format that
+SpecArch defines. It holds `codeFacts: 1`, the language, the name and
+version of the parser, the folder read and the commit that last changed it.
+It also holds every fact as its kind, file, line, column and literal values,
+sorted by file, line and column. `tools/code-facts/dump-<language>.sh` runs
+the program in a committed folder. It refuses changes that are not
+committed, and it adds the version, the path and the commit. You commit the
+dump beside the code, or in a repository that holds the code's repository as
+a submodule. In that case the dump also names the folder of that submodule
+as `repository`. The dump is read at the commit that the gitlink pins
+(ADR-098). It is stale after that folder changes. `specarch` refuses it when
+another parser version made it than the release pins. `specarch extract`
+turns facts into elements, so the rules of extract live in one place, in Go.
+Go itself needs no dump, because the parser of the standard library runs
+inside `specarch`.
 
 **Tracked files only.** A module cache, `node_modules`, a pub cache or a
 Swift package checkout is in no commit, so it is not read. A type, a
 constant or a function declared there is not known, and what it would give
 is a question.
 
-**Literal or known idiom, else a question.** Each reader has a table of
-the idioms of the libraries it knows: the calls that register a route, a
-page, a permission check, a model. A fact is written when the syntax gives
-it as a literal through one of them. On a surface it reads, anything else
-is a question at that file and line: a path, a method, a permission or a
-destination computed; a registration in a loop or behind a condition; a
-call through a helper the table does not know; a spread; a dynamic import.
-It is `must` when it concerns a route, a permission, a role, a gate on a
-setting, an entity's key or a personal or credential field, and `should`
-otherwise. A file that imports a library the reader knows and produces
-nothing on a surface it reads prints a line, so it shows in the coverage.
+**Literal or known idiom, else a question.** Each reader has a table of the
+idioms of the libraries that it knows. These are the calls that register a
+route, a page, a permission check or a model. A reader writes a fact when
+the syntax
+gives it as a literal through one of them. On a surface that it reads,
+anything else is a question at that file and line. That covers a computed
+path, method, permission or destination. It covers a registration in a loop
+or behind a condition. It covers a call through a helper that the table does
+not know, a spread and a dynamic import. The question is `must` when it
+concerns a route, a permission or a role. It is also `must` for a gate on a
+setting, the key of an entity, or a personal or credential field. It is
+`should` otherwise. A file can import a library that the reader knows and
+give nothing on a surface that the reader reads. Such a file prints a line,
+so it shows in the coverage.
 
-**Citations.** Every element is `origin: stated` and cites `path:line`
-under the code source, whose outline lists the files read; a citation's
-clause falls under the file it starts with, so `specarch gaps` still
-counts per file, and the problems file places each note on its line.
+**Citations.** Every element is `origin: stated`. It cites `path:line` under
+the code source, whose outline lists the files read. The clause of a
+citation falls under the file that it starts with. So `specarch gaps` still
+counts per file, and the problems file puts each note on its line.
 
 **How it was read.** A code source carries `reading: printed` for a dump
 the running system made and `reading: parsed` for a parsed reader.
 
 ## How a parsed tree merges
 
-`specarch merge` already joins an element two trees give into one element
-with both citations, and leaves a key they give different values out with
-a `must` question citing both. Between a printed and a parsed tree of one
-surface it adds:
+`specarch merge` already joins an element that two trees give into one
+element with both citations. It leaves out a key that the trees give
+different values. It writes a `must` question that cites both. Between a
+printed and a parsed tree of one surface it adds:
 
 | The printed tree | The parsed tree | What is written |
 |---|---|---|
@@ -103,12 +110,11 @@ surface it adds:
 | has it | does not have it | a `could` question citing the dump: registered by code the reader does not follow |
 | answers the parsed tree's question whether the running system has it | asks it | the question left out |
 
-A parsed reader asks whether the running system has an element as a
-`must` question that blocks that element alone, which is how the merge
-knows it. The rows compare operations, entities and roles. A role both
-trees give grants what the printed tree grants, since that is what the
-check reads, and a grant only one side makes takes the row it falls
-in:
+A parsed reader asks as a `must` question if the running system has an
+element. That question blocks that element alone, which is how the merge
+knows it. The rows compare operations, entities and roles. A role that both
+trees give grants what the printed tree grants, since the check reads that.
+A grant that only one side makes takes the row that it falls in:
 
 | The permission table | The seeds | What is written |
 |---|---|---|
@@ -116,41 +122,42 @@ in:
 | does not grant it | grant it | a `must` question blocking the role's permissions and the permission: the seed did not run, or something removed the grant |
 | grants it | do not grant it | a `could` question: granted by a seed the reader does not follow, or by hand |
 
-A gate on a setting is asked by every reader in the same words, so the
-merge joins a printed and a parsed tree's gate on one check into one
-question with both citations. The other surfaces join these rows in
-their readers' steps. A source that one tree read printed and another
-parsed is merged with no `reading`, since it was read both ways.
+Every reader asks a gate on a setting in the same words. So the merge joins
+the gate of a printed and a parsed tree on one check into one question with
+both citations. The other surfaces join these rows in the steps of their
+readers. One tree can read a source as printed and another as parsed. The
+merged source then has no `reading`, since it was read both ways.
 
 Against a documents tree a parsed tree is the code side, as every code
 tree is (`docs/from-sources.md`, 3.2).
 
 Per reader, what it meets in the trees that exist:
 
-- **Routes** from Go, Express, Fastify, Vapor, Nitro, `shelf_router` or
-  Next.js route files meet the route table, dxlib's document and an
-  OpenAPI document by method and path; a parsed route adds `path:line` and
-  the handler, and a permission read from a known check is compared.
+- **Routes** come from Go, Express, Fastify, Vapor, Nitro, `shelf_router` or
+  Next.js route files. They meet the route table, the document of dxlib and
+  an OpenAPI document by method and path. A parsed route adds `path:line`
+  and the handler. A permission read from a known check is compared.
 - **Grants** from seed calls meet the permission table by role and
-  permission; a seed in code that the running tables do not hold is the
-  `must` question of the table above, since the seed did not run or
-  something removed it.
-- **Gates on a setting** (a check that lets everything through while a
-  setting is empty) found in source meet the gates the permission table
-  declares by the check's name: one question, two citations. A gate found
-  in source and not declared is a `must` question saying the printer does
-  not declare it; one declared and not found is a `could` question.
+  permission. A seed in code that the running tables do not hold is the
+  `must` question of the table above. The reason is that the seed did not
+  run or something removed it.
+- **Gates on a setting** are checks that let everything through while a
+  setting is empty. A gate found in source meets the gate that the
+  permission table declares, by the name of the check: one question, two
+  citations. A gate found in source and not declared is a `must` question
+  that says the printer does not declare it. A gate declared and not found
+  is a `could` question.
 - **Models** declared in code meet the catalogue by table and column where
-  the code names its table; the catalogue is the source of the data model,
-  and the struct adds its wire names and the validation it declares. A
+  the code names its table. The catalogue is the source of the data model.
+  The struct adds its wire names and the validation that it declares. A
   struct that names no table is a schema, not an entity.
 - **Screens** from SwiftUI, Flutter, Vue or React meet the pages reader by
-  route where they have one, and a client call's method and path joins a
-  page's `source` or `submit` to an operation, as a page schema's names do
-  now (ADR-057): the question carries the method and path under `names`,
-  and merge writes the operation once a tree declares it. A call to a path
-  no tree declares stays a `must` question; one to another system names a
-  dependency.
+  route where they have one. The method and path of a client call join the
+  `source` or `submit` of a page to an operation. The names of a page schema
+  do this now (ADR-057). The question carries the method and path under
+  `names`. Merge writes the operation after a tree declares it. A call to a
+  path that no tree declares stays a `must` question. A call to another
+  system names a dependency.
 - **Settings** read in code meet the configuration files read as data by
   name; the file gives the value and the code says it is read.
 
@@ -189,45 +196,47 @@ dxlib-based services come first among the Go readers (ADR-076).
 | WebSocket endpoints | the document's extension | printed as a line and a `could` question; the meta-model has no socket |
 | an endpoint's transport: the envelope it travels in, the file it streams | source: the endpoint type `NewEndPoint` is given, by its constant's name (ADR-145, ADR-146) | `EndPointTypeHTTPEndToEndEncryptionV2` is the handshake `preKey`, X25519, Ed25519 and AES-256-CBC inferred from the type, established by the registration that declares exactly `a0`, `a1` and `a2`, else a `must` question, with a `should` question on its lifetime and uses; `EndPointTypeHTTPUploadStream` with an octet-stream content type is `stream: {direction: upload}`, with any other a `must` question; `EndPointTypeHTTPDownloadStream` is `stream: {direction: download}` with a 200 of `application/octet-stream`, a declared data template a `should` question; `EndPointTypeHTTPDownloadStreamV2` is both; V1 is a line and a `could` question, written plain; V3 and V4 are the handshake `session` when the module sets that type's hooks to functions that open and seal dxlib's datablock (ADR-163), with a `could` question naming the implementation setting, else `must` questions on the operation's handshake, as is a type that is not one of dxlib's constants |
 
-**The privilege rule.** A privilege named in dxlib_module's form, words
-in capitals and digits joined by underscores in segments joined by dots,
-is the permission of that name in lower case with every underscore a dot:
-`GLOBAL.SET_MAINTENANCE_MODE` is `global.set.maintenance.mode`,
-`EVERYTHING` is `everything`. The permission is declared `origin:
-inferred`, the rule its `why`, citing the operation, the grant or the
-seed that names it. `extract openapi`, `extract permissions` and `extract
-go`, for its endpoints and its seeds alike, apply it. A name the rule
-makes into no permission name (a segment that starts with a digit after
-an underscore) or into `public`, and two names of one surface that give
-one permission (`REPORT_RUN`, `REPORT.RUN`), are `must` questions, since
-dxlib checks them as different privileges; the Go reader takes its
-endpoints' and its seeds' names as one surface. A grant of `EVERYTHING`,
-in the permission table or a seed, stays a `must` question on the role's
-permissions, never expanded: a role granted it holds every permission,
-which no list of grants can say (ADR-076).
+**The privilege rule.** A privilege can be named in the form of
+dxlib_module. That is words in capitals and digits, joined by underscores,
+in segments joined by dots. Such a privilege is the permission of that name
+in lower case, with every underscore a dot. So `GLOBAL.SET_MAINTENANCE_MODE`
+is `global.set.maintenance.mode`, and `EVERYTHING` is `everything`. The
+permission is declared `origin: inferred`. The rule is its `why`, and it
+cites the operation, grant or seed that names it. `extract openapi`,
+`extract permissions` and `extract go` apply it, the last one for its
+endpoints and its seeds alike. Some names make no permission name (a segment
+that starts with a digit after an underscore), or make `public`. Two names
+of one surface can give one permission (`REPORT_RUN`, `REPORT.RUN`). Both
+cases are `must` questions, since dxlib checks them as different privileges.
+The Go reader takes the names of its endpoints and its seeds as one surface.
+A grant of `EVERYTHING`, in the permission table or a seed, stays a `must`
+question on the permissions of the role. It is never expanded. A role
+granted it holds every permission, which no list of grants can say
+(ADR-076).
 
-**The printed document.** A document every operation of which is in
-dxlib's dialect is what the running service printed, so `extract openapi`
-writes its source as a code source with `reading: printed`, and the merge
-compares the Go reader's tree with it as it compares a route table. A
-service on dxlib's `DXApp` writes each API's document under
-`DXLIB_OPENAPI_DUMP=<folder>`; any other runs a small program of its own
-that defines the API and prints `OpenAPIAsJSON` (dxlib `api/OPENAPI.md`,
-section 6), as `examples/notice-board/sources/testdata/cmd/openapi` does.
+**The printed document.** A document with every operation in the dialect of
+dxlib is what the running service printed. So `extract openapi` writes its
+source as a code source with `reading: printed`. The merge compares the tree
+of the Go reader with it as it compares a route table. A service on `DXApp`
+of dxlib writes the document of each API under
+`DXLIB_OPENAPI_DUMP=<folder>`. Any other service runs a small program of its
+own that defines the API and prints `OpenAPIAsJSON` (dxlib `api/OPENAPI.md`,
+section 6). `examples/notice-board/sources/testdata/cmd/openapi` is such a
+program.
 
 Changes in dxlib and dxlib_module that would help, for their own queues:
 
-1. **dxlib: emit the model as a catalogue.** For a service that builds its
-   DDL from `NewModelDBTable`, a writer of the declared tables in the
-   catalogue dump's format (`tools/catalogue/catalogue.sql` in this
-   repository), with no database.
-2. **dxlib_module: print the permission table.** A function that reads the
-   role, privilege and grant tables the check reads and writes SpecArch's
-   permission table (ADR-050), with the gates the module's middleware has
-   on a setting declared by name.
+1. **dxlib: emit the model as a catalogue.** A service builds its DDL from
+   `NewModelDBTable`. Write its declared tables in the format of the
+   catalogue dump, with no database. The format is
+   `tools/catalogue/catalogue.sql` in this repository.
+2. **dxlib_module: print the permission table.** Write a function that reads
+   the role, privilege and grant tables that the check reads. It writes the
+   permission table of SpecArch (ADR-050). It declares by name the gates
+   that the middleware of the module has on a setting.
 3. **dxlib: declare idempotency on an endpoint**, if the owner wants it
-   checked: an endpoint field and an `x-dxlib-` key for the header that
-   carries the key. Optional; nothing in SpecArch waits on it.
+   checked. Add an endpoint field and an `x-dxlib-` key for the header that
+   carries the key. This is optional, and nothing in SpecArch waits on it.
 
 ### Go on `net/http` and the common routers
 
@@ -257,43 +266,46 @@ The pages reader (step 9) reads Next.js's `app/` folders without a parser,
 since the folders are the router. Four more routers are folders too, and
 come before the JavaScript reader because they need nothing but git:
 
-- Next.js `pages/`: one page per file, `[name]` a parameter,
-  `index` the folder's own route, `_app`, `_document` and the error pages
-  left out with a line, `pages/api/` files operations, each method a
-  `must` question until the JavaScript reader reads the handler.
-- Next.js `app/` route files (`route.ts` and the like): one path per file,
-  its methods a `must` question until the JavaScript reader reads the
+- Next.js `pages/`: one page per file. `[name]` is a parameter and `index`
+  is the route of the folder itself. `_app`, `_document` and the error pages
+  are left out with a line. Files under `pages/api/` are operations. Each
+  method is a `must` question until the JavaScript reader reads the handler.
+- Next.js `app/` route files (`route.ts` and the like): one path per file.
+  Its methods are a `must` question until the JavaScript reader reads the
   exported `GET`, `POST` and the rest.
-- Next.js `middleware.ts`, named `proxy.ts` from Next.js 16, beside `app/`
-  or `pages/`: its presence is a `must` question on every page and
-  operation it may cover, until the JavaScript reader reads its `matcher`
-  and checks.
-- Nuxt `pages/`, `server/api/` and `server/routes/`: `[id].vue` a
-  parameter, `[...slug].vue` a catch-all printed as a line (as the pages
-  reader does), `index.vue` the folder's own route, `loans.vue` beside a
-  `loans/` folder with an index page the parent of a nested route and a
-  line; `server/api/loans/[id].get.ts` an operation whose method is in the
-  file name, a file with no method a `must` question as for Next.js.
-  Global route middleware (`middleware/*.global.ts`) and
-  `server/middleware/` are asked as for `middleware.ts`.
-- A folder named `pages` is Next.js's or Nuxt's as the nearest
-  `package.json` names `next` or `nuxt`; when it does not say, the reader
-  reads `.vue` files as Nuxt's and asks.
+- Next.js `middleware.ts` beside `app/` or `pages/` has the name `proxy.ts`
+  from Next.js 16. Its presence is a `must` question on every page and
+  operation that it may cover. It stays so until the JavaScript reader reads
+  its `matcher` and checks.
+- Nuxt `pages/`, `server/api/` and `server/routes/`: `[id].vue` is a
+  parameter. `[...slug].vue` is a catch-all, printed as a line (as the pages
+  reader does). `index.vue` is the route of the folder itself. `loans.vue`
+  beside a `loans/` folder with an index page is the parent of a nested
+  route, and it prints a line. `server/api/loans/[id].get.ts` is an
+  operation whose method is in the file name. A file with no method is a
+  `must` question, as for Next.js. Global route middleware
+  (`middleware/*.global.ts`) and `server/middleware/` are asked as for
+  `middleware.ts`.
+- A folder named `pages` belongs to Next.js or Nuxt, as the nearest
+  `package.json` names `next` or `nuxt`. When it does not say, the reader
+  reads `.vue` files as Nuxt files and asks.
 
 ## Swift
 
-Read by SwiftSyntax (Apache-2.0, the parser the Swift toolchain's own
-tools use) in `readers/swift/`, a Swift package that pins swift-syntax
-exactly with `Package.resolved` committed (ADR-087). SwiftSyntax has no
-type checker and the alternative, `swiftc -dump-ast`, needs a full build
-and prints no stable format, so a type the source does not write is a
-question. `specarch facts swift` writes the reader, which the binary
-carries, into the user's cache, builds it there once and runs it on the
-tracked Swift files of a committed folder (ADR-116); the facts it writes are syntax (imports,
-types, properties, enum cases, functions, the calls its idiom table names,
-with their literal arguments and closures), and `specarch extract swift`
-turns them into elements. Property lists, `.xcconfig` files and Core Data
-models are read as data, in Go, at the dump's commit.
+SwiftSyntax reads Swift in `readers/swift/`. It is under Apache-2.0, and it
+is the parser that the tools of the Swift toolchain use. `readers/swift/` is
+a Swift package that pins swift-syntax exactly, with `Package.resolved`
+committed (ADR-087). SwiftSyntax has no type checker. The alternative,
+`swiftc -dump-ast`, needs a full build and prints no stable format. So a
+type that the source does not write is a question. `specarch facts swift`
+writes the reader, which the binary carries, into the cache of the user. It
+builds the reader there once and runs it on the tracked Swift files of a
+committed folder (ADR-116). The facts that it writes are syntax: imports,
+types, properties, enum cases and functions. They also hold the calls that
+its idiom table names, with their literal arguments and closures.
+`specarch extract swift` turns them into elements. Property lists,
+`.xcconfig` files and Core Data models are read as data, in Go, at the
+commit of the dump.
 
 | Surface | Source | Why |
 |---|---|---|
@@ -310,22 +322,22 @@ models are read as data, in Go, at the dump's commit.
 
 ## JavaScript and TypeScript
 
-One reader, inside the specarch binary (`internal/facts`), running the
-TypeScript compiler, which parses JavaScript, JSX, TypeScript and TSX, ES
-modules and CommonJS (ADR-089, ADR-116). The compiler is TypeScript 7's
-own Go source, typescript-go (Apache-2.0), copied into
+One reader, inside the specarch binary (`internal/facts`), runs the
+TypeScript compiler. The compiler parses JavaScript, JSX, TypeScript and
+TSX, ES modules and CommonJS (ADR-089, ADR-116). The compiler is the Go
+source of TypeScript 7 itself, typescript-go (Apache-2.0). It is copied into
 `third_party/typescript-go` at a pinned tag, since upstream keeps it under
-`internal/` with no public Go API; the reader needs no Node and no
-package. A program is built over the project's tracked files only, with
-no `node_modules`, so the checker resolves the project's own types and the
-types that come with TypeScript, and a type from a package is a question.
-The TypeScript compiler was chosen over tree-sitter for that type checker
-and because it is the parser every TypeScript tool uses. `specarch facts
-javascript` runs it on a committed folder, and its file system refuses to
-read any file it was not given, so a package's names are known only by the import that names
-them; the idiom table keys on that import. The facts are syntax with what
-the checker resolves: a name's import and declaration, and types as the
-source states them, from TypeScript or from JSDoc.
+`internal/` with no public Go API. The reader needs no Node and no package.
+It builds a program over the tracked files of the project only, with no
+`node_modules`. So the checker resolves the types of the project and the
+types that come with TypeScript. A type from a package is a question. We
+chose the TypeScript compiler over tree-sitter for that type checker. Every
+TypeScript tool also uses this parser. `specarch facts javascript` runs it
+on a committed folder. Its file system refuses to read any file that it was
+not given. So the names of a package are known only by the import that names
+them, and the idiom table keys on that import. The facts are syntax with
+what the checker resolves. That is the import and declaration of a name, and
+types as the source states them, from TypeScript or from JSDoc.
 
 | Surface | Source | Why |
 |---|---|---|
@@ -344,60 +356,62 @@ source states them, from TypeScript or from JSDoc.
 **What plain JavaScript loses without types.** The parser reads the same
 syntax, and the facts it cannot give become questions at the entry:
 
-- a request or response body's shape when no validation schema states it:
-  the properties a handler reads (`req.body.title`) are fields known only
-  by name, and their types a `must` question;
+- the shape of a request or response body when no validation schema states
+  it. The properties that a handler reads (`req.body.title`) are fields
+  known only by name. Their types are a `must` question;
 - every field's type and nullability in a model or a form with no schema;
 - a union of literal strings that TypeScript would read as an enum;
-- a component's props, so a field a page passes to a component library is
-  known by name only;
+- the props of a component, so only the name of a field is known when a page
+  passes it to a component library;
 - what an API client function returns;
 - which exported function is a handler where the file name does not say;
 - the target of a `require` or a dynamic `import()` with a computed
-  argument, and an export assigned at run time (`module.exports[name]`),
-  each a question at its line.
+  argument, and an export assigned at run time (`module.exports[name]`).
+  Each is a question at its line.
 
-JSDoc types are read as stated only where the project's `jsconfig.json`
-or `tsconfig.json` has `checkJs` on, since only then does the compiler
-check them against the code; otherwise each is a `should` question quoting
-the comment. TypeScript's `number` has no width either, so a width is a
-question in both languages, as it is for an OpenAPI number with no format.
+JSDoc types are read as stated only where the `jsconfig.json` or
+`tsconfig.json` of the project has `checkJs` on. Only then does the compiler
+check them against the code. Otherwise each is a `should` question that
+quotes the comment. `number` of TypeScript has no width either. So a width
+is a question in both languages, as it is for an OpenAPI number with no
+format.
 
 ### Next.js, read with the JavaScript reader
 
-Once the folders of the earlier step are read, the JavaScript reader reads
-their content: `extract pages` is given the dump of the folder that holds
-the router with `--facts` (ADR-090), so one tree holds the routes the
+When the folders of the earlier step are read, the JavaScript reader reads
+their content. `extract pages` is given the dump of the folder that holds
+the router with `--facts` (ADR-090). So one tree holds the routes that the
 folders give and what the code says of them:
 
 - route handlers' and API routes' exported methods, each an operation;
-- server actions (`'use server'` functions and files) called from a form,
-  each an operation by the function's name at the route of the page that
-  shows the form, method POST, with a `must` question on the path, since
-  a server action has none of its own and Next.js posts it to that page;
-- `middleware.ts`'s `matcher` with literal patterns, and the checks in it
-  through a function the implementation file names; anything else is a
-  `must` question on every route it may cover;
-- `generateStaticParams` with literal values, named in the question on a
-  route file's parameters and printed as a line on a page, which holds no
-  parameter's values;
+- server actions (`'use server'` functions and files) called from a form.
+  Each is an operation with the name of the function, at the route of the
+  page that shows the form, method POST. It has a `must` question on the
+  path, since a server action has none of its own and Next.js posts it to
+  that page;
+- the `matcher` of `middleware.ts` with literal patterns, and the checks in
+  it through a function that the implementation file names. Anything else is
+  a `must` question on every route that it may cover;
+- `generateStaticParams` with literal values. The question on the parameters
+  of a route file names them. On a page they are printed as a line, because
+  the page holds no values of parameters;
 - `page.schema.ts` beyond the JSON5 subset the pages reader holds now, its
   imported constants resolved where they are in the files read.
 
 ## Vue and Nuxt
 
-Vue single-file components are split by the JavaScript reader's own Vue
-reader (ADR-091, ADR-116), which reads a component as Vue 3's
-`@vue/compiler-sfc` parses it: its top-level blocks, and its template as
-HTML with Vue's directives, interpolations and entities, every position
-in UTF-16 code units. Their script blocks are read by the TypeScript
-compiler as a file that keeps every line and column of the `.vue` file.
-The dump names the Vue reader and its version, and `specarch extract`
-refuses a dump another version split. tree-sitter-vue was left for the
-same reasons as tree-sitter. Plain Vue with vue-router is read by `extract
-javascript`; Nuxt's folders by `extract pages --facts`, as Next.js's are.
-The components of a UI library that bind a field or name a column are
-named once in the implementation file, under `bindings.ui.components`.
+The own Vue reader of the JavaScript reader splits Vue single-file
+components (ADR-091, ADR-116). It reads a component as `@vue/compiler-sfc`
+of Vue 3 parses it. That covers its top-level blocks and its template as
+HTML with the directives, interpolations and entities of Vue. Every position
+is in UTF-16 code units. The TypeScript compiler reads their script blocks
+as a file that keeps every line and column of the `.vue` file. The dump
+names the Vue reader and its version. `specarch extract` refuses a dump that
+another version split. We left tree-sitter-vue for the same reasons as
+tree-sitter. `extract javascript` reads plain Vue with vue-router.
+`extract pages --facts` reads the folders of Nuxt, as it reads those of
+Next.js. You name the components of a UI library that bind a field or name a
+column once in the implementation file, under `bindings.ui.components`.
 
 | Surface | Source | Why |
 |---|---|---|
@@ -410,16 +424,17 @@ named once in the implementation file, under `bindings.ui.components`.
 
 ## Dart and Flutter
 
-Read by the analyzer package 14.4.0 (BSD-3-Clause, the parser of the Dart
-SDK's own tools), pinned exactly, in `readers/dart/`, a Dart package with
-`pubspec.lock` committed, using `parseString`, which gives syntax without
-resolving packages; a resolved unit needs `pub get` and the pub cache,
-which is no commit (ADR-092). `specarch facts dart` writes the reader,
-which the binary carries, into the user's cache, runs `dart pub get
---enforce-lockfile` there once and runs it on the tracked Dart files of a
-committed folder (ADR-116), and `specarch extract dart`
-reads the dump. A file a code generator wrote (`.g.dart`, `.freezed.dart`)
-is listed and not read.
+The analyzer package 14.4.0 reads Dart in `readers/dart/`. It is under
+BSD-3-Clause, and it is the parser of the tools of the Dart SDK itself.
+`readers/dart/` is a Dart package with `pubspec.lock` committed, and it pins
+the package exactly. It uses `parseString`, which gives syntax without
+resolving packages. A resolved unit needs `pub get` and the pub cache, which
+is no commit (ADR-092). `specarch facts dart` writes the reader, which the
+binary carries, into the cache of the user. It runs
+`dart pub get --enforce-lockfile` there once and runs the reader on the
+tracked Dart files of a committed folder (ADR-116). `specarch extract dart`
+reads the dump. A file that a code generator wrote (`.g.dart`,
+`.freezed.dart`) is listed and not read.
 
 | Surface | Source | Why |
 |---|---|---|
@@ -434,21 +449,21 @@ is listed and not read.
 
 ## Why this order
 
-1. **dxlib's emitted document** first: most of the owner's Go services are
-   on dxlib, the document exists, and reading `x-dxlib-privileges` is a
-   change to a reader that is built.
-2. **Go source** next, dxlib first: the first project to need extract is a
-   Go service, the parser is in the standard library, and the reader runs
+1. **The emitted document of dxlib** first. Most of the Go services of the
+   owner are on dxlib and the document exists. Reading `x-dxlib-privileges`
+   is a change to a reader that is built.
+2. **Go source** next, dxlib first. The first project that needs extract is
+   a Go service. The parser is in the standard library. The reader runs
    inside `specarch` with no new toolchain, dump format or scan.
-3. **The file-system routers that need no parser**: they extend the pages
-   reader with git alone, and the first project's front end is Next.js.
-4. **Swift** before JavaScript, as the owner ordered and as the current
-   work on phone and Mac applications needs; it brings the code-facts
-   format and the first program under `readers/`.
-5. **JavaScript and TypeScript**, then **Next.js content** on it: the
+3. **The file-system routers that need no parser**. They extend the pages
+   reader with git alone. The front end of the first project is Next.js.
+4. **Swift** before JavaScript, as the owner ordered. The current work on
+   phone and Mac applications needs it. It brings the code-facts format and
+   the first program under `readers/`.
+5. **JavaScript and TypeScript**, then **Next.js content** on it. The
    content of route files, server actions and middleware needs the
-   JavaScript reader, so it cannot come earlier.
-6. **Vue and Nuxt** after Next.js: they add a second parser on top of the
+   JavaScript reader. So it cannot come earlier.
+6. **Vue and Nuxt** after Next.js. They add a second parser on top of the
    JavaScript reader, and the pages reader already reads a Next.js tree.
 7. **Dart and Flutter** last, as the owner ordered.
 

@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 261 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 238 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -19278,72 +19278,65 @@ Status: proposed, 2026-10-26.
 
 Rests on: [ADR-121](#adr-121-a-field-may-say-generateddefault-an-entitys-mapping-lists-its-tables-plain-indexes-the-database-reader-writes-them-into-an-implementation-fragment-and-a-list-served-two-ways-is-two-operations-named-after-one-handler), [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every-specarch-format-read-beside-every-earlier-version-with-two-keys-renamed-and-deprecated-the-schemas-conditionals-made-to-require-the-key-they-read-and-specarch-upgrade-to-move-a-file), [ADR-193](#adr-193-a-specification-declares-its-time-zone-once-timezone-at-the-root-of-the-design-an-iana-time-zone-database-name-and-a-date-or-a-wall-clock-reading-becomes-an-instant-only-in-it-at-on-a-date-is-the-first-instant-of-that-day-a-validity-bounded-by-a-date-expires-at-that-days-end-date-of-an-instant-is-the-date-in-that-zone-and-each-place-that-needs-the-zone-without-it-is-time_zone).
 
-Context: A field of format date-time is an instant, RFC 3339, and the
+Context: A field of format date-time is an instant, RFC 3339. The
 type-rendering idiom keeps it in TIMESTAMP WITH TIME ZONE,
-DATETIMEOFFSET or fixed-width UTC text; the validator refuses an
-expression literal written without its offset and does not check a
-field's default or examples. Nothing
-says that this is the rule, nothing lets a specification hold a
-wall-clock reading that is not an instant, and a field has no why.
-The owner said on 2026-10-26 that a date-time must carry its time
-zone everywhere in SpecArch, except one with a valid reason not to,
-declared as such with the reason, shown in documents; that a
-zoneless date-time without a reason is a problem at the entry, read
-and never refused; and that a plain date stays a date. ISO 8601
-writes a time with a zone designator or without one, local time;
-RFC 3339 requires the offset and rejects unqualified local time for
-the Internet; RFC 9557 adds the IANA zone name because an offset is
-not a zone; SQL has TIMESTAMP WITH TIME ZONE and TIMESTAMP without,
-and PostgreSQL's timestamp without time zone silently ignores a
-zone a literal carries.
+DATETIMEOFFSET or fixed-width UTC text. The validator refuses an
+expression literal written without its offset. It does not check a
+field's default or examples. Nothing says that this is the rule.
+Nothing lets a specification hold a wall-clock reading that is not an
+instant, and a field has no why. The owner said three things on
+2026-10-26. A date-time must carry its time zone everywhere in
+SpecArch. The exception is one with a valid reason not to, declared as
+such with the reason, and shown in documents. A zoneless date-time
+without a reason is a problem at the entry, read and never refused. A
+plain date stays a date. ISO 8601 writes a time with a zone
+designator, or without one as local time. RFC 3339 requires the offset
+and rejects unqualified local time for the Internet. RFC 9557 adds the
+IANA zone name, because an offset is not a zone. SQL has TIMESTAMP
+WITH TIME ZONE and TIMESTAMP without. PostgreSQL's timestamp without
+time zone silently ignores a zone that a literal carries.
 
-Decision: A date-time is an instant: written with its offset, two writings of
-one instant one value, the offset not kept, rendered as the stack's
-zone-aware type; a default or examples value of a date-time field
-written without its offset is the warning time_zone at the value,
-a warning since a 1.0 file may hold one. A wall-clock date and time
-is format local-date-time, ISO 8601 local time with no offset,
-rendered as the zoneless type, SQL's TIMESTAMP without time zone,
-and allowed only on a field that carries why; the technical
-specification shows the why beside the field; a local-date-time
-field without why is the error time_zone at the field. The cases
-held valid: a future wall-clock time at a place, an appointment, an
-opening hour, a recurring hour, whose instant is not known today
-because the zone's rules may change and whose people meant the
-clock on the wall; and a reading from an outside system that has
-none, kept as it came because an offset invented would claim what
-is not known. A value whose meaning is the calendar is a date and
-needs no reason; a time of day is a clock reading with no date and
-no zone, as today. A time zone is format time-zone, a name of the
-IANA Time Zone Database, the form the root timeZone takes
-(ADR-193); a default or example that is no such name is time_zone at the
-value, an error, since the format is new. The validator checks that why is present, not what
-it says. The schema takes local-date-time and time-zone into the
-format list, as it took uint64 and decimal, and why onto a field.
+Decision: A date-time is an instant. It is written with its offset, and two
+writings of one instant are one value. The offset is not kept. It is
+rendered as the stack's zone-aware type. A default or examples value
+of a date-time field can be written without its offset. That is the
+warning time_zone at the value, a warning since a 1.0 file may hold
+one. A wall-clock date and time is format local-date-time, ISO 8601
+local time with no offset. It is rendered as the zoneless type, SQL's
+TIMESTAMP without time zone. It is allowed only on a field that
+carries why. The technical specification shows the why beside the
+field. A local-date-time field without why is the error time_zone at
+the field. Two cases are held valid. The first is a future wall-clock
+time at a place: an appointment, an opening hour, a recurring hour.
+Its instant is not known today, because the zone's rules may change
+and its people meant the clock on the wall. The second is a reading
+from an outside system that has none. It is kept as it came, because
+an invented offset would claim what is not known. A value whose
+meaning is the calendar is a date and needs no reason. A time of day
+is a clock reading with no date and no zone, as today. A time zone is
+format time-zone, a name of the IANA Time Zone Database, the form that
+the root timeZone takes (ADR-193). A default or example that is no
+such name is time_zone at the value, an error, since the format is
+new. The validator checks that why is present, not what it says. The
+schema takes local-date-time and time-zone into the format list, as it
+took uint64 and decimal, and why onto a field.
 
-Consequences: Two formats and why on a field in the design and fragment design
-schemas; the rule time_zone in both builds; the type-rendering idiom
+Consequences: The design and fragment design schemas gain two formats and why on a
+field. Both builds gain the rule time_zone. The type-rendering idiom
 gains the zoneless type and the zone type per stack, a 1.x of the
-idiom, and the implementation files their rows; docs/conventions.md
-Types takes the rule. No file written today holds either format,
-and no default or example in this repository lacks its offset, so nothing becomes a problem. date() of an instant, which
-the Go build reads at the written offset today and the Swift build
-in UTC, reads UTC without a timeZone and the zone with one
-(ADR-193), so a worked example or a test record over an instant
-written with an offset other than Z whose date differs in UTC may
-change its outcome; none in this repository does. The step is the
-minor one of the state machines, which are designed and not yet
-built and have no release assigned yet.
+idiom, and the implementation files gain their rows.
+docs/conventions.md Types takes the rule. No file written today holds
+either format, and no default or example in this repository lacks its
+offset. So nothing becomes a problem. The Go build reads date() of an
+instant at the written offset today, and the Swift build reads it in
+UTC. Both now read UTC without a timeZone, and the zone with one
+(ADR-193). A worked example or a test record can be over an instant
+written with an offset other than Z whose date differs in UTC. Its
+outcome may change. None in this repository does. The step is the
+minor one of the state machines, which are designed and not yet built
+and have no release assigned yet.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 58 words, more than 25 for a description; sentence 4 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 55 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/consequences]
-
-**Insight:** The instant is the default and keeps its format because it is what date-time has always meant in JSON Schema and OpenAPI, RFC 3339's date-time, and because every value a system records happened at an instant; a wall-clock reading is the exception that needs a word, so the exception carries the format and the reason, not the rule. The local form is a format of its own and not a key beside date-time, such as zone: none, because the two are different types with different renderings and different operations, as SQL's two TIMESTAMPs are, and a format is where a type is said; it is named local-date-time after ISO 8601's local time and the type the languages call so. The reason is why and not a fixed list of reasons because the valid cases are two and their wording is the specification's, and why is the one word SpecArch has for a reason; a field gains why for it, which every element already has. The offset written is not kept because an instant has none of its own and keeping it would make equal instants unequal values, and a value that needs the zone it was meant in holds a time-zone field beside it. A zone is a name and not an offset because only the name survives a change of the rules, RFC 9557's reason; time-zone is a format so that both validators check the name against the database their platform ships and report one that is not there. A past event written as local is not a valid case because it happened at an instant, and the server's zone is not a reason because it is the implementation's. Compiler test: a local-date-time without why is time_zone at the field and the field is read, rendered and drawn; acceptance test: making a wall-clock field an instant is one format changed and one why removed, and the problems file lists where the value is compared.
+**Insight:** The instant is the default and keeps its format. It is what date-time has always meant in JSON Schema and OpenAPI, RFC 3339's date-time. Every value that a system records happened at an instant. A wall-clock reading is the exception that needs a word. So the exception carries the format and the reason, not the rule. The local form is a format of its own, and not a key beside date-time such as zone: none. The two are different types with different renderings and different operations, as SQL's two TIMESTAMPs are. A format is where a type is said. It is named local-date-time after ISO 8601's local time and the type that the languages call so. The reason is why, and not a fixed list of reasons. The valid cases are two, and their wording is the specification's. why is the one word that SpecArch has for a reason. A field gains why for it, which every element already has. The offset written is not kept, because an instant has none of its own. Keeping it would make equal instants unequal values. A value that needs the zone it was meant in holds a time-zone field beside it. A zone is a name and not an offset, because only the name survives a change of the rules, RFC 9557's reason. time-zone is a format, so both validators check the name against the database that their platform ships. They report a name that is not there. A past event written as local is not a valid case, because it happened at an instant. The server's zone is not a reason, because it is the implementation's. Compiler test: a local-date-time without why is time_zone at the field, and the field is read, rendered and drawn. Acceptance test: making a wall-clock field an instant is one format changed and one why removed. The problems file lists where the value is compared.
 
 **Note:** From ISO 8601-1, Date and time, Representations for information interchange, Part 1, Basic rules, 2019, clause 5.3, Time of day: A time of day is written with a UTC designator or a difference from UTC, or without either, in which case it is local time. <https://www.iso.org/standard/70907.html>
 
@@ -19361,261 +19354,250 @@ built and have no release assigned yet.
 
 Status: proposed, 2026-10-27.
 
-Context: validate evaluates each worked example of an algorithm and reports
-only an example that does not hold, with the value the formula gave.
-Nothing shows the result of an example that holds, the values that
-led to a wrong one, or what a formula not yet written into the
-specification would give on the examples it holds; a person working
-a rule out, or an editor checking a proposed formula, computes it by
-hand or edits the specification to see. CEL's reference
-implementation, cel-go, can track the value of every sub-expression
-it evaluates by the expression's ID (its state tracking), and can
-evaluate every branch whatever the result (its exhaustive
-evaluation), for debugging; a sub-expression has no text of its own
-there, only an ID and a position. The parser of the Go build is
-cel-go's, which gives a start position and no end, and the Swift
+Context: validate evaluates each worked example of an algorithm. It reports
+only an example that does not hold, with the value that the formula
+gave. Nothing shows the result of an example that holds, or the values
+that led to a wrong one. Nothing shows what a formula not yet written
+into the specification would give on the examples that it holds. A
+person who works a rule out, or an editor that checks a proposed
+formula, computes it by hand or edits the specification to see. CEL's
+reference implementation, cel-go, can track the value of every
+sub-expression that it evaluates by the expression's ID (its state
+tracking). For debugging, it can evaluate every branch whatever the
+result (its exhaustive evaluation). A sub-expression has no text of
+its own there, only an ID and a position. The parser of the Go build
+is cel-go's, which gives a start position and no end. The Swift
 build's parser is its own.
 
-Decision: specarch try evaluates one algorithm with the validator's
-evaluator, on each worked example, on one by --example, or once on
---inputs, and records each operation and call after its operands,
-in the order computed: its sub-expression and the value it gave. A
-literal and a name are no step, the operand of && or || not read
-and the branch of ?: not taken are none, as cel-go's state tracking
-without exhaustive evaluation records them. A step's sub-expression
-is written from the parsed tree in the subset's own form: the
-operators with one space either side, a call as name(arguments, ...),
-parentheses only where the precedence of CEL's grammar needs them, a
-double literal with its point; the same text in both builds. A
-value is written as a worked example writes it, so it can be copied
-into one: a decimal in quotes at the scale the type check gives that
-sub-expression, and one of no fixed scale, the result of /, with the
-places it needs up to 20, rounded half away from zero past them; a
-date, an instant, a time of day and a duration in quotes, the
-duration in ISO 8601's day-and-time form (P14D, P1DT6H, PT1H30M); a
-double in the shortest form that reads back, a whole one below 1e21
-with its digits, with an exponent below 1e-4 and from 1e16; a number
-and a bool as they are. --inputs is a YAML mapping written as an example's inputs
-are, read by the same rules. --file is a design fragment holding
-algorithms; the algorithm of that name in it takes the place of the
-specification's key by key, the keys it does not give kept, and the
-specification is validated with it in place, its problems lines at
-the file. The text lines are printed by both builds; --json, in
-the Go build as for every command, adds the evaluations as data.
+Decision: specarch try evaluates one algorithm with the validator's evaluator.
+It does so on each worked example, on one by --example, or once on
+--inputs. It records each operation and call after its operands, in
+the order computed: its sub-expression and the value that it gave. A
+literal and a name are no step. The operand of && or || not read, and
+the branch of ?: not taken, are no steps. That is how cel-go's state
+tracking without exhaustive evaluation records them. A step's
+sub-expression is written from the parsed tree in the subset's own
+form, with the same text in both builds. The operators have one space
+either side. A call is name(arguments, ...). Parentheses are only
+where the precedence of CEL's grammar needs them. A double literal has
+its point. A value is written as a worked example writes it, so it can
+be copied into one. A decimal is in quotes, at the scale that the type
+check gives that sub-expression. A decimal of no fixed scale, the
+result of /, has the places that it needs up to 20, rounded half away
+from zero past them. A date, an instant, a time of day and a duration
+are in quotes. The duration is in ISO 8601's day-and-time form (P14D,
+P1DT6H, PT1H30M). A double is in the shortest form that reads back. A
+whole double below 1e21 is written with its digits. A double below
+1e-4, and one from 1e16, is written with an exponent. A number and a
+bool are written as they are. --inputs is a YAML mapping written as an
+example's inputs are, and read by the same rules. --file is a design
+fragment that holds algorithms. The algorithm of that name in it takes
+the place of the specification's algorithm, key by key. The keys that
+it does not give are kept. The specification is validated with it in
+place, and its problems lines are at the file. Both builds print the
+text lines. --json, in the Go build as for every command, adds the
+evaluations as data.
 
-Consequences: The evaluator of both builds takes an optional recorder and the
-type checker an optional table of each node's type; validate is
-unchanged. A transition's when and set, once the state machines are
-built, and a call's mapping (S5 of the authoring plan) are tried by
-the same recorder in later items. An editor runs specarch try --json
-on save and for each proposal.
+Consequences: The evaluator of both builds takes an optional recorder, and the type
+checker takes an optional table of each node's type. validate does not
+change. Later items use the same recorder to try a transition's when
+and set, once the state machines are built. They also use it for a
+call's mapping (S5 of the authoring plan). An editor runs specarch try
+--json on save and for each proposal.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 57 words, more than 25 for a description; sentence 3 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 110 words, more than 25 for a description; sentence 6 has 45 words, more than 25 for a description; sentence 7 is in the passive voice ("are printed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 9 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 2 is in the passive voice ("are tried by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/consequences]
-
-**Insight:** The steps in evaluation order because that is the order a person checks a computation by hand, each line using only what the lines above gave. Without the untaken branches because their value did not make the result, and computing one may fail where the formula does not (a division the condition guards), so exhaustive evaluation would print an error the formula never meets. A literal or a name is no step because its value is written in the expression or in the inputs line. The text written from the tree, not cut from the source, because neither parser gives a sub-expression's end, the source's parentheses and spacing would differ between the two builds' readings, and a written form is the same bytes in both; the alternative of positions alone lost because a person reads text, and the editor can still place a step by the column the problems lines use. A decimal at its checked scale because the subset tracks it (ADR-004) and the result is written at that scale, so 90 × 0.50 reads "45.00", as the example's own note writes it. A decimal of no fixed scale to 20 places because the Swift build holds a decimal to 38 digits and the Go build exactly, so a third differs in its last digits between them, and 20 places is more than any money or rate a specification states while both builds agree to it. A duration with its days because the subset reads P14D (ADR-004) and a worked example of a loan period writes it so, where PT336H says the same in a form nobody writes. --inputs as YAML because an example's inputs are YAML and a tried input becomes an example by copying it, one way to write a value; separate options per input lost because a decimal must stay a string, which a shell word cannot say. --file key by key because the question an idea asks is what a new formula gives on the examples already agreed, and a whole algorithm to copy would invite a second copy of the examples to drift; a bare formula lost because a proposal may also change an input's type or add an example. Validating with the proposal in place keeps one checker, so a proposal is held to the rules a written formula is.
+**Insight:** The steps are in evaluation order, because that is the order in which a person checks a computation by hand. Each line uses only what the lines above gave. The untaken branches are left out, because their value did not make the result. Computing one may fail where the formula does not (a division that the condition guards). So exhaustive evaluation would print an error that the formula never meets. A literal or a name is no step, because its value is written in the expression or in the inputs line. The text is written from the tree, not cut from the source. Neither parser gives a sub-expression's end. The source's parentheses and spacing would differ between the two builds' readings. A written form is the same bytes in both. The alternative of positions alone lost, because a person reads text. The editor can still place a step by the column that the problems lines use. A decimal is at its checked scale, because the subset tracks it (ADR-004) and the result is written at that scale. So 90 × 0.50 reads "45.00", as the example's own note writes it. A decimal of no fixed scale goes to 20 places. The Swift build holds a decimal to 38 digits and the Go build holds it exactly. So a third differs in its last digits between them. 20 places is more than any money or rate that a specification states, and both builds agree to it. A duration has its days, because the subset reads P14D (ADR-004) and a worked example of a loan period writes it so. PT336H says the same in a form that nobody writes. --inputs is YAML, because an example's inputs are YAML and a tried input becomes an example by copying it. That is one way to write a value. Separate options per input lost, because a decimal must stay a string, which a shell word cannot say. --file works key by key. The question that an idea asks is what a new formula gives on the examples already agreed. A whole algorithm to copy would invite a second copy of the examples to drift. A bare formula lost, because a proposal may also change an input's type or add an example. Validating with the proposal in place keeps one checker. So a proposal is held to the rules that a written formula is.
 
 ### ADR-196: An idea is a record of its own beside change, defect and incident, with the change record's decision block, a status a person sets, and became naming what it turned into; only an open idea's about is checked
 
 Status: proposed, 2026-10-27.
 
-Context: A specification is written from proposals given piece by piece: in a
-conversation, a row of a table, a worked example, a passage of a
-document, code, a recording, a review comment or a guided
-walkthrough, a step-by-step interview over the specification. Each
-is discussed, then taken in or dropped by a person. Before it is taken in the
-specification says nothing about it, so it has no place there; a
-change request is the record of a request for an approved
-specification to be different and needs affects, which a proposal
-for something not yet written does not have. An editor can keep the
-proposals in a file of its own, but then validate does not check
-them and no other reader of the specification sees them.
+Context: A specification is written from proposals given piece by piece. A
+proposal comes in a conversation, a row of a table, a worked example
+or a passage of a document. It can be code, a recording or a review
+comment. It can also come in a guided walkthrough, a step-by-step
+interview over the specification. A person discusses each one, then
+takes it in or drops it. Before it is taken in, the specification says
+nothing about it, so it has no place there. A change request is the
+record of a request for an approved specification to be different. It
+needs affects, which a proposal for something not yet written does not
+have. An editor can keep the proposals in a file of its own. But then
+validate does not check them, and no other reader of the specification
+sees them.
 
-Decision: A record of kind idea, in records/ideas/, named by its ID, in the
-record format 1.0 (a 1.x minor only adds, and a new kind is an
-addition). It holds statement, raised, raisedBy (a role, when a
-person gave it), inputMode (chat, table, example, document, code,
-voice, review, walkthrough), cites (citations of declared sources, the shape an
-element's cites has), location (where in what it came from when
-that is no declared source), about (a requirement ID or a #/
-pointer), text (the proposed YAML) and status (proposed, discussed,
-accepted, rejected, question). A decided idea carries decision with
-by, date, outcome and why, the change record's block, its outcome
-accepted or rejected; became names, each by ID, the decision, the
-question, the change request or the defect it turned into.
+Decision: A record of kind idea is in records/ideas/, named by its ID, in the
+record format 1.0. A 1.x minor only adds, and a new kind is an
+addition. It holds these keys. statement, raised, and raisedBy (a
+role, when a person gave it). inputMode (chat, table, example,
+document, code, voice, review, walkthrough). cites (citations of
+declared sources, the shape that an element's cites has). location
+(where in what it came from, when that is no declared source). about
+(a requirement ID or a #/ pointer). text (the proposed YAML). status
+(proposed, discussed, accepted, rejected, question). A decided idea
+carries decision with by, date, outcome and why, the change record's
+block. Its outcome is accepted or rejected. became names, each by ID,
+the decision, the question, the change request or the defect that it
+turned into.
 
-The validator checks roles, sources, decisions, questions, changes
-and defects named as record_ref; a question is still one when a
-decision answers it, since an answered question leaves the
-specification. about is checked only while the idea is open
-(proposed, discussed, question), and then may name an element not
-yet there under an element that is, or #/<section>/<name> under a
-section of the meta-model. idea_decision: an accepted or rejected
-idea needs the decision with that outcome. idea_question: an idea
-whose status is question names the question under became.
+The validator checks roles, sources, decisions, questions, changes and
+defects named as record_ref. A question is still one when a decision
+answers it, since an answered question leaves the specification. about
+is checked only while the idea is open (proposed, discussed,
+question). Then it may name an element not yet there under an element
+that is, or #/<section>/<name> under a section of the meta-model.
+idea_decision: an accepted or rejected idea needs the decision with
+that outcome. idea_question: an idea whose status is question names
+the question under became.
 
-A decision never names the idea it came from, since the
-specification never points at its records; decision why and
-decision rests read the ideas' became and print "from idea" with
-their IDs on the decision's line.
+A decision never names the idea that it came from, since the
+specification never points at its records. decision why and decision
+rests read the ideas' became, and print "from idea" with their IDs on
+the decision's line.
 
-Consequences: An editor stores ideas as records and validate shows their problems
-with the others. The decision a proposal became leads back to it.
-The example the chat says a proposal should pass is not part of the
-record: it is the chat's, and an example that is taken in is
-written into the specification.
+Consequences: An editor stores ideas as records, and validate shows their problems
+with the others. The decision that a proposal became leads back to it.
+The chat can say which example a proposal should pass. That example is
+not part of the record: it is the chat's. An example that is taken in
+is written into the specification.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-196.yaml#/decisions/ADR-196/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 8 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-196.yaml#/decisions/ADR-196/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 is in the passive voice ("is checked by"); put who acts first; sentence 3 has 100 words, more than 25 for a description; sentence 5 has 53 words, more than 25 for a description; sentence 7 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-196.yaml#/decisions/ADR-196/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-196.yaml#/decisions/ADR-196/consequences]
-
-**Insight:** A record of its own, not a change request, because a change request is a request against an approved specification and the one way to say one thing holds only if the two stay apart: an idea comes before the specification says anything. Records, not an editor's file, because a record is checked by validate and read by every tool, which is what keeps a dropped idea traceable. The keys differ from the first list of fields in three places, each to keep one key to one meaning across the record kinds: inputMode, not source, since source is a declared source in a citation, the reason the handover's source became sourceDelivery in 1.0.0; text, not proposed, since proposed is a value of status; the decision block, not reason and decidedBy, since a change record's reason is why it is asked for, while the idea's reason would be why it was turned down, and the change record already holds who decided, when, the outcome and why in one block. status, not state, as every other record names it. about is not checked once the idea is decided because an accepted or rejected idea is history: the element it was about may be renamed or removed later, and an error that appears on an old record the day the specification moves on would be one nobody can settle without rewriting the record. A change record makes the same split between an open change and a done one. walkthrough is a mode of its own, not chat, because a walkthrough asks its questions in the specification's order, element by element, so the idea's source is the step it was asked at; recorded as chat, that source reads as a free conversation and the reviewer cannot tell which step to go back to.
+**Insight:** It is a record of its own, not a change request. A change request is a request against an approved specification. The one way to say one thing holds only if the two stay apart: an idea comes before the specification says anything. It is a record, not an editor's file, because validate checks a record and every tool reads it. That keeps a dropped idea traceable. The keys differ from the first list of fields in three places. Each difference keeps one key to one meaning across the record kinds. The first is inputMode, not source. source is a declared source in a citation, which is why the handover's source became sourceDelivery in 1.0.0. The second is text, not proposed, since proposed is a value of status. The third is the decision block, not reason and decidedBy. A change record's reason is why it is asked for, while the idea's reason would be why it was turned down. The change record already holds who decided, when, the outcome and why in one block. status, not state, is used, as every other record names it. about is not checked once the idea is decided, because an accepted or rejected idea is history. The element that it was about may be renamed or removed later. An error could then appear on an old record on the day the specification moves on. Nobody could settle it without rewriting the record. A change record makes the same split between an open change and a done one. walkthrough is a mode of its own, not chat. A walkthrough asks its questions in the specification's order, element by element. So the idea's source is the step that it was asked at. Recorded as chat, that source reads as a free conversation, and the reviewer cannot tell which step to go back to.
 
 ### ADR-197: A role names its home page, signedIn is a reserved permission every signed-in caller holds, a field's mode may follow a permission, and the gaps in the navigation are warnings
 
 Status: proposed, 2026-10-27.
 
-Context: A specification of screens is best written by going through the
-application in the order a person meets it: how they sign in, what
-they see first, which menu entries and actions each role has, what
-each form asks and where each button leads. Four things a person
-going through it asks had no place. What a role is shown first was
-left to the menu. Pages every person has whatever their role, such
-as their own profile, needed a permission granted to every role by
-name, so a new role that was not given it lost them. A field one
-role may change and another may only read needed two pages, since
-readOnlyWhen and hiddenWhen read the record, not the caller. And a
-page nothing leads to, a role with no menu entry, or a form that
-says nothing of where it leads once sent was found only by a reader.
+Context: The best way to write a specification of screens is to go through the
+application in the order in which a person meets it. That is how they
+sign in, what they see first, and which menu entries and actions each
+role has. It is also what each form asks and where each button leads.
+Four things that a person going through it asks had no place. What a
+role is shown first was left to the menu. Some pages every person has
+whatever their role, such as their own profile. These needed a
+permission granted to every role by name. So a new role that was not
+given it lost them. Sometimes one role may change a field and another
+may only read it. That needed two pages, since readOnlyWhen and
+hiddenWhen read the record, not the caller. Only a reader found three
+gaps. They were a page that nothing leads to and a role with no menu
+entry. The third was a form that says nothing of where it leads once
+sent.
 
-Decision: roles.<role>.home names the page a holder of the role is shown after
-signing in and when opening the application: a page without route
-parameters the role may open (role_home otherwise). A person holding
-several roles is shown the home of the first of them, in the order
-the session answers them, that has one.
+Decision: roles.<role>.home names the page that a holder of the role is shown
+after signing in and when opening the application. It is a page
+without route parameters that the role may open (role_home otherwise).
+A person can hold several roles. That person is shown the home of the
+first of them that has one, in the order in which the session answers
+them.
 
 signedIn is a reserved permission beside public and nobody, declared
-under permissions like them: every caller holds it once signed in,
-people and clients alike, and no role grants it (reserved_name when
-one lists it). It cannot be implied or imply, and a set of
-separationOfDuties cannot name it, as public cannot. Its derived
-cases refuse a caller who is not signed in and, with a session, one
-whose session has expired. The permission name pattern admits it as
-the one name with a capital, so no specification written before it
-can have declared a permission of that name.
+under permissions like them. Every caller holds it once signed in,
+people and clients alike. No role grants it (reserved_name when one
+lists it). It cannot be implied or imply, and a set of
+separationOfDuties cannot name it, as public cannot. Its derived cases
+refuse a caller who is not signed in. With a session, they also refuse
+a caller whose session has expired. The permission name pattern admits
+it as the one name with a capital. So no specification written before
+it can have declared a permission of that name.
 
 fieldConditions.<field>.readOnlyUnless, on a form, and hiddenUnless,
-on a form or a view, name a permission: the field is read-only, or
+on a form or a view, name a permission. The field is read-only, or
 hidden, for a caller who does not hold it. It must be declared, and
-some caller who opens the page must lack it (form_field otherwise);
-it sits beside readOnlyWhen and hiddenWhen, and either makes the
+some caller who opens the page must lack it (form_field otherwise). It
+sits beside readOnlyWhen and hiddenWhen, and either one makes the
 field read-only or hidden.
 
-The validator warns, as navigation, of five gaps: a page no menu
-entry, action, event or link leads to that is neither public nor a
-role's home; a role a person holds that can open no menu entry; a
-menu entry whose page no role can open; an operation action on a
-page without states whose operation answers a problem type; and a
-form with no onSubmitted. The first three are checked once the
-specification has menus, the second leaves out the roles a job acts
-as or a service client holds, and the third is left to
-permission_ungranted when the roles are another module's.
+The validator warns, as navigation, of five gaps.
+- A page that no menu entry, action, event or link leads to, and
+  that is neither public nor a role's home.
+- A role that a person holds and that can open no menu entry.
+- A menu entry whose page no role can open.
+- An operation action on a page without states, whose operation
+  answers a problem type.
+- A form with no onSubmitted.
+The first three are checked once the specification has menus. The
+second leaves out the roles that a job acts as or a service client
+holds. The third is left to permission_ungranted when the roles are
+another module's.
 
-The ui generators read, when the ui target's settings.session names
-roles, the roles the session answers, and open the home of the first
-of them with one at the application's start; they treat signedIn as held
-by every signed-in person, and lock or hide a field by the
-permissions the session answers.
+When the ui target's settings.session names roles, the ui generators
+read the roles that the session answers. At the application's start,
+they open the home of the first of those roles that has one. They
+treat signedIn as held by every signed-in person. They lock or hide a
+field by the permissions that the session answers.
 
 Consequences: An editor draws the navigation and the permission matrix from the
-specification and turns each warning into a question on its node.
-A sign-in through a page of the specification's own leads to the
-caller's home with navigate callerHome (ADR-206); the identity
-provider's sign-in ends at the application's start, where the home
-is opened.
+specification and turns each warning into a question on its node. A
+sign-in through a page of the specification's own leads to the
+caller's home with navigate callerHome (ADR-206). The identity
+provider's sign-in ends at the application's start, where the home is
+opened.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 4 has 32 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-197.yaml#/decisions/ADR-197/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 9 has 67 words, more than 25 for a description; sentence 10 has 38 words, more than 25 for a description; sentence 11 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-197.yaml#/decisions/ADR-197/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 50 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 56 words, more than 25 for a description; sentence 7 is in the passive voice ("is narrowed by"); put who acts first; sentence 8 has 36 words, more than 25 for a description; sentence 8 is in the passive voice ("be reached by"); put who acts first; sentence 9 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-197.yaml#/decisions/ADR-197/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-197.yaml#/decisions/ADR-197/consequences]
-
-**Insight:** A home per role, not per permission: the menu is already drawn from permissions, and what a person sees first is a choice about who they are, which is a role. A session answers permissions and, once named, roles; picking a home from permissions alone would guess between roles that share them, and a guess is an ambiguity. The session's order, not the order the roles are written in, decides between two homes: the service knows which role a person signed in for, and the order of keys in a mapping is not part of what YAML or JSON carries to a generator. signedIn rather than a permission every role lists, because a list kept by hand is one a new role is left out of, and the meaning "everyone signed in" is then written nowhere. A lower-case name such as authenticated would fit the pattern, but a specification may already declare and grant a permission of that name, and reserving it in a 1.x minor would turn that specification's valid file into an error; signedIn cannot have been declared before, since the pattern refused it. A mode by permission, not by role, so that a page stays fail-closed the way an operation is: a permission names what is allowed, and a role that gains it gains the mode. hiddenUnless hides a field on the page only, as hiddenWhen does; it protects a person from a field they have no use for, not the data: the operation still answers it, so what a role must never receive is left out of the response, or the response is narrowed by a row policy, on the server. Warnings, not errors, because each gap is a question to ask, not a wrong definition: a page may be reached by an address in a message, and a form may stay where it is on purpose. A public page is left out of the first, since a person may arrive at it by its address, as at a sign-in or a password reset; a page with states already reports a problem type without a message as state, so the fourth looks only at pages without them.
+**Insight:** A home is per role, not per permission. The menu is already drawn from permissions. What a person sees first is a choice about who they are, which is a role. A session answers permissions and, once named, roles. A home picked from permissions alone would guess between roles that share them, and a guess is an ambiguity. The session's order decides between two homes, and not the order in which the roles are written. The service knows which role a person signed in for. The order of keys in a mapping is not part of what YAML or JSON carries to a generator. signedIn is used, and not a permission that every role lists. A list kept by hand is one that a new role is left out of. The meaning "everyone signed in" is then written nowhere. A lower-case name such as authenticated would fit the pattern. But a specification may already declare and grant a permission of that name. Reserving it in a 1.x minor would turn that specification's valid file into an error. signedIn cannot have been declared before, since the pattern refused it. A mode is by permission, not by role, so a page stays fail-closed the way an operation is. A permission names what is allowed, and a role that gains it gains the mode. hiddenUnless hides a field on the page only, as hiddenWhen does. It protects a person from a field that they have no use for, not the data. The operation still answers it. So what a role must never receive is left out of the response on the server, or a row policy narrows the response there. These are warnings, not errors, because each gap is a question to ask, not a wrong definition. An address in a message may lead to a page, and a form may stay where it is on purpose. A public page is left out of the first. A person may arrive at it by its address, as at a sign-in or a password reset. A page with states already reports a problem type without a message as state. So the fourth looks only at pages without them.
 
 ### ADR-198: A workflow step may be a decision, a task or a wait, an operation step says what its failure does and which operation undoes it, and the steps still run forward only
 
 Status: proposed, 2026-10-27.
 
 Context: ADR-054 took the sequential subset of BPMN 2.0: approvals and
-operation steps in order, a refusal ending the request. Workflows
-read since then ask for more: a request routed by its amount, a
-piece of work a person does that is not an approval (check a
-document, fill in a reference), a wait for a payment's message or
-until a date, a call that is tried again and then ends the request
-failed, and an earlier call undone when the request does not end
-approved. Each was written as a question, so none was checked and
-none got a test.
+operation steps in order, and a refusal that ends the request.
+Workflows read since then ask for more. One is a request routed by its
+amount. Another is a piece of work that a person does that is not an
+approval (check a document, fill in a reference). Others are a wait
+for a payment's message or until a date, and a call that is tried
+again and then ends the request failed. The last is an earlier call
+undone when the request does not end approved. Each was written as a
+question, so none was checked and none got a test.
 
 Decision: A step's kind may be decision, task or wait beside approval and
 operation.
 
-A decision holds branches in order, after BPMN's exclusive gateway:
-each has when, a condition over the subject's fields in SpecArch's
-subset of CEL, or otherwise: true on the last, BPMN's default flow;
-and to, a later step the request goes on at, or end: approved,
-refused or failed. The first branch whose condition holds is taken.
+A decision holds branches in order, after BPMN's exclusive gateway.
+Each branch has when, a condition over the subject's fields in
+SpecArch's subset of CEL. The last branch can have otherwise: true
+instead, BPMN's default flow. Each branch also has to, a later step
+that the request goes on at, or end: approved, refused or failed. The
+first branch whose condition holds is taken.
 
-A task names its performers (roles) and the permission it checks,
-after a user task with its potential owners, and may have a deadline
-with onDeadline refuse or escalate to a later task. A refusal does
+A task names its performers (roles) and the permission that it checks,
+after a user task with its potential owners. It may have a deadline
+with onDeadline refuse, or escalate to a later task. A refusal does
 not end a task, and the person who made the request may do it.
 
-A wait waits for one of message (channel/Message, a message catch
-event, with an optional deadline that refuses), after (a duration
-since the step was reached) or at (an expression over the subject
-giving an instant, or a date read in the specification's timeZone),
-the words a state machine's time transition uses (ADR-190).
+A wait waits for one of three things. message is channel/Message, a
+message catch event, with an optional deadline that refuses. after is
+a duration since the step was reached. at is an expression over the
+subject that gives an instant, or a date read in the specification's
+timeZone. These are the words that a state machine's time transition
+uses (ADR-190).
 
 An operation step may say onFailure: retries with a limit, then to a
-later step or end: failed, after an error boundary event; without
-it a failure ends the request failed. compensatedBy names the
-operationId that undoes the step, after BPMN's compensation: a
-request that ends refused or failed after the step was done calls
-it, the latest done step first.
+later step or end: failed, after an error boundary event. Without it,
+a failure ends the request failed. compensatedBy names the operationId
+that undoes the step, after BPMN's compensation. A request that ends
+refused or failed after the step was done calls it, the latest done
+step first.
 
 Every to, onFailure.to and escalateTo goes forward, so a workflow
-still has no loop and no parallel path. The validator checks the
+still has no loop and no parallel path. Both builds check the
 references and the conditions (workflow, expression_name,
-expression_type, time_zone), in both builds; the derived cases add a
-case per branch, the deadline at a task and at a wait for a message,
-a task done without its permission, and each failure with
-onFailure, critical, the compensation named where the request ends,
-a step an earlier branch, failure or escalation can jump over being
-undone "if it ran".
+expression_type, time_zone). The derived cases add a case per branch,
+and the deadline at a task and at a wait for a message. They add a
+task done without its permission. They add each failure with
+onFailure, critical, with the compensation named where the request
+ends. An earlier branch, failure or escalation can jump over a step.
+Such a step is undone "if it ran".
 
-generate bpmn writes a decision as an exclusive gateway whose flows
-carry the condition in a conditionExpression with the language
-urn:specarch:expression, and otherwise as its default flow; a task
-as a user task; a wait as an intermediate catch event with a message,
-a timer duration or a timer date; a failure as an error boundary
-event; compensatedBy as a compensation boundary event associated
-with a service task marked isForCompensation. extract workflows
-reads each back, an end event by its name or id: refused, failed,
-or done or approved; any other end is asked for, and so is a
-deadline's timer that reaches an end saying approved or failed. The
-retry limit and the permission a task checks
-have no element in BPMN and stay in the specification only.
+generate bpmn writes a decision as an exclusive gateway, and otherwise
+as its default flow. The gateway's flows carry the condition in a
+conditionExpression with the language urn:specarch:expression. It
+writes a task as a user task. It writes a wait as an intermediate
+catch event with a message, a timer duration or a timer date. It
+writes a failure as an error boundary event. It writes compensatedBy
+as a compensation boundary event associated with a service task marked
+isForCompensation. extract workflows reads each back, and an end event
+by its name or id: refused, failed, or done or approved. It asks about
+any other end. It also asks about a deadline's timer that reaches an
+end saying approved or failed. The retry limit and the permission that
+a task checks have no element in BPMN, and stay in the specification
+only.
 
 Consequences: A workflow with only approvals and operation steps is unchanged in
 every output: its derived cases, its BPMN file and its picture. The
@@ -19623,90 +19605,76 @@ schema's workflowStep has one conditional per kind. A list page is
 still the inbox of an approval step only; a task's inbox is a later
 addition.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-198.yaml#/decisions/ADR-198/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 49 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 70 words, more than 25 for a description; sentence 11 has 70 words, more than 25 for a description; sentence 12 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-198.yaml#/decisions/ADR-198/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; sentence 5 has 29 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-198.yaml#/decisions/ADR-198/why]
-
-**Insight:** BPMN 2.0's meanings are taken again, so a modeller reads the file generate writes and extract reads one a modeller wrote. Forward-only targets keep what ADR-054 kept: a workflow read top to bottom is the order things happen, and a loop or a parallel path stays a question until a real workflow needs one. The decision's when and otherwise are the words a state machine's transition uses (ADR-190), and a wait's after and at the words of its time transitions, so one thing is said one way. compensatedBy names an operation rather than a step, because BPMN's compensation handler is outside the sequence flow: a step in the list would also run in order. Compensation runs on a refusal as well as a failure, because a request refused after a reservation was made leaves the reservation held as surely as one that failed. A retry has no element in BPMN 2.0, and an engine's extension would tie the file to that engine, so the limit is left to the specification. The four-eyes rule stays on approvals: a task is work on the request, often by the person who asked.
+**Insight:** BPMN 2.0's meanings are taken again. So a modeller reads the file that generate writes, and extract reads one that a modeller wrote. Forward-only targets keep what ADR-054 kept. A workflow read top to bottom is the order in which things happen. A loop or a parallel path stays a question until a real workflow needs one. The decision's when and otherwise are the words that a state machine's transition uses (ADR-190). A wait's after and at are the words of its time transitions. So one thing is said one way. compensatedBy names an operation and not a step. BPMN's compensation handler is outside the sequence flow, and a step in the list would also run in order. Compensation runs on a refusal as well as a failure. A request refused after a reservation was made leaves the reservation held as surely as one that failed. A retry has no element in BPMN 2.0, and an engine's extension would tie the file to that engine. So the limit is left to the specification. The four-eyes rule stays on approvals. A task is work on the request, often by the person who asked.
 
 ### ADR-199: An algorithm may be a decision table, its rules checked for overlap and gaps by its hit policy, each rule a worked example
 
 Status: proposed, 2026-10-27.
 
 Context: An algorithm is a formula in SpecArch's subset of CEL with worked
-examples (ADR-004). Many rules a business states are not
-arithmetic but a choice by cases: which members may borrow, what
-a fee is by membership and lateness. Written as a formula, such a
-rule is a chain of ?: that a business reader cannot check, and the
-cases nobody thought of stay hidden: the formula gives some value
-for them, and no example asks which. Business people already keep
-these rules as tables, a row per case.
+examples (ADR-004). Many rules that a business states are not
+arithmetic but a choice by cases. Examples are which members may
+borrow, and what a fee is by membership and lateness. Written as a
+formula, such a rule is a chain of ?: that a business reader cannot
+check. The cases that nobody thought of stay hidden. The formula gives
+some value for them, and no example asks which. Business people
+already keep these rules as tables, a row per case.
 
-Decision: An algorithm gives table in place of formula, after DMN 1.5's
-decision table: the inputs are its columns, and rules, in order,
-each has when, a condition on each input it tests by the input's
-name, and then, the output, written as a worked example's expected
-value. An input a rule does not name matches any value, so a rule
+Decision: An algorithm gives table in place of formula, after DMN 1.5's decision
+table. The inputs are its columns. rules come in order. Each rule has
+when, a condition on each input that it tests, by the input's name.
+Each rule has then, the output, written as a worked example's expected
+value. An input that a rule does not name matches any value. So a rule
 with no when matches every input.
 
-A condition is one of: a value, written as a worked example writes
-it, which the input equals; an operator <, <=, >, >= or != and a
-value, such as "< 6"; comparisons joined by and, such as ">= 3 and
-< 6"; null, for an input that is null; or a list of these, any of
-which may hold. A value never matches null, so a nullable input's
-null is matched only by null or by not naming the input. A table
-tests inputs of type int, uint, decimal, double, date, enum, bool
-and string; a string only for equality and !=. An input of another
-type may be given when no rule names it: every rule matches any
-value of it, and the table is checked over the other inputs. A
-string or enum condition that begins with <, > or != is read as a
-comparison, so a value that itself begins so cannot be matched by a
-table.
+A condition is one of these. It can be a value, written as a worked
+example writes it, which the input equals. It can be an operator <,
+<=, >, >= or != and a value, such as "< 6". It can be comparisons
+joined by and, such as ">= 3 and < 6". It can be null, for an input
+that is null. It can be a list of these, any of which may hold. A
+value never matches null. So only null, or not naming the input,
+matches a nullable input's null. A table tests inputs of type int,
+uint, decimal, double, date, enum, bool and string. It tests a string
+only for equality and !=. An input of another type may be given when
+no rule names it. Every rule then matches any value of it, and the
+table is checked over the other inputs. A string or enum condition
+that begins with <, > or != is read as a comparison. So a table cannot
+match a value that itself begins so.
 
-hitPolicy is unique or first, one of them always written. Under
-unique at most one rule may match any inputs: two rules that both
+hitPolicy is unique or first, and one of them is always written. Under
+unique, at most one rule may match any inputs. Two rules that both
 match some inputs are an error, table_overlap, at the later one,
-naming the inputs both match. Under first the first rule that
-matches gives the output: a rule the earlier rules match whenever
+naming the inputs that both match. Under first, the first rule that
+matches gives the output. A rule that the earlier rules match whenever
 it matches is never reached, a table_overlap warning. Under both,
-inputs no rule matches are an error, table_gap, naming them as a
-when that can be pasted in as a new rule. An input's minimum,
-maximum and exclusive bounds, an int32's range and a uint's zero
-bound limit the inputs the gap check asks about.
+inputs that no rule matches are an error, table_gap. It names them as
+a when that can be pasted in as a new rule. An input's minimum,
+maximum and exclusive bounds limit the inputs that the gap check asks
+about. So do an int32's range and a uint's zero bound.
 
-A condition or an output that cannot be read is decision_table at
-it, and the table is then not checked for overlap and gaps, since
-the rule it is in could not be placed. A condition that holds for no
-value its input may take, such as "< 0" for an input of minimum 0,
-is a decision_table warning at it: the rule matches nothing.
-An input whose minimum and maximum leave it no value is
-decision_table at the input, and the table is not checked. Each rule is a worked
-example: its inputs are the first values it reaches that no
-earlier rule matches under first, or that no other rule matches
-under unique, and specarch try evaluates the table on each rule's
-example and on the algorithm's examples, which are checked against
-the table as a formula's are. examples is then optional; pseudocode
-is required as for a formula.
+A condition or an output that cannot be read is decision_table at it.
+The table is then not checked for overlap and gaps, since the rule
+that it is in could not be placed. A condition can hold for no value
+that its input may take, such as "< 0" for an input of minimum 0. That
+is a decision_table warning at it: the rule matches nothing. An input
+whose minimum and maximum leave it no value is decision_table at the
+input, and the table is not checked. Each rule is a worked example.
+Under first, its inputs are the first values that it reaches that no
+earlier rule matches. Under unique, they are the first values that it
+reaches that no other rule matches. specarch try evaluates the table
+on each rule's example and on the algorithm's examples. Those are
+checked against the table as a formula's are. examples is then
+optional. pseudocode is required, as for a formula.
 
-Consequences: An algorithm with a formula is unchanged. The technical
+Consequences: An algorithm with a formula does not change. The technical
 specification draws a table as a table, a column per input and the
 output, in rule order. specarch try prints a step per rule tested,
 whether it matches, and the rule that gives the output. The test
-generators still write a test per worked example under examples;
-a test per rule is a later addition, since a plug-in reads the
-specification as data and the rule's example is the validator's.
+generators still write a test per worked example under examples. A
+test per rule is a later addition. A plug-in reads the specification
+as data, and the rule's example is the validator's.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-199.yaml#/decisions/ADR-199/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 6 has 29 words, more than 25 for a description; sentence 7 has 27 words, more than 25 for a description; sentence 7 is in the passive voice ("be matched by"); put who acts first; sentence 9 has 30 words, more than 25 for a description; sentence 13 has 34 words, more than 25 for a description; sentence 14 has 30 words, more than 25 for a description; sentence 16 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-199.yaml#/decisions/ADR-199/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-199.yaml#/decisions/ADR-199/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 71 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; sentence 9 has 45 words, more than 25 for a description; sentence 10 has 36 words, more than 25 for a description; sentence 11 has 43 words, more than 25 for a description; sentence 12 has 74 words, more than 25 for a description; sentence 13 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-199.yaml#/decisions/ADR-199/why]
-
-**Insight:** DMN 1.5 is the standard business modellers read for decision tables, so its words are taken: rule, hit policy, unique and first, a condition per input column, a blank cell matching anything. Its other hit policies are left out until a table needs one: any (overlap allowed when the outputs agree) hides the same case written twice; priority and output order rank rules by an order of the output's values the format does not hold; rule order and collect give a list or an aggregate, which an algorithm's single output does not take. unique is DMN's default, and is written rather than assumed, since a reader cannot tell a table that means first from one that means unique by its rows. A condition is DMN's unary test, the input left out, rather than a CEL expression per rule: a per-input test of a value, a comparison or a range is what a table's cell holds in DMN and in a spreadsheet, and it keeps overlap and gaps decidable, each rule a box of value sets, where a rule over any CEL expression would need a solver to say which inputs it matches. Values are written as a worked example writes them, so one value is written one way in the whole format, and FEEL's own syntax ([3..6), "a","b") is not taken, as a second expression language beside CEL. A range is two comparisons joined by and, a word, since a bracket's open or closed end is easy to misread. Timestamps, times of day and durations are left out until a table needs one: a cell that says "< PT2H" or an instant is better worked out by a formula from a date or a number. Such an input that no rule names is no cell at all, so the table is still checked rather than left unread: overlap, gaps and worked examples would otherwise go unchecked with no problem reported. A value beginning with an operator is not given a second, quoted way to be written: a quoted scalar is already how YAML writes a comparison, and one way to say one thing outweighs the rare value such as <none>, which a formula still tests. An enum input whose $ref does not resolve is ref_type at the $ref and nothing more: it has no values, so calling it an input with no value would point at bounds it does not have. Like an untested type, it is left out of the table when no rule names it, and the table is checked over the others; a rule that names it leaves the table unchecked, since its condition cannot be read until the enum resolves. A gap is an error, not a warning: an algorithm gives its output for every input it accepts, and inputs no rule matches are a case the table's authors did not decide, which the error names so it can be decided; under first a last rule with no when is the decision "everything else", while under unique each gap needs a rule of its own, since a rule with no when overlaps every other. A rule never reached under first is a warning, since the table still gives an output for every input, but the rule says something the table never does.
+**Insight:** DMN 1.5 is the standard that business modellers read for decision tables, so its words are taken. These are rule, hit policy, unique and first, a condition per input column, and a blank cell that matches anything. Its other hit policies are left out until a table needs one. any (overlap allowed when the outputs agree) hides the same case written twice. priority and output order rank rules by an order of the output's values that the format does not hold. rule order and collect give a list or an aggregate, which an algorithm's single output does not take. unique is DMN's default. It is written and not assumed, since a reader cannot tell by its rows a table that means first from one that means unique. A condition is DMN's unary test, with the input left out, and not a CEL expression per rule. A per-input test of a value, a comparison or a range is what a table's cell holds in DMN and in a spreadsheet. It keeps overlap and gaps decidable, with each rule a box of value sets. A rule over any CEL expression would need a solver to say which inputs it matches. Values are written as a worked example writes them, so one value is written one way in the whole format. FEEL's own syntax ([3..6), "a","b") is not taken, as a second expression language beside CEL. A range is two comparisons joined by and, a word, since a bracket's open or closed end is easy to misread. Timestamps, times of day and durations are left out until a table needs one. A formula from a date or a number better works out a cell that says "< PT2H" or an instant. Such an input that no rule names is no cell at all. So the table is still checked, and not left unread. Otherwise overlap, gaps and worked examples would go unchecked with no problem reported. A value that begins with an operator is not given a second, quoted way to be written. A quoted scalar is already how YAML writes a comparison. One way to say one thing outweighs the rare value such as <none>, which a formula still tests. An enum input whose $ref does not resolve is ref_type at the $ref and nothing more. It has no values. So a report of an input with no value would point at bounds that it does not have. Like an untested type, it is left out of the table when no rule names it, and the table is checked over the others. A rule that names it leaves the table unchecked, since its condition cannot be read until the enum resolves. A gap is an error, not a warning. An algorithm gives its output for every input that it accepts. Inputs that no rule matches are a case that the table's authors did not decide. The error names them, so someone can decide them. Under first, a last rule with no when is the decision "everything else". Under unique, each gap needs a rule of its own, since a rule with no when overlaps every other. A rule never reached under first is a warning. The table still gives an output for every input, but the rule says something that the table never does.
 
 ### ADR-200: A dependency says how it is reached and called, and a call says how it is made, mapped, retried and answered
 

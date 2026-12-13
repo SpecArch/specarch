@@ -4,96 +4,91 @@ decisions:
     title: Every date-time of a specification is an instant written with its offset and kept in the stack's zone-aware type; a wall-clock date and time is format local-date-time, allowed only with why, shown in documents; a plain date stays a date and a time of day a clock reading; a time zone is format time-zone, an IANA name; a zoneless date-time without a reason is time_zone
     status: proposed
     date: "2026-10-26"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 58 words, more than 25 for a description; sentence 4 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/context]
     context: |
-      A field of format date-time is an instant, RFC 3339, and the
+      A field of format date-time is an instant, RFC 3339. The
       type-rendering idiom keeps it in TIMESTAMP WITH TIME ZONE,
-      DATETIMEOFFSET or fixed-width UTC text; the validator refuses an
-      expression literal written without its offset and does not check a
-      field's default or examples. Nothing
-      says that this is the rule, nothing lets a specification hold a
-      wall-clock reading that is not an instant, and a field has no why.
-      The owner said on 2026-10-26 that a date-time must carry its time
-      zone everywhere in SpecArch, except one with a valid reason not to,
-      declared as such with the reason, shown in documents; that a
-      zoneless date-time without a reason is a problem at the entry, read
-      and never refused; and that a plain date stays a date. ISO 8601
-      writes a time with a zone designator or without one, local time;
-      RFC 3339 requires the offset and rejects unqualified local time for
-      the Internet; RFC 9557 adds the IANA zone name because an offset is
-      not a zone; SQL has TIMESTAMP WITH TIME ZONE and TIMESTAMP without,
-      and PostgreSQL's timestamp without time zone silently ignores a
-      zone a literal carries.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 55 words, more than 25 for a description; sentence 2 has 55 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/decision]
+      DATETIMEOFFSET or fixed-width UTC text. The validator refuses an
+      expression literal written without its offset. It does not check a
+      field's default or examples. Nothing says that this is the rule.
+      Nothing lets a specification hold a wall-clock reading that is not an
+      instant, and a field has no why. The owner said three things on
+      2026-10-26. A date-time must carry its time zone everywhere in
+      SpecArch. The exception is one with a valid reason not to, declared as
+      such with the reason, and shown in documents. A zoneless date-time
+      without a reason is a problem at the entry, read and never refused. A
+      plain date stays a date. ISO 8601 writes a time with a zone
+      designator, or without one as local time. RFC 3339 requires the offset
+      and rejects unqualified local time for the Internet. RFC 9557 adds the
+      IANA zone name, because an offset is not a zone. SQL has TIMESTAMP
+      WITH TIME ZONE and TIMESTAMP without. PostgreSQL's timestamp without
+      time zone silently ignores a zone that a literal carries.
     decision: |
-      A date-time is an instant: written with its offset, two writings of
-      one instant one value, the offset not kept, rendered as the stack's
-      zone-aware type; a default or examples value of a date-time field
-      written without its offset is the warning time_zone at the value,
-      a warning since a 1.0 file may hold one. A wall-clock date and time
-      is format local-date-time, ISO 8601 local time with no offset,
-      rendered as the zoneless type, SQL's TIMESTAMP without time zone,
-      and allowed only on a field that carries why; the technical
-      specification shows the why beside the field; a local-date-time
-      field without why is the error time_zone at the field. The cases
-      held valid: a future wall-clock time at a place, an appointment, an
-      opening hour, a recurring hour, whose instant is not known today
-      because the zone's rules may change and whose people meant the
-      clock on the wall; and a reading from an outside system that has
-      none, kept as it came because an offset invented would claim what
-      is not known. A value whose meaning is the calendar is a date and
-      needs no reason; a time of day is a clock reading with no date and
-      no zone, as today. A time zone is format time-zone, a name of the
-      IANA Time Zone Database, the form the root timeZone takes
-      (ADR-193); a default or example that is no such name is time_zone at the
-      value, an error, since the format is new. The validator checks that why is present, not what
-      it says. The schema takes local-date-time and time-zone into the
-      format list, as it took uint64 and decimal, and why onto a field.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/why]
+      A date-time is an instant. It is written with its offset, and two
+      writings of one instant are one value. The offset is not kept. It is
+      rendered as the stack's zone-aware type. A default or examples value
+      of a date-time field can be written without its offset. That is the
+      warning time_zone at the value, a warning since a 1.0 file may hold
+      one. A wall-clock date and time is format local-date-time, ISO 8601
+      local time with no offset. It is rendered as the zoneless type, SQL's
+      TIMESTAMP without time zone. It is allowed only on a field that
+      carries why. The technical specification shows the why beside the
+      field. A local-date-time field without why is the error time_zone at
+      the field. Two cases are held valid. The first is a future wall-clock
+      time at a place: an appointment, an opening hour, a recurring hour.
+      Its instant is not known today, because the zone's rules may change
+      and its people meant the clock on the wall. The second is a reading
+      from an outside system that has none. It is kept as it came, because
+      an invented offset would claim what is not known. A value whose
+      meaning is the calendar is a date and needs no reason. A time of day
+      is a clock reading with no date and no zone, as today. A time zone is
+      format time-zone, a name of the IANA Time Zone Database, the form that
+      the root timeZone takes (ADR-193). A default or example that is no
+      such name is time_zone at the value, an error, since the format is
+      new. The validator checks that why is present, not what it says. The
+      schema takes local-date-time and time-zone into the format list, as it
+      took uint64 and decimal, and why onto a field.
     why: |
-      The instant is the default and keeps its format because it is what
-      date-time has always meant in JSON Schema and OpenAPI, RFC 3339's
-      date-time, and because every value a system records happened at an
-      instant; a wall-clock reading is the exception that needs a word,
-      so the exception carries the format and the reason, not the rule.
-      The local form is a format of its own and not a key beside
-      date-time, such as zone: none, because the two are different types
-      with different renderings and different operations, as SQL's two
-      TIMESTAMPs are, and a format is where a type is said; it is named
-      local-date-time after ISO 8601's local time and the type the
-      languages call so. The reason is why and not a fixed list of
-      reasons because the valid cases are two and their wording is the
-      specification's, and why is the one word SpecArch has for a reason;
-      a field gains why for it, which every element already has. The
-      offset written is not kept because an instant has none of its own
-      and keeping it would make equal instants unequal values, and a
-      value that needs the zone it was meant in holds a time-zone field
-      beside it. A zone is a name and not an offset because only the name
-      survives a change of the rules, RFC 9557's reason; time-zone is a
-      format so that both validators check the name against the database
-      their platform ships and report one that is not there. A past
-      event written as local is not a valid case because it happened at
-      an instant, and the server's zone is not a reason because it is the
-      implementation's. Compiler test: a local-date-time without why is
-      time_zone at the field and the field is read, rendered and drawn;
-      acceptance test: making a wall-clock field an instant is one format
-      changed and one why removed, and the problems file lists where the
-      value is compared.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 3 has 63 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-194.yaml#/decisions/ADR-194/consequences]
+      The instant is the default and keeps its format. It is what date-time
+      has always meant in JSON Schema and OpenAPI, RFC 3339's date-time.
+      Every value that a system records happened at an instant. A wall-clock
+      reading is the exception that needs a word. So the exception carries
+      the format and the reason, not the rule. The local form is a format of
+      its own, and not a key beside date-time such as zone: none. The two
+      are different types with different renderings and different
+      operations, as SQL's two TIMESTAMPs are. A format is where a type is
+      said. It is named local-date-time after ISO 8601's local time and the
+      type that the languages call so. The reason is why, and not a fixed
+      list of reasons. The valid cases are two, and their wording is the
+      specification's. why is the one word that SpecArch has for a reason. A
+      field gains why for it, which every element already has. The offset
+      written is not kept, because an instant has none of its own. Keeping
+      it would make equal instants unequal values. A value that needs the
+      zone it was meant in holds a time-zone field beside it. A zone is a
+      name and not an offset, because only the name survives a change of the
+      rules, RFC 9557's reason. time-zone is a format, so both validators
+      check the name against the database that their platform ships. They
+      report a name that is not there. A past event written as local is not
+      a valid case, because it happened at an instant. The server's zone is
+      not a reason, because it is the implementation's. Compiler test: a
+      local-date-time without why is time_zone at the field, and the field
+      is read, rendered and drawn. Acceptance test: making a wall-clock
+      field an instant is one format changed and one why removed. The
+      problems file lists where the value is compared.
     consequences: |
-      Two formats and why on a field in the design and fragment design
-      schemas; the rule time_zone in both builds; the type-rendering idiom
+      The design and fragment design schemas gain two formats and why on a
+      field. Both builds gain the rule time_zone. The type-rendering idiom
       gains the zoneless type and the zone type per stack, a 1.x of the
-      idiom, and the implementation files their rows; docs/conventions.md
-      Types takes the rule. No file written today holds either format,
-      and no default or example in this repository lacks its offset, so nothing becomes a problem. date() of an instant, which
-      the Go build reads at the written offset today and the Swift build
-      in UTC, reads UTC without a timeZone and the zone with one
-      (ADR-193), so a worked example or a test record over an instant
-      written with an offset other than Z whose date differs in UTC may
-      change its outcome; none in this repository does. The step is the
-      minor one of the state machines, which are designed and not yet
-      built and have no release assigned yet.
+      idiom, and the implementation files gain their rows.
+      docs/conventions.md Types takes the rule. No file written today holds
+      either format, and no default or example in this repository lacks its
+      offset. So nothing becomes a problem. The Go build reads date() of an
+      instant at the written offset today, and the Swift build reads it in
+      UTC. Both now read UTC without a timeZone, and the zone with one
+      (ADR-193). A worked example or a test record can be over an instant
+      written with an offset other than Z whose date differs in UTC. Its
+      outcome may change. None in this repository does. The step is the
+      minor one of the state machines, which are designed and not yet built
+      and have no release assigned yet.
     restsOn: [ADR-121, ADR-186, ADR-193]
     satisfies: [SA-99]
     cites:

@@ -4,91 +4,88 @@ decisions:
     title: specarch try prints each operation and call of a formula as it is computed, written in the subset's own form with the value as a worked example writes it; --file takes the place of the specification's algorithm key by key, and --inputs is written as an example's inputs are
     status: proposed
     date: "2026-10-27"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 57 words, more than 25 for a description; sentence 3 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/context]
     context: |
-      validate evaluates each worked example of an algorithm and reports
-      only an example that does not hold, with the value the formula gave.
-      Nothing shows the result of an example that holds, the values that
-      led to a wrong one, or what a formula not yet written into the
-      specification would give on the examples it holds; a person working
-      a rule out, or an editor checking a proposed formula, computes it by
-      hand or edits the specification to see. CEL's reference
-      implementation, cel-go, can track the value of every sub-expression
-      it evaluates by the expression's ID (its state tracking), and can
-      evaluate every branch whatever the result (its exhaustive
-      evaluation), for debugging; a sub-expression has no text of its own
-      there, only an ID and a position. The parser of the Go build is
-      cel-go's, which gives a start position and no end, and the Swift
+      validate evaluates each worked example of an algorithm. It reports
+      only an example that does not hold, with the value that the formula
+      gave. Nothing shows the result of an example that holds, or the values
+      that led to a wrong one. Nothing shows what a formula not yet written
+      into the specification would give on the examples that it holds. A
+      person who works a rule out, or an editor that checks a proposed
+      formula, computes it by hand or edits the specification to see. CEL's
+      reference implementation, cel-go, can track the value of every
+      sub-expression that it evaluates by the expression's ID (its state
+      tracking). For debugging, it can evaluate every branch whatever the
+      result (its exhaustive evaluation). A sub-expression has no text of
+      its own there, only an ID and a position. The parser of the Go build
+      is cel-go's, which gives a start position and no end. The Swift
       build's parser is its own.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 47 words, more than 25 for a description; sentence 4 has 110 words, more than 25 for a description; sentence 6 has 45 words, more than 25 for a description; sentence 7 is in the passive voice ("are printed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/decision]
     decision: |
-      specarch try evaluates one algorithm with the validator's
-      evaluator, on each worked example, on one by --example, or once on
-      --inputs, and records each operation and call after its operands,
-      in the order computed: its sub-expression and the value it gave. A
-      literal and a name are no step, the operand of && or || not read
-      and the branch of ?: not taken are none, as cel-go's state tracking
-      without exhaustive evaluation records them. A step's sub-expression
-      is written from the parsed tree in the subset's own form: the
-      operators with one space either side, a call as name(arguments, ...),
-      parentheses only where the precedence of CEL's grammar needs them, a
-      double literal with its point; the same text in both builds. A
-      value is written as a worked example writes it, so it can be copied
-      into one: a decimal in quotes at the scale the type check gives that
-      sub-expression, and one of no fixed scale, the result of /, with the
-      places it needs up to 20, rounded half away from zero past them; a
-      date, an instant, a time of day and a duration in quotes, the
-      duration in ISO 8601's day-and-time form (P14D, P1DT6H, PT1H30M); a
-      double in the shortest form that reads back, a whole one below 1e21
-      with its digits, with an exponent below 1e-4 and from 1e16; a number
-      and a bool as they are. --inputs is a YAML mapping written as an example's inputs
-      are, read by the same rules. --file is a design fragment holding
-      algorithms; the algorithm of that name in it takes the place of the
-      specification's key by key, the keys it does not give kept, and the
-      specification is validated with it in place, its problems lines at
-      the file. The text lines are printed by both builds; --json, in
-      the Go build as for every command, adds the evaluations as data.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; sentence 9 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/why]
+      specarch try evaluates one algorithm with the validator's evaluator.
+      It does so on each worked example, on one by --example, or once on
+      --inputs. It records each operation and call after its operands, in
+      the order computed: its sub-expression and the value that it gave. A
+      literal and a name are no step. The operand of && or || not read, and
+      the branch of ?: not taken, are no steps. That is how cel-go's state
+      tracking without exhaustive evaluation records them. A step's
+      sub-expression is written from the parsed tree in the subset's own
+      form, with the same text in both builds. The operators have one space
+      either side. A call is name(arguments, ...). Parentheses are only
+      where the precedence of CEL's grammar needs them. A double literal has
+      its point. A value is written as a worked example writes it, so it can
+      be copied into one. A decimal is in quotes, at the scale that the type
+      check gives that sub-expression. A decimal of no fixed scale, the
+      result of /, has the places that it needs up to 20, rounded half away
+      from zero past them. A date, an instant, a time of day and a duration
+      are in quotes. The duration is in ISO 8601's day-and-time form (P14D,
+      P1DT6H, PT1H30M). A double is in the shortest form that reads back. A
+      whole double below 1e21 is written with its digits. A double below
+      1e-4, and one from 1e16, is written with an exponent. A number and a
+      bool are written as they are. --inputs is a YAML mapping written as an
+      example's inputs are, and read by the same rules. --file is a design
+      fragment that holds algorithms. The algorithm of that name in it takes
+      the place of the specification's algorithm, key by key. The keys that
+      it does not give are kept. The specification is validated with it in
+      place, and its problems lines are at the file. Both builds print the
+      text lines. --json, in the Go build as for every command, adds the
+      evaluations as data.
     why: |
-      The steps in evaluation order because that is the order a person
-      checks a computation by hand, each line using only what the lines
-      above gave. Without the untaken branches because their value did
-      not make the result, and computing one may fail where the formula
-      does not (a division the condition guards), so exhaustive evaluation
-      would print an error the formula never meets. A literal or a name
-      is no step because its value is written in the expression or in the
-      inputs line. The text written from the tree, not cut from the
-      source, because neither parser gives a sub-expression's end, the
-      source's parentheses and spacing would differ between the two
-      builds' readings, and a written form is the same bytes in both; the
-      alternative of positions alone lost because a person reads text, and
-      the editor can still place a step by the column the problems lines
-      use. A decimal at its checked scale because the subset tracks it
-      (ADR-004) and the result is written at that scale, so 90 × 0.50
-      reads "45.00", as the example's own note writes it. A decimal of no
-      fixed scale to 20 places because the Swift build holds a decimal to
-      38 digits and the Go build exactly, so a third differs in its last
-      digits between them, and 20 places is more than any money or rate a
-      specification states while both builds agree to it. A duration with
-      its days because the subset reads P14D (ADR-004) and a worked
-      example of a loan period writes it so, where PT336H says the same in
-      a form nobody writes. --inputs as YAML
-      because an example's inputs are YAML and a tried input becomes an
-      example by copying it, one way to write a value; separate options
-      per input lost because a decimal must stay a string, which a shell
-      word cannot say. --file key by key because the question an idea
-      asks is what a new formula gives on the examples already agreed,
-      and a whole algorithm to copy would invite a second copy of the
-      examples to drift; a bare formula lost because a proposal may also
-      change an input's type or add an example. Validating with the
-      proposal in place keeps one checker, so a proposal is held to the
-      rules a written formula is.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; sentence 2 is in the passive voice ("are tried by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-195.yaml#/decisions/ADR-195/consequences]
+      The steps are in evaluation order, because that is the order in which
+      a person checks a computation by hand. Each line uses only what the
+      lines above gave. The untaken branches are left out, because their
+      value did not make the result. Computing one may fail where the
+      formula does not (a division that the condition guards). So exhaustive
+      evaluation would print an error that the formula never meets. A
+      literal or a name is no step, because its value is written in the
+      expression or in the inputs line. The text is written from the tree,
+      not cut from the source. Neither parser gives a sub-expression's end.
+      The source's parentheses and spacing would differ between the two
+      builds' readings. A written form is the same bytes in both. The
+      alternative of positions alone lost, because a person reads text. The
+      editor can still place a step by the column that the problems lines
+      use. A decimal is at its checked scale, because the subset tracks it
+      (ADR-004) and the result is written at that scale. So 90 × 0.50 reads
+      "45.00", as the example's own note writes it. A decimal of no fixed
+      scale goes to 20 places. The Swift build holds a decimal to 38 digits
+      and the Go build holds it exactly. So a third differs in its last
+      digits between them. 20 places is more than any money or rate that a
+      specification states, and both builds agree to it. A duration has its
+      days, because the subset reads P14D (ADR-004) and a worked example of
+      a loan period writes it so. PT336H says the same in a form that nobody
+      writes. --inputs is YAML, because an example's inputs are YAML and a
+      tried input becomes an example by copying it. That is one way to write
+      a value. Separate options per input lost, because a decimal must stay
+      a string, which a shell word cannot say. --file works key by key. The
+      question that an idea asks is what a new formula gives on the examples
+      already agreed. A whole algorithm to copy would invite a second copy
+      of the examples to drift. A bare formula lost, because a proposal may
+      also change an input's type or add an example. Validating with the
+      proposal in place keeps one checker. So a proposal is held to the
+      rules that a written formula is.
     consequences: |
-      The evaluator of both builds takes an optional recorder and the
-      type checker an optional table of each node's type; validate is
-      unchanged. A transition's when and set, once the state machines are
-      built, and a call's mapping (S5 of the authoring plan) are tried by
-      the same recorder in later items. An editor runs specarch try --json
-      on save and for each proposal.
+      The evaluator of both builds takes an optional recorder, and the type
+      checker takes an optional table of each node's type. validate does not
+      change. Later items use the same recorder to try a transition's when
+      and set, once the state machines are built. They also use it for a
+      call's mapping (S5 of the authoring plan). An editor runs specarch try
+      --json on save and for each proposal.
     satisfies: [SA-100]

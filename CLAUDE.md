@@ -8,11 +8,11 @@ Rules for agents here. The umbrella `MyOwnApps/CLAUDE.md` and
 - Generic material only: no employer's, client's or product's name, data,
   code or internal detail. Generalise or leave it out, and name what was
   left out in the item report and the history file.
-- No AI traces, in full (the umbrella's public-repo rule): no
-  `Co-Authored-By` naming the assistant, no "Generated with" footer, no
-  model name or reference to the assistant or the session in files,
-  commits or pull requests. No de-ai pass on anything here (umbrella,
-  overriding the global de-ai rule).
+- No AI traces, in full (the umbrella's public-repo rule). No
+  `Co-Authored-By` naming the assistant and no "Generated with" footer. No
+  model name or reference to the assistant or the session in files, commits
+  or pull requests. No de-ai pass on anything here (umbrella, overriding the
+  global de-ai rule).
 - Handoffs: mailbox and rules in the umbrella `CLAUDE.md` (specarch
   handoffs). Read the mailbox at the start of each SpecArch item and check
   each handoff for leaks. Once a handoff is fully processed and its work
@@ -28,10 +28,9 @@ Rules for agents here. The umbrella `MyOwnApps/CLAUDE.md` and
   follows `ste`; Indonesian text follows `bits`
   (`standards/bahasa-indonesia-teknik-sederhana/`). The rules are in
   `docs/conventions.md`, "The writing standard".
-- The setting that selects them is `info.writingStandard` in a
-  specification's root file. SpecArch's own `spec/specarch.yaml` sets
-  `writingStandard: [ste, bits]`, so each text is checked by the standard
-  of its language.
+- `info.writingStandard` in a specification's root file selects them.
+  SpecArch's own `spec/specarch.yaml` sets `writingStandard: [ste, bits]`,
+  so the standard of its language checks each text.
 - `specarch validate spec` must report no `writing_standard` finding on
   SpecArch's own specification. Write each new or changed text in short
   active sentences, one idea each, and keep every id, number and name.
@@ -39,9 +38,10 @@ Rules for agents here. The umbrella `MyOwnApps/CLAUDE.md` and
 ## History
 
 - Every item appends to `history/YYYY-MM-DD.md` (that day) in the same
-  commit as its work: what changed and why, the owner's decisions, commit
-  hashes, handoffs processed and deleted, what was left out on purpose,
-  open questions. Summary first, newest last, plain words.
+  commit as its work. It records what changed and why, the owner's
+  decisions, commit hashes and handoffs processed and deleted. Also what was
+  left out on purpose and open questions. Summary first, newest last, plain
+  words.
 - Design files, schemas, docs and the README read as the current truth: no
   "previously", "changed from", "updated on", "new in". That belongs only
   in `history/` and git. Version numbers stay.
@@ -59,18 +59,18 @@ Rules for agents here. The umbrella `MyOwnApps/CLAUDE.md` and
 ## How SpecArch is built
 
 - **The goal** (`docs/principles.md`, Goal): a specification is layered
-  human decisions, and SpecArch makes each one cheap to take, cheap to
-  review and traceable to the decisions it rests on. Every item is judged
-  by one question: does it make a human decision faster, more accurate or
+  human decisions. SpecArch makes each one cheap to take, cheap to review
+  and traceable to the decisions it rests on. Judge every item by one
+  question: does it make a human decision faster, more accurate or
   traceable?
 - **A compiler for specifications** (`docs/principles.md`): it reads an
   incomplete or wrong definition, never refuses to read it, never silently
   drops it. Every problem goes into the one problems file and is marked at
   the entry in every output. A rule that refuses something is an error at
   that entry, never a definition left unread.
-- **A specification is never complete** (`docs/principles.md`): people
-  leave things out, and end users see the system only at the user
-  acceptance test, where they ask for changes.
+- **A specification is never complete** (`docs/principles.md`): people leave
+  things out. End users see the system only at the user acceptance test,
+  where they ask for changes.
 - Every design choice and decision record checks both: is an incomplete
   definition still readable, with every problem in the problems file and
   at the entry? Is a result fast to show early, and a change request on it
@@ -81,22 +81,23 @@ Rules for agents here. The umbrella `MyOwnApps/CLAUDE.md` and
   specification's root `specarch.yaml` and stage folders hold the design;
   `implementation/<stack>/<name>.<stack>.specarch-implementation.yaml`
   holds one stack's choices. Nothing stack-specific goes into the design.
-- **Spec first**: a change to the `specarch` command changes its design
-  in `spec/` (and its implementation files) before or with the code, and
-  this must pass:
+- **Spec first**: a change to the `specarch` command changes its design in
+  `spec/` (and its implementation files) first or with the code. This must
+  pass:
 
       specarch validate spec examples
 
-- Before adopting or deviating from a standard (CEL, JSON Schema, OpenAPI,
-  SQL, a language's rules), find out why it is the way it is and write
-  that reason next to the choice in the design decisions. Never relax its
-  rule for convenience without saying what it protects against and why
-  that does not apply.
+- Before you adopt or deviate from a standard (CEL, JSON Schema, OpenAPI,
+  SQL, a language's rules), find out why it is so. Write that reason next to
+  the choice in the design decisions. Never relax its rule for convenience.
+  If you relax one, say what it protects against and why that does not
+  apply.
 - Types are concrete and width-aware (`docs/conventions.md`, Types).
-- Two validator builds, Go (root) and Swift (`swift/`): a validator change
-  goes into both, a new case into `spec/tests/` with its design test, and
-  both print the same output. Documents and generators are Go only.
+- There are two validator builds, Go (root) and Swift (`swift/`). A
+  validator change goes into both, and a new case into `spec/tests/` with
+  its design test. Both print the same output. Documents and generators are
+  Go only.
 - Dependencies, beyond the umbrella's SBOM and licence rules: OSI licences
-  only, pinned, scanned (syft, grype or osv-scanner, govulncheck), and the
-  result recorded in the commit message and in `libraries` of
+  only, pinned and scanned (syft, grype or osv-scanner, govulncheck). Record
+  the result in the commit message and in `libraries` of
   `spec/implementation/go/specarch.go.specarch-implementation.yaml`.

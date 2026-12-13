@@ -11,9 +11,9 @@ decisions:
     decision: |
       One daily rate for every book, capped at that book's replacement cost.
       The rate is a library setting, not a per-book value.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-001.yaml#/decisions/ADR-001/consequences]
     consequences: |
-      The fee can be computed from three numbers and checked by hand. A very
-      long-overdue book costs the same as a lost one, which is what we want:
-      at that point the member should be told to treat it as lost.
+      Anyone can compute the fee from three numbers and check it by hand. A
+      very long-overdue book costs the same as a lost one, and that is what
+      we want. At that point, the desk should tell the member to treat it as
+      lost.
     satisfies: [LIB-5]

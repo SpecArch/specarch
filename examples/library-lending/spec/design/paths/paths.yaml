@@ -43,8 +43,7 @@ paths:
               required: [email, password]
       responses:
         "200": { description: Signed in; the session starts. }
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions/post/responses/201/description]
-        "201": { description: "The password is right, and the account confirms each sign-in with a second factor: a sign-in challenge is opened for five minutes and kept with the browser, and the session starts once confirmSecondFactor accepts its code." }
+        "201": { description: "The password is right, and the account confirms each sign-in with a second factor. A sign-in challenge opens for five minutes and stays with the browser. The session starts once confirmSecondFactor accepts its code." }
         "401": { description: The email address or the password is wrong., problem: sign-in-refused }
         "400": { description: A field or parameter is missing or not of its form., problem: request-invalid }
 
@@ -52,13 +51,12 @@ paths:
     get:
       operationId: getSession
       summary: Who is signed in, and what they may do
-      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions~1current/get/description]
       description: |
-        Answers whether the caller's session is open and the permissions
-        its roles grant, so the screens show only the menu entries and
-        pages the caller may open. A caller without a session is answered
-        too, signed out and with no permission; the service still checks
-        each operation's permission itself.
+        Answers whether the caller's session is open, and the permissions
+        that its roles grant. So the screens show only the menu entries and
+        pages that the caller may open. A caller without a session gets an
+        answer too, signed out and with no permission. The service still
+        checks each operation's permission itself.
       permission: public
       responses:
         "200":
@@ -108,12 +106,11 @@ paths:
     post:
       operationId: confirmSecondFactor
       summary: Confirm a sign-in with the code of a second factor
-      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions~1second-factor/post/description]
       description: |
-        Confirms the sign-in challenge signIn opened, with the six-digit
-        code of the authenticator app the account set up. The session
-        starts when the code is right; a challenge that is wrong five
-        times, or older than five minutes, is closed, and sign-in starts
+        Confirms the sign-in challenge that signIn opened, with the
+        six-digit code of the authenticator app that the account set up. The
+        session starts when the code is right. A challenge that is wrong
+        five times, or older than five minutes, closes, and sign-in starts
         again.
       permission: public
       requestBody:
@@ -229,11 +226,11 @@ paths:
     post:
       operationId: lendCopies
       summary: Lend several copies to a member at once
-      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1members~1{memberId}~1loans/post/description]
       description: |
-        Lends every copy asked for, or none: refused when the loans would take
-        the member past the open loans their tier allows, the member has
-        outstanding fees, or a book has no copy available.
+        Lends every copy asked for, or none. It refuses when the loans would
+        take the member past the open loans that their tier allows. It also
+        refuses when the member has outstanding fees, or when a book has no
+        copy available.
       permission: loans.create
       idempotencyKey: Idempotency-Key
       parameters:
@@ -328,11 +325,11 @@ paths:
     post:
       operationId: createLoan
       summary: Lend a copy to a member
-      # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1loans/post/description]
       description: |
-        Refused when the member already holds the maximum open loans for their
-        tier, has outstanding fees, or the book has no copy available, or when
-        the copy is due later than the member's tier allows.
+        Refused when the member already holds the maximum open loans for
+        their tier, or has outstanding fees. Also refused when the book has
+        no copy available, or when the copy is due later than the member's
+        tier allows.
       permission: loans.create
       idempotencyKey: Idempotency-Key
       limits:

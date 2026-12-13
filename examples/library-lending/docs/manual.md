@@ -4,13 +4,11 @@
 
 Version 0.1.0 of the specification: 1 task, 12 pages and 0 commands. For the people who use the system: who may open which page, how to reach it, the tasks done across pages step by step, what each page asks for and answers, and what each command takes, does and answers.
 
-**Problems:** 4 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
-
-A small public library lends books to its members. Members borrow a copy,
-keep it for a fixed loan period, and pay a late fee when they return it
-after the due date. This example exists to exercise every concept of the
-meta-model in one place, across every stage of the life cycle; it is not
-a real library's system.
+A small public library lends books to its members. Members borrow a copy
+and keep it for a fixed loan period. They pay a late fee when they
+return it after the due date. This example exists to exercise every
+concept of the meta-model in one place, across every stage of the life
+cycle. It is not a real library's system.
 
 ## 1. Who uses it
 
@@ -23,9 +21,7 @@ Each role a person holds, and the pages it opens. A person holding several roles
 | member | A card holder, who sees only their own loans. | Loans |
 | desk-supervisor | The supervisor of the desk, who approves what one librarian may not do alone. | Fee waivers to approve, Loans, Member, Members |
 
-**Problem on member:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/roles/roles.yaml#/roles/member/why]
-
-**Insight on member:** A member reads only the loans whose memberId is their own; the rule is written here once and holds for every operation, page and job that reads a loan, and a caller with no member identifier reaches no loan through it.
+**Insight on member:** A member reads only the loans whose memberId is their own. The rule is written here once, and it holds for every operation, page and job that reads a loan. A caller with no member identifier reaches no loan through it.
 
 Anyone opens these pages, signed in or not: Set a new password, Confirm it is you, Sign in.
 
@@ -190,13 +186,11 @@ When the system refuses:
 
 ### Lend copies
 
-The member's loans are loaded and shown locked; the desk adds a row per copy lent, up to the six open loans the extended tier allows. The member's own tier limit is the server's check.
+The page loads the member's loans and shows them locked. The desk adds a row per copy lent, up to the six open loans that the extended tier allows. The server checks the member's own tier limit.
 
 Reached from the action Lend copies on the Member page.
 
 Opened by librarian (the permission loans.create).
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/pages/member-loans.yaml#/pages/member-loans/description]
 
 | Field | What to enter | Required |
 |---|---|---|
@@ -223,9 +217,7 @@ Reached from a row selected on the Members page.
 
 Opened by librarian and desk-supervisor (the permission members.read).
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/pages/member-view.yaml#/pages/member-view/why]
-
-**Insight:** The desk that registers members uses the contact section; a supervisor who reads a member's record to decide a fee waiver has no use for it, so it is left off their screen. This is screen layout, not a privacy rule; getMember still answers address and phones to every caller with members.read, and a role that must never receive them would need them left out of that response.
+**Insight:** The desk that registers members uses the contact section. A supervisor who reads a member's record to decide a fee waiver has no use for it. So it is left off that supervisor's screen. This is screen layout, not a privacy rule. getMember still answers address and phones to every caller with members.read. A role that must never receive them would need them left out of that response.
 
 | Field | What it shows |
 |---|---|
@@ -291,9 +283,7 @@ Reached from the menu Account › My profile.
 
 Every person opens it once signed in, whatever their roles.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/pages/profile.yaml#/pages/profile/why]
-
-**Insight:** Every person who holds a card sees their own record and what they owe; the page needs no permission granted by role, so a role added later has it too, and staff, who hold no card, are told so.
+**Insight:** Every person who holds a card sees their own record and what they owe. The page needs no permission granted by role, so a role added later has it too. Staff hold no card, and the page tells them so.
 
 | Field | What it shows |
 |---|---|

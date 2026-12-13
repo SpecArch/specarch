@@ -4,17 +4,17 @@
 
 Version 0.1.0 of the specification: why the system is built, for whom, and what the business asks of it, 4 stakeholders, 4 needs and 8 requirements, in the order of the business requirements specification of ISO/IEC/IEEE 29148. How each requirement is designed and verified is in the requirements specification.
 
-**Problems:** 8 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 4 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: problem_missing: the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why [problem_missing@requirements/requirements/lending.yaml#/requirements]
 
 ## 1. Purpose and scope
 
-A small public library lends books to its members. Members borrow a copy,
-keep it for a fixed loan period, and pay a late fee when they return it
-after the due date. This example exists to exercise every concept of the
-meta-model in one place, across every stage of the life cycle; it is not
-a real library's system.
+A small public library lends books to its members. Members borrow a copy
+and keep it for a fixed loan period. They pay a late fee when they
+return it after the due date. This example exists to exercise every
+concept of the meta-model in one place, across every stage of the life
+cycle. It is not a real library's system.
 
 Owners: example-maintainers.
 
@@ -66,7 +66,7 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 | Requirement | Statement | Priority | Status | Needs | Goals |
 |---|---|---|---|---|---|
-| LIB-1 | A member shall be identified by a unique card number and a unique email address. | must | accepted | NEED-1 |   |
+| LIB-1 | Each member shall have a unique card number and a unique email address that identify the member. | must | accepted | NEED-1 |   |
 | LIB-2 | Anyone shall be able to browse the catalogue without a card. | must | accepted | NEED-3 |   |
 | LIB-3 | A member shall hold at most the number of open loans their tier allows, and shall not borrow while fees are outstanding. | must | accepted | NEED-1 |   |
 | LIB-4 | A loan not returned by its due date shall become overdue the next day, and the member shall be told. | must | accepted | NEED-4 |   |
@@ -77,8 +77,6 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Problem on LIB-1:** warning: scenario_uncovered: requirement LIB-1 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-1 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-1]
 
-**Problem on LIB-1:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be identified by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-1/statement]
-
 **Note on LIB-1:** From Lending policy of the library, 2026, clause 1: Each member holds one card, and the card number identifies them at the desk.
 
 **Problem on LIB-2:** warning: scenario_uncovered: requirement LIB-2 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-2 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-2]
@@ -87,9 +85,7 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Open change request CR-1 on LIB-4:** Let a member renew a loan once. Raised in production by member on 2026-10-09; approved; cause omitted.
 
-**Problem on LIB-5:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("be checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-5/why]
-
-**Insight on LIB-5:** A flat rate can be checked by hand at the desk; the cap means a long-overdue book costs the same as a lost one, which is when the member should be told to treat it as lost.
+**Insight on LIB-5:** The desk can check a flat rate by hand. The cap means that a long-overdue book costs the same as a lost one. That is when the desk should tell the member to treat it as lost.
 
 **Note on LIB-5:** From Lending policy of the library, 2026, clause 4: The late fee is a daily rate set by the board, and never more than the cost of replacing the book.
 
@@ -97,11 +93,7 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Problem on LIB-8:** warning: scenario_uncovered: requirement LIB-8 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-8 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-8]
 
-**Problem on LIB-8:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is approved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/acceptance/0]
-
-**Problem on LIB-8:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/why]
-
-**Insight on LIB-8:** A fee waived by the person who asked for it is money the library loses with nobody having looked; a second person is the control the board asks for.
+**Insight on LIB-8:** A fee waived by the person who asked for it is money that the library loses, and nobody looked at it. A second person is the control that the board asks for.
 
 ## 9. Constraints
 

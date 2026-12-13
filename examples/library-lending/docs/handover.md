@@ -4,26 +4,12 @@
 
 Version 0.1.0 of Library Lending. The customer builds, installs and runs production from the source. This document says what the customer receives, what stays whose responsibility, how a release is built and installed, what the hosts must provide, and how the installed system is checked and accepted. It is written for the customer's engineers and needs nothing else to be read.
 
-**Problems:** 10 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/staging/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/production/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/create-loan-rate-exceeded/test.yaml#/tests/create-loan-rate-exceeded/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/create-loan-request-larger-than-1024-bytes/test.yaml#/tests/create-loan-request-larger-than-1024-bytes/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/mark-overdue-runs-twice/test.yaml#/tests/mark-overdue-runs-twice/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/mark-overdue-succeeds/test.yaml#/tests/mark-overdue-succeeds/why]
-
-Each release is handed to the library's IT staff as source: they build
-it, apply its migrations and install it on the library's hosts, and
-the vendor never reaches production. The vendor runs development and
-staging, where a librarian tries each release first.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/handover.yaml#/handover/description]
+The library's IT staff receive each release as source. They build it,
+apply its migrations and install it on the library's hosts. The vendor
+never reaches production. The vendor runs development and staging, where
+a librarian tries each release first.
 
 **Insight:** The library's auditors ask who can reach member data; a production the vendor never touches is the shortest answer.
 
@@ -297,9 +283,7 @@ Scenario: red; verifies LIB-8.
 
 **Origin:** inferred.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/fee-waiver-deadline-passes/test.yaml#/tests/fee-waiver-deadline-passes/why]
-
-**Insight:** Drafted by specarch derive, since a deadline passing is a case nobody tries by hand, then completed by hand; a request must not wait for ever.
+**Insight:** specarch derive drafted it, since nobody tries a deadline that passes by hand. Then a person completed it by hand. A request must not wait for ever.
 
 ### fee-waiver-large-fee
 

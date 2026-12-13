@@ -19,8 +19,7 @@ stakeholders:
   desk-manager:
     description: The person in charge of the desk, who settles what the manual and the service should say.
     origin: inferred
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements.yaml#/stakeholders/desk-manager/why]
-    why: Neither source names who decides; someone must settle where the manual and the code disagree, and the desk's own head is the nearest role to it.
+    why: Neither source names who decides. Someone must settle where the manual and the code disagree. The desk's own head is the nearest role to it.
 
 requirements:
   # specarch-problem: warning: problem_missing: the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why [problem_missing@requirements/requirements.yaml#/requirements]

@@ -4,23 +4,19 @@
 
 Version 0.1.0 of the specification: 8 requirements, 4 entities, 1 view, 2 schemas, 20 HTTP operations, 3 channels, 2 dependencies, 12 pages, 1 flow, 1 workflow, 2 algorithms, 199 tests, 5 decisions, 3 environments and 5 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
-**Problems:** 48 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 7 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: work_package_unverified: WP-1 is marked done, but the tests browse-catalogue, register-member and register-member-email-taken have no passed result in the test-run records; record a run that passes with specarch log test-run, or set status to in-progress [work_package_unverified@../records/work-packages/WP-1.yaml#/status]
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/caller.yaml#/caller/why]
-
 **Problem:** warning: problem_missing: the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why [problem_missing@requirements/requirements/lending.yaml#/requirements]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/info/description]
 
 ## 1. Introduction and goals
 
-A small public library lends books to its members. Members borrow a copy,
-keep it for a fixed loan period, and pay a late fee when they return it
-after the due date. This example exists to exercise every concept of the
-meta-model in one place, across every stage of the life cycle; it is not
-a real library's system.
+A small public library lends books to its members. Members borrow a copy
+and keep it for a fixed loan period. They pay a late fee when they
+return it after the due date. This example exists to exercise every
+concept of the meta-model in one place, across every stage of the life
+cycle. It is not a real library's system.
 
 Owners: example-maintainers.
 
@@ -127,13 +123,9 @@ External systems the operations call. A call that fails, or that does not answer
 | eventBus | PT1S |   | The library's message broker, run by the library's IT team, which carries the loan events to the notification service and the audit log. |
 | feeLedger | PT5S | returnLoan, reportLost | The finance system's ledger, where a late fee or a replacement charge is posted the moment it is charged. Proves itself by a bearer token (RFC 6750), kept in the secret setting feeLedgerToken. At most 10 calls per PT1S. Its operations: postCharge (POST /charges). |
 
-**Problem on eventBus:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/dependencies/event-bus.yaml#/dependencies/eventBus/why]
+**Insight on eventBus:** The desk gives up and retries a publish that the broker has not taken within a second. So a slow broker never holds a return at the desk.
 
-**Insight on eventBus:** A publish that the broker has not taken within a second is given up and retried, so a slow broker never holds a return at the desk.
-
-**Problem on feeLedger:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/dependencies/fee-ledger.yaml#/dependencies/feeLedger/why]
-
-**Insight on feeLedger:** The desk waits for the answer, so a call that takes longer than a few seconds is given up and the return is refused rather than left half done.
+**Insight on feeLedger:** The desk waits for the answer. So it gives up a call that takes longer than a few seconds, and refuses the return rather than leave it half done.
 
 ## 5. Building blocks
 
@@ -442,11 +434,9 @@ Responses:
 | Status | Meaning | Body |
 |---|---|---|
 | 200 | Signed in; the session starts. | none |
-| 201 | The password is right, and the account confirms each sign-in with a second factor: a sign-in challenge is opened for five minutes and kept with the browser, and the session starts once confirmSecondFactor accepts its code. | none |
+| 201 | The password is right, and the account confirms each sign-in with a second factor. A sign-in challenge opens for five minutes and stays with the browser. The session starts once confirmSecondFactor accepts its code. | none |
 | 401 | The email address or the password is wrong. | the problem document sign-in-refused (RFC 9457) |
 | 400 | A field or parameter is missing or not of its form. | the problem document request-invalid (RFC 9457) |
-
-**Problem on response 201:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions/post/responses/201/description]
 
 ```mermaid
 sequenceDiagram
@@ -458,13 +448,11 @@ sequenceDiagram
 
 ### getSession (GET /sessions/current)
 
-Answers whether the caller's session is open and the permissions
-its roles grant, so the screens show only the menu entries and
-pages the caller may open. A caller without a session is answered
-too, signed out and with no permission; the service still checks
-each operation's permission itself.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions~1current/get/description]
+Answers whether the caller's session is open, and the permissions
+that its roles grant. So the screens show only the menu entries and
+pages that the caller may open. A caller without a session gets an
+answer too, signed out and with no permission. The service still
+checks each operation's permission itself.
 
 Takes no parameters and no request body.
 
@@ -517,13 +505,11 @@ sequenceDiagram
 
 ### confirmSecondFactor (POST /sessions/second-factor)
 
-Confirms the sign-in challenge signIn opened, with the six-digit
-code of the authenticator app the account set up. The session
-starts when the code is right; a challenge that is wrong five
-times, or older than five minutes, is closed, and sign-in starts
+Confirms the sign-in challenge that signIn opened, with the
+six-digit code of the authenticator app that the account set up. The
+session starts when the code is right. A challenge that is wrong
+five times, or older than five minutes, closes, and sign-in starts
 again.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1sessions~1second-factor/post/description]
 
 Takes no parameters.
 
@@ -668,11 +654,10 @@ sequenceDiagram
 
 ### lendCopies (POST /members/{memberId}/loans)
 
-Lends every copy asked for, or none: refused when the loans would take
-the member past the open loans their tier allows, the member has
-outstanding fees, or a book has no copy available.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1members~1{memberId}~1loans/post/description]
+Lends every copy asked for, or none. It refuses when the loans would
+take the member past the open loans that their tier allows. It also
+refuses when the member has outstanding fees, or when a book has no
+copy available.
 
 Parameters:
 
@@ -777,11 +762,10 @@ sequenceDiagram
 
 ### createLoan (POST /loans)
 
-Refused when the member already holds the maximum open loans for their
-tier, has outstanding fees, or the book has no copy available, or when
-the copy is due later than the member's tier allows.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/paths/paths.yaml#/paths/~1loans/post/description]
+Refused when the member already holds the maximum open loans for
+their tier, or has outstanding fees. Also refused when the book has
+no copy available, or when the copy is due later than the member's
+tier allows.
 
 Parameters:
 
@@ -1064,23 +1048,15 @@ sequenceDiagram
 
 Every night, finds the open loans past their due date, marks each overdue, and publishes LoanOverdue for it, so the member is told.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/jobs/mark-overdue.yaml#/jobs/markOverdue/deadLetter/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 23 words, more than 20 for an instruction; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/jobs/mark-overdue.yaml#/jobs/markOverdue/deadLetter/steps/2/action]
-
 **Insight:** Overnight, when no one is at the desk, so a loan is overdue from the first morning after its due date.
 
 Runs on the schedule `0 2 * * *` (UTC), as the role scheduler. Reads Loan. Writes Loan. Publishes loan.overdue/LoanOverdue. A failed item is tried 3 times, then set aside for a person. Running it twice over the same records changes nothing a second time.
 
 ### Workflow fee-waiver
 
-A late fee above 2.00 is waived only after a desk supervisor, who is not the librarian who asked, approves it; a smaller one is waived at once.
+A late fee above 2.00 is waived only after a desk supervisor approves it. That supervisor is not the librarian who asked. A smaller fee is waived at once.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/workflows/fee-waiver.yaml#/workflows/fee-waiver/description]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/workflows/fee-waiver.yaml#/workflows/fee-waiver/why]
-
-**Insight:** Three days, because a supervisor is at the desk every working day and a member asking about a fee should have an answer within the week. A waiver of 2.00 or less goes straight to waive, since a supervisor's time costs the library more than the fee; waiveFee is tried three more times before the request ends failed, since a librarian asked for it and a passing database error should not refuse it.
+**Insight:** Three days, because a supervisor is at the desk every working day. A member who asks about a fee should have an answer within the week. A waiver of 2.00 or less goes straight to waive, since a supervisor's time costs the library more than the fee. waiveFee is tried three more times before the request ends failed. A librarian asked for it, and a passing database error should not refuse it.
 
 Starts when requestFeeWaiver accepts a request and answers 202; the request waits as a FeeWaiverRequest. It is approved at approve (fees.approve, within P3D) and a refusal ends it. The person who made the request never approves it. It is routed by its subject at route. If waive fails, the request ends failed. It is asked for on fee-waiver-form, which says the request waits. What waits is listed on fee-waivers-inbox (approve). When it ends it publishes fee.waivers/FeeWaiverDecided.
 
@@ -1143,11 +1119,9 @@ Proved by lend-a-copy, lend-limit-reached.
 
 ##### SC-1: A member returns a book late and the late fee is charged
 
-A member brings a book back a week after its due date; the desk records the return and the late fee, and the member sees the fee among their own loans.
+A member brings a book back a week after its due date. The desk records the return and the late fee. The member sees the fee among their own loans.
 
 For member; 4 steps, 1 branch.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/scenarios/returns.yaml#/scenarios/SC-1/description]
 
 | Step | Actor | Before | What happens | Exercises | Result |
 |---|---|---|---|---|---|
@@ -1180,14 +1154,10 @@ Proved by return-late.
 | Environment | Purpose | Run by | Promotes to |
 |---|---|---|---|
 | development | A developer's machine, with a throwaway database. | vendor | staging |
-| staging | A copy of production the librarians try a release on before it goes live; its builds show the trace, so a remark at the acceptance test names the element it is about. | vendor | production |
+| staging | A copy of production where the librarians try a release before it goes live. Its builds show the trace. So a remark at the acceptance test names the element that it is about. | vendor | production |
 | production | The live system at the desk, on the library's own hosts. | customer |   |
 
-**Problem on staging:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/staging/description]
-
-**Problem on production:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/production/why]
-
-**Insight on production:** The library's board keeps member data on hosts it controls, so its IT staff build each release from the source and run production themselves; the vendor runs development and staging.
+**Insight on production:** The library's board keeps member data on hosts that it controls. So its IT staff build each release from the source and run production themselves. The vendor runs development and staging.
 
 ### Configuration
 
@@ -1243,10 +1213,10 @@ A restore puts one night's dump back in place of the live database; the loans si
 
 ### Handover
 
-Each release is handed to the library's IT staff as source: they build
-it, apply its migrations and install it on the library's hosts, and
-the vendor never reaches production. The vendor runs development and
-staging, where a librarian tries each release first.
+The library's IT staff receive each release as source. They build it,
+apply its migrations and install it on the library's hosts. The vendor
+never reaches production. The vendor runs development and staging, where
+a librarian tries each release first.
 
 Received by library-it: The library's IT staff, who build each release from the source and run production on the library's hosts.
 
@@ -1264,8 +1234,6 @@ The vendor stays responsible for:
 - The source of each release, tagged, with its software bill of materials and vulnerability scan.
 - A fix for every defect the library reports, in the next release.
 - Staging, where each release is tried before it is handed over.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/handover.yaml#/handover/description]
 
 **Insight:** The library's auditors ask who can reach member data; a production the vendor never touches is the shortest answer.
 
@@ -1853,9 +1821,7 @@ The clients: the programs that call the system, each by its software_id. An appl
 |---|---|---|---|---|
 | fee-ledger-batch | service | any | auditor | a signed request (RFC 9421), hmac-sha256 over @method, @path, content-digest, date |
 
-**Problem on fee-ledger-batch:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/clients.yaml#/clients/fee-ledger-batch/why]
-
-**Insight on fee-ledger-batch:** The batch is a program with a key of its own, not a person with a card, so it calls on its own account with a signed request and holds the one role that reads loans and nothing else.
+**Insight on fee-ledger-batch:** The batch is a program with a key of its own, not a person with a card. So it calls on its own account with a signed request. It holds the one role that reads loans and nothing else.
 
 Who may call: an operation or command that lists its callers admits exactly them, people (anyone signed in, whose roles decide the rest) and the clients named; one that lists none admits people and refuses every client; one closed with nobody refuses everyone.
 
@@ -1863,9 +1829,7 @@ Who may call: an operation or command that lists its callers admits exactly them
 |---|---|
 | operation listLoans | people, fee-ledger-batch |
 
-**Problem on member:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/roles/roles.yaml#/roles/member/why]
-
-**Insight on member:** A member reads only the loans whose memberId is their own; the rule is written here once and holds for every operation, page and job that reads a loan, and a caller with no member identifier reaches no loan through it.
+**Insight on member:** A member reads only the loans whose memberId is their own. The rule is written here once, and it holds for every operation, page and job that reads a loan. A caller with no member identifier reaches no loan through it.
 
 ### Separation of duties
 
@@ -1881,9 +1845,7 @@ A librarian or a member signs in once and works in a session.
 
 A caller's session expires after PT30M without a request, and after PT12H from signing in, whatever the caller does. Every operation, command and page with a permission other than public refuses a caller whose session has expired.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/session.yaml#/session/why]
-
-**Insight:** A desk terminal left unattended must not keep showing member records, so a session ends after half an hour without a request; a day's shift never needs more than twelve hours.
+**Insight:** A desk terminal left unattended must not keep showing member records. So a session ends after half an hour without a request. A day's shift never needs more than twelve hours.
 
 **Note:** From The data-protection rules the library is bound by, 2024: Personal data is shown only to the person it is about and to the staff who need it.
 
@@ -1977,15 +1939,9 @@ The menu, each entry shown to who may open its page:
 
 **Insight on loans-list:** The actions stand in the order the desk uses them at the counter (ADR-005); Renew takes the first place when CR-1 adds it.
 
-**Problem on member-loans:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/pages/member-loans.yaml#/pages/member-loans/description]
+**Insight on member-view:** The desk that registers members uses the contact section. A supervisor who reads a member's record to decide a fee waiver has no use for it. So it is left off that supervisor's screen. This is screen layout, not a privacy rule. getMember still answers address and phones to every caller with members.read. A role that must never receive them would need them left out of that response.
 
-**Problem on member-view:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/pages/member-view.yaml#/pages/member-view/why]
-
-**Insight on member-view:** The desk that registers members uses the contact section; a supervisor who reads a member's record to decide a fee waiver has no use for it, so it is left off their screen. This is screen layout, not a privacy rule; getMember still answers address and phones to every caller with members.read, and a role that must never receive them would need them left out of that response.
-
-**Problem on profile:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/pages/profile.yaml#/pages/profile/why]
-
-**Insight on profile:** Every person who holds a card sees their own record and what they owe; the page needs no permission granted by role, so a role added later has it too, and staff, who hold no card, are told so.
+**Insight on profile:** Every person who holds a card sees their own record and what they owe. The page needs no permission granted by role, so a role added later has it too. Staff hold no card, and the page tells them so.
 
 The elements of each page that pick, offer, hide or check something:
 
@@ -2185,11 +2141,10 @@ small for a library of this size.
 Decision: One daily rate for every book, capped at that book's replacement cost.
 The rate is a library setting, not a per-book value.
 
-Consequences: The fee can be computed from three numbers and checked by hand. A very
-long-overdue book costs the same as a lost one, which is what we want:
-at that point the member should be told to treat it as lost.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-001.yaml#/decisions/ADR-001/consequences]
+Consequences: Anyone can compute the fee from three numbers and check it by hand. A
+very long-overdue book costs the same as a lost one, and that is what
+we want. At that point, the desk should tell the member to treat it as
+lost.
 
 ### ADR-002: Money is carried as decimal strings, never floats
 
@@ -2223,9 +2178,7 @@ Consequences: A fee never changes after the return, so a waiver names a fixed
 amount. A member asking during the loan is told what the fee would
 be today, computed on the spot and not stored.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-003.yaml#/decisions/ADR-003/why]
-
-**Insight:** One computation at one moment is one thing to test and one number to explain at the desk; a nightly job would be a second place the fee is computed and a second place it can be wrong.
+**Insight:** One computation at one moment is one thing to test and one number to explain at the desk. A nightly job would be a second place where the fee is computed, and a second place where it can be wrong.
 
 ### ADR-004: A waiver is a request of its own that names the amount and the reason, and the fee stands until the request is approved
 
@@ -2233,59 +2186,45 @@ Status: accepted, 2026-10-25.
 
 Rests on: [ADR-003](#adr-003-the-late-fee-is-computed-once-at-return-and-stored-on-the-loan).
 
-Context: Once the fee is fixed at return (ADR-003) a waiver has a definite
-amount to name. Letting the librarian who asks set the loan's fee to
-zero would leave no record of what was charged, who asked and who
-let it go, which the supervisor's approval (LIB-8) is there to make
+Context: Once the fee is fixed at return (ADR-003), a waiver has a definite
+amount to name. The librarian who asks could set the loan's fee to
+zero. That would leave no record of what was charged, who asked and
+who let it go. The supervisor's approval (LIB-8) is there to make that
 visible.
 
 Decision: A waiver is a FeeWaiverRequest that names the loan, the amount to
-waive and the reason, started by requestFeeWaiver and taken through
-the fee-waiver workflow; the fee stands on the loan until a desk
-supervisor approves the request, and waiveFee then waives it.
+waive and the reason. requestFeeWaiver starts it, and the fee-waiver
+workflow takes it through. The fee stands on the loan until a desk
+supervisor approves the request. Then waiveFee waives it.
 
 Consequences: The request stays as the record of what was waived, why, and who
 approved it. A member whose request waits is still charged; a
 request not approved within its deadline is refused and the fee
 stands.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-004.yaml#/decisions/ADR-004/why]
-
-**Insight:** A request of its own, approved by a second person, is the one way the amount, the reason and the approval are all readable afterwards; a fee set to zero by the person who asked would make the waiver a change nobody can read back.
+**Insight:** A request of its own, approved by a second person, is the one way to keep the amount, the reason and the approval readable afterwards. If the person who asked set the fee to zero, nobody could read the waiver back.
 
 ### ADR-005: The actions of the loans list stand in the order the desk uses them, Renew first
 
 Status: accepted, 2026-10-28.
 
-Context: At the acceptance test of 0.2.0 the desk found the Renew action below
-the fold of the loans list and scrolled for it on every renewal
-(CR-3). The specification said which actions the page has and
-nothing about their order, so the generated page took the order
-they were written in.
+Context: At the acceptance test of 0.2.0, the desk found the Renew action below
+the fold of the loans list. The desk scrolled for it on every renewal
+(CR-3). The specification said which actions the page has, and nothing
+about their order. So the generated page took the order in which they
+were written.
 
-Decision: The actions of the loans list are listed in the order the desk uses
-them at the counter: Renew first, once CR-1 adds it, then Return and
-Lost, and the request to waive a fee last. The order of the list
-under actions is the order on the screen, so nothing else is added
-to the page.
+Decision: The actions of the loans list are in the order in which the desk uses
+them at the counter. Renew is first, once CR-1 adds it. Then come
+Return and Lost, and the request to waive a fee is last. The order of
+the list under actions is the order on the screen. So nothing else is
+added to the page.
 
-Consequences: Every page's actions are read as ordered by use, not by the order
-they were thought of; a page whose order is not the desk's is a
-change request, not a defect, since the specification sets it.
+Consequences: Every page's actions are read as ordered by use, not by the order in
+which people thought of them. A page whose order is not the desk's is
+a change request, not a defect, since the specification sets it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-005.yaml#/decisions/ADR-005/why]
-
-**Insight:** The person at the counter reaches for one action many times a day; an action placed by the order it was written in costs that person a scroll each time, and the acceptance test is where that cost is first seen.
+**Insight:** The person at the counter reaches for one action many times a day. An action placed in the order in which it was written costs that person a scroll each time. The acceptance test is where people first see that cost.
 
 **Note:** From : On the loans list the actions stand in the order the desk uses them, Renew first, and the fee waiver last.
 
@@ -2497,21 +2436,15 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 
 **Origin on create-loan-rate-exceeded:** inferred.
 
-**Problem on create-loan-rate-exceeded:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/create-loan-rate-exceeded/test.yaml#/tests/create-loan-rate-exceeded/why]
-
-**Insight on create-loan-rate-exceeded:** Derived from the rate on createLoan, then completed by hand; lending runs at the desk, so a burst well above the rate covers a busy morning.
+**Insight on create-loan-rate-exceeded:** Derived from the rate on createLoan, then completed by hand. Lending runs at the desk, so a burst well above the rate covers a busy morning.
 
 **Origin on create-loan-request-larger-than-1024-bytes:** inferred.
 
-**Problem on create-loan-request-larger-than-1024-bytes:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/create-loan-request-larger-than-1024-bytes/test.yaml#/tests/create-loan-request-larger-than-1024-bytes/why]
-
-**Insight on create-loan-request-larger-than-1024-bytes:** Derived from the body limit on createLoan, then completed by hand; a lending request holds two ids, so anything near the limit is not a lending request.
+**Insight on create-loan-request-larger-than-1024-bytes:** Derived from the body limit on createLoan, then completed by hand. A lending request holds two ids, so anything near the limit is not a lending request.
 
 **Origin on fee-waiver-deadline-passes:** inferred.
 
-**Problem on fee-waiver-deadline-passes:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/fee-waiver-deadline-passes/test.yaml#/tests/fee-waiver-deadline-passes/why]
-
-**Insight on fee-waiver-deadline-passes:** Drafted by specarch derive, since a deadline passing is a case nobody tries by hand, then completed by hand; a request must not wait for ever.
+**Insight on fee-waiver-deadline-passes:** specarch derive drafted it, since nobody tries a deadline that passes by hand. Then a person completed it by hand. A request must not wait for ever.
 
 **Origin on fee-waiver-large-fee:** inferred.
 
@@ -2539,15 +2472,11 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 
 **Origin on mark-overdue-runs-twice:** inferred.
 
-**Problem on mark-overdue-runs-twice:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/mark-overdue-runs-twice/test.yaml#/tests/mark-overdue-runs-twice/why]
-
-**Insight on mark-overdue-runs-twice:** Drafted by specarch derive, since a job that runs twice is a case nobody tries by hand, then completed by hand; a member must not be told twice.
+**Insight on mark-overdue-runs-twice:** specarch derive drafted it, since nobody tries a job that runs twice by hand. Then a person completed it by hand. A member must not be told twice.
 
 **Origin on mark-overdue-succeeds:** inferred.
 
-**Problem on mark-overdue-succeeds:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@tests/mark-overdue-succeeds/test.yaml#/tests/mark-overdue-succeeds/why]
-
-**Insight on mark-overdue-succeeds:** Drafted by specarch derive from the job's success path, then completed by hand from the acceptance criterion of LIB-4; the loan due today shows the job does not run a day early.
+**Insight on mark-overdue-succeeds:** specarch derive drafted it from the job's success path. Then a person completed it by hand from the acceptance criterion of LIB-4. The loan due today shows that the job does not run a day early.
 
 ## 12. Glossary
 
@@ -2579,18 +2508,16 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 
 | Requirement | Statement | Kind | Priority | Status | Verification | Acceptance | Needs |
 |---|---|---|---|---|---|---|---|
-| LIB-1 | A member shall be identified by a unique card number and a unique email address. | functional | must | accepted | test | Registering a member with an email address already registered is refused with 409. Two members never share a card number. | NEED-1 |
+| LIB-1 | Each member shall have a unique card number and a unique email address that identify the member. | functional | must | accepted | test | Registering a member with an email address already registered is refused with 409. Two members never share a card number. | NEED-1 |
 | LIB-2 | Anyone shall be able to browse the catalogue without a card. | functional | must | accepted | test | A visitor with no account lists books by title or author and gets the matching books. | NEED-3 |
 | LIB-3 | A member shall hold at most the number of open loans their tier allows, and shall not borrow while fees are outstanding. | functional | must | accepted | test | A standard-tier member with three open loans is refused a fourth with 409. A member with outstanding fees is refused a loan with 409. | NEED-1 |
 | LIB-4 | A loan not returned by its due date shall become overdue the next day, and the member shall be told. | functional | must | accepted | test | The nightly job marks a loan due yesterday as overdue and publishes LoanOverdue. | NEED-4 |
 | LIB-5 | A late return shall be charged a flat daily rate, capped at the book's replacement cost. | functional | must | accepted | test | Seven days late at 0.50 a day on a 25.00 book charges 3.50. Ninety days late at 0.50 a day on a 25.00 book charges 25.00. | NEED-2 |
 | LIB-6 | A member shall see only their own loans and fees. | quality | must | accepted | test | A member listing loans gets only loans whose memberId is their own. | NEED-3 |
 | LIB-7 | A desk task shall take a librarian under a minute, in one screen. | quality | should | accepted | demonstration | Registering a member and lending a book each take one form and one submit. | NEED-1 |
-| LIB-8 | A late fee above the desk's limit shall be waived only after a second person, not the one who asked, approves it. | functional | must | accepted | test | A waiver a librarian asks for is approved by a desk supervisor before the fee is waived. A waiver nobody answers within three days is refused. | NEED-2 |
+| LIB-8 | A late fee above the desk's limit shall be waived only after a second person, not the one who asked, approves it. | functional | must | accepted | test | A desk supervisor approves a waiver that a librarian asks for, before the fee is waived. A waiver nobody answers within three days is refused. | NEED-2 |
 
 **Problem on LIB-1:** warning: scenario_uncovered: requirement LIB-1 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-1 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-1]
-
-**Problem on LIB-1:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be identified by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-1/statement]
 
 **Note on LIB-1:** From Lending policy of the library, 2026, clause 1: Each member holds one card, and the card number identifies them at the desk.
 
@@ -2600,9 +2527,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 
 **Open change request CR-1 on LIB-4:** Let a member renew a loan once. Raised in production by member on 2026-10-09; approved; cause omitted.
 
-**Problem on LIB-5:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("be checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-5/why]
-
-**Insight on LIB-5:** A flat rate can be checked by hand at the desk; the cap means a long-overdue book costs the same as a lost one, which is when the member should be told to treat it as lost.
+**Insight on LIB-5:** The desk can check a flat rate by hand. The cap means that a long-overdue book costs the same as a lost one. That is when the desk should tell the member to treat it as lost.
 
 **Note on LIB-5:** From Lending policy of the library, 2026, clause 4: The late fee is a daily rate set by the board, and never more than the cost of replacing the book.
 
@@ -2610,11 +2535,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 
 **Problem on LIB-8:** warning: scenario_uncovered: requirement LIB-8 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-8 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-8]
 
-**Problem on LIB-8:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is approved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/acceptance/0]
-
-**Problem on LIB-8:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/why]
-
-**Insight on LIB-8:** A fee waived by the person who asked for it is money the library loses with nobody having looked; a second person is the control the board asks for.
+**Insight on LIB-8:** A fee waived by the person who asked for it is money that the library loses, and nobody looked at it. A second person is the control that the board asks for.
 
 ### Traceability
 

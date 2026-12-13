@@ -4,7 +4,7 @@
 
 Version 0.1.0 of the specification: 3 environments, 4 settings and 1 migration. Secrets are named here with where their value comes from, never with a value.
 
-**Problems:** 5 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 ## 1. Environments
 
@@ -13,14 +13,10 @@ A release goes to development, then staging, then production.
 | Environment | Purpose | Run by | Promotes to |
 |---|---|---|---|
 | development | A developer's machine, with a throwaway database. | vendor | staging |
-| staging | A copy of production the librarians try a release on before it goes live; its builds show the trace, so a remark at the acceptance test names the element it is about. | vendor | production |
+| staging | A copy of production where the librarians try a release before it goes live. Its builds show the trace. So a remark at the acceptance test names the element that it is about. | vendor | production |
 | production | The live system at the desk, on the library's own hosts. | customer |   |
 
-**Problem on staging:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/staging/description]
-
-**Problem on production:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/environments/environments.yaml#/environments/production/why]
-
-**Insight on production:** The library's board keeps member data on hosts it controls, so its IT staff build each release from the source and run production themselves; the vendor runs development and staging.
+**Insight on production:** The library's board keeps member data on hosts that it controls. So its IT staff build each release from the source and run production themselves. The vendor runs development and staging.
 
 The customer builds, installs and runs production from the source; what the customer receives is in the handover document.
 
@@ -218,10 +214,10 @@ A restore puts one night's dump back in place of the live database; the loans si
 
 ## 8. Handover
 
-Each release is handed to the library's IT staff as source: they build
-it, apply its migrations and install it on the library's hosts, and
-the vendor never reaches production. The vendor runs development and
-staging, where a librarian tries each release first.
+The library's IT staff receive each release as source. They build it,
+apply its migrations and install it on the library's hosts. The vendor
+never reaches production. The vendor runs development and staging, where
+a librarian tries each release first.
 
 Received by library-it: The library's IT staff, who build each release from the source and run production on the library's hosts.
 
@@ -239,8 +235,6 @@ The vendor stays responsible for:
 - The source of each release, tagged, with its software bill of materials and vulnerability scan.
 - A fix for every defect the library reports, in the next release.
 - Staging, where each release is tried before it is handed over.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@deployment/handover.yaml#/handover/description]
 
 **Insight:** The library's auditors ask who can reach member data; a production the vendor never touches is the shortest answer.
 

@@ -5,14 +5,16 @@ info:
   title: Library Estate
   version: 0.1.0
   description: |
-    Four modules of a small library, each specified on its own: the
-    lending desk, which lends the books; the catalogue service, whose
-    team keeps the book records the desk reads; the reading room, whose
-    desk picks a book from the catalogue's list, so its screen is
-    generated across the estate; and the gateway in front of the desk and
-    the catalogue, which forwards each request to the one the access
-    token's audience names. The lending desk's specification is the one
-    in examples/lending-desk; nothing of it is copied here.
+    Four modules of a small library, each specified on its own.
+    - The lending desk, which lends the books.
+    - The catalogue service, whose team keeps the book records that the
+      desk reads.
+    - The reading room, whose desk picks a book from the catalogue's list.
+      So its screen is generated across the estate.
+    - The gateway in front of the desk and the catalogue. It forwards each
+      request to the module that the access token's audience names.
+    The lending desk's specification is the one in examples/lending-desk.
+    Nothing of it is copied here.
 
 modules:
   lending-desk:

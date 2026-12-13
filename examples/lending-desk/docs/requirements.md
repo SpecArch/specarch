@@ -8,7 +8,7 @@ Version 0.1.0 of the specification: 4 stakeholders, 0 needs and 7 requirements. 
 
 **Draft:** 3 open questions concern this document (Q-1, Q-2, Q-3); see the open questions document, or run specarch gaps.
 
-**Problems:** 4 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/requirements.yaml#/stakeholders]
 
@@ -46,9 +46,7 @@ not a real library's system.
 
 **Origin on desk-manager:** inferred.
 
-**Problem on desk-manager:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements.yaml#/stakeholders/desk-manager/why]
-
-**Insight on desk-manager:** Neither source names who decides; someone must settle where the manual and the code disagree, and the desk's own head is the nearest role to it.
+**Insight on desk-manager:** Neither source names who decides. Someone must settle where the manual and the code disagree. The desk's own head is the nearest role to it.
 
 ## 3. Requirements
 

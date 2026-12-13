@@ -4,17 +4,17 @@
 
 Version 0.1.0 of the specification: 4 stakeholders, 4 needs and 8 requirements. The order follows the requirements specification of ISO/IEC/IEEE 29148: who has a stake, what they need, then each requirement with its attributes.
 
-**Problems:** 9 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 4 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: problem_missing: the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why [problem_missing@requirements/requirements/lending.yaml#/requirements]
 
 ## 1. Purpose and scope
 
-A small public library lends books to its members. Members borrow a copy,
-keep it for a fixed loan period, and pay a late fee when they return it
-after the due date. This example exists to exercise every concept of the
-meta-model in one place, across every stage of the life cycle; it is not
-a real library's system.
+A small public library lends books to its members. Members borrow a copy
+and keep it for a fixed loan period. They pay a late fee when they
+return it after the due date. This example exists to exercise every
+concept of the meta-model in one place, across every stage of the life
+cycle. It is not a real library's system.
 
 Owners: example-maintainers.
 
@@ -48,7 +48,7 @@ What the stakeholders said they need, before it was shaped into requirements, an
 
 | Requirement | Kind | Priority | Status | Statement |
 |---|---|---|---|---|
-| LIB-1 | functional | must | accepted | A member shall be identified by a unique card number and a unique email address. |
+| LIB-1 | functional | must | accepted | Each member shall have a unique card number and a unique email address that identify the member. |
 | LIB-2 | functional | must | accepted | Anyone shall be able to browse the catalogue without a card. |
 | LIB-3 | functional | must | accepted | A member shall hold at most the number of open loans their tier allows, and shall not borrow while fees are outstanding. |
 | LIB-4 | functional | must | accepted | A loan not returned by its due date shall become overdue the next day, and the member shall be told. |
@@ -59,7 +59,7 @@ What the stakeholders said they need, before it was shaped into requirements, an
 
 ### LIB-1
 
-A member shall be identified by a unique card number and a unique email address.
+Each member shall have a unique card number and a unique email address that identify the member.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-1.
 
@@ -69,8 +69,6 @@ Acceptance criteria:
 - Two members never share a card number.
 
 **Problem:** warning: scenario_uncovered: requirement LIB-1 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-1 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-1]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be identified by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-1/statement]
 
 **Note:** From Lending policy of the library, 2026, clause 1: Each member holds one card, and the card number identifies them at the desk.
 
@@ -122,9 +120,7 @@ Acceptance criteria:
 - Seven days late at 0.50 a day on a 25.00 book charges 3.50.
 - Ninety days late at 0.50 a day on a 25.00 book charges 25.00.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("be checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-5/why]
-
-**Insight:** A flat rate can be checked by hand at the desk; the cap means a long-overdue book costs the same as a lost one, which is when the member should be told to treat it as lost.
+**Insight:** The desk can check a flat rate by hand. The cap means that a long-overdue book costs the same as a lost one. That is when the desk should tell the member to treat it as lost.
 
 **Note:** From Lending policy of the library, 2026, clause 4: The late fee is a daily rate set by the board, and never more than the cost of replacing the book.
 
@@ -158,16 +154,12 @@ Kind: functional; priority: must; status: accepted; verified by test; refines NE
 
 Acceptance criteria:
 
-- A waiver a librarian asks for is approved by a desk supervisor before the fee is waived.
+- A desk supervisor approves a waiver that a librarian asks for, before the fee is waived.
 - A waiver nobody answers within three days is refused.
 
 **Problem:** warning: scenario_uncovered: requirement LIB-8 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-8 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-8]
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("is approved by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/acceptance/0]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@requirements/requirements/lending.yaml#/requirements/LIB-8/why]
-
-**Insight:** A fee waived by the person who asked for it is money the library loses with nobody having looked; a second person is the control the board asks for.
+**Insight:** A fee waived by the person who asked for it is money that the library loses, and nobody looked at it. A second person is the control that the board asks for.
 
 ## 5. Scenarios
 
@@ -209,11 +201,9 @@ Proved by lend-a-copy, lend-limit-reached.
 
 #### SC-1: A member returns a book late and the late fee is charged
 
-A member brings a book back a week after its due date; the desk records the return and the late fee, and the member sees the fee among their own loans.
+A member brings a book back a week after its due date. The desk records the return and the late fee. The member sees the fee among their own loans.
 
 For member; 4 steps, 1 branch.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/scenarios/returns.yaml#/scenarios/SC-1/description]
 
 | Step | Actor | Before | What happens | Exercises | Result |
 |---|---|---|---|---|---|

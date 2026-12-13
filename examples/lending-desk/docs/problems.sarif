@@ -27,9 +27,6 @@
             },
             {
               "id": "stakeholders_unconfirmed"
-            },
-            {
-              "id": "writing_standard"
             }
           ]
         }
@@ -267,7 +264,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 237,
+                  "startLine": 236,
                   "startColumn": 9
                 }
               },
@@ -304,171 +301,8 @@
             "blocks": [
               "#/dependencies/catalogue/timeout"
             ],
-            "why": "The manual names the catalogue team as the keeper of the book records and says nothing of how the desk reads them; the code reads a books table in the desk's own database."
+            "why": "The manual names the catalogue team as the keeper of the book records. It says nothing of how the desk reads them. The code reads a books table in the desk's own database."
           }
-        },
-        {
-          "ruleId": "writing_standard",
-          "kind": "fail",
-          "level": "warning",
-          "message": {
-            "text": "the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../spec/design/design.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 235,
-                  "startColumn": 10
-                }
-              },
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "/questions/Q-8/why",
-                  "kind": "element"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "specarchId/v1": "writing_standard@design/design.yaml#/questions/Q-8/why"
-          },
-          "relatedLocations": [
-            {
-              "id": 1,
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../spec/design/design.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 237,
-                  "startColumn": 9
-                }
-              },
-              "message": {
-                "text": "source desk-manual, clause 3.4: The catalogue team keeps the book records; the desk reads them and never edits them."
-              }
-            },
-            {
-              "id": 2,
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../sources/code/migrations/001_init.sql",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 6,
-                  "startColumn": 1
-                }
-              },
-              "message": {
-                "text": "source desk-code, clause migrations/001_init.sql:6: CREATE TABLE books."
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "writing_standard",
-          "kind": "fail",
-          "level": "warning",
-          "message": {
-            "text": "the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../spec/design/design.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 246,
-                  "startColumn": 14
-                }
-              },
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "/decisions/ADR-001/context",
-                  "kind": "element"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "specarchId/v1": "writing_standard@design/design.yaml#/decisions/ADR-001/context"
-          },
-          "relatedLocations": [
-            {
-              "id": 1,
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../spec/design/design.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 264,
-                  "startColumn": 9
-                }
-              },
-              "message": {
-                "text": "source estate-gateway, clause gateways.api: Forwards a request whose token's aud is https://loans.library.example to the lending desk."
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "writing_standard",
-          "kind": "fail",
-          "level": "warning",
-          "message": {
-            "text": "the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../spec/design/design.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 253,
-                  "startColumn": 15
-                }
-              },
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "/decisions/ADR-001/decision",
-                  "kind": "element"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "specarchId/v1": "writing_standard@design/design.yaml#/decisions/ADR-001/decision"
-          },
-          "relatedLocations": [
-            {
-              "id": 1,
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../spec/design/design.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 264,
-                  "startColumn": 9
-                }
-              },
-              "message": {
-                "text": "source estate-gateway, clause gateways.api: Forwards a request whose token's aud is https://loans.library.example to the lending desk."
-              }
-            }
-          ]
         },
         {
           "ruleId": "open_question",
@@ -740,37 +574,6 @@
           }
         },
         {
-          "ruleId": "writing_standard",
-          "kind": "fail",
-          "level": "warning",
-          "message": {
-            "text": "the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "../spec/requirements/requirements.yaml",
-                  "uriBaseId": "PROBLEMSDIR"
-                },
-                "region": {
-                  "startLine": 23,
-                  "startColumn": 10
-                }
-              },
-              "logicalLocations": [
-                {
-                  "fullyQualifiedName": "/stakeholders/desk-manager/why",
-                  "kind": "element"
-                }
-              ]
-            }
-          ],
-          "partialFingerprints": {
-            "specarchId/v1": "writing_standard@requirements/requirements.yaml#/stakeholders/desk-manager/why"
-          }
-        },
-        {
           "ruleId": "problem_missing",
           "kind": "fail",
           "level": "warning",
@@ -785,7 +588,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 27,
+                  "startLine": 26,
                   "startColumn": 3
                 }
               },
@@ -816,7 +619,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 56,
+                  "startLine": 55,
                   "startColumn": 3
                 }
               },
@@ -840,7 +643,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 63,
+                  "startLine": 62,
                   "startColumn": 9
                 }
               },
@@ -897,7 +700,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 95,
+                  "startLine": 94,
                   "startColumn": 3
                 }
               },
@@ -921,7 +724,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 56,
+                  "startLine": 55,
                   "startColumn": 3
                 }
               },
@@ -937,7 +740,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 107,
+                  "startLine": 106,
                   "startColumn": 9
                 }
               },
@@ -1008,7 +811,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 111,
+                  "startLine": 110,
                   "startColumn": 3
                 }
               },
@@ -1032,7 +835,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 83,
+                  "startLine": 82,
                   "startColumn": 3
                 }
               },
@@ -1071,7 +874,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 123,
+                  "startLine": 122,
                   "startColumn": 3
                 }
               },
@@ -1095,7 +898,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 27,
+                  "startLine": 26,
                   "startColumn": 3
                 }
               },
@@ -1111,7 +914,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 37,
+                  "startLine": 36,
                   "startColumn": 3
                 }
               },
@@ -1127,7 +930,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 46,
+                  "startLine": 45,
                   "startColumn": 3
                 }
               },
@@ -1143,7 +946,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 56,
+                  "startLine": 55,
                   "startColumn": 3
                 }
               },
@@ -1159,7 +962,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 66,
+                  "startLine": 65,
                   "startColumn": 3
                 }
               },
@@ -1175,7 +978,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 74,
+                  "startLine": 73,
                   "startColumn": 3
                 }
               },
@@ -1191,7 +994,7 @@
                   "uriBaseId": "PROBLEMSDIR"
                 },
                 "region": {
-                  "startLine": 83,
+                  "startLine": 82,
                   "startColumn": 3
                 }
               },

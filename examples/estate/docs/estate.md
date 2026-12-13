@@ -4,16 +4,16 @@
 
 Version 0.1.0 of the estate: 4 modules. Each module is specified on its own; this map lists them, the version the estate holds each at, and what each names in another through its dependencies.
 
-Four modules of a small library, each specified on its own: the
-lending desk, which lends the books; the catalogue service, whose
-team keeps the book records the desk reads; the reading room, whose
-desk picks a book from the catalogue's list, so its screen is
-generated across the estate; and the gateway in front of the desk and
-the catalogue, which forwards each request to the one the access
-token's audience names. The lending desk's specification is the one
-in examples/lending-desk; nothing of it is copied here.
-
-**Problems:** 1 problem concerns the estate; each is shown below the modules, at its entry, and specarch validate prints them.
+Four modules of a small library, each specified on its own.
+- The lending desk, which lends the books.
+- The catalogue service, whose team keeps the book records that the
+  desk reads.
+- The reading room, whose desk picks a book from the catalogue's list.
+  So its screen is generated across the estate.
+- The gateway in front of the desk and the catalogue. It forwards each
+  request to the module that the access token's audience names.
+The lending desk's specification is the one in examples/lending-desk.
+Nothing of it is copied here.
 
 ## Modules
 
@@ -23,8 +23,6 @@ in examples/lending-desk; nothing of it is copied here.
 | catalogue-service | 0.1.0 | [catalogue](../catalogue/specarch.yaml) | Catalogue Service. Keeps the book records. |
 | reading-room | 0.1.0 | [reading-room/spec](../reading-room/spec/specarch.yaml) | Reading Room. Lets a reader ask for a book to read in the room, picked from the catalogue's list. |
 | library-gateway | 0.1.0 | [gateway](../gateway/specarch.yaml) | Library Gateway. Forwards each request to the lending desk or the catalogue service by the access token's audience. |
-
-**Problem** at /info/description (../specarch-estate.yaml:7): the text breaks the writing standard ste: sentence 1 has 73 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none
 
 ## References between modules
 

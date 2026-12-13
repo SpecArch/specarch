@@ -7,11 +7,12 @@ info:
   version: 0.1.0
   deliveryMode: scrum
   description: |
-    The book records of a small library, which the catalogue team keeps
-    and the lending desk reads. It is the second module of the estate in
-    examples/estate, written spec-first and kept small: one entity and the
-    two operations that read it, which accept an access token for the
-    catalogue's audience. It is an example, not a real library's system.
+    The book records of a small library, which the catalogue team keeps and
+    the lending desk reads. It is the second module of the estate in
+    examples/estate. It is written spec-first and kept small. It has one
+    entity and the two operations that read it. They accept an access token
+    for the catalogue's audience. It is an example, not a real library's
+    system.
 
 entities:
   Book:

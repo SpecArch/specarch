@@ -7,10 +7,10 @@ info:
   version: 0.1.0
   deliveryMode: scrum
   description: |
-    The gateway in front of the library's services, the third module of
-    the estate in examples/estate. It answers its own health and nothing
-    else; every other request it forwards, as received, to the service the
-    access token's audience names: the lending desk or the catalogue
+    The gateway in front of the library's services, the third module of the
+    estate in examples/estate. It answers its own health and nothing else.
+    It forwards every other request, as received, to the service that the
+    access token's audience names. That is the lending desk or the catalogue
     service. It is an example, not a real library's system.
 
 permissions:

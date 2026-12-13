@@ -69,7 +69,7 @@ Does the desk read the book records through the catalogue service's operations, 
   2. From the books table, as today
      Consequences: The desk keeps reading its own books table and nothing changes in the service; the catalogue team stays the keeper on paper only, and the desk's copy can drift from the catalogue's records.
 
-**Insight:** The manual names the catalogue team as the keeper of the book records and says nothing of how the desk reads them; the code reads a books table in the desk's own database.
+**Insight:** The manual names the catalogue team as the keeper of the book records. It says nothing of how the desk reads them. The code reads a books table in the desk's own database.
 
 **Note:** From Lending desk manual, 2025, clause 3.4: The catalogue team keeps the book records; the desk reads them and never edits them. <../sources/manual.md>
 

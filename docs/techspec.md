@@ -22067,9 +22067,9 @@ the release notes are, and never a draft. It holds these sections.
    table, with why, and does not count it. So the burn-up never passes
    the scope line that it is drawn against. An element is approved
    once the request's decision approves it and the request is not
-   withdrawn or rejected. It is generated once its status is
-   implemented or released. Beside them stand the elements that the
-   specification holds now, as the scope line.
+   withdrawn or rejected. It counts as generated once the request's
+   status is implemented or released. Beside them stand the elements
+   that the specification holds now, as the scope line.
 
 A change record takes an optional effort mapping with estimatedHours
 and spentHours. Each is a positive number of hours. An empty effort is
@@ -22358,12 +22358,12 @@ Decision: 1. Intent is in the requirements stage beside the stakeholders. All
      that it cites, and why.
    - goals: GOAL-n, an outcome that the owner of the system wants.
      Its measure, baseline and target are plain sentences (a number
-     with its unit). It names the release that the goal is meant for.
-     Its priority and status use the requirement's words. It names the
-     monitors that read the measure on the live system, when one does.
-     A need names the goals that it serves. So the chain is goal,
-     need, requirement, design element, test, and each link is a plain
-     list of IDs.
+     with its unit). It names under by the release in which the goal
+     should be met. Its priority and status use the requirement's
+     words. It names the monitors that read the measure on the live
+     system, when one does. A need names the goals that it serves. So
+     the chain is goal, need, requirement, design element, test, and
+     each link is a plain list of IDs.
    - outOfScope: OUT-n, what the system will not do, decided before
      anyone asks. It has why, and the release that it may come back
      in. It names the needs that it rules out, when somebody asked for

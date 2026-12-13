@@ -34,12 +34,12 @@ decisions:
            that it cites, and why.
          - goals: GOAL-n, an outcome that the owner of the system wants.
            Its measure, baseline and target are plain sentences (a number
-           with its unit). It names the release that the goal is meant for.
-           Its priority and status use the requirement's words. It names the
-           monitors that read the measure on the live system, when one does.
-           A need names the goals that it serves. So the chain is goal,
-           need, requirement, design element, test, and each link is a plain
-           list of IDs.
+           with its unit). It names under by the release in which the goal
+           should be met. Its priority and status use the requirement's
+           words. It names the monitors that read the measure on the live
+           system, when one does. A need names the goals that it serves. So
+           the chain is goal, need, requirement, design element, test, and
+           each link is a plain list of IDs.
          - outOfScope: OUT-n, what the system will not do, decided before
            anyone asks. It has why, and the release that it may come back
            in. It names the needs that it rules out, when somebody asked for

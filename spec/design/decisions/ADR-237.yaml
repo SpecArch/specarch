@@ -68,9 +68,9 @@ decisions:
          table, with why, and does not count it. So the burn-up never passes
          the scope line that it is drawn against. An element is approved
          once the request's decision approves it and the request is not
-         withdrawn or rejected. It is generated once its status is
-         implemented or released. Beside them stand the elements that the
-         specification holds now, as the scope line.
+         withdrawn or rejected. It counts as generated once the request's
+         status is implemented or released. Beside them stand the elements
+         that the specification holds now, as the scope line.
 
       A change record takes an optional effort mapping with estimatedHours
       and spentHours. Each is a positive number of hours. An empty effort is

@@ -4,130 +4,129 @@ decisions:
     title: A seed target of its own, specarch-gen-seed, writes one development seed file of made-up rows drawn from the entities with a fixed generator of its own, against the tables specarch-gen-sql writes, with a required encrypted field refused and the dialect's literals written by the plug-in
     status: proposed
     date: "2026-11-02"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/context]
     context: |
-      A project specified in SpecArch, a Go service on a PostgreSQL
-      database with a browser application, keeps the development seed of
-      its main entity as SQL written by hand: a few dozen made-up records
-      developers run the application against. Every change to a field, an
-      enum value or a relation in the specification left that file
-      behind until someone noticed at run time, and nothing checked it.
-      specarch-gen-sql already renders the tables from the entities
-      through the type-rendering idiom (ADR-086), specarch-gen-sqlc reads
-      them back through gensql.Schema so a query never names a column the
-      migrations do not create (ADR-123), and the validator already
-      evaluates an entity's check constraints on a fixture's records
-      (test_data). The design holds, per field, the type, format, bounds,
-      enum, pattern and examples a made-up value must satisfy, and per
-      entity the keys, unique and check constraints and relations the
-      rows must satisfy together.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 71 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 184 words, more than 25 for a description; sentence 6 has 73 words, more than 25 for a description; sentence 8 has 102 words, more than 25 for a description; sentence 10 has 94 words, more than 25 for a description; sentence 11 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/decision]
+      A project specified in SpecArch is a Go service on a PostgreSQL
+      database with a browser application. It keeps the development seed of
+      its main entity as SQL written by hand. That is a few dozen made-up
+      records that developers run the application against. Every change to a
+      field, an enum value or a relation in the specification left that file
+      behind. Nobody saw it until run time, and nothing checked it.
+      specarch-gen-sql already renders the tables from the entities through
+      the type-rendering idiom (ADR-086). specarch-gen-sqlc reads them back
+      through gensql.Schema, so a query never names a column that the
+      migrations do not create (ADR-123). The validator already evaluates an
+      entity's check constraints on a fixture's records (test_data). Per
+      field, the design holds the type, format, bounds, enum, pattern and
+      examples that a made-up value must satisfy. Per entity, it holds the
+      keys, unique and check constraints and relations that the rows must
+      satisfy together.
     decision: |
-      A target of its own, seed, with the plug-in specarch-gen-seed, run
-      as specarch generate seed. It reads the tables through
-      gensql.ModelOf, which gives each column the field it was rendered
-      from and the values of its enum, so every table and column name,
-      every type and every key is the migration's. It writes one file,
-      seed.sql, with one INSERT per row, the tables in an order the
-      foreign keys allow, the count of each entity from the target's
-      settings.rows and ten otherwise, and every number drawn from
-      settings.seed, one by default, through a SplitMix64 generator
-      written in the plug-in, so the file is the same bytes on every run
-      and every platform and generate --check compares it as it compares
-      a migration. The dialect is the seed target's, the sql target's of
-      the same implementation file when it names none, and PostgreSQL
-      otherwise; two that differ are an error at the target. A value
-      follows its field: an integer, a number and a decimal inside the
-      bounds, at the precision and scale, ten thousand wide where the
-      design gives no maximum; text as the field's words and the row's
-      number within minLength and maxLength, or the row's number padded
-      to minLength with the words' letters and zeros where the words do
-      not fit; a pattern through Go's own regexp/syntax tree, each value
-      matched back against the pattern, a character class drawn from its
-      printable ASCII when it holds any, so a negated class gives
-      readable text of one UTF-16 unit a rune; an enum one of its
-      values; a date, an instant, a time of day and a
-      duration in 2026, each written in the dialect's literal; an email,
-      a URI, a host name and an IP address in the ranges RFC 2606, RFC
-      5737 and RFC 3849 reserve for documentation; a field's examples as
-      the first rows' values, read from the design's field when the
-      table keeps a value object as one JSON column, each member of an
-      object example typed by the schema's part. A key and a unique
-      constraint count up with the row where they can, from after the
-      examples and skipping a value an example holds, and are checked as
-      tuples otherwise, a row that repeats one or breaks a check
-      constraint is drawn again, up to a hundred times, and an entity no
-      row of which passes is an error at the entity naming the key,
-      unique or check the last draw failed. A check reads a list as its
-      length and an object as an object, as the validator reads a
-      fixture's record. A foreign key points at a row written before it,
-      an optional one at NULL in one row of four, a relation to the
-      entity itself at an earlier row, a one-to-one relation at the row
-      of the same rank, NULL beyond the other side's rows when the
-      relation is optional; a required relation to an entity that gets
-      no rows, a required relation the entity holds to itself, a cycle
-      of required relations and a required one-to-one relation with too
-      few rows across are errors at the entry, and the entity gets no rows, which the file
-      says in a comment. A required field encrypted at rest is an error
-      at the field. An optional field is NULL in one row of four; a value
-      object kept in columns is present or absent as a whole, its
-      required parts set when present, by the same rule as the migration's
-      presence check; one kept as JSON, a list of value objects and a map
-      are JSON text, a list of scalars PostgreSQL's array; the audit
-      columns hold the first instant of 2026 plus the row's hours and the
-      actor seed, the soft-delete flag false, and a generated default is
-      written out so a child's key can name it. The target joins the
-      ones that read the specifications an estate gives, so a field typed
-      by another module's element is drawn as for the sql target.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/consequences]
+      seed is a target of its own, with the plug-in specarch-gen-seed, run
+      as specarch generate seed. It reads the tables through gensql.ModelOf.
+      That gives each column the field that it was rendered from and the
+      values of its enum. So every table and column name, every type and
+      every key is the migration's. It writes one file, seed.sql, with one
+      INSERT per row. The tables come in an order that the foreign keys
+      allow. The count of each entity comes from the target's settings.rows,
+      and is ten otherwise. Every number is drawn from settings.seed, one by
+      default, through a SplitMix64 generator written in the plug-in. So the
+      file is the same bytes on every run and every platform. generate
+      --check compares it as it compares a migration. The dialect is the
+      seed target's. When it names none, it is the sql target's of the same
+      implementation file, and PostgreSQL otherwise. Two that differ are an
+      error at the target.
+      A value follows its field.
+      - An integer, a number and a decimal are inside the bounds, at the
+        precision and scale. Where the design gives no maximum, the range is
+        ten thousand wide.
+      - Text is the field's words and the row's number, within minLength
+        and maxLength. Where the words do not fit, it is the row's number
+        padded to minLength with the words' letters and zeros.
+      - A pattern goes through Go's own regexp/syntax tree, and each value
+        is matched back against the pattern. A character class is drawn from
+        its printable ASCII when it holds any. So a negated class gives
+        readable text of one UTF-16 unit a rune.
+      - An enum is one of its values.
+      - A date, an instant, a time of day and a duration are in 2026, each
+        written in the dialect's literal.
+      - An email, a URI, a host name and an IP address are in the
+        documentation ranges. RFC 2606, RFC 5737 and RFC 3849 reserve these.
+      - A field's examples are the first rows' values. They are read from
+        the design's field when the table keeps a value object as one JSON
+        column. Each member of an object example takes its type from the
+        schema's part.
+      A key and a unique constraint count up with the row where they can.
+      They start after the examples, and skip a value that an example holds.
+      Otherwise they are checked as tuples. A row that repeats one or breaks
+      a check constraint is drawn again, up to a hundred times. When no row
+      of an entity passes, that is an error at the entity. It names the key,
+      unique or check that the last draw failed. A check reads a list as its
+      length and an object as an object, as the validator reads a fixture's
+      record. A foreign key points at a row written before it. An optional
+      one points at NULL in one row of four. A relation to the entity itself
+      points at an earlier row. A one-to-one relation points at the row of
+      the same rank, and at NULL beyond the other side's rows when the
+      relation is optional. Some relations are errors at the entry. These
+      are a required relation to an entity that gets no rows, and a required
+      relation that the entity holds to itself. They are also a cycle of
+      required relations, and a required one-to-one relation with too few
+      rows across. The entity then gets no rows, which the file says in a
+      comment. A required field encrypted at rest is an error at the field.
+      An optional field is NULL in one row of four. A value object kept in
+      columns is present or absent as a whole. Its required parts are set
+      when it is present, by the same rule as the migration's presence
+      check. One kept as JSON, a list of value objects and a map are JSON
+      text. A list of scalars is PostgreSQL's array. The audit columns hold
+      the first instant of 2026 plus the row's hours, and the actor seed.
+      The soft-delete flag is false. A generated default is written out, so
+      a child's key can name it. The target joins the ones that read the
+      specifications that an estate gives. So a field whose type is another
+      module's element is drawn as for the sql target.
     consequences: |
-      A project's seed follows its specification: a field added, an enum
-      value renamed or a relation moved changes seed.sql on the next run,
-      and generate --check fails a commit that changed one without the
-      other. The rows load into exactly the tables the migrations build,
-      on the four dialects, since both come from one model. A record
-      whose field is encrypted at rest is not seeded by the file: the
-      entity is an error until the project seeds it through its service
-      or sets its rows to 0, and the entities that need its rows go with
-      it. The dialect's literal forms live in the plug-in, so the
-      type-rendering idiom keeps its version and no snapshot of a
-      migration changes. Nothing of the project the need was read from is
-      in this repository.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 3 is in the passive voice ("is specified by"); put who acts first; sentence 4 has 79 words, more than 25 for a description; sentence 5 has 56 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 7 has 53 words, more than 25 for a description; sentence 7 is in the passive voice ("are written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/why]
+      A project's seed follows its specification. A field added, an enum
+      value renamed or a relation moved changes seed.sql on the next run.
+      generate --check fails a commit that changed one without the other.
+      The rows load into exactly the tables that the migrations build, on
+      the four dialects, since both come from one model. The file does not
+      seed a record whose field is encrypted at rest. The entity is an error
+      until the project seeds it through its service or sets its rows to 0.
+      The entities that need its rows go with it. The dialect's literal
+      forms live in the plug-in. So the type-rendering idiom keeps its
+      version, and no snapshot of a migration changes. Nothing of the
+      project that the need was read from is in this repository.
     why: |
-      A target of its own rather than a part of generate sql: the
+      It is a target of its own, and not a part of generate sql. The
       migrations are new files only, written once and never regenerated,
-      with a snapshot beside them (ADR-086), while a seed is rewritten
-      whole on every run and compared byte for byte; one plug-in with two
-      rules for its files would have to say which rule each file is
-      under. The tables come through gensql rather than being read from
-      the design again, for the reason sqlc's queries do (ADR-123): two
-      readers of one design disagree at the first idiom or value object.
-      The generator is written in the plug-in rather than taken from the
-      standard library because the file's promise is byte-identical
-      output, and a library's generator may change the stream it draws
-      from a seed between releases while an algorithm of a dozen fixed
-      lines cannot; SplitMix64 is public and its stream is specified by
-      its constants. The check constraints are evaluated on each row
-      rather than translated into value rules because an expression may
-      relate two fields in any way the subset allows, and drawing a row
-      and asking the evaluator is the one method that holds for every
-      expression the validator accepts; a hundred draws make a constraint
-      a tenth of random rows satisfy all but certain to be met, and one
-      no draw meets is said at the entity with what to do. A required
-      encrypted field is refused rather than written in clear or left
-      out: the ciphertext needs the key the engine encrypts with and the
-      hash its salt, both the service's and in no specification, and a
-      row missing a required column does not load; an optional one is
-      NULL, which loads and reads as absent. Addresses in the reserved
-      ranges and text that names the field and the row are chosen over a
-      list of made-up names because the request was data that looks like
-      no real person's, and a value that says what it is cannot be
-      mistaken for one. The dialect's literals are written by the plug-in
-      rather than added to the type-rendering idiom because a change to
-      that idiom's version is read by the migration differ against every
-      snapshot (gensql, diff), and this plug-in is the only writer of
-      literals; when a second one needs them they move to the idiom.
+      with a snapshot beside them (ADR-086). A seed is rewritten whole on
+      every run and compared byte for byte. One plug-in with two rules for
+      its files would have to say which rule each file is under. The tables
+      come through gensql, and are not read from the design again, for the
+      reason that sqlc's queries do (ADR-123). Two readers of one design
+      disagree at the first idiom or value object. The generator is written
+      in the plug-in and not taken from the standard library, because the
+      file's promise is byte-identical output. A library's generator may
+      change the stream that it draws from a seed between releases. An
+      algorithm of a dozen fixed lines cannot. SplitMix64 is public, and its
+      constants specify its stream. The check constraints are evaluated on
+      each row, and not translated into value rules. An expression may
+      relate two fields in any way that the subset allows. Drawing a row and
+      asking the evaluator is the one method that holds for every expression
+      that the validator accepts. A hundred draws make a constraint that a
+      tenth of random rows satisfy all but certain to be met. One that no
+      draw meets is said at the entity, with what to do. A required
+      encrypted field is refused, and not written in clear or left out. The
+      ciphertext needs the key that the engine encrypts with, and the hash
+      needs its salt. Both are the service's and in no specification. A row
+      missing a required column does not load. An optional one is NULL,
+      which loads and reads as absent. Addresses in the reserved ranges, and
+      text that names the field and the row, are chosen over a list of
+      made-up names. The request was data that looks like no real person's,
+      and a value that says what it is cannot be mistaken for one. The
+      plug-in writes the dialect's literals, and they are not added to the
+      type-rendering idiom. The migration differ reads a change to that
+      idiom's version against every snapshot (gensql, diff). This plug-in is
+      the only writer of literals. When a second one needs them, they move
+      to the idiom.
     cites:
       - source: rfc-2606
         says: "example.com, example.net, example.org: reserved second-level domain names for use in documentation and examples."

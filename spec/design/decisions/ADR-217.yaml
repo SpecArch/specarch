@@ -4,59 +4,53 @@ decisions:
     title: A question may block a key inside an extension block, an element's own or a root x- block, and a root block is about no stage
     status: proposed
     date: "2026-11-01"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/context]
     context: |
-      An extension key, x- and a name, is allowed in every object and
-      SpecArch gives it no meaning (ADR-186). A project kept the values
-      its forms propose, which no keyword of the meta-model holds, in a
-      root x- block, and could not ask about one of them: a blocks entry
-      had to start with a section, so the question pointed at other keys
-      instead, and the problems file said something other than what was
-      unknown. A pointer into an element's own x- block already resolved,
-      since the validator walks a pointer down as far as its keys exist
-      and lets the last one be missing; the message said "at most one key
-      after them", which the code never held to, and the schema's text
-      said the same.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/decision]
+      An extension key, x- and a name, is allowed in every object, and
+      SpecArch gives it no meaning (ADR-186). A project kept the values that
+      its forms propose in a root x- block. No keyword of the meta-model
+      holds those values. The project could not ask about one of them. A
+      blocks entry had to start with a section, so the question pointed at
+      other keys instead. The problems file then said something other than
+      what was unknown. A pointer into an element's own x- block already
+      resolved. The validator walks a pointer down as far as its keys exist,
+      and lets the last one be missing. The message said "at most one key
+      after them", which the code never held to. The schema's text said the
+      same.
     decision: |
-      A blocks entry may point into a root extension block, #/x-<block>/
-      <key>..., resolved as a pointer into a section is: the block and
-      every key on the way must be present, down to an empty mapping
-      when only a name is known, and at most the last key may be
-      missing. Such a pointer is about no stage, so the question_stage
-      rule takes nothing from it, the question may sit in any file, and
-      specarch gaps lists a question whose every block is such a pointer
-      after the stages, under Extension blocks. A pointer into an
-      element's own x- block is unchanged and now written down, in the
-      schema's text and in docs/conventions.md. The message for a pointer
-      that enters no section names the x- form too, and a block the root
-      file does not have is named as the thing to write.
+      A blocks entry may point into a root extension block,
+      #/x-<block>/<key>.... It is resolved as a pointer into a section is.
+      The block and every key on the way must be present, down to an empty
+      mapping when only a name is known. At most the last key may be
+      missing. Such a pointer is about no stage. So the question_stage rule
+      takes nothing from it, and the question may sit in any file. specarch
+      gaps lists a question whose every block is such a pointer after the
+      stages, under Extension blocks. A pointer into an element's own x-
+      block does not change. It is now written down, in the schema's text
+      and in docs/conventions.md. The message for a pointer that enters no
+      section names the x- form too. It names a block that the root file
+      does not have as the thing to write.
 
-      Nothing else changes: no x- key gains a meaning, the schema still
-      refuses an unknown key that does not start with x-, and a must
-      question covers the keys missing under what it blocks as before.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/consequences]
+      Nothing else changes. No x- key gains a meaning. The schema still
+      refuses an unknown key that does not start with x-. A must question
+      covers the keys missing under what it blocks, as before.
     consequences: |
-      A project that keeps data of its own in an x- block can say which
-      of it is not yet known, at the key itself, and the questions
-      document, the problems file and gaps carry it with the others. A
-      question about such a block has no stage: the validator cannot say
-      which folder it belongs in, and the document groups it apart,
-      which is the truth about it. The checks for unknown keys are as
-      they were.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/why]
+      A project that keeps data of its own in an x- block can say which of
+      it is not yet known, at the key itself. The questions document, the
+      problems file and gaps carry it with the others. A question about such
+      a block has no stage. The validator cannot say which folder it belongs
+      in, and the document groups it apart, which is the truth about it. The
+      checks for unknown keys are as they were.
     why: |
-      The question is the one licence for an incomplete element (ADR-017);
-      refusing it for a key the meta-model does not know left the project
-      with a placeholder or a question pointed at the wrong place, both
-      of which docs/principles.md rules out. The alternative, a new
-      keyword for form values, would give one project's data a meaning in
-      the meta-model; the x- block is the standard's own way to carry
-      what the format does not define (OpenAPI's specification
-      extensions), and a pointer into it is RFC 6901's own form. The
-      block must exist because a pointer that invents its path would hide
-      a misspelt block name, as the misspelt key the message suggests
-      shows.
+      The question is the one licence for an incomplete element (ADR-017).
+      Refusing it for a key that the meta-model does not know left the
+      project with two bad ways. These were a placeholder, or a question
+      pointed at the wrong place, and docs/principles.md rules out both. The
+      alternative, a new keyword for form values, would give one project's
+      data a meaning in the meta-model. The x- block is the standard's own
+      way to carry what the format does not define (OpenAPI's specification
+      extensions). A pointer into it is RFC 6901's own form. The block must
+      exist, because a pointer that invents its path would hide a misspelt
+      block name. The misspelt key that the message suggests shows this.
     cites:
       - source: openapi
         says: "Specification Extensions: the properties are implemented as patterned fields that are always prefixed by x-."

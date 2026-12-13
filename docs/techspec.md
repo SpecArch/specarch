@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 191 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 179 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -20741,52 +20741,43 @@ Status: proposed, 2026-11-01.
 
 Rests on: [ADR-017](#adr-017-an-open-question-is-the-one-licence-for-an-incomplete-element), [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every-specarch-format-read-beside-every-earlier-version-with-two-keys-renamed-and-deprecated-the-schemas-conditionals-made-to-require-the-key-they-read-and-specarch-upgrade-to-move-a-file).
 
-Context: An extension key, x- and a name, is allowed in every object and
-SpecArch gives it no meaning (ADR-186). A project kept the values
-its forms propose, which no keyword of the meta-model holds, in a
-root x- block, and could not ask about one of them: a blocks entry
-had to start with a section, so the question pointed at other keys
-instead, and the problems file said something other than what was
-unknown. A pointer into an element's own x- block already resolved,
-since the validator walks a pointer down as far as its keys exist
-and lets the last one be missing; the message said "at most one key
-after them", which the code never held to, and the schema's text
-said the same.
+Context: An extension key, x- and a name, is allowed in every object, and
+SpecArch gives it no meaning (ADR-186). A project kept the values that
+its forms propose in a root x- block. No keyword of the meta-model
+holds those values. The project could not ask about one of them. A
+blocks entry had to start with a section, so the question pointed at
+other keys instead. The problems file then said something other than
+what was unknown. A pointer into an element's own x- block already
+resolved. The validator walks a pointer down as far as its keys exist,
+and lets the last one be missing. The message said "at most one key
+after them", which the code never held to. The schema's text said the
+same.
 
-Decision: A blocks entry may point into a root extension block, #/x-<block>/
-<key>..., resolved as a pointer into a section is: the block and
-every key on the way must be present, down to an empty mapping
-when only a name is known, and at most the last key may be
-missing. Such a pointer is about no stage, so the question_stage
-rule takes nothing from it, the question may sit in any file, and
-specarch gaps lists a question whose every block is such a pointer
-after the stages, under Extension blocks. A pointer into an
-element's own x- block is unchanged and now written down, in the
-schema's text and in docs/conventions.md. The message for a pointer
-that enters no section names the x- form too, and a block the root
-file does not have is named as the thing to write.
+Decision: A blocks entry may point into a root extension block,
+#/x-<block>/<key>.... It is resolved as a pointer into a section is.
+The block and every key on the way must be present, down to an empty
+mapping when only a name is known. At most the last key may be
+missing. Such a pointer is about no stage. So the question_stage rule
+takes nothing from it, and the question may sit in any file. specarch
+gaps lists a question whose every block is such a pointer after the
+stages, under Extension blocks. A pointer into an element's own x-
+block does not change. It is now written down, in the schema's text
+and in docs/conventions.md. The message for a pointer that enters no
+section names the x- form too. It names a block that the root file
+does not have as the thing to write.
 
-Nothing else changes: no x- key gains a meaning, the schema still
-refuses an unknown key that does not start with x-, and a must
-question covers the keys missing under what it blocks as before.
+Nothing else changes. No x- key gains a meaning. The schema still
+refuses an unknown key that does not start with x-. A must question
+covers the keys missing under what it blocks, as before.
 
-Consequences: A project that keeps data of its own in an x- block can say which
-of it is not yet known, at the key itself, and the questions
-document, the problems file and gaps carry it with the others. A
-question about such a block has no stage: the validator cannot say
-which folder it belongs in, and the document groups it apart,
-which is the truth about it. The checks for unknown keys are as
-they were.
+Consequences: A project that keeps data of its own in an x- block can say which of
+it is not yet known, at the key itself. The questions document, the
+problems file and gaps carry it with the others. A question about such
+a block has no stage. The validator cannot say which folder it belongs
+in, and the document groups it apart, which is the truth about it. The
+checks for unknown keys are as they were.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-217.yaml#/decisions/ADR-217/why]
-
-**Insight:** The question is the one licence for an incomplete element (ADR-017); refusing it for a key the meta-model does not know left the project with a placeholder or a question pointed at the wrong place, both of which docs/principles.md rules out. The alternative, a new keyword for form values, would give one project's data a meaning in the meta-model; the x- block is the standard's own way to carry what the format does not define (OpenAPI's specification extensions), and a pointer into it is RFC 6901's own form. The block must exist because a pointer that invents its path would hide a misspelt block name, as the misspelt key the message suggests shows.
+**Insight:** The question is the one licence for an incomplete element (ADR-017). Refusing it for a key that the meta-model does not know left the project with two bad ways. These were a placeholder, or a question pointed at the wrong place, and docs/principles.md rules out both. The alternative, a new keyword for form values, would give one project's data a meaning in the meta-model. The x- block is the standard's own way to carry what the format does not define (OpenAPI's specification extensions). A pointer into it is RFC 6901's own form. The block must exist, because a pointer that invents its path would hide a misspelt block name. The misspelt key that the message suggests shows this.
 
 **Note:** From OpenAPI Specification, 3.1.0: Specification Extensions: the properties are implemented as patterned fields that are always prefixed by x-. <https://spec.openapis.org/oas/v3.1.0>
 
@@ -20798,102 +20789,103 @@ Status: proposed, 2026-11-02.
 
 Rests on: [ADR-040](#adr-040-the-first-ui-generator-writes-list-pages-for-the-web-in-plain-javascript-and-was-accepted-against-a-screen-written-by-hand-in-the-example), [ADR-093](#adr-093-generate---check-compares-a-pages-schema-built-by-hand-as-a-value-in-the-object-literal-subset-and-a-file-built-by-hand-without-the-generated-header), [ADR-147](#adr-147-the-swiftui-generator-writes-the-same-pages-as-data-each-a-swift-literal-typed-by-its-components-schema-type-in-a-package-the-project-writes-found-by-the-targets-framework-with-the-pages-read-through-the-one-analysis-the-typescript-generator-reads-them-through), [ADR-164](#adr-164-the-plain-javascript-screens-call-the-service-through-one-transport-module-the-typescript-screens-transport-in-plain-javascript-in-either-dialect-with-the-pre-key-handshake-and-the-streams), [ADR-216](#adr-216-the-fixed-routes-a-server-answers-beside-its-operations-are-a-section-of-their-own-routes-each-serving-the-applications-document-the-files-of-a-folder-or-the-health-of-the-service-with-its-path-permission-content-security-policy-and-caching-checked-tested-and-written-by-the-go-dxlib-target).
 
-Context: Three generators write the screens of a specification: plain
-JavaScript, one HTML page and one module per page with no framework
-(ADR-040, ADR-152, ADR-153); TypeScript on Next.js and Carbon
-(ADR-067 to ADR-074); and SwiftUI for the iPhone, which reads the
-pages through the one analysis the TypeScript generator reads them
-through, internal/genscreens, and is found by the target's
-framework (ADR-147). A browser application in production was built
-another way: ES2020 modules loaded as written, no Node.js, no
-package manager and no build step, Vue 3's runtime-only build, so
-no template compiler and no eval under a strict content security
-policy with neither unsafe-eval nor unsafe-inline, htm's tagged
-templates for its markup, every third-party library a pinned file
-committed beside the code and loaded with its integrity, a
-component library's virtual table for its lists, and the
-application's menus, pages and actions as plain JavaScript data
-files that its pages read. Its pages and those data files were
-written by hand and mirror the specification's operations, menus
-and pages, so each change was made twice.
+Context: Three generators write the screens of a specification. One writes
+plain JavaScript, one HTML page and one module per page with no
+framework (ADR-040, ADR-152, ADR-153). One writes TypeScript on
+Next.js and Carbon (ADR-067 to ADR-074). One writes SwiftUI for the
+iPhone (ADR-147). It reads the pages through internal/genscreens, the
+one analysis that the TypeScript generator reads them through. The
+target's framework selects it. A browser application in production was
+built another way. It used ES2020 modules loaded as written, with no
+Node.js, no package manager and no build step. It used Vue 3's
+runtime-only build. So it had no template compiler and no eval, under
+a strict content security policy with neither unsafe-eval nor
+unsafe-inline. It used htm's tagged templates for its markup. Every
+third-party library was a pinned file committed beside the code and
+loaded with its integrity. A component library's virtual table drew
+its lists. The application's menus, pages and actions were plain
+JavaScript data files that its pages read. People wrote its pages and
+those data files by hand, and these mirror the specification's
+operations, menus and pages. So each change was made twice.
 
-Decision: specarch-gen-ui-vue-htm writes, for a ui target of platform web and
-framework vue-htm in an implementation file in JavaScript, into the
-target's output: index.html, the one document, which loads
-theme.css, the screens' stylesheet, the vendored files the target's
-settings.vendor names in that order, each with its integrity, and
-app.js, with no inline script and no inline style; config/menus.js,
-config/pages.js and config/actions.js, the menus with each entry's
-page, route and permission, the pages with each one's kind, title,
-route, permission and data file, and the actions, every operation
-the pages call by its operationId with its method, path, permission
-and how it travels; pages/<page>.js per page, one data file in one
-fixed shape, the page's name, kind, route, permission, its schema
-in the ui-components idiom's names for vue-htm and the routes its
-events lead to, which generate --check compares by value as it
-compares a TypeScript schema (ADR-093); app.js, which mounts the
-shell and draws each page's data by the component of its kind;
-api.js, one api.call(action, payload) over the transport the plain
-JavaScript screens call through (ADR-164), which in the dxlib
-dialect posts every call to /<operationId> with its parameters in
-one body, the action-style pipeline, and in the standard dialect
-sends the operation's method to its path; the components once under
-screens/, on Vue's runtime build and htm alone, the table among
-them imported from the module the idiom's list-page part names, so
-a project's table replaces it by an override of that part;
-strings.js in every language the settings name, the chosen one read by
-screens/language.js from the browser's local storage;
-theme.css from the theme's tokens as the plain JavaScript generator
-writes it; vendor/manifest.js, a row per vendored file with the
-library's name, version and licence, the file and its integrity;
-and a derived test per guarded page and for the menu under tests/,
-run with node --test on the pages' data and the screens' decision
-alone. The pages are read through internal/genscreens with the
-profile of a web generator that seals dxlib's envelope and streams
-files, and the schema the generator prints keeps only the operation
-of each call, its method, path, handshake, wire names and stream
-going to config/actions.js, so a call is said once.
+Decision: specarch-gen-ui-vue-htm writes for a ui target of platform web and
+framework vue-htm, in an implementation file in JavaScript. It writes
+these files into the target's output.
+- index.html is the one document. It loads theme.css, the screens'
+  stylesheet. It loads the vendored files that the target's
+  settings.vendor names, in that order, each with its integrity. It
+  loads app.js. It has no inline script and no inline style.
+- config/menus.js holds the menus, with each entry's page, route and
+  permission.
+- config/pages.js holds the pages, with each one's kind, title,
+  route, permission and data file.
+- config/actions.js holds the actions. These are every operation
+  that the pages call, by its operationId, with its method, path,
+  permission and how it travels.
+- pages/<page>.js is one data file per page, in one fixed shape. It
+  holds the page's name, kind, route and permission. It holds its
+  schema in the ui-components idiom's names for vue-htm, and the
+  routes that its events lead to. generate --check compares it by
+  value, as it compares a TypeScript schema (ADR-093).
+- app.js mounts the shell and draws each page's data by the
+  component of its kind.
+- api.js is one api.call(action, payload) over the transport that
+  the plain JavaScript screens call through (ADR-164). In the dxlib
+  dialect, it posts every call to /<operationId> with its parameters
+  in one body, the action-style pipeline. In the standard dialect, it
+  sends the operation's method to its path.
+- The components go once under screens/, on Vue's runtime build and
+  htm alone. The table among them is imported from the module that the
+  idiom's list-page part names. So a project's table replaces it by an
+  override of that part.
+- strings.js is in every language that the settings name.
+  screens/language.js reads the chosen one from the browser's local
+  storage.
+- theme.css comes from the theme's tokens, as the plain JavaScript
+  generator writes it.
+- vendor/manifest.js has a row per vendored file, with the library's
+  name, version and licence, the file and its integrity.
+- tests/ holds a derived test per guarded page and for the menu. The
+  tests run with node --test on the pages' data and the screens'
+  decision alone.
+The pages are read through internal/genscreens, with the profile of a
+web generator that seals dxlib's envelope and streams files. The
+schema that the generator prints keeps only the operation of each
+call. Its method, path, handshake, wire names and stream go to
+config/actions.js, so a call is said once.
 
-The files a library ships are declared under libraries.<name>.files
-in the implementation file, each by its path under the target's
-output with its subresource integrity, sha256-, sha384- or sha512-
-and base64; settings.vendor names the libraries index.html loads,
-in order, vue and htm among them, each with files; the generator
-refuses an integrity that is not in that form or that differs from
-the file in the output folder, warns of a file not there yet, and
-never fetches anything. The routes are paths under the design's
-application route when it declares one (ADR-216), the document the
-server answers at every page route, and fragments after # otherwise,
-so a folder served as it is still works. A page's hooks are named
-exports of hooks/<page>.js and a custom page's screen the default
-export of custom/<page>.js, modules the project writes and app.js
-imports when the page opens, so one that is missing is said on the
-page. settings.server, the server routes of the TypeScript
-generator, is refused: these screens are files, and the service
-answers directly. The idiom gains the stack vue-htm, with the table
-contract written at the list-page part.
+The files that a library ships are declared under
+libraries.<name>.files in the implementation file. Each declaration
+gives its path under the target's output, with its subresource
+integrity: sha256-, sha384- or sha512- and base64. settings.vendor
+names the libraries that index.html loads, in order, vue and htm among
+them, each with files. The generator refuses an integrity that is not
+in that form, or that differs from the file in the output folder. It
+warns of a file that is not there yet. It never fetches anything. When
+the design declares an application route (ADR-216), the routes are
+paths under it. The server answers the document at every page route.
+Otherwise the routes are fragments after #, so a folder served as it
+is still works. A page's hooks are named exports of hooks/<page>.js. A
+custom page's screen is the default export of custom/<page>.js. The
+project writes these modules, and app.js imports them when the page
+opens. So the page says when one is missing. settings.server, the
+server routes of the TypeScript generator, is refused. These screens
+are files, and the service answers directly. The idiom gains the stack
+vue-htm, with the table contract written at the list-page part.
 
-Consequences: A project on this stack generates what it mirrored by hand: the
-data files, the pages and the manifest follow the specification,
-and generate --check fails a commit that changed one without the
-other. One analysis now serves three generators that write pages as
-data; a rule it gains reaches all three. The vendored files stay
-the project's, with their hashes in the implementation file where
-the licence and version already are, and the browser refuses a
-file whose bytes differ from the integrity it was loaded with. A list drawn by a virtual table of a
-component library takes one override and one module the project
-writes, not another generator. Nothing of the application the
-design was read from is in this repository.
+Consequences: A project on this stack generates what it mirrored by hand. The data
+files, the pages and the manifest follow the specification. generate
+--check fails a commit that changed one without the other. One
+analysis now serves three generators that write pages as data, and a
+rule that it gains reaches all three. The vendored files stay the
+project's. Their hashes are in the implementation file, where the
+licence and version already are. The browser refuses a file whose
+bytes differ from the integrity that it was loaded with. A list drawn
+by a virtual table of a component library takes one override and one
+module that the project writes, not another generator. Nothing of the
+application that the design was read from is in this repository.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 1 is in the passive voice ("is found by"); put who acts first; sentence 2 has 90 words, more than 25 for a description; sentence 3 is in the passive voice ("were written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 318 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 79 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("were chosen by"); put who acts first; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 59 words, more than 25 for a description; sentence 8 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/why]
-
-**Insight:** The owner named the stack as a real project built it, and the plain JavaScript generator does not fit it: its pages are HTML files with no framework, and a project on Vue would mirror them by hand again. Vue's runtime-only build and htm were chosen by that project because a strict content security policy forbids the template compiler's eval and the inline scripts a bundled build injects; a generator that wrote templates or styles inline would break under the policy the design declares at its application route. The alternative of extending the ui-components override alone was weighed and lost: an override names components, and this stack differs in how the application is assembled, loaded and routed, which is a generator's. The data files are plain data, not loader functions, because the project's own were, and because data is what generate --check compares and a test imports under node. One api.call rather than two call styles keeps the pages the same in either dialect, the transport deciding, as ADR-164 settled for the plain JavaScript screens; the action-style pipeline is the dxlib dialect by another name. The files and their integrity live on the library because the library already carries the version and the licence a manifest row needs, and because a page that loads a file without integrity trusts whatever is at the path (W3C Subresource Integrity); a map of files rather than one file lets a library ship its script and its stylesheet. The vendored files are read from the output folder, never fetched, because the generator never touches the network and the project pins what it ships. Hash routes where no application route exists keep the plain JavaScript generator's promise that the folder is served as it is; under a declared application route the server already answers the document at every page route, so the real paths the design names are used.
+**Insight:** The owner named the stack as a real project built it. The plain JavaScript generator does not fit it. Its pages are HTML files with no framework, and a project on Vue would mirror them by hand again. That project chose Vue's runtime-only build and htm for a reason. A strict content security policy forbids the template compiler's eval, and the inline scripts that a bundled build injects. A generator that wrote templates or styles inline would break under the policy that the design declares at its application route. The alternative was to extend the ui-components override alone. It was weighed and lost. An override names components. This stack differs in how the application is assembled, loaded and routed, which is a generator's work. The data files are plain data, not loader functions, because the project's own files were. Also, data is what generate --check compares and what a test imports under node. One api.call, and not two call styles, keeps the pages the same in either dialect, with the transport deciding. ADR-164 settled this for the plain JavaScript screens. The action-style pipeline is the dxlib dialect by another name. The files and their integrity live on the library. The library already carries the version and the licence that a manifest row needs. Also, a page that loads a file without integrity trusts whatever is at the path (W3C Subresource Integrity). A map of files, and not one file, lets a library ship its script and its stylesheet. The vendored files are read from the output folder and never fetched. The generator never touches the network, and the project pins what it ships. Where no application route exists, hash routes keep the plain JavaScript generator's promise that the folder is served as it is. Under a declared application route, the server already answers the document at every page route. So the screens use the real paths that the design names.
 
 **Note:** From Content Security Policy Level 3: unsafe-eval ... unsafe-inline: policies that disallow eval and inline script are the baseline of a strict policy. <https://www.w3.org/TR/CSP3/>
 
@@ -20907,101 +20899,97 @@ Status: proposed, 2026-11-02.
 
 Rests on: [ADR-086](#adr-086-generated-code-sql-openapi-tests-and-ui-carry-every-problem-at-its-entry-a-draft-is-written-while-questions-are-open-or-approval-is-missing-and-an-entry-a-target-cannot-express-is-marked-while-the-rest-is-written), [ADR-123](#adr-123-specarch-gen-sqlc-writes-the-sqlc-queries-the-design-derives-in-postgresql-one-file-per-table-against-the-tables-specarch-gen-sql-writes-and-leaves-every-other-query-to-be-written-by-hand-beside-them), [ADR-184](#adr-184-generate-reads-the-modules-of-the-estate-a-specifications-dependencies-name-imports-the-schema-entity-or-enum-a-field-is-typed-by-under-its-own-name-and-writes-a-page-or-picker-over-another-modules-list-at-the-address-the-ui-targets-settings-give-the-dependency).
 
-Context: A project specified in SpecArch, a Go service on a PostgreSQL
-database with a browser application, keeps the development seed of
-its main entity as SQL written by hand: a few dozen made-up records
-developers run the application against. Every change to a field, an
-enum value or a relation in the specification left that file
-behind until someone noticed at run time, and nothing checked it.
-specarch-gen-sql already renders the tables from the entities
-through the type-rendering idiom (ADR-086), specarch-gen-sqlc reads
-them back through gensql.Schema so a query never names a column the
-migrations do not create (ADR-123), and the validator already
-evaluates an entity's check constraints on a fixture's records
-(test_data). The design holds, per field, the type, format, bounds,
-enum, pattern and examples a made-up value must satisfy, and per
-entity the keys, unique and check constraints and relations the
-rows must satisfy together.
+Context: A project specified in SpecArch is a Go service on a PostgreSQL
+database with a browser application. It keeps the development seed of
+its main entity as SQL written by hand. That is a few dozen made-up
+records that developers run the application against. Every change to a
+field, an enum value or a relation in the specification left that file
+behind. Nobody saw it until run time, and nothing checked it.
+specarch-gen-sql already renders the tables from the entities through
+the type-rendering idiom (ADR-086). specarch-gen-sqlc reads them back
+through gensql.Schema, so a query never names a column that the
+migrations do not create (ADR-123). The validator already evaluates an
+entity's check constraints on a fixture's records (test_data). Per
+field, the design holds the type, format, bounds, enum, pattern and
+examples that a made-up value must satisfy. Per entity, it holds the
+keys, unique and check constraints and relations that the rows must
+satisfy together.
 
-Decision: A target of its own, seed, with the plug-in specarch-gen-seed, run
-as specarch generate seed. It reads the tables through
-gensql.ModelOf, which gives each column the field it was rendered
-from and the values of its enum, so every table and column name,
-every type and every key is the migration's. It writes one file,
-seed.sql, with one INSERT per row, the tables in an order the
-foreign keys allow, the count of each entity from the target's
-settings.rows and ten otherwise, and every number drawn from
-settings.seed, one by default, through a SplitMix64 generator
-written in the plug-in, so the file is the same bytes on every run
-and every platform and generate --check compares it as it compares
-a migration. The dialect is the seed target's, the sql target's of
-the same implementation file when it names none, and PostgreSQL
-otherwise; two that differ are an error at the target. A value
-follows its field: an integer, a number and a decimal inside the
-bounds, at the precision and scale, ten thousand wide where the
-design gives no maximum; text as the field's words and the row's
-number within minLength and maxLength, or the row's number padded
-to minLength with the words' letters and zeros where the words do
-not fit; a pattern through Go's own regexp/syntax tree, each value
-matched back against the pattern, a character class drawn from its
-printable ASCII when it holds any, so a negated class gives
-readable text of one UTF-16 unit a rune; an enum one of its
-values; a date, an instant, a time of day and a
-duration in 2026, each written in the dialect's literal; an email,
-a URI, a host name and an IP address in the ranges RFC 2606, RFC
-5737 and RFC 3849 reserve for documentation; a field's examples as
-the first rows' values, read from the design's field when the
-table keeps a value object as one JSON column, each member of an
-object example typed by the schema's part. A key and a unique
-constraint count up with the row where they can, from after the
-examples and skipping a value an example holds, and are checked as
-tuples otherwise, a row that repeats one or breaks a check
-constraint is drawn again, up to a hundred times, and an entity no
-row of which passes is an error at the entity naming the key,
-unique or check the last draw failed. A check reads a list as its
-length and an object as an object, as the validator reads a
-fixture's record. A foreign key points at a row written before it,
-an optional one at NULL in one row of four, a relation to the
-entity itself at an earlier row, a one-to-one relation at the row
-of the same rank, NULL beyond the other side's rows when the
-relation is optional; a required relation to an entity that gets
-no rows, a required relation the entity holds to itself, a cycle
-of required relations and a required one-to-one relation with too
-few rows across are errors at the entry, and the entity gets no rows, which the file
-says in a comment. A required field encrypted at rest is an error
-at the field. An optional field is NULL in one row of four; a value
-object kept in columns is present or absent as a whole, its
-required parts set when present, by the same rule as the migration's
-presence check; one kept as JSON, a list of value objects and a map
-are JSON text, a list of scalars PostgreSQL's array; the audit
-columns hold the first instant of 2026 plus the row's hours and the
-actor seed, the soft-delete flag false, and a generated default is
-written out so a child's key can name it. The target joins the
-ones that read the specifications an estate gives, so a field typed
-by another module's element is drawn as for the sql target.
+Decision: seed is a target of its own, with the plug-in specarch-gen-seed, run
+as specarch generate seed. It reads the tables through gensql.ModelOf.
+That gives each column the field that it was rendered from and the
+values of its enum. So every table and column name, every type and
+every key is the migration's. It writes one file, seed.sql, with one
+INSERT per row. The tables come in an order that the foreign keys
+allow. The count of each entity comes from the target's settings.rows,
+and is ten otherwise. Every number is drawn from settings.seed, one by
+default, through a SplitMix64 generator written in the plug-in. So the
+file is the same bytes on every run and every platform. generate
+--check compares it as it compares a migration. The dialect is the
+seed target's. When it names none, it is the sql target's of the same
+implementation file, and PostgreSQL otherwise. Two that differ are an
+error at the target.
+A value follows its field.
+- An integer, a number and a decimal are inside the bounds, at the
+  precision and scale. Where the design gives no maximum, the range is
+  ten thousand wide.
+- Text is the field's words and the row's number, within minLength
+  and maxLength. Where the words do not fit, it is the row's number
+  padded to minLength with the words' letters and zeros.
+- A pattern goes through Go's own regexp/syntax tree, and each value
+  is matched back against the pattern. A character class is drawn from
+  its printable ASCII when it holds any. So a negated class gives
+  readable text of one UTF-16 unit a rune.
+- An enum is one of its values.
+- A date, an instant, a time of day and a duration are in 2026, each
+  written in the dialect's literal.
+- An email, a URI, a host name and an IP address are in the
+  documentation ranges. RFC 2606, RFC 5737 and RFC 3849 reserve these.
+- A field's examples are the first rows' values. They are read from
+  the design's field when the table keeps a value object as one JSON
+  column. Each member of an object example takes its type from the
+  schema's part.
+A key and a unique constraint count up with the row where they can.
+They start after the examples, and skip a value that an example holds.
+Otherwise they are checked as tuples. A row that repeats one or breaks
+a check constraint is drawn again, up to a hundred times. When no row
+of an entity passes, that is an error at the entity. It names the key,
+unique or check that the last draw failed. A check reads a list as its
+length and an object as an object, as the validator reads a fixture's
+record. A foreign key points at a row written before it. An optional
+one points at NULL in one row of four. A relation to the entity itself
+points at an earlier row. A one-to-one relation points at the row of
+the same rank, and at NULL beyond the other side's rows when the
+relation is optional. Some relations are errors at the entry. These
+are a required relation to an entity that gets no rows, and a required
+relation that the entity holds to itself. They are also a cycle of
+required relations, and a required one-to-one relation with too few
+rows across. The entity then gets no rows, which the file says in a
+comment. A required field encrypted at rest is an error at the field.
+An optional field is NULL in one row of four. A value object kept in
+columns is present or absent as a whole. Its required parts are set
+when it is present, by the same rule as the migration's presence
+check. One kept as JSON, a list of value objects and a map are JSON
+text. A list of scalars is PostgreSQL's array. The audit columns hold
+the first instant of 2026 plus the row's hours, and the actor seed.
+The soft-delete flag is false. A generated default is written out, so
+a child's key can name it. The target joins the ones that read the
+specifications that an estate gives. So a field whose type is another
+module's element is drawn as for the sql target.
 
-Consequences: A project's seed follows its specification: a field added, an enum
-value renamed or a relation moved changes seed.sql on the next run,
-and generate --check fails a commit that changed one without the
-other. The rows load into exactly the tables the migrations build,
-on the four dialects, since both come from one model. A record
-whose field is encrypted at rest is not seeded by the file: the
-entity is an error until the project seeds it through its service
-or sets its rows to 0, and the entities that need its rows go with
-it. The dialect's literal forms live in the plug-in, so the
-type-rendering idiom keeps its version and no snapshot of a
-migration changes. Nothing of the project the need was read from is
-in this repository.
+Consequences: A project's seed follows its specification. A field added, an enum
+value renamed or a relation moved changes seed.sql on the next run.
+generate --check fails a commit that changed one without the other.
+The rows load into exactly the tables that the migrations build, on
+the four dialects, since both come from one model. The file does not
+seed a record whose field is encrypted at rest. The entity is an error
+until the project seeds it through its service or sets its rows to 0.
+The entities that need its rows go with it. The dialect's literal
+forms live in the plug-in. So the type-rendering idiom keeps its
+version, and no snapshot of a migration changes. Nothing of the
+project that the need was read from is in this repository.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; sentence 3 has 46 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 36 words, more than 25 for a description; sentence 3 has 71 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; sentence 5 has 184 words, more than 25 for a description; sentence 6 has 73 words, more than 25 for a description; sentence 8 has 102 words, more than 25 for a description; sentence 10 has 94 words, more than 25 for a description; sentence 11 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 3 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 61 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 56 words, more than 25 for a description; sentence 3 is in the passive voice ("is specified by"); put who acts first; sentence 4 has 79 words, more than 25 for a description; sentence 5 has 56 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 7 has 53 words, more than 25 for a description; sentence 7 is in the passive voice ("are written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-219.yaml#/decisions/ADR-219/why]
-
-**Insight:** A target of its own rather than a part of generate sql: the migrations are new files only, written once and never regenerated, with a snapshot beside them (ADR-086), while a seed is rewritten whole on every run and compared byte for byte; one plug-in with two rules for its files would have to say which rule each file is under. The tables come through gensql rather than being read from the design again, for the reason sqlc's queries do (ADR-123): two readers of one design disagree at the first idiom or value object. The generator is written in the plug-in rather than taken from the standard library because the file's promise is byte-identical output, and a library's generator may change the stream it draws from a seed between releases while an algorithm of a dozen fixed lines cannot; SplitMix64 is public and its stream is specified by its constants. The check constraints are evaluated on each row rather than translated into value rules because an expression may relate two fields in any way the subset allows, and drawing a row and asking the evaluator is the one method that holds for every expression the validator accepts; a hundred draws make a constraint a tenth of random rows satisfy all but certain to be met, and one no draw meets is said at the entity with what to do. A required encrypted field is refused rather than written in clear or left out: the ciphertext needs the key the engine encrypts with and the hash its salt, both the service's and in no specification, and a row missing a required column does not load; an optional one is NULL, which loads and reads as absent. Addresses in the reserved ranges and text that names the field and the row are chosen over a list of made-up names because the request was data that looks like no real person's, and a value that says what it is cannot be mistaken for one. The dialect's literals are written by the plug-in rather than added to the type-rendering idiom because a change to that idiom's version is read by the migration differ against every snapshot (gensql, diff), and this plug-in is the only writer of literals; when a second one needs them they move to the idiom.
+**Insight:** It is a target of its own, and not a part of generate sql. The migrations are new files only, written once and never regenerated, with a snapshot beside them (ADR-086). A seed is rewritten whole on every run and compared byte for byte. One plug-in with two rules for its files would have to say which rule each file is under. The tables come through gensql, and are not read from the design again, for the reason that sqlc's queries do (ADR-123). Two readers of one design disagree at the first idiom or value object. The generator is written in the plug-in and not taken from the standard library, because the file's promise is byte-identical output. A library's generator may change the stream that it draws from a seed between releases. An algorithm of a dozen fixed lines cannot. SplitMix64 is public, and its constants specify its stream. The check constraints are evaluated on each row, and not translated into value rules. An expression may relate two fields in any way that the subset allows. Drawing a row and asking the evaluator is the one method that holds for every expression that the validator accepts. A hundred draws make a constraint that a tenth of random rows satisfy all but certain to be met. One that no draw meets is said at the entity, with what to do. A required encrypted field is refused, and not written in clear or left out. The ciphertext needs the key that the engine encrypts with, and the hash needs its salt. Both are the service's and in no specification. A row missing a required column does not load. An optional one is NULL, which loads and reads as absent. Addresses in the reserved ranges, and text that names the field and the row, are chosen over a list of made-up names. The request was data that looks like no real person's, and a value that says what it is cannot be mistaken for one. The plug-in writes the dialect's literals, and they are not added to the type-rendering idiom. The migration differ reads a change to that idiom's version against every snapshot (gensql, diff). This plug-in is the only writer of literals. When a second one needs them, they move to the idiom.
 
 **Note:** From RFC 2606: Reserved Top Level DNS Names, 1999: example.com, example.net, example.org: reserved second-level domain names for use in documentation and examples. <https://www.rfc-editor.org/rfc/rfc2606>
 

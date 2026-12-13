@@ -4,128 +4,132 @@ decisions:
     title: A fourth UI generator for the web with no build step, Vue's runtime-only build with htm, writing the menus, pages and actions as data files, one data file per page, the calls through one api.call, and a vendor manifest from the libraries' files
     status: proposed
     date: "2026-11-02"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 60 words, more than 25 for a description; sentence 1 is in the passive voice ("is found by"); put who acts first; sentence 2 has 90 words, more than 25 for a description; sentence 3 is in the passive voice ("were written by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/context]
     context: |
-      Three generators write the screens of a specification: plain
-      JavaScript, one HTML page and one module per page with no framework
-      (ADR-040, ADR-152, ADR-153); TypeScript on Next.js and Carbon
-      (ADR-067 to ADR-074); and SwiftUI for the iPhone, which reads the
-      pages through the one analysis the TypeScript generator reads them
-      through, internal/genscreens, and is found by the target's
-      framework (ADR-147). A browser application in production was built
-      another way: ES2020 modules loaded as written, no Node.js, no
-      package manager and no build step, Vue 3's runtime-only build, so
-      no template compiler and no eval under a strict content security
-      policy with neither unsafe-eval nor unsafe-inline, htm's tagged
-      templates for its markup, every third-party library a pinned file
-      committed beside the code and loaded with its integrity, a
-      component library's virtual table for its lists, and the
-      application's menus, pages and actions as plain JavaScript data
-      files that its pages read. Its pages and those data files were
-      written by hand and mirror the specification's operations, menus
-      and pages, so each change was made twice.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 318 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 79 words, more than 25 for a description; sentence 4 has 36 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/decision]
+      Three generators write the screens of a specification. One writes
+      plain JavaScript, one HTML page and one module per page with no
+      framework (ADR-040, ADR-152, ADR-153). One writes TypeScript on
+      Next.js and Carbon (ADR-067 to ADR-074). One writes SwiftUI for the
+      iPhone (ADR-147). It reads the pages through internal/genscreens, the
+      one analysis that the TypeScript generator reads them through. The
+      target's framework selects it. A browser application in production was
+      built another way. It used ES2020 modules loaded as written, with no
+      Node.js, no package manager and no build step. It used Vue 3's
+      runtime-only build. So it had no template compiler and no eval, under
+      a strict content security policy with neither unsafe-eval nor
+      unsafe-inline. It used htm's tagged templates for its markup. Every
+      third-party library was a pinned file committed beside the code and
+      loaded with its integrity. A component library's virtual table drew
+      its lists. The application's menus, pages and actions were plain
+      JavaScript data files that its pages read. People wrote its pages and
+      those data files by hand, and these mirror the specification's
+      operations, menus and pages. So each change was made twice.
     decision: |
-      specarch-gen-ui-vue-htm writes, for a ui target of platform web and
-      framework vue-htm in an implementation file in JavaScript, into the
-      target's output: index.html, the one document, which loads
-      theme.css, the screens' stylesheet, the vendored files the target's
-      settings.vendor names in that order, each with its integrity, and
-      app.js, with no inline script and no inline style; config/menus.js,
-      config/pages.js and config/actions.js, the menus with each entry's
-      page, route and permission, the pages with each one's kind, title,
-      route, permission and data file, and the actions, every operation
-      the pages call by its operationId with its method, path, permission
-      and how it travels; pages/<page>.js per page, one data file in one
-      fixed shape, the page's name, kind, route, permission, its schema
-      in the ui-components idiom's names for vue-htm and the routes its
-      events lead to, which generate --check compares by value as it
-      compares a TypeScript schema (ADR-093); app.js, which mounts the
-      shell and draws each page's data by the component of its kind;
-      api.js, one api.call(action, payload) over the transport the plain
-      JavaScript screens call through (ADR-164), which in the dxlib
-      dialect posts every call to /<operationId> with its parameters in
-      one body, the action-style pipeline, and in the standard dialect
-      sends the operation's method to its path; the components once under
-      screens/, on Vue's runtime build and htm alone, the table among
-      them imported from the module the idiom's list-page part names, so
-      a project's table replaces it by an override of that part;
-      strings.js in every language the settings name, the chosen one read by
-      screens/language.js from the browser's local storage;
-      theme.css from the theme's tokens as the plain JavaScript generator
-      writes it; vendor/manifest.js, a row per vendored file with the
-      library's name, version and licence, the file and its integrity;
-      and a derived test per guarded page and for the menu under tests/,
-      run with node --test on the pages' data and the screens' decision
-      alone. The pages are read through internal/genscreens with the
-      profile of a web generator that seals dxlib's envelope and streams
-      files, and the schema the generator prints keeps only the operation
-      of each call, its method, path, handshake, wire names and stream
-      going to config/actions.js, so a call is said once.
+      specarch-gen-ui-vue-htm writes for a ui target of platform web and
+      framework vue-htm, in an implementation file in JavaScript. It writes
+      these files into the target's output.
+      - index.html is the one document. It loads theme.css, the screens'
+        stylesheet. It loads the vendored files that the target's
+        settings.vendor names, in that order, each with its integrity. It
+        loads app.js. It has no inline script and no inline style.
+      - config/menus.js holds the menus, with each entry's page, route and
+        permission.
+      - config/pages.js holds the pages, with each one's kind, title,
+        route, permission and data file.
+      - config/actions.js holds the actions. These are every operation
+        that the pages call, by its operationId, with its method, path,
+        permission and how it travels.
+      - pages/<page>.js is one data file per page, in one fixed shape. It
+        holds the page's name, kind, route and permission. It holds its
+        schema in the ui-components idiom's names for vue-htm, and the
+        routes that its events lead to. generate --check compares it by
+        value, as it compares a TypeScript schema (ADR-093).
+      - app.js mounts the shell and draws each page's data by the
+        component of its kind.
+      - api.js is one api.call(action, payload) over the transport that
+        the plain JavaScript screens call through (ADR-164). In the dxlib
+        dialect, it posts every call to /<operationId> with its parameters
+        in one body, the action-style pipeline. In the standard dialect, it
+        sends the operation's method to its path.
+      - The components go once under screens/, on Vue's runtime build and
+        htm alone. The table among them is imported from the module that the
+        idiom's list-page part names. So a project's table replaces it by an
+        override of that part.
+      - strings.js is in every language that the settings name.
+        screens/language.js reads the chosen one from the browser's local
+        storage.
+      - theme.css comes from the theme's tokens, as the plain JavaScript
+        generator writes it.
+      - vendor/manifest.js has a row per vendored file, with the library's
+        name, version and licence, the file and its integrity.
+      - tests/ holds a derived test per guarded page and for the menu. The
+        tests run with node --test on the pages' data and the screens'
+        decision alone.
+      The pages are read through internal/genscreens, with the profile of a
+      web generator that seals dxlib's envelope and streams files. The
+      schema that the generator prints keeps only the operation of each
+      call. Its method, path, handshake, wire names and stream go to
+      config/actions.js, so a call is said once.
 
-      The files a library ships are declared under libraries.<name>.files
-      in the implementation file, each by its path under the target's
-      output with its subresource integrity, sha256-, sha384- or sha512-
-      and base64; settings.vendor names the libraries index.html loads,
-      in order, vue and htm among them, each with files; the generator
-      refuses an integrity that is not in that form or that differs from
-      the file in the output folder, warns of a file not there yet, and
-      never fetches anything. The routes are paths under the design's
-      application route when it declares one (ADR-216), the document the
-      server answers at every page route, and fragments after # otherwise,
-      so a folder served as it is still works. A page's hooks are named
-      exports of hooks/<page>.js and a custom page's screen the default
-      export of custom/<page>.js, modules the project writes and app.js
-      imports when the page opens, so one that is missing is said on the
-      page. settings.server, the server routes of the TypeScript
-      generator, is refused: these screens are files, and the service
-      answers directly. The idiom gains the stack vue-htm, with the table
-      contract written at the list-page part.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/consequences]
+      The files that a library ships are declared under
+      libraries.<name>.files in the implementation file. Each declaration
+      gives its path under the target's output, with its subresource
+      integrity: sha256-, sha384- or sha512- and base64. settings.vendor
+      names the libraries that index.html loads, in order, vue and htm among
+      them, each with files. The generator refuses an integrity that is not
+      in that form, or that differs from the file in the output folder. It
+      warns of a file that is not there yet. It never fetches anything. When
+      the design declares an application route (ADR-216), the routes are
+      paths under it. The server answers the document at every page route.
+      Otherwise the routes are fragments after #, so a folder served as it
+      is still works. A page's hooks are named exports of hooks/<page>.js. A
+      custom page's screen is the default export of custom/<page>.js. The
+      project writes these modules, and app.js imports them when the page
+      opens. So the page says when one is missing. settings.server, the
+      server routes of the TypeScript generator, is refused. These screens
+      are files, and the service answers directly. The idiom gains the stack
+      vue-htm, with the table contract written at the list-page part.
     consequences: |
-      A project on this stack generates what it mirrored by hand: the
-      data files, the pages and the manifest follow the specification,
-      and generate --check fails a commit that changed one without the
-      other. One analysis now serves three generators that write pages as
-      data; a rule it gains reaches all three. The vendored files stay
-      the project's, with their hashes in the implementation file where
-      the licence and version already are, and the browser refuses a
-      file whose bytes differ from the integrity it was loaded with. A list drawn by a virtual table of a
-      component library takes one override and one module the project
-      writes, not another generator. Nothing of the application the
-      design was read from is in this repository.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 2 is in the passive voice ("were chosen by"); put who acts first; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 59 words, more than 25 for a description; sentence 8 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-218.yaml#/decisions/ADR-218/why]
+      A project on this stack generates what it mirrored by hand. The data
+      files, the pages and the manifest follow the specification. generate
+      --check fails a commit that changed one without the other. One
+      analysis now serves three generators that write pages as data, and a
+      rule that it gains reaches all three. The vendored files stay the
+      project's. Their hashes are in the implementation file, where the
+      licence and version already are. The browser refuses a file whose
+      bytes differ from the integrity that it was loaded with. A list drawn
+      by a virtual table of a component library takes one override and one
+      module that the project writes, not another generator. Nothing of the
+      application that the design was read from is in this repository.
     why: |
-      The owner named the stack as a real project built it, and the
-      plain JavaScript generator does not fit it: its pages are HTML files
-      with no framework, and a project on Vue would mirror them by hand
-      again. Vue's runtime-only build and htm were chosen by that project
-      because a strict content security policy forbids the template
-      compiler's eval and the inline scripts a bundled build injects; a
-      generator that wrote templates or styles inline would break under
-      the policy the design declares at its application route. The
-      alternative of extending the ui-components override alone was
-      weighed and lost: an override names components, and this stack
-      differs in how the application is assembled, loaded and routed,
-      which is a generator's. The data files are plain data, not loader
-      functions, because the project's own were, and because data is what
-      generate --check compares and a test imports under node. One
-      api.call rather than two call styles keeps the pages the same in
-      either dialect, the transport deciding, as ADR-164 settled for the
-      plain JavaScript screens; the action-style pipeline is the dxlib
-      dialect by another name. The files and their integrity live on the
-      library because the library already carries the version and the
-      licence a manifest row needs, and because a page that loads a file
-      without integrity trusts whatever is at the path (W3C Subresource
-      Integrity); a map of files rather than one file lets a library
-      ship its script and its stylesheet. The vendored files are read
-      from the output folder, never fetched, because the generator never
-      touches the network and the project pins what it ships. Hash
-      routes where no application route exists keep the plain
-      JavaScript generator's promise that the folder is served as it is;
-      under a declared application route the server already answers the
-      document at every page route, so the real paths the design names
-      are used.
+      The owner named the stack as a real project built it. The plain
+      JavaScript generator does not fit it. Its pages are HTML files with no
+      framework, and a project on Vue would mirror them by hand again. That
+      project chose Vue's runtime-only build and htm for a reason. A strict
+      content security policy forbids the template compiler's eval, and the
+      inline scripts that a bundled build injects. A generator that wrote
+      templates or styles inline would break under the policy that the
+      design declares at its application route. The alternative was to
+      extend the ui-components override alone. It was weighed and lost. An
+      override names components. This stack differs in how the application
+      is assembled, loaded and routed, which is a generator's work. The data
+      files are plain data, not loader functions, because the project's own
+      files were. Also, data is what generate --check compares and what a
+      test imports under node. One api.call, and not two call styles, keeps
+      the pages the same in either dialect, with the transport deciding.
+      ADR-164 settled this for the plain JavaScript screens. The
+      action-style pipeline is the dxlib dialect by another name. The files
+      and their integrity live on the library. The library already carries
+      the version and the licence that a manifest row needs. Also, a page
+      that loads a file without integrity trusts whatever is at the path
+      (W3C Subresource Integrity). A map of files, and not one file, lets a
+      library ship its script and its stylesheet. The vendored files are
+      read from the output folder and never fetched. The generator never
+      touches the network, and the project pins what it ships. Where no
+      application route exists, hash routes keep the plain JavaScript
+      generator's promise that the folder is served as it is. Under a
+      declared application route, the server already answers the document at
+      every page route. So the screens use the real paths that the design
+      names.
     cites:
       - source: csp-3
         says: "unsafe-eval ... unsafe-inline: policies that disallow eval and inline script are the baseline of a strict policy."

@@ -4,274 +4,267 @@ decisions:
     title: extract documents reads PDF, Word, PowerPoint, Excel and email messages with readers of its own, not through a conversion to Markdown, and every reader gives the Markdown reader's blocks, so a citation names the clause, page, slide, cell range or attachment of the file people hold
     status: proposed
     date: "2026-10-31"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/context]
     context: |
-      extract documents read Markdown only (ADR-048), while most
-      requirement documents are PDF or Word files, and a records
-      repository holds more: controlled documents in Word and PDF,
-      meeting decks in PowerPoint, registers in Excel and the
-      correspondence as email messages with those files attached. In a
-      capture trial beside Spec Kit, whose specification step starts
-      from whatever its agent is given to read, SpecArch could take
-      none of them without a person converting each first. There were
-      two ways: a reader per format inside the program, or a documented
-      conversion to Markdown, by pandoc or pdftotext, before the
-      Markdown reader. Either had to keep the citation true: a
-      requirement cites the clause it was read from, and the clause
-      must be the one the reader of the file finds.
+      extract documents read Markdown only (ADR-048). But most requirement
+      documents are PDF or Word files. A records repository holds more:
+      controlled documents in Word and PDF, meeting decks in PowerPoint, and
+      registers in Excel. It also holds the correspondence as email messages
+      with those files attached. A capture trial ran beside Spec Kit, whose
+      specification step starts from whatever its agent is given to read. In
+      that trial, SpecArch could take none of them unless a person converted
+      each one first. There were two ways. One was a reader per format
+      inside the program. The other was a documented conversion to Markdown,
+      by pandoc or pdftotext, before the Markdown reader. Either had to keep
+      the citation true. A requirement cites the clause that it was read
+      from. The clause must be the one that the reader of the file finds.
 
-      A Word document numbers its headings and clauses with the
-      numbering the document defines, not with text: a heading reads
-      Limits, and the 2.1 before it is counted from the list it is in.
-      Converted with pandoc 3 (docx to Markdown) and with textutil
-      (docx to text), a document with numbered headings 1 Scope, 2
-      Loans, 2.1 Limits came out as Scope, Loans, Limits: every number
-      was lost, so every citation would have named a title, and two
-      sections of one title would have been one clause.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 40 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 6 has 63 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 10 has 48 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 14 has 31 words, more than 25 for a description; sentence 15 has 54 words, more than 25 for a description; sentence 16 has 65 words, more than 25 for a description; sentence 17 has 58 words, more than 25 for a description; sentence 18 has 49 words, more than 25 for a description; sentence 20 has 27 words, more than 25 for a description; sentence 22 has 42 words, more than 25 for a description; sentence 23 has 41 words, more than 25 for a description; sentence 24 has 31 words, more than 25 for a description; sentence 27 has 73 words, more than 25 for a description; sentence 28 has 41 words, more than 25 for a description; sentence 28 is in the passive voice ("is read by"); put who acts first; sentence 29 has 87 words, more than 25 for a description; sentence 29 is in the passive voice ("is read by"); put who acts first; sentence 30 has 55 words, more than 25 for a description; sentence 30 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/decision]
+      A Word document numbers its headings and clauses with the numbering
+      that the document defines, not with text. A heading reads Limits, and
+      the 2.1 before it is counted from the list that it is in. A document
+      had the numbered headings 1 Scope, 2 Loans, 2.1 Limits. It was
+      converted with pandoc 3 (docx to Markdown) and with textutil (docx to
+      text). Both gave Scope, Loans, Limits. Every number was lost. So every
+      citation would have named a title, and two sections of one title would
+      have been one clause.
     decision: |
-      extract documents chooses the reader by the file's extension:
-      .md and .markdown, .pdf, .docx, .pptx, .xlsx and .eml. Any other
-      file is refused, exit 1, naming the formats; a file of one of
-      these that does not parse, a PDF encrypted with a password, or a
-      PDF with no text layer, is refused with the reader's own error. Each reader gives the same
-      blocks the Markdown reader gives (a heading with its level, a
-      clause the format names itself, a paragraph, a table, a block of
-      code, and a thing not read with its place), and one reader turns
-      the blocks into clauses, requirements, entities and questions, so
-      every format gets the same rules for commitments, tables of
-      fields and questions, and Markdown's output is byte for byte what
-      it was. What a format holds that is not read (a picture, a chart,
-      tracked changes, a footnote, a scanned page, a quoted reply, an
-      attachment of another type) is a line and a could question at its
-      place, never left out in silence.
+      extract documents chooses the reader by the file's extension: .md and
+      .markdown, .pdf, .docx, .pptx, .xlsx and .eml. Any other file is
+      refused, exit 1, and the refusal names the formats. Some files of
+      these formats are refused with the reader's own error. These are a
+      file that does not parse, a PDF encrypted with a password, and a PDF
+      with no text layer. Each reader gives the same blocks that the
+      Markdown reader gives. These are a heading with its level, a clause
+      that the format names itself, a paragraph and a table. They also are a
+      block of code, and a thing not read with its place. One reader turns
+      the blocks into clauses, requirements, entities and questions. So
+      every format gets the same rules for commitments, tables of fields and
+      questions. Markdown's output is byte for byte what it was. A format
+      can hold things that are not read: a picture, a chart, tracked changes
+      or a footnote. Others are a scanned page, a quoted reply, and an
+      attachment of another type. Each one is a line and a could question at
+      its place, and is never left out in silence.
 
-      Word: the paragraphs, tables and numbering of the package, read
-      with the standard library. A heading is a paragraph whose style,
-      or the style it is based on, or its own setting gives an outline
-      level, or a style named heading 1 to 9; its number is computed
-      from the document's numbering: the level's text such as %1.%2,
-      its start and start override, decimal, letter and roman formats,
-      and a lower level restarting under a higher one. A numbered
-      heading is the clause of its number (2.1, Annex A); a numbered
-      paragraph whose number is a section number such as 2.1.3 is a
-      clause too. The Title style, or else the package's title, names
-      the source. Places are paragraphs, counted in the document's
-      order with those in tables. A text box sits inside the paragraph
-      that anchors it: its text is not read, the paragraph's own text
-      around it is, and the box is a line at that paragraph; of an
-      alternate content only the choice is read, since the fallback
-      repeats it for older readers.
+      Word: the reader reads the paragraphs, tables and numbering of the
+      package with the standard library. A heading is a paragraph that gets
+      an outline level from its style, or from the style that its style is
+      based on. Its own setting can also give the level. A paragraph with a
+      style named heading 1 to 9 is also a heading. Its number is computed
+      from the document's numbering. That includes the level's text such as
+      %1.%2, and its start and start override. It includes decimal, letter
+      and roman formats, and a lower level that restarts under a higher one.
+      A numbered heading is the clause of its number (2.1, Annex A). A
+      numbered paragraph whose number is a section number such as 2.1.3 is a
+      clause too. The Title style, or else the package's title, names the
+      source. Places are paragraphs, counted in the document's order, with
+      those in tables. A text box sits inside the paragraph that anchors it.
+      Its text is not read, but the paragraph's own text around it is, and
+      the box is a line at that paragraph. Of an alternate content, only the
+      choice is read, since the fallback repeats it for older readers.
 
-      PDF: the text of each page with its position, size and font, by
-      github.com/ledongthuc/pdf (BSD-3-Clause, no dependencies). Glyphs
-      are joined into lines by height and position; a line set larger
-      than the body text, or in bold starting with a section number, is
-      a heading, its level by its size; a paragraph that starts with a
-      section number is a clause as in Markdown. Text before the first
-      heading is in the clause of its page, page 1. A line that repeats
-      on three pages or more is a running header or footer and not
-      read; a page with no text is a scanned page and a could question.
-      A page the page tree counts but holds no page object for does not
-      parse: it is a line at that page, and a page tree that gives no
-      page to read, none counted or none of those counted there, is a
-      PDF that does not parse and is refused as one, exit 1.
-      A PDF none of whose pages holds text has no text layer: it is a
-      scanned document, and it is refused, exit 1, saying so and to read
-      a copy with a text layer, as an OCR program writes, or the file
-      the document was printed from; as an email's attachment it is a
-      line and a could question, as any attachment that is refused. A
-      tagged PDF's tables are read from its structure tree: every Table
-      element, its type resolved through the role map, is a table of the
-      TR rows under it, those of THead, TBody and TFoot included, and of
-      the TH and TD cells of each row, a cell spanning rows or columns
-      leaving the places it covers empty. A cell's text is the glyphs of
-      the marked content it holds, matched by page and MCID, joined into
-      lines as a page's are; the table stands where its first cell is,
-      among the page's lines from top to bottom, and its glyphs are not
-      read again as lines. A table with no glyph found for it, and every
-      table of an untagged PDF, which does not mark one, is read as its
-      lines. A page whose marked content does not give every glyph its
-      MCID is read as its lines, and is a line and a could question
-      saying so. A page that gave a table's cells their glyphs holds
-      text, though the table's line stands on the page it starts on. A
-      structure tree whose walk costs more than 1000000 units, one
-      for each object resolved and one for each 64 bytes of it, is
-      not walked: every table is read as its lines, and a line and a
-      could question say so. A PDF
-      and its Markdown twin, the same text with the same headings, give
-      the same requirements and questions citing the same clauses; the
-      PDF adds only its pages, the page before the first heading and a
-      page with no text.
+      PDF: the reader reads the text of each page with its position, size
+      and font. It uses github.com/ledongthuc/pdf (BSD-3-Clause, no
+      dependencies). Glyphs are joined into lines by height and position. A
+      line set larger than the body text is a heading, and so is a line in
+      bold that starts with a section number. Its level comes from its size.
+      A paragraph that starts with a section number is a clause, as in
+      Markdown. Text before the first heading is in the clause of its page,
+      page 1. A line that repeats on three pages or more is a running header
+      or footer, and is not read. A page with no text is a scanned page and
+      a could question. Sometimes the page tree counts a page but holds no
+      page object for it. That page does not parse: it is a line at that
+      page. A page tree can give no page to read, because it counts none or
+      holds none of those counted. Such a PDF does not parse and is refused
+      as one, exit 1.
+      A PDF none of whose pages holds text has no text layer. It is a
+      scanned document, and it is refused, exit 1. The refusal says so. It
+      says to read a copy with a text layer, as an OCR program writes, or
+      the file that the document was printed from. As an email's attachment,
+      it is a line and a could question, as any attachment that is refused.
+      A tagged PDF's tables are read from its structure tree. Every Table
+      element, with its type resolved through the role map, is a table. Its
+      rows are the TR rows under it, including those of THead, TBody and
+      TFoot. Its cells are the TH and TD cells of each row. A cell that
+      spans rows or columns leaves the places that it covers empty. A cell's
+      text is the glyphs of the marked content that it holds, matched by
+      page and MCID. They are joined into lines as a page's glyphs are. The
+      table stands where its first cell is, among the page's lines from top
+      to bottom. Its glyphs are not read again as lines. A table with no
+      glyph found for it is read as its lines. So is every table of an
+      untagged PDF, which does not mark one. A page whose marked content
+      does not give every glyph its MCID is read as its lines. It is also a
+      line and a could question that says so. A page that gave a table's
+      cells their glyphs holds text, though the table's line stands on the
+      page that it starts on. A structure tree can cost more than 1000000
+      units to walk. One unit is one object resolved, and one more is each
+      64 bytes of it. Such a tree is not walked. Every table is read as its
+      lines, and a line and a could question say so. A PDF and its Markdown
+      twin have the same text with the same headings. They give the same
+      requirements and questions, which cite the same clauses. The PDF adds
+      only its pages, the page before the first heading, and a page with no
+      text.
 
       PowerPoint: every slide is a clause, slide 3, titled by its title
-      placeholder; its text boxes are paragraphs and its tables tables;
-      the notes' body is the clause slide 3 notes. A slide's number or
-      footer is not read, and a picture or a chart is a could question.
-      Of an alternate content only the choice is read, as in Word.
+      placeholder. Its text boxes are paragraphs, and its tables are tables.
+      The notes' body is the clause slide 3 notes. A slide's number or
+      footer is not read, and a picture or a chart is a could question. Of
+      an alternate content only the choice is read, as in Word.
 
-      Excel: every sheet is a heading; every rectangle of touching cells
-      of two rows and two columns or more is a table under the clause of
-      its range, Register!A1:D3, its first row the header, so a table
-      headed Field gives an entity as in a document; every cell of text
-      is a paragraph in the clause of its cell, Register!B2, listed
-      among the clauses only when a requirement or a question cites it.
-      The workbook is read by internal/xlsx, which gives every sheet's
-      cells with their reference, value and kind (text, number, boolean,
-      a date as ISO 8601, an error) and the rectangles of touching
-      cells, for every reader of a workbook to use.
+      Excel: every sheet is a heading. A rectangle of touching cells of two
+      rows and two columns or more is a table. It is under the clause of its
+      range, Register!A1:D3, and its first row is the header. So a table
+      headed Field gives an entity, as in a document. Every cell of text is
+      a paragraph in the clause of its cell, Register!B2. It is listed among
+      the clauses only when a requirement or a question cites it.
+      internal/xlsx reads the workbook. It gives every sheet's cells with
+      their reference, value and kind (text, number, boolean, a date as ISO
+      8601, an error). It also gives the rectangles of touching cells, for
+      every reader of a workbook to use.
 
-      Email: the From, To, Date and Subject headers name the message in
-      the source's description and in a line; the body, the text/plain
-      part or else the HTML part as text, is the clause body, titled by
-      the subject; every attachment is a clause of its file name, and
-      one in a format this build reads, known by the extension of its
-      name or else by its media type, is read by that format's reader,
-      its clauses after its name, lending-rules.docx: 2.1, up to three
-      messages deep. A forwarded message, a message/rfc822 part sent
-      with no file name, is named by its subject, message "Loan
-      limits"; a second attachment of a name another already has is
-      numbered, message "Loan limits" 2, so that each keeps its own
-      clauses; a message with no Date header is said to be sent with
-      no date. Lines quoted from an earlier message and the
-      signature after "-- " are not read.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/consequences]
+      Email: the From, To, Date and Subject headers name the message in the
+      source's description and in a line. The body is the clause body,
+      titled by the subject. It is the text/plain part, or else the HTML
+      part as text. Every attachment is a clause of its file name. This
+      build reads an attachment in one of its formats, known by the
+      extension of its name or else by its media type. That format's reader
+      reads it, up to three messages deep. Its clauses come after its name,
+      lending-rules.docx: 2.1. A forwarded message is a message/rfc822 part
+      sent with no file name. Its name is its subject, message "Loan
+      limits". A second attachment of a name that another already has gets a
+      number, message "Loan limits" 2. So each one keeps its own clauses. A
+      message with no Date header is said to be sent with no date. Lines
+      quoted from an earlier message, and the signature after "-- ", are not
+      read.
     consequences: |
-      A requirement read from any of these files cites a clause a
-      person finds in the file: Word's own numbers, a page, a slide, a
-      cell or a range as a formula names it, or an attachment and its
-      clause. The source's url and edition name the file as committed,
-      so the citation is checked against the file people review and not
-      against a converted copy that nobody reviews. The program holds
-      one more library, for PDF, recorded under libraries with its scan;
-      the Office formats and email use only the standard library and
-      golang.org/x/text, which the program already holds, for the
-      character sets of a message. No reader calls the network or
-      another program. A PDF made from scanned pages is refused with
-      what to do, a PDF with some scanned pages gives a could question
-      per such page. A tagged PDF's table of fields gives an entity as a
-      Word table does; an untagged PDF's tables give their lines as
-      sentences, not fields, so a table of fields is read from a tagged
-      copy, as a word processor or a browser prints one, or from the
-      Word, Excel or Markdown copy. A heading numbered in a
-      format the reader does not compute (ordinal words, Chinese
-      counting) is a section cited by its title, with a could question
-      saying so. The tabular data source reader can build on
-      internal/xlsx without going through documents. The readers are in
-      the Go build only, as every extract reader is.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 31 words, more than 25 for a description; sentence 11 has 44 words, more than 25 for a description; sentence 12 has 31 words, more than 25 for a description; sentence 15 has 60 words, more than 25 for a description; sentence 16 has 66 words, more than 25 for a description; sentence 19 has 65 words, more than 25 for a description; sentence 20 has 35 words, more than 25 for a description; sentence 21 has 38 words, more than 25 for a description; sentence 22 has 44 words, more than 25 for a description; sentence 23 has 54 words, more than 25 for a description; sentence 26 has 42 words, more than 25 for a description; sentence 27 has 56 words, more than 25 for a description; sentence 27 is in the passive voice ("is bounded by"); put who acts first; sentence 28 has 55 words, more than 25 for a description; sentence 29 has 31 words, more than 25 for a description; sentence 30 has 28 words, more than 25 for a description; sentence 31 has 38 words, more than 25 for a description; sentence 32 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/why]
+      A requirement read from any of these files cites a clause that a
+      person finds in the file. That is Word's own numbers, a page, a slide,
+      or a cell or a range as a formula names it. It can also be an
+      attachment and its clause. The source's url and edition name the file
+      as committed. So the citation is checked against the file that people
+      review, not against a converted copy that nobody reviews. The program
+      holds one more library, for PDF, recorded under libraries with its
+      scan. The Office formats and email use only the standard library and
+      golang.org/x/text. The program already holds golang.org/x/text, for
+      the character sets of a message. No reader calls the network or
+      another program. A PDF made from scanned pages is refused with what to
+      do. A PDF with some scanned pages gives a could question per such
+      page. A tagged PDF's table of fields gives an entity, as a Word table
+      does. An untagged PDF's tables give their lines as sentences, not
+      fields. So a table of fields is read from a tagged copy, as a word
+      processor or a browser prints one. It can also be read from the Word,
+      Excel or Markdown copy. A heading can be numbered in a format that the
+      reader does not compute (ordinal words, Chinese counting). Such a
+      heading is a section cited by its title, with a could question that
+      says so. The tabular data source reader can build on internal/xlsx
+      without going through documents. The readers are in the Go build only,
+      as every extract reader is.
     why: |
-      Readers, not conversion. Conversion was rejected because it loses
-      the citation in the format most requirement documents are in:
-      pandoc and textutil drop Word's computed numbers, so a
-      requirement converted from clause 2.1 would cite Limits, and two
-      clauses titled Scope would merge; a converted copy is also a
-      second file, read at its own edition, that nobody reviews. The
-      tools that convert are not ours to ship: pandoc and pdftotext are
-      GPL programs, an outside install on every machine, which macOS's
-      textutil is not on Linux; the dependency rules ask before GPL.
-      A reader inside the program reads the file at the commit that
-      names it, which is what makes a citation true (ADR-048).
+      Readers, not conversion. Conversion was rejected, because it loses the
+      citation in the format that most requirement documents are in. pandoc
+      and textutil drop Word's computed numbers. So a requirement converted
+      from clause 2.1 would cite Limits, and two clauses titled Scope would
+      merge. A converted copy is also a second file, read at its own
+      edition, that nobody reviews. The tools that convert are not ours to
+      ship. pandoc and pdftotext are GPL programs, an outside install on
+      every machine. macOS's textutil is not on Linux. The dependency rules
+      ask before GPL. A reader inside the program reads the file at the
+      commit that names it, which makes a citation true (ADR-048).
 
-      One block stream for all readers, because the rules that make a
+      One block stream serves all readers. The rules that make a
       requirement, an entity or a question are the program's and not a
-      format's: each format reader knows only its format, and a change
-      to the rules is made once. The Markdown reader became the first
-      such reader rather than the only one, and its cases are
-      unchanged.
+      format's. Each format reader knows only its format, and a change to
+      the rules is made once. The Markdown reader became the first such
+      reader, not the only one, and its cases did not change.
 
-      The Office formats with the standard library: a .docx, .pptx or
-      .xlsx is a zip of XML parts (ISO/IEC 29500), which archive/zip and
-      encoding/xml read; a library would add code for writing and
-      formatting the readers never need. Word's numbering is computed
-      because it is the clause number; tracked changes, footnotes and
-      pictures are named because leaving them out in silence would make
-      the tree look complete (docs/principles.md). Email with net/mail,
-      mime and mime/multipart (RFC 5322, RFC 2045 to 2049), and the
-      character sets by golang.org/x/text, already a dependency.
+      The Office formats use the standard library. A .docx, .pptx or .xlsx
+      is a zip of XML parts (ISO/IEC 29500), which archive/zip and
+      encoding/xml read. A library would add code for writing and formatting
+      that the readers never need. Word's numbering is computed, because it
+      is the clause number. Tracked changes, footnotes and pictures are
+      named. Leaving them out in silence would make the tree look complete
+      (docs/principles.md). Email uses net/mail, mime and mime/multipart
+      (RFC 5322, RFC 2045 to 2049). The character sets use
+      golang.org/x/text, already a dependency.
 
-      PDF with a library: a PDF's text is in compressed content
-      streams, set in fonts whose codes map to characters through each
-      font's tables, which is a parser of its own. github.com/ledongthuc/pdf
-      is a maintained fork of the Go authors' PDF reader, BSD-3-Clause,
-      pure Go with no dependencies, read-only, and no network; it was
-      read for this item and run on a Chrome PDF with subset TrueType
-      fonts, whose text and sizes came out right. Rejected: pdfcpu
-      (Apache-2.0) is built to validate, change and write PDFs, far more
-      than a reader needs; UniPDF is AGPL or commercial; rsc.io/pdf is the unmaintained
-      original of the chosen one. The library panics on a malformed
-      file, as the original does, so the reader recovers and refuses
-      with the library's message. It has no release tags, so it is
+      PDF uses a library. A PDF's text is in compressed content streams. It
+      is set in fonts whose codes map to characters through each font's
+      tables, which needs a parser of its own. github.com/ledongthuc/pdf is
+      a maintained fork of the Go authors' PDF reader. It is BSD-3-Clause,
+      pure Go with no dependencies, read-only, and uses no network. It was
+      read for this item and run on a Chrome PDF with subset TrueType fonts.
+      Its text and sizes came out right. pdfcpu (Apache-2.0) was rejected.
+      It is built to validate, change and write PDFs, which is far more than
+      a reader needs. UniPDF is AGPL or commercial. rsc.io/pdf is the
+      unmaintained original of the chosen one. The library panics on a
+      malformed file, as the original does. So the reader recovers and
+      refuses with the library's message. It has no release tags, so it is
       pinned at an exact commit by its pseudo-version.
 
-      A PDF with no text layer is refused, not read: read, it would give
-      a tree of no requirement and a could question per page, which
-      says the document commits nothing, and that is false; the
-      principle that a definition is read and its problems marked
-      (docs/principles.md) holds for a definition, and a picture of
-      text holds none to read. Rejected: reading it as such a tree, with
-      one more must question saying it is scanned, which leaves a source
-      and an outline of pages that nothing cites; and reading the
-      pictures by optical character recognition, which needs another
-      program or a model of its own and gives text whose every letter
-      is a guess, so a citation would quote words the file may not say.
-      A PDF with text on some pages is read, and each page without is a
-      could question, since what the rest commits is real. No text is
-      no glyph on any page, counted before running headers and footers
-      are set aside, as a page with no text is counted. Only a page that
-      reads counts: a page tree with no page object to read says nothing
-      of pictures of text, so calling it scanned and saying to run OCR
-      would name the wrong cause and the wrong remedy; it is a PDF that
-      does not parse, and a page missing among pages that read is named
-      as not parsing, not as a scanned page.
+      A PDF with no text layer is refused, not read. Read, it would give a
+      tree of no requirement and a could question per page. That says the
+      document commits nothing, which is false. The principle that a
+      definition is read and its problems marked (docs/principles.md) holds
+      for a definition. A picture of text holds no definition to read. Two
+      other ways were rejected. One was to read it as such a tree, with one
+      more must question that says it is scanned. That leaves a source and
+      an outline of pages that nothing cites. The other was to read the
+      pictures by optical character recognition. That needs another program
+      or a model of its own. It gives text whose every letter is a guess, so
+      a citation would quote words that the file may not say. A PDF with
+      text on some pages is read, and each page without text is a could
+      question. What the rest commits is real. No text means no glyph on any
+      page. The reader counts the glyphs before it sets running headers and
+      footers aside, as it counts a page with no text. Only a page that
+      reads counts. A page tree with no page object to read says nothing of
+      pictures of text. To call it scanned and to say to run OCR would name
+      the wrong cause and the wrong remedy. It is a PDF that does not parse.
+      A page missing among pages that read is named as not parsing, not as a
+      scanned page.
 
-      A tagged PDF's tables from its structure tree, because a table read
-      as lines loses its rows and cells: a cell's words run into the
-      next cell's, and a table of fields gives no entity. The structure
-      tree is the file's own statement of which text is which cell
-      (ISO 32000-2, 14.7 and 14.8), where guessing columns from the
-      glyphs' positions would split a cell that wraps and join two that
-      sit close. No library was added: the chosen one gives no structure
-      tree, but it gives the file's objects and the content stream's
-      operators, which is all the reader needs, while pdfcpu, the
-      library that reads structure trees, was rejected above as built
-      to write PDFs. Glyphs are matched to their MCID by reading the
-      content stream again as the library reads it for its text, one
-      glyph per character a string decodes to, so the two agree glyph
-      for glyph; where they would not, the page is read as before and
-      says so, so a table is never lost. A page is found from a
-      structure element by its StructParents key, which a tagged PDF
-      gives each page with marked content (14.7.5.4). A spanned cell
-      leaves the places it covers empty, not a copy of its text, so a
-      header that spans two columns names neither twice. Rejected:
-      reading every tagged PDF by its tree alone, paragraphs and
-      headings included, which would change what an untagged and a
-      tagged copy of one document give for every block, not only for
-      tables, and depend on how well each program tags. The walk is
-      bounded by the work it does as well as by its depth: an element
-      listed twice in K at every level makes a depth-bounded walk branch
-      at each, and one listed thousands of times makes every visit
-      resolve thousands of entries, so a malformed or crafted file would
-      hold the read for hours. The work is counted as the objects
-      resolved and their size, since the library reads an object again
-      from the file each time a reference to it is resolved, and so a
-      count of elements alone leaves a wide element's cost uncounted;
-      the library's objects carry no identity to keep a set of those
-      visited. Every entry the walk reads is counted, an element's Type,
-      S and Pg as much as its K, since a crafted file can point any of
-      them at a large object. A tagged document costs about 2000 units a
-      page of dense table, so the bound holds about five hundred such
-      pages, and a crafted tree stops within seconds.
+      A tagged PDF's tables come from its structure tree, because a table
+      read as lines loses its rows and cells. A cell's words run into the
+      next cell's words, and a table of fields gives no entity. The
+      structure tree is the file's own statement of which text is which cell
+      (ISO 32000-2, 14.7 and 14.8). Columns guessed from the glyphs'
+      positions would split a cell that wraps, and join two that sit close.
+      No library was added. The chosen one gives no structure tree. But it
+      gives the file's objects and the content stream's operators, which is
+      all that the reader needs. pdfcpu, the library that reads structure
+      trees, was rejected above as built to write PDFs. The reader matches
+      glyphs to their MCID by reading the content stream again as the
+      library reads it for its text. It takes one glyph per character that a
+      string decodes to, so the two agree glyph for glyph. Where they would
+      not agree, the page is read as before and says so, so a table is never
+      lost. The reader finds a page from a structure element by its
+      StructParents key. A tagged PDF gives each page with marked content
+      that key (14.7.5.4). A spanned cell leaves the places that it covers
+      empty, not a copy of its text. So a header that spans two columns
+      names neither twice. Another way was rejected: reading every tagged
+      PDF by its tree alone, paragraphs and headings included. That would
+      change what an untagged and a tagged copy of one document give for
+      every block, not only for tables. It would also depend on how well
+      each program tags. Two limits bound the walk: the work that it does,
+      and its depth. An element listed twice in K at every level makes a
+      depth-bounded walk branch at each level. One listed thousands of times
+      makes every visit resolve thousands of entries. So a malformed or
+      crafted file would hold the read for hours. The work is counted as the
+      objects resolved and their size. The library reads an object again
+      from the file each time a reference to it is resolved. So a count of
+      elements alone leaves a wide element's cost uncounted. The library's
+      objects carry no identity to keep a set of those visited. Every entry
+      that the walk reads is counted, an element's Type, S and Pg as much as
+      its K. A crafted file can point any of them at a large object. A
+      tagged document costs about 2000 units a page of dense table. So the
+      bound holds about five hundred such pages, and a crafted tree stops
+      within seconds.
 
-      The clause names follow how people cite each format: a page, a
-      slide number, a cell or range as Excel's formulas write it, with
-      the sheet's name quoted when it holds a space, and an
-      attachment's file name. A workbook's cells are listed as clauses
-      only when cited, because a register of five hundred rows would
-      otherwise list every cell; its tables are always listed, as a
-      document's sections are. The reader of workbooks is a package of
-      its own so that the tabular data source, a following item, reads
-      workbooks without the document rules.
+      The clause names follow how people cite each format. That is a page, a
+      slide number, or a cell or range as Excel's formulas write it. The
+      sheet's name is quoted when it holds a space. It is also an
+      attachment's file name. A workbook's cells are listed as clauses only
+      when cited. Otherwise a register of five hundred rows would list every
+      cell. Its tables are always listed, as a document's sections are. The
+      reader of workbooks is a package of its own. So the tabular data
+      source, a following item, reads workbooks without the document rules.
     cites:
       - source: iso-29500
         clause: "Part 1, 17.9"

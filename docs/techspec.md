@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 215 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 203 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -20045,82 +20045,73 @@ Rests on: [ADR-141](#adr-141-a-gateway-that-forwards-by-a-token-claim-is-a-desig
 
 Context: A deployment daemon run by a service manager was captured from its
 code and unit file with SpecArch and with Spec Kit. Spec Kit's
-free-form specification took the daemon as easily as a web
-service. SpecArch had no element for it: the loop became a job
-with every, and starting, stopping and reloading became commands.
-A command is an interface a caller uses, so each demanded a
-permission and derived the caller's red cases, a missing
-permission, an expired session, which a loop that no person calls
-cannot have, while what can go wrong with such a program had no
-key: the service manager restarting it after a crash, giving up
-after a crash loop, a SIGTERM that must end the current work
-within the stop timeout, a setting or a secret missing at start,
-and the exit statuses that tell the service manager not to try
-again. Those were written in prose or left out, and no test was
-derived for any of them.
+free-form specification took the daemon as easily as a web service.
+SpecArch had no element for it. The loop became a job with every, and
+starting, stopping and reloading became commands. A command is an
+interface that a caller uses. So each demanded a permission and
+derived the caller's red cases, a missing permission and an expired
+session. A loop that no person calls cannot have these. But what can
+go wrong with such a program had no key. One case is the service
+manager restarting it after a crash, or giving up after a crash loop.
+Another is a SIGTERM that must end the current work within the stop
+timeout. Another is a setting or a secret missing at start. The last
+is the exit statuses that tell the service manager not to try again.
+Those were written in prose or left out, and no test was derived for
+any of them.
 
-Decision: The design gains processes, a section keyed by camelCase name,
-each an operating-system process that a service manager starts and
-watches. runs says how it runs: always, started at boot and kept
-running; scheduled, started by the service manager at a time and
-exiting when its run is done; onDemand, started by a person or
-another program, as its description says. jobs names the jobs the
-process runs; each job keeps its own trigger, role and
-permissions, and a job is run by one process. When work happens is
-said in one place: a job's trigger. A scheduled process that runs
-jobs is started at each job's schedule or every, and writes no time
-of its own; a job of it that consumes messages is an error, since a
-consumer waits for messages and its process runs always. A
-scheduled process that runs no job says its own time, schedule (a
-cron expression of five fields in UTC, as a job's) or every (a
-duration), one of them; a process that is not scheduled writes
-neither. configuration names the
-settings under configuration that the process reads at start.
-signals is keyed by the POSIX signal name (SIGTERM, SIGINT,
-SIGHUP, SIGQUIT, SIGUSR1, SIGUSR2), each with what the process
-does and, when it stops, within what time. exitCodes is a
-command's: every status keyed by number, 0 required. restart says
-when the service manager starts it again (always, onFailure or
-never), the delay before it does, the limit (times within a
-duration) after which it gives up, and the exit statuses on which
-it never does, each one of exitCodes. health says what healthy
-means and how often it is looked at; monitors names the monitors
-of the operation stage that watch the process.
+Decision: The design gains processes, a section keyed by camelCase name. Each
+one is an operating-system process that a service manager starts and
+watches. runs says how it runs. With always, it is started at boot and
+kept running. With scheduled, the service manager starts it at a time,
+and it exits when its run is done. With onDemand, a person or another
+program starts it, as its description says. jobs names the jobs that
+the process runs. Each job keeps its own trigger, role and
+permissions, and one process runs a job. When work happens is said in
+one place: a job's trigger. A scheduled process that runs jobs is
+started at each job's schedule or every, and writes no time of its
+own. A job of it that consumes messages is an error. A consumer waits
+for messages, and its process runs always. A scheduled process that
+runs no job says its own time. That is schedule (a cron expression of
+five fields in UTC, as a job's) or every (a duration), one of them. A
+process that is not scheduled writes neither. configuration names the
+settings under configuration that the process reads at start. The
+POSIX signal name (SIGTERM, SIGINT, SIGHUP, SIGQUIT, SIGUSR1, SIGUSR2)
+is the key of signals. Each signal has what the process does and, when
+it stops, within what time. exitCodes is a command's: every status
+keyed by number, with 0 required. restart says when the service
+manager starts it again (always, onFailure or never). It also says the
+delay before it does, and the limit (times within a duration) after
+which it gives up. It also says the exit statuses on which it never
+does, each one of exitCodes. health says what healthy means and how
+often it is looked at. monitors names the monitors of the operation
+stage that watch the process.
 
 A process names no permission and acts as no role. The validator
-checks every name, demands a limit when the process is restarted,
-refuses restart keys with when: never, and warns when a process
-that is given up after its limit has no monitor. A test names it
-with process:, and the validator derives its cases: it starts (the
-success), each signal does what it says, each setting it reads is
-missing or invalid (a secret missing), each non-zero exit status,
-it is restarted after a crash, and the crash loop is given up.
-The operations guide writes each process with its runs, restart
-and limit, signals, exit statuses, health and monitors. specarch
-extract systemd reads a systemd unit file into a process.
+checks every name. It demands a limit when the process is restarted,
+and refuses restart keys with when: never. It warns when a process
+that is given up after its limit has no monitor. A test names it with
+process:, and the validator derives its cases. The process starts (the
+success). Each signal does what it says. Each setting that it reads is
+missing or invalid (a secret missing). Each non-zero exit status is a
+case. It is restarted after a crash, and the crash loop is given up.
+The operations guide writes each process with its runs, restart and
+limit, signals, exit statuses, health and monitors. specarch extract
+systemd reads a systemd unit file into a process.
 
-Consequences: A daemon, a scheduled loop or a system service is written as what
-it is, and its tests are the ones that fit it: no permission and
-no caller cases, and the restart and crash-loop cases that nobody
-exercises by hand are critical, as a failing dependency's are. A
-job keeps its meaning: per-item work, retried and kept apart per
-item; a process is the program around it. An HTTP service that is
-also kept running by a service manager may be written as a process
-too, with no jobs, for its restart, signals and health; its paths
-keep their permissions. A Windows service, whose stop is a control
-code and not a signal, is written with no signals and says in its
-description how it is stopped. A specification without processes
-reads, validates and renders as before.
+Consequences: A daemon, a scheduled loop or a system service is written as what it
+is. Its tests are the ones that fit it: no permission and no caller
+cases. The restart and crash-loop cases that nobody exercises by hand
+are critical, as a failing dependency's cases are. A job keeps its
+meaning: per-item work, retried and kept apart per item. A process is
+the program around it. An HTTP service that a service manager also
+keeps running may be written as a process too, with no jobs. That
+gives it restart, signals and health, and its paths keep their
+permissions. A Windows service stops by a control code and not a
+signal. It is written with no signals, and says in its description how
+it is stopped. A specification without processes reads, validates and
+renders as before.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 4 has 93 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-211.yaml#/decisions/ADR-211/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 40 words, more than 25 for a description; sentence 3 is in the passive voice ("is run by"); put who acts first; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 38 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 8 is in the passive voice ("is keyed by"); put who acts first; sentence 10 has 42 words, more than 25 for a description; sentence 13 has 34 words, more than 25 for a description; sentence 14 has 50 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-211.yaml#/decisions/ADR-211/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 48 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-211.yaml#/decisions/ADR-211/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 35 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-211.yaml#/decisions/ADR-211/why]
-
-**Insight:** A separate element and not more keys on a job, because their cases differ: a job's are per item (runs twice, an item failing every try, dead letter), a process's are the program's life (start, signal, exit, restart, crash loop), and one element holding both would make every key apply to half its entries. No permission, after the gateway (ADR-141): permission is the right of a caller, and a process has no caller. Fail-closed is not weakened: the work a process does is a job, which still acts as its role, and the paths it may serve still name their permission. Starting and stopping a process is the service manager's, not an interface of the system, so it is not a command. The restart keys follow the systemd service manager, the one most Linux hosts run: Restart=, RestartSec=, StartLimitBurst= within StartLimitIntervalSec=, and RestartPreventExitStatus=, because a unit file says them and a reader can then take them as written. The limit is demanded, not left to a manager's default, because the default differs from one manager to the next and decides whether a broken program loops for ever; ambiguity is an error. The signal names are POSIX's, the same on every Unix and every language, so they are the program's contract with whatever starts it, not a stack's choice; how a stack catches them is the implementation's. The exit statuses take a command's shape, so one way says one thing. The name processes, not services, because service already names the HTTP service a specification describes; a process here is the operating-system process, and a workflow's business process keeps its own word, workflow.
+**Insight:** It is a separate element and not more keys on a job, because their cases differ. A job's cases are per item (runs twice, an item failing every try, dead letter). A process's cases are the program's life (start, signal, exit, restart, crash loop). One element that held both would make every key apply to half its entries. There is no permission, as for the gateway (ADR-141). permission is the right of a caller, and a process has no caller. Fail-closed is not weakened. The work that a process does is a job, which still acts as its role. The paths that it may serve still name their permission. Starting and stopping a process is the service manager's work, not an interface of the system. So it is not a command. The restart keys follow the systemd service manager, the one that most Linux hosts run. These are Restart=, RestartSec=, StartLimitBurst= within StartLimitIntervalSec=, and RestartPreventExitStatus=. A unit file says them, and a reader can then take them as written. The limit is demanded, not left to a manager's default. The default differs from one manager to the next, and decides whether a broken program loops for ever. Ambiguity is an error. The signal names are POSIX's, the same on every Unix and every language. So they are the program's contract with whatever starts it, not a stack's choice. How a stack catches them is the implementation's. The exit statuses take a command's shape, so one way says one thing. The name is processes, not services, because service already names the HTTP service that a specification describes. A process here is the operating-system process. A workflow's business process keeps its own word, workflow.
 
 **Note:** From systemd.service, Service unit configuration, clause Options: Restart= configures whether the service shall be restarted when the service process exits, is killed, or a timeout is reached; RestartPreventExitStatus= takes a list of exit status definitions that, when returned by the main service process, will prevent automatic service restarts. <https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html>
 
@@ -20134,167 +20125,160 @@ Status: proposed, 2026-10-31.
 
 Rests on: [ADR-048](#adr-048-extract-documents-reads-a-markdown-documents-outline-its-commitment-sentences-as-requirements-and-its-tables-of-fields-and-merge-joins-a-number-of-days-to-the-one-check-that-names-it), [ADR-105](#adr-105-the-words-a-document-is-read-by-are-a-vocabulary-a-data-file-per-language-english-shipped-a-source-names-its-language-and-the-small-points-of-the-documents-reader-go-with-it).
 
-Context: extract documents read Markdown only (ADR-048), while most
-requirement documents are PDF or Word files, and a records
-repository holds more: controlled documents in Word and PDF,
-meeting decks in PowerPoint, registers in Excel and the
-correspondence as email messages with those files attached. In a
-capture trial beside Spec Kit, whose specification step starts
-from whatever its agent is given to read, SpecArch could take
-none of them without a person converting each first. There were
-two ways: a reader per format inside the program, or a documented
-conversion to Markdown, by pandoc or pdftotext, before the
-Markdown reader. Either had to keep the citation true: a
-requirement cites the clause it was read from, and the clause
-must be the one the reader of the file finds.
+Context: extract documents read Markdown only (ADR-048). But most requirement
+documents are PDF or Word files. A records repository holds more:
+controlled documents in Word and PDF, meeting decks in PowerPoint, and
+registers in Excel. It also holds the correspondence as email messages
+with those files attached. A capture trial ran beside Spec Kit, whose
+specification step starts from whatever its agent is given to read. In
+that trial, SpecArch could take none of them unless a person converted
+each one first. There were two ways. One was a reader per format
+inside the program. The other was a documented conversion to Markdown,
+by pandoc or pdftotext, before the Markdown reader. Either had to keep
+the citation true. A requirement cites the clause that it was read
+from. The clause must be the one that the reader of the file finds.
 
-A Word document numbers its headings and clauses with the
-numbering the document defines, not with text: a heading reads
-Limits, and the 2.1 before it is counted from the list it is in.
-Converted with pandoc 3 (docx to Markdown) and with textutil
-(docx to text), a document with numbered headings 1 Scope, 2
-Loans, 2.1 Limits came out as Scope, Loans, Limits: every number
-was lost, so every citation would have named a title, and two
-sections of one title would have been one clause.
+A Word document numbers its headings and clauses with the numbering
+that the document defines, not with text. A heading reads Limits, and
+the 2.1 before it is counted from the list that it is in. A document
+had the numbered headings 1 Scope, 2 Loans, 2.1 Limits. It was
+converted with pandoc 3 (docx to Markdown) and with textutil (docx to
+text). Both gave Scope, Loans, Limits. Every number was lost. So every
+citation would have named a title, and two sections of one title would
+have been one clause.
 
-Decision: extract documents chooses the reader by the file's extension:
-.md and .markdown, .pdf, .docx, .pptx, .xlsx and .eml. Any other
-file is refused, exit 1, naming the formats; a file of one of
-these that does not parse, a PDF encrypted with a password, or a
-PDF with no text layer, is refused with the reader's own error. Each reader gives the same
-blocks the Markdown reader gives (a heading with its level, a
-clause the format names itself, a paragraph, a table, a block of
-code, and a thing not read with its place), and one reader turns
-the blocks into clauses, requirements, entities and questions, so
-every format gets the same rules for commitments, tables of
-fields and questions, and Markdown's output is byte for byte what
-it was. What a format holds that is not read (a picture, a chart,
-tracked changes, a footnote, a scanned page, a quoted reply, an
-attachment of another type) is a line and a could question at its
-place, never left out in silence.
+Decision: extract documents chooses the reader by the file's extension: .md and
+.markdown, .pdf, .docx, .pptx, .xlsx and .eml. Any other file is
+refused, exit 1, and the refusal names the formats. Some files of
+these formats are refused with the reader's own error. These are a
+file that does not parse, a PDF encrypted with a password, and a PDF
+with no text layer. Each reader gives the same blocks that the
+Markdown reader gives. These are a heading with its level, a clause
+that the format names itself, a paragraph and a table. They also are a
+block of code, and a thing not read with its place. One reader turns
+the blocks into clauses, requirements, entities and questions. So
+every format gets the same rules for commitments, tables of fields and
+questions. Markdown's output is byte for byte what it was. A format
+can hold things that are not read: a picture, a chart, tracked changes
+or a footnote. Others are a scanned page, a quoted reply, and an
+attachment of another type. Each one is a line and a could question at
+its place, and is never left out in silence.
 
-Word: the paragraphs, tables and numbering of the package, read
-with the standard library. A heading is a paragraph whose style,
-or the style it is based on, or its own setting gives an outline
-level, or a style named heading 1 to 9; its number is computed
-from the document's numbering: the level's text such as %1.%2,
-its start and start override, decimal, letter and roman formats,
-and a lower level restarting under a higher one. A numbered
-heading is the clause of its number (2.1, Annex A); a numbered
-paragraph whose number is a section number such as 2.1.3 is a
-clause too. The Title style, or else the package's title, names
-the source. Places are paragraphs, counted in the document's
-order with those in tables. A text box sits inside the paragraph
-that anchors it: its text is not read, the paragraph's own text
-around it is, and the box is a line at that paragraph; of an
-alternate content only the choice is read, since the fallback
-repeats it for older readers.
+Word: the reader reads the paragraphs, tables and numbering of the
+package with the standard library. A heading is a paragraph that gets
+an outline level from its style, or from the style that its style is
+based on. Its own setting can also give the level. A paragraph with a
+style named heading 1 to 9 is also a heading. Its number is computed
+from the document's numbering. That includes the level's text such as
+%1.%2, and its start and start override. It includes decimal, letter
+and roman formats, and a lower level that restarts under a higher one.
+A numbered heading is the clause of its number (2.1, Annex A). A
+numbered paragraph whose number is a section number such as 2.1.3 is a
+clause too. The Title style, or else the package's title, names the
+source. Places are paragraphs, counted in the document's order, with
+those in tables. A text box sits inside the paragraph that anchors it.
+Its text is not read, but the paragraph's own text around it is, and
+the box is a line at that paragraph. Of an alternate content, only the
+choice is read, since the fallback repeats it for older readers.
 
-PDF: the text of each page with its position, size and font, by
-github.com/ledongthuc/pdf (BSD-3-Clause, no dependencies). Glyphs
-are joined into lines by height and position; a line set larger
-than the body text, or in bold starting with a section number, is
-a heading, its level by its size; a paragraph that starts with a
-section number is a clause as in Markdown. Text before the first
-heading is in the clause of its page, page 1. A line that repeats
-on three pages or more is a running header or footer and not
-read; a page with no text is a scanned page and a could question.
-A page the page tree counts but holds no page object for does not
-parse: it is a line at that page, and a page tree that gives no
-page to read, none counted or none of those counted there, is a
-PDF that does not parse and is refused as one, exit 1.
-A PDF none of whose pages holds text has no text layer: it is a
-scanned document, and it is refused, exit 1, saying so and to read
-a copy with a text layer, as an OCR program writes, or the file
-the document was printed from; as an email's attachment it is a
-line and a could question, as any attachment that is refused. A
-tagged PDF's tables are read from its structure tree: every Table
-element, its type resolved through the role map, is a table of the
-TR rows under it, those of THead, TBody and TFoot included, and of
-the TH and TD cells of each row, a cell spanning rows or columns
-leaving the places it covers empty. A cell's text is the glyphs of
-the marked content it holds, matched by page and MCID, joined into
-lines as a page's are; the table stands where its first cell is,
-among the page's lines from top to bottom, and its glyphs are not
-read again as lines. A table with no glyph found for it, and every
-table of an untagged PDF, which does not mark one, is read as its
-lines. A page whose marked content does not give every glyph its
-MCID is read as its lines, and is a line and a could question
-saying so. A page that gave a table's cells their glyphs holds
-text, though the table's line stands on the page it starts on. A
-structure tree whose walk costs more than 1000000 units, one
-for each object resolved and one for each 64 bytes of it, is
-not walked: every table is read as its lines, and a line and a
-could question say so. A PDF
-and its Markdown twin, the same text with the same headings, give
-the same requirements and questions citing the same clauses; the
-PDF adds only its pages, the page before the first heading and a
-page with no text.
+PDF: the reader reads the text of each page with its position, size
+and font. It uses github.com/ledongthuc/pdf (BSD-3-Clause, no
+dependencies). Glyphs are joined into lines by height and position. A
+line set larger than the body text is a heading, and so is a line in
+bold that starts with a section number. Its level comes from its size.
+A paragraph that starts with a section number is a clause, as in
+Markdown. Text before the first heading is in the clause of its page,
+page 1. A line that repeats on three pages or more is a running header
+or footer, and is not read. A page with no text is a scanned page and
+a could question. Sometimes the page tree counts a page but holds no
+page object for it. That page does not parse: it is a line at that
+page. A page tree can give no page to read, because it counts none or
+holds none of those counted. Such a PDF does not parse and is refused
+as one, exit 1.
+A PDF none of whose pages holds text has no text layer. It is a
+scanned document, and it is refused, exit 1. The refusal says so. It
+says to read a copy with a text layer, as an OCR program writes, or
+the file that the document was printed from. As an email's attachment,
+it is a line and a could question, as any attachment that is refused.
+A tagged PDF's tables are read from its structure tree. Every Table
+element, with its type resolved through the role map, is a table. Its
+rows are the TR rows under it, including those of THead, TBody and
+TFoot. Its cells are the TH and TD cells of each row. A cell that
+spans rows or columns leaves the places that it covers empty. A cell's
+text is the glyphs of the marked content that it holds, matched by
+page and MCID. They are joined into lines as a page's glyphs are. The
+table stands where its first cell is, among the page's lines from top
+to bottom. Its glyphs are not read again as lines. A table with no
+glyph found for it is read as its lines. So is every table of an
+untagged PDF, which does not mark one. A page whose marked content
+does not give every glyph its MCID is read as its lines. It is also a
+line and a could question that says so. A page that gave a table's
+cells their glyphs holds text, though the table's line stands on the
+page that it starts on. A structure tree can cost more than 1000000
+units to walk. One unit is one object resolved, and one more is each
+64 bytes of it. Such a tree is not walked. Every table is read as its
+lines, and a line and a could question say so. A PDF and its Markdown
+twin have the same text with the same headings. They give the same
+requirements and questions, which cite the same clauses. The PDF adds
+only its pages, the page before the first heading, and a page with no
+text.
 
 PowerPoint: every slide is a clause, slide 3, titled by its title
-placeholder; its text boxes are paragraphs and its tables tables;
-the notes' body is the clause slide 3 notes. A slide's number or
-footer is not read, and a picture or a chart is a could question.
-Of an alternate content only the choice is read, as in Word.
+placeholder. Its text boxes are paragraphs, and its tables are tables.
+The notes' body is the clause slide 3 notes. A slide's number or
+footer is not read, and a picture or a chart is a could question. Of
+an alternate content only the choice is read, as in Word.
 
-Excel: every sheet is a heading; every rectangle of touching cells
-of two rows and two columns or more is a table under the clause of
-its range, Register!A1:D3, its first row the header, so a table
-headed Field gives an entity as in a document; every cell of text
-is a paragraph in the clause of its cell, Register!B2, listed
-among the clauses only when a requirement or a question cites it.
-The workbook is read by internal/xlsx, which gives every sheet's
-cells with their reference, value and kind (text, number, boolean,
-a date as ISO 8601, an error) and the rectangles of touching
-cells, for every reader of a workbook to use.
+Excel: every sheet is a heading. A rectangle of touching cells of two
+rows and two columns or more is a table. It is under the clause of its
+range, Register!A1:D3, and its first row is the header. So a table
+headed Field gives an entity, as in a document. Every cell of text is
+a paragraph in the clause of its cell, Register!B2. It is listed among
+the clauses only when a requirement or a question cites it.
+internal/xlsx reads the workbook. It gives every sheet's cells with
+their reference, value and kind (text, number, boolean, a date as ISO
+8601, an error). It also gives the rectangles of touching cells, for
+every reader of a workbook to use.
 
-Email: the From, To, Date and Subject headers name the message in
-the source's description and in a line; the body, the text/plain
-part or else the HTML part as text, is the clause body, titled by
-the subject; every attachment is a clause of its file name, and
-one in a format this build reads, known by the extension of its
-name or else by its media type, is read by that format's reader,
-its clauses after its name, lending-rules.docx: 2.1, up to three
-messages deep. A forwarded message, a message/rfc822 part sent
-with no file name, is named by its subject, message "Loan
-limits"; a second attachment of a name another already has is
-numbered, message "Loan limits" 2, so that each keeps its own
-clauses; a message with no Date header is said to be sent with
-no date. Lines quoted from an earlier message and the
-signature after "-- " are not read.
+Email: the From, To, Date and Subject headers name the message in the
+source's description and in a line. The body is the clause body,
+titled by the subject. It is the text/plain part, or else the HTML
+part as text. Every attachment is a clause of its file name. This
+build reads an attachment in one of its formats, known by the
+extension of its name or else by its media type. That format's reader
+reads it, up to three messages deep. Its clauses come after its name,
+lending-rules.docx: 2.1. A forwarded message is a message/rfc822 part
+sent with no file name. Its name is its subject, message "Loan
+limits". A second attachment of a name that another already has gets a
+number, message "Loan limits" 2. So each one keeps its own clauses. A
+message with no Date header is said to be sent with no date. Lines
+quoted from an earlier message, and the signature after "-- ", are not
+read.
 
-Consequences: A requirement read from any of these files cites a clause a
-person finds in the file: Word's own numbers, a page, a slide, a
-cell or a range as a formula names it, or an attachment and its
-clause. The source's url and edition name the file as committed,
-so the citation is checked against the file people review and not
-against a converted copy that nobody reviews. The program holds
-one more library, for PDF, recorded under libraries with its scan;
-the Office formats and email use only the standard library and
-golang.org/x/text, which the program already holds, for the
-character sets of a message. No reader calls the network or
-another program. A PDF made from scanned pages is refused with
-what to do, a PDF with some scanned pages gives a could question
-per such page. A tagged PDF's table of fields gives an entity as a
-Word table does; an untagged PDF's tables give their lines as
-sentences, not fields, so a table of fields is read from a tagged
-copy, as a word processor or a browser prints one, or from the
-Word, Excel or Markdown copy. A heading numbered in a
-format the reader does not compute (ordinal words, Chinese
-counting) is a section cited by its title, with a could question
-saying so. The tabular data source reader can build on
-internal/xlsx without going through documents. The readers are in
-the Go build only, as every extract reader is.
+Consequences: A requirement read from any of these files cites a clause that a
+person finds in the file. That is Word's own numbers, a page, a slide,
+or a cell or a range as a formula names it. It can also be an
+attachment and its clause. The source's url and edition name the file
+as committed. So the citation is checked against the file that people
+review, not against a converted copy that nobody reviews. The program
+holds one more library, for PDF, recorded under libraries with its
+scan. The Office formats and email use only the standard library and
+golang.org/x/text. The program already holds golang.org/x/text, for
+the character sets of a message. No reader calls the network or
+another program. A PDF made from scanned pages is refused with what to
+do. A PDF with some scanned pages gives a could question per such
+page. A tagged PDF's table of fields gives an entity, as a Word table
+does. An untagged PDF's tables give their lines as sentences, not
+fields. So a table of fields is read from a tagged copy, as a word
+processor or a browser prints one. It can also be read from the Word,
+Excel or Markdown copy. A heading can be numbered in a format that the
+reader does not compute (ordinal words, Chinese counting). Such a
+heading is a section cited by its title, with a could question that
+says so. The tabular data source reader can build on internal/xlsx
+without going through documents. The readers are in the Go build only,
+as every extract reader is.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 4 has 29 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 40 words, more than 25 for a description; sentence 3 has 73 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; sentence 6 has 63 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 10 has 48 words, more than 25 for a description; sentence 12 has 47 words, more than 25 for a description; sentence 14 has 31 words, more than 25 for a description; sentence 15 has 54 words, more than 25 for a description; sentence 16 has 65 words, more than 25 for a description; sentence 17 has 58 words, more than 25 for a description; sentence 18 has 49 words, more than 25 for a description; sentence 20 has 27 words, more than 25 for a description; sentence 22 has 42 words, more than 25 for a description; sentence 23 has 41 words, more than 25 for a description; sentence 24 has 31 words, more than 25 for a description; sentence 27 has 73 words, more than 25 for a description; sentence 28 has 41 words, more than 25 for a description; sentence 28 is in the passive voice ("is read by"); put who acts first; sentence 29 has 87 words, more than 25 for a description; sentence 29 is in the passive voice ("is read by"); put who acts first; sentence 30 has 55 words, more than 25 for a description; sentence 30 is in the passive voice ("is named by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 6 has 53 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 56 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 7 has 38 words, more than 25 for a description; sentence 8 has 30 words, more than 25 for a description; sentence 10 has 31 words, more than 25 for a description; sentence 11 has 44 words, more than 25 for a description; sentence 12 has 31 words, more than 25 for a description; sentence 15 has 60 words, more than 25 for a description; sentence 16 has 66 words, more than 25 for a description; sentence 19 has 65 words, more than 25 for a description; sentence 20 has 35 words, more than 25 for a description; sentence 21 has 38 words, more than 25 for a description; sentence 22 has 44 words, more than 25 for a description; sentence 23 has 54 words, more than 25 for a description; sentence 26 has 42 words, more than 25 for a description; sentence 27 has 56 words, more than 25 for a description; sentence 27 is in the passive voice ("is bounded by"); put who acts first; sentence 28 has 55 words, more than 25 for a description; sentence 29 has 31 words, more than 25 for a description; sentence 30 has 28 words, more than 25 for a description; sentence 31 has 38 words, more than 25 for a description; sentence 32 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-212.yaml#/decisions/ADR-212/why]
-
-**Insight:** Readers, not conversion. Conversion was rejected because it loses the citation in the format most requirement documents are in: pandoc and textutil drop Word's computed numbers, so a requirement converted from clause 2.1 would cite Limits, and two clauses titled Scope would merge; a converted copy is also a second file, read at its own edition, that nobody reviews. The tools that convert are not ours to ship: pandoc and pdftotext are GPL programs, an outside install on every machine, which macOS's textutil is not on Linux; the dependency rules ask before GPL. A reader inside the program reads the file at the commit that names it, which is what makes a citation true (ADR-048). One block stream for all readers, because the rules that make a requirement, an entity or a question are the program's and not a format's: each format reader knows only its format, and a change to the rules is made once. The Markdown reader became the first such reader rather than the only one, and its cases are unchanged. The Office formats with the standard library: a .docx, .pptx or .xlsx is a zip of XML parts (ISO/IEC 29500), which archive/zip and encoding/xml read; a library would add code for writing and formatting the readers never need. Word's numbering is computed because it is the clause number; tracked changes, footnotes and pictures are named because leaving them out in silence would make the tree look complete (docs/principles.md). Email with net/mail, mime and mime/multipart (RFC 5322, RFC 2045 to 2049), and the character sets by golang.org/x/text, already a dependency. PDF with a library: a PDF's text is in compressed content streams, set in fonts whose codes map to characters through each font's tables, which is a parser of its own. github.com/ledongthuc/pdf is a maintained fork of the Go authors' PDF reader, BSD-3-Clause, pure Go with no dependencies, read-only, and no network; it was read for this item and run on a Chrome PDF with subset TrueType fonts, whose text and sizes came out right. Rejected: pdfcpu (Apache-2.0) is built to validate, change and write PDFs, far more than a reader needs; UniPDF is AGPL or commercial; rsc.io/pdf is the unmaintained original of the chosen one. The library panics on a malformed file, as the original does, so the reader recovers and refuses with the library's message. It has no release tags, so it is pinned at an exact commit by its pseudo-version. A PDF with no text layer is refused, not read: read, it would give a tree of no requirement and a could question per page, which says the document commits nothing, and that is false; the principle that a definition is read and its problems marked (docs/principles.md) holds for a definition, and a picture of text holds none to read. Rejected: reading it as such a tree, with one more must question saying it is scanned, which leaves a source and an outline of pages that nothing cites; and reading the pictures by optical character recognition, which needs another program or a model of its own and gives text whose every letter is a guess, so a citation would quote words the file may not say. A PDF with text on some pages is read, and each page without is a could question, since what the rest commits is real. No text is no glyph on any page, counted before running headers and footers are set aside, as a page with no text is counted. Only a page that reads counts: a page tree with no page object to read says nothing of pictures of text, so calling it scanned and saying to run OCR would name the wrong cause and the wrong remedy; it is a PDF that does not parse, and a page missing among pages that read is named as not parsing, not as a scanned page. A tagged PDF's tables from its structure tree, because a table read as lines loses its rows and cells: a cell's words run into the next cell's, and a table of fields gives no entity. The structure tree is the file's own statement of which text is which cell (ISO 32000-2, 14.7 and 14.8), where guessing columns from the glyphs' positions would split a cell that wraps and join two that sit close. No library was added: the chosen one gives no structure tree, but it gives the file's objects and the content stream's operators, which is all the reader needs, while pdfcpu, the library that reads structure trees, was rejected above as built to write PDFs. Glyphs are matched to their MCID by reading the content stream again as the library reads it for its text, one glyph per character a string decodes to, so the two agree glyph for glyph; where they would not, the page is read as before and says so, so a table is never lost. A page is found from a structure element by its StructParents key, which a tagged PDF gives each page with marked content (14.7.5.4). A spanned cell leaves the places it covers empty, not a copy of its text, so a header that spans two columns names neither twice. Rejected: reading every tagged PDF by its tree alone, paragraphs and headings included, which would change what an untagged and a tagged copy of one document give for every block, not only for tables, and depend on how well each program tags. The walk is bounded by the work it does as well as by its depth: an element listed twice in K at every level makes a depth-bounded walk branch at each, and one listed thousands of times makes every visit resolve thousands of entries, so a malformed or crafted file would hold the read for hours. The work is counted as the objects resolved and their size, since the library reads an object again from the file each time a reference to it is resolved, and so a count of elements alone leaves a wide element's cost uncounted; the library's objects carry no identity to keep a set of those visited. Every entry the walk reads is counted, an element's Type, S and Pg as much as its K, since a crafted file can point any of them at a large object. A tagged document costs about 2000 units a page of dense table, so the bound holds about five hundred such pages, and a crafted tree stops within seconds. The clause names follow how people cite each format: a page, a slide number, a cell or range as Excel's formulas write it, with the sheet's name quoted when it holds a space, and an attachment's file name. A workbook's cells are listed as clauses only when cited, because a register of five hundred rows would otherwise list every cell; its tables are always listed, as a document's sections are. The reader of workbooks is a package of its own so that the tabular data source, a following item, reads workbooks without the document rules.
+**Insight:** Readers, not conversion. Conversion was rejected, because it loses the citation in the format that most requirement documents are in. pandoc and textutil drop Word's computed numbers. So a requirement converted from clause 2.1 would cite Limits, and two clauses titled Scope would merge. A converted copy is also a second file, read at its own edition, that nobody reviews. The tools that convert are not ours to ship. pandoc and pdftotext are GPL programs, an outside install on every machine. macOS's textutil is not on Linux. The dependency rules ask before GPL. A reader inside the program reads the file at the commit that names it, which makes a citation true (ADR-048). One block stream serves all readers. The rules that make a requirement, an entity or a question are the program's and not a format's. Each format reader knows only its format, and a change to the rules is made once. The Markdown reader became the first such reader, not the only one, and its cases did not change. The Office formats use the standard library. A .docx, .pptx or .xlsx is a zip of XML parts (ISO/IEC 29500), which archive/zip and encoding/xml read. A library would add code for writing and formatting that the readers never need. Word's numbering is computed, because it is the clause number. Tracked changes, footnotes and pictures are named. Leaving them out in silence would make the tree look complete (docs/principles.md). Email uses net/mail, mime and mime/multipart (RFC 5322, RFC 2045 to 2049). The character sets use golang.org/x/text, already a dependency. PDF uses a library. A PDF's text is in compressed content streams. It is set in fonts whose codes map to characters through each font's tables, which needs a parser of its own. github.com/ledongthuc/pdf is a maintained fork of the Go authors' PDF reader. It is BSD-3-Clause, pure Go with no dependencies, read-only, and uses no network. It was read for this item and run on a Chrome PDF with subset TrueType fonts. Its text and sizes came out right. pdfcpu (Apache-2.0) was rejected. It is built to validate, change and write PDFs, which is far more than a reader needs. UniPDF is AGPL or commercial. rsc.io/pdf is the unmaintained original of the chosen one. The library panics on a malformed file, as the original does. So the reader recovers and refuses with the library's message. It has no release tags, so it is pinned at an exact commit by its pseudo-version. A PDF with no text layer is refused, not read. Read, it would give a tree of no requirement and a could question per page. That says the document commits nothing, which is false. The principle that a definition is read and its problems marked (docs/principles.md) holds for a definition. A picture of text holds no definition to read. Two other ways were rejected. One was to read it as such a tree, with one more must question that says it is scanned. That leaves a source and an outline of pages that nothing cites. The other was to read the pictures by optical character recognition. That needs another program or a model of its own. It gives text whose every letter is a guess, so a citation would quote words that the file may not say. A PDF with text on some pages is read, and each page without text is a could question. What the rest commits is real. No text means no glyph on any page. The reader counts the glyphs before it sets running headers and footers aside, as it counts a page with no text. Only a page that reads counts. A page tree with no page object to read says nothing of pictures of text. To call it scanned and to say to run OCR would name the wrong cause and the wrong remedy. It is a PDF that does not parse. A page missing among pages that read is named as not parsing, not as a scanned page. A tagged PDF's tables come from its structure tree, because a table read as lines loses its rows and cells. A cell's words run into the next cell's words, and a table of fields gives no entity. The structure tree is the file's own statement of which text is which cell (ISO 32000-2, 14.7 and 14.8). Columns guessed from the glyphs' positions would split a cell that wraps, and join two that sit close. No library was added. The chosen one gives no structure tree. But it gives the file's objects and the content stream's operators, which is all that the reader needs. pdfcpu, the library that reads structure trees, was rejected above as built to write PDFs. The reader matches glyphs to their MCID by reading the content stream again as the library reads it for its text. It takes one glyph per character that a string decodes to, so the two agree glyph for glyph. Where they would not agree, the page is read as before and says so, so a table is never lost. The reader finds a page from a structure element by its StructParents key. A tagged PDF gives each page with marked content that key (14.7.5.4). A spanned cell leaves the places that it covers empty, not a copy of its text. So a header that spans two columns names neither twice. Another way was rejected: reading every tagged PDF by its tree alone, paragraphs and headings included. That would change what an untagged and a tagged copy of one document give for every block, not only for tables. It would also depend on how well each program tags. Two limits bound the walk: the work that it does, and its depth. An element listed twice in K at every level makes a depth-bounded walk branch at each level. One listed thousands of times makes every visit resolve thousands of entries. So a malformed or crafted file would hold the read for hours. The work is counted as the objects resolved and their size. The library reads an object again from the file each time a reference to it is resolved. So a count of elements alone leaves a wide element's cost uncounted. The library's objects carry no identity to keep a set of those visited. Every entry that the walk reads is counted, an element's Type, S and Pg as much as its K. A crafted file can point any of them at a large object. A tagged document costs about 2000 units a page of dense table. So the bound holds about five hundred such pages, and a crafted tree stops within seconds. The clause names follow how people cite each format. That is a page, a slide number, or a cell or range as Excel's formulas write it. The sheet's name is quoted when it holds a space. It is also an attachment's file name. A workbook's cells are listed as clauses only when cited. Otherwise a register of five hundred rows would list every cell. Its tables are always listed, as a document's sections are. The reader of workbooks is a package of its own. So the tabular data source, a following item, reads workbooks without the document rules.
 
 **Note:** From ISO/IEC 29500-1, Office Open XML File Formats, Fundamentals and Markup Language Reference, 2016, clause Part 1, 17.9: Numbering: a paragraph's number is computed from the numbering definition it references, with the level text naming the levels it shows, such as %1.%2. <https://www.iso.org/standard/71691.html>
 
@@ -20316,103 +20300,98 @@ Status: proposed, 2026-11-01.
 
 Rests on: [ADR-041](#adr-041-the-swift-and-dart-test-plug-ins-write-the-go-plug-ins-tests-through-a-harness-of-the-same-shape-for-swift-testing-and-for-packagetest-or-flutter_test).
 
-Context: The tests target writes a test's body only when the test gives
-`input` or `expect`; every other test is generated with its given,
-when and then and a call to a body written by hand. In the library
-lending example 185 of the 197 tests that apply were generated that
-way, because derive drafted only a status, an exit or the caller of
-a denied case, and the hand-written tests gave structured data in
-12. A comparison with Spec Kit, whose task list turns each
-specification item into work an agent carries out, showed the gap:
-SpecArch derived far more cases, and left most of them as text a
-person had to turn into code. Nothing said how many.
+Context: The tests target writes a test's body only when the test gives `input`
+or `expect`. For every other test, it writes its given, when and then,
+and a call to a body written by hand. In the library lending example,
+185 of the 197 tests that apply came out that way. derive drafted only
+a status, an exit or the caller of a denied case. The hand-written
+tests gave structured data in 12. A comparison with Spec Kit showed
+the gap. Spec Kit's task list turns each specification item into work
+that an agent carries out. SpecArch derived far more cases, and left
+most of them as text that a person had to turn into code. Nothing said
+how many.
 
-The design already fixes much of a call: the permission says who
-may make it, the parameters and body fields say what it carries and
-their limits, the relations and the path parameters say which
-records the values name, and the responses say what it answers.
-What it does not fix is the set-up of a case the data cannot say:
-an expired session, a dependency that fails, two writers, a key
-sent twice, a record past its validity.
+The design already fixes much of a call. The permission says who may
+make it. The parameters and body fields say what it carries, and their
+limits. The relations and the path parameters say which records the
+values name. The responses say what it answers. What it does not fix
+is the set-up of a case that the data cannot say. Examples are an
+expired session, a dependency that fails, two writers, a key sent
+twice, and a record past its validity.
 
-`test_data` checks a value against its field's type, so a
-malformed date or a value not of an enum cannot be written in a
-test; it does not check a string's format, a pattern, a length or a
-limit, so a value of the wrong form for a `uuid` or `email` field
-and a value past a limit can be.
+`test_data` checks a value against its field's type. So a malformed
+date, or a value not of an enum, cannot be written in a test. It does
+not check a string's format, a pattern, a length or a limit. So a test
+can hold a value of the wrong form for a `uuid` or `email` field, and
+a value past a limit.
 
-Decision: derive drafts, for an operation's case, the call the design fixes,
-when the operation declares the status the case answers: the
-success status; 403 for a denied case; 404 for a not-found case;
-401 for a case denied when not signed in; 400, or 422 when there is
-no 400, for a missing field, a value of the wrong form or one on or
-past a limit. The call is a caller that holds the permission, or
-for a denied case the first role by name that does not; a value of
-every required parameter and body field inside its limits (its
-example, default, first examples item, enum's first value, or one
-made from its type, a UUID made from the field's name for a uuid);
-the field the case is about left out or changed; and a record, by
-its one-field key, of each entity a body field's relation or a path
-parameter's name names, but for the one a not-found case looks for.
-A value test_data would refuse is not written, and a call with a
-required field no value can be made for (an object, a list, a
-pattern) is not drafted: the case keeps the status and the caller,
-as before. So do `response <status>`, `repeated with the same
-<key>` and `denied with expired session`.
+Decision: For an operation's case, derive drafts the call that the design fixes.
+It does so when the operation declares the status that the case
+answers. The statuses are these. The success status. 403 for a denied
+case. 404 for a not-found case. 401 for a case denied when not signed
+in. 400, or 422 when there is no 400, for a missing field, a value of
+the wrong form, or one on or past a limit. The call has these parts.
+It has a caller that holds the permission or, for a denied case, the
+first role by name that does not. It has a value of every required
+parameter and body field inside its limits. The value is its example,
+default, first examples item or enum's first value. Otherwise it is
+one made from its type, and for a uuid a UUID made from the field's
+name. The field that the case is about is left out or changed. It has
+a record, by its one-field key, of each entity that a body field's
+relation or a path parameter's name names. The exception is the record
+that a not-found case looks for. A value that test_data would refuse
+is not written. Some calls have a required field that no value can be
+made for (an object, a list, a pattern). Such a call is not drafted,
+and the case keeps the status and the caller, as before. So do
+`response <status>`, `repeated with the same <key>` and `denied with
+expired session`.
 
-`specarch derive --fill` adds the same data to each test that has
-none of fixture, input and expect, no input/ or expected/ folder and
-no notApplicable: the data of the case it covers, or of the success
-for a golden test that covers none. A test of several cases is
-filled when one case's data holds what the others give; otherwise,
-its cases drafting different data, one drafting nothing, or one
-keeping its status alone while another's data differs, it is named
-with the reason and left as it is. The reason names why such a case
-keeps its status alone, since each cause asks the author for a
-different fix: a value its field does not take, a value derive does
-not make, a required field derive can make no value for, no record
-the field names, or no role holding the permission. A case that keeps its status
-alone is held only by the same data: what the others draft would
-leave its value unchecked. A caller the test's
-own given or when names, holding the permission as the drafted one
-does or does not, is taken in place of the first by name. The lines
-go at the end of the file; nothing else changes.
+`specarch derive --fill` adds the same data to some tests. These tests
+have none of fixture, input and expect, no input/ or expected/ folder,
+and no notApplicable. The data is that of the case that it covers. For
+a golden test that covers none, it is the data of the success. A test
+of several cases is filled when one case's data holds what the others
+give. Otherwise derive names it with the reason and leaves it as it
+is. That happens when its cases draft different data, when one drafts
+nothing, or when one keeps its status alone while another's data
+differs. The reason names why such a case keeps its status alone,
+since each cause asks the author for a different fix. The causes are a
+value that its field does not take, and a value that derive does not
+make. Others are a required field that derive can make no value for,
+no record that the field names, and no role that holds the permission.
+Only the same data holds a case that keeps its status alone. What the
+others draft would leave its value unchecked. The test's own given or
+when can name a caller. When that caller holds the permission as the
+drafted one does or does not, it replaces the first by name. The lines
+go at the end of the file, and nothing else changes.
 
-When an implementation file declares the tests target, the test
+An implementation file can declare the tests target. Then the test
 plan says, after its summary, how many of the tests that apply that
-target writes with their bodies, and, in section 1,
-the count per kind of subject, generated and written by hand.
+target writes with their bodies. In section 1, it gives the count per
+kind of subject, generated and written by hand.
 
-Consequences: In the library lending example, with 400, 401 and 403 declared on
-its operations, 68 of the 198 tests that apply are generated with a
-body, against 12: 68 of its 112 operation tests. Its 47 page tests
-stay with a body written by hand because derive drafts no page call,
-though the tests target writes the body of a page test that gives
-its input or expect. Its 39 tests of constraints, transitions,
-workflows, jobs, flows, requirements and entities stay with a body
-written by hand, since the tests target makes no call for them; the
-test plan names how many. A test that covers several cases whose
-data differ, such as four missing fields, stays as it is, and derive
-says so: one call can show one case. So does a test one of whose
-cases keeps its status alone while another's data differs, such as
-an email that is not valid beside a tier not of its values: filling
-it with the email's data would leave the tier unchecked. Five tests
-of the example whose value no test can hold carry their status and
-caller alone, so their generated body calls without the value and
-can answer 400 for another reason; the author adds the input. A filled caller or record can disagree with
-the test's words, which the data cannot read, so the author reads
-the lines --fill adds; the drafts already ask the same of every
-draft.
+Consequences: The library lending example declares 400, 401 and 403 on its
+operations. In it, 68 of the 198 tests that apply now get a generated
+body, against 12. That is 68 of its 112 operation tests. Its 47 page
+tests keep a body written by hand, because derive drafts no page call.
+But the tests target writes the body of a page test that gives its
+input or expect. Its 39 tests of constraints, transitions, workflows,
+jobs, flows, requirements and entities keep a body written by hand.
+The tests target makes no call for them, and the test plan names how
+many. A test that covers several cases whose data differ, such as four
+missing fields, stays as it is. derive says so, because one call can
+show one case. So does a test with one case that keeps its status
+alone while another case's data differs. An example is an email that
+is not valid beside a tier not of its values. Filling it with the
+email's data would leave the tier unchecked. Five tests of the example
+have a value that no test can hold. They carry their status and caller
+alone. So their generated body calls without the value, and can answer
+400 for another reason. The author adds the input. A filled caller or
+record can disagree with the test's words, which the data cannot read.
+So the author reads the lines that --fill adds. The drafts already ask
+the same of every draft.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; sentence 6 has 33 words, more than 25 for a description; sentence 7 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-213.yaml#/decisions/ADR-213/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 98 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 46 words, more than 25 for a description; sentence 7 has 54 words, more than 25 for a description; sentence 9 has 29 words, more than 25 for a description; sentence 11 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-213.yaml#/decisions/ADR-213/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 2 has 34 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 28 words, more than 25 for a description; sentence 5 has 42 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 7 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-213.yaml#/decisions/ADR-213/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 51 words, more than 25 for a description; sentence 3 has 29 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-213.yaml#/decisions/ADR-213/why]
-
-**Insight:** A test generated with its body runs the day it is generated, and a wrong expectation shows as a failing test instead of a body nobody wrote; that is the cheapest way back from the specification to a reviewer's question. Only what the design fixes is drafted, so a draft never holds a status the operation does not answer or a value test_data refuses: the rule test_data protects, a test holds only values of the field's type, stays as it is, and the cases it would refuse keep their status alone. A status is not assumed from HTTP's meaning when the operation does not declare it, because then the generated test would check a response the design does not have. --fill is an option, not the default, because it writes into tests an author wrote, which derive otherwise never touches; it adds and never changes. The count goes in the test plan rather than gaps, because gaps lists what is undecided and a body written by hand is a choice the plan should show beside the tests it counts.
+**Insight:** A test that gets its generated body runs on the day that it is generated. A wrong expectation shows as a failing test, not as a body that nobody wrote. That is the cheapest way back from the specification to a reviewer's question. Only what the design fixes is drafted. So a draft never holds a status that the operation does not answer, or a value that test_data refuses. The rule that test_data protects stays as it is: a test holds only values of the field's type. The cases that it would refuse keep their status alone. A status is not assumed from HTTP's meaning when the operation does not declare it. Otherwise the generated test would check a response that the design does not have. --fill is an option, not the default, because it writes into tests that an author wrote. derive otherwise never touches them. It adds and never changes. The count goes in the test plan and not in gaps. gaps lists what is undecided. A body written by hand is a choice that the plan should show beside the tests that it counts.
 
 **Note:** From Spec Kit, clause Spec-Driven Development: Define what to build and why, then turn the specification into a plan, tasks, and working code. <https://github.com/github/spec-kit>
 

@@ -4,71 +4,67 @@ decisions:
     title: One guide organised by situation, in English and Indonesian under the same situation ids, with a help topic as its index, and a test that every feature of the program appears in it
     status: proposed
     date: "2026-11-03"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 45 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/context]
     context: |
-      What SpecArch can do is written in several places, each organised
-      by command: the agent guide, the capabilities listing, the help
-      topics, the generated manual and the design documents. A person who
-      has a situation in hand, a customer's documents, a daemon, a user
-      who objects at the acceptance test, does not know which command to
-      look up, and an agent reads the order of work but not which feature
-      a situation calls for. A guide written once and never checked names
-      a flag the program lost or misses a target it gained within a
-      release or two, and a translation drifts from its original the
-      same way.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/decision]
+      What SpecArch can do is written in several places, and each one has a
+      section per command. These are the agent guide, the capabilities
+      listing, the help topics, the generated manual and the design
+      documents. A person can have a situation in hand: a customer's
+      documents, a daemon, or a user who objects at the acceptance test.
+      That person does not know which command to look up. An agent reads the
+      order of work, but not which feature a situation calls for. A guide
+      written once and never checked soon names a flag that the program
+      lost. It misses a target that the program gained within a release or
+      two. A translation drifts from its original in the same way.
     decision: |
       docs/guide-by-situation.md explains every feature by the situation
-      it is for, one section per situation, each saying when it happens,
-      what to run, a worked example with the output the program prints
-      on the examples of this repository, what to watch for and where the
-      deeper document is. Each section carries a situation id in an HTML
-      comment before its heading, and docs/id/guide-by-situation.md is
-      the same guide in Indonesian under the same ids, the command lines
-      and the output kept as the program prints them. specarch help
-      situations is the index built into the program: one entry per
-      situation, its id in brackets on the heading line, when it happens,
-      what to run and the topic or command that explains it, within 80
-      columns, naming the full guide's file; specarch guide and specarch
-      guide --agent name it. One test reads the three texts and fails
-      when the ids differ or are in another order, and when a command the
-      specification defines, a document target, an extract source, a
-      plug-in in the repository, a help topic or a format the program
-      reads is missing from either guide.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/consequences]
+      that it is for, one section per situation. Each section says when the
+      situation happens and what to run. It gives a worked example with the
+      output that the program prints on the examples of this repository. It
+      says what to watch for and where the deeper document is. Each section
+      carries a situation id in an HTML comment before its heading.
+      docs/id/guide-by-situation.md is the same guide in Indonesian under
+      the same ids. The command lines and the output are kept as the program
+      prints them. specarch help situations is the index built into the
+      program. It has one entry per situation, with its id in brackets on
+      the heading line. Each entry says when it happens, what to run, and
+      the topic or command that explains it, within 80 columns. The index
+      names the full guide's file, and specarch guide and specarch guide
+      --agent name it. One test reads the three texts. It fails when the ids
+      differ or are in another order. It also fails when a command that the
+      specification defines is missing from either guide. The same holds for
+      a document target, an extract source, a plug-in in the repository, a
+      help topic, and a format that the program reads.
     consequences: |
       A feature added to the program has to be given a situation, in both
-      languages, before the build passes; a situation added to one guide
-      has to be added to the other and to the help topic. The help topic
-      stays an index, so the worked examples live in the repository's
-      documents alone, and an installed program points at them by file
-      name. The guide's output is taken from real runs and is not kept
-      equal to the program by a test, since a recorded run changes with
-      the examples; a stale line is corrected when the example changes.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 1 is in the passive voice ("is organised by"); put who acts first; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/why]
+      languages, before the build passes. A situation added to one guide has
+      to be added to the other and to the help topic. The help topic stays
+      an index. So the worked examples live in the repository's documents
+      alone, and an installed program points at them by file name. The
+      guide's output is taken from real runs, and no test keeps it equal to
+      the program. A recorded run changes with the examples. A stale line is
+      corrected when the example changes.
     why: |
-      The guide is organised by situation, not by command, because the
-      question a person has is "what do I do now", and a feature's name
-      is the answer, not the question; the help topics and the manual
-      stay organised by command for the reader who already knows the
-      name. The help topic is an index rather than the whole guide
-      because a topic is read in an 80-column terminal from an installed
-      program with no docs folder, where a worked example with its output
-      does not fit and a file link does. The situation ids are shared
-      between the languages rather than the headings, because a heading
-      is translated and an id is not, so one test can hold the two guides
-      to the same situations without reading either language. The ids are
-      an HTML comment in the Markdown so that a reader of the rendered
-      page sees the headings alone, and in brackets in the plain text
-      where there is no comment. The test checks that each feature is
-      named, not that each is explained well, because a test cannot read
-      prose; what it can hold is that no feature is left out, which is
-      the drift a reader cannot see. An incomplete specification stays
-      readable (docs/principles.md): the guide's two realities, a
-      specification never fixed and users who attend late, are said once
-      at its start and run through every situation, and the situations
-      of the acceptance loop show a remark taken back into the
-      specification as a record with its cause.
+      The guide follows situations, not commands. The question that a person
+      has is "what do I do now". A feature's name is the answer, not the
+      question. The help topics and the manual stay organised by command,
+      for the reader who already knows the name. The help topic is an index
+      and not the whole guide. A person reads a topic in an 80-column
+      terminal, from an installed program with no docs folder. A worked
+      example with its output does not fit there, and a file link does. The
+      languages share the situation ids, and not the headings. A heading is
+      translated and an id is not. So one test can hold the two guides to
+      the same situations without reading either language. The ids are an
+      HTML comment in the Markdown, so a reader of the rendered page sees
+      the headings alone. They are in brackets in the plain text, where
+      there is no comment. The test checks that each feature is named, not
+      that each one is explained well. A test cannot read prose. What it can
+      hold is that no feature is left out, which is the drift that a reader
+      cannot see. An incomplete specification stays readable
+      (docs/principles.md). The guide says its two realities once, at its
+      start. These are a specification never fixed, and users who attend
+      late. They run through every situation. The situations of the
+      acceptance loop show a remark taken back into the specification as a
+      record with its cause.
     satisfies: [SA-119]
     restsOn: [ADR-187]
     cites:

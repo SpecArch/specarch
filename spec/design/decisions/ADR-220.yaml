@@ -4,126 +4,125 @@ decisions:
     title: Who said what and when is kept as records beside the specification, a communication, a session, a test session and a deploy each with an instant and its offset and evidence hashed with SHA-256; a citation names a communication record; specarch log writes one from options alone and asks for what is missing; the validator warns of a role nobody heard; and two documents, the communication history and the timeline, are written from the records
     status: proposed
     date: "2026-11-03"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/context]
     context: |
-      A system analyst talks with the people the system is for by
-      meeting, chat, email and call, and types into an agent's chat, in
-      free words, what was asked and what was answered: "I asked X; the
-      board chair answered Y at 10:15 by chat". The specification holds
-      the decision that came of it, through specarch decide (ADR-155),
-      and cites an interview source for it; but the words as they were
-      said, the time they were said, the channel they came by, the
-      attachment that shows them and who was in the room are nowhere.
-      When a user objects at the acceptance test, nobody can show what
-      was asked, what the stakeholder said and when, and whether that
-      user's role was ever heard. The records beside the specification
-      already keep what a specification does not say about itself, the
-      change requests, defects, incidents, releases, commissioning runs,
-      approvals and ideas (ADR-196), each checked by the validator against
-      the specification. A date on each of them is a calendar day; a
+      A system analyst talks with the people that the system is for by
+      meeting, chat, email and call. The analyst types into an agent's chat,
+      in free words, what was asked and what was answered. An example is "I
+      asked X; the board chair answered Y at 10:15 by chat". The
+      specification holds the decision that came of it, through specarch
+      decide (ADR-155). It cites an interview source for it. But some things
+      are nowhere. These are the words as they were said, the time when they
+      were said, and the channel that they came by. They are also the
+      attachment that shows them, and who was in the room. A user can object
+      at the acceptance test. Then nobody can show what was asked, what the
+      stakeholder said and when. Nobody can show whether that user's role
+      was ever heard. The records beside the specification already keep what
+      a specification does not say about itself. These are the change
+      requests, defects, incidents, releases, commissioning runs, approvals
+      and ideas (ADR-196). The validator checks each one against the
+      specification. A date on each of them is a calendar day. A
       conversation has a time, read on a clock in a place (ADR-193).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 100 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 119 words, more than 25 for a description; sentence 9 has 65 words, more than 25 for a description; sentence 10 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/decision]
     decision: |
-      Four record kinds join the records beside the specification. A
-      communication, records/communications/COM-<n>.yaml, is one thing
-      said: direction (in from the stakeholder, out to them), from and to
-      by role, an optional person label, at as an instant with its offset,
-      channel (meeting, chat, email, call, document), type (answer,
-      question, request, information, objection), the words with their
-      form (verbatim or summary), a reply for a question the stakeholder
-      asked, recordedBy, the session or test session it was said in, the
-      interview source it belongs to, evidence (each file under records/
-      with its path, media type and SHA-256) and links to the questions,
-      decisions, elements, changes, defects and ideas it touches. A
-      session, records/sessions/SES-<n>.yaml, is a meeting or a call with
-      its channel, start and end, invited and present by role, recordedBy
-      and summary; who was absent is invited minus present. A test
-      session, records/test-sessions/TS-<n>.yaml, adds the level (sit,
-      uat, other), the environment, the version and build tested and the
-      result. A deploy, records/deploys/DEP-<n>.yaml, is one installation:
-      version, environment, at, by, build and result; a release record
-      stays what it is, the version that was made. Every instant is RFC
-      3339 with its offset; the records that exist keep their dates and
-      are read as before. A citation anywhere in the specification may
-      name a communication record with record in place of source, with
-      says and no clause; an interview source may carry at and
-      participants. The validator checks the links (record_ref), the
-      evidence files and their hashes (evidence), the cited records
-      (record_cited: the record exists, its type is answer or information,
-      and a decision answering questions cites an answer that links one of
-      them and was said by the role that decided), and warns unheard at a
-      stakeholder that an accepted requirement needs or that an approved
-      specification's page is for, while no communication, session,
-      interview or decision shows it was heard, naming the elements; a
-      specification that keeps no communication, session or test session
-      record yet has heard nobody, so every such stakeholder is warned,
-      the warning adding that no such record is kept yet and to start by
-      logging the first conversation.
-      specarch log writes one communication record from its options
-      alone, every missing one printed as what to ask the analyst and
-      with --json as log.missing, and refuses a value the specification
-      and the records do not have; for an answer it prints the decide
-      line, and decide takes --record naming an answer record that links
-      the question, writing the decision stated and citing the record.
-      Two document targets are written from the records: communications,
-      the history in time order, then per stakeholder and per element,
-      the person label left out of a document for everyone (ADR-119); and
-      timeline, every event of the records and the specification in one
-      time order, a date-only event at the start of its day in the
-      specification's timeZone, UTC when none, then by stakeholder, by
-      element and by release. Neither is a draft.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/consequences]
+      Four record kinds join the records beside the specification.
+      - A communication, records/communications/COM-<n>.yaml, is one thing
+        said. It has direction (in from the stakeholder, out to them), and
+        from and to by role. It has an optional person label, and at as an
+        instant with its offset. It has channel (meeting, chat, email, call,
+        document) and type (answer, question, request, information,
+        objection). It has the words with their form (verbatim or summary),
+        and a reply for a question that the stakeholder asked. It has
+        recordedBy, and the session or test session that it was said in. It
+        has the interview source that it belongs to. It has evidence: each
+        file under records/ with its path, media type and SHA-256. It has
+        links to the questions, decisions, elements, changes, defects and
+        ideas that it touches.
+      - A session, records/sessions/SES-<n>.yaml, is a meeting or a call.
+        It has its channel, start and end, invited and present by role,
+        recordedBy and summary. Who was absent is invited minus present.
+      - A test session, records/test-sessions/TS-<n>.yaml, adds the level
+        (sit, uat, other) and the environment. It also adds the version and
+        build tested, and the result.
+      - A deploy, records/deploys/DEP-<n>.yaml, is one installation:
+        version, environment, at, by, build and result. A release record
+        stays what it is, the version that was made.
+      Every instant is RFC 3339 with its offset. The records that exist keep
+      their dates and are read as before. A citation anywhere in the
+      specification may name a communication record with record in place of
+      source, with says and no clause. An interview source may carry at and
+      participants. The validator checks the links (record_ref), and the
+      evidence files and their hashes (evidence). It checks the cited
+      records (record_cited). The record must exist, and its type must be
+      answer or information. A decision that answers questions must cite an
+      answer that links one of them. The role that decided must have said
+      that answer. The validator warns unheard at some stakeholders. One is
+      a stakeholder that an accepted requirement needs. Another is a
+      stakeholder that an approved specification's page is for. The warning
+      holds while no communication, session, interview or decision shows
+      that the stakeholder was heard. It names the elements. A specification
+      that keeps no communication, session or test session record yet has
+      heard nobody. So every such stakeholder is warned. The warning adds
+      that no such record is kept yet, and says to start by logging the
+      first conversation.
+      specarch log writes one communication record from its options alone.
+      It prints every missing one as what to ask the analyst, and with
+      --json as log.missing. It refuses a value that the specification and
+      the records do not have. For an answer, it prints the decide line.
+      decide takes --record, which names an answer record that links the
+      question. It writes the decision stated and cites the record. Two
+      document targets are written from the records. communications is the
+      history in time order, then per stakeholder and per element. It leaves
+      the person label out of a document for everyone (ADR-119). timeline is
+      every event of the records and the specification in one time order. A
+      date-only event is at the start of its day in the specification's
+      timeZone, UTC when none. Then it goes by stakeholder, by element and
+      by release. Neither one is a draft.
     consequences: |
-      What a stakeholder said is a record the validator checks, a
-      decision cites and a document shows, with the time it was said and
-      the file that shows it; a file changed after it was recorded fails
-      validate with the hash it has now. An agent writing from the
-      analyst's chat cannot fill in who or when: log sends the questions
-      back. A role that will use the system and was never heard is named
-      at the stakeholder before acceptance, with the requirements and
-      pages that rely on it; the acceptance loop's cause unheard (ADR-083)
-      can rest on it. A specification keeps its decisions and cites its
-      sources as before; the records point at the specification, and the
-      specification points back only where a decision or an element cites
-      a communication record. The example and this specification carry
-      no real person: a person label is a role's own words for who, kept
-      out of the documents for everyone.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 2 has 67 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 5 has 90 words, more than 25 for a description; sentence 6 has 69 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/why]
+      What a stakeholder said is a record. The validator checks it, a
+      decision cites it and a document shows it. It has the time when it was
+      said and the file that shows it. A file changed after it was recorded
+      fails validate, with the hash that it has now. An agent that writes
+      from the analyst's chat cannot fill in who or when: log sends the
+      questions back. A role that will use the system and was never heard is
+      named at the stakeholder before acceptance. The warning names the
+      requirements and pages that rely on it. The acceptance loop's cause
+      unheard (ADR-083) can rest on it. A specification keeps its decisions
+      and cites its sources as before. The records point at the
+      specification. The specification points back only where a decision or
+      an element cites a communication record. The example and this
+      specification carry no real person. A person label is a role's own
+      words for who, kept out of the documents for everyone.
     why: |
-      A citation names the record with a key of its own, record, rather
-      than an interview source pointing at it, because a source is
-      declared once in the root file for a thing cited many times, while
-      each chat message is one thing said once: one declared source per
-      message would fill the sources section with entries nothing else
-      cites, and the record already holds the date, the participants and
-      the words a source would. The instant is RFC 3339 with its offset
-      rather than RFC 9557 with a zone name, because the person typing
-      knows what the clock read and where they were, not the name of the
-      zone, and a past instant's offset is exact while a zone's rules may
-      change; the specification's timeZone (ADR-193) places a date-only
-      record on the timeline, where the records with an instant need
-      nothing. Absent is derived from invited and present rather than
-      written, since a third list would say the same thing a second way
-      and could disagree. The person label is a key of its own, left out
-      of a document for everyone, rather than part of the words, so that
-      the role carries the record and the label can be withheld without
-      editing the words. The unheard warning holds from the first day,
-      records or not, rather than waiting for the first communication,
-      session or test session record: a specification with no such
-      record has no evidence that anyone it relies on was heard, which
-      is the very risk the warning names, and a team that never starts
-      recording would otherwise never see it; the warning stays at the
-      stakeholder, so it is as many lines as roles relied on, and it
-      says to log the first conversation, the one step that starts
-      clearing it.
-      log takes every field as an option and asks for the missing ones
-      rather than reading the analyst's sentence, because a parser that
-      infers who or when from free text writes a guess as a fact, which
-      is the one thing a record of what was said may never do; the agent
-      in the chat reads the sentence and asks the analyst, and the
-      command holds it to that. A deploy is a record
-      apart from a release because one version is installed on several
-      environments at several times, by several people, with its own
+      A citation names the record with a key of its own, record, and not
+      with an interview source that points at it. A source is declared once
+      in the root file, for a thing cited many times. Each chat message is
+      one thing said once. One declared source per message would fill the
+      sources section with entries that nothing else cites. The record
+      already holds the date, the participants and the words that a source
+      would hold. The instant is RFC 3339 with its offset, and not RFC 9557
+      with a zone name. The person who types knows what the clock read and
+      where they were, not the name of the zone. A past instant's offset is
+      exact, while a zone's rules may change. The specification's timeZone
+      (ADR-193) places a date-only record on the timeline. The records with
+      an instant need nothing. Absent is derived from invited and present,
+      and not written. A third list would say the same thing a second way,
+      and could disagree. The person label is a key of its own, left out of
+      a document for everyone, and not part of the words. So the role
+      carries the record, and the label can be withheld without editing the
+      words. The unheard warning holds from the first day, records or not.
+      It does not wait for the first communication, session or test session
+      record. A specification with no such record has no evidence that
+      anyone it relies on was heard. That is the very risk that the warning
+      names. A team that never starts recording would otherwise never see
+      it. The warning stays at the stakeholder, so it is as many lines as
+      roles relied on. It says to log the first conversation, the one step
+      that starts to clear it.
+      log takes every field as an option and asks for the missing ones, and
+      does not read the analyst's sentence. A parser that infers who or when
+      from free text writes a guess as a fact. That is the one thing that a
+      record of what was said may never do. The agent in the chat reads the
+      sentence and asks the analyst, and the command holds it to that. A
+      deploy is a record apart from a release. One version is installed on
+      several environments at several times, by several people, with its own
       result each time.
     cites:
       - source: iso-29148

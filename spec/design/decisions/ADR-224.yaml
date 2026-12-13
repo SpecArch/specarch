@@ -5,31 +5,29 @@ decisions:
     title: Does approval stay whole, with the cost of approving again kept down by diff against the approval, or may part of a specification be approved?
     status: accepted
     date: "2026-10-31"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/context]
     context: |-
       Q-4 asked: Does approval stay whole, with the cost of approving again
-      kept down by diff against the approval, or may part of a specification
-      be approved? The options were: Approval stays whole; diff between the
-      approved specification and the working tree shows the approver only what
-      changed; Part of a specification may be approved. It blocked
-      #/decisions/ADR-083. ADR-019 approves exactly what was read; an approval
-      of a part is an approval of a digest no document shows.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/decision]
+      kept down by diff against the approval? Or may part of a specification
+      be approved? The options were these. The first was that approval stays
+      whole; diff between the approved specification and the working tree
+      shows the approver only what changed. The second was that part of a
+      specification may be approved. It blocked #/decisions/ADR-083. ADR-019
+      approves exactly what was read. An approval of a part is an approval
+      of a digest that no document shows.
     decision: |-
-      Approval stays whole: the digest is over every file, because approval is
-      of exactly what was read (ADR-019). The cost of approving again is kept
-      down by diff, not by approving part of a specification: the approval
-      record gains the commit it was made at, and diff between that commit and
-      the working tree lists every changed element with the change request or
-      defect that covers it, its version check skipped when both sides have
-      the same info.version.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/consequences]
+      Approval stays whole. The digest is over every file, because approval
+      is of exactly what was read (ADR-019). diff keeps the cost of
+      approving again down, and approving part of a specification does not.
+      The approval record gains the commit that it was made at. diff between
+      that commit and the working tree lists every changed element, with the
+      change request or defect that covers it. It skips its version check
+      when both sides have the same info.version.
     consequences: |-
-      This decision rests on ADR-083, which stays as it is written unless this
-      decision supersedes it. The version check is skipped only inside one
-      version not yet released, as a round of acceptance is: when a release
-      record beside the old folder marks that version released, diff reports
-      the version that never stepped, because a release under the number of
+      This decision rests on ADR-083, which stays as it is written unless
+      this decision supersedes it. The version check is skipped only inside
+      one version not yet released, as a round of acceptance is. A release
+      record beside the old folder can mark that version released. Then diff
+      reports the version that never stepped. A release under the number of
       one already shipped breaks Semantic Versioning's rule that a released
       version's contents never change.
     answers: [Q-4]

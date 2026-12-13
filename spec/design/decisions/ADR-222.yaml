@@ -5,28 +5,28 @@ decisions:
     title: Is the trace shown only in an environment with trace true, the last environment showing it a warning, or in every build except that of the last environment, with no key?
     status: accepted
     date: "2026-10-31"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-222.yaml#/decisions/ADR-222/context]
     context: |-
-      Q-2 asked: Is the trace shown only in an environment with trace true,
-      the last environment showing it a warning, or in every build except that
-      of the last environment, with no key? The options were: Only in an
-      environment with trace: true, such as a user acceptance test
-      environment; trace: true on the last environment, the one with no
-      promotesTo, is a warning; In every build except that of the last
-      environment, with no key. It blocked #/decisions/ADR-083. The second
-      option takes the trace away from a project whose last environment is not
-      its production, or that tests in it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-222.yaml#/decisions/ADR-222/decision]
-    decision: |-
-      The trace is shown only in an environment whose entry says trace true,
-      such as a user acceptance test environment: its builds carry the pointer
-      in the web UI's data attributes and overlay and in the answer header. An
-      environment that promotes to none, the last one, with trace true is a
-      warning at that key, since it shows the inside of the system to its
-      users. The alternative, showing the trace in every build except that of
-      the last environment with no key, was not taken: it takes the trace away
+      Q-2 asked a choice between two places for the trace. Is the trace
+      shown only in an environment with trace true, with the last
+      environment showing it a warning? Or is it shown in every build except
+      that of the last environment, with no key? The options were these. The
+      first was only in an environment with trace: true, such as a user
+      acceptance test environment. With it, trace: true on the last
+      environment, the one with no promotesTo, is a warning. The second was
+      in every build except that of the last environment, with no key. It
+      blocked #/decisions/ADR-083. The second option takes the trace away
       from a project whose last environment is not its production, or that
       tests in it.
+    decision: |-
+      The trace is shown only in an environment whose entry says trace true,
+      such as a user acceptance test environment. Its builds carry the
+      pointer in the web UI's data attributes and overlay, and in the answer
+      header. An environment that promotes to none, the last one, with trace
+      true is a warning at that key. It shows the inside of the system to
+      its users. The alternative was to show the trace in every build except
+      that of the last environment, with no key. It was not taken. It takes
+      the trace away from a project whose last environment is not its
+      production, or that tests in it.
     consequences: |-
       This decision rests on ADR-083, which stays as it is written unless this
       decision supersedes it.

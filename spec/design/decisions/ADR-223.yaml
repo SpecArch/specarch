@@ -5,27 +5,27 @@ decisions:
     title: Are the causes of a change omitted, wrong and changed, required once a change is analysed?
     status: accepted
     date: "2026-10-31"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-223.yaml#/decisions/ADR-223/context]
     context: |-
       Q-3 asked: Are the causes of a change omitted, wrong and changed,
-      required once a change is analysed? The options were: Yes: omitted,
-      wrong and changed, required once analysed; Yes, with a fourth value,
-      unheard: the stakeholder who uses it was absent or never asked when the
-      requirement was taken; No: the cause stays free text in the reason. It
-      blocked #/decisions/ADR-083. The cause keeps apart what measures the
-      requirements work from what is normal change; a value that is not in the
-      list cannot be counted.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 62 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-223.yaml#/decisions/ADR-223/decision]
+      required once a change is analysed? The options were these. The first
+      was yes: omitted, wrong and changed, required once analysed. The
+      second was yes, with a fourth value, unheard: the stakeholder who uses
+      it was absent or never asked when the requirement was taken. The third
+      was no: the cause stays free text in the reason. It blocked
+      #/decisions/ADR-083. The cause keeps apart what measures the
+      requirements work from what is normal change. A value that is not in
+      the list cannot be counted.
     decision: |-
-      Yes, with a fourth value. The cause of a change is omitted (the
-      specification left it out), wrong (the specification said it, and it was
-      not what was meant), changed (the specification said what was meant, and
-      the need changed after it was written) or unheard (the stakeholder who
-      uses it was absent or never asked when the requirement was taken),
-      required once the change is analysed. Every value carries a plain
-      description of what it means and when to pick it, in the schema, the
-      documents and the help, and the releases document counts a release's
-      changes by cause.
+      Yes, with a fourth value. Once the change is analysed, its cause is
+      required. The cause of a change is one of four values. omitted means
+      that the specification left it out. wrong means that the specification
+      said it, and it was not what was meant. changed means that the
+      specification said what was meant, and the need changed after it was
+      written. unheard means that the stakeholder who uses it was absent or
+      never asked when the requirement was taken. Every value carries a
+      plain description of what it means and when to pick it. The
+      description is in the schema, the documents and the help. The releases
+      document counts a release's changes by cause.
     consequences: |-
       This decision rests on ADR-083, which stays as it is written unless this
       decision supersedes it.

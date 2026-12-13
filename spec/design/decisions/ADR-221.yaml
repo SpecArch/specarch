@@ -5,30 +5,30 @@ decisions:
     title: Does a decision name the change request it settles under answers, a link from the specification to a record, or does the change's decision name the decision record while the specification stays silent about records?
     status: accepted
     date: "2026-10-31"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-221.yaml#/decisions/ADR-221/context]
     context: |-
-      Q-1 asked: Does a decision name the change request it settles under
-      answers, a link from the specification to a record, or does the change's
-      decision name the decision record while the specification stays silent
-      about records? The options were: A decision names the change request
-      under answers, as it names a question; docs/maintenance.md names this
-      one exception; The change's decision names the decision record, and the
-      specification stays silent about records. It blocked
+      Q-1 asked two things. Does a decision name the change request that it
+      settles under answers? That is a link from the specification to a
+      record. Or does the change's decision name the decision record, while
+      the specification stays silent about records? The options were these.
+      The first was that a decision names the change request under answers,
+      as it names a question; docs/maintenance.md names this one exception.
+      The second was that the change's decision names the decision record,
+      and the specification stays silent about records. It blocked
       #/decisions/ADR-083. A decision is the specification's own account of
-      why an element is as it is; whether the request it settles is part of
-      that account decides where the one link lives.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-221.yaml#/decisions/ADR-221/decision]
+      why an element is as it is. Whether the request that it settles is
+      part of that account decides where the one link lives.
     decision: |-
-      A decision names the change request it settles under answers, as a
-      decision names the question it answers, with decidedBy and cites; the
-      elements it changes carry origin decided and decidedIn. This is a link
-      from the specification to a record, and docs/maintenance.md names it as
-      one of the two exceptions to the rule that the specification never
-      points back at its records, beside a citation of a communication record.
-      The alternative, the change's decision naming the decision record while
-      the specification stays silent, was not taken: the request a decision
-      settles is part of the specification's own account of why an element is
-      as it is, as the question is.
+      A decision names the change request that it settles under answers,
+      with decidedBy and cites. In the same way, a decision names the
+      question that it answers. The elements that it changes carry origin
+      decided and decidedIn. This is a link from the specification to a
+      record. docs/maintenance.md names it as one of the two exceptions to
+      the rule that the specification never points back at its records. The
+      other exception is a citation of a communication record. The
+      alternative was the change's decision naming the decision record,
+      while the specification stays silent. It was not taken. The request
+      that a decision settles is part of the specification's own account of
+      why an element is as it is, as the question is.
     consequences: |-
       This decision rests on ADR-083, which stays as it is written unless this
       decision supersedes it.

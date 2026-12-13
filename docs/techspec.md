@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 179 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 162 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -21005,96 +21005,94 @@ Status: proposed, 2026-11-03.
 
 Rests on: [ADR-155](#adr-155-specarch-decide-writes-the-decision-as-a-file-of-its-own-under-the-next-id-takes-the-question-out-of-its-file-as-text-prints-the-entries-to-write-rather-than-writing-them-and-asks-for-a-source-when-the-specification-tracks-origin), [ADR-193](#adr-193-a-specification-declares-its-time-zone-once-timezone-at-the-root-of-the-design-an-iana-time-zone-database-name-and-a-date-or-a-wall-clock-reading-becomes-an-instant-only-in-it-at-on-a-date-is-the-first-instant-of-that-day-a-validity-bounded-by-a-date-expires-at-that-days-end-date-of-an-instant-is-the-date-in-that-zone-and-each-place-that-needs-the-zone-without-it-is-time_zone), [ADR-196](#adr-196-an-idea-is-a-record-of-its-own-beside-change-defect-and-incident-with-the-change-records-decision-block-a-status-a-person-sets-and-became-naming-what-it-turned-into-only-an-open-ideas-about-is-checked), [ADR-119](#adr-119-an-element-says-it-is-internal-with-audience-document---audience-external-leaves-it-out-and-counts-it-and-a-requirement-another-stakeholders-component-fulfils-carries-ownedby-and-fulfilledby).
 
-Context: A system analyst talks with the people the system is for by
-meeting, chat, email and call, and types into an agent's chat, in
-free words, what was asked and what was answered: "I asked X; the
-board chair answered Y at 10:15 by chat". The specification holds
-the decision that came of it, through specarch decide (ADR-155),
-and cites an interview source for it; but the words as they were
-said, the time they were said, the channel they came by, the
-attachment that shows them and who was in the room are nowhere.
-When a user objects at the acceptance test, nobody can show what
-was asked, what the stakeholder said and when, and whether that
-user's role was ever heard. The records beside the specification
-already keep what a specification does not say about itself, the
-change requests, defects, incidents, releases, commissioning runs,
-approvals and ideas (ADR-196), each checked by the validator against
-the specification. A date on each of them is a calendar day; a
+Context: A system analyst talks with the people that the system is for by
+meeting, chat, email and call. The analyst types into an agent's chat,
+in free words, what was asked and what was answered. An example is "I
+asked X; the board chair answered Y at 10:15 by chat". The
+specification holds the decision that came of it, through specarch
+decide (ADR-155). It cites an interview source for it. But some things
+are nowhere. These are the words as they were said, the time when they
+were said, and the channel that they came by. They are also the
+attachment that shows them, and who was in the room. A user can object
+at the acceptance test. Then nobody can show what was asked, what the
+stakeholder said and when. Nobody can show whether that user's role
+was ever heard. The records beside the specification already keep what
+a specification does not say about itself. These are the change
+requests, defects, incidents, releases, commissioning runs, approvals
+and ideas (ADR-196). The validator checks each one against the
+specification. A date on each of them is a calendar day. A
 conversation has a time, read on a clock in a place (ADR-193).
 
-Decision: Four record kinds join the records beside the specification. A
-communication, records/communications/COM-<n>.yaml, is one thing
-said: direction (in from the stakeholder, out to them), from and to
-by role, an optional person label, at as an instant with its offset,
-channel (meeting, chat, email, call, document), type (answer,
-question, request, information, objection), the words with their
-form (verbatim or summary), a reply for a question the stakeholder
-asked, recordedBy, the session or test session it was said in, the
-interview source it belongs to, evidence (each file under records/
-with its path, media type and SHA-256) and links to the questions,
-decisions, elements, changes, defects and ideas it touches. A
-session, records/sessions/SES-<n>.yaml, is a meeting or a call with
-its channel, start and end, invited and present by role, recordedBy
-and summary; who was absent is invited minus present. A test
-session, records/test-sessions/TS-<n>.yaml, adds the level (sit,
-uat, other), the environment, the version and build tested and the
-result. A deploy, records/deploys/DEP-<n>.yaml, is one installation:
-version, environment, at, by, build and result; a release record
-stays what it is, the version that was made. Every instant is RFC
-3339 with its offset; the records that exist keep their dates and
-are read as before. A citation anywhere in the specification may
-name a communication record with record in place of source, with
-says and no clause; an interview source may carry at and
-participants. The validator checks the links (record_ref), the
-evidence files and their hashes (evidence), the cited records
-(record_cited: the record exists, its type is answer or information,
-and a decision answering questions cites an answer that links one of
-them and was said by the role that decided), and warns unheard at a
-stakeholder that an accepted requirement needs or that an approved
-specification's page is for, while no communication, session,
-interview or decision shows it was heard, naming the elements; a
-specification that keeps no communication, session or test session
-record yet has heard nobody, so every such stakeholder is warned,
-the warning adding that no such record is kept yet and to start by
-logging the first conversation.
-specarch log writes one communication record from its options
-alone, every missing one printed as what to ask the analyst and
-with --json as log.missing, and refuses a value the specification
-and the records do not have; for an answer it prints the decide
-line, and decide takes --record naming an answer record that links
-the question, writing the decision stated and citing the record.
-Two document targets are written from the records: communications,
-the history in time order, then per stakeholder and per element,
-the person label left out of a document for everyone (ADR-119); and
-timeline, every event of the records and the specification in one
-time order, a date-only event at the start of its day in the
-specification's timeZone, UTC when none, then by stakeholder, by
-element and by release. Neither is a draft.
+Decision: Four record kinds join the records beside the specification.
+- A communication, records/communications/COM-<n>.yaml, is one thing
+  said. It has direction (in from the stakeholder, out to them), and
+  from and to by role. It has an optional person label, and at as an
+  instant with its offset. It has channel (meeting, chat, email, call,
+  document) and type (answer, question, request, information,
+  objection). It has the words with their form (verbatim or summary),
+  and a reply for a question that the stakeholder asked. It has
+  recordedBy, and the session or test session that it was said in. It
+  has the interview source that it belongs to. It has evidence: each
+  file under records/ with its path, media type and SHA-256. It has
+  links to the questions, decisions, elements, changes, defects and
+  ideas that it touches.
+- A session, records/sessions/SES-<n>.yaml, is a meeting or a call.
+  It has its channel, start and end, invited and present by role,
+  recordedBy and summary. Who was absent is invited minus present.
+- A test session, records/test-sessions/TS-<n>.yaml, adds the level
+  (sit, uat, other) and the environment. It also adds the version and
+  build tested, and the result.
+- A deploy, records/deploys/DEP-<n>.yaml, is one installation:
+  version, environment, at, by, build and result. A release record
+  stays what it is, the version that was made.
+Every instant is RFC 3339 with its offset. The records that exist keep
+their dates and are read as before. A citation anywhere in the
+specification may name a communication record with record in place of
+source, with says and no clause. An interview source may carry at and
+participants. The validator checks the links (record_ref), and the
+evidence files and their hashes (evidence). It checks the cited
+records (record_cited). The record must exist, and its type must be
+answer or information. A decision that answers questions must cite an
+answer that links one of them. The role that decided must have said
+that answer. The validator warns unheard at some stakeholders. One is
+a stakeholder that an accepted requirement needs. Another is a
+stakeholder that an approved specification's page is for. The warning
+holds while no communication, session, interview or decision shows
+that the stakeholder was heard. It names the elements. A specification
+that keeps no communication, session or test session record yet has
+heard nobody. So every such stakeholder is warned. The warning adds
+that no such record is kept yet, and says to start by logging the
+first conversation.
+specarch log writes one communication record from its options alone.
+It prints every missing one as what to ask the analyst, and with
+--json as log.missing. It refuses a value that the specification and
+the records do not have. For an answer, it prints the decide line.
+decide takes --record, which names an answer record that links the
+question. It writes the decision stated and cites the record. Two
+document targets are written from the records. communications is the
+history in time order, then per stakeholder and per element. It leaves
+the person label out of a document for everyone (ADR-119). timeline is
+every event of the records and the specification in one time order. A
+date-only event is at the start of its day in the specification's
+timeZone, UTC when none. Then it goes by stakeholder, by element and
+by release. Neither one is a draft.
 
-Consequences: What a stakeholder said is a record the validator checks, a
-decision cites and a document shows, with the time it was said and
-the file that shows it; a file changed after it was recorded fails
-validate with the hash it has now. An agent writing from the
-analyst's chat cannot fill in who or when: log sends the questions
-back. A role that will use the system and was never heard is named
-at the stakeholder before acceptance, with the requirements and
-pages that rely on it; the acceptance loop's cause unheard (ADR-083)
-can rest on it. A specification keeps its decisions and cites its
-sources as before; the records point at the specification, and the
-specification points back only where a decision or an element cites
-a communication record. The example and this specification carry
-no real person: a person label is a role's own words for who, kept
-out of the documents for everyone.
+Consequences: What a stakeholder said is a record. The validator checks it, a
+decision cites it and a document shows it. It has the time when it was
+said and the file that shows it. A file changed after it was recorded
+fails validate, with the hash that it has now. An agent that writes
+from the analyst's chat cannot fill in who or when: log sends the
+questions back. A role that will use the system and was never heard is
+named at the stakeholder before acceptance. The warning names the
+requirements and pages that rely on it. The acceptance loop's cause
+unheard (ADR-083) can rest on it. A specification keeps its decisions
+and cites its sources as before. The records point at the
+specification. The specification points back only where a decision or
+an element cites a communication record. The example and this
+specification carry no real person. A person label is a role's own
+words for who, kept out of the documents for everyone.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 100 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; sentence 7 has 30 words, more than 25 for a description; sentence 8 has 119 words, more than 25 for a description; sentence 9 has 65 words, more than 25 for a description; sentence 10 has 69 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 75 words, more than 25 for a description; sentence 2 has 67 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; sentence 5 has 90 words, more than 25 for a description; sentence 6 has 69 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-220.yaml#/decisions/ADR-220/why]
-
-**Insight:** A citation names the record with a key of its own, record, rather than an interview source pointing at it, because a source is declared once in the root file for a thing cited many times, while each chat message is one thing said once: one declared source per message would fill the sources section with entries nothing else cites, and the record already holds the date, the participants and the words a source would. The instant is RFC 3339 with its offset rather than RFC 9557 with a zone name, because the person typing knows what the clock read and where they were, not the name of the zone, and a past instant's offset is exact while a zone's rules may change; the specification's timeZone (ADR-193) places a date-only record on the timeline, where the records with an instant need nothing. Absent is derived from invited and present rather than written, since a third list would say the same thing a second way and could disagree. The person label is a key of its own, left out of a document for everyone, rather than part of the words, so that the role carries the record and the label can be withheld without editing the words. The unheard warning holds from the first day, records or not, rather than waiting for the first communication, session or test session record: a specification with no such record has no evidence that anyone it relies on was heard, which is the very risk the warning names, and a team that never starts recording would otherwise never see it; the warning stays at the stakeholder, so it is as many lines as roles relied on, and it says to log the first conversation, the one step that starts clearing it. log takes every field as an option and asks for the missing ones rather than reading the analyst's sentence, because a parser that infers who or when from free text writes a guess as a fact, which is the one thing a record of what was said may never do; the agent in the chat reads the sentence and asks the analyst, and the command holds it to that. A deploy is a record apart from a release because one version is installed on several environments at several times, by several people, with its own result each time.
+**Insight:** A citation names the record with a key of its own, record, and not with an interview source that points at it. A source is declared once in the root file, for a thing cited many times. Each chat message is one thing said once. One declared source per message would fill the sources section with entries that nothing else cites. The record already holds the date, the participants and the words that a source would hold. The instant is RFC 3339 with its offset, and not RFC 9557 with a zone name. The person who types knows what the clock read and where they were, not the name of the zone. A past instant's offset is exact, while a zone's rules may change. The specification's timeZone (ADR-193) places a date-only record on the timeline. The records with an instant need nothing. Absent is derived from invited and present, and not written. A third list would say the same thing a second way, and could disagree. The person label is a key of its own, left out of a document for everyone, and not part of the words. So the role carries the record, and the label can be withheld without editing the words. The unheard warning holds from the first day, records or not. It does not wait for the first communication, session or test session record. A specification with no such record has no evidence that anyone it relies on was heard. That is the very risk that the warning names. A team that never starts recording would otherwise never see it. The warning stays at the stakeholder, so it is as many lines as roles relied on. It says to log the first conversation, the one step that starts to clear it. log takes every field as an option and asks for the missing ones, and does not read the analyst's sentence. A parser that infers who or when from free text writes a guess as a fact. That is the one thing that a record of what was said may never do. The agent in the chat reads the sentence and asks the analyst, and the command holds it to that. A deploy is a record apart from a release. One version is installed on several environments at several times, by several people, with its own result each time.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.4.3: Each requirement is traceable to its source: the stakeholder need or the document it comes from. <https://www.iso.org/standard/72089.html>
 
@@ -21110,36 +21108,34 @@ Status: accepted, 2026-10-31.
 
 Rests on: [ADR-083](#adr-083-a-result-is-shown-early-and-traced-to-its-elements-and-a-remark-from-acceptance-comes-back-as-a-change-request-that-becomes-a-decision-a-question-or-a-rejection).
 
-Context: Q-1 asked: Does a decision name the change request it settles under
-answers, a link from the specification to a record, or does the change's
-decision name the decision record while the specification stays silent
-about records? The options were: A decision names the change request
-under answers, as it names a question; docs/maintenance.md names this
-one exception; The change's decision names the decision record, and the
-specification stays silent about records. It blocked
+Context: Q-1 asked two things. Does a decision name the change request that it
+settles under answers? That is a link from the specification to a
+record. Or does the change's decision name the decision record, while
+the specification stays silent about records? The options were these.
+The first was that a decision names the change request under answers,
+as it names a question; docs/maintenance.md names this one exception.
+The second was that the change's decision names the decision record,
+and the specification stays silent about records. It blocked
 #/decisions/ADR-083. A decision is the specification's own account of
-why an element is as it is; whether the request it settles is part of
-that account decides where the one link lives.
+why an element is as it is. Whether the request that it settles is
+part of that account decides where the one link lives.
 
-Decision: A decision names the change request it settles under answers, as a
-decision names the question it answers, with decidedBy and cites; the
-elements it changes carry origin decided and decidedIn. This is a link
-from the specification to a record, and docs/maintenance.md names it as
-one of the two exceptions to the rule that the specification never
-points back at its records, beside a citation of a communication record.
-The alternative, the change's decision naming the decision record while
-the specification stays silent, was not taken: the request a decision
-settles is part of the specification's own account of why an element is
-as it is, as the question is.
+Decision: A decision names the change request that it settles under answers,
+with decidedBy and cites. In the same way, a decision names the
+question that it answers. The elements that it changes carry origin
+decided and decidedIn. This is a link from the specification to a
+record. docs/maintenance.md names it as one of the two exceptions to
+the rule that the specification never points back at its records. The
+other exception is a citation of a communication record. The
+alternative was the change's decision naming the decision record,
+while the specification stays silent. It was not taken. The request
+that a decision settles is part of the specification's own account of
+why an element is as it is, as the question is.
 
 Consequences: This decision rests on ADR-083, which stays as it is written unless this
 decision supersedes it.
 
 **Origin:** stated in The owner's review of the acceptance loop, ADR-083 section 8, with the four points settled.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 35 words, more than 25 for a description; sentence 4 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-221.yaml#/decisions/ADR-221/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 39 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-221.yaml#/decisions/ADR-221/decision]
 
 **Note:** From The owner's review of the acceptance loop, ADR-083 section 8, with the four points settled: A decision names the change request it settles under answers, as a decision names the question it answers, with decidedBy and cites; the elements it changes carry origin decided and decidedIn. This is a link from the specification to a record, and docs/maintenance.md names it as one of the two exceptions to the rule that the specification never points back at its records, beside a citation of a communication record. The alternative, the change's decision naming the decision record while the specification stays silent, was not taken: the request a decision settles is part of the specification's own account of why an element is as it is, as the question is.
 
@@ -21149,34 +21145,32 @@ Status: accepted, 2026-10-31.
 
 Rests on: [ADR-083](#adr-083-a-result-is-shown-early-and-traced-to-its-elements-and-a-remark-from-acceptance-comes-back-as-a-change-request-that-becomes-a-decision-a-question-or-a-rejection).
 
-Context: Q-2 asked: Is the trace shown only in an environment with trace true,
-the last environment showing it a warning, or in every build except that
-of the last environment, with no key? The options were: Only in an
-environment with trace: true, such as a user acceptance test
-environment; trace: true on the last environment, the one with no
-promotesTo, is a warning; In every build except that of the last
-environment, with no key. It blocked #/decisions/ADR-083. The second
-option takes the trace away from a project whose last environment is not
-its production, or that tests in it.
-
-Decision: The trace is shown only in an environment whose entry says trace true,
-such as a user acceptance test environment: its builds carry the pointer
-in the web UI's data attributes and overlay and in the answer header. An
-environment that promotes to none, the last one, with trace true is a
-warning at that key, since it shows the inside of the system to its
-users. The alternative, showing the trace in every build except that of
-the last environment with no key, was not taken: it takes the trace away
+Context: Q-2 asked a choice between two places for the trace. Is the trace
+shown only in an environment with trace true, with the last
+environment showing it a warning? Or is it shown in every build except
+that of the last environment, with no key? The options were these. The
+first was only in an environment with trace: true, such as a user
+acceptance test environment. With it, trace: true on the last
+environment, the one with no promotesTo, is a warning. The second was
+in every build except that of the last environment, with no key. It
+blocked #/decisions/ADR-083. The second option takes the trace away
 from a project whose last environment is not its production, or that
 tests in it.
+
+Decision: The trace is shown only in an environment whose entry says trace true,
+such as a user acceptance test environment. Its builds carry the
+pointer in the web UI's data attributes and overlay, and in the answer
+header. An environment that promotes to none, the last one, with trace
+true is a warning at that key. It shows the inside of the system to
+its users. The alternative was to show the trace in every build except
+that of the last environment, with no key. It was not taken. It takes
+the trace away from a project whose last environment is not its
+production, or that tests in it.
 
 Consequences: This decision rests on ADR-083, which stays as it is written unless this
 decision supersedes it.
 
 **Origin:** stated in The owner's review of the acceptance loop, ADR-083 section 8, with the four points settled.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-222.yaml#/decisions/ADR-222/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 2 has 29 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-222.yaml#/decisions/ADR-222/decision]
 
 **Note:** From The owner's review of the acceptance loop, ADR-083 section 8, with the four points settled: The trace is shown only in an environment whose entry says trace true, such as a user acceptance test environment: its builds carry the pointer in the web UI's data attributes and overlay and in the answer header. An environment that promotes to none, the last one, with trace true is a warning at that key, since it shows the inside of the system to its users. The alternative, showing the trace in every build except that of the last environment with no key, was not taken: it takes the trace away from a project whose last environment is not its production, or that tests in it.
 
@@ -21187,32 +21181,30 @@ Status: accepted, 2026-10-31.
 Rests on: [ADR-083](#adr-083-a-result-is-shown-early-and-traced-to-its-elements-and-a-remark-from-acceptance-comes-back-as-a-change-request-that-becomes-a-decision-a-question-or-a-rejection).
 
 Context: Q-3 asked: Are the causes of a change omitted, wrong and changed,
-required once a change is analysed? The options were: Yes: omitted,
-wrong and changed, required once analysed; Yes, with a fourth value,
-unheard: the stakeholder who uses it was absent or never asked when the
-requirement was taken; No: the cause stays free text in the reason. It
-blocked #/decisions/ADR-083. The cause keeps apart what measures the
-requirements work from what is normal change; a value that is not in the
-list cannot be counted.
+required once a change is analysed? The options were these. The first
+was yes: omitted, wrong and changed, required once analysed. The
+second was yes, with a fourth value, unheard: the stakeholder who uses
+it was absent or never asked when the requirement was taken. The third
+was no: the cause stays free text in the reason. It blocked
+#/decisions/ADR-083. The cause keeps apart what measures the
+requirements work from what is normal change. A value that is not in
+the list cannot be counted.
 
-Decision: Yes, with a fourth value. The cause of a change is omitted (the
-specification left it out), wrong (the specification said it, and it was
-not what was meant), changed (the specification said what was meant, and
-the need changed after it was written) or unheard (the stakeholder who
-uses it was absent or never asked when the requirement was taken),
-required once the change is analysed. Every value carries a plain
-description of what it means and when to pick it, in the schema, the
-documents and the help, and the releases document counts a release's
-changes by cause.
+Decision: Yes, with a fourth value. Once the change is analysed, its cause is
+required. The cause of a change is one of four values. omitted means
+that the specification left it out. wrong means that the specification
+said it, and it was not what was meant. changed means that the
+specification said what was meant, and the need changed after it was
+written. unheard means that the stakeholder who uses it was absent or
+never asked when the requirement was taken. Every value carries a
+plain description of what it means and when to pick it. The
+description is in the schema, the documents and the help. The releases
+document counts a release's changes by cause.
 
 Consequences: This decision rests on ADR-083, which stays as it is written unless this
 decision supersedes it.
 
 **Origin:** stated in The owner's review of the acceptance loop, ADR-083 section 8, with the four points settled.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-223.yaml#/decisions/ADR-223/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 62 words, more than 25 for a description; sentence 3 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-223.yaml#/decisions/ADR-223/decision]
 
 **Note:** From The owner's review of the acceptance loop, ADR-083 section 8, with the four points settled: Yes, with a fourth value. The cause of a change is omitted (the specification left it out), wrong (the specification said it, and it was not what was meant), changed (the specification said what was meant, and the need changed after it was written) or unheard (the stakeholder who uses it was absent or never asked when the requirement was taken), required once the change is analysed. Every value carries a plain description of what it means and when to pick it, in the schema, the documents and the help, and the releases document counts a release's changes by cause.
 
@@ -21223,36 +21215,31 @@ Status: accepted, 2026-10-31.
 Rests on: [ADR-083](#adr-083-a-result-is-shown-early-and-traced-to-its-elements-and-a-remark-from-acceptance-comes-back-as-a-change-request-that-becomes-a-decision-a-question-or-a-rejection).
 
 Context: Q-4 asked: Does approval stay whole, with the cost of approving again
-kept down by diff against the approval, or may part of a specification
-be approved? The options were: Approval stays whole; diff between the
-approved specification and the working tree shows the approver only what
-changed; Part of a specification may be approved. It blocked
-#/decisions/ADR-083. ADR-019 approves exactly what was read; an approval
-of a part is an approval of a digest no document shows.
+kept down by diff against the approval? Or may part of a specification
+be approved? The options were these. The first was that approval stays
+whole; diff between the approved specification and the working tree
+shows the approver only what changed. The second was that part of a
+specification may be approved. It blocked #/decisions/ADR-083. ADR-019
+approves exactly what was read. An approval of a part is an approval
+of a digest that no document shows.
 
-Decision: Approval stays whole: the digest is over every file, because approval is
-of exactly what was read (ADR-019). The cost of approving again is kept
-down by diff, not by approving part of a specification: the approval
-record gains the commit it was made at, and diff between that commit and
-the working tree lists every changed element with the change request or
-defect that covers it, its version check skipped when both sides have
-the same info.version.
+Decision: Approval stays whole. The digest is over every file, because approval
+is of exactly what was read (ADR-019). diff keeps the cost of
+approving again down, and approving part of a specification does not.
+The approval record gains the commit that it was made at. diff between
+that commit and the working tree lists every changed element, with the
+change request or defect that covers it. It skips its version check
+when both sides have the same info.version.
 
-Consequences: This decision rests on ADR-083, which stays as it is written unless this
-decision supersedes it. The version check is skipped only inside one
-version not yet released, as a round of acceptance is: when a release
-record beside the old folder marks that version released, diff reports
-the version that never stepped, because a release under the number of
+Consequences: This decision rests on ADR-083, which stays as it is written unless
+this decision supersedes it. The version check is skipped only inside
+one version not yet released, as a round of acceptance is. A release
+record beside the old folder can mark that version released. Then diff
+reports the version that never stepped. A release under the number of
 one already shipped breaks Semantic Versioning's rule that a released
 version's contents never change.
 
 **Origin:** stated in The owner's review of the acceptance loop, ADR-083 section 8, with the four points settled.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 60 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-224.yaml#/decisions/ADR-224/consequences]
 
 **Note:** From The owner's review of the acceptance loop, ADR-083 section 8, with the four points settled: Approval stays whole: the digest is over every file, because approval is of exactly what was read (ADR-019). The cost of approving again is kept down by diff, not by approving part of a specification: the approval record gains the commit it was made at, and diff between that commit and the working tree lists every changed element with the change request or defect that covers it, its version check skipped when both sides have the same info.version.
 
@@ -21262,53 +21249,46 @@ Status: proposed, 2026-11-03.
 
 Rests on: [ADR-187](#adr-187-the-program-describes-itself-from-its-own-command-definitions-built-in---json-and---dry-run-are-conventions-of-every-command-plug-ins-answer---capabilities).
 
-Context: What SpecArch can do is written in several places, each organised
-by command: the agent guide, the capabilities listing, the help
-topics, the generated manual and the design documents. A person who
-has a situation in hand, a customer's documents, a daemon, a user
-who objects at the acceptance test, does not know which command to
-look up, and an agent reads the order of work but not which feature
-a situation calls for. A guide written once and never checked names
-a flag the program lost or misses a target it gained within a
-release or two, and a translation drifts from its original the
-same way.
+Context: What SpecArch can do is written in several places, and each one has a
+section per command. These are the agent guide, the capabilities
+listing, the help topics, the generated manual and the design
+documents. A person can have a situation in hand: a customer's
+documents, a daemon, or a user who objects at the acceptance test.
+That person does not know which command to look up. An agent reads the
+order of work, but not which feature a situation calls for. A guide
+written once and never checked soon names a flag that the program
+lost. It misses a target that the program gained within a release or
+two. A translation drifts from its original in the same way.
 
 Decision: docs/guide-by-situation.md explains every feature by the situation
-it is for, one section per situation, each saying when it happens,
-what to run, a worked example with the output the program prints
-on the examples of this repository, what to watch for and where the
-deeper document is. Each section carries a situation id in an HTML
-comment before its heading, and docs/id/guide-by-situation.md is
-the same guide in Indonesian under the same ids, the command lines
-and the output kept as the program prints them. specarch help
-situations is the index built into the program: one entry per
-situation, its id in brackets on the heading line, when it happens,
-what to run and the topic or command that explains it, within 80
-columns, naming the full guide's file; specarch guide and specarch
-guide --agent name it. One test reads the three texts and fails
-when the ids differ or are in another order, and when a command the
-specification defines, a document target, an extract source, a
-plug-in in the repository, a help topic or a format the program
-reads is missing from either guide.
+that it is for, one section per situation. Each section says when the
+situation happens and what to run. It gives a worked example with the
+output that the program prints on the examples of this repository. It
+says what to watch for and where the deeper document is. Each section
+carries a situation id in an HTML comment before its heading.
+docs/id/guide-by-situation.md is the same guide in Indonesian under
+the same ids. The command lines and the output are kept as the program
+prints them. specarch help situations is the index built into the
+program. It has one entry per situation, with its id in brackets on
+the heading line. Each entry says when it happens, what to run, and
+the topic or command that explains it, within 80 columns. The index
+names the full guide's file, and specarch guide and specarch guide
+--agent name it. One test reads the three texts. It fails when the ids
+differ or are in another order. It also fails when a command that the
+specification defines is missing from either guide. The same holds for
+a document target, an extract source, a plug-in in the repository, a
+help topic, and a format that the program reads.
 
 Consequences: A feature added to the program has to be given a situation, in both
-languages, before the build passes; a situation added to one guide
-has to be added to the other and to the help topic. The help topic
-stays an index, so the worked examples live in the repository's
-documents alone, and an installed program points at them by file
-name. The guide's output is taken from real runs and is not kept
-equal to the program by a test, since a recorded run changes with
-the examples; a stale line is corrected when the example changes.
+languages, before the build passes. A situation added to one guide has
+to be added to the other and to the help topic. The help topic stays
+an index. So the worked examples live in the repository's documents
+alone, and an installed program points at them by file name. The
+guide's output is taken from real runs, and no test keeps it equal to
+the program. A recorded run changes with the examples. A stale line is
+corrected when the example changes.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 45 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 37 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/consequences]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 1 is in the passive voice ("is organised by"); put who acts first; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 38 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 5 has 39 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-225.yaml#/decisions/ADR-225/why]
-
-**Insight:** The guide is organised by situation, not by command, because the question a person has is "what do I do now", and a feature's name is the answer, not the question; the help topics and the manual stay organised by command for the reader who already knows the name. The help topic is an index rather than the whole guide because a topic is read in an 80-column terminal from an installed program with no docs folder, where a worked example with its output does not fit and a file link does. The situation ids are shared between the languages rather than the headings, because a heading is translated and an id is not, so one test can hold the two guides to the same situations without reading either language. The ids are an HTML comment in the Markdown so that a reader of the rendered page sees the headings alone, and in brackets in the plain text where there is no comment. The test checks that each feature is named, not that each is explained well, because a test cannot read prose; what it can hold is that no feature is left out, which is the drift a reader cannot see. An incomplete specification stays readable (docs/principles.md): the guide's two realities, a specification never fixed and users who attend late, are said once at its start and run through every situation, and the situations of the acceptance loop show a remark taken back into the specification as a record with its cause.
+**Insight:** The guide follows situations, not commands. The question that a person has is "what do I do now". A feature's name is the answer, not the question. The help topics and the manual stay organised by command, for the reader who already knows the name. The help topic is an index and not the whole guide. A person reads a topic in an 80-column terminal, from an installed program with no docs folder. A worked example with its output does not fit there, and a file link does. The languages share the situation ids, and not the headings. A heading is translated and an id is not. So one test can hold the two guides to the same situations without reading either language. The ids are an HTML comment in the Markdown, so a reader of the rendered page sees the headings alone. They are in brackets in the plain text, where there is no comment. The test checks that each feature is named, not that each one is explained well. A test cannot read prose. What it can hold is that no feature is left out, which is the drift that a reader cannot see. An incomplete specification stays readable (docs/principles.md). The guide says its two realities once, at its start. These are a specification never fixed, and users who attend late. They run through every situation. The situations of the acceptance loop show a remark taken back into the specification as a record with its cause.
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.6: A complete set of requirements holds no to-be-defined, to-be-specified or to-be-resolved clause; resolving them is iterative, within a time set by risk and dependency. <https://www.iso.org/standard/72089.html>
 

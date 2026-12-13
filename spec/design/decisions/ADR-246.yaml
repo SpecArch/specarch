@@ -4,143 +4,150 @@ decisions:
     title: Intent phase 3 builds specarch plan - proposals for the accepted requirements of a planned release that no live package holds, grouped by a common built element and ordered by the reference graph with mutually needing groups merged; --next by the validator's own readiness and order checks; --brief and --export on standard output; --import by the file's ending, writing only status, assignedTo and effort and warning on the command's output, not in the problems file
     status: accepted
     date: "2026-11-05"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/context]
     context: |
-      ADR-242 designs specarch plan (proposals, --next, --brief, --export
-      and --import, the ownership split between the specification and the
-      tracker) and ADR-245 builds the record and its rules. Building the
-      command raised forks neither settles: which requirements a proposal
-      takes, how requirements are grouped and what happens when groups
-      need each other, which packages --next considers, where the brief and
-      the export go, how a list sits in a CSV cell, how the import tells
-      CSV from JSON, and where a field changed on the wrong side is warned.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; sentence 7 has 44 words, more than 25 for a description; sentence 8 has 38 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 10 has 55 words, more than 25 for a description; sentence 15 has 68 words, more than 25 for a description; sentence 17 has 34 words, more than 25 for a description; sentence 18 has 26 words, more than 25 for a description; sentence 20 has 37 words, more than 25 for a description; sentence 22 has 48 words, more than 25 for a description; sentence 23 has 71 words, more than 25 for a description; sentence 24 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/decision]
+      ADR-242 designs specarch plan. That covers proposals, --next, --brief,
+      --export and --import, and the ownership split between the
+      specification and the tracker. ADR-245 builds the record and its
+      rules. Building the command raised forks that neither settles.
+      - Which requirements does a proposal take?
+      - How are requirements grouped, and what happens when groups need
+        each other?
+      - Which packages does --next consider?
+      - Where do the brief and the export go?
+      - How does a list sit in a CSV cell?
+      - How does the import tell CSV from JSON?
+      - Where is a field changed on the wrong side warned?
     decision: |
-      1. plan proposes for the requirements document progress lists as
-         unplanned: accepted, of a planned release, held by no package that
-         is not withdrawn. --release names one release, which must have a
-         record, and takes with its own requirements the accepted ones that
-         name no release, since such a requirement takes its package's
-         (ADR-245); without it, those are named as left out. A requirement
-         that is not accepted is named as left out too. Each release is
-         proposed on its own, earliest first, so no proposal mixes releases.
-      2. Requirements met by a common element go into one group; a
+      1. plan proposes packages for the requirements that document
+         progress lists as unplanned. These are accepted, of a planned
+         release, and held by no package that is not withdrawn. --release
+         names one release, which must have a record. With its own
+         requirements, it takes the accepted ones that name no release. Such
+         a requirement takes its package's release (ADR-245). Without
+         --release, plan names those as left out. plan also names as left
+         out a requirement that is not accepted. Each release gets its own
+         proposals, earliest first, so no proposal mixes releases.
+      2. Requirements that a common element meets go into one group. A
          decision that satisfies a requirement explains it and builds
-         nothing, so it groups nothing. A requirement no element meets is a
-         group of its own. A group comes after the package that builds an
-         element its elements need (ModelReferences without satisfies,
-         verifies and decidedIn, as work_package_order reads them): a
-         recorded package not withdrawn first, then a package proposed for
-         an earlier release, then a group of the same release. Groups that
-         need each other, directly or through others, are merged into one,
-         and the rest are ordered so a group comes after the groups it
-         needs, the group whose first requirement comes first in the
-         specification first. Each takes the next free WP number, in that
-         order, with status proposed, a title naming at most three of the
-         elements it builds and a why saying how it was grouped.
-      3. --next considers the packages that are planned or ready, by ID as
-         gaps orders IDs (WP-2 before WP-10), and prints the first whose
-         after packages are each done or withdrawn and whose readiness
-         check finds nothing: the reasons work_package_not_ready names,
-         read from the same code whatever the package's status, and the
-         elements work_package_order warns of. When none can start it
-         prints each candidate with what it waits on and exits 1.
+         nothing, so it groups nothing. A requirement that no element meets
+         is a group of its own. A group comes after the package that builds
+         an element that its elements need. plan reads the needs from
+         ModelReferences without satisfies, verifies and decidedIn, as
+         work_package_order reads them. It looks first at a recorded package
+         that is not withdrawn. Then it looks at a package proposed for an
+         earlier release, and then at a group of the same release. Groups
+         that need each other, directly or through others, merge into one.
+         plan orders the rest so that a group comes after the groups that it
+         needs. Among the others, the group whose first requirement comes
+         first in the specification comes first. Each group takes the next
+         free WP number, in that order, with status proposed. Its title
+         names at most three of the elements that it builds. Its why says
+         how it was grouped.
+      3. --next considers the packages that are planned or ready. It
+         takes them by ID, as gaps orders IDs (WP-2 before WP-10). It prints
+         the first package that meets two conditions. Each of its after
+         packages is done or withdrawn. Its readiness check also finds
+         nothing. The check finds the reasons that work_package_not_ready
+         names, read from the same code whatever the package's status. It
+         also finds the elements that work_package_order warns of. When no
+         package can start, --next prints each candidate with what it waits
+         on, and exits 1.
       4. --brief and --export print on standard output, as gaps and
-         decision do; the caller redirects them where it wants them. The
+         decision do. The caller redirects them where it wants them. The
          brief is the same page for a person and an agent.
       5. The export's columns are id, title, release, status, assignedTo,
          estimatedHours, spentHours, after and requirements. A CSV is quoted
-         as RFC 4180 quotes (a cell with a comma, a quote or a line break in
-         double quotes, a quote doubled) and ends each line with LF, not the
-         CRLF RFC 4180 names; a list of IDs sits in one cell separated by a
-         comma and a space;
-         a JSON export holds workPackages, its lists as arrays and the
-         hours as numbers or null. Hours go out in plain decimal form
-         whatever form the record holds them in: YAML reads .5, 1. and +5
-         as numbers and JSON has no such forms (RFC 8259 requires a digit
-         before and after the point and no plus sign), so a record's own
-         text would make the JSON unreadable. An export that cannot be
-         encoded exits 2 with the cause; it never prints a partial or
-         empty file the caller would take for the plan.
-      6. --import reads a file ending in .csv or .json, as the export
-         writes it. A CSV may start with a UTF-8 byte order mark, as a
-         spreadsheet's "CSV UTF-8" writes it; RFC 4180 does not name one,
-         and it is no part of the first column's name, so it is skipped. A column it does not read is named once; a column left
-         out is no opinion. It writes into each record status, assignedTo
-         and effort when the file changes them, the record's other keys,
-         their order and its comments kept, a line comment on a value it
-         changes included, and an empty cell takes the key out; hours are
-         written in plain decimal form. It warns, and writes nothing of that field, at a title,
-         release, after or requirements the file changes (naming both
-         values), at a status that is not a work package's, at hours that
-         are not a positive finite number (a float parser takes NaN and
-         Inf, and neither is a number of hours), at a row with no ID, a second row of an
-         ID and an ID with no record.
-      7. The import's warnings are lines on its own standard output, the
-         file and row they are at first, and exit 0: the validator reads no
-         tracker file, so the problems file cannot hold them, and a plan is
-         never refused (ADR-242).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 69 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/why]
+         as RFC 4180 quotes. A cell with a comma, a quote or a line break is
+         in double quotes, and a quote is doubled. Each line ends with LF,
+         not the CRLF that RFC 4180 names. A list of IDs sits in one cell,
+         separated by a comma and a space. A JSON export holds workPackages,
+         with its lists as arrays and the hours as numbers or null. Hours go
+         out in plain decimal form, whatever form the record holds them in.
+         YAML reads .5, 1. and +5 as numbers, and JSON has no such forms.
+         RFC 8259 requires a digit before and after the point, and no plus
+         sign. So a record's own text would make the JSON unreadable. An
+         export that cannot be encoded exits 2 with the cause. It never
+         prints a partial or empty file that the caller would take for the
+         plan.
+      6. --import reads a file whose name ends in .csv or .json, as the
+         export writes it. A CSV may start with a UTF-8 byte order mark, as
+         a spreadsheet's "CSV UTF-8" writes it. RFC 4180 does not name one,
+         and it is no part of the first column's name. So the import skips
+         it. The import names once a column that it does not read. A column
+         left out is no opinion. The import writes status, assignedTo and
+         effort into each record when the file changes them. It keeps the
+         record's other keys, their order and its comments. That includes a
+         line comment on a value that it changes. An empty cell takes the
+         key out. Hours are written in plain decimal form. The import warns,
+         and writes nothing of that field, in these cases.
+         - A title, release, after or requirements that the file changes.
+           The warning names both values.
+         - A status that is not a work package's.
+         - Hours that are not a positive finite number. A float parser
+           takes NaN and Inf, and neither is a number of hours.
+         - A row with no ID, a second row of an ID, and an ID with no
+           record.
+      7. The import's warnings are lines on its own standard output, with
+         the file and row that they are at first. The import exits 0. The
+         validator reads no tracker file, so the problems file cannot hold
+         them. A plan is never refused (ADR-242).
     why: |
       One definition of an unplanned requirement (document progress,
-      ADR-245) keeps the report and the proposal from disagreeing on what is
+      ADR-245) keeps the report and the proposal in agreement on what is
       left to plan. Grouping by a common built element puts the work on one
-      entity, path or page in one pair of hands, which is what "requirements
-      that satisfy the same subject" means; a decision is reasoning, and
-      grouping by it would merge every requirement one design decision
-      explains. Merging groups that need each other is the only order that
-      a cycle allows without proposing a work_package_cycle, which is an
-      error. --next reads the validator's own checks so that what it calls
-      ready is what validate would accept as ready, and a proposed package
-      is a suggestion nobody has accepted, so it is not taken next.
-      RFC 4180 asks for CRLF to protect a reader that splits records on
-      CRLF only; the trackers' CSV importers and the import's own reader
-      take LF and CRLF alike, the export goes to a terminal or a redirect on
-      a system whose lines end in LF, and the quoting, which is what keeps a
-      comma in a title from splitting a row, is kept as the RFC has it.
-      Standard output keeps the command free of a file layout the analyst
-      did not choose. The ending decides the format because a tracker's
-      export names its own file and both formats are the export's own. A
+      entity, path or page in one pair of hands. That is what "requirements
+      that satisfy the same subject" means. A decision is reasoning.
+      Grouping by it would merge every requirement that one design decision
+      explains. A cycle allows only one order without proposing a
+      work_package_cycle, which is an error. That order is to merge the
+      groups that need each other. --next reads the validator's own checks.
+      So what it calls ready is what validate would accept as ready. A
+      proposed package is a suggestion that nobody has accepted, so --next
+      does not take it. RFC 4180 asks for CRLF to protect a reader that
+      splits records on CRLF only. The trackers' CSV importers and the
+      import's own reader take LF and CRLF alike. The export goes to a
+      terminal or a redirect, on a system whose lines end in LF. The quoting
+      keeps a comma in a title from splitting a row, and it stays as the RFC
+      has it. Standard output keeps the command free of a file layout that
+      the analyst did not choose. The ending decides the format. A tracker's
+      export names its own file, and both formats are the export's own. A
       field changed on the wrong side is said with both values and never
-      taken, so the plan does not drift and nothing is silently dropped
+      taken. So the plan does not drift, and nothing is silently dropped
       (docs/principles.md, the compiler).
     alternatives:
       - option: Propose for proposed requirements too
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/0/why]
         why: |
-          It plans earlier, but a requirement not yet accepted may still
-          change or be rejected, and a package built on it is the work the
+          It plans earlier. But a requirement not yet accepted may still
+          change or be rejected. A package built on it is the work that the
           readiness check would stop anyway.
       - option: One package per element, or per requirement
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/1/why]
         why: |
-          Per element splits one requirement across packages, which
-          work_package_overlap warns; per requirement leaves two requirements
-          on one entity to two people who change the same code.
+          Per element splits one requirement across packages, and
+          work_package_overlap warns about that. Per requirement leaves two
+          requirements on one entity to two people who change the same code.
       - option: Write the brief and the export to files under --out
         why: |
           It saves a redirect, but adds a file layout and a --check to keep
           current for pages that are read once and handed over.
       - option: The import's warnings in the problems file, as rules
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/3/why]
         why: |
           The problems file is what validate finds in the specification and
-          its records; the tracker file is not one of them, and a rule that
-          only one command can raise would be a rule validate never shows.
+          its records. The tracker file is not one of them. A rule that only
+          one command can raise would be a rule that validate never shows.
       - option: Let the tracker add packages on import
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/4/why]
         why: |
-          The specification owns the scope (ADR-242, decision 2); a package
-          made in the tracker names no requirement the specification has
-          checked, so it is warned and proposed or written as a record.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/consequences]
+          The specification owns the scope (ADR-242, decision 2). A package
+          made in the tracker names no requirement that the specification
+          has checked. So the import warns about it, and a person proposes
+          it or writes it as a record.
     consequences: |
-      A specification with no work-package record proposes, exports an
-      empty list and imports nothing. A project manager runs plan, accepts
-      or reshapes the proposals, exports them to the tracker and imports the
-      tracker's statuses back; whoever takes a package reads its brief.
-      Proposals for a specification whose requirements name no release
-      need --release, so a release record comes first.
+      A specification with no work-package record proposes, exports an empty
+      list and imports nothing. A project manager runs plan, and accepts or
+      reshapes the proposals. The project manager exports them to the
+      tracker and imports the tracker's statuses back. The person who takes
+      a package reads its brief. Proposals for a specification whose
+      requirements name no release need --release. So a release record comes
+      first.
     weighs: [QG-1, QG-2]
     satisfies: [SA-143, SA-144, SA-145]
     restsOn: [ADR-242, ADR-245]

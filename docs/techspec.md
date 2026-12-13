@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 81 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 62 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -22660,115 +22660,114 @@ Rests on: [ADR-242](#adr-242-a-specification-states-its-intent-in-the-requiremen
 
 Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-2 (rank 2, interaction-capability).
 
-Alternatives not taken: Propose for proposed requirements too: It plans earlier, but a requirement not yet accepted may still
-change or be rejected, and a package built on it is the work the
-readiness check would stop anyway. One package per element, or per requirement: Per element splits one requirement across packages, which
-work_package_overlap warns; per requirement leaves two requirements
-on one entity to two people who change the same code. Write the brief and the export to files under --out: It saves a redirect, but adds a file layout and a --check to keep
+Alternatives not taken: Propose for proposed requirements too: It plans earlier. But a requirement not yet accepted may still
+change or be rejected. A package built on it is the work that the
+readiness check would stop anyway. One package per element, or per requirement: Per element splits one requirement across packages, and
+work_package_overlap warns about that. Per requirement leaves two
+requirements on one entity to two people who change the same code. Write the brief and the export to files under --out: It saves a redirect, but adds a file layout and a --check to keep
 current for pages that are read once and handed over. The import's warnings in the problems file, as rules: The problems file is what validate finds in the specification and
-its records; the tracker file is not one of them, and a rule that
-only one command can raise would be a rule validate never shows. Let the tracker add packages on import: The specification owns the scope (ADR-242, decision 2); a package
-made in the tracker names no requirement the specification has
-checked, so it is warned and proposed or written as a record.
+its records. The tracker file is not one of them. A rule that only
+one command can raise would be a rule that validate never shows. Let the tracker add packages on import: The specification owns the scope (ADR-242, decision 2). A package
+made in the tracker names no requirement that the specification
+has checked. So the import warns about it, and a person proposes
+it or writes it as a record.
 
-Context: ADR-242 designs specarch plan (proposals, --next, --brief, --export
-and --import, the ownership split between the specification and the
-tracker) and ADR-245 builds the record and its rules. Building the
-command raised forks neither settles: which requirements a proposal
-takes, how requirements are grouped and what happens when groups
-need each other, which packages --next considers, where the brief and
-the export go, how a list sits in a CSV cell, how the import tells
-CSV from JSON, and where a field changed on the wrong side is warned.
+Context: ADR-242 designs specarch plan. That covers proposals, --next, --brief,
+--export and --import, and the ownership split between the
+specification and the tracker. ADR-245 builds the record and its
+rules. Building the command raised forks that neither settles.
+- Which requirements does a proposal take?
+- How are requirements grouped, and what happens when groups need
+  each other?
+- Which packages does --next consider?
+- Where do the brief and the export go?
+- How does a list sit in a CSV cell?
+- How does the import tell CSV from JSON?
+- Where is a field changed on the wrong side warned?
 
-Decision: 1. plan proposes for the requirements document progress lists as
-   unplanned: accepted, of a planned release, held by no package that
-   is not withdrawn. --release names one release, which must have a
-   record, and takes with its own requirements the accepted ones that
-   name no release, since such a requirement takes its package's
-   (ADR-245); without it, those are named as left out. A requirement
-   that is not accepted is named as left out too. Each release is
-   proposed on its own, earliest first, so no proposal mixes releases.
-2. Requirements met by a common element go into one group; a
+Decision: 1. plan proposes packages for the requirements that document
+   progress lists as unplanned. These are accepted, of a planned
+   release, and held by no package that is not withdrawn. --release
+   names one release, which must have a record. With its own
+   requirements, it takes the accepted ones that name no release. Such
+   a requirement takes its package's release (ADR-245). Without
+   --release, plan names those as left out. plan also names as left
+   out a requirement that is not accepted. Each release gets its own
+   proposals, earliest first, so no proposal mixes releases.
+2. Requirements that a common element meets go into one group. A
    decision that satisfies a requirement explains it and builds
-   nothing, so it groups nothing. A requirement no element meets is a
-   group of its own. A group comes after the package that builds an
-   element its elements need (ModelReferences without satisfies,
-   verifies and decidedIn, as work_package_order reads them): a
-   recorded package not withdrawn first, then a package proposed for
-   an earlier release, then a group of the same release. Groups that
-   need each other, directly or through others, are merged into one,
-   and the rest are ordered so a group comes after the groups it
-   needs, the group whose first requirement comes first in the
-   specification first. Each takes the next free WP number, in that
-   order, with status proposed, a title naming at most three of the
-   elements it builds and a why saying how it was grouped.
-3. --next considers the packages that are planned or ready, by ID as
-   gaps orders IDs (WP-2 before WP-10), and prints the first whose
-   after packages are each done or withdrawn and whose readiness
-   check finds nothing: the reasons work_package_not_ready names,
-   read from the same code whatever the package's status, and the
-   elements work_package_order warns of. When none can start it
-   prints each candidate with what it waits on and exits 1.
+   nothing, so it groups nothing. A requirement that no element meets
+   is a group of its own. A group comes after the package that builds
+   an element that its elements need. plan reads the needs from
+   ModelReferences without satisfies, verifies and decidedIn, as
+   work_package_order reads them. It looks first at a recorded package
+   that is not withdrawn. Then it looks at a package proposed for an
+   earlier release, and then at a group of the same release. Groups
+   that need each other, directly or through others, merge into one.
+   plan orders the rest so that a group comes after the groups that it
+   needs. Among the others, the group whose first requirement comes
+   first in the specification comes first. Each group takes the next
+   free WP number, in that order, with status proposed. Its title
+   names at most three of the elements that it builds. Its why says
+   how it was grouped.
+3. --next considers the packages that are planned or ready. It
+   takes them by ID, as gaps orders IDs (WP-2 before WP-10). It prints
+   the first package that meets two conditions. Each of its after
+   packages is done or withdrawn. Its readiness check also finds
+   nothing. The check finds the reasons that work_package_not_ready
+   names, read from the same code whatever the package's status. It
+   also finds the elements that work_package_order warns of. When no
+   package can start, --next prints each candidate with what it waits
+   on, and exits 1.
 4. --brief and --export print on standard output, as gaps and
-   decision do; the caller redirects them where it wants them. The
+   decision do. The caller redirects them where it wants them. The
    brief is the same page for a person and an agent.
 5. The export's columns are id, title, release, status, assignedTo,
    estimatedHours, spentHours, after and requirements. A CSV is quoted
-   as RFC 4180 quotes (a cell with a comma, a quote or a line break in
-   double quotes, a quote doubled) and ends each line with LF, not the
-   CRLF RFC 4180 names; a list of IDs sits in one cell separated by a
-   comma and a space;
-   a JSON export holds workPackages, its lists as arrays and the
-   hours as numbers or null. Hours go out in plain decimal form
-   whatever form the record holds them in: YAML reads .5, 1. and +5
-   as numbers and JSON has no such forms (RFC 8259 requires a digit
-   before and after the point and no plus sign), so a record's own
-   text would make the JSON unreadable. An export that cannot be
-   encoded exits 2 with the cause; it never prints a partial or
-   empty file the caller would take for the plan.
-6. --import reads a file ending in .csv or .json, as the export
-   writes it. A CSV may start with a UTF-8 byte order mark, as a
-   spreadsheet's "CSV UTF-8" writes it; RFC 4180 does not name one,
-   and it is no part of the first column's name, so it is skipped. A column it does not read is named once; a column left
-   out is no opinion. It writes into each record status, assignedTo
-   and effort when the file changes them, the record's other keys,
-   their order and its comments kept, a line comment on a value it
-   changes included, and an empty cell takes the key out; hours are
-   written in plain decimal form. It warns, and writes nothing of that field, at a title,
-   release, after or requirements the file changes (naming both
-   values), at a status that is not a work package's, at hours that
-   are not a positive finite number (a float parser takes NaN and
-   Inf, and neither is a number of hours), at a row with no ID, a second row of an
-   ID and an ID with no record.
-7. The import's warnings are lines on its own standard output, the
-   file and row they are at first, and exit 0: the validator reads no
-   tracker file, so the problems file cannot hold them, and a plan is
-   never refused (ADR-242).
+   as RFC 4180 quotes. A cell with a comma, a quote or a line break is
+   in double quotes, and a quote is doubled. Each line ends with LF,
+   not the CRLF that RFC 4180 names. A list of IDs sits in one cell,
+   separated by a comma and a space. A JSON export holds workPackages,
+   with its lists as arrays and the hours as numbers or null. Hours go
+   out in plain decimal form, whatever form the record holds them in.
+   YAML reads .5, 1. and +5 as numbers, and JSON has no such forms.
+   RFC 8259 requires a digit before and after the point, and no plus
+   sign. So a record's own text would make the JSON unreadable. An
+   export that cannot be encoded exits 2 with the cause. It never
+   prints a partial or empty file that the caller would take for the
+   plan.
+6. --import reads a file whose name ends in .csv or .json, as the
+   export writes it. A CSV may start with a UTF-8 byte order mark, as
+   a spreadsheet's "CSV UTF-8" writes it. RFC 4180 does not name one,
+   and it is no part of the first column's name. So the import skips
+   it. The import names once a column that it does not read. A column
+   left out is no opinion. The import writes status, assignedTo and
+   effort into each record when the file changes them. It keeps the
+   record's other keys, their order and its comments. That includes a
+   line comment on a value that it changes. An empty cell takes the
+   key out. Hours are written in plain decimal form. The import warns,
+   and writes nothing of that field, in these cases.
+   - A title, release, after or requirements that the file changes.
+     The warning names both values.
+   - A status that is not a work package's.
+   - Hours that are not a positive finite number. A float parser
+     takes NaN and Inf, and neither is a number of hours.
+   - A row with no ID, a second row of an ID, and an ID with no
+     record.
+7. The import's warnings are lines on its own standard output, with
+   the file and row that they are at first. The import exits 0. The
+   validator reads no tracker file, so the problems file cannot hold
+   them. A plan is never refused (ADR-242).
 
-Consequences: A specification with no work-package record proposes, exports an
-empty list and imports nothing. A project manager runs plan, accepts
-or reshapes the proposals, exports them to the tracker and imports the
-tracker's statuses back; whoever takes a package reads its brief.
-Proposals for a specification whose requirements name no release
-need --release, so a release record comes first.
+Consequences: A specification with no work-package record proposes, exports an empty
+list and imports nothing. A project manager runs plan, and accepts or
+reshapes the proposals. The project manager exports them to the
+tracker and imports the tracker's statuses back. The person who takes
+a package reads its brief. Proposals for a specification whose
+requirements name no release need --release. So a release record comes
+first.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 38 words, more than 25 for a description; sentence 7 has 44 words, more than 25 for a description; sentence 8 has 38 words, more than 25 for a description; sentence 9 has 32 words, more than 25 for a description; sentence 10 has 55 words, more than 25 for a description; sentence 15 has 68 words, more than 25 for a description; sentence 17 has 34 words, more than 25 for a description; sentence 18 has 26 words, more than 25 for a description; sentence 20 has 37 words, more than 25 for a description; sentence 22 has 48 words, more than 25 for a description; sentence 23 has 71 words, more than 25 for a description; sentence 24 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 46 words, more than 25 for a description; sentence 4 has 35 words, more than 25 for a description; sentence 5 has 69 words, more than 25 for a description; sentence 8 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/3/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/alternatives/4/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-246.yaml#/decisions/ADR-246/consequences]
-
-**Insight:** One definition of an unplanned requirement (document progress, ADR-245) keeps the report and the proposal from disagreeing on what is left to plan. Grouping by a common built element puts the work on one entity, path or page in one pair of hands, which is what "requirements that satisfy the same subject" means; a decision is reasoning, and grouping by it would merge every requirement one design decision explains. Merging groups that need each other is the only order that a cycle allows without proposing a work_package_cycle, which is an error. --next reads the validator's own checks so that what it calls ready is what validate would accept as ready, and a proposed package is a suggestion nobody has accepted, so it is not taken next. RFC 4180 asks for CRLF to protect a reader that splits records on CRLF only; the trackers' CSV importers and the import's own reader take LF and CRLF alike, the export goes to a terminal or a redirect on a system whose lines end in LF, and the quoting, which is what keeps a comma in a title from splitting a row, is kept as the RFC has it. Standard output keeps the command free of a file layout the analyst did not choose. The ending decides the format because a tracker's export names its own file and both formats are the export's own. A field changed on the wrong side is said with both values and never taken, so the plan does not drift and nothing is silently dropped (docs/principles.md, the compiler).
+**Insight:** One definition of an unplanned requirement (document progress, ADR-245) keeps the report and the proposal in agreement on what is left to plan. Grouping by a common built element puts the work on one entity, path or page in one pair of hands. That is what "requirements that satisfy the same subject" means. A decision is reasoning. Grouping by it would merge every requirement that one design decision explains. A cycle allows only one order without proposing a work_package_cycle, which is an error. That order is to merge the groups that need each other. --next reads the validator's own checks. So what it calls ready is what validate would accept as ready. A proposed package is a suggestion that nobody has accepted, so --next does not take it. RFC 4180 asks for CRLF to protect a reader that splits records on CRLF only. The trackers' CSV importers and the import's own reader take LF and CRLF alike. The export goes to a terminal or a redirect, on a system whose lines end in LF. The quoting keeps a comma in a title from splitting a row, and it stays as the RFC has it. Standard output keeps the command free of a file layout that the analyst did not choose. The ending decides the format. A tracker's export names its own file, and both formats are the export's own. A field changed on the wrong side is said with both values and never taken. So the plan does not drift, and nothing is silently dropped (docs/principles.md, the compiler).
 
 ### ADR-247: Seven design security rules warn, at the element to change and in the problems file, about weaknesses a specification shows before code exists - object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only - read from the design's structure and four keywords (a requirement's controls, an entity's appendOnly, atRest hashed and a secret setting's rotation), each tagged security in the SARIF log under a name that stays
 
@@ -22778,129 +22777,126 @@ Rests on: [ADR-065](#adr-065-every-problem-is-one-record-listed-in-one-problems-
 
 Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-2 (rank 2, interaction-capability).
 
-Alternatives not taken: Errors, so a specification with a weakness is invalid: It forces attention, but a weakness may be taken on purpose and
-an error blocks every generator over the whole specification for
-one entry, which the compiler rule rules out. Read a requirement's statement for words such as audit or separation: It needs no keyword, but it matches by words in one language,
-misses a statement worded otherwise and fires on one that only
-mentions the word; ambiguity is an error by the Low IQ Tax. A keyword for raw SQL on a data access: The design names no stack, and how a query is written is the
-implementation file's; a query the caller sends is what the
-design can see, so the rule reads parameters and body properties. atRest encrypted for a password, as for any credential: Encryption can be undone with the key, so whoever holds the key
-reads every password; a password is only compared, so a one-way
-hash is the storage NIST SP 800-63B asks for. A SARIF property of SpecArch's own, such as specarchSecurity: A reader would need to know it; properties.tags with security is
+Alternatives not taken: Errors, so a specification with a weakness is invalid: It forces attention. But a weakness may be taken on purpose. An
+error blocks every generator over the whole specification for one
+entry, and the compiler rule rules that out. Read a requirement's statement for words such as audit or separation: It needs no keyword. But it matches by words in one language. It
+misses a statement worded otherwise, and it fires on one that only
+mentions the word. Ambiguity is an error by the Low IQ Tax. A keyword for raw SQL on a data access: The design names no stack, and how a query is written is the
+implementation file's choice. The design can see a query that the
+caller sends. So the rule reads parameters and body properties. atRest encrypted for a password, as for any credential: Encryption can be undone with the key, so the person who holds the
+key reads every password. A password is only compared. So a
+one-way hash is the storage that NIST SP 800-63B asks for. A SARIF property of SpecArch's own, such as specarchSecurity: A reader would need to know it; properties.tags with security is
 what SARIF readers already group by. duties_unseparated also at a workflow approver who holds the permission that starts the workflow: A workflow already refuses a requester who approves their own
-request, a case derived for every approval step, so one person
-holding both permissions never approves their own request; the
-warning would ask for a set the design does not need. refusal_reveals_record also at a keyed operation over a row-limited entity that declares no 404: The derivation already answers a key outside the row policy as not
-found, listed 404 or not, so the design says nothing that reveals
-the record; the warning would ask for a line that changes nothing. Warn about query parameters in a request body under every name: A body's order, condition or fields is as often a value of the
-record (a purchase order, the condition of a copy) as part of a
-query, so it would warn about ordinary records.
+request, a case derived for every approval step. So one person who
+holds both permissions never approves their own request. The
+warning would ask for a set that the design does not need. refusal_reveals_record also at a keyed operation over a row-limited entity that declares no 404: The derivation already answers a key outside the row policy as not
+found, listed 404 or not. So the design says nothing that reveals
+the record. The warning would ask for a line that changes nothing. Warn about query parameters in a request body under every name: A body's order, condition or fields is as often a value of the
+record as part of a query. Examples are a purchase order and the
+condition of a copy. So the rule would warn about ordinary
+records.
 
 Context: The owner asks that a specification be checked for design
-vulnerabilities before any code is written: an operation that reaches
-any record by its key, an internal sequence number handed to callers,
-a refusal that tells whether a record exists, a query built from what
-a caller sends, roles with no separation of duties where a requirement
-asks for it, a secret kept as it is, and an audit trail that can be
-changed. A tool that reads the problems file beside its findings in
-the code cites a finding by its rule, so the names must stay.
+vulnerabilities before anyone writes code. These are the
+vulnerabilities.
+- An operation that reaches any record by its key.
+- An internal sequence number handed to callers.
+- A refusal that tells whether a record exists.
+- A query built from what a caller sends.
+- Roles with no separation of duties where a requirement asks for
+  it.
+- A secret kept as it is.
+- An audit trail that can be changed.
+A tool reads the problems file beside its findings in the code. It
+cites a finding by its rule, so the names must stay.
 
-Building the rules raised forks: whether they are errors or warnings,
-what "no permission" means when public and signedIn exist, how a
-requirement asks for a control without matching its words, where raw
-SQL shows in a design that names no stack, how a password is kept,
-how long a secret lives, and how SARIF marks a security rule.
+Building the rules raised forks.
+- Are they errors or warnings?
+- What does "no permission" mean when public and signedIn exist?
+- How does a requirement ask for a control without matching its
+  words?
+- Where does raw SQL show in a design that names no stack?
+- How is a password kept?
+- How long does a secret live?
+- How does SARIF mark a security rule?
 
-Decision: 1. Each rule is a warning at the element to change, so a
+Decision: 1. Each rule is a warning at the element to change. So a
    specification with a weakness still reads whole and is valid (the
-   compiler rule of docs/principles.md); the names are stable, listed
-   once in the Rule enum, and the problems file's SARIF log lists each
-   used under tool.driver.rules with properties.tags [security].
-2. object_unscoped: an operation that reaches one record by its key in
-   the path - a parameter <entity>Id, or id on an operation whose
-   entity is known - whose permission every caller holds (signedIn,
-   or public on anything but a read) and whose entity no role limits
-   with a row policy, the tenant's derived rule included. It points at
-   the permission. A public read is open on purpose; what it shows is
-   sensitivity_exposed's to judge.
-3. internal_key_exposed: a path or query parameter named as an
-   identifier (id, or ending in Id, ID or _id) whose schema is a whole
-   number, and a request body or response that carries an entity's
-   whole-number primary key or a whole-number field named as an
-   identifier. It points at the parameter, the request body or the
-   response, once per place.
-4. refusal_reveals_record: a 403 on an operation that reaches one
-   record by its key when every caller holds its permission, since the
-   403 can only be about that record. A missing 404 is not warned: a
-   key no record has, and one outside a row policy, are derived as
-   refused as not found whether or not the operation lists a 404
-   (ADR-095).
-5. query_from_caller: a parameter named as the field to sort by, a
-   filter, the fields to return or a query, and a request body
-   property named as a query, whose schema lists no values it allows
-   (no enum or const, no $ref, not a boolean or number, not an object
-   closed with additionalProperties false). The design names no stack,
-   so raw SQL shows as a query a caller sends, not as a library call.
-   A body property named order, condition or fields is read as a
+   compiler rule of docs/principles.md). The names are stable, and the
+   Rule enum lists them once. The problems file's SARIF log lists each
+   rule used under tool.driver.rules, with properties.tags [security].
+2. object_unscoped warns at an operation that reaches one record by
+   its key in the path. The key is a parameter <entity>Id, or id on an
+   operation whose entity is known. Every caller holds the operation's
+   permission (signedIn, or public on anything but a read). No role
+   limits its entity with a row policy, the tenant's derived rule
+   included. The warning points at the permission. A public read is
+   open on purpose. What it shows is for sensitivity_exposed to judge.
+3. internal_key_exposed warns at a path or query parameter named as
+   an identifier whose schema is a whole number. A name such as id, or
+   one ending in Id, ID or _id, is an identifier. It also warns at a
+   request body or a response that carries a whole-number identifier.
+   That is an entity's whole-number primary key, or a whole-number
+   field named as an identifier. It points at the parameter, the
+   request body or the response, once per place.
+4. refusal_reveals_record warns at a 403 on an operation that
+   reaches one record by its key, when every caller holds its
+   permission. The 403 can then only be about that record. A missing
+   404 is not warned. A key that no record has is derived as refused
+   as not found. So is a key outside a row policy. This holds whether
+   or not the operation lists a 404 (ADR-095).
+5. query_from_caller warns at a parameter named as the field to
+   sort by, a filter, the fields to return or a query. It also warns
+   at a request body property named as a query. In both cases, the
+   schema lists no values that it allows. That means no enum or const,
+   no $ref, not a boolean or number, and not an object closed with
+   additionalProperties false. The design names no stack. So raw SQL
+   shows as a query that a caller sends, not as a library call. The
+   rule reads a body property named order, condition or fields as a
    value of the record.
-6. duties_unseparated: a requirement whose controls list
-   separationOfDuties that no set under separationOfDuties satisfies,
-   and a permission that satisfies it and no satisfying set names. A
-   workflow's approval step is left alone: its derived case already
-   refuses a requester who approves their own request.
-7. secret_unprotected: an entity's field of sensitivity credential, or
-   named as one (password, passphrase, secret, apiKey, privateKey,
-   accessToken, refreshToken at the end) with no sensitivity, that has
-   no atRest; and a setting marked secret with no rotation. It holds
-   for a file on meta-model 1.0 or later, whose schema has hashed
-   and rotation; an earlier file is not warned, as problem_missing
-   is not (ADR-244), and specarch upgrade moves it.
-8. audit_not_append_only: a requirement whose controls list
-   auditTrail that no entity and no securityEvents satisfies, an entity
-   that satisfies it and is not appendOnly, and an appendOnly entity
-   with soft deletion, with transitions (a move from one state to
-   another changes the record), or that an operation or a command
-   changes or deletes (a PUT, PATCH or DELETE on it, or an
-   operation's or a command's guard naming it).
-9. Four keywords give the rules what to read: a requirement's
-   controls (separationOfDuties, auditTrail), an entity's appendOnly:
-   true, atRest: hashed beside encrypted, and a secret setting's
-   rotation, a duration. A hashed field is never a key, unique,
-   searched, filtered or sorted (at_rest and list_of), and the sql
-   generator reports one rather than writing a plain column.
+6. duties_unseparated warns at a requirement whose controls list
+   separationOfDuties that no set under separationOfDuties satisfies.
+   It also warns at a permission that satisfies such a requirement and
+   that no satisfying set names. The rule leaves a workflow's approval
+   step alone. Its derived case already refuses a requester who
+   approves their own request.
+7. secret_unprotected warns at an entity's field that has no atRest
+   and is a credential. Such a field has sensitivity credential, or no
+   sensitivity and a credential name. The names are password,
+   passphrase, secret, apiKey, privateKey, accessToken and
+   refreshToken, at the end of the name. It also warns at a setting
+   marked secret with no rotation. It holds for a file on meta-model
+   1.0 or later, whose schema has hashed and rotation. An earlier file
+   is not warned, as problem_missing is not (ADR-244). specarch
+   upgrade moves it.
+8. audit_not_append_only warns at a requirement whose controls list
+   auditTrail that no entity and no securityEvents satisfies. It also
+   warns at an entity that satisfies such a requirement and is not
+   appendOnly. It also warns at an appendOnly entity in these cases.
+   - It has soft deletion.
+   - It has transitions. A move from one state to another changes
+     the record.
+   - An operation or a command changes or deletes it. That is a PUT,
+     PATCH or DELETE on it, or an operation's or a command's guard
+     that names it.
+9. Four keywords give the rules what to read. These are a
+   requirement's controls (separationOfDuties, auditTrail) and an
+   entity's appendOnly: true. They are also atRest: hashed beside
+   encrypted, and a secret setting's rotation, a duration. A hashed
+   field is never a key, unique, searched, filtered or sorted (at_rest
+   and list_of). The sql generator reports such a field, and does not
+   write a plain column.
 
-Consequences: A specification without controls, appendOnly, rotation or hashed
-reads as before, and warns only where its structure shows one of the
-seven weaknesses: the examples warn where an internal sequence number
-is in a URL or a response and where a secret setting has no rotation.
-The rules' names are the interface a tool that traces a finding into
-the code cites, so a rename is a breaking change of the problems
-file. Storing a hashed field is not written by the sql generator yet:
-it reports such a field and writes no column for it.
+Consequences: A specification without controls, appendOnly, rotation or hashed reads
+as before. It warns only where its structure shows one of the seven
+weaknesses. The examples warn where an internal sequence number is in
+a URL or a response. They also warn where a secret setting has no
+rotation. A tool that traces a finding into the code cites the rules'
+names as its interface. So a rename is a breaking change of the
+problems file. The sql generator does not yet write the storage of a
+hashed field. It reports such a field and writes no column for it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 74 words, more than 25 for a description; sentence 3 has 59 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 53 words, more than 25 for a description; sentence 5 has 45 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 33 words, more than 25 for a description; sentence 9 has 53 words, more than 25 for a description; sentence 14 has 36 words, more than 25 for a description; sentence 15 has 32 words, more than 25 for a description; sentence 16 has 68 words, more than 25 for a description; sentence 17 has 28 words, more than 25 for a description; sentence 18 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 51 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 2 is in the passive voice ("be matched by"); put who acts first; sentence 3 has 38 words, more than 25 for a description; sentence 3 is in the passive voice ("are held by"); put who acts first; sentence 4 has 37 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 9 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/2/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/3/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/5/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/6/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/alternatives/7/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-247.yaml#/decisions/ADR-247/consequences]
-
-**Insight:** A warning keeps the promise that a specification is read whole and that a weakness is marked where it is, not a reason to stop reading; a weakness is a judgement the designer may have taken on purpose (a catalogue every signed-in reader sees), so refusing the specification would be wrong. The structure already says who may call an operation, which rows a role reaches and what a response carries, so six of the rules read it as it is; a requirement's wording would have to be matched by words in one language, which the Low IQ Tax rules out as ambiguity, so a requirement names the control it asks for as a keyword. signedIn and public are held by every caller, so an operation with either has no permission in the sense of OWASP's broken object level authorisation; a role-granted permission or a row policy is the scope that answers it. RFC 9110 lets a server hide that a record exists by answering 404, and a row policy already does so (ADR-095), so a design that declares a 403 where only the record could be refused contradicts itself. A sequence number in a URL lets a caller count through records nobody gave it; the design's own generatedDefault identifier gives the public key. A password is checked, never read back, so the right storage is a salted one-way hash, not encryption (NIST SP 800-63B); encryption stays for a secret the system must send on. A secret's cryptoperiod (NIST SP 800-57 Part 1) bounds how long a leaked value stays good. An audit trail that can be changed proves nothing, so the entity that keeps it says it is written once. SARIF's property bag is where a rule's tags go; security is the tag code scanning tools group by, so a reader sorts these beside its own security findings with no key of SpecArch's own (ADR-156 keeps the result keys as they are).
+**Insight:** A warning keeps the promise that a specification is read whole. It marks a weakness where it is, and it is not a reason to stop reading. A weakness is a judgement that the designer may have taken on purpose (a catalogue that every signed-in reader sees). So refusing the specification would be wrong. The structure already says who may call an operation, which rows a role reaches and what a response carries. So six of the rules read it as it is. A rule that read a requirement's wording would have to match words in one language. The Low IQ Tax rules that out as ambiguity. So a requirement names the control that it asks for as a keyword. Every caller holds signedIn and public. So an operation with either has no permission, in the sense of OWASP's broken object level authorisation. A role-granted permission or a row policy is the scope that answers it. RFC 9110 lets a server hide that a record exists by answering 404. A row policy already does so (ADR-095). So a design that declares a 403 where only the record could be refused contradicts itself. A sequence number in a URL lets a caller count through records that nobody gave it. The design's own generatedDefault identifier gives the public key. A password is checked, and never read back. So the right storage is a salted one-way hash, not encryption (NIST SP 800-63B). Encryption stays for a secret that the system must send on. A secret's cryptoperiod (NIST SP 800-57 Part 1) bounds how long a leaked value stays good. An audit trail that can be changed proves nothing. So the entity that keeps it says that it is written once. SARIF's property bag is where a rule's tags go. security is the tag that code scanning tools group by. So a reader sorts these beside its own security findings, with no key of SpecArch's own. ADR-156 keeps the result keys as they are.
 
 **Note:** From OWASP API Security Top 10, 2023, clause API1:2023: Broken object level authorisation: an endpoint that takes an object's identifier must check that the caller may act on that object, or a caller reaches other users' objects by changing the identifier. <https://owasp.org/API-Security/editions/2023/en/0x11-t10/>
 

@@ -4,204 +4,204 @@ decisions:
     title: specarch document brd writes the business requirements document in Markdown, and specarch document pdf writes four PDF books - brd, requirements, technical and qa - rendered by SpecArch's own PDF writer from the Markdown the document targets write, with front matter from the specification and its records, a table of contents, bookmarks, linked ids, the marks of every problem and gap with one list of them, tagged structure on A4 and the same bytes for the same input
     status: accepted
     date: "2026-11-22"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; sentence 2 has 49 words, more than 25 for a description; sentence 3 has 35 words, more than 25 for a description; sentence 3 is in the passive voice ("be read by"); put who acts first; sentence 5 has 54 words, more than 25 for a description; sentence 6 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/context]
     context: |
-      The owner asks for the formal documents of a project as PDF, built
-      from the specification so they never drift from it: a business
-      requirements document, a requirements specification, a technical
-      specification and a test document. The Markdown documents already
-      hold most of it (requirements, traceability, techspec, deployment,
-      operations, testplan), with the Problem, Open question, Open change
-      request, Draft and Stakeholders unconfirmed paragraphs placed at the
-      entries they concern; no document is the business requirements
-      document, whose order ISO/IEC/IEEE 29148 gives in its clause 9.3.
+      The owner asks for the formal documents of a project as PDF. They are
+      built from the specification, so they never drift from it. They are a
+      business requirements document, a requirements specification, a
+      technical specification and a test document. The Markdown documents
+      already hold most of it (requirements, traceability, techspec,
+      deployment, operations, testplan). They place the Problem, Open
+      question, Open change request, Draft and Stakeholders unconfirmed
+      paragraphs at the entries that they concern. No document is the
+      business requirements document. ISO/IEC/IEEE 29148 gives the order of
+      that document in its clause 9.3.
 
-      A PDF a customer files has to print on A4, carry real text a reader
-      can search and copy, and, to be read by assistive technology, a
-      logical structure (a tagged PDF) with its language. SpecArch is a
-      public Go program with no Node.js, and every library it takes must
-      be under an OSI licence, permissive or MPL-2.0. The Go PDF libraries
-      under such a licence (the gofpdf family and its forks, gopdf, maroto
-      on top of gofpdf, pdfcpu) lay out text or edit existing files, and
-      none writes the structure tree a tagged PDF needs; the ones that do
-      are under the GPL or the AGPL, or need a commercial key. A document
-      that is checked with --check and approved has to be the same bytes
-      on every run, so nothing in it may come from the clock.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 86 words, more than 25 for a description; sentence 5 has 58 words, more than 25 for a description; sentence 6 has 67 words, more than 25 for a description; sentence 7 has 36 words, more than 25 for a description; sentence 8 has 40 words, more than 25 for a description; sentence 9 has 43 words, more than 25 for a description; sentence 9 is in the passive voice ("is written by"); put who acts first; sentence 11 has 38 words, more than 25 for a description; sentence 12 has 26 words, more than 25 for a description; sentence 13 has 47 words, more than 25 for a description; sentence 14 has 34 words, more than 25 for a description; sentence 15 has 41 words, more than 25 for a description; sentence 16 has 55 words, more than 25 for a description; sentence 18 has 52 words, more than 25 for a description; sentence 19 has 34 words, more than 25 for a description; sentence 21 has 29 words, more than 25 for a description; sentence 22 has 32 words, more than 25 for a description; sentence 23 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/decision]
+      A customer files a PDF, and that PDF has to print on A4. It has to
+      carry real text that a reader can search and copy. Assistive
+      technology reads it only with a logical structure (a tagged PDF) and
+      its language. SpecArch is a public Go program with no Node.js. Every
+      library that it takes must be under an OSI licence, permissive or
+      MPL-2.0. Some Go PDF libraries are under such a licence. These are the
+      gofpdf family and its forks, gopdf, maroto on top of gofpdf, and
+      pdfcpu. They lay out text or edit existing files. None writes the
+      structure tree that a tagged PDF needs. The libraries that do are
+      under the GPL or the AGPL, or need a commercial key. A document that
+      --check checks and a person approves has to be the same bytes on every
+      run. So nothing in it may come from the clock.
     decision: |
-      1. The command stays specarch document: brd and pdf are two more
-         values of DocumentTarget, written into the folder the target owns
-         like every other, with --out, --check, --dry-run, --audience and
-         --language as they are. brd writes brd.md. pdf writes brd.pdf,
-         requirements.pdf, technical.pdf and qa.pdf into its folder, the
-         four at once, so one implementation file entry and one --check
-         cover them.
+      1. The command stays specarch document. brd and pdf are two more
+         values of DocumentTarget. Each writes into the folder that the
+         target owns, like every other target. --out, --check, --dry-run,
+         --audience and --language stay as they are. brd writes brd.md. pdf
+         writes brd.pdf, requirements.pdf, technical.pdf and qa.pdf into its
+         folder, the four at once. So one implementation file entry and one
+         --check cover them.
       2. brd.md follows the business requirements specification of
-         ISO/IEC/IEEE 29148 (9.3): the purpose (the description and the
-         owners), the intent parts the specification states - problem,
-         goals, out of scope, quality goals - with a part it does not
-         state said so and its key named, the stakeholders, the needs with
-         the requirements refining each, the business requirements (each
-         requirement's statement, priority, status, the needs it refines
-         and the goals those serve, without design or test links, which
-         are the requirements specification's), the constraints, the
-         assumptions and the glossary.
-      3. A book is made from the Markdown the document targets write for
-         the same specification, state, audience and language, never from
-         text of its own: brd.pdf from brd; requirements.pdf from
-         requirements and traceability; technical.pdf from techspec,
-         deployment and operations; qa.pdf from testplan and traceability,
-         whose matrix of what verifies each requirement and whose gaps are
-         the requirement-to-test coverage. A book opens with front matter,
-         written as Markdown too so it is translated like the rest: the
-         book's title, the specification's title, version, date, status
-         (the approval sentence and the open must and should questions),
-         owners, the root file and meta-model it was made from, and the
-         change history, one row per release record newest first with its
-         version, status, date and the changes it includes. The date is
-         the approval's when the version is approved, else the date of the
-         release record of that version, else the front matter says the
-         version is not dated and marks it as a gap. A table of contents
-         of the headings down to the third level, with page numbers, comes
-         next, its last entry the Problems and gaps list, which ends the
-         book, so a reader of the printed book finds the list's page.
-      4. The PDF is written by SpecArch's own writer on the standard
-         library, with the Go fonts (regular, bold, italic and mono, from
-         golang.org/x/image, BSD-3-Clause) embedded as subsets, as CID
-         fonts with Identity-H encoding and a ToUnicode map, so every
-         character is real text. A character none of the fonts has is
-         written as its code point in brackets, never dropped. The writer
-         reads the Markdown the documents use: headings, paragraphs,
-         lists, tables, fenced blocks, block quotes, bold, italic, code
-         spans, links and autolinks; an HTML comment is left out and any
-         other line is printed as it is.
-      5. Each page is A4 (595.28 by 841.89 points) with 20 mm margins; the
-         header names the book and the footer the page, both marked as
-         artifacts. The file is tagged: the catalogue says it is marked
-         and names the document's language, and the structure tree holds
-         Document, H1 to H6, P, L, LI, LBody, Table, TR, TH, TD, Code,
-         Link with its annotation, TOC and TOCI, each holding its marked
+         ISO/IEC/IEEE 29148 (9.3). It holds these parts.
+         - The purpose: the description and the owners.
+         - The intent parts that the specification states: problem, goals,
+           out of scope, quality goals. A part that it does not state is
+           said so, with its key named.
+         - The stakeholders, and the needs with the requirements that
+           refine each.
+         - The business requirements. Each shows the requirement's
+           statement, priority and status, the needs that it refines and the
+           goals that those serve. It has no design or test links, because
+           those belong to the requirements specification.
+         - The constraints, the assumptions and the glossary.
+      3. A book is made from the Markdown that the document targets write
+         for the same specification, state, audience and language. It is
+         never made from text of its own. brd.pdf comes from brd.
+         requirements.pdf comes from requirements and traceability.
+         technical.pdf comes from techspec, deployment and operations.
+         qa.pdf comes from testplan and traceability. The traceability
+         matrix of what verifies each requirement, and its gaps, are the
+         requirement-to-test coverage. A book opens with front matter. It is
+         written as Markdown too, so it is translated like the rest. It
+         holds the book's title, and the specification's title, version and
+         date. It holds the status, that is the approval sentence and the
+         open must and should questions. It holds the owners, and the root
+         file and meta-model that it was made from. It holds the change
+         history, one row per release record, newest first. Each row has its
+         version, status, date and the changes that it includes. When the
+         version is approved, the date is the approval's date. Else it is
+         the date of the release record of that version. Else the front
+         matter says that the version is not dated, and marks that as a gap.
+         Next comes a table of contents of the headings down to the third
+         level, with page numbers. Its last entry is the Problems and gaps
+         list, which ends the book. So a reader of the printed book finds
+         the list's page.
+      4. SpecArch's own writer, on the standard library, writes the PDF.
+         It embeds the Go fonts (regular, bold, italic and mono, from
+         golang.org/x/image, BSD-3-Clause) as subsets. They are CID fonts
+         with Identity-H encoding and a ToUnicode map, so every character is
+         real text. A character that none of the fonts has is written as its
+         code point in brackets, and never dropped. The writer reads the
+         Markdown that the documents use. That is headings, paragraphs,
+         lists, tables, fenced blocks and block quotes. It is also bold,
+         italic, code spans, links and autolinks. An HTML comment is left
+         out, and any other line is printed as it is.
+      5. Each page is A4 (595.28 by 841.89 points) with 20 mm margins.
+         The header names the book and the footer names the page, both
+         marked as artifacts. The file is tagged. The catalogue says that it
+         is marked, and names the document's language. The structure tree
+         holds Document, H1 to H6, P, L, LI, LBody, Table, TR, TH, TD, Code,
+         Link with its annotation, TOC and TOCI. Each holds its marked
          content by page. Each heading is a bookmark (the outline down to
-         the fourth level) and a named destination; a table that crosses
-         a page repeats its header row; a word wider than its column is
+         the fourth level) and a named destination. A table that crosses a
+         page repeats its header row. A word wider than its column is
          broken.
-      6. Links: a link to a heading of the same document or of another
-         document in the book goes to that heading, with the anchors of
-         each document kept apart, since two documents of a book have
-         headings of the same name. An element's id - a key under one of
-         the specification's sections holding a digit or a hyphen, so an
-         ordinary word is never one - becomes a link wherever it is a word
-         of a sentence or a table cell, to the first heading whose text is
-         that id, else the first table row it starts. A link to a file or
-         heading outside the book is printed with its target in brackets.
-      7. Every Problem, Open question, Open change request, Draft and
+      6. These are the links. A link to a heading of the same document,
+         or of another document in the book, goes to that heading. The
+         anchors of each document stay apart, since two documents of a book
+         can have headings of the same name. An element's id is a key under
+         one of the specification's sections that holds a digit or a hyphen.
+         So an ordinary word is never one. An id becomes a link wherever it
+         is a word of a sentence or a table cell. It links to the first
+         heading whose text is that id, else to the first table row that it
+         starts. A link to a file or heading outside the book is printed
+         with its target in brackets.
+      7. Some paragraphs are drawn as a marked box at their entry. These
+         are every Problem, Open question, Open change request, Draft and
          Stakeholders unconfirmed paragraph, and every gap of the front
-         matter, is drawn as a marked box at its entry and listed, in the
-         order of the book, in its Problems and gaps list, the mark and
-         the entry each linking to the other. The list groups the marks
-         under the first heading of their document, and the front
-         matter's under Front matter: its first heading is the book's
-         title, which the first document's own heading may repeat. An invalid specification
-         gets its four books, and the run exits 1 as every document does
+         matter. Each one is also listed, in the order of the book, in the
+         book's Problems and gaps list. The mark and the entry each link to
+         the other. The list groups the marks under the first heading of
+         their document. It groups the front matter's marks under Front
+         matter. Its first heading is the book's title, which the first
+         document's own heading may repeat. An invalid specification gets
+         its four books, and the run exits 1, as every document does
          (ADR-065).
-      8. A Mermaid block is printed as its source in a labelled box: no Go
-         renderer of Mermaid exists, and the html target draws the
-         entity diagram and the workflows.
-      9. The same input gives the same bytes: objects in a fixed order,
-         glyph subsets and width arrays sorted, no creation or
-         modification date, and the file identifier a hash of the content.
-         The streams are compressed with the standard library's flate,
-         whose output is the same for one Go release; a Go release that
-         changes it changes the bytes once, which --check reports.
-      10. One layout, the one above: no theme or template option.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 42 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 41 words, more than 25 for a description; sentence 7 has 28 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; sentence 9 has 49 words, more than 25 for a description; sentence 10 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/why]
+      8. A Mermaid block is printed as its source in a labelled box. No
+         Go renderer of Mermaid exists. The html target draws the entity
+         diagram and the workflows.
+      9. The same input gives the same bytes. The objects are in a fixed
+         order, and the glyph subsets and width arrays are sorted. There is
+         no creation or modification date. The file identifier is a hash of
+         the content. The standard library's flate compresses the streams,
+         and its output is the same for one Go release. A Go release that
+         changes it changes the bytes once, and --check reports that.
+      10. There is one layout, the one above. There is no theme or
+          template option.
     why: |
-      A book is the same text as the Markdown documents in another form,
-      so writing it from that Markdown keeps one place where each
-      sentence, mark and gap is decided; a PDF writer of its own reading
-      the specification would repeat every document and drift from them.
-      Keeping the command specarch document, rather than a doc command of
-      its own, keeps one way to say one thing (the Low IQ Tax): the
-      options, the output folder named under targets, --check and approve
-      work for it as for every document. Writing the four books at once
-      keeps --check one call and costs little. ISO/IEC/IEEE 29148 names
-      what a business requirements specification holds before the
-      system's requirements, which is the specification's requirements
-      stage seen from the business: why, for whom, what success is and
-      what is out, not how it is verified. A tagged PDF (ISO 32000, 14.8)
-      is what lets a screen reader and a text extractor read the headings,
-      tables and order of a document; without its structure tree a PDF is
-      ink on a page. No OSI-licensed Go library writes one, and the part
-      of PDF the books need (pages, text in embedded fonts, links,
-      outlines, the structure tree) is small enough to write and test
-      here, as SpecArch already writes SARIF, XLSX and OOXML itself. The
-      Go fonts are BSD licensed, cover the Latin, Greek and Cyrillic
-      scripts the documents' languages use, and come with the Go module
-      the program already builds with. A date from the clock would make
-      every run differ, so --check and approve could never pass; the
-      approval and the release records are the dates the project itself
-      recorded, and their absence is a gap to show, not to fill. An id
-      turned into a link at the PDF stage needs no change to the Markdown
-      documents, whose readers on a code host already have the headings;
-      limiting it to keys with a digit or a hyphen keeps a role named
-      member from turning every "member" into a link. A theme is a matter
-      of taste no specification states, and every option on the layout is
-      one more way for two runs to differ; one A4 layout prints everywhere
-      the books are filed.
+      A book is the same text as the Markdown documents in another form. So
+      writing it from that Markdown keeps one place where each sentence,
+      mark and gap is decided. A PDF writer of its own that read the
+      specification would repeat every document and drift from them. The
+      command stays specarch document, and is not a doc command of its own.
+      That keeps one way to say one thing (the Low IQ Tax). The options, the
+      output folder named under targets, --check and approve work for it as
+      for every document. Writing the four books at once keeps --check one
+      call, and costs little. ISO/IEC/IEEE 29148 names what a business
+      requirements specification holds before the system's requirements.
+      That is the specification's requirements stage seen from the business.
+      It says why, for whom, what success is and what is out, not how it is
+      verified. A tagged PDF (ISO 32000, 14.8) lets a screen reader and a
+      text extractor read the headings, tables and order of a document.
+      Without its structure tree, a PDF is ink on a page. No OSI-licensed Go
+      library writes one. The books need a small part of PDF: pages, text in
+      embedded fonts, links, outlines and the structure tree. That part is
+      small enough to write and test here. SpecArch already writes SARIF,
+      XLSX and OOXML itself. The Go fonts are BSD licensed. They cover the
+      Latin, Greek and Cyrillic scripts that the documents' languages use.
+      They come with the Go module that the program already builds with. A
+      date from the clock would make every run differ, so --check and
+      approve could never pass. The approval and the release records are the
+      dates that the project itself recorded. Their absence is a gap to
+      show, not to fill. An id turned into a link at the PDF stage needs no
+      change to the Markdown documents. Their readers on a code host already
+      have the headings. Only keys with a digit or a hyphen become links.
+      That keeps a role named member from turning every "member" into a
+      link. A theme is a matter of taste that no specification states. Every
+      option on the layout is one more way for two runs to differ. One A4
+      layout prints everywhere that the books are filed.
     alternatives:
       - option: A doc command of its own, specarch doc brd|requirements|technical|qa --out <file.pdf> and doc all --out <dir>
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/0/why]
         why: |
-          It reads well, but it is a second way to write a document beside
-          specarch document, with its own options for the output, the
-          audience, the language and --check, and approve would not see
-          its files.
+          It reads well. But it is a second way to write a document beside
+          specarch document. It has its own options for the output, the
+          audience, the language and --check. approve would not see its
+          files.
       - option: Render the PDF from the specification directly, with a layout of its own per book
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/1/why]
         why: |
           It repeats what the Markdown documents decide (the order, the
-          marks, the gaps, the translations) and drifts from them at the
+          marks, the gaps, the translations). It drifts from them at the
           next change of a document.
       - option: gofpdf, its forks or gopdf
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/2/why]
         why: |
-          MIT licensed and mature, but none writes a structure tree, so the
-          books would not be tagged, which the request asks for; adding the
-          structure tree from outside means writing most of what SpecArch's
-          writer does anyway.
+          They are MIT licensed and mature. But none writes a structure
+          tree, so the books would not be tagged, and the request asks for
+          that. Adding the structure tree from outside means writing most of
+          what SpecArch's writer does anyway.
       - option: unipdf or seehuhn.de/go/pdf
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/3/why]
         why: |
-          They write tagged PDF, but unipdf is AGPL or needs a commercial
-          key, and seehuhn's library is GPL; the umbrella's rules allow
+          They write tagged PDF. But unipdf is AGPL or needs a commercial
+          key, and seehuhn's library is GPL. The umbrella's rules allow
           neither without the owner's word, and a permissive path exists.
       - option: HTML to PDF through a browser or wkhtmltopdf
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/4/why]
         why: |
-          It needs a browser or a native tool on the machine and gives
-          different bytes per version of it, so --check could not compare
+          It needs a browser or a native tool on the machine. Each version
+          of that tool gives different bytes. So --check could not compare
           the books.
       - option: The date of the run
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/alternatives/5/why]
         why: |
           Every run would write different bytes, so --check and approve
-          could never pass, and the date would say when the file was made,
-          not when the version was settled.
+          could never pass. The date would say when the file was made, not
+          when the version was settled.
       - option: Draw Mermaid diagrams
         why: |
           Mermaid's layout lives in its JavaScript renderer; a second
           renderer in Go would draw differently from every other reader of
           the techspec. The source is the diagram's text and stays legible.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; sentence 4 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-248.yaml#/decisions/ADR-248/consequences]
     consequences: |
-      brd joins the documents an approval is of and the outputs table of
-      the open questions document; pdf joins them too, so a must question
+      brd joins the documents that an approval is of, and the outputs table
+      of the open questions document. pdf joins them too. So a must question
       on what a book reads makes it a draft. An implementation file names
-      the pdf target's folder under targets like any document's. The books
-      grow with the specification: a large techspec gives a book of
-      hundreds of pages, written in a second or two. Fonts are embedded as
-      subsets of the characters a book uses, so a book of a small
-      specification stays small; the Go fonts' licence travels in NOTICE.
+      the pdf target's folder under targets, like any document's folder. The
+      books grow with the specification. A large techspec gives a book of
+      hundreds of pages, written in a second or two. The fonts are embedded
+      as subsets of the characters that a book uses. So a book of a small
+      specification stays small. The Go fonts' licence travels in NOTICE.
       Mermaid diagrams are printed as their source until a Go renderer
       exists.
     cites:

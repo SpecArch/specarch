@@ -1,16 +1,22 @@
 # Meta-model 1.0.0
 
-Meta-model 1.0.0 is the first stable version of the format a
-specification is written in: the design schema, its fragment schemas and
-the meaning the validator gives every key. It adds almost nothing. What it
-brings is a promise: a file valid on 1.0.0 stays valid, and means the
-same, on every 1.x, and nothing a 1.0.0 file says changes meaning before a
-2.0.0. This document says what is frozen, what may still be added, what a
-2.0.0 would be, how a keyword is deprecated, what 0.3 leaves open that a
-stable version must settle or leave out on purpose, the few changes
-between 0.3 and 1.0.0, how existing specifications reach 1.0.0 without
-being stranded, the steps it is built in, and the owner's decisions of
-2026-10-25 that settle its questions (ADR-186).
+Meta-model 1.0.0 is the first stable version of the format a specification
+is written in. It covers the design schema, its fragment schemas and the
+meaning the validator gives every key. It adds almost nothing. What it
+brings is a promise. A file valid on 1.0.0 stays valid on every 1.x and
+means the same. Nothing a 1.0.0 file says changes meaning before a 2.0.0.
+This document says:
+
+- what is frozen
+- what may still be added
+- what a 2.0.0 would be
+- how a keyword is deprecated
+- what 0.3 leaves open that a stable version must settle or leave out on
+  purpose
+- the few changes between 0.3 and 1.0.0
+- how existing specifications reach 1.0.0 without being stranded
+- the steps it is built in
+- the owner's decisions of 2026-10-25 that settle its questions (ADR-186)
 
 In short:
 
@@ -20,19 +26,19 @@ In short:
   (`specarch version`, the git tag): which build reads it. Meta-model
   1.0.0 ships in program release 1.0.0, and every other format SpecArch
   reads or writes goes to 1.0.0 with it (the owner's first decision).
-- 1.0.0 freezes the vocabulary of the design schema as 0.3 has it, with
-  two renames of a word that meant two things, a role's `rows` to
-  `rowPolicies` and the handover's `source` to `sourceDelivery`, the old
-  spellings deprecated and still read, and with the version line in three
-  parts, after OpenAPI and AsyncAPI. Every keyword the documents leave for
-  later is an addition, so none of them holds 1.0.0 back.
-- Nothing breaks. Every earlier version, 0.3, 0.2 and 0.1, is read beside
-  1.0.0, none dropped, so the 463 conformance cases on 0.1 and 0.2 stay
-  on their versions; and the reasons the decision-tracking design planned
-  as errors for a meta-model 0.4 stay warnings, so there is no 0.4.
-- No specification is stranded: an earlier version is read beside 1.0.0
-  with one warning that names the command that moves it, and `specarch
-  upgrade` rewrites a tree line by line, with a dry run that lists every
+- 1.0.0 freezes the vocabulary of the design schema as 0.3 has it. It
+  renames two words that meant two things. A role's `rows` becomes
+  `rowPolicies`, and the handover's `source` becomes `sourceDelivery`. The
+  program still reads the old, deprecated spellings. The version line has
+  three parts, after OpenAPI and AsyncAPI. Every keyword that the documents
+  leave for later is an addition. So none of them holds 1.0.0 back.
+- Nothing breaks. The program reads every earlier version (0.3, 0.2 and 0.1)
+  beside 1.0.0 and drops none. So the 463 conformance cases on 0.1 and 0.2
+  stay on their versions. The decision-tracking design planned some reasons
+  as errors for a meta-model 0.4. They stay warnings, so there is no 0.4.
+- No specification is stranded. The program reads an earlier version beside
+  1.0.0 with one warning that names the command that moves it.
+  `specarch upgrade` rewrites a tree line by line. Its dry run lists every
   change and changes nothing.
 
 ## Two versions and what each means
@@ -48,55 +54,58 @@ change. A program release may read several meta-model versions, and
 `specarch version` names them on its second line.
 
 The other formats in `schema/` keep versions of their own, under keys of
-their own: the implementation file (`specarchImplementation`), the records
-(`specarchRecord`), the idioms (`specarchIdiom`), the estate
-(`specarchEstate`), a vocabulary (`specarchVocabulary`) and the JSON
-`specarch model` prints (`specarchModel`). Each was 0.1 and goes to 1.0.0
-with the meta-model, the same in shape, so each makes the promise below
-from 1.0.0 on; from then each version moves at its own pace, since each
-has other readers. A file on 0.1 is checked against the `-0.1` schema of
-its kind and read beside 1.0.0 with a warning, a vocabulary with none, as
-it is taken whole or refused.
+their own:
+
+- the implementation file (`specarchImplementation`)
+- the records (`specarchRecord`)
+- the idioms (`specarchIdiom`)
+- the estate (`specarchEstate`)
+- a vocabulary (`specarchVocabulary`)
+- the JSON `specarch model` prints (`specarchModel`)
+
+Each was 0.1 and goes to 1.0.0 with the meta-model, with the same shape. So
+each makes the promise below from 1.0.0 on. From then each version moves at
+its own pace, since each has other readers. A file on 0.1 is checked against
+the `-0.1` schema of its kind. The program reads it beside 1.0.0 with a
+warning. A vocabulary gets no warning, since the program takes it whole or
+refuses it.
 
 ## What 1.0.0 promises
 
-The versioning follows Semantic Versioning 2.0.0, read for a file format
-rather than a programming interface, as OpenAPI and AsyncAPI read it:
-the version names the format, and the tooling chooses the rules by the
-major and minor and ignores the patch. A program that reads 1.0.0 reads
-a file that says `"1.0.1"` or `"1.0.9"` as 1.0, whether or not it knew
-that patch, since no patch changes what is valid or what a file means
-(below). The line is still written in three parts: `"1.0"` is refused
-(the version table below), as OpenAPI 3.1 has `openapi` hold the full
-`major.minor.patch` and its published schema's pattern
-(`^3\.1\.\d+(-.+)?$`) refuses a shorter one, and
-because two spellings of one version are two ways to say one thing,
-which the Low IQ Tax rules out. 0.3, 0.2 and 0.1 keep their two parts:
-they are written in the files that exist, and 1.0.0 changes no file it
-does not have to.
+The versioning follows Semantic Versioning 2.0.0, read for a file format, as
+OpenAPI and AsyncAPI read it, not for a programming interface. The version
+names the format. The tooling chooses the rules by the major and minor and
+ignores the patch. A program that reads 1.0.0 reads a file that says
+`"1.0.1"` or `"1.0.9"` as 1.0, even a patch that it does not know. No patch
+changes what is valid or what a file means (below). The line is still
+written in three parts. The program refuses `"1.0"` (the version table
+below). OpenAPI 3.1 also has `openapi` hold the full `major.minor.patch`.
+Its published schema's pattern (`^3\.1\.\d+(-.+)?$`) refuses a shorter one.
+Two spellings of one version are also two ways to say one thing, which the
+Low IQ Tax rules out. 0.3, 0.2 and 0.1 keep their two parts. The files that
+exist hold them, and 1.0.0 changes no file that it does not have to.
 
 ### Frozen for every 1.x
 
-- **The vocabulary**: every key the 1.0.0 design schema declares, at the
-  place it declares it, with its type, its allowed values and whether it
-  is required. No key is renamed, moved, removed or made required, no
-  allowed value is removed, and no type is narrowed.
-- **The meaning**: what each key, each value and each expression means,
-  as `docs/conventions.md` and the schema's descriptions state it: every
-  verb (`validate`, `derive` and the rest, read as what they say about a
-  file), every keyword, every reserved word (`caller`, `public`, `nobody`,
-  `people`), the expression subset with its operators, functions and
-  types, the fail-closed access rule, and the derived cases a keyword
-  gives.
-- **What is an error**: a file with no error on 1.0.0 gets no new error on
-  a later 1.x, patch or minor. A later version may add a warning or an
-  open question, since neither changes whether the file is valid; a
-  warning that points out a real mistake, as `value_object_unchecked`
-  does, is the way a 1.x says something new about an old file. This holds
-  without exception, even where the 1.0.0 schema or validator accepts
-  what `docs/conventions.md` rules out: what 1.0.0 accepts is the floor of
-  what is valid for the whole 1.x, and such a bug is fixed as a warning
-  (below).
+- **The vocabulary**: every key the 1.0.0 design schema declares, at its
+  place, with its type, its allowed values and whether it is required. No
+  change renames, moves or removes a key, or makes one required. No change
+  removes an allowed value or narrows a type.
+- **The meaning**: what each key, each value and each expression means, as
+  `docs/conventions.md` and the schema's descriptions state it. That covers
+  every verb (`validate`, `derive` and the rest, read as what they say about
+  a file). It covers every keyword and every reserved word (`caller`,
+  `public`, `nobody`, `people`). It covers the expression subset with its
+  operators, functions and types. It covers the fail-closed access rule, and
+  the derived cases a keyword gives.
+- **What is an error**: a file with no error on 1.0.0 gets no new error on a
+  later 1.x, patch or minor. A later version may add a warning or an open
+  question, since neither changes whether the file is valid. A warning that
+  points out a real mistake, as `value_object_unchecked` does, is how a 1.x
+  says something new about an old file. This holds without exception, even
+  where the 1.0.0 schema or validator accepts what `docs/conventions.md`
+  rules out. What 1.0.0 accepts is the floor of what is valid for the whole
+  1.x. Such a bug is fixed as a warning (below).
 - **The extension keys**: a key starting with `x-` is allowed everywhere,
   as today, and is never given a meaning by SpecArch.
 - **The problems' identity**: a rule's name (`meta_model_version`,
@@ -105,47 +114,53 @@ does not have to.
 
 ### What a 1.x may add
 
-A minor version (1.1.0, 1.2.0) may add a key a file is free to leave out,
-a value to an enumeration whose readers handle any value, a derived case,
-a warning, an expression function, a page element, a step kind of a
-workflow, an interface kind. A file that says `specarch: "1.0.0"` keeps
-validating under a program that reads 1.1.0; a file that uses a 1.1.0
-keyword says `specarch: "1.1.0"`, so that a program that reads only 1.0
-finds the line before it finds the unknown key. A patch version (1.0.1)
-makes no valid file invalid and changes no meaning: a description, a
-typo, a message's wording, one message less where two were given for one
-mistake, and a bug
-where the schema or the validator refused what `docs/conventions.md`
-allows (a file loses a wrong error, which is never a new one).
+A minor version (1.1.0, 1.2.0) may add:
+
+- a key that a file is free to leave out
+- a value to an enumeration whose readers handle any value
+- a derived case
+- a warning
+- an expression function
+- a page element
+- a step kind of a workflow
+- an interface kind
+
+A file that says `specarch: "1.0.0"` keeps validating under a program that
+reads 1.1.0. A file that uses a 1.1.0 keyword says `specarch: "1.1.0"`. So a
+program that reads only 1.0 finds the line before it finds the unknown key.
+A patch version (1.0.1) makes no valid file invalid and changes no meaning.
+It may change a description, a typo or a message's wording. It may give one
+message where one mistake got two. It may fix a bug where the schema or the
+validator refused what `docs/conventions.md` allows. A file then loses a
+wrong error, which is never a new one.
 
 A rule that turns a valid file invalid is not an addition, even when it
-catches a real mistake (ADR-055: the version line is the file's promise
-of which rules it is written against). Such a rule waits for 2.0.0, or is
-written as a warning in a 1.x. That includes the bug the other way, where
-the 1.0.0 schema or validator accepts what `docs/conventions.md` rules
-out: `docs/conventions.md` stays the truth of what a key means, but the
-fix in a 1.x is a warning at the entry, under a rule name of its own,
-saying what conventions rules out and that 2.0.0 makes it an error; the
-2.0.0 plan lists every such warning and turns each into an error.
+catches a real mistake. ADR-055 says that the version line is the file's
+promise of which rules it is written against. Such a rule waits for 2.0.0,
+or a 1.x writes it as a warning. That includes the bug the other way, where
+the 1.0.0 schema or validator accepts what `docs/conventions.md` rules out.
+`docs/conventions.md` stays the truth of what a key means. But the fix in a
+1.x is a warning at the entry, under a rule name of its own. It says what
+conventions rules out and that 2.0.0 makes it an error. The 2.0.0 plan lists
+every such warning and turns each into an error.
 
 ### What a 2.0.0 is
 
-A version that does any of what the frozen list rules out: a rename, a
-removal, a new required key, a rule that makes a valid 1.x file invalid
-(a 1.x warning made an error among them), a changed meaning. It is
-planned in its own `docs/meta-model-2.0.0.md`,
-built behind the same side-by-side reading as below (every 1.x read
-beside 2.0.0 for the whole 2.x, with a warning and `specarch upgrade`),
-and it takes every deprecated keyword out at once.
+A 2.0.0 is a version that does any of what the frozen list rules out. That
+is a rename, a removal, a new required key, a rule that makes a valid 1.x
+file invalid or a changed meaning. A 1.x warning made an error is such a
+rule. It is planned in its own `docs/meta-model-2.0.0.md`. It is built
+behind the same side-by-side reading as below. The program reads every 1.x
+beside 2.0.0 for the whole 2.x, with a warning and `specarch upgrade`. It
+takes every deprecated keyword out at once.
 
 ### Deprecation
 
 A keyword that a 1.x replaces is deprecated, not removed:
 
 - the schema marks it with JSON Schema's `deprecated: true` annotation
-  (draft 2020-12, the Meta-Data vocabulary, section 9.3), which editors
-  already show as struck through, and its description names the
-  replacement;
+  (draft 2020-12, the Meta-Data vocabulary, section 9.3). Editors already
+  show it struck through. Its description names the replacement;
 - the validator gives one warning at each use, under the rule
   `meta_model_deprecated`, naming the keyword, its replacement and
   `specarch upgrade`, and the file stays valid;
@@ -154,13 +169,13 @@ A keyword that a 1.x replaces is deprecated, not removed:
 - it is removed only in the next major version, and never in the minor
   that deprecates it.
 
-The standard's annotation is taken rather than a keyword of SpecArch's
-own because the schema is draft 2020-12 already and the editors that load
-it read `deprecated` without knowing SpecArch; the annotation alone does
-not make a validator warn (JSON Schema leaves that to the application),
-which is why the rule exists beside it. A specification's own elements
-(a field, an operation) already carry `deprecated` from OpenAPI with that
-meaning; this is the same word for the meta-model's own keys.
+The standard's annotation is taken, not a keyword of SpecArch's own, because
+the schema is draft 2020-12 already. The editors that load it read
+`deprecated` without knowing SpecArch. The annotation alone does not make a
+validator warn (JSON Schema leaves that to the application). So the rule
+exists beside it. A specification's own elements (a field, an operation)
+already carry `deprecated` from OpenAPI with that meaning. This is the same
+word for the meta-model's own keys.
 
 ## What 0.3 and the documents leave open
 
@@ -211,13 +226,13 @@ on 1.0.0, or means something else) or additive.
 | `client` under `signIn` and `clients` | kept | Both are OAuth clients (RFC 6749, section 2): the sign-in's is the client this system is at the identity provider, the others call this system. |
 | the schema conditionals of the table above | none for a file | Made before 1.0.0 freezes; each proven to accept and refuse what it did, so no file's validity changes, one message where several were given. |
 
-The names were checked by listing every key the design schema declares in
-more than one definition and reading each description; the four kept and
-the two renamed are every key with two meanings that list holds. `kind`,
-`status`, `message`, `permission`, `format` and the rest mean the same
-thing wherever they appear. Since a deprecated key is still read, a 0.3
-file becomes a valid 1.0.0 file by its version line alone, and `specarch
-upgrade` renames the keys besides.
+The names were checked. Every key that the design schema declares in more
+than one definition was listed, and each description read. The four kept and
+the two renamed are every key with two meanings that the list holds. `kind`,
+`status`, `message`, `permission`, `format` and the rest mean the same thing
+wherever they appear. The program still reads a deprecated key. So a 0.3
+file becomes a valid 1.0.0 file by its version line alone, and
+`specarch upgrade` renames the keys besides.
 
 ## Existing specifications are not stranded
 
@@ -226,10 +241,10 @@ upgrade` renames the keys besides.
 A file declares its meta-model version on its root file's `specarch:`
 line, and the validator reads it by that version:
 
-- `"1.0.0"`, any `"1.0.<patch>"`, and every later 1.x minor the program
-  knows: read as that minor, no version warning; the patch is not looked
-  at, so the schema's `specarch` is a pattern per minor
-  (`^1\.0\.(0|[1-9][0-9]*)$`) rather than a list of releases.
+- `"1.0.0"`, any `"1.0.<patch>"`, and every later 1.x minor that the program
+  knows: the program reads it as that minor, with no version warning. It
+  does not look at the patch. So the schema's `specarch` is a pattern per
+  minor (`^1\.0\.(0|[1-9][0-9]*)$`), not a list of releases.
 - `"0.3"`, `"0.2"` and `"0.1"`: each read under its own version's
   rules, against `specarch-design-0.3.schema.json`, with one warning at
   the line (`meta_model_version`): `the specification is written against
@@ -240,73 +255,75 @@ line, and the validator reads it by that version:
   file's says that 0.3 and later reserve the name `caller`. Generated
   output and the plug-in request carry the file's own version, so the
   generated headers say what the author wrote.
-- A version the program does not know (`"1.2.0"` before 1.2 exists), or
-  one written in fewer than three parts (`"1.0"`, `"1"`): an error at the
-  line naming the versions it reads and, for a later minor, that a later
-  program reads it, or, for a short one, the three-part spelling
-  (`"1.0.0"`); the file is read under
-  the newest version the program knows, so an unknown key it uses is the
-  usual error at that key.
+- Two kinds of version are an error at the line. One is a version that the
+  program does not know (`"1.2.0"` before 1.2 exists). The other is one
+  written in fewer than three parts (`"1.0"`, `"1"`). It names the versions
+  that the program reads. For a later minor, it
+  says that a later program reads it. For a short one, it gives the
+  three-part spelling (`"1.0.0"`). The program reads the file under the
+  newest version it knows. So an unknown key that it uses is the usual error
+  at that key.
 
 For the renamed keys, the program keeps the 0.3 schema beside the 1.0 one
-and checks a 0.3 file against its own; the rules, the derivation and the
-documents read either spelling as the 1.0.0 key, and a problem's pointer
-names the key the file gives. A plug-in reads one shape only, the newest:
-its request carries every renamed key under its new name, and a problem
-it reports at a new key is placed at the key the file gives; the
-`specarch` key of its request still says what the file declared.
+and checks a 0.3 file against its own. The rules, the derivation and the
+documents read either spelling as the 1.0.0 key. A problem's pointer names
+the key that the file gives. A plug-in reads one shape only, the newest. Its
+request carries every renamed key under its new name. The program places a
+problem that a plug-in reports at a new key at the key that the file gives.
+The `specarch` key of its request still says what the file declared.
 
 ### `specarch upgrade`
 
-The verb that rewrites a specification and every file it is read from
-to the newest version of each format the program reads. `upgrade`, not
-`migrate`, as the owner decided: a specification already has
-`migrations`, the database's, under `deployment`, and `generate sql`
-writes migration files, so `specarch migrate` would read as a database
-command to anyone who knows the rest.
+`upgrade` is a verb. It rewrites a specification, and every file it is read
+from, to the newest version of each format that the program reads. The
+owner decided on `upgrade`, not `migrate`. A specification already has
+`migrations`, the database's, under `deployment`, and `generate sql` writes
+migration files. So `specarch migrate` would read as a database command to
+anyone who knows the rest.
 
     specarch upgrade [--dry-run] [--to <version>] <root>...
 
-- It reads the tree as `validate` does, with the implementation files,
-  the idioms and the records beside it and an estate named, and rewrites
-  only what the move names: the version line of each file's format; the
-  `$schema` line of every file that has one, to the 1.0 schema of its
-  kind, a release URL at the program's release tag; a renamed key, at its
-  line; nothing else. It edits the
-  text at the line and column the parser gives, so comments, order,
-  quoting and blank lines stay byte for byte as they were; it never
+- It reads the tree as `validate` does, with the implementation files, the
+  idioms and the records beside it and an estate named. It rewrites only
+  what the move names: the version line of each file's format, and the
+  `$schema` line of every file that has one. The `$schema` line goes to the
+  1.0 schema of its kind, a release URL at the program's release tag. It
+  also rewrites a renamed key at its line, and nothing else. It edits the
+  text at the line and column that the parser gives. So comments, order,
+  quoting and blank lines stay byte for byte as they were. It never
   re-serialises a file.
-- What it cannot do mechanically it does not do, and lists: every error
-  the specification would have on 1.0.0 that it does not have on its own
-  version, such as a field, property or input named `caller` in a 0.2
-  file (the name is the author's) or a test a 0.1 file lacks, which
-  `specarch derive` writes (one verb for one job); a key given under both
-  spellings; and a file the parser cannot read. Each is a problem line at
-  its entry, with the command or the edit that settles it.
-- `--dry-run` writes nothing and prints every change as
-  `<file>:<line>:<column>: <old> -> <new>` and every step left to the
-  author as a problem line, in file and line order. The exit code is the
-  move's own: 0 when every change the move names is made (or, with
-  `--dry-run`, can be made) and no step is left to the author, 1 when a
-  step is left to the author, 2 for a usage error or a path that cannot
-  be read, as `validate`'s. Problems the tree has apart from the move
-  (an unknown entity, a missing test on 0.3) are neither printed nor
-  counted: they are `validate`'s, and an incomplete specification, the
-  usual kind, upgrades cleanly and keeps them. A file the parser cannot
-  read is a step left to the author at the parser's position, since the
-  move cannot be checked there. Without `--dry-run` it writes the
-  changes, prints the same lines and exits the same way.
+- What it cannot do mechanically, it does not do, and it lists it. That is
+  every error that the specification would have on 1.0.0 but not on its own
+  version. One example is a field, property or input named `caller` in a 0.2
+  file (the name is the author's). Another is a test that a 0.1 file lacks,
+  which `specarch derive` writes (one verb for one job). It also lists a key
+  given under both spellings, and a file that the parser cannot read. Each
+  is a problem line at its entry, with the command or the edit that settles
+  it.
+- `--dry-run` writes nothing. It prints every change as
+  `<file>:<line>:<column>: <old> -> <new>` and every step left to the author
+  as a problem line, in file and line order. The exit code is the move's
+  own. It is 0 when the move makes every change that it names (or, with
+  `--dry-run`, can make it) and leaves no step to the author. It is 1 when
+  a step is left to the author. It is 2 for a usage error or a path that
+  cannot be read, as for `validate`. It neither prints nor counts problems
+  that the tree has apart from the move (an unknown entity, a missing test
+  on 0.3). Those are `validate`'s. An incomplete specification, the usual
+  kind, upgrades cleanly and keeps them. A file that the parser cannot read
+  is a step left to the author at the parser's position, since the move
+  cannot be checked there. Without `--dry-run` it writes the changes, prints
+  the same lines and exits the same way.
 - `--to` names the version to move to, the newest by default and the
   only one this program writes, 1.0.0; another is a usage error. A tree
   already on 1.0.0 prints nothing and exits 0, so a second run changes
   nothing.
-- An estate's modules are upgraded one root at a time: each module
-  declares its own version, and a module on 0.3 references one on 1.0.0
-  as it references one on 0.3 today.
+- An estate's modules are upgraded one root at a time. Each module declares
+  its own version. A module on 0.3 references one on 1.0.0 as it references
+  one on 0.3 today.
 
 It is designed spec first, as `spec/design/commands/upgrade.yaml` with its
-design tests, in both builds, because it reads a specification as the
-validator does and the two must agree on where a key is.
+design tests, in both builds. It reads a specification as the validator
+does, and the two must agree on where a key is.
 
 ### Who reads the versions and follows
 
@@ -351,45 +368,52 @@ The compatibility statement, in the README and for the release notes:
 
 ## The steps it is built in
 
-Each step is built spec first, in both builds where the validator
-changes, with its conformance cases, the documents regenerated and a
-history entry, and passes `scripts/landing-check.sh` on its own.
+Each step is built spec first, in both builds where the validator changes.
+Each comes with its conformance cases, the documents regenerated and a
+history entry. Each passes `scripts/landing-check.sh` on its own.
 
-1. **Accept 1.0.0 beside every earlier version.** The 1.0 design schema
-   beside the 0.3 one, chosen by the version line; a version line the
-   program does not read an error at the line; the two renames with the
-   old keys deprecated and the rule `row_policies`; the conditionals
-   fixed with their proof; the version checks made a comparison by
-   version order; the 0.1 and 0.2 warnings naming `specarch upgrade`;
-   ADR-186; `specarch version`'s line; the fragment schemas of both
-   versions. `validate-meta-model-1-0-0` holds that a tree gives on
-   `"1.0.0"` exactly the output it gives on `"0.3"`.
-2. **Every other format at 1.0.0.** The `-1.0` schemas of the
+1. **Accept 1.0.0 beside every earlier version.** Add the 1.0 design schema
+   beside the 0.3 one, chosen by the version line. Make a version line that
+   the program does not read an error at the line. Add the two renames, with
+   the old keys deprecated, and the rule `row_policies`. Fix the
+   conditionals and prove the fix. Compare versions by version order. Make
+   the 0.1 and 0.2 warnings name `specarch upgrade`. Add ADR-186, the line
+   of `specarch version` and the fragment schemas of both versions.
+   `validate-meta-model-1-0-0` holds that a tree gives on `"1.0.0"` exactly
+   the output it gives on `"0.3"`.
+2. **Every other format at 1.0.0.** Add the `-1.0` schemas of the
    implementation file, the record, the idiom and the estate beside their
-   `-0.1` ones, a vocabulary read on 0.1 and 1.0.x, `approve` writing
-   records on 1.0.0, `specarchModel` 1.0.0.
-3. **`specarch upgrade`.** Its design in `spec/design/commands/`, its
-   design tests (a dry run listing every change, a run that writes them
-   byte for byte, a second run that changes nothing, a 0.2 file with a
-   field named `caller` left to the author, a 0.1 file's missing tests,
-   comments and quoting kept, an estate of modules on two versions, a key
-   given twice, a file the parser cannot read), both builds; `extract`
-   and `merge` writing 1.0.0 trees.
-4. **Move the repository.** The warning of a 0.3 specification and of the
-   other formats' 0.1, each naming `specarch upgrade`; `spec/`, its
-   records, the examples, the shipped idioms and every case not kept on
-   its version moved by `specarch upgrade`; the documents regenerated.
+   `-0.1` ones. Read a vocabulary on 0.1 and 1.0.x. Make `approve` write
+   records on 1.0.0. Set `specarchModel` to 1.0.0.
+3. **`specarch upgrade`.** Write its design in `spec/design/commands/` and
+   its design tests, in both builds. The tests cover:
+
+- a dry run that lists every change
+- a run that writes the changes byte for byte
+- a second run that changes nothing
+- a 0.2 file with a field named `caller`, left to the author
+- a 0.1 file's missing tests
+- comments and quoting kept
+- an estate of modules on two versions
+- a key given twice
+- a file that the parser cannot read
+
+Make `extract` and `merge` write 1.0.0 trees.
+4. **Move the repository.** Add the warning of a 0.3 specification and of
+   the other formats' 0.1, each naming `specarch upgrade`. Move `spec/`, its
+   records, the examples, the shipped idioms and every case not kept on its
+   version with `specarch upgrade`. Regenerate the documents. Make
    `specarch validate spec examples`, `scripts/regenerate.sh` and
-   `scripts/landing-check.sh` pass in both builds, and the extract
-   scripts of the examples run clean.
-5. **Release.** Program 1.0.0, with the release notes and the
-   compatibility statement; then the editor's item and the external
-   specifications, by their owners.
+   `scripts/landing-check.sh` pass in both builds. Run the extract scripts
+   of the examples clean.
+5. **Release.** Release program 1.0.0 with the release notes and the
+   compatibility statement. Then the owners of the editor's item and the
+   external specifications do theirs.
 
 The proof that old specifications still work is the conformance suite
-itself: the cases kept on 0.1, 0.2 and 0.3 give their version's output,
-with the version warning, and run in CI for the whole 1.x; every moved
-case's output differs from before only in what the move names.
+itself. The cases kept on 0.1, 0.2 and 0.3 give their version's output, with
+the version warning, and run in CI for the whole 1.x. Every moved case's
+output differs from before only in what the move names.
 
 Rollback: each step is one commit and is undone by reverting it;
 `specarch upgrade` never downgrades, so the way back is git's. A
@@ -401,16 +425,18 @@ problem stays on their file's version and loses nothing.
 The owner answered the five questions on 2026-10-25:
 
 1. Scope: every file kind goes to 1.0.0, not the specification's format
-   alone, and the program is 1.0.0. The implementation file, the
-   records, the idioms, the estate, the vocabulary and the model JSON are
-   each 1.0.0, each still under a key and a version of its own.
-2. Earlier versions: the program keeps reading every one of them, 0.1,
-   0.2 and 0.3, beside 1.0.0; none is dropped, and the 463 cases on 0.1
-   and 0.2 stay on their versions.
-3. The reasons of `docs/decision-tracking-2026-10-25.md` (`why` and
-   `decidedBy` on an accepted decision, `retired_reason`): a missing one
+   alone, and the program is 1.0.0. Six other formats are 1.0.0 too. Each
+   has a key and a version of its own. They are the implementation file, the
+   records and the idioms. They are also the estate, the vocabulary and the
+   model JSON.
+2. Earlier versions: the program keeps reading every one of them (0.1, 0.2
+   and 0.3) beside 1.0.0. It drops none, and the 463 cases on 0.1 and 0.2
+   stay on their versions.
+3. The reasons of `docs/decision-tracking-2026-10-25.md` are `why` and
+   `decidedBy` on an accepted decision, and `retired_reason`. A missing one
    is a warning in 1.0.0, not an error.
-4. The renames: `rows` on a role to `rowPolicies` and `source` on the
-   handover to `sourceDelivery`, before the freeze; the old keys are
-   deprecated (`meta_model_deprecated`) and still read.
+4. The renames: `rows` on a role becomes `rowPolicies`, and `source` on the
+   handover becomes `sourceDelivery`, both before the freeze. The old keys
+   are deprecated (`meta_model_deprecated`) and the program still reads
+   them.
 5. The verb: `specarch upgrade`, with `--dry-run`, not `migrate`.

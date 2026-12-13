@@ -1,15 +1,15 @@
 # Run instruction: a specification from existing documents and code
 
-How to turn a project folder that holds documents and unfinished code into
-a validated SpecArch specification with the `specarch` command alone. No
-AI is needed, and nothing is sent anywhere. The network is used only to
-fetch: `go install` and `git clone` at the start, the PostgreSQL image
-the database dump runs, and the packages a Swift or Dart reader fetches
-on its first run. The method behind it is in
-[`docs/extraction.md`](docs/extraction.md), and the procedure for a person
-who writes the specification from both sources in
-[`docs/from-sources.md`](docs/from-sources.md). This file holds the
-commands.
+This file shows how to turn a project folder of documents and unfinished
+code into a validated SpecArch specification. It needs the `specarch`
+command alone, needs no AI and sends nothing anywhere. It uses the network
+only to fetch. That means `go install` and `git clone` at the start, and the
+PostgreSQL image for the database dump. It also means the packages that a
+Swift or Dart reader fetches on first run.
+[`docs/extraction.md`](docs/extraction.md)
+gives the method behind it. [`docs/from-sources.md`](docs/from-sources.md)
+gives the procedure for a person who writes the specification from both
+sources. This file holds the commands.
 
 ## Can it be done?
 
@@ -25,34 +25,41 @@ writes documents from it:
 - `specarch merge` joins the trees into one specification. Where a
   document and the code disagree, it writes a `must` question that cites
   both and leaves the disputed value out. It never picks one side.
-- `specarch validate` checks the specification, and `specarch gaps` lists
-  the open questions, the elements by origin, what each source section
-  produced and which outputs can be made now.
-- `specarch document <target>` writes what a person reads: the problems,
-  the questions, the requirements, the technical specification and an
-  HTML site, in English or, with `--language id --out <folder>`, in
-  Indonesian ([`docs/languages.md`](docs/languages.md)).
+- `specarch validate` checks the specification. `specarch gaps` lists the
+  open questions, the elements by origin, what each source section produced
+  and which outputs you can make now.
+- `specarch document <target>` writes what a person reads. It writes the
+  problems, the questions, the requirements, the technical specification and
+  an HTML site. It writes in English or, with
+  `--language id --out <folder>`, in Indonesian
+  ([`docs/languages.md`](docs/languages.md)).
 - `specarch decide` records a person's answer to a question as a decision
   record, removes the question and prints the entries to write from the
   answer.
 
-What it cannot do without a person is supply meaning the sources do not
-hold: which of two disagreeing sources is right, what an undocumented
-endpoint is for, which kind a requirement is, what a JSON column holds.
-SpecArch is a compiler for specifications (`docs/principles.md`), so it
+It cannot supply, without a person, meaning that the sources do not hold.
+Examples are which of two disagreeing sources is right, and what an
+undocumented endpoint is for. Others are which kind a requirement is and
+what a JSON column holds.
+SpecArch is a compiler for specifications (`docs/principles.md`). So it
 writes each of these as a question in the problems file, marked at its
 entry, and never guesses a value. A person answers them with
 `specarch decide` and writes the entries that `decide` names. Code
-generation waits until no `must` or `should` question is left and the
-owner has approved (`specarch approve`).
+generation waits until no `must` or `should` question is left and the owner
+has approved (`specarch approve`).
 
 ## What each reader reads
 
-Every reader reads files in a git repository whose changes are all
-committed: a change not committed, an untracked file under the path read,
-a shallow clone or a path outside a repository is refused, because the
-specification cites a commit. A dump is committed before it is read. The
-readers read files and dumps; they never run the project.
+Every reader reads files in a git repository with all changes committed. The
+specification cites a commit, so a reader refuses any of these:
+
+- a change not committed
+- an untracked file under the path read
+- a shallow clone
+- a path outside a repository
+
+Commit a dump before a reader reads it. The readers read files and dumps.
+They never run the project.
 
 | Source | Give it | It needs |
 |---|---|---|
@@ -78,14 +85,13 @@ format and its printer's contract. Every code reader takes `--source-key
 
 ## The commands
 
-These commands run in zsh and in bash, from the project's root. They
-assume Go 1.27.3 or later, git, and Podman for the database and
-permission dumps. Give your own paths in place of `docs/`, `code/`,
-`web/`, `workflows/` and the others; any layout works, since every path
-is an argument. Leave out the lines of a source your project does not
-have. In sections 2 and 3 the first blocks are the sources of the worked
-example below; the blocks headed "Other sources" cover the readers it has
-no source for.
+These commands run in zsh and in bash, from the project's root. They assume
+Go 1.27.3 or later, git, and Podman for the database and permission dumps.
+Give your own paths in place of `docs/`, `code/`, `web/`, `workflows/` and
+the others. Any layout works, since every path is an argument. Leave out the
+lines of a source that your project does not have. In sections 2 and 3, the
+first blocks are the sources of the worked example below. The blocks headed
+"Other sources" cover the readers for which it has no source.
 
 ### 1. Install
 
@@ -118,9 +124,9 @@ readers write, `trees/`, is ignored.
 project's own printers; each runs in the folder given before the dump
 file.
 
-Other sources: a SwiftUI or Swift server folder (`ios/`), a Flutter or
-Dart folder (`mobile/`), workflow definitions in a format of the
-project's own (`flows/`, read by a printer of the project's) and a
+Other sources: a SwiftUI or Swift server folder (`ios/`) and a Flutter or
+Dart folder (`mobile/`). Also workflow definitions in a format of the
+project's own (`flows/`), read by a printer of the project's. Also a
 gateway's table of services (`gateway/`):
 
     specarch facts swift ios dumps/ios.json
@@ -169,13 +175,13 @@ Other sources, each into a tree of its own as well:
     specarch extract gateway --out trees/gateway dumps/gateway.json
     specarch extract outline --out trees/outline docs workflows
 
-`extract javascript` reads Express and Fastify servers and React Router
-and vue-router apps (`examples/room-booking` is one); for a Next.js or
-Nuxt file router, `extract pages` above reads the same dump. The
-`javascript`, `swift` and `dart` readers take `--implementation <file>`
-for the permission check, as the go reader does. `extract outline`
-lists every file it is given as a clause and reads nothing in it, so that
-`gaps` shows what no reader has read yet.
+`extract javascript` reads Express and Fastify servers and React Router and
+vue-router apps (`examples/room-booking` is one). For a Next.js or Nuxt file
+router, `extract pages` above reads the same dump. The `javascript`, `swift`
+and `dart` readers take `--implementation <file>` for the permission check,
+as the go reader does. `extract outline` lists every file that you give it
+as a clause and reads nothing in it. So `gaps` shows what no reader has read
+yet.
 
 The flags that change how a document is named or read go on its line, in
 place of the plain `documents` line above:
@@ -183,13 +189,13 @@ place of the plain `documents` line above:
     specarch extract documents --given-outside --source-key manual --language en --out trees/manual docs/manual.md
     specarch extract documents --vocabulary de.specarch-vocabulary.yaml --out trees/handbook docs/handbuch.md
 
-`--given-outside` marks the manual as given to parties outside the
-project. `--source-key manual` names the source `manual` in the tree, in
-place of the file's name (for a code reader, in place of `code`).
-`--language <tag>` reads with a vocabulary SpecArch ships (English only,
-at v0.7.2); `--vocabulary <file>` reads with a vocabulary the project
-writes, as [`docs/vocabularies.md`](docs/vocabularies.md) says, and the
-same file goes to `merge --vocabulary`.
+`--given-outside` marks the manual as given to parties outside the project.
+`--source-key manual` names the source `manual` in the tree, in place of the
+file's name (for a code reader, in place of `code`). `--language <tag>`
+reads with a vocabulary that SpecArch ships (English only, at v0.7.2).
+`--vocabulary <file>` reads with a vocabulary that the project writes, as
+[`docs/vocabularies.md`](docs/vocabularies.md) says. The same file goes to
+`merge --vocabulary`.
 
 Each reader prints what it counted, what it wrote and every thing the
 specification cannot hold, with the question that asks about it.
@@ -240,10 +246,10 @@ again: it reports an error at each entry not written yet.
 
 ### 6. After the documents or the code change
 
-Commit the change. Then, for each source that changed, make its dump
-again (section 2) and read it into a new tree under `trees/`; reuse the
-tree of every source that did not change. Merge into a new folder and
-compare the two specifications. Here only the manual changed:
+Commit the change. Then, for each source that changed, make its dump again
+(section 2) and read it into a new tree under `trees/`. Reuse the tree of
+every source that did not change. Merge into a new folder and compare the
+two specifications. Here only the manual changed:
 
     git add -A && git commit -m "The change"
     specarch extract documents --out trees/manual-next docs/manual.md
@@ -259,12 +265,12 @@ when a version is released.
 
 ## Worked example
 
-`examples/lending-desk/sources/` in the clone holds a small public sample:
-a desk manual, the OpenAPI file it was given, a Go service with
-migrations, seeds and both printers, a Next.js front end and a BPMN
-workflow. They disagree on purpose. To run the commands above on it,
-make the project folder from the sample, then run sections 2 to 6 in it,
-the "Other sources" blocks and the flagged `documents` lines left out:
+`examples/lending-desk/sources/` in the clone holds a small public sample.
+It holds a desk manual, the OpenAPI file it was given, and a Go service with
+migrations, seeds and both printers. It also holds a Next.js front end and a
+BPMN workflow. They disagree on purpose. To run the commands above on it,
+make the project folder from the sample. Then run sections 2 to 6 in it, and
+leave out the "Other sources" blocks and the flagged `documents` lines:
 
     mkdir -p "$HOME/lending-desk/docs" "$HOME/lending-desk/workflows"
     cd "$HOME/lending-desk"
@@ -282,22 +288,26 @@ to read:
 
 What the run gives, at v0.7.2:
 
-- The readers write 4 requirements and 1 entity from the manual; 6
-  operations, 2 entities and 2 schemas from the OpenAPI file; 5 entities
-  and their mappings from the catalogue; 7 operations and 4 permissions
-  from the route table; 7 operations from the Go source, all 7 handlers
-  followed through the named check; 2 roles from the permission table; 3
-  pages from the router; 1 workflow and 1 role from the BPMN file.
-- `merge` joins them. Where one tree answers another's question (the
-  OpenAPI file gives what the route table cannot say, the route table
-  gives each permission the OpenAPI file leaves open), it drops that
-  question.
+- The readers write these:
+  - 4 requirements and 1 entity from the manual
+  - 6 operations, 2 entities and 2 schemas from the OpenAPI file
+  - 5 entities and their mappings from the catalogue
+  - 7 operations and 4 permissions from the route table
+  - 7 operations from the Go source, all 7 handlers followed through the
+    named check
+  - 2 roles from the permission table
+  - 3 pages from the router
+  - 1 workflow and 1 role from the BPMN file
+- `merge` joins them. Where one tree answers another's question, it drops
+  that question. For example, the OpenAPI file gives what the route table
+  cannot say, and the route table gives each permission that the OpenAPI
+  file leaves open.
 - `validate`: 0 errors, 24 warnings, 39 open questions. `gaps`: 26 must,
   10 should and 3 could; 25 elements stated and 32 inferred; 7 of the
   manual's 12 sections produced nothing.
-- Among the must questions: Q-39, "Is it 21 days, as MANUAL-2 says, or 14
-  days, as the check loans_loan_period of Loans has it?", and Q-38, on
-  `GET /members/{cardNumber}`, which the code serves and no document
+- Among the must questions is Q-39: "Is it 21 days, as MANUAL-2 says, or 14
+  days, as the check loans_loan_period of Loans has it?". Another is Q-38,
+  on `GET /members/{cardNumber}`, which the code serves and no document
   mentions.
 - `decide Q-39` writes ADR-001; once MANUAL-2's statement is written with
   `origin: decided` and `decidedIn: ADR-001`, `validate` reports 0 errors
@@ -306,25 +316,33 @@ What the run gives, at v0.7.2:
   manual's source as changed, and ADR-001 and the `owner-answers` source
   as present only in `spec`.
 
-- Of the other lines, those with a source in the sample were run in a
-  second copy of it: `extract javascript` counts the 6 files of `web`
-  and writes nothing, since the front end is a Next.js router that
-  `extract pages` reads; `extract outline` lists the 3 files of `docs`
-  and `workflows`; `extract documents --given-outside --source-key manual
-  --language en` writes the same 4 requirements and 1 entity as the plain
-  line.
+- A second copy of the sample ran the other lines that have a source in it.
+  `extract javascript` counts the 6 files of `web` and writes nothing, since
+  the front end is a Next.js router that `extract pages` reads.
+  `extract outline` lists the 3 files of `docs` and `workflows`.
+  `extract documents --given-outside --source-key manual --language en`
+  writes the same 4 requirements and 1 entity as the plain line.
 
-The sample has no Swift, Dart, workflow-table or gateway source. Their
-lines in the "Other sources" blocks were run at v0.7.2 on the sources of
-the conformance cases `spec/tests/extract-swift-screens`,
-`extract-dart-models`, `extract-workflows-table` and `extract-gateway`,
-copied into a new git project, with printers that print the cases'
-tables: `extract swift` wrote 9 pages, 1 entity, 1 schema and 25
-questions; `extract dart` 3 schemas, 1 enum and 7 questions;
-`extract workflows --table` 1 workflow, 1 role and 7 questions;
-`extract gateway` 1 gateway, 3 dependencies, 3 settings and 10
-questions. The `--vocabulary` line was not run: SpecArch ships no
-vocabulary but English at v0.7.2, and the file is the project's own.
+The sample has no Swift, Dart, workflow-table or gateway source. The lines
+of those in the "Other sources" blocks ran at v0.7.2 on the sources of these
+conformance cases:
+
+- `spec/tests/extract-swift-screens`
+- `extract-dart-models`
+- `extract-workflows-table`
+- `extract-gateway`
+
+The sources were copied into a new git project, with printers that print the
+cases' tables. The results were:
+
+- `extract swift` wrote 9 pages, 1 entity, 1 schema and 25 questions.
+- `extract dart` wrote 3 schemas, 1 enum and 7 questions.
+- `extract workflows --table` wrote 1 workflow, 1 role and 7 questions.
+- `extract gateway` wrote 1 gateway, 3 dependencies, 3 settings and 10
+  questions.
+
+The `--vocabulary` line was not run. SpecArch ships no vocabulary but
+English at v0.7.2, and the file is the project's own.
 
 `examples/lending-desk/extract.sh` runs the same readers and merge on the
 committed sample in place.

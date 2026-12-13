@@ -1,29 +1,30 @@
 # Diagrams from the specification: the keywords the context, component, deployment and network pictures need
 
-Every diagram of a system should be drawn from its specification, never
-kept beside it, so that it cannot drift (`docs/conventions.md`, Mermaid
-diagrams). An editor that draws every diagram from a SpecArch
-specification can draw six today: the business process of a workflow,
-the state diagram of an entity, the entity relations, the sequence of an
-operation or a command, the screen flow and the permissions matrix. It
-cannot draw four: the software architecture of one implementation (the
-components and what calls what), the system context (the people and the
-systems around this one), the deployment topology (what runs on which
-host) and the network (zones, ports, who may reach whom), because the
-meta-model has no keyword for what they show. That editor's design named
-the gaps A to F, and three toolchain points beside them, G to I. This
-file is the design: the standards consulted, the decision for each gap
-with its decision record, what stays out and why, and the build items in
-order. The decision records, ADR-133 to ADR-139, are accepted.
+Every diagram of a system should be drawn from its specification, never kept
+beside it, so that it cannot drift (`docs/conventions.md`, Mermaid
+diagrams). An editor that draws every diagram from a SpecArch specification
+can draw six today. They are the business process of a workflow, the state
+diagram of an entity and the entity relations. They are also the sequence of
+an operation or a command, the screen flow and the permissions matrix. It
+cannot draw four. These are the software architecture of one implementation
+(the components and what calls what) and the system context (the people and
+systems around this one). The other two are the deployment topology (what
+runs on which host) and the network (zones, ports, who may reach whom). The
+reason is that the meta-model has no keyword for what they show. That
+editor's design named the gaps A to F, and three toolchain points beside
+them, G to I. This file is the design. It holds the standards consulted and
+the decision for each gap with its decision record. It also holds what stays
+out and why, and the build items in order. The decision records, ADR-133 to
+ADR-139, are accepted.
 
 Three tests are applied, as `docs/estate.md` and `docs/caller-context.md`
 apply them. The compiler test (`docs/principles.md`): does it keep an
-incomplete or wrong definition readable, with every problem in the one
-problems file and marked at the entry, and does a file without the new
-keys read and render as before? The acceptance test (`docs/acceptance.md`):
-does it make a picture fast to show, and a remark made by someone looking
-at the picture cheap to take back into the specification? The readers'
-test (ADR-044, ADR-050, ADR-075), where `extract` fills a key: a reader
+incomplete or wrong definition readable? Is every problem in the one
+problems file and marked at the entry? Does a file without the new keys read
+and render as before? The acceptance test (`docs/acceptance.md`): does it
+make a picture fast to show? Is a remark made by someone looking at the
+picture cheap to take back into the specification? The readers' test
+(ADR-044, ADR-050, ADR-075) applies where `extract` fills a key. A reader
 writes nothing the code does not say, and the rules stay in Go.
 
 ## Where each gap stands
@@ -42,46 +43,46 @@ writes nothing the code does not say, and the rules stay in Go.
 
 ## Standards first
 
-The rule for new keywords (`docs/conventions.md`) is to take a standard's
-word with its exact meaning where one exists, and to say why where none
-does. The standards of these pictures, and what each gives:
+The rule for new keywords (`docs/conventions.md`) takes a standard's word
+with its exact meaning where one exists. Where none exists, it says why. The
+standards of these pictures, and what each gives:
 
-- **The C4 model** draws four levels: the system context (people, the
-  software system, the external software systems), the containers of a
-  system (a deployable unit: a service, a database, a browser
-  application), the components of a container, and the code. A
-  relationship carries a description and a technology ("JSON over
-  HTTPS"). Its deployment diagram places container instances on
-  deployment nodes (a host, a virtual machine, a container runtime) and
-  draws infrastructure nodes (a load balancer, a DNS). The model has no
-  file format; the Structurizr DSL spells its words `person`,
-  `softwareSystem`, `container`, `component`, `deploymentNode`,
-  `infrastructureNode`, `containerInstance` and `technology`, and writes
-  a relationship as an arrow with a description and a technology. C4 has
-  no word for a zone, a port or an allowed link: its deployment diagram
-  shows placement, not the network.
-- **ArchiMate 3.2** names the same things in its layers: a business actor
-  and a business role; an application component and its interface; and in
-  the technology layer a node, a device, system software, an artifact, a
-  communication network and a path. Its relationships are serving, flow,
-  triggering, access, assignment (an artifact to the node that runs it)
-  and realization. ArchiMate is a modelling language with its own
-  exchange format; SpecArch takes its words as names, not its format.
-- **AsyncAPI 3.0** has what a channel's picture needs: a server object
-  with `host`, `protocol`, `protocolVersion` and `pathname`, a channel's
-  `servers`, the servers the channel is available on, and an operation's
-  `action`, `send` or `receive`, from the application's own point of
-  view. SpecArch already takes `channels`, `messages` and `payload` from
-  it, one level deep.
+- **The C4 model** draws four levels. The first is the system context
+  (people, the software system, the external software systems). The second
+  is the containers of a system: a deployable unit such as a service, a
+  database or a browser application. The third is the components of a
+  container, and the fourth is the code. A relationship carries a
+  description and a technology ("JSON over HTTPS"). Its deployment diagram
+  places container instances on deployment nodes (a host, a virtual machine,
+  a container runtime). It also draws infrastructure nodes (a load balancer,
+  a DNS). The model has no file format. The Structurizr DSL spells its words
+  `person`, `softwareSystem`, `container`, `component`, `deploymentNode`,
+  `infrastructureNode`, `containerInstance` and `technology`. It writes a
+  relationship as an arrow with a description and a technology. C4 has no
+  word for a zone, a port or an allowed link: its deployment diagram shows
+  placement, not the network.
+- **ArchiMate 3.2** names the same things in its layers. They are a business
+  actor and a business role, and an application component and its interface.
+  In the technology layer they are a node, a device, system software, an
+  artifact, a communication network and a path. Its relationships are
+  serving, flow, triggering, access, assignment (an artifact to the node
+  that runs it) and realization. ArchiMate is a modelling language with its
+  own exchange format; SpecArch takes its words as names, not its format.
+- **AsyncAPI 3.0** has what a channel's picture needs. A server object has
+  `host`, `protocol`, `protocolVersion` and `pathname`. A channel's
+  `servers` are the servers it is available on. An operation's `action` is
+  `send` or `receive`, from the application's own point of view. SpecArch
+  already takes `channels`, `messages` and `payload` from it, one level
+  deep.
 - **CycloneDX 1.6**, the software bill of materials format, writes the
-  dependency graph of a system's components as a list in which each
-  component names under `dependsOn` the components it depends on. That is
-  gap A's edge, with the exact meaning.
-- **IEC 62443-3-2** divides a system under consideration into zones,
-  groupings of assets that share security requirements, joined by
-  conduits, groupings of the communication channels between zones. The
-  zone is gap F's grouping; a conduit is coarser than the host-to-host
-  link a firewall check needs.
+  dependency graph of a system's components as a list. Each component names
+  under `dependsOn` the components it depends on. That is gap A's edge, with
+  the exact meaning.
+- **IEC 62443-3-2** divides a system under consideration into zones. A zone
+  is a grouping of assets that share security requirements. Conduits join
+  the zones; a conduit is a grouping of the communication channels between
+  zones. The zone is gap F's grouping; a conduit is coarser than the
+  host-to-host link a firewall check needs.
 - **NIST SP 800-41 Rev. 1**, the firewall policy guideline, states a
   packet-filtering rule as a source, a destination, a service (the
   protocol and the port) and an action. That is the form of an allowed
@@ -92,12 +93,12 @@ does. The standards of these pictures, and what each gives:
   byte, which is how the conformance suite checks them.
 
 Taken: `dependsOn` (CycloneDX), `protocol` (AsyncAPI's server object),
-`zone` (IEC 62443) and the form of a link (NIST SP 800-41), the words
-person and system for the context diagram (C4), and RFC 8785 for the
+`zone` (IEC 62443) and the form of a link (NIST SP 800-41). Also taken: the
+words person and system for the context diagram (C4), and RFC 8785 for the
 model's bytes. Not taken, with the reason at the gap: C4's `uses` and
-`technology`, Structurizr's `containerInstance`, ArchiMate's `assignment`
-and `node`, AsyncAPI's `action` and its channel's `servers`, IEC 62443's
-conduit.
+`technology`, and Structurizr's `containerInstance`. Also not taken:
+ArchiMate's `assignment` and `node`, AsyncAPI's `action` and its channel's
+`servers`, and IEC 62443's conduit.
 
 ## A. Which package calls which: `dependsOn`
 
@@ -106,10 +107,10 @@ of one implementation, each with the design objects it implements. The
 component diagram of C4's third level has one box per package and, today,
 no arrows, because nothing says which package calls which.
 
-A layout entry gains `dependsOn`, a list of the layout's own keys: the
-packages this one calls, imports or links against, in the implementation
-file, since what a package depends on is one stack's structure
-(`docs/conventions.md`, Design and implementation):
+A layout entry gains `dependsOn`, a list of the layout's own keys. These are
+the packages this one calls, imports or links against. It goes in the
+implementation file, since what a package depends on is one stack's
+structure (`docs/conventions.md`, Design and implementation):
 
 ```yaml
 layout:
@@ -126,50 +127,49 @@ layout:
 ```
 
 The word is CycloneDX's, with its meaning: the component depends on the
-components named. C4 writes a relationship's verb in prose (`uses`) and
-Structurizr's DSL has no keyword for it, so there was no word to take
-there; `imports` is Go's and Python's word and not Java's or Swift's;
-`uses` names a relationship in UML with another meaning (a usage
-dependency between classifiers), close but not the same. The validator
-reports, as the rule `depends_on` at the entry, a name that is not a key
-of `layout` and a package that names itself; a cycle is not an error,
-since Go forbids one and Java, Swift and TypeScript allow one, and the
-file describes the code as it is. The rule is its own and not `layout`,
-which already means the file tree (a file or a section not where the
-tree puts it), so that one rule name keeps one meaning. A package that
-lists no `dependsOn` says nothing: it may depend on anything or nothing,
-and the diagram draws no arrow from it. The schema does not require the
-key, so every implementation file reads as before.
+components named. C4 writes a relationship's verb in prose (`uses`), and
+Structurizr's DSL has no keyword for it, so there was no word to take there.
+`imports` is Go's and Python's word and not Java's or Swift's. `uses` names
+a relationship in UML with another meaning (a usage dependency between
+classifiers), close but not the same. The validator reports, as the rule
+`depends_on` at the entry, a name that is not a key of `layout` and a
+package that names itself. A cycle is not an error, since Go forbids one and
+Java, Swift and TypeScript allow one. The file describes the code as it is.
+The rule is its own and not `layout`, which already means the file tree: a
+file or a section not where the tree puts it. So one rule name keeps one
+meaning. A package that lists no `dependsOn` says nothing: it may depend on
+anything or nothing, and the diagram draws no arrow from it. The schema does
+not require the key, so every implementation file reads as before.
 
-`extract go --implementation` fills it from the imports: for each package
-of the layout, the packages of the same module its files import, by their
-layout key, and nothing outside the module (a library is under
-`libraries`). The readers' test holds: an import is what the code says,
-and the rules stay in Go. The other readers fill it when their
-code-facts dumps carry imports; until then they write none.
+`extract go --implementation` fills it from the imports. For each package of
+the layout, it lists the packages of the same module that its files import,
+by their layout key. It lists nothing outside the module (a library is under
+`libraries`). The readers' test holds: an import is what the code says, and
+the rules stay in Go. The other readers fill it when their code-facts dumps
+carry imports; until then they write none.
 
-The technical specification's chapter 5 gains, per implementation file,
-the component diagram between the markers `components <stack>`: a
+The technical specification's chapter 5 gains, per implementation file, the
+component diagram between the markers `components <stack>`. It is a
 `flowchart` with one node per layout entry, labelled with its key and the
-count of design objects it implements, an edge per `dependsOn`, and the
-libraries drawn apart. Acceptance test: the arrows are the first thing a
-reviewer of an architecture asks for, and a wrong arrow is one entry's
-list to change. Compiler test: a name not in the layout is an error at
-the entry, and the diagram still draws every other edge.
+count of design objects it implements. It has an edge per `dependsOn`, and
+the libraries are drawn apart. Acceptance test: the arrows are the first
+thing a reviewer of an architecture asks for, and a wrong arrow is one
+entry's list to change. Compiler test: a name not in the layout is an error
+at the entry, and the diagram still draws every other edge.
 
 ## B. A cross-system view: built
 
-`document techspec` given an estate writes `estate.md` beside the estate
-file: the modules, the version each is held at, the estate's problems,
-and each dependency that names a specification as an edge of a flowchart
-and a row of a table, a specification the estate does not list drawn
-apart (ADR-113, `docs/conventions.md`, Estates). That is the cross-system
-view the gap asks for, and the data it is drawn from is
-`dependencies[].specification`, as the gap proposes. Nothing is added.
-An editor draws the same map from the model of G, which carries the
-estate with its modules. With C built, a module's dependencies of other
-kinds (a database, a broker) are the module's own and stay in its context
-diagram; the estate map shows modules.
+`document techspec` of an estate writes `estate.md` beside the estate file.
+It holds the modules, the version each is held at, and the estate's
+problems. It also holds each dependency that names a specification, as an
+edge of a flowchart and a row of a table. A specification the estate does
+not list is drawn apart (ADR-113, `docs/conventions.md`, Estates). That is
+the cross-system view the gap asks for, and the data it is drawn from is
+`dependencies[].specification`, as the gap proposes. Nothing is added. An
+editor draws the same map from the model of G, which carries the estate with
+its modules. With C built, a module's dependencies of other kinds (a
+database, a broker) are the module's own. They stay in its context diagram.
+The estate map shows modules.
 
 ## C. What an external system is, how it is reached, and which way a message goes
 
@@ -180,9 +180,8 @@ on its own, the name and version of that specification. The context
 diagram would draw every dependency the same box, and no edge could say
 what travels over it.
 
-Three keys, all in the design, since what kind of thing a system calls,
-how it talks to it and where its messages go are the same on every
-stack:
+There are three keys, all in the design. What kind of thing a system calls,
+how it talks to it and where its messages go are the same on every stack:
 
 ```yaml
 dependencies:
@@ -216,132 +215,127 @@ channels:
       LoanOverdue: { payload: { $ref: "#/schemas/LoanEvent" } }
 ```
 
-**`kind`** says what the dependency is, a SpecArch keyword with five
-values: `system`, a software system with an interface this one calls
-(C4's software system; a payment gateway, a registry, another module of
-the estate); `database`, a data store another party keeps that this
-system reads or writes directly; `messageBroker`, a broker that carries
-channels; `fileStore`, a file exchange or object store (an SFTP drop, a
-bucket); `identityProvider`, the issuer of the tokens this system
+**`kind`** says what the dependency is, a SpecArch keyword with five values.
+`system` is a software system with an interface this one calls: C4's
+software system. Examples are a payment gateway, a registry or another
+module of the estate. `database` is a data store another party keeps that
+this system reads or writes directly. `messageBroker` is a broker that
+carries channels. `fileStore` is a file exchange or object store (an SFTP
+drop, a bucket). `identityProvider` is the issuer of the tokens this system
 accepts, which the caller-context design names at every hop
-(`docs/caller-context.md`). Left out, it is `system`, the one meaning
-every dependency had. The set is what changes the picture or a check:
-a database is drawn as a cylinder and may hold no `specification`, a
-broker is where channels live, a file store has no operations, an
-identity provider is where the tokens come from. A payment gateway and
-a tax authority are both systems, told apart by their descriptions; a
-longer list of business kinds would age with every project. The
-system's own database and own broker are not dependencies: a dependency
-is a system someone else runs; this system's store is a server of its
-deployment (E).
+(`docs/caller-context.md`). Left out, it is `system`, the one meaning every
+dependency had. The set is what changes the picture or a check. A database
+is drawn as a cylinder and may hold no `specification`. A broker is where
+channels live, a file store has no operations, and an identity provider is
+where the tokens come from. A payment gateway and a tax authority are both
+systems, told apart by their descriptions. A longer list of business kinds
+would age with every project. The system's own database and own broker are
+not dependencies. A dependency is a system someone else runs. This system's
+store is a server of its deployment (E).
 
-**`protocol`** says how the dependency is reached, AsyncAPI's word with
-AsyncAPI's meaning, the protocol of a server, written as AsyncAPI writes
-it: a lowercase scheme name, `https`, `grpc`, `amqp`, `kafka`, `mqtt`,
-`postgresql`, `sftp`, `smtp`. It is a string in the form of a URI
-scheme (RFC 3986, 3.1: a letter, then letters, digits, `+`, `-` or `.`),
-not an enumeration, because AsyncAPI keeps it open and a new protocol
-should not need a new release of SpecArch. C4's `technology` lost: it is
-a free sentence ("JSON over HTTPS") that nothing can check, and the
-link check of F needs a word it can compare. Left out, the edge is drawn
-without a protocol and the link check of F compares nothing.
+**`protocol`** says how the dependency is reached. It is AsyncAPI's word
+with AsyncAPI's meaning, the protocol of a server. It is written as AsyncAPI
+writes it: a lowercase scheme name, `https`, `grpc`, `amqp`, `kafka`,
+`mqtt`, `postgresql`, `sftp`, `smtp`. It is a string in the form of a URI
+scheme (RFC 3986, 3.1: a letter, then letters, digits, `+`, `-` or `.`). It
+is not an enumeration, because AsyncAPI keeps it open. A new protocol should
+not need a new release of SpecArch. C4's `technology` lost. It is a free
+sentence ("JSON over HTTPS") that nothing can check, and the link check of F
+needs a word it can compare. Left out, the edge is drawn without a protocol
+and the link check of F compares nothing.
 
-**`carriedBy`** on a channel names, by their keys under `dependencies`,
-the dependencies that carry the channel: the broker it lives on, or the
-system that receives its messages directly, as a webhook does. The word
-is SpecArch's own. AsyncAPI's channel object has `servers` for the same
-place, and it was not taken, for two reasons. An AsyncAPI server is a
-host with a protocol, and hosts are what a design file excludes: the
+**`carriedBy`** on a channel names, by their keys under `dependencies`, the
+dependencies that carry the channel. Such a dependency is the broker it
+lives on, or the system that receives its messages directly, as a webhook
+does. The word is SpecArch's own. AsyncAPI's channel object has `servers`
+for the same place, and it was not taken, for two reasons. An AsyncAPI
+server is a host with a protocol, and a design file excludes hosts. The
 design schema sends servers, hosts, ports and deployments to the
-implementation file, where `deployments[].servers` already means hosts,
-so the one word would mean hosts on one side of the boundary and
-dependencies on the other. And an AsyncAPI channel with no `servers` is
-available on every server, where a SpecArch channel named by no
-dependency is this system's own; the borrowed word would have been taken
-with another meaning, which the rule for new keywords forbids. Which way
-a message goes is already said: an operation or a job that lists the
-channel's message under `emits` sends it, a job whose trigger `consumes`
-the message receives it; AsyncAPI's `action` was not taken because it
-would say the same thing a second time at the channel. A channel with no
-`carriedBy` is this system's own, drawn at its boundary with no peer.
-The validator reports, as the rule `channel` at the entry, a `carriedBy`
-entry that is not a declared dependency, and one whose kind is
-`database`, `fileStore` or `identityProvider`, since none carries
-messages. The rule `dependency` gains a `specification` on a dependency
-whose kind is `database`, `messageBroker` or `fileStore`: a
-specification is a system's, and an identity provider specified on its
-own is one, the identity module of `docs/caller-context.md`, which every
-other module declares with `specification` and `version` so that
+implementation file. There `deployments[].servers` already means hosts. So
+the one word would mean hosts on one side of the boundary and dependencies
+on the other. And an AsyncAPI channel with no `servers` is available on
+every server. A SpecArch channel that no dependency names is this system's
+own. The borrowed word would have another meaning, which the rule for new
+keywords forbids. The direction of a message is already said. An operation
+or a job that lists the channel's message under `emits` sends it. A job
+whose trigger `consumes` the message receives it. AsyncAPI's `action` was
+not taken because it would say the same thing a second time at the channel.
+A channel with no `carriedBy` is this system's own, drawn at its boundary
+with no peer. The validator reports, as the rule `channel` at the entry, a
+`carriedBy` entry that is not a declared dependency. It also reports one
+whose kind is `database`, `fileStore` or `identityProvider`, since none
+carries messages. The rule `dependency` gains a case: a `specification` on a
+dependency whose kind is `database`, `messageBroker` or `fileStore`. A
+specification is a system's. An identity provider specified on its own is
+one. This is the identity module of `docs/caller-context.md`. Every other
+module declares it with `specification` and `version`, so that
 `identity#/clients/bff` and `identity#/roles/invoice-manager` resolve.
 
-**The context diagram.** The technical specification's chapter 3 gains
-it between the markers `context`, a `flowchart LR` in C4's context style
-(ADR-135 says who the people are): a person per role on the left and,
-when any operation or page is public, one for anyone; the system in the
-middle, named by `info.title`; the dependencies on the right, grouped by
-kind with a shape per kind (a cylinder for a database, a double box for
-a broker, a slanted box for a file store, a hexagon for an identity
-provider, a box for a system) and labelled with the protocol; an edge
-from the system to each dependency labelled with the operations, jobs
-and gateways that call it, a gateway's forwards as `<gateway> by
+**The context diagram.** The technical specification's chapter 3 gains it
+between the markers `context`. It is a `flowchart LR` in C4's context style
+(ADR-135 says who the people are). A person per role is on the left and,
+when any operation or page is public, one for anyone. The system is in the
+middle, named by `info.title`. The dependencies are on the right, grouped by
+kind with a shape per kind, labelled with the protocol. A database is a
+cylinder and a broker a double box. A file store is a slanted box, an
+identity provider a hexagon and a system a box. An edge goes from the system
+to each dependency, labelled with the operations, jobs and gateways that
+call it, a gateway's forwards as `<gateway> by
 <claim>` (ADR-141), three names and then a count; an edge from the system to
-each dependency a channel is carried by for each channel the system
-emits on, labelled with the channel's name, and one the other way for
-each channel a job consumes from it. The hand-drawn context picture of
-`specarch.md` is replaced by the marker; the convention's table of
-diagrams moves the context picture to the generated rows when the item
-is built.
+each dependency that carries a channel, for each channel the system emits
+on, labelled with the channel's name. One goes the other way for each
+channel a job consumes from it. The marker replaces the hand-drawn context
+picture of `specarch.md`. When the item is built, the convention's table of
+diagrams moves the context picture to the generated rows.
 
-Acceptance test: the context diagram is the first picture a stakeholder
-sees, and a remark on it ("the ledger is reached over a queue, not
-HTTP") changes one key of one dependency. Compiler test: a dependency
-of no kind, a channel carried by nothing and a specification of no
-dependency at all read and render as before; a wrong `carriedBy` entry
-is an error at the entry, and the diagram still draws the channel at
-the boundary.
+Acceptance test: a stakeholder sees the context diagram first. A remark on
+it ("the ledger is reached over a queue, not HTTP") changes one key of one
+dependency. Compiler test: a dependency of no kind, a channel carried by
+nothing and a specification with no dependency read and render as before. A
+wrong `carriedBy` entry is an error at the entry, and the diagram still
+draws the channel at the boundary.
 
 ## D. People and systems: no `role.kind`
 
 The gap proposes `kind: person | system` on a role, so that a context
-diagram draws people and calling systems apart. That fact is already
-said elsewhere. A role is what its holders may do, a set of grants; who
-holds it is not the role's business. A calling service is a client of
-kind `service` holding roles of its own, and an operation that serves
-one lists it under `callers` (ADR-106, ADR-110, `docs/caller-context.md`);
-a person is anyone signed in, `people` in that list. A `kind` on the
-role would say the same fact a second time, and would break on the
-common case of a role held by both: the `invoice-reader` role that the
-reporting service and an auditor both hold would need two roles.
+diagram draws people and calling systems apart. That fact is already said
+elsewhere. A role is what its holders may do, a set of grants; who holds it
+is not the role's business. A calling service is a client of kind `service`
+with roles of its own. An operation that serves one lists it under `callers`
+(ADR-106, ADR-110, `docs/caller-context.md`). A person is anyone signed in,
+`people` in that list. A `kind` on the role would say the same fact a second
+time. It would also break on the common case of a role held by both. The
+reporting service and an auditor both hold `invoice-reader`, so it would
+need two roles.
 
 Decision: no keyword (ADR-135). The context diagram draws one person per
-role, and, once `clients` exists, one system per client of kind
-`service`, labelled with the roles it holds, with the roles only clients
-hold left out of the people; an application client (the desk's screens)
-is the way a person reaches the system and is drawn on the person's edge
-as the technology, not as a node. A role a job acts as (the job's
-`role`, the scheduler of a nightly job) is left out of the people too,
-whatever else holds it: a job's role is the grants the system gives its
-own work, and a person who needs the same grants holds a role of their
-own. The job is the system's own work and gets no node of its own; it
-appears on the edges, where the operations and jobs that call a
-dependency, emit on a channel or consume from one label them. Until the
-caller-context's first two build items land, every role no job acts as
-is a person, which is what every specification means today. The build
-item for D is therefore those two items, already designed and not
-repeated here; the context diagram of C reads `clients` when the section
-exists.
+role. Once `clients` exists, it also draws one system per client of kind
+`service`, labelled with the roles it holds. The roles that only clients
+hold are left out of the people. An application client (the desk's screens)
+is the way a person reaches the system. It is drawn on the person's edge as
+the technology, not as a node. A role a job acts as is left out of the
+people too, whatever else holds it. An example is the job's `role`, the
+scheduler of a nightly job. A job's role is the grants the system gives its
+own work. A person who needs the same grants holds a role of their own. The
+job is the system's own work and gets no node of its own. It appears on the
+edges, in the labels of the operations and jobs that call a dependency, emit
+on a channel or consume from one. Until the caller-context's first two build
+items land, every role no job acts as is a person, which is what every
+specification means today. The build item for D is therefore those two
+items, already designed and not repeated here. The context diagram of C
+reads `clients` when the section exists.
 
 ## E. What a server is and what runs on it
 
 An implementation file's `deployments` say where each environment really
 runs: a list of servers, each a URL and a sentence. A deployment diagram
-drawn from it shows hosts and nothing on them: nothing says which
-package or target runs on which server, that a server is the database,
-or that a server is where a dependency is reached in this environment.
+drawn from it shows hosts and nothing on them. Nothing says which package or
+target runs on which server, or that a server is the database. Nothing says
+that a server is where a dependency is reached in this environment.
 
-A server gains four keys, all in the implementation file, since where
-one stack's build runs is that implementation's choice (ADR-129 put
-`build`, `method` and `infrastructure` there for the same reason):
+A server gains four keys, all in the implementation file. Where one stack's
+build runs is that implementation's choice (ADR-129 put `build`, `method`
+and `infrastructure` there for the same reason):
 
 ```yaml
 deployments:
@@ -365,72 +359,69 @@ deployments:
 ```
 
 **`name`**, a kebab-case name unique within the deployment, is what the
-other keys and F's links refer to. It is optional so that every file
-reads as before; a server without a name can be referred to by nothing,
-which the validator says when a link names a server that does not
-exist. Deriving the name from the URL's host lost: two servers can
-share a host, and a host name is not a name a person chooses.
+other keys and F's links refer to. It is optional so that every file reads
+as before. Nothing can refer to a server without a name, and the validator
+says so when a link names a server that does not exist. Deriving the name
+from the URL's host lost: two servers can share a host, and a host name is
+not a name a person chooses.
 
-**`kind`** says what the server is, with five values: `service`, a host
-that runs this implementation's packages; `database`, the store its
-migrations run on; `messageBroker`, the broker this system runs for its
-channels; `proxy`, a reverse proxy or load balancer in front of a
-service (C4's infrastructure node); `fileStore`, the store its files
-land in. Left out, it is `service`, the one meaning every server had.
-The words are the dependency's (C) where the thing is the same, so that
-a reader meets one word for a database whether this system or another
-runs it; `service` rather than `system` because a server of this kind
-runs part of this system, never another. ArchiMate's node, device and
-system software lost: they tell physical from logical, which a
-deployment that names a URL has no need of; C4's deployment node and
-infrastructure node lost as keywords because C4 tells them apart by
-whether something of ours runs there, which `runs` says.
+**`kind`** says what the server is, with five values. `service` is a host
+that runs this implementation's packages. `database` is the store its
+migrations run on. `messageBroker` is the broker this system runs for its
+channels. `proxy` is a reverse proxy or load balancer in front of a service
+(C4's infrastructure node). `fileStore` is the store its files land in. Left
+out, it is `service`, the one meaning every server had. The words are the
+dependency's (C) where the thing is the same. So a reader meets one word for
+a database whether this system or another runs it. It is `service` rather
+than `system`, because a server of this kind runs part of this system, never
+another. ArchiMate's node, device and system software lost. They tell
+physical from logical, which a deployment that names a URL has no need of.
+C4's deployment node and infrastructure node lost as keywords. C4 tells them
+apart by whether something of ours runs there, which `runs` says.
 
-**`runs`** says what of this implementation runs on the server: under
-`packages`, keys of `layout`; under `targets`, keys of `targets` (the
-`sql` target's migrations run on the database; a `ui` target's pages
-are served by a service or a proxy). Two lists under one key because the
-two names come from two sections of the file, so a list that mixed them
-would need a prefix to tell `sql` the target from `sql` the package.
-C4's container instance lost as a word: it names the thing placed, not
-the placing. The validator reports, as the rule `server` at the entry,
-a name used twice in one deployment, a package or target the file does
-not have, and `packages` on a server whose kind is not `service`; a
-target may run anywhere, since a proxy serves a `ui` target's pages as
-well as a service does.
+**`runs`** says what of this implementation runs on the server. It has
+`packages`, keys of `layout`, and `targets`, keys of `targets`. The `sql`
+target's migrations run on the database. A service or a proxy serves a `ui`
+target's pages. There are two lists under one key because the two names come
+from two sections of the file. A list that mixed them would need a prefix to
+tell `sql` the target from `sql` the package. C4's container instance lost
+as a word: it names the thing placed, not the placing. The validator
+reports, as the rule `server` at the entry, a name used twice in one
+deployment. It also reports a package or target the file does not have. It
+also reports `packages` on a server whose kind is not `service`. A target
+may run anywhere, since a proxy serves a `ui` target's pages as well as a
+service does.
 
-**`dependency`** names, by its key, a dependency of the design this
-server is in this environment: the broker's host, the registry's staging
-instance. Such a server's kind is the dependency's own, one of C's five,
-`system` and `identityProvider` among them, and it is drawn as that
-dependency, in the dependency's shape; it runs nothing of ours. The
-server's own `kind` keeps its five values, since `kind` or `runs`
-written on such a server is the error `server`. It is how
-a link of F reaches a dependency, and how the deployment diagram shows
-the real host behind a dependency in each environment. The setting that
-hands the code the dependency's address (a channel URL under
-`configuration`) stays what it is: the value the code reads; the server
-is the host, and the validator does not compare the two.
+**`dependency`** names, by its key, a dependency of the design this server
+is in this environment: the broker's host, the registry's staging instance.
+Such a server's kind is the dependency's own, one of C's five, `system` and
+`identityProvider` among them. It is drawn as that dependency, in the
+dependency's shape, and runs nothing of ours. The server's own `kind` keeps
+its five values, since `kind` or `runs` written on such a server is the
+error `server`. It is how a link of F reaches a dependency, and how the
+deployment diagram shows the real host behind a dependency in each
+environment. The setting that hands the code the dependency's address (a
+channel URL under `configuration`) stays what it is: the value the code
+reads. The server is the host, and the validator does not compare the two.
 
 **The deployment diagram.** The deployment guide and the technical
-specification's chapter 7 gain, per deployment, a `flowchart` between
-the markers `deployment <deployment>`: a node per server labelled with
-its name, kind, host and what it runs, drawn with the kind's shape as in
-C; a server that is a dependency drawn as that dependency; the
-environment named on the subgraph. With F built, the servers sit in
-their zones and the edges are the links; without it, the diagram has no
-edges, and says so under it. One diagram per deployment rather than one
-for all, because the environments table already shows the promotion
-order and three deployments in one picture overrun a page. The
-hand-drawn deployment picture of `specarch.md` is replaced by the
-marker; the convention's table moves the deployment picture to the
-generated rows when the item is built.
+specification's chapter 7 gain, per deployment, a `flowchart` between the
+markers `deployment <deployment>`. It has a node per server, labelled with
+its name, kind, host and what it runs, in the kind's shape as in C. A server
+that is a dependency is drawn as that dependency. The subgraph names the
+environment. With F built, the servers sit in their zones and the edges are
+the links. Without it, the diagram has no edges, and says so under it. There
+is one diagram per deployment rather than one for all. The environments
+table already shows the promotion order, and three deployments in one
+picture overrun a page. The marker replaces the hand-drawn deployment
+picture of `specarch.md`. When the item is built, the convention's table
+moves the deployment picture to the generated rows.
 
-Acceptance test: a deployment diagram is what an operator and a
-customer's engineer ask for first, and a remark on it changes one
-server's `runs`. Compiler test: a deployment with no named server reads
-and renders as before, a wrong name is an error at the entry, and the
-diagram still draws every other server.
+Acceptance test: a deployment diagram is what an operator and a customer's
+engineer ask for first, and a remark on it changes one server's `runs`.
+Compiler test: a deployment with no named server reads and renders as
+before. A wrong name is an error at the entry, and the diagram still draws
+every other server.
 
 ## F. Zones, ports and allowed links
 
@@ -472,98 +463,93 @@ implementation file, beside E's keys:
       - { from: api, to: bus, port: 5671, description: Loan events. }
 ```
 
-**`zone`** on a server is the name of the network zone it is in, a
-kebab-case name the implementation file chooses, IEC 62443-3-2's word
-with its meaning: a grouping of assets that share security requirements.
-Servers of one zone are drawn in one subgraph. A server with no zone is
-drawn in none.
+**`zone`** on a server is the name of the network zone it is in. It is a
+kebab-case name the implementation file chooses, IEC 62443-3-2's word with
+its meaning. A zone is a grouping of assets that share security
+requirements. Servers of one zone are drawn in one subgraph. A server with
+no zone is drawn in none.
 
-**`listens`** on a server lists what it accepts: a `port`, 1 to 65535,
-and a `protocol` in C's form. The URL's port does not count by itself,
-so that a link is checked against what the file says and not against
-what a URL implies; a server with no `listens` accepts nothing a link
-can name.
+**`listens`** on a server lists what it accepts: a `port`, 1 to 65535, and a
+`protocol` in C's form. The URL's port does not count by itself. So the
+validator checks a link against what the file says and not against what a
+URL implies. A server with no `listens` accepts nothing a link can name.
 
-**`links`** on a deployment lists the allowed connections, each in the
-form of a firewall rule (NIST SP 800-41): `from`, a server of the
-deployment; `to`, a server of the deployment, a dependency's host among
-them; `port`, one the target listens on; and a `description` when the
-reason is not plain. IEC 62443's conduit lost: a conduit joins zones,
-and the check needs the host and the port. A link in the other
-direction is another link, since a firewall rule is directed.
+**`links`** on a deployment lists the allowed connections, each in the form
+of a firewall rule (NIST SP 800-41). It has `from`, a server of the
+deployment, and `to`, a server of the deployment, a dependency's host among
+them. It has `port`, one the target listens on, and a `description` when the
+reason is not plain. IEC 62443's conduit lost: a conduit joins zones, and
+the check needs the host and the port. A link in the other direction is
+another link, since a firewall rule is directed.
 
-A job is placed the way an operation is: the package that runs it says
-so under `implements` (`implements: ["#/jobs/markOverdue"]`), and
-the server that runs the package runs the job. The implementation
-schema's `designRef`, the pointer `implements` and `mappings` take,
-admits entities, enums, permissions, roles, paths, commands, channels,
-pages, menus, algorithms and decisions today and no jobs, so it gains
-`jobs`; without it nothing in the file puts a job on a server, and a
-worker that only runs jobs would be a host the check cannot see.
+A job is placed the way an operation is. The package that runs it says so
+under `implements` (`implements: ["#/jobs/markOverdue"]`). The server that
+runs the package runs the job. `designRef` is the implementation schema's
+pointer for `implements` and `mappings`. It admits entities, enums,
+permissions, roles, paths, commands, channels, pages, menus, algorithms and
+decisions today, and no jobs. So it gains `jobs`. Without it nothing in the
+file puts a job on a server, and the check cannot see a worker that only
+runs jobs.
 
-The validator reports, as the rule `link` at the entry, a `from` or `to`
-that is no named server of the deployment, a link from a server to
-itself, and a port the target does not listen on. It reports, as the
-warning `link_missing` at the server, a server that runs a package
-implementing an operation or a job that `calls` a dependency, or that
-emits on or consumes from a channel carried by a dependency, while no
-link leads from that server to a server that is that dependency in this
-deployment; and one that runs a package implementing an entity
-(`implements: ["#/entities/Loan"]`, the data access) or a job that
-`reads` or `writes` an entity, while no link leads from it to the
-deployment's server of kind `database` that runs the `sql` target, when
+The validator reports, as the rule `link` at the entry, three things. They
+are a `from` or `to` that is no named server of the deployment, and a link
+from a server to itself. The third is a port the target does not listen on.
+It reports the warning `link_missing` at the server for two kinds of server.
+The first runs a package for an operation or a job that `calls` a
+dependency. It also covers one that emits on or consumes from a channel that
+a dependency carries. It warns while no link leads from that server to a
+server that is that dependency in this deployment. The second runs a package
+for an entity (`implements: ["#/entities/Loan"]`, the data access) or a job
+that `reads` or `writes` an entity. It warns while no link leads from it to
+the deployment's server of kind `database` that runs the `sql` target, when
 the deployment has one. That is the firewall check: every call and every
-data access the design declares has a path, and nothing else has to: a
+data access the design declares has a path, and nothing else has to. A
 gateway package, one that only emits, or a worker that reaches only a
-dependency needs no link to the database and gets no warning for it. It
-is a warning, not an error, because a deployment is written in order and
-the links are its to-do list, as the handover's checks and monitors are
+dependency needs no link to the database. It gets no warning for it. It is a
+warning, not an error, because a deployment is written in order and the
+links are its to-do list. The handover's checks and monitors are the same
 (ADR-129). A must question that blocks the environment the deployment
 installs (`#/environments/production`), the `environments` section or the
 `deployment` stage holds it (ADR-172); the `link` errors stay.
 
-**The network diagram.** The deployment guide, the handover document and
-the technical specification's chapter 7 gain, per deployment that has a
-link or a zone, the network diagram between the markers `network
+**The network diagram.** The deployment guide, the handover document and the
+technical specification's chapter 7 gain the network diagram between the
+markers `network
 <deployment>`: a subgraph per zone, a node per server as in E, an edge
 per link labelled with the port and the target's protocol, and the
-deployment's dependencies without a server in it drawn apart as
-unreached. The handover document derives its network and ports
-paragraphs from the links and listens when a deployment has them, and
-prints the `infrastructure` sentences after them for what the keys do
-not say (bandwidth, DNS, the backup store); the sentences are not
-refused, since the customer's engineers read them, but a deployment with
-links may leave `network` and `ports` out.
+deployment's dependencies without a server in it drawn apart as unreached.
+The handover document derives its network and ports paragraphs from the
+links and listens when a deployment has them. It then prints the
+`infrastructure` sentences for what the keys do not say (bandwidth, DNS, the
+backup store). The sentences are not refused, since the customer's engineers
+read them. A deployment with links may leave `network` and `ports` out.
 
 **The owner's option.** The owner may decide the network picture stays
-hand-drawn. Then nothing of F is added: E's deployment diagram shows
+hand-drawn. Then nothing of F is added. E's deployment diagram shows
 placement with no edges, `infrastructure` stays the only place for the
-network, and the convention's table gains no network row. The
-recommendation is to take F in the form above, last of the keyword items,
-because the three keys are small, the firewall check is the one check in
-this file that a reviewer cannot do by reading, and a hand-drawn network
-picture is the first to drift when a host moves. Taking F later, after
-E has been used on a real deployment, costs nothing: E's keys do not
-change.
+network, and the convention's table gains no network row. The recommendation
+is to take F in the form above, last of the keyword items. The three keys
+are small. The firewall check is the one check in this file that a reviewer
+cannot do by reading. A hand-drawn network picture is the first to drift
+when a host moves. Taking F later, after E has been used on a real
+deployment, costs nothing: E's keys do not change.
 
-Acceptance test: an operator sees the zones and ports the day the
-deployment is written, and a link the firewall team refuses is one line
-to remove. Compiler test: a deployment with no zone, listen or link
-reads and renders as before; a wrong link is an error at the entry, a
-missing one a warning at the server, and the diagram still draws every
-other link.
+Acceptance test: an operator sees the zones and ports the day the deployment
+is written. A link the firewall team refuses is one line to remove. Compiler
+test: a deployment with no zone, listen or link reads and renders as before.
+A wrong link is an error at the entry and a missing one a warning at the
+server. The diagram still draws every other link.
 
 ## G. One loader for an editor: `specarch model`
 
-An editor that shows a specification as SpecArch reads it needs the
-merged document, where every node came from, what refers to what, and
-the layout problems. Today it would load the files itself, which means
-a second loader that drifts from the first, in a language the Go build
-and the Swift build already share nothing with. The Go build keeps the
-file of every node (`internal/spec`) and the line and column of every
-value (`internal/source`); the Swift build keeps the same for the
-validator; the references are resolved in the validator's rules and
-kept by nothing.
+An editor that shows a specification as SpecArch reads it needs the merged
+document. It also needs where every node came from, what refers to what, and
+the layout problems. Today it would load the files itself. That means a
+second loader that drifts from the first, in a language the Go build and the
+Swift build share nothing with. The Go build keeps the file of every node
+(`internal/spec`) and the line and column of every value
+(`internal/source`). The Swift build keeps the same for the validator. The
+validator's rules resolve the references, and nothing keeps them.
 
 `specarch model <folder>...` prints one JSON document on standard output,
 in both builds (requirement SA-74, which the case `model-writes-json`
@@ -571,94 +557,90 @@ verifies when the item is built), with:
 
 - `specarchModel`, the version of this document's shape, `1.0.0`, and
   `program`, the program version;
-- `specifications`, one per root file found: its `root` file, `name`
-  and `version`, `metaModel`, the merged `document` as plain values (what
-  the schema validates), `positions`, a map from every node's JSON
-  pointer (RFC 6901, the pointers the problems file uses) to its `file`,
-  `line` and `column`, the ones the problems file reports for that entry,
-  `references`, a list of every resolved reference as `from` (the pointer
-  of the entry that refers), `to` (the pointer of the element referred
-  to) and `through` (the keyword that made it: `$ref`, `target`,
-  `permission`, `emits`, `calls`, `satisfies`, `verifies`, `decidedIn`,
-  `implements` and the others), `problems`, the layout problems found
-  while reading (a file not where the tree puts it, a section in the
-  wrong stage, a file that did not parse) in the problems file's form,
-  and `implementations`, each implementation file with its `file`,
-  `stack`, `document` and `positions`;
+- `specifications` holds one entry per root file found. It has its `root`
+  file, `name` and `version`, `metaModel` and the merged `document` as plain
+  values (what the schema validates). It has `positions`, a map from every
+  node's JSON pointer (RFC 6901, the pointers the problems file uses) to its
+  `file`, `line` and `column`. These are the ones the problems file reports.
+  It has `references`, a list of every resolved reference. Each has `from`
+  (the pointer of the entry that refers), `to` (the pointer of the element
+  referred to) and `through` (the keyword that made it). The keywords are
+  `$ref`, `target`, `permission`, `emits`, `calls`, `satisfies`, `verifies`,
+  `decidedIn`, `implements` and the others. It has `problems`, the layout
+  problems found while reading, in the problems file's form. These are a
+  file not where the tree puts it, a section in the wrong stage and a file
+  that did not parse. It has `implementations`, each implementation file
+  with its `file`, `stack`, `document` and `positions`;
 - `estates`, each estate file with its modules, their locations and
   versions, and which specification of the document each resolved to.
 
-One list of references serves both directions: a usages lookup is the
-list filtered by `to`, which an editor does in one pass; two lists would
-say one fact twice. The validator's errors and warnings are not
-repeated: the problems file and its SARIF form are the one list of them
-(ADR-065), and an editor already reads it. A reference that does not
-resolve is one of those problems, so it is absent from the list.
+One list of references serves both directions. A usages lookup is the list
+filtered by `to`, which an editor does in one pass. Two lists would say one
+fact twice. The validator's errors and warnings are not repeated. The
+problems file and its SARIF form are the one list of them (ADR-065), and an
+editor already reads it. A reference that does not resolve is one of those
+problems, so it is absent from the list.
 
-The bytes are RFC 8785's canonical form, so that the Go and the Swift
-build print the same document for the same folder and the conformance
-suite compares them as it compares every other output. The scheme was
-chosen over an indented form because the document is for a program, and
-over SpecArch's own ordering because a standard's rule needs no
-explaining. `--pretty` is not offered; a reader who wants to look at the
-document has `jq`. An unreadable folder, or one with no specification,
-is exit status 2 as validate's; a specification with layout problems is
-printed with them, status 0, since the document is the editor's way to
-show them.
+The bytes are RFC 8785's canonical form. So the Go and the Swift build print
+the same document for the same folder. The conformance suite compares them
+as it compares every other output. The scheme was chosen over an indented
+form because the document is for a program. It was chosen over SpecArch's
+own ordering because a standard's rule needs no explaining. `--pretty` is
+not offered; a reader who wants to look at the document has `jq`. An
+unreadable folder, or one with no specification, is exit status 2 as
+validate's. A specification with layout problems is printed with them,
+status 0, since the document is the editor's way to show them.
 
-The model is read by the editor's Swift build through the Swift
-`specarch`, which is why both builds print it. The model carries no
-rule's result at all: a held entry is the `questions` rule's finding,
-and it is in the problems file with the rest. Compiler test: a
-specification that does not validate is still printed, with every
-layout problem in it. Acceptance test: an editor shows the specification
-the day the model exists, and what it shows is what validate checks.
+The editor's Swift build reads the model through the Swift `specarch`, which
+is why both builds print it. The model carries no rule's result at all. A
+held entry is the `questions` rule's finding, and it is in the problems file
+with the rest. Compiler test: a specification that does not validate is
+still printed, with every layout problem in it. Acceptance test: an editor
+shows the specification the day the model exists, and what it shows is what
+validate checks.
 
 ## H. A lane per approver role, and a clickable SVG
 
 `generate bpmn` lays a workflow's steps on one row and gives the SVG's
-shapes no identity, so a viewer cannot map a click to a step, and a
-reader cannot see which role approves which step without reading the
-labels (ADR-085).
+shapes no identity. So a viewer cannot map a click to a step. A reader
+cannot see which role approves which step without reading the labels
+(ADR-085).
 
-The process gains a lane set: a first lane named after the system
-(`info.title`), holding the start event, the service tasks, the
-gateways and the end events, and one lane per role that approves, in the
-order of the roles' first approval, each holding the approvals that role
-makes. BPMN puts a flow node in exactly one lane, so an approval with
-several approvers sits in the lane of its first-listed role and keeps
-every role as a potential owner, as today; a lane per set of roles lost
-because a BPMN lane is one participant's. The lane set is written for
-every workflow, one lane or many, so that a workflow is always drawn the
-same way and a viewer meets one layout. The layout stays deterministic:
-a row per lane, the steps left to right as today, the same workflow the
-same bytes.
+The process gains a lane set. The first lane is named after the system
+(`info.title`). It holds the start event, the service tasks, the gateways
+and the end events. Then comes one lane per role that approves, in the order
+of the roles' first approval, each with the approvals that role makes. BPMN
+puts a flow node in exactly one lane. So an approval with several approvers
+sits in the lane of its first-listed role and keeps every role as a
+potential owner, as today. A lane per set of roles lost because a BPMN lane
+is one participant's. The lane set is written for every workflow, one lane
+or many. So a workflow is always drawn the same way, and a viewer meets one
+layout. The layout stays deterministic: a row per lane, the steps left to
+right as today, the same workflow the same bytes.
 
-The BPMN XML already gives every element a stable id derived from the
-step's name: `start`, `step-<step>`, `deadline-<step>`,
-`decision-<step>`, `end-done`, `end-refused` and `flow-<n>`, beside the
-interface's `operation-<operationId>` and `message-<name>`; no id is
-renamed. Only the SVG lacks them: it wraps each shape in a group whose
-`id` is that element's id, with `data-step` naming the step as the
-specification spells it and `data-role` on a lane. The lanes are the one
-addition, with a prefix no other element uses: the lane set is `lanes`,
-the system's lane is `lane`, and a role's lane is `lane-<role>`; a
-role's lane always carries the suffix and the system's never does, so no
-role name can collide with it. A viewer that gets a click on a group has
-the step; an editor that gets the step has the entry. `extract
-workflows` reads the lane set as it reads the rest of the diagram, from
-the potential owners, so the round trip of ADR-085 holds.
+The BPMN XML already gives every element a stable id from the step's name:
+`start`, `step-<step>`, `deadline-<step>`, `decision-<step>`, `end-done`,
+`end-refused` and `flow-<n>`. Beside the interface's
+`operation-<operationId>` and `message-<name>`, no id is renamed. Only the
+SVG lacks them. It wraps each shape in a group whose `id` is that element's
+id. It has `data-step`, which names the step as the specification spells it,
+and `data-role` on a lane. The lanes are the one addition, with a prefix no
+other element uses. The lane set is `lanes`, the system's lane is `lane`,
+and a role's lane is `lane-<role>`. A role's lane always carries the suffix
+and the system's never does, so no role name can collide with it. A viewer
+that gets a click on a group has the step; an editor that gets the step has
+the entry. `extract workflows` reads the lane set as it reads the rest of
+the diagram, from the potential owners, so the round trip of ADR-085 holds.
 
 ## I. A note for the handler flowchart
 
-The item that designs how an operation's handler is recorded as a
-flowchart (steps, branches, calls, reads and writes, with the source
-cited) should give every node of that representation a stable id, so
-that the Mermaid the documents draw and the SVG a viewer shows carry it,
-and a source range per node (file, first and last line, at the cited
-commit), so that a click on a node opens its lines. Both are cheap when
-the representation is designed and costly after. This is a note to that
-item, not a record here.
+Another item designs how to record an operation's handler as a flowchart
+(steps, branches, calls, reads and writes, with the source cited). It should
+give every node a stable id, so that the Mermaid the documents draw and the
+SVG a viewer shows carry it. It should give a source range per node (file,
+first and last line, at the cited commit). Then a click on a node opens its
+lines. Both are cheap when the representation is designed and costly after.
+This is a note to that item, not a record here.
 
 ## The kinds, one table
 
@@ -717,8 +699,8 @@ Both builds, each with a case in `spec/tests/` and its design test:
 - Deriving a link from a server's URL, or a listen from its port: the
   check compares what the file says, not what a URL implies.
 - A check that a `configuration` value's host is the server named with
-  `dependency`: the value is what the code reads and the server is the
-  host, and they differ legitimately (a path, a port behind a proxy).
+  `dependency` is left out. The value is what the code reads and the server
+  is the host, and they differ legitimately (a path, a port behind a proxy).
 - A cycle in `dependsOn` as an error: stacks differ on it.
 - An estate-wide deployment or network picture: each module's
   implementation file has its own deployments, and an estate holds
@@ -731,72 +713,72 @@ Both builds, each with a case in `spec/tests/` and its design test:
 
 ## Building
 
-Each item changes `spec/` first (the design, the implementation file's
-schema where a key is one, `spec/design/commands/` for a command), both
-validator builds where a rule is added, with its conformance cases and
-design tests, adds the origin table rows and the convention's diagram
-rows, updates the library-lending example and its documents, and
-writes a history entry. The order is the order an editor needs them in: the model first, since every
-panel reads it, then the pictures by what each gives the reader.
+Each item changes `spec/` first: the design, the implementation file's
+schema where a key is one, and `spec/design/commands/` for a command. It
+changes both validator builds where a rule is added, with its conformance
+cases and design tests. It adds the origin table rows and the convention's
+diagram rows. It updates the library-lending example and its documents, and
+writes a history entry. The order is the order an editor needs them in. The
+model comes first, since every panel reads it, then the pictures by what
+each gives the reader.
 
-1. **`specarch model`** (ADR-138, SA-74). The command in both builds, the
-   command's design in `spec/design/commands/model.yaml`, RFC 8785 in
-   both builds, the positions from the readers both already keep, the
-   references collected where the validator resolves them, the case
-   `model-writes-json` with its design test verifying SA-74, and the two
-   builds compared
-   on `spec/` and `examples/`. Done when both builds print the same
-   bytes for every example and an estate, a folder with a layout problem
-   is printed with it, and a reference's `to` is a pointer the problems
-   file would use.
-2. **The context diagram** (ADR-134, ADR-135). `kind`, `protocol` and
-   `carriedBy` in the design schema and its fragments, the Swift embed,
-   the rules `channel` and the extended `dependency` in both builds, the
-   `context` marker in `document techspec`, the library-lending
-   example's dependencies and channels keyed, its hand-drawn picture
-   replaced, and the convention's rows moved. Done when the example's
-   techspec draws its registry, ledger, broker and people, a channel with
-   a wrong `carriedBy` entry is an error at the entry, and a specification without
-   the keys renders byte for byte as before.
-3. **`dependsOn`** (ADR-133). The key in the implementation schema, the
-   rule `depends_on` in both builds, `extract go --implementation`
-   filling it from the imports with a case, the `components` marker in
-   chapter 5, SpecArch's own Go implementation file filled by its own
-   reader. Done when the Go implementation file's component diagram shows
-   the arrows the imports give, and a name not in the layout is an error
-   at the entry.
-4. **The deployment diagram** (ADR-136). `name`, `kind`, `runs` and
-   `dependency` on a server, the rule `server` in both builds, the
-   `deployment` marker in chapter 7 and the deployment guide, the
-   library-lending example's three deployments named and placed. Done
-   when the example's production shows the API, the database and the
-   broker with what each runs, and a `runs` naming a target the file
+1. **`specarch model`** (ADR-138, SA-74). Add the command in both builds and
+   its design in `spec/design/commands/model.yaml`. Use RFC 8785 in both
+   builds. Take the positions from the readers both already keep. Collect
+   the references where the validator resolves them. Add the case
+   `model-writes-json` with its design test that verifies SA-74. Compare the
+   two builds on `spec/` and `examples/`. The item is done when these hold.
+   Both builds print the same bytes for every example and an estate. A
+   folder with a layout problem is printed with it. A reference's `to` is a
+   pointer the problems file would use.
+2. **The context diagram** (ADR-134, ADR-135). Add `kind`, `protocol` and
+   `carriedBy` in the design schema, its fragments and the Swift embed. Add
+   the rules `channel` and the extended `dependency` in both builds, and the
+   `context` marker in `document techspec`. Key the library-lending
+   example's dependencies and channels. Replace its hand-drawn picture, and
+   move the convention's rows. The item is done when these hold. The
+   example's techspec draws its registry, ledger, broker and people. A
+   channel with a wrong `carriedBy` entry is an error at the entry. A
+   specification without the keys renders byte for byte as before.
+3. **`dependsOn`** (ADR-133). Add the key in the implementation schema and
+   the rule `depends_on` in both builds. Make `extract go --implementation`
+   fill it from the imports, with a case. Add the `components` marker in
+   chapter 5. Fill SpecArch's own Go implementation file with its own
+   reader. The item is done when these hold. The Go implementation file's
+   component diagram shows the arrows the imports give. A name not in the
+   layout is an error at the entry.
+4. **The deployment diagram** (ADR-136). Add `name`, `kind`, `runs` and
+   `dependency` on a server, and the rule `server` in both builds. Add the
+   `deployment` marker in chapter 7 and the deployment guide. Name and place
+   the three deployments of the library-lending example. The item is done
+   when these hold. The example's production shows the API, the database and
+   the broker with what each runs. A `runs` that names a target the file
    lacks is an error at the entry.
-5. **The network diagram and the link check** (ADR-137), unless the
-   owner keeps it hand-drawn. `zone`, `listens` and `links`, `jobs` in
-   the implementation schema's `designRef` and in the resolver of
-   `implements` in both builds, the rules `link` and `link_missing` in
-   both builds, the `network` marker in chapter 7, the deployment guide
-   and the handover document, the handover's paragraphs derived, the
-   example's production with zones and links, and a worker package in
-   its layout, which the item adds, implementing `markOverdue` (the
-   layout has `internal/api` and `internal/lending` today and no package
-   runs the job). Done when removing the API's link to the database
-   warns at the API server, removing the worker's link to the broker
-   `markOverdue` emits on warns at the worker, a link on a port the database does
-   not listen on is an error at the link, and the handover document
-   prints the links before the infrastructure sentences.
-6. **BPMN lanes and ids** (ADR-139). The lane set and the ids in
-   `specarch-gen-bpmn`, the SVG's groups, `extract workflows` reading the
-   lanes past, the goldens of `generate-bpmn` and
-   `extract-workflows-reads-generated-bpmn` regenerated. Done when a
-   two-role workflow draws three lanes, a click target exists per step,
-   and the round trip reads the same workflow back.
+5. **The network diagram and the link check** (ADR-137), unless the owner
+   keeps it hand-drawn. Add `zone`, `listens` and `links`. Add `jobs` in the
+   `designRef` of the implementation schema and in the resolver of
+   `implements` in both builds. Add the rules `link` and `link_missing` in
+   both builds. Add the `network` marker in chapter 7, the deployment guide
+   and the handover document, with the handover's paragraphs derived. Give
+   the example's production zones and links. Add a worker package in its
+   layout that implements `markOverdue`. Today the layout has `internal/api`
+   and `internal/lending`, and no package runs the job. The item is done
+   when these hold. Removing the API's link to the database warns at the API
+   server. Removing the worker's link to the broker that `markOverdue` emits
+   on warns at the worker. A link on a port the database does not listen on
+   is an error at the link. The handover document prints the links before
+   the infrastructure sentences.
+6. **BPMN lanes and ids** (ADR-139). Add the lane set and the ids in
+   `specarch-gen-bpmn`, and the SVG's groups. Make `extract workflows` read
+   past the lanes. Regenerate the goldens of `generate-bpmn` and
+   `extract-workflows-reads-generated-bpmn`. The item is done when these
+   hold. A two-role workflow draws three lanes, and a click target exists
+   per step. The round trip reads the same workflow back.
 
-The client side of D (a system per client of kind `service`) lands with
-the caller-context's build items 1 and 2 (`docs/caller-context.md`,
-Building), which are not repeated here; item 2 above draws every role as
-a person until then.
+The client side of D (a system per client of kind `service`) lands with the
+caller-context's build items 1 and 2 (`docs/caller-context.md`, Building).
+They are not repeated here. Item 2 above draws every role as a person until
+then.
 
 ## The owner's decision points
 

@@ -4,123 +4,126 @@ decisions:
     title: generate reads the modules of the estate a specification's dependencies name, imports the schema, entity or enum a field is typed by under its own name, and writes a page or picker over another module's list at the address the UI target's settings give the dependency
     status: accepted
     date: "2026-10-24"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/context]
     context: |
       Gap G3.4 of docs/capability-check-2026-10-24.md, item 6 of
-      docs/closing-the-gaps-2026-10-24.md: a screen across the modules of
-      a multi-tenant suite. ADR-112 let a specification name another's
-      element as <dependency>#/<pointer>, resolved by validate when the
-      other specification is given and by the umbrella (ADR-113); the
-      generators read one specification, so every code target refused a
-      field typed by another module's element, and the UI targets a list
-      page or picker reading another module's list, as reference at the
-      entry. docs/estate.md named writing the referenced schema inline,
-      marked x-specarch-ref, and a picker's remote list through the
-      dependency's base URL as waiting for generation across the estate.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 5 has 65 words, more than 25 for a description; sentence 5 is in the passive voice ("is typed by"); put who acts first; sentence 6 has 75 words, more than 25 for a description; sentence 7 has 127 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 has 82 words, more than 25 for a description; sentence 10 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/decision]
+      docs/closing-the-gaps-2026-10-24.md: a screen across the modules of a
+      multi-tenant suite. ADR-112 let a specification name another's element
+      as <dependency>#/<pointer>. validate resolves it when the other
+      specification is given, and the umbrella resolves it too (ADR-113).
+      The generators read one specification. So every code target refused a
+      field whose type is another module's element. The UI targets refused a
+      list page or picker that reads another module's list. Each was refused
+      as reference at the entry. docs/estate.md named two things as waiting
+      for generation across the estate. One was writing the referenced
+      schema inline, marked x-specarch-ref. The other was a picker's remote
+      list through the dependency's base URL.
     decision: |
-      generate reads the specifications the run gives, as validate does:
-      in the folders, through an estate named as a folder or a file, or
-      through --estate <file>, whose modules are read and checked with the
-      estate and none generated unless a folder names it. A reference whose
-      specification the run does not give is refused before the plug-in
-      runs, with the text it had. For openapi, sql, go-dxlib and ui, the
-      request carries dependencies: per dependency that names a
-      specification of the run, the module's name and version, its
-      specification as plain values, the dialect its API is served in and
-      the idioms of the implementation file that serves its API (the
-      shipped ones when it has none). Every other target refuses such a
-      reference whatever the run gives.
+      generate reads the specifications that the run gives, as validate
+      does. It reads them in the folders, through an estate named as a
+      folder or a file, or through --estate <file>. It reads and checks the
+      modules of --estate with the estate, and generates none of them unless
+      a folder names it. A reference whose specification the run does not
+      give is refused before the plug-in runs, with the text that it had.
+      For openapi, sql, go-dxlib and ui, the request carries dependencies.
+      There is one per dependency that names a specification of the run. It
+      holds the module's name and version, and its specification as plain
+      values. It holds the dialect that its API is served in. It holds the
+      idioms of the implementation file that serves its API, or the shipped
+      ones when it has none. Every other target refuses such a reference
+      whatever the run gives.
       Each of those plug-ins imports, through internal/xref, every element
-      a field is typed by into the specification it writes, under the
-      element's own name and marked x-specarch-ref with the module's name
-      and the pointer: a schema as a schema, an entity as a schema of its
-      properties and required fields, an enum as an enum, and what each
-      names in its own specification in turn. The generators then write it
-      as their own: openapi inline where the field is, with the field's
-      keywords over the element's, and no component (the dxlib dialect as
-      a component, marked, since its reader takes a $ref into the
-      components only); sql as the columns and checks of a schema, entity
-      or enum of its own; go-dxlib as a value object commented with the
-      module and the pointer; ui as a field holding a value. A field typed
-      by another module's schema, or a list of one, takes storage as a
-      field typed by a schema of its own does (ADR-063): validate refuses
-      columns on a list, and a list of one inside a value kept in columns
-      whether or not the run gives its module, since a list has no columns
-      whatever it holds, and checks one value kept in columns as one of
-      its own schemas, in the module that holds it when the run gives that
-      module, each reference inside read in the module that holds it; when
-      the run does not give a module a value kept in columns reaches, it
-      warns once at the field, as value_object_unchecked, naming the rules
-      left unchecked and the module to give. A view, a
-      name the specification already gives in a section the generators
-      write under one name, and a schema that holds itself through the
-      other module are reference errors at the field, and the value is
-      left untyped.
-      A list page or picker reading another module's list takes the
-      module's entity, its wire names and the paging names of its idioms,
-      and calls the list at an address the UI target's settings give the
-      dependency: on Next.js under the server routes after the module's
-      name, /api/customer-registry/customers, whose route.ts forwards the
-      call with the session's token to the address the environment variable
-      settings.server.services.<dependency> names, beside
-      settings.server.service; in plain JavaScript at the URL or path of
-      the screens' own origin settings.services.<dependency> gives. A call
-      with no address, a call in the dxlib dialect, a local path under the
-      module's route, and on SwiftUI, whose app calls one service, any
-      call to another module are errors at the page or picker naming the
-      module and the pointer; the rest is written with them marked.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 60 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 5 has 59 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 33 words, more than 25 for a description; sentence 8 has 57 words, more than 25 for a description; sentence 10 has 26 words, more than 25 for a description; sentence 11 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/why]
+      that types a field into the specification that it writes. The element
+      keeps its own name and is marked x-specarch-ref with the module's name
+      and the pointer. A schema comes in as a schema. An entity comes in as
+      a schema of its properties and required fields. An enum comes in as an
+      enum. Each one brings in turn what it names in its own specification.
+      The generators then write it as their own. openapi writes it inline
+      where the field is, with the field's keywords over the element's, and
+      with no component. The dxlib dialect writes it as a component, marked,
+      since its reader takes a $ref into the components only. sql writes it
+      as the columns and checks of a schema, entity or enum of its own.
+      go-dxlib writes it as a value object, commented with the module and
+      the pointer. ui writes it as a field that holds a value.
+      A field can have another module's schema as its type, or a list of
+      one. It takes storage as a field typed by a schema of its own does
+      (ADR-063). validate refuses columns on a list. It also refuses a list
+      of one inside a value kept in columns, whether or not the run gives
+      its module. A list has no columns whatever it holds. It checks one
+      value kept in columns as one of its own schemas, in the module that
+      holds it when the run gives that module. It reads each reference
+      inside in the module that holds it. Sometimes the run does not give a
+      module that a value kept in columns reaches. Then validate warns once
+      at the field, as value_object_unchecked. The warning names the rules
+      left unchecked and the module to give. Three things are reference
+      errors at the field, and the value stays untyped. One is a view.
+      Another is a name that the specification already gives in a section
+      that the generators write under one name. The third is a schema that
+      holds itself through the other module.
+      A list page or picker that reads another module's list takes the
+      module's entity, its wire names and the paging names of its idioms. It
+      calls the list at an address that the UI target's settings give the
+      dependency. On Next.js the address is under the server routes after
+      the module's name, /api/customer-registry/customers. Its route.ts
+      forwards the call with the session's token to the address that the
+      environment variable settings.server.services.<dependency> names,
+      beside settings.server.service. In plain JavaScript the address is the
+      URL, or the path of the screens' own origin, that
+      settings.services.<dependency> gives. Some calls are errors at the
+      page or picker, which name the module and the pointer. These are a
+      call with no address, a call in the dxlib dialect, and a local path
+      under the module's route. On SwiftUI, whose app calls one service, any
+      call to another module is also such an error. The generators write the
+      rest with them marked.
     why: |
-      Importing under the element's own name lets every generator write
-      the element through the code it already has for its own schemas,
-      entities and enums, so a value from another module gets the same
-      columns, checks, value objects and form parts as one of its own,
-      with no second path to keep in step; the mark carries where it came
-      from into the outputs that show it. A copy and not a reference,
-      because the generated outputs are this module's: its table keeps the
-      value, its API carries it, and its document has to stand alone for a
-      reader who has only this module's document, which is why OpenAPI
-      gets the schema inline rather than a $ref into another document whose
-      address the design does not hold. A name already taken is an error
-      and not a renamed copy, since a generated type named after neither
-      specification would be a name nobody wrote. A view is not imported
-      because its fields are read from its entity in the other module's
-      database, which this module does not reach. The parts of a value
-      kept in columns are this module's columns, so the rules that keep
-      them a fixed set and keep an absent value apart from an empty one
-      are checked here wherever the schema is declared; the module that
-      declares the schema cannot check them, since it does not know how
-      another module keeps the value. Without that module the rules are a
-      warning at the field and not an error, since a module alone still
-      validates (ADR-112) and what is missing is the run's, not the
-      specification's, and never a silent pass, which would read as
+      The import keeps the element's own name. So every generator writes the
+      element through the code that it already has for its own schemas,
+      entities and enums. A value from another module then gets the same
+      columns, checks, value objects and form parts as one of its own. There
+      is no second path to keep in step. The mark carries where the value
+      came from into the outputs that show it. It is a copy and not a
+      reference, because the generated outputs are this module's. Its table
+      keeps the value, and its API carries it. Its document has to stand
+      alone for a reader who has only this module's document. That is why
+      OpenAPI gets the schema inline, and not a $ref into another document
+      whose address the design does not hold. A name already taken is an
+      error and not a renamed copy. A generated type named after neither
+      specification would be a name that nobody wrote. A view is not
+      imported, because its fields are read from its entity in the other
+      module's database. This module does not reach that database. The parts
+      of a value kept in columns are this module's columns. Two rules keep
+      them a fixed set and keep an absent value apart from an empty one.
+      validate checks these rules here, wherever the schema is declared. The
+      module that declares the schema cannot check them, since it does not
+      know how another module keeps the value. Without that module, the
+      rules are a warning at the field and not an error. A module alone
+      still validates (ADR-112), and what is missing is the run's, not the
+      specification's. It is never a silent pass, which would read as
       checked.
-      The address belongs to the deployment and not the design, as the
-      service's own address is the environment variable settings.server
-      .service names: one specification is deployed beside different
-      instances of the other module. On Next.js the browser calls the
-      application's own routes, so the session's token stays in a cookie
-      the browser cannot read and no other origin is involved; the plain
-      JavaScript screens have no server, so they take an address, a path
-      of their own origin behind a reverse proxy or a URL the other module
-      answers from. The paging names come from the module that answers the
-      list, since its service, not this one's idiom, decides how a page is
-      asked for. The dxlib dialect calls POST /<operationId> at the one
-      service's address, so a call elsewhere in it is refused rather than
-      sent where nothing answers it.
+      The address belongs to the deployment and not the design, as with the
+      service's own address, which the environment variable
+      settings.server.service names. One specification is deployed beside
+      different instances of the other module. On Next.js the browser calls
+      the application's own routes. So the session's token stays in a cookie
+      that the browser cannot read, and no other origin is involved. The
+      plain JavaScript screens have no server, so they take an address. It
+      is a path of their own origin behind a reverse proxy, or a URL that
+      the other module answers from. The paging names come from the module
+      that answers the list. Its service, not this module's idiom, decides
+      how a page is asked for. The dxlib dialect calls POST /<operationId>
+      at the one service's address. So a call elsewhere in it is refused,
+      and not sent where nothing answers it.
       Compiler test: an estate whose references cannot all be written is
-      still generated, each such entry an error at its place, and a module
-      alone still validates; acceptance test: one run over the estate
-      writes the screen across modules, and a change to the other module's
-      list reaches the screen on the next run.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 1 is in the passive voice ("are typed by"); put who acts first; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/consequences]
+      still generated, with each such entry an error at its place. A module
+      alone still validates. Acceptance test: one run over the estate writes
+      the screen across modules. A change to the other module's list reaches
+      the screen on the next run.
     consequences: |
-      A module whose fields are typed by another's elements, or whose pages
-      read another's lists, is generated given the estate, and refused as
-      before without it. The outputs of a module change when a module it
-      references changes, so each module is generated again after the
-      modules it reads, in the estate's order (G3.8). Without --estate or
-      the other specification, nothing a specification with no reference
-      generates changes.
+      Some modules have fields whose types are another module's elements, or
+      pages that read another module's lists. Such a module is generated
+      when the estate is given, and refused as before without it. The
+      outputs of a module change when a module that it references changes.
+      So each module is generated again after the modules that it reads, in
+      the estate's order (G3.8). Without --estate or the other
+      specification, nothing changes in what a specification with no
+      reference generates.
     satisfies: [SA-65, SA-66]

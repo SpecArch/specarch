@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 306 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 283 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -18317,104 +18317,99 @@ there.
 Status: accepted, 2026-10-24.
 
 Context: An information system with single sign-on could say the tokens it
-accepts, its clients and its session, but not the sign-in itself:
-the redirect to the provider, the callback with its code and
-state, PKCE, the nonce and the identity token's checks. A page could
-not leave the application, so the redirect was refused as a page
-that does not exist, and none of the checks that make the flow safe
-was a derived case, so what was written for them was untraced and
-untested by anything the specification produced. The owner chose
-OpenID Connect first, additive to meta-model 0.3, with SAML a later
-task, and that the issuer and the client_id are the deployment's.
+accepts, its clients and its session. It could not say the sign-in
+itself. That is the redirect to the provider, the callback with its
+code and state, PKCE, the nonce and the identity token's checks. A
+page could not leave the application, so the redirect was refused as a
+page that does not exist. None of the checks that make the flow safe
+was a derived case. So nothing that the specification produced traced
+or tested what was written for them. The owner chose OpenID Connect
+first, additive to meta-model 0.3, with SAML a later task. The owner
+also chose that the issuer and the client_id are the deployment's.
 
-Decision: - signIn, one object of the design: kind oidc; provider, a
-  dependency of kind identityProvider; client, the client of kind
-  application the person signs in through; flow authorizationCode
-  with pkce true, the S256 method; callback, an operation of this
-  system, a GET taking code and state as required query parameters
-  and naming the provider under calls; identityToken, a token under
-  tokens, a JWT declaring iss, aud and nonce; and logout.backChannel,
-  an operation only declared service clients may call. Every
-  reference that does not hold is an error at its key (sign_in).
+Decision: - signIn is one object of the design. It has these keys. kind is
+  oidc. provider is a dependency of kind identityProvider. client is
+  the client of kind application that the person signs in through.
+  flow is authorizationCode with pkce true, the S256 method. callback
+  is an operation of this system: a GET that takes code and state as
+  required query parameters and names the provider under calls.
+  identityToken is a token under tokens, a JWT that declares iss, aud
+  and nonce. logout.backChannel is an operation that only declared
+  service clients may call. Every reference that does not hold is an
+  error at its key (sign_in).
 - iss and aud of the identity token are declared and never fixed in
   the design: const or enum on either is an error. The issuer is the
-  deployment's deployments.<environment>.signIn.issuerUrl, its keys
-  the discovery document's jwks_uri or signIn.jwksUri there, and the
-  audience the client's clientId, clients.<client>.clientId (ADR-106).
-  A deployment of a specification with signIn that gives no signIn
-  or no clientId for the client is an error at the deployment, and
-  signIn on a deployment of a specification without one is an error.
-- navigate signIn is a reserved word of the page event: a page's
-  name is kebab-case, so no page takes it, and the event's shape is
-  unchanged, so the change is additive. It leaves the application,
-  which only a task page's answer or an action's then may do; it
-  takes no with and no message, since nothing of the application is
-  on screen after it; and it needs signIn declared (sign_in).
-- The callback derives six critical red cases, each refused with no
-  session started and, once securityEvents is declared, naming its
-  event: state does not match (sign_in_state, medium), code used
-  twice (sign_in_code, high), signature invalid (sign_in_signature,
-  high), issuer differs (sign_in_issuer, high), identity token
-  expired (sign_in_expired, low) and nonce replayed (sign_in_nonce,
-  high). It derives none of the token cases of an operation a
-  signed-in caller calls, since no token is issued before it.
+  deployment's deployments.<environment>.signIn.issuerUrl. Its keys
+  are the discovery document's jwks_uri, or signIn.jwksUri there. The
+  audience is the client's clientId, clients.<client>.clientId
+  (ADR-106). A deployment can belong to a specification with signIn
+  and give no signIn, or no clientId for the client. That is an error
+  at the deployment. signIn on a deployment of a specification without
+  one is an error.
+- navigate signIn is a reserved word of the page event. A page's
+  name is kebab-case, so no page takes it. The event's shape does not
+  change, so the change is additive. It leaves the application, and
+  only a task page's answer or an action's then may do that. It takes
+  no with and no message, since nothing of the application is on
+  screen after it. It needs signIn declared (sign_in).
+- The callback derives six critical red cases. Each one is refused
+  with no session started. Once securityEvents is declared, each one
+  names its event. The cases are these. state does not match
+  (sign_in_state, medium). code used twice (sign_in_code, high).
+  signature invalid (sign_in_signature, high). issuer differs
+  (sign_in_issuer, high). identity token expired (sign_in_expired,
+  low). nonce replayed (sign_in_nonce, high). The callback derives
+  none of the token cases of an operation that a signed-in caller
+  calls, since no token is issued before it.
 - The UI generators write navigate signIn as the redirect to the
-  authorisation endpoint the provider's discovery document names,
-  with a new state, nonce and PKCE verifier. The three go to the
-  callback in the __Host-sign-in cookie on the callback's origin,
-  which the deployment serves on the page's own origin for the web.
-  specarch-gen-ui writes identity-provider.js, which reads the issuer
-  and the client_id from identity-provider.json beside the pages;
-  specarch-gen-ui-typescript writes the provider into application.ts
-  from NEXT_PUBLIC_SIGN_IN_ISSUER_URL and NEXT_PUBLIC_SIGN_IN_CLIENT_ID;
-  specarch-gen-ui-swiftui signs in through the system's web
-  authentication session, returning to the callback at the
-  redirect's own path on the service's host, path prefix included,
-  and calls the callback with the code and the state; once it
-  answers, the session is read again and the person goes back to the
-  page sign-in was asked for from, or to the app's first page. The
-  state, the nonce and the verifier are 32 bytes of the system's
-  random source each, and a sign-in the system gives no random bytes
-  for is refused with the status it gave. On Next.js the redirect
-  is refused at run time, naming both origins, when the screens call
-  a service on another origin than the page's, since the
-  __Host-sign-in cookie would not reach the callback there. All three
-  write it on a task page's answer and on a list's or a view's
-  operation action, which leaves for the provider once the operation
-  succeeds; on Next.js and SwiftUI it is the one navigation an action
-  takes, any other staying an error at the action's then.
-- In the dxlib dialect every operation is a POST at /<operationId>
-  with a JSON body, and the provider sends the browser back with a
-  GET and the code and the state in the query. specarch-gen-go-dxlib,
-  specarch-gen-ui and specarch-gen-ui-typescript then warn at
-  /signIn/callback, naming the GET route the service adds in front of
-  the callback's body.
+  authorisation endpoint that the provider's discovery document names.
+  The redirect carries a new state, nonce and PKCE verifier. The three
+  go to the callback in the __Host-sign-in cookie on the callback's
+  origin. For the web, the deployment serves that origin on the page's
+  own origin. specarch-gen-ui writes identity-provider.js, which reads
+  the issuer and the client_id from identity-provider.json beside the
+  pages. specarch-gen-ui-typescript writes the provider into
+  application.ts from NEXT_PUBLIC_SIGN_IN_ISSUER_URL and
+  NEXT_PUBLIC_SIGN_IN_CLIENT_ID. specarch-gen-ui-swiftui signs in
+  through the system's web authentication session. It returns to the
+  callback at the redirect's own path on the service's host, path
+  prefix included. It calls the callback with the code and the state.
+  Once the callback answers, the app reads the session again. The
+  person then goes back to the page that asked for sign-in, or to the
+  app's first page. The state, the nonce and the verifier are each 32
+  bytes of the system's random source. When the system gives no random
+  bytes, the sign-in is refused with the status that the system gave.
+  On Next.js, the screens can call a service on an origin other than
+  the page's. Then the redirect is refused at run time and names both
+  origins, since the __Host-sign-in cookie would not reach the
+  callback there. All three generators write it on a task page's
+  answer and on a list's or a view's operation action. That action
+  leaves for the provider once the operation succeeds. On Next.js and
+  SwiftUI it is the one navigation that an action takes, and any other
+  stays an error at the action's then.
+- In the dxlib dialect, every operation is a POST at /<operationId>
+  with a JSON body. The provider sends the browser back with a GET and
+  the code and the state in the query. So specarch-gen-go-dxlib,
+  specarch-gen-ui and specarch-gen-ui-typescript warn at
+  /signIn/callback. The warning names the GET route that the service
+  adds in front of the callback's body.
 - The generated go-dxlib handler of the callback names its body, as
-  every operation's does: the exchange, the checks and the session
-  are the service's. The technical specification shows the flow as a
-  sequence diagram, the checks with the clause that asks for each,
-  and the six events among the security events.
+  every operation's handler does: the exchange, the checks and the
+  session are the service's. The technical specification shows the
+  flow as a sequence diagram. It shows the checks with the clause that
+  asks for each, and the six events among the security events.
 
-Consequences: The job with single sign-on is written in the specification: the
-sign-in page leaves for the provider, the callback's refusals are
-derived and generated as tests, and the techspec shows the flow.
-SAML, sign-out beyond the back-channel logout, and mapping the
-provider's claims to this system's roles are later tasks. The
-callback's body (the exchange, the checks, clearing the cookie and
-starting the session) is the project's, named by the compiler on
-Go with dxlib. On SwiftUI the return to the callback needs iOS 17.4
-or macOS 14.4 and the service's host as an associated domain of the
-app.
+Consequences: The job with single sign-on is written in the specification. The
+sign-in page leaves for the provider. The callback's refusals are
+derived and generated as tests. The techspec shows the flow. SAML,
+sign-out beyond the back-channel logout, and mapping the provider's
+claims to this system's roles are later tasks. The callback's body
+(the exchange, the checks, clearing the cookie and starting the
+session) is the project's. On Go with dxlib, the compiler names it. On
+SwiftUI, the return to the callback needs iOS 17.4 or macOS 14.4, and
+the service's host as an associated domain of the app.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 8 has 50 words, more than 25 for a description; sentence 10 has 26 words, more than 25 for a description; sentence 11 has 26 words, more than 25 for a description; sentence 12 has 87 words, more than 25 for a description; sentence 13 has 33 words, more than 25 for a description; sentence 14 has 34 words, more than 25 for a description; sentence 15 has 48 words, more than 25 for a description; sentence 16 has 34 words, more than 25 for a description; sentence 19 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 6 has 44 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; sentence 9 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/consequences]
-
-**Insight:** The authorisation code flow keeps the tokens off the browser's address bar and history, and PKCE binds the code to the browser that asked for it: RFC 9700, 2.1.1, asks every client to prevent code injection and public clients to use PKCE for it, and RFC 7636 defines S256, the method a verifier cannot be read back from. The callback is an operation of this system, not of the browser, because the exchange needs the PKCE verifier and, for a confidential client, a secret that never reaches the browser; the design names its parameters and the dependency it calls, so the context diagram, the derived cases and the generated handler follow from what is written already. Each check exists for an attack: the state is the client's protection of its redirection URI against a forged request (RFC 6749, 10.12; RFC 9700, 4.7); a code used once only is RFC 6749, 4.1.2, and a code replayed is the injection RFC 9700, 4.5, describes; the signature (OpenID Connect Core, 3.1.3.7, step 6) is what makes the claims the provider's; the issuer (step 2) refuses an answer of another provider, the mix-up of RFC 9700, 4.4; the expiry (step 9) bounds how long a stolen token serves; and the nonce (step 11) binds the token to this sign-in and refuses its replay. The audience (step 3) is the client_id the deployment gives, checked with the issuer. The issuer and the client_id differ between a test and a production provider and per registration, so, as ADR-106 says of the client_id, they are deployment values; written in the design as well, the two copies could disagree with nothing to say which holds. The discovery document's issuer must be the one asked (OpenID Connect Discovery 1.0, 4.3), which the generated redirect checks before it leaves. A reserved word in navigate, rather than a new event key, keeps the event's shape, so every file written to 0.3 still reads; a page cannot take the word, because a page's name is kebab-case. The state, the nonce and the verifier travel in a cookie because the callback takes only the code and the state the provider sends back; a __Host- cookie is bound to the host and the path /, sent on the provider's top-level redirect by SameSite=Lax, and short-lived; how the session cookie is set stays the stack's (G2.4).
+**Insight:** The authorisation code flow keeps the tokens off the browser's address bar and history. PKCE binds the code to the browser that asked for it. RFC 9700, 2.1.1, asks every client to prevent code injection and public clients to use PKCE for it. RFC 7636 defines S256, the method that nobody can read a verifier back from. The callback is an operation of this system, not of the browser. The exchange needs the PKCE verifier and, for a confidential client, a secret that never reaches the browser. The design names its parameters and the dependency that it calls. So the context diagram, the derived cases and the generated handler follow from what is written already. Each check exists for an attack. The state is the client's protection of its redirection URI against a forged request (RFC 6749, 10.12; RFC 9700, 4.7). A code used once only is RFC 6749, 4.1.2. A code replayed is the injection that RFC 9700, 4.5, describes. The signature (OpenID Connect Core, 3.1.3.7, step 6) makes the claims the provider's. The issuer (step 2) refuses an answer of another provider, the mix-up of RFC 9700, 4.4. The expiry (step 9) limits how long a stolen token serves. The nonce (step 11) binds the token to this sign-in and refuses its replay. The audience (step 3) is the client_id that the deployment gives, checked with the issuer. The issuer and the client_id differ between a test and a production provider, and per registration. So, as ADR-106 says of the client_id, they are deployment values. If the design also held them, the two copies could disagree with nothing to say which holds. The discovery document's issuer must be the one asked (OpenID Connect Discovery 1.0, 4.3). The generated redirect checks this before it leaves. A reserved word in navigate, and not a new event key, keeps the event's shape, so every file written to 0.3 still reads. A page cannot take the word, because a page's name is kebab-case. The state, the nonce and the verifier travel in a cookie. The reason is that the callback takes only the code and the state that the provider sends back. A __Host- cookie is bound to the host and the path /. SameSite=Lax sends it on the provider's top-level redirect, and it is short-lived. How the session cookie is set stays the stack's (G2.4).
 
 **Note:** From RFC 6749, The OAuth 2.0 Authorization Framework, 2012, clause 4.1.2, Authorization Response: The client MUST NOT use the authorization code more than once. <https://www.rfc-editor.org/rfc/rfc6749>
 
@@ -18440,216 +18435,203 @@ app.
 
 Status: accepted, 2026-10-24.
 
-Context: A page was a list, a form, a view, a task or a content page, each
-drawn by the generators. An editor (a document, a spreadsheet, a
-drawing) or a live view is built by hand, and a page that no kind
-fits could not be named at all: the screen had no route in the
-design, no permission, no menu entry, no place in a flow and no
-derived guard test, and the generators warned that an unknown kind
-was left out.
+Context: A page was a list, a form, a view, a task or a content page, and the
+generators drew each one. A person builds an editor (a document, a
+spreadsheet, a drawing) or a live view by hand. A page that no kind
+fits could not be named at all. The screen had no route in the design,
+no permission, no menu entry, no place in a flow and no derived guard
+test. The generators warned that they left out an unknown kind.
 
-Decision: - kind custom, with route, title and permission as every page, an
-  optional entity, the records the screen works on, and an
-  optional description of what the project builds there. Its route
+Decision: - kind custom has route, title and permission as every page has. It
+  has an optional entity, the records that the screen works on. It has
+  an optional description of what the project builds there. Its route
   may take parameters, as an editor of one document does; the
   project's screen reads them.
 - A custom page has no source, submit, fields, sections, columns,
-  compactColumns, filters, blocks, childRows, onSubmitted,
-  onSelect, pickers, fieldConditions, checks, enteredTwice, states
-  or inbox, each refused at its key: source, submit, fields,
-  sections, columns, filters and states by rule page, the others by
-  the rule that already refuses each on a page of another kind
-  (page, flow, form_field, picker, workflow), so none is reported
-  twice. What the screen loads, sends and shows is the project's. Its actions are of kind
-  navigate only, the pages the screen leads to, so a flow passes
-  through it with event action and the action's label; an action
-  of kind operation is refused (page), since the screen calls its
-  operations itself.
-- The derived cases are those of a page that opens: the golden
-  case, and denied without its permission and, with a session,
-  denied with expired session when it is not public.
-- The UI generators write the route, the guard and the menu entry,
-  and import the screen from a file the project writes, named in
-  the generated output, so that a missing one fails the build or
-  the load and never shows a blank page:
-  specarch-gen-ui-typescript writes app/<route>/page.tsx, which
+  compactColumns, filters, blocks, childRows, onSubmitted, onSelect,
+  pickers, fieldConditions, checks, enteredTwice, states or inbox.
+  Each one is refused at its key. The rule page refuses source,
+  submit, fields, sections, columns, filters and states. For the
+  others, the rule that already refuses each on a page of another kind
+  refuses it (page, flow, form_field, picker, workflow). So none is
+  reported twice. What the screen loads, sends and shows is the
+  project's. Its actions are of kind navigate only, the pages that the
+  screen leads to. So a flow passes through it with event action and
+  the action's label. An action of kind operation is refused (page),
+  since the screen calls its operations itself.
+- The derived cases are those of a page that opens. They are the
+  golden case, and denied without its permission. With a session, they
+  also include denied with expired session when the page is not
+  public.
+- The UI generators write the route, the guard and the menu entry.
+  They import the screen from a file that the project writes, named in
+  the generated output. So a missing file fails the build or the load
+  and never shows a blank page.
+  specarch-gen-ui-typescript writes app/<route>/page.tsx. That file
   draws the default export of ./custom/<page> (beside it, under the
-  route's folder) with the schema, the texts, the route's parameters
-  and the routes of its actions, inside the Guard with the derived
-  refusal test when it needs a permission; specarch-gen-ui-swiftui
-  writes <Page>View, which draws <Page>Screen, a view the project
-  writes in the screens module beside Pages/, inside the Guard; specarch-gen-ui writes <page>.html and <page>.js, which
-  imports custom/<page>.js and calls its show with the page's main
-  element and parameters, and names that module in pages.js; the
-  page's HTML says which module did not load until show runs.
-  specarch-gen-ui writes no route guard for any page, and warns at
-  the permission of a custom page that needs one.
-- The generators never write, read or compare the project's file:
-  generate --check compares the files the generator plans, and the
-  project's is not among them. ui-components 1.10.0 names the
+  route's folder). It gives the screen the schema, the texts, the
+  route's parameters and the routes of its actions. When the page
+  needs a permission, the screen is inside the Guard with the derived
+  refusal test.
+  specarch-gen-ui-swiftui writes <Page>View, which draws <Page>Screen
+  inside the Guard. <Page>Screen is a view that the project writes in
+  the screens module beside Pages/.
+  specarch-gen-ui writes <page>.html and <page>.js. The script imports
+  custom/<page>.js and calls its show with the page's main element and
+  parameters. The generator names that module in pages.js. Until show
+  runs, the page's HTML says which module did not load.
+  specarch-gen-ui writes no route guard for any page. It warns at the
+  permission of a custom page that needs one.
+- The generators never write, read or compare the project's file.
+  generate --check compares the files that the generator plans, and
+  the project's file is not among them. ui-components 1.10.0 names the
   custom-page part for nextjs-carbon and swiftui.
-- The technical specification lists a custom page as the
-  project's own screen, with its description; the manual says what
-  it is for and where its actions lead.
+- The technical specification lists a custom page as the project's
+  own screen, with its description. The manual says what it is for and
+  where its actions lead.
 
 Consequences: An editor or a live view is in the specification with its route,
-guard, menu entry, flows and derived tests, and the generated
-screens around it are regenerated without touching it. What the
-screen does inside is not checked by the specification: its tests
-are the project's.
+guard, menu entry, flows and derived tests. The generated screens
+around it are regenerated without touching it. The specification does
+not check what the screen does inside: its tests are the project's.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; sentence 2 is in the passive voice ("is built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 144 words, more than 25 for a description; sentence 11 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 4 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/consequences]
-
-**Insight:** A kind of its own, so that the screen is named in the design and every rule that reads pages (the menu, the guard, flows, derived tests, the documents) covers it, rather than a list or a view with parts left out, whose rules (a source, columns, a submit) are what the screen does not have. The refused keys describe what a generated screen shows; on a screen built by hand they would be written in the design and drawn by no one, a promise nothing keeps. A navigate action is kept because a flow names the event that leads from one page to the next, and the screen's way out is part of the design; an operation action is the screen's own call. The project's file is imported, not looked up at run time, so that a missing screen is found by tsc, by the Swift compiler or by the browser's module loader, the same checks a hook of a form gets (page.hooks), and a page left without its screen is never shipped blank. Next.js reads app/ folders as routes only where they hold a page.tsx, so ./custom beside the route's page.tsx is no route. Interfaces beyond HTTP, messaging and the command line, such as a WebSocket the editor speaks, are a separate question and not part of this kind.
+**Insight:** A kind of its own names the screen in the design. Then every rule that reads pages (the menu, the guard, flows, derived tests, the documents) covers it. The other way is a list or a view with parts left out. Its rules (a source, columns, a submit) are what the screen does not have. The refused keys describe what a generated screen shows. On a screen built by hand, they would be written in the design and drawn by no one, a promise that nothing keeps. A navigate action stays, because a flow names the event that leads from one page to the next. The screen's way out is part of the design. An operation action is the screen's own call. The generated page imports the project's file and does not look it up at run time. So tsc, the Swift compiler or the browser's module loader finds a missing screen. These are the same checks that a hook of a form gets (page.hooks). A page left without its screen is never shipped blank. Next.js reads app/ folders as routes only where they hold a page.tsx. So ./custom beside the route's page.tsx is no route. Interfaces beyond HTTP, messaging and the command line, such as a WebSocket that the editor speaks, are a separate question. They are not part of this kind.
 
 ### ADR-184: generate reads the modules of the estate a specification's dependencies name, imports the schema, entity or enum a field is typed by under its own name, and writes a page or picker over another module's list at the address the UI target's settings give the dependency
 
 Status: accepted, 2026-10-24.
 
 Context: Gap G3.4 of docs/capability-check-2026-10-24.md, item 6 of
-docs/closing-the-gaps-2026-10-24.md: a screen across the modules of
-a multi-tenant suite. ADR-112 let a specification name another's
-element as <dependency>#/<pointer>, resolved by validate when the
-other specification is given and by the umbrella (ADR-113); the
-generators read one specification, so every code target refused a
-field typed by another module's element, and the UI targets a list
-page or picker reading another module's list, as reference at the
-entry. docs/estate.md named writing the referenced schema inline,
-marked x-specarch-ref, and a picker's remote list through the
-dependency's base URL as waiting for generation across the estate.
+docs/closing-the-gaps-2026-10-24.md: a screen across the modules of a
+multi-tenant suite. ADR-112 let a specification name another's element
+as <dependency>#/<pointer>. validate resolves it when the other
+specification is given, and the umbrella resolves it too (ADR-113).
+The generators read one specification. So every code target refused a
+field whose type is another module's element. The UI targets refused a
+list page or picker that reads another module's list. Each was refused
+as reference at the entry. docs/estate.md named two things as waiting
+for generation across the estate. One was writing the referenced
+schema inline, marked x-specarch-ref. The other was a picker's remote
+list through the dependency's base URL.
 
-Decision: generate reads the specifications the run gives, as validate does:
-in the folders, through an estate named as a folder or a file, or
-through --estate <file>, whose modules are read and checked with the
-estate and none generated unless a folder names it. A reference whose
-specification the run does not give is refused before the plug-in
-runs, with the text it had. For openapi, sql, go-dxlib and ui, the
-request carries dependencies: per dependency that names a
-specification of the run, the module's name and version, its
-specification as plain values, the dialect its API is served in and
-the idioms of the implementation file that serves its API (the
-shipped ones when it has none). Every other target refuses such a
-reference whatever the run gives.
+Decision: generate reads the specifications that the run gives, as validate
+does. It reads them in the folders, through an estate named as a
+folder or a file, or through --estate <file>. It reads and checks the
+modules of --estate with the estate, and generates none of them unless
+a folder names it. A reference whose specification the run does not
+give is refused before the plug-in runs, with the text that it had.
+For openapi, sql, go-dxlib and ui, the request carries dependencies.
+There is one per dependency that names a specification of the run. It
+holds the module's name and version, and its specification as plain
+values. It holds the dialect that its API is served in. It holds the
+idioms of the implementation file that serves its API, or the shipped
+ones when it has none. Every other target refuses such a reference
+whatever the run gives.
 Each of those plug-ins imports, through internal/xref, every element
-a field is typed by into the specification it writes, under the
-element's own name and marked x-specarch-ref with the module's name
-and the pointer: a schema as a schema, an entity as a schema of its
-properties and required fields, an enum as an enum, and what each
-names in its own specification in turn. The generators then write it
-as their own: openapi inline where the field is, with the field's
-keywords over the element's, and no component (the dxlib dialect as
-a component, marked, since its reader takes a $ref into the
-components only); sql as the columns and checks of a schema, entity
-or enum of its own; go-dxlib as a value object commented with the
-module and the pointer; ui as a field holding a value. A field typed
-by another module's schema, or a list of one, takes storage as a
-field typed by a schema of its own does (ADR-063): validate refuses
-columns on a list, and a list of one inside a value kept in columns
-whether or not the run gives its module, since a list has no columns
-whatever it holds, and checks one value kept in columns as one of
-its own schemas, in the module that holds it when the run gives that
-module, each reference inside read in the module that holds it; when
-the run does not give a module a value kept in columns reaches, it
-warns once at the field, as value_object_unchecked, naming the rules
-left unchecked and the module to give. A view, a
-name the specification already gives in a section the generators
-write under one name, and a schema that holds itself through the
-other module are reference errors at the field, and the value is
-left untyped.
-A list page or picker reading another module's list takes the
-module's entity, its wire names and the paging names of its idioms,
-and calls the list at an address the UI target's settings give the
-dependency: on Next.js under the server routes after the module's
-name, /api/customer-registry/customers, whose route.ts forwards the
-call with the session's token to the address the environment variable
-settings.server.services.<dependency> names, beside
-settings.server.service; in plain JavaScript at the URL or path of
-the screens' own origin settings.services.<dependency> gives. A call
-with no address, a call in the dxlib dialect, a local path under the
-module's route, and on SwiftUI, whose app calls one service, any
-call to another module are errors at the page or picker naming the
-module and the pointer; the rest is written with them marked.
+that types a field into the specification that it writes. The element
+keeps its own name and is marked x-specarch-ref with the module's name
+and the pointer. A schema comes in as a schema. An entity comes in as
+a schema of its properties and required fields. An enum comes in as an
+enum. Each one brings in turn what it names in its own specification.
+The generators then write it as their own. openapi writes it inline
+where the field is, with the field's keywords over the element's, and
+with no component. The dxlib dialect writes it as a component, marked,
+since its reader takes a $ref into the components only. sql writes it
+as the columns and checks of a schema, entity or enum of its own.
+go-dxlib writes it as a value object, commented with the module and
+the pointer. ui writes it as a field that holds a value.
+A field can have another module's schema as its type, or a list of
+one. It takes storage as a field typed by a schema of its own does
+(ADR-063). validate refuses columns on a list. It also refuses a list
+of one inside a value kept in columns, whether or not the run gives
+its module. A list has no columns whatever it holds. It checks one
+value kept in columns as one of its own schemas, in the module that
+holds it when the run gives that module. It reads each reference
+inside in the module that holds it. Sometimes the run does not give a
+module that a value kept in columns reaches. Then validate warns once
+at the field, as value_object_unchecked. The warning names the rules
+left unchecked and the module to give. Three things are reference
+errors at the field, and the value stays untyped. One is a view.
+Another is a name that the specification already gives in a section
+that the generators write under one name. The third is a schema that
+holds itself through the other module.
+A list page or picker that reads another module's list takes the
+module's entity, its wire names and the paging names of its idioms. It
+calls the list at an address that the UI target's settings give the
+dependency. On Next.js the address is under the server routes after
+the module's name, /api/customer-registry/customers. Its route.ts
+forwards the call with the session's token to the address that the
+environment variable settings.server.services.<dependency> names,
+beside settings.server.service. In plain JavaScript the address is the
+URL, or the path of the screens' own origin, that
+settings.services.<dependency> gives. Some calls are errors at the
+page or picker, which name the module and the pointer. These are a
+call with no address, a call in the dxlib dialect, and a local path
+under the module's route. On SwiftUI, whose app calls one service, any
+call to another module is also such an error. The generators write the
+rest with them marked.
 
-Consequences: A module whose fields are typed by another's elements, or whose pages
-read another's lists, is generated given the estate, and refused as
-before without it. The outputs of a module change when a module it
-references changes, so each module is generated again after the
-modules it reads, in the estate's order (G3.8). Without --estate or
-the other specification, nothing a specification with no reference
-generates changes.
+Consequences: Some modules have fields whose types are another module's elements, or
+pages that read another module's lists. Such a module is generated
+when the estate is given, and refused as before without it. The
+outputs of a module change when a module that it references changes.
+So each module is generated again after the modules that it reads, in
+the estate's order (G3.8). Without --estate or the other
+specification, nothing changes in what a specification with no
+reference generates.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 58 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 5 has 65 words, more than 25 for a description; sentence 5 is in the passive voice ("is typed by"); put who acts first; sentence 6 has 75 words, more than 25 for a description; sentence 7 has 127 words, more than 25 for a description; sentence 8 has 39 words, more than 25 for a description; sentence 9 has 82 words, more than 25 for a description; sentence 10 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 67 words, more than 25 for a description; sentence 2 has 60 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 5 has 59 words, more than 25 for a description; sentence 6 has 42 words, more than 25 for a description; sentence 7 has 33 words, more than 25 for a description; sentence 8 has 57 words, more than 25 for a description; sentence 10 has 26 words, more than 25 for a description; sentence 11 has 54 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; sentence 1 is in the passive voice ("are typed by"); put who acts first; sentence 2 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-184.yaml#/decisions/ADR-184/consequences]
-
-**Insight:** Importing under the element's own name lets every generator write the element through the code it already has for its own schemas, entities and enums, so a value from another module gets the same columns, checks, value objects and form parts as one of its own, with no second path to keep in step; the mark carries where it came from into the outputs that show it. A copy and not a reference, because the generated outputs are this module's: its table keeps the value, its API carries it, and its document has to stand alone for a reader who has only this module's document, which is why OpenAPI gets the schema inline rather than a $ref into another document whose address the design does not hold. A name already taken is an error and not a renamed copy, since a generated type named after neither specification would be a name nobody wrote. A view is not imported because its fields are read from its entity in the other module's database, which this module does not reach. The parts of a value kept in columns are this module's columns, so the rules that keep them a fixed set and keep an absent value apart from an empty one are checked here wherever the schema is declared; the module that declares the schema cannot check them, since it does not know how another module keeps the value. Without that module the rules are a warning at the field and not an error, since a module alone still validates (ADR-112) and what is missing is the run's, not the specification's, and never a silent pass, which would read as checked. The address belongs to the deployment and not the design, as the service's own address is the environment variable settings.server .service names: one specification is deployed beside different instances of the other module. On Next.js the browser calls the application's own routes, so the session's token stays in a cookie the browser cannot read and no other origin is involved; the plain JavaScript screens have no server, so they take an address, a path of their own origin behind a reverse proxy or a URL the other module answers from. The paging names come from the module that answers the list, since its service, not this one's idiom, decides how a page is asked for. The dxlib dialect calls POST /<operationId> at the one service's address, so a call elsewhere in it is refused rather than sent where nothing answers it. Compiler test: an estate whose references cannot all be written is still generated, each such entry an error at its place, and a module alone still validates; acceptance test: one run over the estate writes the screen across modules, and a change to the other module's list reaches the screen on the next run.
+**Insight:** The import keeps the element's own name. So every generator writes the element through the code that it already has for its own schemas, entities and enums. A value from another module then gets the same columns, checks, value objects and form parts as one of its own. There is no second path to keep in step. The mark carries where the value came from into the outputs that show it. It is a copy and not a reference, because the generated outputs are this module's. Its table keeps the value, and its API carries it. Its document has to stand alone for a reader who has only this module's document. That is why OpenAPI gets the schema inline, and not a $ref into another document whose address the design does not hold. A name already taken is an error and not a renamed copy. A generated type named after neither specification would be a name that nobody wrote. A view is not imported, because its fields are read from its entity in the other module's database. This module does not reach that database. The parts of a value kept in columns are this module's columns. Two rules keep them a fixed set and keep an absent value apart from an empty one. validate checks these rules here, wherever the schema is declared. The module that declares the schema cannot check them, since it does not know how another module keeps the value. Without that module, the rules are a warning at the field and not an error. A module alone still validates (ADR-112), and what is missing is the run's, not the specification's. It is never a silent pass, which would read as checked. The address belongs to the deployment and not the design, as with the service's own address, which the environment variable settings.server.service names. One specification is deployed beside different instances of the other module. On Next.js the browser calls the application's own routes. So the session's token stays in a cookie that the browser cannot read, and no other origin is involved. The plain JavaScript screens have no server, so they take an address. It is a path of their own origin behind a reverse proxy, or a URL that the other module answers from. The paging names come from the module that answers the list. Its service, not this module's idiom, decides how a page is asked for. The dxlib dialect calls POST /<operationId> at the one service's address. So a call elsewhere in it is refused, and not sent where nothing answers it. Compiler test: an estate whose references cannot all be written is still generated, with each such entry an error at its place. A module alone still validates. Acceptance test: one run over the estate writes the screen across modules. A change to the other module's list reaches the screen on the next run.
 
 ### ADR-185: A reference inside an element imported from another module resolves through that module's own dependencies, so a specification declares a module only where it names the module itself, and a module the run does not give is an error at the entry naming the chain
 
 Status: accepted, 2026-10-25.
 
-Context: ADR-184 imports what an element of another module names in its own
-specification in turn, but the plug-in request carried only the
-modules this specification's dependencies name, and internal/xref
-looked a reference inside an imported copy up among this
-specification's dependency names. In an estate where loans types a
-field by customer-registry#/schemas/Address and the registry's
-Address types its street by its own dependency streets on places,
-the reference streets#/schemas/Street resolved only when loans also
-declared places under the key streets. When it did not, generate
-openapi exited 0 with a $ref to a component that does not exist;
-when loans named another module streets, the registry's reference
-resolved into that module. An estate of many modules makes every
-chain of imports depend on each module repeating the names its
-dependencies chose.
+Context: ADR-184 imports in turn what an element of another module names in its
+own specification. But the plug-in request carried only the modules
+that this specification's dependencies name. internal/xref looked up a
+reference inside an imported copy among this specification's
+dependency names. Take an estate where loans types a field by
+customer-registry#/schemas/Address. The registry's Address types its
+street by its own dependency streets on places. The reference
+streets#/schemas/Street then resolved only when loans also declared
+places under the key streets. When loans did not, generate openapi
+exited 0 with a $ref to a component that does not exist. When loans
+named another module streets, the registry's reference resolved into
+that module. In an estate of many modules, every chain of imports then
+depends on each module repeating the names that its dependencies
+chose.
 
 Decision: For openapi, sql, go-dxlib and ui, each dependency of the request
-carries its own dependencies that name a specification, by its key
-there, with the specification and the version it pins; and the
-request carries modules: every specification of the run that a
-dependency reaches through its own dependencies, at any depth, which
-this specification's dependencies do not name, by its info.name,
-with its specification, version, content and dependencies (no
-dialect or idioms, which only a list this specification reads uses).
-internal/xref resolves a reference inside an imported copy through
-the dependencies of the module the copy came from, and a local
-reference there in that module, as before; a reference of this
-specification resolves through its own dependencies, as before. A
-specification declares a module only where it names an element of
-it itself. A reference inside a copy whose module the run does not
-give is a reference error at the entry of this specification that
-led to it, naming the reference, the module chain from this
-specification to the missing module, the dependency that names it
-with its version, and that the run has to give it; the value is
-left untyped, as for the other import errors.
+carries its own dependencies that name a specification. Each one is
+under its key there, with the specification and the version that it
+pins. The request also carries modules. A dependency reaches some
+specifications of the run through its own dependencies, at any depth.
+modules holds each of them that this specification's dependencies do
+not name. Each one is under its info.name, with its specification,
+version, content and dependencies. It has no dialect or idioms, which
+only a list that this specification reads uses. internal/xref resolves
+a reference inside an imported copy through the dependencies of the
+module that the copy came from. It resolves a local reference there in
+that module, as before. A reference of this specification resolves
+through its own dependencies, as before. A specification declares a
+module only where it names an element of that module itself. A
+reference inside a copy can name a module that the run does not give.
+That is a reference error at the entry of this specification that led
+to it. The error names the reference, and the module chain from this
+specification to the missing module. It names the dependency that
+names the module, with its version, and says that the run has to give
+it. The value stays untyped, as for the other import errors.
 
-Consequences: A specification that imports an element of a module naming a third
-module generates given the estate without declaring the third
-module. A run that wrote a reference to nothing exits 1 with an
+Consequences: A specification can import an element of a module that names a third
+module. It generates when the estate is given, without declaring the
+third module. A run that wrote a reference to nothing exits 1 with an
 error at the entry. A specification whose dependencies repeated the
-names of its dependencies' dependencies generates as before; one
-whose dependency of the same key named a different module now
-imports from the module the other specification names.
+names of its dependencies' dependencies generates as before. Another
+can have a dependency of the same key that named a different module.
+That one now imports from the module that the other specification
+names.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 38 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-185.yaml#/decisions/ADR-185/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 81 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 4 has 66 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-185.yaml#/decisions/ADR-185/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 is in the passive voice ("are tracked by"); put who acts first; sentence 5 has 32 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-185.yaml#/decisions/ADR-185/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-185.yaml#/decisions/ADR-185/consequences]
-
-**Insight:** The reference is the other module's text, written against its own dependency names, so it means what those names say there, and only there: a name chosen by one team cannot depend on a name another team chose for the same or a different module. The version is already pinned where the name is declared: the module whose dependency names it is validated against the specification the run gives, and a version that differs is a reference error at that dependency before any plug-in runs, so resolving through it keeps the pin, and there is still one specification per name in a run. Asking this specification to declare the module too would add a second pin that can disagree with the first and a dependency the techspec would list as called when this module never calls it. The cycle check is unchanged: the copies being imported are tracked by the module's name and the pointer, whichever module's names led to them. A flat map by name rather than nesting each dependency's dependencies keeps one copy of a module that two dependencies share and has an end when two modules depend on each other. Compiler test: a chain whose last module the run does not give is still generated, with the entry marked, and not written with a reference to nothing; acceptance test: a module adds a dependency of its own, and the modules that import its elements generate with no change to their specifications.
+**Insight:** The reference is the other module's text, written against its own dependency names. So it means what those names say there, and only there. A name that one team chose cannot depend on a name that another team chose for the same or a different module. The version is already pinned where the name is declared. The module whose dependency names it is validated against the specification that the run gives. A version that differs is a reference error at that dependency before any plug-in runs. So resolving through it keeps the pin, and a run still has one specification per name. This specification could also be asked to declare the module. That would add a second pin that can disagree with the first. It would also add a dependency that the techspec would list as called, when this module never calls it. The cycle check does not change. It keys each copy in the import on two things, the module's name and the pointer. It does so whichever module's names led to the copy. A flat map by name keeps one copy of a module that two dependencies share. It also has an end when two modules depend on each other. Nesting each dependency's dependencies would do neither. Compiler test: a chain whose last module the run does not give is still generated, with the entry marked. It is not written with a reference to nothing. Acceptance test: a module adds a dependency of its own, and the modules that import its elements generate with no change to their specifications.
 
 ### ADR-186: Meta-model 1.0.0 is the first stable version of every SpecArch format, read beside every earlier version, with two keys renamed and deprecated, the schema's conditionals made to require the key they read, and specarch upgrade to move a file
 
@@ -18657,46 +18639,46 @@ Status: accepted, 2026-10-25.
 
 Context: docs/meta-model-1.0.0.md planned the first stable meta-model and left
 five questions to the owner. ADR-055 and ADR-094 read 0.1 and 0.2
-files "until 1.0"; the decision-tracking design planned the reasons
-of a decision as errors in a meta-model 0.4; two keys of 0.3 each
-meant two things, rows (a role's policy per entity, and the records
-of a relation carried in a view) and source (a declared source and
-an operation, and on the handover how the source code reaches the
-customer); and six conditionals of the design schema read a key in
-their if without requiring it, so an object missing the key was
-also told of every key its value would have asked for. The owner
-answered on 2026-10-25: every file kind goes to 1.0.0; every earlier
-version stays read, none dropped; a missing reason stays a warning;
-both renames, the old keys deprecated and still read; the verb is
-upgrade.
+files "until 1.0". The decision-tracking design planned the reasons of
+a decision as errors in a meta-model 0.4. Two keys of 0.3 each meant
+two things. rows meant a role's policy per entity, and also the
+records of a relation carried in a view. source meant a declared
+source and an operation, and on the handover how the source code
+reaches the customer. Six conditionals of the design schema read a key
+in their if without requiring it. So an object that missed the key was
+also told of every key that its value would have asked for. The owner
+answered on 2026-10-25. Every file kind goes to 1.0.0. Every earlier
+version stays read, and none is dropped. A missing reason stays a
+warning. Both renames are made, and the old keys are deprecated and
+still read. The verb is upgrade.
 
-Decision: A specification's root file says specarch: "1.0.0", in three parts;
-the validator reads a version by its major and minor, so any 1.0
-patch is read as 1.0, and checks a 1.0 file against
-specarch-design-1.0.schema.json. A file on 0.1, 0.2 or 0.3 is
-checked against specarch-design-0.3.schema.json and read under its
-own version's rules beside 1.0.0, with one meta_model_version warning
-naming specarch upgrade. A version line the program does not read,
-a later version or one in fewer than three parts, is an error at the
-line, and the file is read as 1.0.0. On 1.0 a role's row policies
-are rowPolicies and the handover's sourceDelivery: the old keys stay
-in the 1.0 schema with deprecated: true, are read as the new ones
-with a meta_model_deprecated warning until 2.0.0, and are an error
-beside the new key in one object; the rule rows is named
-row_policies, for files of every version. A plug-in's request
-carries the renamed keys under their new names whichever version
-the file declares, and a plug-in's problem at a new key is placed
-at the key the file gives. In the 1.0 schema each conditional of
-source, constraint, parameter, page, workflowStep and decision also
-requires the key its if reads. No reason of a decision is made
-required. The 0.3 schema is kept as it was, apart from the
-description of its version line. The other formats go to 1.0.0
-with it, each under its own key: an implementation file, a record,
-an idiom and an estate are checked against their -1.0 schema, or
-the -0.1 one for a file on 0.1, the same in shape; a vocabulary on
-0.1 is read with no warning; the document specarch model prints
-says specarchModel 1.0.0; and a version line of theirs the program
-does not read is an error at the line, the file read as 1.0.0.
+Decision: A specification's root file says specarch: "1.0.0", in three parts.
+The validator reads a version by its major and minor, so it reads any
+1.0 patch as 1.0. It checks a 1.0 file against
+specarch-design-1.0.schema.json. A file on 0.1, 0.2 or 0.3 is checked
+against specarch-design-0.3.schema.json. It is read under its own
+version's rules beside 1.0.0, with one meta_model_version warning that
+names specarch upgrade. Some version lines the program does not read:
+a later version, or one in fewer than three parts. Such a line is an
+error at the line, and the file is read as 1.0.0. On 1.0 a role's row
+policies are rowPolicies, and the handover's source is sourceDelivery.
+The old keys stay in the 1.0 schema with deprecated: true. They are
+read as the new ones with a meta_model_deprecated warning until 2.0.0.
+An old key beside the new key in one object is an error. The rule rows
+is named row_policies, for files of every version. A plug-in's request
+carries the renamed keys under their new names, whichever version the
+file declares. A plug-in's problem at a new key is placed at the key
+that the file gives. In the 1.0 schema, each conditional of source,
+constraint, parameter, page, workflowStep and decision also requires
+the key that its if reads. No reason of a decision is made required.
+The 0.3 schema is kept as it was, apart from the description of its
+version line. The other formats go to 1.0.0 with it, each under its
+own key. An implementation file, a record, an idiom and an estate are
+checked against their -1.0 schema. A file on 0.1 is checked against
+the -0.1 one, which has the same shape. A vocabulary on 0.1 is read
+with no warning. The document that specarch model prints says
+specarchModel 1.0.0. A version line of theirs that the program does
+not read is an error at the line, and the file is read as 1.0.0.
 
 Consequences: Every existing specification keeps validating as before, with one
 warning at its version line. A tree moves to 1.0.0 by specarch
@@ -18706,81 +18688,67 @@ files, one per minor, and the fragment schemas of each. A 1.x may
 only add; a rule that would make a valid 1.0 file invalid waits for
 2.0.0 or is a warning.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 102 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 9 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/why]
-
-**Insight:** A file's version line is its promise of which rules it is written against (ADR-055), so the program keeps every promise it made and reads each file by its own: no specification is stranded, and the one warning tells its author what moves it. Three parts with the patch ignored follows OpenAPI and AsyncAPI, whose tooling chooses rules by the minor; a two-part 1.0 beside 1.0.0 would be two spellings of one version, which the Low IQ Tax rules out. A word with two meanings frozen in 1.0.0 would stay two meanings for the whole 1.x, and both renames are mechanical, so they are made before the freeze and the old spelling is deprecated rather than removed, as the deprecation rule of docs/meta-model-1.0.0.md says, after JSON Schema's own deprecated annotation, which editors already show. The conditionals are fixed in the schema 1.0.0 freezes because after it a patch may not change them; each fix is proven to accept and refuse every object the 0.3 rule did (TestConditionalsAcceptWhatTheyDid), so only the messages change. A missing reason is an incomplete specification, which the problems file shows and which is read like any other; an error would make every file without one invalid at once. Compiler test: a file on any version, or on a version line the program does not read, is still read and every other problem in it listed, and a deprecated key is read as its replacement and marked at the key; acceptance test: a 0.3 file's output is unchanged apart from its warning, and specarch upgrade moves it to 1.0.0 with nothing for its author to rewrite by hand unless a step needs one.
+**Insight:** A file's version line is its promise of which rules it is written against (ADR-055). So the program keeps every promise that it made and reads each file by its own rules. No specification is stranded, and the one warning tells its author what moves it. Three parts with the patch ignored follows OpenAPI and AsyncAPI, whose tooling chooses rules by the minor. A two-part 1.0 beside 1.0.0 would be two spellings of one version, which the Low IQ Tax rules out. A word with two meanings frozen in 1.0.0 would keep two meanings for the whole 1.x. Both renames are mechanical, so they are made before the freeze. The old spelling is deprecated and not removed, as the deprecation rule of docs/meta-model-1.0.0.md says. That rule follows JSON Schema's own deprecated annotation, which editors already show. The conditionals are fixed in the schema that 1.0.0 freezes, because after it a patch may not change them. Each fix is proven to accept and refuse every object that the 0.3 rule did (TestConditionalsAcceptWhatTheyDid). So only the messages change. A missing reason is an incomplete specification. The problems file shows it, and the program reads it like any other. An error would make every file without one invalid at once. Compiler test: a file on any version, or on a version line that the program does not read, is still read. Every other problem in it is listed. A deprecated key is read as its replacement and marked at the key. Acceptance test: a 0.3 file's output does not change apart from its warning. specarch upgrade moves it to 1.0.0 with nothing for its author to rewrite by hand, unless a step needs one.
 
 ### ADR-187: The program describes itself from its own command definitions, built in; --json and --dry-run are conventions of every command; plug-ins answer --capabilities
 
 Status: accepted, 2026-10-25.
 
 Context: An installed specarch is a binary and its plug-ins, with no source
-checkout: the guides and the command reference lived only in the
+checkout. The guides and the command reference lived only in the
 repository's docs, and the binary printed one usage text. A person
 without the repository, a CI job and an agent all had to guess the
-inputs, outputs and exit statuses of each command, and a plug-in
-said nothing about what it writes. The owner asked on 2026-10-25 for
-help per area, a machine-readable listing shaped so a thin tool
-wrapper can be added later without redesign, an agent guide with the
-same facts, AGENTS.md at the repository root kept in step with it,
---json on every command, no prompts, and --dry-run on every command
-that writes. No formal standard exists for a program describing
-itself to agents; the conventions in use are AGENTS.md for a
-repository's instructions and the tool listing of the Model Context
-Protocol (name, description, inputSchema in JSON Schema) for typed
-tools.
+inputs, outputs and exit statuses of each command. A plug-in said
+nothing about what it writes. On 2026-10-25 the owner asked for these
+things. Help per area. A machine-readable listing with a shape that
+lets a thin tool wrapper come later without redesign. An agent guide
+with the same facts. AGENTS.md at the repository root, kept in step
+with it. --json on every command, no prompts, and --dry-run on every
+command that writes. No formal standard exists for a program that
+describes itself to agents. Two conventions are in use. AGENTS.md
+holds a repository's instructions. The tool listing of the Model
+Context Protocol (name, description, inputSchema in JSON Schema)
+describes typed tools.
 
 Decision: The root package embeds spec/design/commands and docs/help. help,
-guide and capabilities print what they say from those definitions
-and from one set of facts (the workflow, reading problems, when to
-ask the owner, the limits, the conventions, the error codes), so the
-text a person reads, the listing a program reads, the agent guide
-and AGENTS.md hold the same facts. capabilities --json is an
-MCP-compatible tool listing: one entry per command, name, title,
-description, inputSchema (draft 2020-12) and annotations, then this
-program's keys (command, positional, usage, reads, writes, outputs,
-exit codes and remedies); each plug-in found on PATH adds the
-generate entry of its target. A plug-in run with --capabilities
-prints its target, stack, version, what it writes and what it does
-not write, and with any other argument is a usage error; generate
-still runs it with none.
+guide and capabilities print what they say from those definitions.
+They also print from one set of facts: the workflow, reading problems,
+when to ask the owner, the limits, the conventions and the error
+codes. So the text that a person reads, the listing that a program
+reads, the agent guide and AGENTS.md hold the same facts. capabilities
+--json is an MCP-compatible tool listing. It has one entry per
+command, with name, title, description, inputSchema (draft 2020-12)
+and annotations. Then come this program's keys (command, positional,
+usage, reads, writes, outputs, exit codes and remedies). Each plug-in
+found on PATH adds the generate entry of its target. A plug-in run
+with --capabilities prints its target, stack, version, what it writes
+and what it does not write. A plug-in run with any other argument is a
+usage error. generate still runs it with none.
 
---json, on any command, is handled once around the command: it is
-taken from anywhere before --, but never as the value of an option
-that takes one, as the command's definition says, so that a value
-is the command's to read; its output is caught, problem lines become fields, other lines are kept
-as lines and standard error's as messages, and a command whose
-output is JSON (model) is printed as it is; on exit status 2 one
-error object with a stable code goes to standard error. --dry-run
-goes through one writer every command writes with, which on a dry
-run lists each file whose bytes would change, or which would be
-removed, and writes nothing; extract and merge make the tree in a
-temporary copy of --out so that the list holds the derived tests
-and the marks.
+--json, on any command, is handled once around the command. It is
+taken from anywhere before --. It is never taken as the value of an
+option that takes one, as the command's definition says. So a value is
+the command's to read. Its output is caught. Problem lines become
+fields, other lines stay as lines, and standard error's lines become
+messages. The output of a command whose output is JSON (model) is
+printed as it is. On exit status 2, one error object with a stable
+code goes to standard error. --dry-run goes through one writer that
+every command writes with. On a dry run, the writer lists each file
+whose bytes would change, or which would be removed, and writes
+nothing. extract and merge make the tree in a temporary copy of --out,
+so that the list holds the derived tests and the marks.
 
-JSON is not the default when standard output is not a terminal,
-and no --agent-info alias is added. No command asks anything, so no
---yes exists.
+JSON is not the default when standard output is not a terminal, and no
+--agent-info alias is added. No command asks anything, so no --yes
+exists.
 
 Consequences: Every new command or option needs its definition before its tests
-pass; help and capabilities change with it. A plug-in built before
-this release answers --capabilities with an error and is listed
-with the reason; it still generates. AGENTS.md changes with every
-version and is regenerated by a test flag.
+pass. help and capabilities change with it. A plug-in built before
+this release answers --capabilities with an error and is listed with
+the reason. It still generates. AGENTS.md changes with every version,
+and a test flag regenerates it.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 33 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-187.yaml#/decisions/ADR-187/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 53 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 88 words, more than 25 for a description; sentence 6 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-187.yaml#/decisions/ADR-187/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 2 has 43 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-187.yaml#/decisions/ADR-187/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 3 is in the passive voice ("is regenerated by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-187.yaml#/decisions/ADR-187/consequences]
-
-**Insight:** A description written apart from the program drifts from it; one built from the definitions the specification already holds, with a test that every command and option has its definition, cannot name a flag the program lacks. The tool listing's shape is reused because a wrapper then needs no mapping of its own, and JSON Schema already says what each input takes; no server and no protocol library is added, since each needs the owner's choice of a pinned version. JSON by default when piped would change the output of every script and CI job that pipes specarch today, and the byte-identical output of the two validator builds, inside a major version that may only add. An alias would be a second way to say one thing; asking for it is refused with the command to run. A writer passed to every command, not a check in each, keeps a dry run from missing a file a command writes by another way.
+**Insight:** A description written apart from the program drifts from it. One description is built from the definitions that the specification already holds. A test checks that every command and option has its definition. So that description cannot name a flag that the program lacks. The tool listing's shape is reused, because a wrapper then needs no mapping of its own. JSON Schema already says what each input takes. No server and no protocol library is added, since each needs the owner's choice of a pinned version. JSON by default when piped would change the output of every script and CI job that pipes specarch today. It would also change the byte-identical output of the two validator builds, inside a major version that may only add. An alias would be a second way to say one thing. A request for it is refused with the command to run. One writer is passed to every command, and each command does not have its own check. So a dry run cannot miss a file that a command writes by another way.
 
 ### ADR-188: A decision names the decisions it rests on under restsOn, in the decision record that exists; the validator checks the chain, and specarch decision why and rests print it
 

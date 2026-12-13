@@ -4,86 +4,83 @@ decisions:
     title: A page of kind custom names a screen the project builds by hand, and the UI generators write its route, its guard and its entry and leave the screen to a file of the project's that the generated route imports
     status: accepted
     date: "2026-10-24"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 63 words, more than 25 for a description; sentence 2 is in the passive voice ("is built by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/context]
     context: |
-      A page was a list, a form, a view, a task or a content page, each
-      drawn by the generators. An editor (a document, a spreadsheet, a
-      drawing) or a live view is built by hand, and a page that no kind
-      fits could not be named at all: the screen had no route in the
-      design, no permission, no menu entry, no place in a flow and no
-      derived guard test, and the generators warned that an unknown kind
-      was left out.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 5 has 41 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 144 words, more than 25 for a description; sentence 11 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/decision]
+      A page was a list, a form, a view, a task or a content page, and the
+      generators drew each one. A person builds an editor (a document, a
+      spreadsheet, a drawing) or a live view by hand. A page that no kind
+      fits could not be named at all. The screen had no route in the design,
+      no permission, no menu entry, no place in a flow and no derived guard
+      test. The generators warned that they left out an unknown kind.
     decision: |
-      - kind custom, with route, title and permission as every page, an
-        optional entity, the records the screen works on, and an
-        optional description of what the project builds there. Its route
+      - kind custom has route, title and permission as every page has. It
+        has an optional entity, the records that the screen works on. It has
+        an optional description of what the project builds there. Its route
         may take parameters, as an editor of one document does; the
         project's screen reads them.
       - A custom page has no source, submit, fields, sections, columns,
-        compactColumns, filters, blocks, childRows, onSubmitted,
-        onSelect, pickers, fieldConditions, checks, enteredTwice, states
-        or inbox, each refused at its key: source, submit, fields,
-        sections, columns, filters and states by rule page, the others by
-        the rule that already refuses each on a page of another kind
-        (page, flow, form_field, picker, workflow), so none is reported
-        twice. What the screen loads, sends and shows is the project's. Its actions are of kind
-        navigate only, the pages the screen leads to, so a flow passes
-        through it with event action and the action's label; an action
-        of kind operation is refused (page), since the screen calls its
-        operations itself.
-      - The derived cases are those of a page that opens: the golden
-        case, and denied without its permission and, with a session,
-        denied with expired session when it is not public.
-      - The UI generators write the route, the guard and the menu entry,
-        and import the screen from a file the project writes, named in
-        the generated output, so that a missing one fails the build or
-        the load and never shows a blank page:
-        specarch-gen-ui-typescript writes app/<route>/page.tsx, which
+        compactColumns, filters, blocks, childRows, onSubmitted, onSelect,
+        pickers, fieldConditions, checks, enteredTwice, states or inbox.
+        Each one is refused at its key. The rule page refuses source,
+        submit, fields, sections, columns, filters and states. For the
+        others, the rule that already refuses each on a page of another kind
+        refuses it (page, flow, form_field, picker, workflow). So none is
+        reported twice. What the screen loads, sends and shows is the
+        project's. Its actions are of kind navigate only, the pages that the
+        screen leads to. So a flow passes through it with event action and
+        the action's label. An action of kind operation is refused (page),
+        since the screen calls its operations itself.
+      - The derived cases are those of a page that opens. They are the
+        golden case, and denied without its permission. With a session, they
+        also include denied with expired session when the page is not
+        public.
+      - The UI generators write the route, the guard and the menu entry.
+        They import the screen from a file that the project writes, named in
+        the generated output. So a missing file fails the build or the load
+        and never shows a blank page.
+        specarch-gen-ui-typescript writes app/<route>/page.tsx. That file
         draws the default export of ./custom/<page> (beside it, under the
-        route's folder) with the schema, the texts, the route's parameters
-        and the routes of its actions, inside the Guard with the derived
-        refusal test when it needs a permission; specarch-gen-ui-swiftui
-        writes <Page>View, which draws <Page>Screen, a view the project
-        writes in the screens module beside Pages/, inside the Guard; specarch-gen-ui writes <page>.html and <page>.js, which
-        imports custom/<page>.js and calls its show with the page's main
-        element and parameters, and names that module in pages.js; the
-        page's HTML says which module did not load until show runs.
-        specarch-gen-ui writes no route guard for any page, and warns at
-        the permission of a custom page that needs one.
-      - The generators never write, read or compare the project's file:
-        generate --check compares the files the generator plans, and the
-        project's is not among them. ui-components 1.10.0 names the
+        route's folder). It gives the screen the schema, the texts, the
+        route's parameters and the routes of its actions. When the page
+        needs a permission, the screen is inside the Guard with the derived
+        refusal test.
+        specarch-gen-ui-swiftui writes <Page>View, which draws <Page>Screen
+        inside the Guard. <Page>Screen is a view that the project writes in
+        the screens module beside Pages/.
+        specarch-gen-ui writes <page>.html and <page>.js. The script imports
+        custom/<page>.js and calls its show with the page's main element and
+        parameters. The generator names that module in pages.js. Until show
+        runs, the page's HTML says which module did not load.
+        specarch-gen-ui writes no route guard for any page. It warns at the
+        permission of a custom page that needs one.
+      - The generators never write, read or compare the project's file.
+        generate --check compares the files that the generator plans, and
+        the project's file is not among them. ui-components 1.10.0 names the
         custom-page part for nextjs-carbon and swiftui.
-      - The technical specification lists a custom page as the
-        project's own screen, with its description; the manual says what
-        it is for and where its actions lead.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 56 words, more than 25 for a description; sentence 2 has 31 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 4 has 51 words, more than 25 for a description; sentence 4 is in the passive voice ("is found by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/why]
+      - The technical specification lists a custom page as the project's
+        own screen, with its description. The manual says what it is for and
+        where its actions lead.
     why: |
-      A kind of its own, so that the screen is named in the design and
-      every rule that reads pages (the menu, the guard, flows, derived
-      tests, the documents) covers it, rather than a list or a view with
-      parts left out, whose rules (a source, columns, a submit) are what
-      the screen does not have. The refused keys describe what a
-      generated screen shows; on a screen built by hand they would be
-      written in the design and drawn by no one, a promise nothing keeps.
-      A navigate action is kept because a flow names the event that
-      leads from one page to the next, and the screen's way out is part
-      of the design; an operation action is the screen's own call. The
-      project's file is imported, not looked up at run time, so that a
-      missing screen is found by tsc, by the Swift compiler or by the
-      browser's module loader, the same checks a hook of a form gets
-      (page.hooks), and a page left without its screen is never shipped
-      blank. Next.js reads app/ folders as routes only where they hold a
-      page.tsx, so ./custom beside the route's page.tsx is no route.
-      Interfaces beyond HTTP, messaging and the command line, such as a
-      WebSocket the editor speaks, are a separate question and not part
-      of this kind.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-183.yaml#/decisions/ADR-183/consequences]
+      A kind of its own names the screen in the design. Then every rule that
+      reads pages (the menu, the guard, flows, derived tests, the documents)
+      covers it. The other way is a list or a view with parts left out. Its
+      rules (a source, columns, a submit) are what the screen does not have.
+      The refused keys describe what a generated screen shows. On a screen
+      built by hand, they would be written in the design and drawn by no
+      one, a promise that nothing keeps. A navigate action stays, because a
+      flow names the event that leads from one page to the next. The
+      screen's way out is part of the design. An operation action is the
+      screen's own call. The generated page imports the project's file and
+      does not look it up at run time. So tsc, the Swift compiler or the
+      browser's module loader finds a missing screen. These are the same
+      checks that a hook of a form gets (page.hooks). A page left without
+      its screen is never shipped blank. Next.js reads app/ folders as
+      routes only where they hold a page.tsx. So ./custom beside the route's
+      page.tsx is no route. Interfaces beyond HTTP, messaging and the
+      command line, such as a WebSocket that the editor speaks, are a
+      separate question. They are not part of this kind.
     consequences: |
       An editor or a live view is in the specification with its route,
-      guard, menu entry, flows and derived tests, and the generated
-      screens around it are regenerated without touching it. What the
-      screen does inside is not checked by the specification: its tests
-      are the project's.
+      guard, menu entry, flows and derived tests. The generated screens
+      around it are regenerated without touching it. The specification does
+      not check what the screen does inside: its tests are the project's.
     satisfies: [SA-42, SA-94]

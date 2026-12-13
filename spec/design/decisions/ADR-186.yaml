@@ -4,78 +4,75 @@ decisions:
     title: Meta-model 1.0.0 is the first stable version of every SpecArch format, read beside every earlier version, with two keys renamed and deprecated, the schema's conditionals made to require the key they read, and specarch upgrade to move a file
     status: accepted
     date: "2026-10-25"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 102 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/context]
     context: |
       docs/meta-model-1.0.0.md planned the first stable meta-model and left
       five questions to the owner. ADR-055 and ADR-094 read 0.1 and 0.2
-      files "until 1.0"; the decision-tracking design planned the reasons
-      of a decision as errors in a meta-model 0.4; two keys of 0.3 each
-      meant two things, rows (a role's policy per entity, and the records
-      of a relation carried in a view) and source (a declared source and
-      an operation, and on the handover how the source code reaches the
-      customer); and six conditionals of the design schema read a key in
-      their if without requiring it, so an object missing the key was
-      also told of every key its value would have asked for. The owner
-      answered on 2026-10-25: every file kind goes to 1.0.0; every earlier
-      version stays read, none dropped; a missing reason stays a warning;
-      both renames, the old keys deprecated and still read; the verb is
-      upgrade.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; sentence 2 has 27 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 4 has 57 words, more than 25 for a description; sentence 5 has 32 words, more than 25 for a description; sentence 9 has 81 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/decision]
+      files "until 1.0". The decision-tracking design planned the reasons of
+      a decision as errors in a meta-model 0.4. Two keys of 0.3 each meant
+      two things. rows meant a role's policy per entity, and also the
+      records of a relation carried in a view. source meant a declared
+      source and an operation, and on the handover how the source code
+      reaches the customer. Six conditionals of the design schema read a key
+      in their if without requiring it. So an object that missed the key was
+      also told of every key that its value would have asked for. The owner
+      answered on 2026-10-25. Every file kind goes to 1.0.0. Every earlier
+      version stays read, and none is dropped. A missing reason stays a
+      warning. Both renames are made, and the old keys are deprecated and
+      still read. The verb is upgrade.
     decision: |
-      A specification's root file says specarch: "1.0.0", in three parts;
-      the validator reads a version by its major and minor, so any 1.0
-      patch is read as 1.0, and checks a 1.0 file against
-      specarch-design-1.0.schema.json. A file on 0.1, 0.2 or 0.3 is
-      checked against specarch-design-0.3.schema.json and read under its
-      own version's rules beside 1.0.0, with one meta_model_version warning
-      naming specarch upgrade. A version line the program does not read,
-      a later version or one in fewer than three parts, is an error at the
-      line, and the file is read as 1.0.0. On 1.0 a role's row policies
-      are rowPolicies and the handover's sourceDelivery: the old keys stay
-      in the 1.0 schema with deprecated: true, are read as the new ones
-      with a meta_model_deprecated warning until 2.0.0, and are an error
-      beside the new key in one object; the rule rows is named
-      row_policies, for files of every version. A plug-in's request
-      carries the renamed keys under their new names whichever version
-      the file declares, and a plug-in's problem at a new key is placed
-      at the key the file gives. In the 1.0 schema each conditional of
-      source, constraint, parameter, page, workflowStep and decision also
-      requires the key its if reads. No reason of a decision is made
-      required. The 0.3 schema is kept as it was, apart from the
-      description of its version line. The other formats go to 1.0.0
-      with it, each under its own key: an implementation file, a record,
-      an idiom and an estate are checked against their -1.0 schema, or
-      the -0.1 one for a file on 0.1, the same in shape; a vocabulary on
-      0.1 is read with no warning; the document specarch model prints
-      says specarchModel 1.0.0; and a version line of theirs the program
-      does not read is an error at the line, the file read as 1.0.0.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 54 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 5 has 30 words, more than 25 for a description; sentence 6 has 74 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-186.yaml#/decisions/ADR-186/why]
+      A specification's root file says specarch: "1.0.0", in three parts.
+      The validator reads a version by its major and minor, so it reads any
+      1.0 patch as 1.0. It checks a 1.0 file against
+      specarch-design-1.0.schema.json. A file on 0.1, 0.2 or 0.3 is checked
+      against specarch-design-0.3.schema.json. It is read under its own
+      version's rules beside 1.0.0, with one meta_model_version warning that
+      names specarch upgrade. Some version lines the program does not read:
+      a later version, or one in fewer than three parts. Such a line is an
+      error at the line, and the file is read as 1.0.0. On 1.0 a role's row
+      policies are rowPolicies, and the handover's source is sourceDelivery.
+      The old keys stay in the 1.0 schema with deprecated: true. They are
+      read as the new ones with a meta_model_deprecated warning until 2.0.0.
+      An old key beside the new key in one object is an error. The rule rows
+      is named row_policies, for files of every version. A plug-in's request
+      carries the renamed keys under their new names, whichever version the
+      file declares. A plug-in's problem at a new key is placed at the key
+      that the file gives. In the 1.0 schema, each conditional of source,
+      constraint, parameter, page, workflowStep and decision also requires
+      the key that its if reads. No reason of a decision is made required.
+      The 0.3 schema is kept as it was, apart from the description of its
+      version line. The other formats go to 1.0.0 with it, each under its
+      own key. An implementation file, a record, an idiom and an estate are
+      checked against their -1.0 schema. A file on 0.1 is checked against
+      the -0.1 one, which has the same shape. A vocabulary on 0.1 is read
+      with no warning. The document that specarch model prints says
+      specarchModel 1.0.0. A version line of theirs that the program does
+      not read is an error at the line, and the file is read as 1.0.0.
     why: |
       A file's version line is its promise of which rules it is written
-      against (ADR-055), so the program keeps every promise it made and
-      reads each file by its own: no specification is stranded, and the
-      one warning tells its author what moves it. Three parts with the
+      against (ADR-055). So the program keeps every promise that it made and
+      reads each file by its own rules. No specification is stranded, and
+      the one warning tells its author what moves it. Three parts with the
       patch ignored follows OpenAPI and AsyncAPI, whose tooling chooses
-      rules by the minor; a two-part 1.0 beside 1.0.0 would be two
-      spellings of one version, which the Low IQ Tax rules out. A word
-      with two meanings frozen in 1.0.0 would stay two meanings for the
-      whole 1.x, and both renames are mechanical, so they are made before
-      the freeze and the old spelling is deprecated rather than removed,
-      as the deprecation rule of docs/meta-model-1.0.0.md says, after
-      JSON Schema's own deprecated annotation, which editors already
-      show. The conditionals are fixed in the schema 1.0.0 freezes because
-      after it a patch may not change them; each fix is proven to accept
-      and refuse every object the 0.3 rule did
-      (TestConditionalsAcceptWhatTheyDid), so only the messages change. A
-      missing reason is an incomplete specification, which the problems
-      file shows and which is read like any other; an error would make
-      every file without one invalid at once.
-      Compiler test: a file on any version, or on a version line the
-      program does not read, is still read and every other problem in it
-      listed, and a deprecated key is read as its replacement and marked
-      at the key; acceptance test: a 0.3 file's output is unchanged apart
-      from its warning, and specarch upgrade moves it to 1.0.0 with
-      nothing for its author to rewrite by hand unless a step needs one.
+      rules by the minor. A two-part 1.0 beside 1.0.0 would be two spellings
+      of one version, which the Low IQ Tax rules out. A word with two
+      meanings frozen in 1.0.0 would keep two meanings for the whole 1.x.
+      Both renames are mechanical, so they are made before the freeze. The
+      old spelling is deprecated and not removed, as the deprecation rule of
+      docs/meta-model-1.0.0.md says. That rule follows JSON Schema's own
+      deprecated annotation, which editors already show. The conditionals
+      are fixed in the schema that 1.0.0 freezes, because after it a patch
+      may not change them. Each fix is proven to accept and refuse every
+      object that the 0.3 rule did (TestConditionalsAcceptWhatTheyDid). So
+      only the messages change. A missing reason is an incomplete
+      specification. The problems file shows it, and the program reads it
+      like any other. An error would make every file without one invalid at
+      once.
+      Compiler test: a file on any version, or on a version line that the
+      program does not read, is still read. Every other problem in it is
+      listed. A deprecated key is read as its replacement and marked at the
+      key. Acceptance test: a 0.3 file's output does not change apart from
+      its warning. specarch upgrade moves it to 1.0.0 with nothing for its
+      author to rewrite by hand, unless a step needs one.
     consequences: |
       Every existing specification keeps validating as before, with one
       warning at its version line. A tree moves to 1.0.0 by specarch

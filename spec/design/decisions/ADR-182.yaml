@@ -4,136 +4,134 @@ decisions:
     title: A person signs in at an identity provider through signIn, OpenID Connect's authorisation code flow with PKCE, whose callback is an operation of this system that derives a refusal per check; navigate signIn is the one page event that leaves the application, and the provider's issuer, keys and client_id are the deployment's
     status: accepted
     date: "2026-10-24"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 48 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/context]
     context: |
       An information system with single sign-on could say the tokens it
-      accepts, its clients and its session, but not the sign-in itself:
-      the redirect to the provider, the callback with its code and
-      state, PKCE, the nonce and the identity token's checks. A page could
-      not leave the application, so the redirect was refused as a page
-      that does not exist, and none of the checks that make the flow safe
-      was a derived case, so what was written for them was untraced and
-      untested by anything the specification produced. The owner chose
-      OpenID Connect first, additive to meta-model 0.3, with SAML a later
-      task, and that the issuer and the client_id are the deployment's.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; sentence 5 has 36 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; sentence 7 has 39 words, more than 25 for a description; sentence 8 has 50 words, more than 25 for a description; sentence 10 has 26 words, more than 25 for a description; sentence 11 has 26 words, more than 25 for a description; sentence 12 has 87 words, more than 25 for a description; sentence 13 has 33 words, more than 25 for a description; sentence 14 has 34 words, more than 25 for a description; sentence 15 has 48 words, more than 25 for a description; sentence 16 has 34 words, more than 25 for a description; sentence 19 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/decision]
+      accepts, its clients and its session. It could not say the sign-in
+      itself. That is the redirect to the provider, the callback with its
+      code and state, PKCE, the nonce and the identity token's checks. A
+      page could not leave the application, so the redirect was refused as a
+      page that does not exist. None of the checks that make the flow safe
+      was a derived case. So nothing that the specification produced traced
+      or tested what was written for them. The owner chose OpenID Connect
+      first, additive to meta-model 0.3, with SAML a later task. The owner
+      also chose that the issuer and the client_id are the deployment's.
     decision: |
-      - signIn, one object of the design: kind oidc; provider, a
-        dependency of kind identityProvider; client, the client of kind
-        application the person signs in through; flow authorizationCode
-        with pkce true, the S256 method; callback, an operation of this
-        system, a GET taking code and state as required query parameters
-        and naming the provider under calls; identityToken, a token under
-        tokens, a JWT declaring iss, aud and nonce; and logout.backChannel,
-        an operation only declared service clients may call. Every
-        reference that does not hold is an error at its key (sign_in).
+      - signIn is one object of the design. It has these keys. kind is
+        oidc. provider is a dependency of kind identityProvider. client is
+        the client of kind application that the person signs in through.
+        flow is authorizationCode with pkce true, the S256 method. callback
+        is an operation of this system: a GET that takes code and state as
+        required query parameters and names the provider under calls.
+        identityToken is a token under tokens, a JWT that declares iss, aud
+        and nonce. logout.backChannel is an operation that only declared
+        service clients may call. Every reference that does not hold is an
+        error at its key (sign_in).
       - iss and aud of the identity token are declared and never fixed in
         the design: const or enum on either is an error. The issuer is the
-        deployment's deployments.<environment>.signIn.issuerUrl, its keys
-        the discovery document's jwks_uri or signIn.jwksUri there, and the
-        audience the client's clientId, clients.<client>.clientId (ADR-106).
-        A deployment of a specification with signIn that gives no signIn
-        or no clientId for the client is an error at the deployment, and
-        signIn on a deployment of a specification without one is an error.
-      - navigate signIn is a reserved word of the page event: a page's
-        name is kebab-case, so no page takes it, and the event's shape is
-        unchanged, so the change is additive. It leaves the application,
-        which only a task page's answer or an action's then may do; it
-        takes no with and no message, since nothing of the application is
-        on screen after it; and it needs signIn declared (sign_in).
-      - The callback derives six critical red cases, each refused with no
-        session started and, once securityEvents is declared, naming its
-        event: state does not match (sign_in_state, medium), code used
-        twice (sign_in_code, high), signature invalid (sign_in_signature,
-        high), issuer differs (sign_in_issuer, high), identity token
-        expired (sign_in_expired, low) and nonce replayed (sign_in_nonce,
-        high). It derives none of the token cases of an operation a
-        signed-in caller calls, since no token is issued before it.
+        deployment's deployments.<environment>.signIn.issuerUrl. Its keys
+        are the discovery document's jwks_uri, or signIn.jwksUri there. The
+        audience is the client's clientId, clients.<client>.clientId
+        (ADR-106). A deployment can belong to a specification with signIn
+        and give no signIn, or no clientId for the client. That is an error
+        at the deployment. signIn on a deployment of a specification without
+        one is an error.
+      - navigate signIn is a reserved word of the page event. A page's
+        name is kebab-case, so no page takes it. The event's shape does not
+        change, so the change is additive. It leaves the application, and
+        only a task page's answer or an action's then may do that. It takes
+        no with and no message, since nothing of the application is on
+        screen after it. It needs signIn declared (sign_in).
+      - The callback derives six critical red cases. Each one is refused
+        with no session started. Once securityEvents is declared, each one
+        names its event. The cases are these. state does not match
+        (sign_in_state, medium). code used twice (sign_in_code, high).
+        signature invalid (sign_in_signature, high). issuer differs
+        (sign_in_issuer, high). identity token expired (sign_in_expired,
+        low). nonce replayed (sign_in_nonce, high). The callback derives
+        none of the token cases of an operation that a signed-in caller
+        calls, since no token is issued before it.
       - The UI generators write navigate signIn as the redirect to the
-        authorisation endpoint the provider's discovery document names,
-        with a new state, nonce and PKCE verifier. The three go to the
-        callback in the __Host-sign-in cookie on the callback's origin,
-        which the deployment serves on the page's own origin for the web.
-        specarch-gen-ui writes identity-provider.js, which reads the issuer
-        and the client_id from identity-provider.json beside the pages;
-        specarch-gen-ui-typescript writes the provider into application.ts
-        from NEXT_PUBLIC_SIGN_IN_ISSUER_URL and NEXT_PUBLIC_SIGN_IN_CLIENT_ID;
-        specarch-gen-ui-swiftui signs in through the system's web
-        authentication session, returning to the callback at the
-        redirect's own path on the service's host, path prefix included,
-        and calls the callback with the code and the state; once it
-        answers, the session is read again and the person goes back to the
-        page sign-in was asked for from, or to the app's first page. The
-        state, the nonce and the verifier are 32 bytes of the system's
-        random source each, and a sign-in the system gives no random bytes
-        for is refused with the status it gave. On Next.js the redirect
-        is refused at run time, naming both origins, when the screens call
-        a service on another origin than the page's, since the
-        __Host-sign-in cookie would not reach the callback there. All three
-        write it on a task page's answer and on a list's or a view's
-        operation action, which leaves for the provider once the operation
-        succeeds; on Next.js and SwiftUI it is the one navigation an action
-        takes, any other staying an error at the action's then.
-      - In the dxlib dialect every operation is a POST at /<operationId>
-        with a JSON body, and the provider sends the browser back with a
-        GET and the code and the state in the query. specarch-gen-go-dxlib,
-        specarch-gen-ui and specarch-gen-ui-typescript then warn at
-        /signIn/callback, naming the GET route the service adds in front of
-        the callback's body.
+        authorisation endpoint that the provider's discovery document names.
+        The redirect carries a new state, nonce and PKCE verifier. The three
+        go to the callback in the __Host-sign-in cookie on the callback's
+        origin. For the web, the deployment serves that origin on the page's
+        own origin. specarch-gen-ui writes identity-provider.js, which reads
+        the issuer and the client_id from identity-provider.json beside the
+        pages. specarch-gen-ui-typescript writes the provider into
+        application.ts from NEXT_PUBLIC_SIGN_IN_ISSUER_URL and
+        NEXT_PUBLIC_SIGN_IN_CLIENT_ID. specarch-gen-ui-swiftui signs in
+        through the system's web authentication session. It returns to the
+        callback at the redirect's own path on the service's host, path
+        prefix included. It calls the callback with the code and the state.
+        Once the callback answers, the app reads the session again. The
+        person then goes back to the page that asked for sign-in, or to the
+        app's first page. The state, the nonce and the verifier are each 32
+        bytes of the system's random source. When the system gives no random
+        bytes, the sign-in is refused with the status that the system gave.
+        On Next.js, the screens can call a service on an origin other than
+        the page's. Then the redirect is refused at run time and names both
+        origins, since the __Host-sign-in cookie would not reach the
+        callback there. All three generators write it on a task page's
+        answer and on a list's or a view's operation action. That action
+        leaves for the provider once the operation succeeds. On Next.js and
+        SwiftUI it is the one navigation that an action takes, and any other
+        stays an error at the action's then.
+      - In the dxlib dialect, every operation is a POST at /<operationId>
+        with a JSON body. The provider sends the browser back with a GET and
+        the code and the state in the query. So specarch-gen-go-dxlib,
+        specarch-gen-ui and specarch-gen-ui-typescript warn at
+        /signIn/callback. The warning names the GET route that the service
+        adds in front of the callback's body.
       - The generated go-dxlib handler of the callback names its body, as
-        every operation's does: the exchange, the checks and the session
-        are the service's. The technical specification shows the flow as a
-        sequence diagram, the checks with the clause that asks for each,
-        and the six events among the security events.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 58 words, more than 25 for a description; sentence 2 has 58 words, more than 25 for a description; sentence 3 has 64 words, more than 25 for a description; sentence 4 has 38 words, more than 25 for a description; sentence 6 has 44 words, more than 25 for a description; sentence 8 has 35 words, more than 25 for a description; sentence 9 has 56 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/why]
+        every operation's handler does: the exchange, the checks and the
+        session are the service's. The technical specification shows the
+        flow as a sequence diagram. It shows the checks with the clause that
+        asks for each, and the six events among the security events.
     why: |
-      The authorisation code flow keeps the tokens off the browser's
-      address bar and history, and PKCE binds the code to the browser
-      that asked for it: RFC 9700, 2.1.1, asks every client to prevent
-      code injection and public clients to use PKCE for it, and
-      RFC 7636 defines S256, the method a verifier cannot be read back
-      from. The callback is an operation of this system, not of the
-      browser, because the exchange needs the PKCE verifier and, for a
-      confidential client, a secret that never reaches the browser; the
-      design names its parameters and the dependency it calls, so the
-      context diagram, the derived cases and the generated handler follow
-      from what is written already. Each check exists for an attack:
-      the state is the client's protection of its redirection URI against
-      a forged request (RFC 6749, 10.12; RFC 9700, 4.7); a code used once
-      only is RFC 6749, 4.1.2, and a code replayed is the injection RFC
-      9700, 4.5, describes; the signature (OpenID Connect Core, 3.1.3.7,
-      step 6) is what makes the claims the provider's; the issuer (step
-      2) refuses an answer of another provider, the mix-up of RFC 9700,
-      4.4; the expiry (step 9) bounds how long a stolen token serves; and
-      the nonce (step 11) binds the token to this sign-in and refuses its
-      replay. The audience (step 3) is the client_id the deployment
-      gives, checked with the issuer. The issuer and the client_id differ
-      between a test and a production provider and per registration,
-      so, as ADR-106 says of the client_id, they are deployment values;
-      written in the design as well, the two copies could disagree with
-      nothing to say which holds. The discovery document's issuer must be
-      the one asked (OpenID Connect Discovery 1.0, 4.3), which the
-      generated redirect checks before it leaves. A reserved word in
-      navigate, rather than a new event key, keeps the event's shape, so
-      every file written to 0.3 still reads; a page cannot take the word,
-      because a page's name is kebab-case. The state, the nonce and the
-      verifier travel in a cookie because the callback takes only the code
-      and the state the provider sends back; a __Host- cookie is bound to
-      the host and the path /, sent on the provider's top-level redirect
-      by SameSite=Lax, and short-lived; how the session cookie is set
-      stays the stack's (G2.4).
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-182.yaml#/decisions/ADR-182/consequences]
+      The authorisation code flow keeps the tokens off the browser's address
+      bar and history. PKCE binds the code to the browser that asked for it.
+      RFC 9700, 2.1.1, asks every client to prevent code injection and
+      public clients to use PKCE for it. RFC 7636 defines S256, the method
+      that nobody can read a verifier back from. The callback is an
+      operation of this system, not of the browser. The exchange needs the
+      PKCE verifier and, for a confidential client, a secret that never
+      reaches the browser. The design names its parameters and the
+      dependency that it calls. So the context diagram, the derived cases
+      and the generated handler follow from what is written already. Each
+      check exists for an attack. The state is the client's protection of
+      its redirection URI against a forged request (RFC 6749, 10.12; RFC
+      9700, 4.7). A code used once only is RFC 6749, 4.1.2. A code replayed
+      is the injection that RFC 9700, 4.5, describes. The signature (OpenID
+      Connect Core, 3.1.3.7, step 6) makes the claims the provider's. The
+      issuer (step 2) refuses an answer of another provider, the mix-up of
+      RFC 9700, 4.4. The expiry (step 9) limits how long a stolen token
+      serves. The nonce (step 11) binds the token to this sign-in and
+      refuses its replay. The audience (step 3) is the client_id that the
+      deployment gives, checked with the issuer. The issuer and the
+      client_id differ between a test and a production provider, and per
+      registration. So, as ADR-106 says of the client_id, they are
+      deployment values. If the design also held them, the two copies could
+      disagree with nothing to say which holds. The discovery document's
+      issuer must be the one asked (OpenID Connect Discovery 1.0, 4.3). The
+      generated redirect checks this before it leaves. A reserved word in
+      navigate, and not a new event key, keeps the event's shape, so every
+      file written to 0.3 still reads. A page cannot take the word, because
+      a page's name is kebab-case. The state, the nonce and the verifier
+      travel in a cookie. The reason is that the callback takes only the
+      code and the state that the provider sends back. A __Host- cookie is
+      bound to the host and the path /. SameSite=Lax sends it on the
+      provider's top-level redirect, and it is short-lived. How the session
+      cookie is set stays the stack's (G2.4).
     consequences: |
-      The job with single sign-on is written in the specification: the
-      sign-in page leaves for the provider, the callback's refusals are
-      derived and generated as tests, and the techspec shows the flow.
-      SAML, sign-out beyond the back-channel logout, and mapping the
-      provider's claims to this system's roles are later tasks. The
-      callback's body (the exchange, the checks, clearing the cookie and
-      starting the session) is the project's, named by the compiler on
-      Go with dxlib. On SwiftUI the return to the callback needs iOS 17.4
-      or macOS 14.4 and the service's host as an associated domain of the
-      app.
+      The job with single sign-on is written in the specification. The
+      sign-in page leaves for the provider. The callback's refusals are
+      derived and generated as tests. The techspec shows the flow. SAML,
+      sign-out beyond the back-channel logout, and mapping the provider's
+      claims to this system's roles are later tasks. The callback's body
+      (the exchange, the checks, clearing the cookie and starting the
+      session) is the project's. On Go with dxlib, the compiler names it. On
+      SwiftUI, the return to the callback needs iOS 17.4 or macOS 14.4, and
+      the service's host as an associated domain of the app.
     cites:
       - source: rfc-6749
         clause: "4.1.2, Authorization Response"

@@ -18,7 +18,10 @@ repository stopped using GitHub issues. Each keeps its old number as
 - Fixed by: cba15ae4
 - Comments: 0
 
-In a specification spread over stage folders, `specarch validate` reports an expression error (`expression_syntax`, `expression_name`, `expression_type`) against the root file with the line of the file the expression is really in.
+In a specification spread over stage folders, `specarch validate` reports an
+expression error against the root file. The error is `expression_syntax`,
+`expression_name` or `expression_type`. The line is that of the file the
+expression is really in.
 
 Example: a misspelt input in the formula of `spec/design/algorithms/late-fee.yaml` (line 11) of the library-lending example is reported as
 
@@ -37,9 +40,15 @@ It should name `spec/design/algorithms/late-fee.yaml:11`. Both builds (Go and Sw
 
 A declared permission that no role grants and that has no description gets no permission_ungranted error, in both validator builds.
 
-The validator drops a diagnostic as an echo when a schema error sits at the same path, and the schema error "description is missing" sits at /permissions/<name>, the same path as permission_ungranted. A must question that blocks the description then covers the schema error, so nothing is reported and validate exits 0.
+The validator drops a diagnostic as an echo when a schema error sits at the
+same path. The schema error "description is missing" sits at
+/permissions/<name>, the same path as permission_ungranted. A must question
+that blocks the description then covers the schema error, so nothing is
+reported and validate exits 0.
 
-A tree written by `specarch extract router` has this shape: it declares every permission a route checks, with a must question asking what each allows, and has no roles, so its ungranted permissions were never reported.
+A tree `specarch extract router` writes declares every permission a route
+checks, with a must question asking what each allows. It has no roles, so
+its ungranted permissions were never reported.
 
 Expected: an ungranted permission is always reported, unless a must question blocks that permission itself.
 
@@ -54,7 +63,8 @@ Expected: an ungranted permission is always reported, unless a must question blo
 
 When a page is named after an operation (page `sign-in` and operation `signIn`), both subjects get the test name `sign-in`. `specarch derive` writes `tests/sign-in-succeeds` for the first and then reports the second as "kept, which exists", so the other subject's golden draft is never written. The validator suggests the same folder name for both.
 
-Expected: two subjects never get the same suggested test name, and a draft name that still collides is an error that names both subjects, not a skip.
+Expected: two subjects never get the same suggested test name. A draft name
+that still collides is an error naming both subjects, not a skip.
 
 ## BUG-004 — Go and Swift name a number with no fractional part differently in a schema message
 
@@ -65,7 +75,12 @@ Expected: two subjects never get the same suggested test name, and a draft name 
 - Fixed by: 6e1a618b
 - Comments: 0
 
-A number where the schema expects another type is named "a number" by the Go build and "an integer" by the Swift build when it has no fractional part (1 or 1.0), so the two validators print different output for the same input. For example `title: 1.0` gives "this is a number, but a string is expected here" in Go and "this is an integer, but a string is expected here" in Swift. The two builds must print the same output.
+A number with no fractional part (1 or 1.0) where the schema expects another
+type is named differently. The Go build says "a number" and the Swift build
+"an integer". So the two validators print different output for the same
+input. For example, `title: 1.0` gives "this is a number, but a string is
+expected here" in Go. Swift says "this is an integer, but a string is
+expected here". The two builds must print the same output.
 
 ## BUG-005 — document --check over spec and examples exits 2 at testplan
 
@@ -76,7 +91,14 @@ A number where the schema expects another type is named "a number" by the Go bui
 - Fixed by: 6e1a618b, 817bd304, a86e026b
 - Comments: 0
 
-The documents loop in CONTRIBUTING.md runs `specarch document <target> --check spec examples` for each target. examples/lending-desk configures only some documents, so testplan, deployment and commissioning stop with exit 2 ("no output folder for examples/lending-desk/spec") and the loop ends at testplan. A specification that names no output folder for a target should be passed over with a warning at its entry, and CI should run that loop so it cannot break silently again.
+The documents loop in CONTRIBUTING.md runs
+`specarch document <target> --check spec examples` for each target.
+examples/lending-desk configures only some documents, so testplan,
+deployment and commissioning stop with exit 2 ("no output folder for
+examples/lending-desk/spec") and the loop ends at testplan. A specification
+that names no output folder for a target should be passed over with a
+warning at its entry. CI should run that loop so it cannot break silently
+again.
 
 ## BUG-006 — generate openapi drops the keywords written beside a $ref
 
@@ -87,9 +109,19 @@ The documents loop in CONTRIBUTING.md runs `specarch document <target> --check s
 - Fixed by: 85c30773
 - Comments: 0
 
-A field may carry keywords beside a `$ref` (a description, readOnly, a default, constraints, properties), as JSON Schema 2020-12 and OpenAPI 3.1 allow, and the design schema accepts them. `specarch generate openapi` writes only the `$ref` and drops every other keyword, in both the standard and the dxlib dialect, without a word. That breaks the rule that a definition is never silently dropped (docs/principles.md).
+A field may carry keywords beside a `$ref`, as JSON Schema 2020-12 and
+OpenAPI 3.1 allow, and the design schema accepts them. They are a
+description, readOnly, a default, constraints and properties.
+`specarch generate openapi` writes only the `$ref` and drops every other
+keyword, in both the standard and the dxlib dialect, without a word. That
+breaks the rule that a definition is never silently dropped
+(docs/principles.md).
 
-Expected: the standard dialect keeps every keyword beside the `$ref`. The dxlib dialect keeps what it can carry (the description, the constraints dxlib does not enforce under x-specarch-unenforced, SpecArch's extensions) and reports an error at the field for what one dxlib parameter cannot hold, rather than dropping it.
+Expected: the standard dialect keeps every keyword beside the `$ref`. The
+dxlib dialect keeps what it can carry: the description, unenforced
+constraints under x-specarch-unenforced and SpecArch's extensions. It
+reports an error at the field for what one dxlib parameter cannot hold,
+rather than dropping it.
 
 ## BUG-007 — CI greps extract pages for a summary line it no longer prints, so the check job fails on every push to main
 
@@ -100,7 +132,11 @@ Expected: the standard dialect keeps every keyword beside the `$ref`. The dxlib 
 - Fixed by: 8f9a5558
 - Comments: 0
 
-The check job's step "The lending desk's app folder extracts the same twice, and merged with the database the loans entity's question is answered" has failed on every push to main since f5efe5ee (2026-10-09, the commit that reads the Pages Router, Nuxt's pages and server, route files and middleware), fifteen runs through 11346faf.
+The check job's step "The lending desk's app folder extracts the same twice,
+and merged with the database the loans entity's question is answered" fails.
+It has failed on every push to main since f5efe5ee, fifteen runs through
+11346faf. f5efe5ee (2026-10-09) reads the Pages Router, Nuxt's pages and
+server, route files and middleware.
 
 Cause: that commit taught `extract pages` route files and put an operations count into its summary line, so on `examples/lending-desk/sources/web/app` it now prints
 
@@ -119,7 +155,12 @@ Because the step fails early, no step after it has run in CI since f5efe5ee.
 - Fixed by: 1129244b
 - Comments: 0
 
-`extract go` follows a router through the calls that pass it (docs/extraction.md step 15, ADR-081), but only when the callee is a plain function or a method on a value whose type the reader knows, and the reader knows a value's type only when it is made as `T{}`, `&T{}` or `new(T)`. A value a constructor returns has no type for the reader, so a router handed to a method on it is not followed:
+`extract go` follows a router through the calls that pass it
+(docs/extraction.md step 15, ADR-081). It does so only when the callee is a
+plain function or a method on a value whose type the reader knows. The
+reader knows a value's type only when it is made as `T{}`, `&T{}` or
+`new(T)`. A value a constructor returns has no type for the reader, so a
+router handed to a method on it is not followed:
 
     // cmd/main.go
     r := gin.New()
@@ -131,9 +172,16 @@ Because the step fails early, no step after it has run in CI since f5efe5ee.
 
 Expected: the operation `GET /items`.
 
-Got: the reader counts the registrations but writes 0 operations; each route becomes a must question of the form "registers GET /items on a router whose place the reader does not know (server.go:N is given the router r, and the reader found no call that passes it one whose path it knows)". The same happens when the call sits inside a closure, such as a command's run function, and when the constructor returns `(*Server, error)`.
+Got: the reader counts the registrations but writes 0 operations. Each route
+becomes a must question. Its form is "registers GET /items on a router whose
+place the reader does not know (server.go:N is given the router r, and the
+reader found no call that passes it one whose path it knows)". The count
+says this. The same happens when the call sits inside a closure, such as a
+command's run function, and when the constructor returns `(*Server, error)`.
 
-Fix: type a name from the result of the function or method of the module the call names, in the one-value and the multi-value assignment, so the method is found and the router bound.
+Fix: type a name from the result of the module function or method the call
+names, in one-value and multi-value assignments. Then the method is found
+and the router bound.
 
 ## BUG-009 — extract documents gives an all-caps file name a source key with a dash between every letter
 
@@ -157,7 +205,10 @@ Expected: a run of capitals is one word: `ARCHITECTURE.md` gives `architecture`,
 - Fixed by: ec72ef32
 - Comments: 0
 
-`extract go` writes a handler's request body from the struct it decodes the body into (docs/extraction.md step 15), but only when the variable's type is a named type of the module. A variable declared with a struct type in place is not read:
+`extract go` writes a handler's request body from the struct it decodes into
+(docs/extraction.md step 15). It does so only when the variable's type is a
+named type of the module. A variable declared with a struct type in place is
+not read:
 
     func (s *Server) Create(c *gin.Context) {
         var req struct {
@@ -168,13 +219,33 @@ Expected: a run of capitals is one word: `ARCHITECTURE.md` gives `architecture`,
 
 registered as `r.POST("/items", s.Create)`. The same holds for `var body struct{...}`, and for `json.NewDecoder(r.Body).Decode(&req)`.
 
-Expected: a request body `{type: object, properties: {name: {type: string}}}`, read by the rules a named struct is read by (json tags, nested struct types in place, pointers, slices, validator tags).
+Expected: a request body
+`{type: object, properties: {name: {type: string}}}`. A named struct's rules
+read it: json tags, in-place nested struct types, pointers, slices and
+validator tags.
 
-Got: the operation has no `requestBody`, and a should question "request body: an expression is a type the reader does not find in the module's files" whose `blocks` is `#/paths/~1items/post/requestBody/content/application~1json/schema`. `specarch validate` on the tree then reports `question_block: ... points below a key that does not exist`, and `specarch merge` refuses the tree, since each tree is checked on its own before it is merged. Two such handlers keep a whole tree of a service out of the merge.
+Got: the operation has no `requestBody`. It has a should question "request
+body: an expression is a type the reader does not find in the module's
+files". Its `blocks` is
+`#/paths/~1items/post/requestBody/content/application~1json/schema`.
+`specarch validate` on the tree then reports
+`question_block: ... points below a key that does not exist`, and
+`specarch merge` refuses the tree, since each tree is checked on its own
+before it is merged. Two such handlers keep a whole tree of a service out of
+the merge.
 
-The pointer is the second bug, and it is not only this shape's: a reader asks its question at the place the element would have had, then leaves the element out. A map as a struct's only field blocks `.../schema/properties/extra` while the object has no `properties`; a dropped property's own questions (an `int64`'s width, a slice's items) block pointers below the dropped key.
+The pointer is the second bug, and it is not only this shape's. A reader
+asks its question at the place the element would have had, then leaves the
+element out. A map as a struct's only field blocks
+`.../schema/properties/extra` while the object has no `properties`. A
+dropped property's own questions, an `int64`'s width or a slice's items,
+block pointers below the dropped key.
 
-Fix: write a struct type in place through the same field loop as a named struct; and, as a rule of every tree a reader writes, a question's pointer is anchored in the tree the reader writes, at the deepest element that exists and at most one missing key under it, so that the tree passes `validate` on its own. The conformance suite runs `validate` on every extract case's output.
+Fix: write an in-place struct type through the same field loop as a named
+struct. This is a rule of every tree a reader writes: anchor a question's
+pointer at the deepest existing element. It adds at most one missing key
+under it. Then the tree passes `validate` on its own. The conformance suite
+runs `validate` on every extract case's output.
 
 ## BUG-011 — validate: a must question that blocks a written field or constraint by pointer does not cover the keys missing under it
 
@@ -189,7 +260,14 @@ A must question that blocks an element by its pointer covers the required keys m
 
 Repro on a copy of examples/lending-desk: write `Member.properties.fullName` as `{ minLength: 1, maxLength: 200 }` with no `type`, give `Book` `constraints: { book_title_rule: { message: "..." } }`, and add two must questions with `blocks: ['#/entities/Member/properties/fullName']` and `blocks: ['#/entities/Book/constraints/book_title_rule']`.
 
-`specarch validate spec` reports `type is missing` and `$ref is missing` at fullName and `kind`, `fields` and `expression` missing at the constraint, 5 errors; expected 0. The pointer is read as a key of the mapping before it, so only the key named by its last token is covered, and the node it points to is covered only when it is an empty mapping. Blocking a key such as `.../fullName/type` leaves the oneOf partner `$ref is missing` and the keys a `kind` makes required; only blocking the whole entity clears everything, which holds back far more than the question is about.
+`specarch validate spec` reports `type is missing` and `$ref is missing` at
+fullName and `kind`, `fields` and `expression` missing at the constraint, 5
+errors; expected 0. The pointer is read as a key of the mapping before it,
+so only the key its last token names is covered. The node it points to is
+covered only when it is an empty mapping. Blocking a key such as
+`.../fullName/type` leaves the oneOf partner `$ref is missing` and the keys
+a `kind` makes required. Only blocking the whole entity clears everything,
+which holds back far more than the question is about.
 
 ## BUG-012 — validate: the type-rendering idiom check reports a field a must question blocks
 
@@ -200,7 +278,12 @@ Repro on a copy of examples/lending-desk: write `Member.properties.fullName` as 
 - Fixed by: d2d2d612
 - Comments: 0
 
-With a field blocked by a must question (see the previous issue: `fullName` with its width and no `type`, `blocks: ['#/entities/Member/properties/fullName']`), `idiom_contract` still reports that type-rendering has no go and no postgresql row for the field. Expected: the idiom checks skip a field a must question blocks, by its pointer, its entity's or one of its keys, as the schema check does: its shape is not known yet.
+A must question may block a field. An example is `fullName` in the previous
+issue with `blocks: ['#/entities/Member/properties/fullName']`.
+`idiom_contract` still reports that type-rendering has no go and no
+postgresql row for it. Expected: the idiom checks skip a field a must
+question blocks, by its pointer, its entity's or one of its keys. The schema
+check does the same, since its shape is not known yet.
 
 ## BUG-013 — validate: a citation's clause is not checked against the source's outline
 
@@ -211,9 +294,20 @@ With a field blocked by a must question (see the previous issue: `fullName` with
 - Fixed by: d2d2d612
 - Comments: 0
 
-`validate` refuses a `cites.source` that is not declared under `sources`, but accepts any `clause`, including one that names no section of the source's outline when the source lists its `clauses` (from `extract outline`, `extract documents` or a code reader). A misspelt clause is found only by hand, or by reading the gaps document's "cited outside the listed clauses" line. Expected: a warning when a source lists its clauses and a citation names a clause that is neither listed nor a part of a listed one (3.3.1 under 3.3, file.go:14 under file.go), or names no clause at all.
+`validate` refuses a `cites.source` not declared under `sources`, but
+accepts any `clause`. That includes one naming no section of the source's
+outline when the source lists its `clauses`. Those
+  come from `extract outline`, `extract documents` or a code reader. A misspelt clause is found only
+by hand, or by reading the gaps document's "cited outside the listed
+clauses" line. Expected: a warning when a source lists clauses and a
+citation names one neither listed nor part of a listed one, or names none.
+3.3.1 is part of 3.3, and file.go:14 of file.go.
 
-docs/from-sources.md, Not built yet, planned this rule once a real project showed whether outlines stay complete; the readers' own trees cite clauses their outlines leave out (a file set aside with a question, a section of an OpenAPI document that was left out), so the outlines are completed with what the tree cites.
+docs/from-sources.md, Not built yet, planned this rule once a real project
+showed whether outlines stay complete. The readers' own trees cite clauses
+their outlines leave out. Examples are a file set aside with a question and
+an omitted OpenAPI section. So the outlines are completed with what the tree
+cites.
 
 ## BUG-015 — merge writes both $ref and an inline schema at one position when an OpenAPI tree and a Go tree describe the same request body
 
@@ -224,7 +318,13 @@ docs/from-sources.md, Not built yet, planned this rule once a real project showe
 - Fixed by: ea98a763
 - Comments: 0
 
-`specarch merge` joins two trees key by key: a key only one tree gives is kept, and a key both give with different values is left out with a must question (ADR-045). A schema position where one tree refers to a named schema and the other writes the shape in place falls between the two rules: `{$ref: '#/schemas/CreateThingRequest'}` and `{type: object, properties: {...}, required: [code]}` share no key, so every key is kept and the merged tree holds both forms.
+`specarch merge` joins two trees key by key. A key only one tree gives is
+kept, and a key both give with different values is left out with a must
+question (ADR-045). One case falls between the two rules: one tree refers to
+a named schema and the other writes the shape in place.
+`{$ref: '#/schemas/CreateThingRequest'}` and
+`{type: object, properties: {...}, required: [code]}` share no key. So every
+key is kept and the merged tree holds both forms.
 
 Minimal input, with `specarch 0.6.2`:
 
@@ -242,7 +342,14 @@ Minimal input, with `specarch 0.6.2`:
 
 and `validate` reports `error: schema: this matches more than one allowed form; write only one of them (for a field, either $ref or type, not both)`. `gaps` then exits with a status above 1, so an extraction stops before the documents step. Every module whose service has an OpenAPI document and handlers with named request structs hits it once the Go tree is merged. The same class is open at every position merge joins two schema mappings: responses, parameters, array items and properties.
 
-Expected: one form at the position. Where the named schema agrees with the shape written in place, the reference is kept and the operation cites both trees; where a key both give differs, the key is left out with a must question that names the difference, as any disagreement is; where the shapes agree and only list different properties, the reference is kept and a should question says what each lists. A question the inline tree asked below the position (an `int64`'s width, a map's shape) follows the reference to the named schema, so the merged tree validates with 0 errors.
+Expected: one form at the position. Where the named schema agrees with the
+in-place shape, the reference is kept and the operation cites both trees.
+Where a key both give differs, it is left out with a must question naming
+the difference, as any disagreement is. Where the shapes agree but list
+different properties, the reference is kept and a should question says what
+each lists. A question the inline tree asked below the position follows the
+reference to the named schema. Examples are an `int64`'s width and a map's
+shape. So the merged tree validates with 0 errors.
 
 ## BUG-017 — merge writes a field with no type when two trees give it different types, and validate refuses the merged tree
 
@@ -257,9 +364,17 @@ Two trees, each valid on its own, give an entity's field different types: one `{
 
 `specarch merge --out m a b` asks the must question "the trees disagree" on `#/entities/Thing/properties/flag/type` and writes `flag: {default: false}`, with no type. `specarch validate m` then reports `/entities/Thing/properties/flag: schema: $ref is missing; add it here`, and `gaps` and `document` stop.
 
-Cause: a disputed key is left out (ADR-045), and the must question blocking the key covers the missing-key error for every other required key, but a field with neither `$ref` nor `type` fails the schema's one-of, whose error names `$ref`, so the question does not cover it.
+Cause: a disputed key is left out (ADR-045), and its must question covers
+the missing-key error for every other required key. But a field with neither
+`$ref` nor `type` fails the schema's one-of, whose error names `$ref`, which
+the question does not cover.
 
-Expected: the field keeps a valid schema (the union where the types differ only in whether null is allowed, else the first tree's type), the disagreement stays the must question, and the merged tree validates. More generally, merge's output always validates: where leaving a key out would leave an entry the schema cannot read, one valid form is kept and the question says which. The conformance suite should validate every merge result.
+Expected: the field keeps a valid schema and the disagreement stays the must
+question, and the merged tree validates. The schema is the union where types
+differ only in allowing null, else the first tree's type. More generally,
+merge's output always validates. Where leaving a key out would leave an
+unreadable entry, one valid form is kept and the question says which. The
+conformance suite should validate every merge result.
 
 Found with 0.6.2.
 
@@ -285,9 +400,17 @@ A gin service registers routes through a local helper that takes a prefix and a 
         g.POST("/thing-create", createThing)
     })
 
-`specarch extract go` counts 2 registrations and writes 1 operation; the POST lands as a must question, "registers POST /thing-create on a router whose place the reader does not know (Group is given the prefix prefix, which is not a literal)". Expected: both operations, `GET /v1/things` and `POST /v1/callbacks/thing-create`.
+`specarch extract go` counts 2 registrations and writes 1 operation. The
+POST lands as a must question. The text is "registers POST /thing-create on
+a router whose place the reader does not know (Group is given the prefix
+prefix, which is not a literal)". Expected: both operations,
+`GET /v1/things` and `POST /v1/callbacks/thing-create`.
 
-Cause: the walk follows calls of the module's functions with the routers they pass, but not a call of a function literal held in a local name, and it binds neither the literal strings nor the function values a call passes, so the helper's prefix is not a literal to it and the callback is never walked with the group.
+Cause: the walk follows calls of the module's functions with the routers
+they pass. It does not follow a call of a function literal in a local name.
+It binds neither the literal strings nor the function values a call passes.
+So the helper's prefix is not a literal to it, and the callback is never
+walked with the group.
 
 And as a rule, a counted registration the reader cannot place is never dropped silently: it becomes a question at the nearest element.
 
@@ -302,9 +425,19 @@ Found with 0.6.2.
 - Fixed by: f3c205cf
 - Comments: 0
 
-In 0.6.3, `specarch derive` names each acceptance-test draft from the requirement's ID as written, lower-cased. An ID may hold a dot or an underscore, so a requirement `AB-1.2` with a harm and one acceptance criterion gives `tests/ab-1.2-acceptance-1/test.yaml`, and `specarch validate` then refuses the tree: the test name is not kebab-case.
+In 0.6.3, `specarch derive` names each acceptance-test draft from the
+requirement's ID as written, lower-cased. An ID may hold a dot or an
+underscore. So a requirement `AB-1.2` with a harm and one acceptance
+criterion gives `tests/ab-1.2-acceptance-1/test.yaml`. `specarch validate`
+then refuses the tree: the test name is not kebab-case.
 
-Expected: derive makes the subject's name a valid test name (every run of characters other than small letters and digits one hyphen: `ab-1-2-acceptance-1`), keeps the ID itself in the draft's keys and `verifies`, and where two IDs give the same name after that (`AB-1.2` and `AB-1_2`), gives the later one a suffix and asks about it. More generally, every command that writes a tree writes one that passes validate, and the conformance suite checks it for every such case.
+Expected: derive makes the subject's name a valid test name,
+`ab-1-2-acceptance-1`: every run of other characters is one hyphen. It keeps
+the ID itself in the draft's keys and `verifies`. Where two IDs then give
+the same name (`AB-1.2` and `AB-1_2`), it gives the later one a suffix and
+asks about it. More generally, every command that writes a tree writes one
+that passes validate, and the conformance suite checks it for every such
+case.
 
 ## BUG-021 — validate: the Go build reports a type list that lacks null at each item, the Swift build once at the list
 
@@ -315,7 +448,9 @@ Expected: derive makes the subject's name a valid test name (every run of charac
 - Fixed by: da2f6238
 - Comments: 0
 
-A field whose type is a list without "null", such as `type: [object, string]`, gets two extra errors from the Go build that the Swift build does not print:
+A field whose type is a list without "null", such as
+`type: [object, string]`, gets two extra errors from the Go build. The Swift
+build does not print them:
 
 ```
 /type/0: schema: this must be null
@@ -330,7 +465,9 @@ The Go schema library keeps a failed `contains` as one cause per item, and the G
 - Fixed: 2026-10-19
 - Fixed by: dda47fdd
 
-A gin service registers routes in three ways: on a plain group, through a local helper that takes a prefix and a callback (read since 0.6.4, BUG-018), and through a local helper that takes a prefix and returns the group:
+A gin service registers routes in three ways: on a plain group and through
+two local helpers. One helper takes a prefix and a callback (read since
+0.6.4, BUG-018). The other takes a prefix and returns the group:
 
     returned := func(path string) *gin.RouterGroup {
         g := v1.Group(path)
@@ -344,7 +481,14 @@ A gin service registers routes in three ways: on a plain group, through a local 
 
 Expected 5 operations: 1 under the plain group, 2 under the callback helper's group and 2 under the returned group. `specarch extract go` writes 3: both routes on the returned group are missing, and no question or warning is raised for them.
 
-Cause: the walk followed a call of a function value held in a local name, or bound to a parameter, only as a statement, never as a value. The router a call gives was a library's maker, a group or subrouter, or what a function of the module returns, so `g := returned("/d")` gave `g` no router, and the routes on `g` reached no registration, counted or asked. Beside it, a literal's `return` set the return of the function it is written in, so a function that declared such a helper and then returned its own group could hand a caller the helper's group instead.
+Cause: the walk followed a call of a function value only as a statement,
+never as a value. The value was held in a local name or bound to a
+parameter. The router a call gives was a library's maker, a group or
+subrouter, or what a module function returns. So `g := returned("/d")` gave
+`g` no router, and the routes on `g` reached no registration, counted or
+asked. Also, a literal's `return` set the return of the enclosing function.
+So a function that declared such a helper and then returned its own group
+could hand a caller the helper's group.
 
 Found with 0.6.4.
 
@@ -354,7 +498,18 @@ Found with 0.6.4.
 - Closed: 2026-10-19, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-023`; ADR-128
 
-`tools/catalogue/catalogue.sql` listed every relation of relkind `r` or `p` as a table and did not mark a partition, so a catalogue dump of a partitioned table held the table and each of its partitions as tables with the same columns, each partition with the primary key and the indexes it takes from its table under the names PostgreSQL gives them. `extract database` wrote an entity for each table and each partition, `Events` and `EventsDefault` for a table `events` with a default partition `events_default`, and asked its could question for each generated default and each index once per entity. `validate` reported no error, so nothing blocked; `check` would have reported each partition as a table the specification does not hold. The migration in `spec/tests/extract-database-partitioned-table/service/migrations/001_init.sql` repeats it against a dump made by the earlier query.
+`tools/catalogue/catalogue.sql` listed every relation of relkind `r` or `p`
+as a table and did not mark a partition. So a catalogue dump of a
+partitioned table held the table and each partition as tables with the same
+columns. Each partition had the primary key and indexes it takes from its
+table under PostgreSQL's names. `extract database` wrote an entity for each
+table and partition: `Events` and `EventsDefault` for `events` with a
+default partition `events_default`. It asked its could question for each
+generated default and index once per entity. `validate` reported no error,
+so nothing blocked; `check` would have reported each partition as a table
+the specification does not hold. The migration in
+`spec/tests/extract-database-partitioned-table/service/migrations/001_init.sql`
+repeats it against a dump made by the earlier query.
 
 Expected: one entity for the table, the partitions folded into it and named at it, and one question for each default and each index.
 
@@ -366,7 +521,9 @@ Expected: one entity for the table, the partitions folded into it and named at i
 
 The entry for the merge item in `history/2026-10-19.md`, added by commit ddde375c, called the handoff mailbox by the short name of a private organisation. The repository is public and holds generic material only, so no such name may appear in it.
 
-Expected: the mailbox named generically, as every other history entry does ("The handoff mailbox folder was empty."), and no other private name or path anywhere in the tree.
+Expected: the mailbox named generically, as every other history entry does
+("The handoff mailbox folder was empty."). No other private name or path
+anywhere in the tree.
 
 The fix rewords the sentence in a normal commit. The old text stays in the history of commit ddde375c; rewriting published history is the owner's decision.
 
@@ -376,9 +533,22 @@ The fix rewords the sentence in a normal commit. The old text stays in the histo
 - Closed: 2026-10-19, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-025`; ADR-130
 
-The service registers each endpoint with `NewEndPoint`, which is given the endpoint's parameter list (names, types, required flags, limits) and its response possibilities; the handler then reads its parameters through dxlib, not by name. `specarch extract go` read only the names in a literal parameter list, said the handler "reads no parameter by name", and wrote each operation with no body or parameters and no responses but the refusals its handler answers. The OpenAPI document the running service dumped had no schemas either, since its endpoints declared none, so `extract openapi` added nothing. Every operation of such a service ended up with empty inputs and outputs, and nothing in validate or the questions said so.
+The service registers each endpoint with `NewEndPoint`, given the parameter
+list (names, types, required flags, limits) and response possibilities. The
+handler then reads its parameters through dxlib, not by name.
+`specarch extract go` read only the names in a literal parameter list and
+said the handler "reads no parameter by name". It wrote each operation with
+no body, parameters or responses but the refusals the handler answers. The
+OpenAPI document the running service dumped had no schemas either, since its
+endpoints declared none, so `extract openapi` added nothing. Every operation
+of such a service ended up with empty inputs and outputs, and nothing in
+validate or the questions said so.
 
-Expected: the declared parameters written as the operation's body fields or query parameters with their types, required flags, bounds and enums, and the declared responses with their descriptions and bodies; what cannot be followed a question naming the operation and where to look; and an operation left with a body of any object or with no success response a validate warning.
+Expected: the declared parameters written as body fields or query
+parameters, with types, required flags, bounds and enums. The declared
+responses come with descriptions and bodies. What cannot be followed is a
+question naming the operation and where to look. An operation left with a
+body of any object or no success response is a validate warning.
 
 ## BUG-026 — validate (Go build): only one of two empty response keys is reported
 
@@ -386,7 +556,13 @@ Expected: the declared parameters written as the operation's body fields or quer
 - Closed: 2026-10-19, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-026`
 
-When two operations each have a response keyed by the empty string, the Go build of `validate` reports the schema error of only one of them. `propertyNameObject` in `internal/validate/schema.go` resolves the location of both `propertyNames` errors to the same object, because the schema library reuses the location slice it reports, so the `seen[path|name]` check takes the second error for the first and drops it. The Swift build reports both, so the two builds print different output for the same input.
+When two operations each have a response keyed by the empty string, the Go
+build of `validate` reports only one schema error. `propertyNameObject` in
+`internal/validate/schema.go` resolves both `propertyNames` errors'
+locations to the same object. The schema library reuses the location slice
+it reports, so the `seen[path|name]` check takes the second error for the
+first and drops it. The Swift build reports both, so the two builds print
+different output for the same input.
 
 Expected: one schema error at each operation's empty key (`/paths/~1loans~1close/post/responses/` and `/paths/~1loans~1open/post/responses/`), from both builds.
 
@@ -398,9 +574,19 @@ To repeat: copy `spec/tests/validate-interface-response-key-empty/specarch.yaml`
 - Closed: 2026-10-19, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-027`; ADR-132
 
-An OpenAPI document declares a schema that no operation creates, so `extract openapi` writes it under schemas; the database holds a table of the same name, which `extract database` writes under entities. Each tree passes `validate` alone. `specarch merge` wrote `/schemas/Note` beside `/entities/Note`, asked no question and reported no disagreement, and `validate` refused the merged tree: "Note is the name of an entity too; a schema, an entity and a view are one namespace". A merged tree is not edited by hand, so the extraction stopped there. Seen with 0.6.4.
+An OpenAPI document declares a schema no operation creates, so
+`extract openapi` writes it under schemas. The database holds a table of the
+same name, which `extract database` writes under entities. Each tree passes
+`validate` alone. `specarch merge` wrote `/schemas/Note` beside
+`/entities/Note`, asked no question and reported no disagreement. `validate`
+then refused the merged tree: "Note is the name of an entity too; a schema,
+an entity and a view are one namespace". A merged tree is not edited by
+hand, so the extraction stopped there. Seen with 0.6.4.
 
-Expected: the merge keeps both entries and asks a must question at the schema whether the name is one element or two, citing both, and the merged tree passes `validate` with the question open. The same for a view named like an entity, and a schema like a view.
+Expected: the merge keeps both entries and asks a must question at the
+schema whether the name is one element or two, citing both. The merged tree
+passes `validate` with the question open. The same for a view named like an
+entity, and a schema like a view.
 
 ## BUG-028 — extract go: a route whose path is a package-level constant, or whose Match method list is a package-level list, is a question instead of an operation
 
@@ -409,7 +595,11 @@ Expected: the merge keeps both entries and asks a must question at the schema wh
 - Closed: 2026-10-20, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-028`; ADR-143
 
-A Go module registers its routes on a gin router with the paths and the method list declared at package level. The fixture is this one file, `main.go`, complete, as the only file of a module committed in a repository of its own and read with `specarch extract go --out <folder> <repository>`; the line numbers cited here and in BUG-029 are its:
+A Go module registers its routes on a gin router with the paths and the
+method list declared at package level. The fixture is this one file,
+`main.go`, complete, as the only file of a module committed in its own
+repository. Read it with `specarch extract go --out <folder> <repository>`.
+The line numbers cited here and in BUG-029 are its:
 
     package main
 
@@ -450,9 +640,22 @@ A Go module registers its routes on a gin router with the paths and the method l
     	c.Status(502)
     }
 
-Expected 5 operations. `specarch extract go` (0.7.0) writes 2, the two whose path is a literal, and asks a must question for each of the other three: "registers a route with Match on methods healthMethods, which is not a literal list" and "registers a route whose path healthReadyPath the reader does not read as a literal", at `main.go:19`, `main.go:20` and `main.go:22`.
+Expected 5 operations. `specarch extract go` (0.7.0) writes 2, the two with
+a literal path, and asks a must question for each of the other three. One is
+"registers a route with Match on methods healthMethods, which is not a
+literal list". The other is "registers a route whose path healthReadyPath
+the reader does not read as a literal". They are at `main.go:19`,
+`main.go:20` and `main.go:22`.
 
-Cause: `stringValue` in `internal/extract/golang.go` reads a string literal, literals joined by `+` and a name a call bound, and never a package-level `const`; `register` in `internal/extract/golang_routers.go` reads `Match`'s methods only from a composite literal written in the call, never from a package-level `var` holding one. Go gives a constant one value at compile time, and a list assigned once and never changed is as plain to syntax. The fix is ADR-143's rule: a package-level string constant is the literal it names, and a package-level list is a literal list when nothing in the package assigns to it, appends to it or takes its address.
+Cause: `stringValue` in `internal/extract/golang.go` reads a string literal,
+literals joined by `+` and a call-bound name, never a package-level `const`.
+`register` in `internal/extract/golang_routers.go` reads `Match`'s methods
+only from a composite literal in the call, never from a package-level `var`.
+Go gives a constant one value at compile time, and a list assigned once and
+never changed is as plain to syntax. The fix is ADR-143's rule. A
+package-level string constant is the literal it names. A package-level list
+is a literal list when nothing in the package assigns to it, appends to it
+or takes its address.
 
 ## BUG-029 — extract go: a fallback handler is dropped with no question and no line
 
@@ -461,9 +664,23 @@ Cause: `stringValue` in `internal/extract/golang.go` reads a string literal, lit
 - Closed: 2026-10-20, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-029`; ADR-143
 
-The same module registers `r.NoRoute(proxy)` (`main.go:24` of the fixture listed in BUG-028), the handler every request no route matches is given to, which is where the service forwards by the token's audience. `specarch extract go` (0.7.0) writes nothing for it: no operation, no question, no line, and the registration is not counted ("routers: counted 5 registrations" for five routes and the fallback). The same holds for gin's `NoMethod`, chi's `NotFound` and `MethodNotAllowed`, gorilla/mux's `NotFoundHandler` and `MethodNotAllowedHandler` and echo's `HTTPErrorHandler`, none of which `internal/extract/golang_routers.go` names.
+The same module registers `r.NoRoute(proxy)` (`main.go:24` of the fixture
+listed in BUG-028). It is the handler every unmatched request is given to,
+where the service forwards by the token's audience. `specarch extract go`
+(0.7.0) writes nothing for it: no operation, question or line. The
+registration is not counted ("routers: counted 5 registrations" for five
+routes and the fallback). The same holds for gin's `NoMethod`, chi's
+`NotFound` and `MethodNotAllowed`, gorilla/mux's `NotFoundHandler` and
+`MethodNotAllowedHandler` and echo's `HTTPErrorHandler`, none of which
+`internal/extract/golang_routers.go` names.
 
-Expected: a must question citing the call, as ADR-075 asks for every registration the reader knows on a surface it reads and cannot write, blocking the design stage until the `gateways` section exists and `gateways` after (the validator refuses a `blocks` entry that names no section), and the call counted as a registration. A route whose path ends in a catch-all (`/*path`), which prints a line today, is the other way the same handler is written and takes the same question.
+Expected: a must question citing the call, as ADR-075 asks for every
+registration on a surface it reads and cannot write. It blocks the design
+stage until the `gateways` section exists and `gateways` after, since the
+validator refuses a `blocks` entry naming no section. The call is counted as
+a registration. A route whose path ends in a catch-all (`/*path`) is the
+other way to write the same handler. It prints a line today and takes the
+same question.
 
 ## BUG-032 — validate (Swift build): an all-digit commit past 64 bits, written without quotes, passes as a string, and no check reads the fixture that holds one
 
@@ -471,9 +688,25 @@ Expected: a must question citing the call, as ADR-075 asks for every registratio
 - Closed: 2026-10-20, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-032`
 
-`spec/tests/extract-go-handlers-changed/implementation/lockers.go.specarch-implementation.yaml` gave two handler records `commit: 1111111111111111111111111111111111111111` without quotes. YAML reads an all-digit plain scalar as a number, and the implementation schema asks for a string that matches `^[0-9a-f]{7,64}$`, so a strict schema check refuses the value. Neither build of `validate` reported it, for two reasons. No check reads the file: `spec.Find` stops at a folder that holds `specarch.yaml`, so `validate spec examples` never descends into `spec/tests`, and the case runs `extract go` alone, which takes `commit` as raw text. And when the Swift build is pointed at the file it accepts the value: its resolver tags the forty digits `!!int`, `scalarValue` finds they fit neither `Int64` nor `UInt64` and returns them as a string, which matches the pattern. The Go build reports it, as yaml.v3 reads an integer past `uint64` as a float, a number; the two builds printed different output for the same input. A commit of seven digits was a number in both builds already.
+`spec/tests/extract-go-handlers-changed/implementation/lockers.go.specarch-implementation.yaml`
+gave two handler records `commit: 1111111111111111111111111111111111111111`
+without quotes. YAML reads an all-digit plain scalar as a number, and the
+implementation schema asks for a string matching `^[0-9a-f]{7,64}$`. So a
+strict schema check refuses the value. Neither build of `validate` reported
+it, for two reasons. No check reads the file. `spec.Find` stops at a folder
+holding `specarch.yaml`, so `validate spec examples` never descends into
+`spec/tests`. The case runs `extract go` alone, which takes `commit` as raw
+text. When the Swift build is pointed at the file it accepts the value. Its
+resolver tags the forty digits `!!int`, and `scalarValue` finds they fit
+neither `Int64` nor `UInt64`. It returns them as a string, which matches the
+pattern. The Go build reports it, since yaml.v3 reads an integer past
+`uint64` as a float, a number. So the two builds printed different output
+for the same input. A commit of seven digits was a number in both builds
+already.
 
-Expected: the two values quoted; both builds report an all-digit `commit` of any width, written without quotes, as the schema type error at its line, "this is a number, but a string is expected here"; a case shows it.
+Expected: the two values quoted. Both builds report an all-digit unquoted
+`commit` of any width as the schema type error at its line. The message is
+"this is a number, but a string is expected here". A case shows it.
 
 To repeat: run either build's `validate` on a copy of the file as it was. The Go build printed the type error at lines 40 and 322; `swift/.build/release/specarch validate` printed only the `implements` error of the copied file.
 
@@ -483,9 +716,20 @@ To repeat: run either build's `validate` on a copy of the file as it was. The Go
 - Closed: 2026-10-20, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-040`
 
-dxlib's `NewEndPoint` takes the request's largest content length as its thirteenth argument, `requestMaxContentLength`, and refuses a request whose declared Content-Length is above it. `specarch extract go` read every other argument and never that one, so the vault's upload, registered with 1073741824, came out with no `limits.maxRequestBytes`, and the service regenerated from it streamed an upload of any size: the generated `UploadStream` was handed 0 for no limit. The dxlib dialect writes that limit as `x-dxlib-max-content-length`, so the round trip lost it on the way in only.
+dxlib's `NewEndPoint` takes the request's largest content length as its
+thirteenth argument, `requestMaxContentLength`, and refuses a request whose
+declared Content-Length is above it. `specarch extract go` read every other
+argument and never that one. So the vault's upload, registered with
+1073741824, came out with no `limits.maxRequestBytes`. The regenerated
+service streamed an upload of any size, since the generated `UploadStream`
+was handed 0 for no limit. The dxlib dialect writes that limit as
+`x-dxlib-max-content-length`, so the round trip lost it on the way in only.
 
-Expected: an integer literal above 0 is the operation's `limits.maxRequestBytes`; 0 is no limit and writes nothing; any other expression is a should question at `limits/maxRequestBytes`. `writeLimits` in `internal/extract/golang_transport.go` does this, and the cases extract-go-dxlib-envelope-stream and extract-go-dxlib-vault show the limit.
+Expected: an integer literal above 0 is the operation's
+`limits.maxRequestBytes`. 0 is no limit and writes nothing. Any other
+expression is a should question at `limits/maxRequestBytes`. `writeLimits`
+in `internal/extract/golang_transport.go` does this, and the cases
+extract-go-dxlib-envelope-stream and extract-go-dxlib-vault show the limit.
 
 To repeat: run `specarch extract go` on `spec/tests/extract-go-dxlib-envelope-stream/testdata/service` as its `case.yaml` does, before the fix: `POST /attachments/upload` has no `limits`.
 
@@ -497,11 +741,18 @@ To repeat: run `specarch extract go` on `spec/tests/extract-go-dxlib-envelope-st
 
 `specarch version` prints `specifications: meta-model 0.2, and 0.1 until 1.0` in both builds (`runVersion` in `cmd/specarch/main.go`, the `version` case in `swift/Sources/SpecArchKit/Command.swift`), and the case `spec/tests/version-prints-versions` expects that line. The validator reads meta-model 0.3 (`schema/specarch-design-0.3.schema.json`, `specarch: "0.3"` in SpecArch's own specification and the examples), and `specarch model` says `"metaModel":"0.3"`.
 
-Expected: the line names 0.3 as the meta-model a specification is written in, and the older versions the validator still reads, in both builds and the case.
+Expected: the line names 0.3 as the meta-model a specification is written
+in. It names the older versions the validator still reads, in both builds
+and the case.
 
 To repeat: run `specarch version` with either build.
 
-Fix: both builds build the two lines from the schemas they embed, the `specarch` enum of the specification schema and the `specarchImplementation` value of the implementation schema, the last version being the current one and the earlier ones read until 1.0 with a warning. The Swift copy of the schemas is checked against `schema/` by its own test, so one file sets the line for both builds, and the case `version-prints-versions` pins it for both.
+Fix: both builds build the two lines from their embedded schemas. They use
+the specification schema's `specarch` enum and the implementation schema's
+`specarchImplementation` value. The last version is current and earlier ones
+are read until 1.0 with a warning. The Swift copy of the schemas is checked
+against `schema/` by its own test. So one file sets the line for both
+builds, and the case `version-prints-versions` pins it for both.
 
 ## BUG-041 — docs/roadmap.md: the meta-model 0.2 entries name the 0.3 schema files
 
@@ -509,7 +760,13 @@ Fix: both builds build the two lines from the schemas they embed, the `specarch`
 - Closed: 2026-10-20, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-041`
 
-`docs/roadmap.md` says what meta-model 0.2 was built with, and three places there name the 0.3 schema files: the 0.6.0 row of the release table and the opening line of section 5 say `schema/specarch-design-0.3.schema.json`, and the bullet on the fragment schemas in section 5's list of what 0.2 built says `schema/specarch-fragment-*-0.3.schema.json`. The move to meta-model 0.3 renamed every 0.2 schema reference to 0.3, and that also changed these, which describe what 0.6.0 carried.
+`docs/roadmap.md` says what meta-model 0.2 was built with, and three places
+there name the 0.3 schema files. The 0.6.0 release table row and the opening
+line of section 5 say `schema/specarch-design-0.3.schema.json`. The fragment
+schemas bullet in section 5's list of 0.2's work says
+`schema/specarch-fragment-*-0.3.schema.json`. The move to meta-model 0.3
+renamed every 0.2 schema reference to 0.3, and that also changed these,
+which describe what 0.6.0 carried.
 
 Expected: the three places name the 0.2 files, `schema/specarch-design-0.2.schema.json` and `schema/specarch-fragment-*-0.2.schema.json`. The 0.3 references elsewhere in `docs/` (`conventions.md`, `from-sources.md`, the generated documents' headers) describe the schema in use today and stay 0.3.
 
@@ -521,11 +778,30 @@ To repeat: `grep -n '0.3.schema' docs/roadmap.md`, and read the 0.6.0 row and se
 - Closed: 2026-10-20, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-042`
 
-Four statements in `docs/roadmap.md` said less or more than the code does. Section 1 said the Swift build has the `validate` and `version` verbs, and it also has `model` (`swift/Sources/SpecArchKit/Command.swift`, ADR-138), which section 5's diagram keywords rely on. Section 1 said CI runs `specarch validate spec examples` on every push, and `.github/workflows/ci.yml` runs on a push to `main` and on a pull request. Section 2 said CI runs `--check` on every document and code target the examples use, and the library lending example's `tests` target is left out, as the CI step's own comment says, since it writes into the service's own tree the example does not hold. Section 4 named ADR-155, ADR-156 and ADR-157 without their status, though they are proposed, while every other proposed decision in the roadmap says so.
+Four statements in `docs/roadmap.md` said less or more than the code does.
+Section 1 said the Swift build has the `validate` and `version` verbs, but
+it also has `model` (`swift/Sources/SpecArchKit/Command.swift`, ADR-138).
+Section 5's diagram keywords rely on it. Section 1 said CI runs
+`specarch validate spec examples` on every push, and
+`.github/workflows/ci.yml` runs on a push to `main` and on a pull request.
+Section 2 said CI runs `--check` on every document and code target the
+examples use. The library lending example's `tests` target is left out, as
+the CI step's comment says. It writes into the service's own tree, which the
+example does not hold. Section 4 named ADR-155, ADR-156 and ADR-157 without
+their status, though they are proposed, while every other proposed decision
+in the roadmap says so.
 
-Expected: the Swift build's three verbs; push to `main` and pull requests; the `tests` target named as the one left out of the regeneration gate; "proposed" beside ADR-155 to ADR-157. Section 2 item 7 also says now what is missing for a dead-letter item: what a person does with it, since the operations guide says only that it is kept apart.
+Expected: the Swift build's three verbs, push to `main` and pull requests,
+and the `tests` target named as left out of the regeneration gate. Also
+"proposed" beside ADR-155 to ADR-157. Section 2 item 7 also says now what is
+missing for a dead-letter item: what a person does with it. The operations
+guide says only that it is kept apart.
 
-To repeat: compare `docs/roadmap.md` sections 1, 2 and 4 with `swift/Sources/SpecArchKit/Command.swift`, the `on:` block and the "Generated code and data are current" step of `.github/workflows/ci.yml`, and the `status:` of `spec/design/decisions/ADR-155.yaml` to `ADR-157.yaml`.
+To repeat: compare `docs/roadmap.md` sections 1, 2 and 4 with
+`swift/Sources/SpecArchKit/Command.swift`. Compare them with the `on:` block
+and the "Generated code and data are current" step of
+`.github/workflows/ci.yml`. Also compare the `status:` of
+`spec/design/decisions/ADR-155.yaml` to `ADR-157.yaml`.
 
 ## BUG-036 — generate ui (plain JavaScript): the screens use the design's field names on the wire whatever wireNames says
 
@@ -533,13 +809,32 @@ To repeat: compare `docs/roadmap.md` sections 1, 2 and 4 with `swift/Sources/Spe
 - Closed: 2026-10-20, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-036`
 
-`specarch-gen-ui` never reads `wireNames`: a list reads `row.cardNumber`, a filter is sent as `cardNumber`, a form sends `{ "fullName": ... }` and a view fills `data-field="fullName"`, all by the design's names. A specification whose `wireNames` is `snake_case` serves `card_number` and `full_name`, so the screens show empty cells and send bodies the service refuses, and nothing is reported. The Next.js generator maps every name through `internal/wirename`.
+`specarch-gen-ui` never reads `wireNames`, so the screens use the design's
+names. A list reads `row.cardNumber`, a filter is sent as `cardNumber`, a
+form sends `{ "fullName": ... }` and a view fills `data-field="fullName"`. A
+specification whose `wireNames` is `snake_case` serves `card_number` and
+`full_name`. So the screens show empty cells and send bodies the service
+refuses, and nothing is reported. The Next.js generator maps every name
+through `internal/wirename`.
 
-Expected: every name the screens read or send is the wire name `internal/wirename` gives, or, until that is built, a specification whose `wireNames` is not the design's own names is an error at the ui target saying so.
+Expected: every name the screens read or send is the wire name
+`internal/wirename` gives. Until that is built, a specification with other
+wire names is an error at the ui target saying so.
 
-To repeat: in a copy of `spec/tests/generate-ui/project/specarch.yaml`, add `wireNames: snake_case` to `info` and rename the field `title` to `bookTitle` (in the entity, its `required` and the page's columns), then run `specarch generate ui --unapproved`; `books-list.js` lists `"bookTitle"` where the service sends `book_title`, and nothing is reported.
+To repeat: in a copy of `spec/tests/generate-ui/project/specarch.yaml`, add
+`wireNames: snake_case` to `info`. Rename the field `title` to `bookTitle`
+(in the entity, its `required` and the page's columns). Then run
+`specarch generate ui --unapproved`. `books-list.js` lists `"bookTitle"`
+where the service sends `book_title`, and nothing is reported.
 
-Fix: `specarch-gen-ui` maps every name its pages read from a record or send through `internal/wirename`, as the other generators do: a list's columns, row key, path parameters, `with`, `when`, reason and filters by `filterable`, a view's places, parts and conditions, and a form's controls, sent fields, checks, conditions, pickers, child rows, refusals and next page's parameters, with the paginated-list idiom's names mapped too (ADR-062). A query parameter keeps its own name, and a route's parameters theirs. The case `generate-ui-wire-names` pins it.
+Fix: `specarch-gen-ui` maps every name its pages read or send through
+`internal/wirename`, as other generators do, with the paginated-list idiom's
+names too (ADR-062). Those are a list's columns, row key, path parameters,
+`with`, `when`, reason and `filterable` filters. They are a view's places,
+parts and conditions. They are a form's controls, sent fields, checks,
+conditions, pickers, child rows, refusals and next page's parameters. A
+query parameter keeps its own name, and a route's parameters theirs. The
+case `generate-ui-wire-names` pins it.
 
 ## BUG-043 — document operations: a job tried again once reads "tried again up to 1 times"
 
@@ -547,7 +842,10 @@ Fix: `specarch-gen-ui` maps every name its pages read from a record or send thro
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-043`
 
-The jobs table of the operations guide writes a job's retries as `tried again up to N times`, from `retriesText` in `internal/generate/operations.go`, whatever N is, so `retries: { limit: 1, then: ... }` reads "tried again up to 1 times".
+The jobs table of the operations guide writes a job's retries as
+`tried again up to N times`, from `retriesText` in
+`internal/generate/operations.go`. It does so whatever N is, so
+`retries: { limit: 1, then: ... }` reads "tried again up to 1 times".
 
 Expected: "tried again up to 1 time" for a limit of 1, and "times" for any other.
 
@@ -561,13 +859,26 @@ Fix: `retriesText` writes "time" when the limit is 1. The case `document-writes-
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-038`
 
-`specarch model` lists every name a reference keyword gives as a reference to the element it names (ADR-138). Its table of reference places (`referencePlaces` in `internal/validate/model.go`, and the Swift build's) has `callers` on an operation and a command, but not `via` on an operation, which names clients too, nor a role's `through`, whose keys name permissions and whose values name clients. An editor reading the model therefore draws no link from a hop to the service its `via` names, or from a narrowed grant to its applications.
+`specarch model` lists every name a reference keyword gives as a reference
+to the element it names (ADR-138). Its table of reference places
+(`referencePlaces` in `internal/validate/model.go`, and the Swift build's)
+has `callers` on an operation and command. It lacks `via` on an operation,
+which names clients too. It also lacks a role's `through`, whose keys name
+permissions and values name clients. So an editor reading the model draws no
+link from a hop to the service its `via` names. It draws none from a
+narrowed grant to its applications.
 
 Expected: `paths/*/*/via` listed as references to clients, and `roles/*/through` keys as references to permissions and their items as references to clients, in both builds.
 
 To repeat: run `specarch model spec/tests/validate-0-3-tokens-valid` and look at `references`: `/paths/~1invoices~1{invoiceId}/delete/via/0` (naming `middleware`) and `/roles/invoice-manager/through` (naming `invoices.delete` and `admin-web`) are absent.
 
-Fix: the table of reference places has `paths/*/*/via` and `roles/*/through/*`, both naming clients, and a table of key places has `roles/*/through/*`, whose key names a permission; a place's keyword is its last key that is not `*`, so all three are listed with `via` or `through` as their keyword, in both builds. A client or permission of the identity module (`identity#/clients/<name>`) is a reference into another specification and is left out, as `callers` leaves it out. The case `model-lists-via-and-through` pins it.
+Fix: the reference places table has `paths/*/*/via` and `roles/*/through/*`,
+both naming clients. A key places table has `roles/*/through/*`, whose key
+names a permission. A place's keyword is its last key not `*`. So all three
+are listed with `via` or `through` as keyword, in both builds. A client or
+permission of the identity module (`identity#/clients/<name>`) is a
+reference into another specification and is left out, as `callers` leaves it
+out. The case `model-lists-via-and-through` pins it.
 
 ## BUG-035 — document handover: a deployment with links and no infrastructure gets no links, ports or network diagram
 
@@ -575,13 +886,24 @@ Fix: the table of reference places has `paths/*/*/via` and `roles/*/through/*`, 
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-035`
 
-ADR-137 says the handover document derives its network and ports paragraphs from a deployment's `links` and `listens` whenever it has them, and prints the infrastructure sentences after them. The handover writes them only inside "What the hosts must provide", which lists only deployments with `infrastructure` (`internal/generate/handover.go`), so a deployment with links and no `infrastructure` gets neither the paragraphs nor its network diagram.
+ADR-137 says the handover document derives its network and ports paragraphs
+from a deployment's `links` and `listens`. It does so whenever it has them,
+and prints the infrastructure sentences after them. The handover writes them
+only inside "What the hosts must provide". That section lists only
+deployments with `infrastructure` (`internal/generate/handover.go`). So a
+deployment with links and no `infrastructure` gets neither the paragraphs
+nor its network diagram.
 
 Expected: every deployment with links or listens has its links, ports and network diagram in the handover, with or without `infrastructure`.
 
 To repeat: copy `examples/library-lending/spec`, delete the `infrastructure` block of the production deployment in `implementation/go/library-lending.go.specarch-implementation.yaml`, and run `specarch document handover --out out spec`. `out/handover.md` has no "allowed connections" sentence and no port 5671, where the example's own handover has both.
 
-Fix: "What the hosts must provide" lists every deployment with an `infrastructure`, `links` or `listens` (`hostNeeds` in `internal/generate/handover.go`), each with its links, ports and network diagram first and its infrastructure table when it has one. A deployment the customer runs without `infrastructure` is still a `handover` error. The case `document-handover-links-without-infrastructure` pins it.
+Fix: "What the hosts must provide" lists every deployment with
+`infrastructure`, `links` or `listens` (`hostNeeds` in
+`internal/generate/handover.go`). Each has its links, ports and network
+diagram first and its infrastructure table when it has one. A deployment the
+customer runs without `infrastructure` is still a `handover` error. The case
+`document-handover-links-without-infrastructure` pins it.
 
 ## BUG-050 — generate ui (Next.js and SwiftUI): a query parameter's filter and the paginated-list idiom's names disagree with generate openapi under wireNames
 
@@ -589,13 +911,31 @@ Fix: "What the hosts must provide" lists every deployment with an `infrastructur
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-050`
 
-`internal/genscreens`, which `specarch-gen-ui-typescript` and `specarch-gen-ui-swiftui` share, maps the fields its pages read and send by `info.wireNames`, but on two names it disagrees with ADR-062 in the standard dialect. A filter by a declared query parameter is sent under the field's wire name, so a parameter `shelfName` is sent as `shelf_name`, while `generate openapi` declares `shelfName`. The paginated-list idiom's names are not mapped, so the screens ask for `pageSize` and read `totalItems`, while `generate openapi` writes `page_size` and `total_items`. The service ignores the filter and the paging, and nothing is reported.
+`specarch-gen-ui-typescript` and `specarch-gen-ui-swiftui` share
+`internal/genscreens`. It maps the fields its pages read and send by
+`info.wireNames`. In the standard dialect it disagrees with ADR-062 on two
+names. A filter by a declared query parameter is sent under the field's wire
+name. So a parameter `shelfName` is sent as `shelf_name`, while
+`generate openapi` declares `shelfName`. The paginated-list idiom's names
+are not mapped, so the screens ask for `pageSize` and read `totalItems`,
+while `generate openapi` writes `page_size` and `total_items`. The service
+ignores the filter and the paging, and nothing is reported.
 
-Expected: a parameter keeps its own name and the idiom's names go on the wire by the rule, as `generate openapi` and the plain JavaScript screens have them.
+Expected: a parameter keeps its own name, and the idiom's names go on the
+wire by the rule. `generate openapi` and the plain JavaScript screens do the
+same.
 
-To repeat: give the ui target of `spec/tests/generate-ui-wire-names` platform `web` on `nextjs-carbon` with a session, run `specarch generate ui --unapproved`, and read `app/books/page.schema.ts`: the filter's `query` is `"shelf_name"` and `wire.pageSize` is `"pageSize"`.
+To repeat: give the ui target of `spec/tests/generate-ui-wire-names`
+platform `web` on `nextjs-carbon` with a session. Run
+`specarch generate ui --unapproved` and read `app/books/page.schema.ts`. The
+filter's `query` is `"shelf_name"` and `wire.pageSize` is `"pageSize"`.
 
-Fix: `ListNames` maps the idiom's names for any stack through `internal/wirename`, and keeps the dxlib dialect's names as the idiom writes them (ADR-164); a filter by a query parameter is sent under the parameter's own name. The picker's page size and the Next.js server routes' paging read the same names. The cases `generate-ui-typescript-wire-names` and `generate-ui-swiftui-wire-names` pin it.
+Fix: `ListNames` maps the idiom's names for any stack through
+`internal/wirename`. It keeps the dxlib dialect's names as the idiom writes
+them (ADR-164). A filter by a query parameter is sent under the parameter's
+own name. The picker's page size and the Next.js server routes' paging read
+the same names. The cases `generate-ui-typescript-wire-names` and
+`generate-ui-swiftui-wire-names` pin it.
 
 ## BUG-044 — generate sql: a date-time field with generatedDefault currentTime gets the server's own text form on MariaDB
 
@@ -603,13 +943,29 @@ Fix: `ListNames` maps the idiom's names for any stack through `internal/wirename
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-044`
 
-On MariaDB the type-rendering idiom renders a date-time as `VARCHAR(35)` holding UTC text with nine fractional digits, `2006-01-02T15:04:05.000000000Z`, the one form whose byte order is time order. Its `defaults` part names `CURRENT_TIMESTAMP` as `currentTime`, so a date-time field with `generatedDefault: currentTime` becomes `VARCHAR(35) DEFAULT CURRENT_TIMESTAMP`, and MariaDB 11.4 fills it with `2026-10-20 17:30:29`: no `T`, no fraction, no `Z`, in the server's time zone. Such a value sorts apart from the values written in the idiom's form.
+On MariaDB the type-rendering idiom renders a date-time as `VARCHAR(35)`
+holding UTC text with nine fractional digits,
+`2006-01-02T15:04:05.000000000Z`. It is the one form whose byte order is
+time order. Its `defaults` part names `CURRENT_TIMESTAMP` as `currentTime`.
+So a date-time field with `generatedDefault: currentTime` becomes
+`VARCHAR(35) DEFAULT CURRENT_TIMESTAMP`. MariaDB 11.4 fills it with
+`2026-10-20 17:30:29`: no `T`, fraction or `Z`, in the server's time zone.
+Such a value sorts apart from the values written in the idiom's form.
 
-Expected: the default writes the idiom's form, for instance `(DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z'))`, as the MariaDB scripts write the audit instant; or the idiom says why not and a reader is warned.
+Expected: the default writes the idiom's form, for instance
+`(DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z'))`, as MariaDB
+scripts write the audit instant. Or the idiom says why not and a reader is
+warned.
 
 To repeat: on MariaDB 11.4, `CREATE TABLE dt (id INT PRIMARY KEY, at VARCHAR(35) DEFAULT CURRENT_TIMESTAMP NOT NULL); INSERT INTO dt (id) VALUES (1); SELECT * FROM dt`.
 
-Fix: the type-rendering idiom, version 1.4.1, names `(DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z'))` as `currentTime` on MariaDB, with the reason beside it, so `generate sql` writes that default and the column fills `2026-10-20T21:07:05.301287000Z`, UTC whatever the session's time zone. The case `generate-sql-generated-default-mariadb` pins it, and a test of `internal/genscripts` keeps the scripts' audit instant equal to the idiom's expression. Tried on MariaDB 11.4.4.
+Fix: the type-rendering idiom, version 1.4.1, names
+`(DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z'))` as
+`currentTime` on MariaDB, with the reason. So `generate sql` writes that
+default and the column fills `2026-10-20T21:07:05.301287000Z`, UTC whatever
+the session's time zone. The case `generate-sql-generated-default-mariadb`
+pins it, and a test of `internal/genscripts` keeps the scripts' audit
+instant equal to the idiom's expression. Tried on MariaDB 11.4.4.
 
 ## BUG-051 — generate sql: a MariaDB snapshot of type-rendering 1.4.0 gets no migration to the new currentTime default
 
@@ -617,13 +973,32 @@ Fix: the type-rendering idiom, version 1.4.1, names `(DATE_FORMAT(UTC_TIMESTAMP(
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-051`
 
-The BUG-044 fix moved MariaDB's `currentTime` to `(DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z'))` in type-rendering 1.4.1. The snapshot of the last migration keeps a generated default by its name, and `diffField` in `internal/gensql/diff.go` compares `generatedDefault` by that name, so a project whose snapshot was written at 1.4.0 got no migration and no problem on the next `generate sql`, and the snapshot was rewritten at 1.4.1. After that one run nothing on disk showed that the column still filled `CURRENT_TIMESTAMP`.
+The BUG-044 fix moved MariaDB's `currentTime` to
+`(DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z'))` in
+type-rendering 1.4.1. The last migration's snapshot keeps a generated
+default by its name. `diffField` in `internal/gensql/diff.go` compares
+`generatedDefault` by that name. So a project whose snapshot was written at
+1.4.0 got no migration and no problem on the next `generate sql`. The
+snapshot was rewritten at 1.4.1. After that one run nothing on disk showed
+that the column still filled `CURRENT_TIMESTAMP`.
 
 Expected: the next expand migration sets the column's default to the new expression, or a problem at the field says it does not.
 
-To repeat: run `generate sql` on the project of `generate-sql-generated-default-mariadb` with that case's expected `0001_expand.sql` and `snapshot.yaml` turned back to 1.4.0 (`DEFAULT CURRENT_TIMESTAMP`, `typeRendering: 1.4.0`) in its output folder: it wrote only `snapshot.yaml`.
+To repeat: take the project of `generate-sql-generated-default-mariadb` and
+turn that case's expected `0001_expand.sql` and `snapshot.yaml` in its
+output folder back to 1.4.0 (`DEFAULT CURRENT_TIMESTAMP`,
+`typeRendering: 1.4.0`). Run `generate sql`: it wrote only `snapshot.yaml`.
 
-Fix: when the snapshot is of a type-rendering version before 1.4.1 and the dialect is MariaDB, each field still holding `generatedDefault: currentTime` gets `ALTER TABLE ... ALTER COLUMN ... SET DEFAULT (DATE_FORMAT(...))` in the next expand migration, and a warning at the field, marked above the statement, says the rows written before keep the engine's own form, in the session's time zone, and are converted in a migration a person writes. The case `generate-sql-generated-default-mariadb-upgrade` pins it; ADR-167 gives the reason. Tried on MariaDB 11.4.4: a row inserted before the step kept `2026-10-20 21:19:07`, one inserted after it filled `2026-10-20T21:19:08.005756000Z`.
+Fix: when the snapshot is of a type-rendering version before 1.4.1 and the
+dialect is MariaDB, each field still holding `generatedDefault: currentTime`
+gets `ALTER TABLE ... ALTER COLUMN ... SET DEFAULT (DATE_FORMAT(...))`. It
+goes in the next expand migration. A warning at the field, marked above the
+statement, says rows written before keep the engine's own form, in the
+session's time zone. A person writes a migration that converts them. The
+case `generate-sql-generated-default-mariadb-upgrade` pins it; ADR-167 gives
+the reason. Tried on MariaDB 11.4.4: a row inserted before the step kept
+`2026-10-20 21:19:07`, one inserted after it filled
+`2026-10-20T21:19:08.005756000Z`.
 
 ## BUG-046 — derive: a client named in callers by reference to the identity module gets no signature, version or deputy case
 
@@ -631,13 +1006,38 @@ Fix: when the snapshot is of a type-rendering version before 1.4.1 and the diale
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-046`
 
-`callerCases` in `internal/validate/clients.go` (and its Swift twin) resolves each client in `callers` with `d.client(name)`, which looks only at the module's own clients, so a reference such as `identity#/clients/reporting` gives nil and the client is skipped. Three cases are then never derived for it, although the identity module given in the same run holds the client: "refused with a bad signature from <client>" when its proof is `signedRequest`, the version case at the edge, and the deputy case for a service's own token, since `hasService` looks at the module's clients and at `via` references, not at `callers`.
+`callerCases` in `internal/validate/clients.go` (and its Swift twin)
+resolves each client in `callers` with `d.client(name)`. It looks only at
+the module's own clients. So a reference such as
+`identity#/clients/reporting` gives nil and the client is skipped. Three
+cases are then never derived for it, although the identity module in the
+same run holds the client. They are "refused with a bad signature from
+<client>" when its proof is `signedRequest`, the version case at the edge
+and the deputy case. That is for a service's own token, since `hasService`
+looks at the module's clients and `via` references, not `callers`.
 
-Expected: a client named in `callers` by reference resolves through the identity module given in the same run, as the roles' `through` does since ADR-171, and gets the same cases as a client of the module's own; checked alone, the module keeps a test of such a case as waiting.
+Expected: a client named in `callers` by reference resolves through the
+identity module in the same run, as the roles' `through` does since ADR-171.
+It gets the same cases as the module's own client. Checked alone, the module
+keeps a test of such a case as waiting.
 
-To repeat: give an estate whose core names `identity#/clients/<name>` in an operation's `callers`, the identity module's client being a service with `proof: { kind: signedRequest }`, and no `via` in the core; `specarch derive` on the estate lists no bad-signature and no service's-own-token case for that operation, while the same client declared in the core gets both.
+To repeat: give an estate whose core names `identity#/clients/<name>` in an
+operation's `callers`, with no `via` in the core. The identity module's
+client is a service with `proof: { kind: signedRequest }`. `specarch derive`
+on the estate lists no bad-signature and no service's-own-token case for
+that operation. The same client declared in the core gets both.
 
-Fix: `callerCases` resolves each entry of `callers` through the identity module given in the same run when it is a reference, `<dependency>#/clients/<name>`, so such a client gets the bad-signature case, the version case at the edge, and, when the identity module says it is a service, `hasService` holds and the deputy's cases follow. Checked alone, the module keeps a test of those cases as waiting for the identity module. Both builds; ADR-171 says it. The cases `derive-caller-estate`, `validate-caller-identity-cases` and `validate-caller-identity-case-waits` give the core a list operation whose `callers` names `identity#/clients/reporting`, a service that signs each request and has an admitted version range.
+Fix: `callerCases` resolves each entry of `callers` through the identity
+module in the same run when it is a reference,
+`<dependency>#/clients/<name>`. Such a client gets the bad-signature case
+and the version case at the edge. When the identity module says it is a
+service, `hasService` holds and the deputy's cases follow. Checked alone,
+the module keeps a test of those cases as waiting for the identity module.
+Both builds; ADR-171 says it. The cases `derive-caller-estate`,
+`validate-caller-identity-cases` and `validate-caller-identity-case-waits`
+give the core a list operation. Its `callers` names
+`identity#/clients/reporting`, a service that signs each request and has an
+admitted version range.
 
 ## BUG-047 — derive: the token cases put "a" before the token's name with no article check
 
@@ -645,13 +1045,19 @@ Fix: `callerCases` resolves each entry of `callers` through the identity module 
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-047`
 
-`tokenCases` in `internal/validate/tokens.go` and `Tokens.swift` build the given text as `"a " + name + " token ..."`, so a token named `access` reads "a access token minted for another service, whose aud does not name this one". The same pattern is used in the other token cases of both builds.
+`tokenCases` in `internal/validate/tokens.go` and `Tokens.swift` build the
+given text as `"a " + name + " token ..."`. So a token named `access` reads
+"a access token minted for another service, whose aud does not name this
+one". The same pattern is used in the other token cases of both builds.
 
 Expected: "an" before a name that starts with a vowel sound, in both builds, the same text from each.
 
 To repeat: run `specarch derive` on `spec/tests/derive-caller-estate` as its `case.yaml` does. The golden `expected/core/tests/delete-invoice-refused-with-a-token-for-another-audience/test.yaml`, and the same test in `validate-caller-identity-cases` and `validate-caller-identity-case-waits`, record this until the fix; those three goldens move with it.
 
-Fix: the token cases put `indefinite(name)` before the token's name in both builds: "an" before a vowel, "a" before a consonant and before a "u" said as "you" ("a user token"). The three goldens now say "an access token minted for another service".
+Fix: both builds' token cases put `indefinite(name)` before the token's
+name. That is "an" before a vowel, "a" before a consonant and before a "u"
+said as "you" ("a user token"). The three goldens now say "an access token
+minted for another service".
 
 ## BUG-052 — approve: changes, releases and html documents are never current, so approve refuses them right after document writes them
 
@@ -659,13 +1065,24 @@ Fix: the token cases put `indefinite(name)` before the token's name in both buil
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-052`
 
-`approve` in `cmd/specarch/approve.go` made each document it compares with `l.state()` alone, while `runDocument` in `cmd/specarch/document.go` also sets the records' path from the output folder, the problem marks and, for the html target, the site's parts. The changes and releases documents link the records, and the site shows the problems, diagrams and screens, so each differed from what `document` had just written, and approve refused with "differs from what the specification says now" however often `document` was run.
+`approve` in `cmd/specarch/approve.go` made each compared document with
+`l.state()` alone. `runDocument` in `cmd/specarch/document.go` also sets the
+records' path, the problem marks and the html target's site parts. The
+changes and releases documents link the records, and the site shows
+problems, diagrams and screens. So each differed from what `document` had
+just written. approve refused with "differs from what the specification says
+now" however often `document` ran.
 
 Expected: a document that `specarch document` has just written is current for `approve`.
 
 To repeat: in `examples/library-lending`, run `specarch document changes spec`, then `specarch approve --by librarian -- spec`. It printed that `docs/changes.md`, `docs/releases.md` and `site/index.html` differ, and exited 1.
 
-Fix: `loaded.documentInputs` in `cmd/specarch/document.go` gathers the implementation files and the state a document is made with, and both `document` and `approve` use it, so they cannot drift apart. The Swift build has no approve verb. The case `approve-after-document-records-and-site` approves changes, releases and html documents that `document` wrote, and the design of `approve` says each document is made as `document` makes it.
+Fix: `loaded.documentInputs` in `cmd/specarch/document.go` gathers the
+implementation files and state a document is made with. Both `document` and
+`approve` use it, so they cannot drift apart. The Swift build has no approve
+verb. The case `approve-after-document-records-and-site` approves changes,
+releases and html documents `document` wrote. The design of `approve` says
+each document is made as `document` makes it.
 
 ## BUG-053 — docs/roadmap.md: caller context lists BUG-046 as left to build after its fix
 
@@ -673,9 +1090,15 @@ Fix: `loaded.documentInputs` in `cmd/specarch/document.go` gathers the implement
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-053`
 
-Section 5's caller context entry ends "Left to build: ... and BUG-046, the cases of a client named in `callers` by reference to the identity module", but the commit that fixed BUG-046 derives those cases, and BUG-046 is in this file.
+Section 5's caller context entry ends "Left to build: ... and BUG-046, the
+cases of a client named in `callers` by reference to the identity module".
+But the commit that fixed BUG-046 derives those cases, and BUG-046 is in
+this file.
 
-Expected: the entry says that such a client gets the same cases as a client of the module's own (ADR-171), and its "Left to build" names only the `Txn-Token` header in the swift, javascript and dart readers and `through` on a pattern row of the permission table.
+Expected: the entry says such a client gets the same cases as the module's
+own (ADR-171). Its "Left to build" names only the `Txn-Token` header in the
+swift, javascript and dart readers. It also names `through` on a pattern row
+of the permission table.
 
 To repeat: `grep -n 'BUG-046' docs/roadmap.md`.
 
@@ -685,13 +1108,27 @@ To repeat: `grep -n 'BUG-046' docs/roadmap.md`.
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-033`
 
-For an operation `uploadJSON` with no golden test, the Go build's `test_golden_missing` suggests the test name `upload-j-s-o-n-succeeds` and the Swift build's `upload-json-succeeds`; the `test_red_missing` suggestion differs the same way. The conformance suite requires both builds to print the same output, so a fixture with such a name cannot have one golden. `kebab` in `internal/validate` splits before every capital, and its Swift twin keeps a run of capitals as one word.
+For an operation `uploadJSON` with no golden test, the Go build's
+`test_golden_missing` suggests `upload-j-s-o-n-succeeds`. The Swift build's
+suggests `upload-json-succeeds`, and the `test_red_missing` suggestion
+differs the same way. The conformance suite requires both builds to print
+the same output, so a fixture with such a name cannot have one golden.
+`kebab` in `internal/validate` splits before every capital, and its Swift
+twin keeps a run of capitals as one word.
 
-Expected: one rule in both builds. `docs/conventions.md` says a test is named kebab-case after its subject; the derive command's design says a run of other characters is one hyphen and says nothing of a run of capitals, so the design decides which of the two is right and the other build follows.
+Expected: one rule in both builds. `docs/conventions.md` says a test is
+named kebab-case after its subject. The derive command's design says a run
+of other characters is one hyphen and nothing of a run of capitals. So the
+design decides which is right and the other build follows.
 
 To repeat: validate a specification with `operationId: uploadJSON` and no tests with both builds and compare the `test_golden_missing` lines.
 
-Fix: the Go build's `kebab` in `internal/validate/derive.go` follows the rule the Swift build already had: a capital starts a word after a small letter or a digit, and in a run of capitals only the last starts one, when a small letter follows it. `uploadJSON` now gives `upload-json-succeeds` in both builds. The design of `derive` writes the rule down. The case `validate-test-name-capital-run` holds `uploadJSON` and `listJSONUploads` with no tests.
+Fix: the Go build's `kebab` in `internal/validate/derive.go` follows the
+Swift build's rule. A capital starts a word after a small letter or digit.
+In a run of capitals only the last starts one, when a small letter follows
+it. `uploadJSON` now gives `upload-json-succeeds` in both builds. The design
+of `derive` writes the rule down. The case `validate-test-name-capital-run`
+holds `uploadJSON` and `listJSONUploads` with no tests.
 
 ## BUG-048 — model (Swift): a hexadecimal integer in the document is printed as text
 
@@ -705,7 +1142,14 @@ Expected: both builds print `1`, as YAML 1.2 reads it, or the same text from eac
 
 To repeat: run `specarch model spec/tests/validate-theme` with each build and compare `/tokens/color/hexInt/$value/components/0`.
 
-Fix: the Swift build reads a plain integer as yaml.v3 reads it (`parseInteger` and `parseUnsigned` in `swift/Sources/SpecArchKit/Source.swift`): underscores dropped, an optional sign, then `0x`, `0o` or `0b` in either case or a bare leading `0` for the base, so `0x1` is 1 in both builds and `017` is 15. The integer pattern also takes the capital prefixes, as yaml.v3 does. ADR-174 says why both builds follow yaml.v3 rather than the core schema's decimal reading of `017`. The case `model-integer-forms` prints hexadecimal, octal and binary integers from both builds.
+Fix: the Swift build reads a plain integer as yaml.v3 does (`parseInteger`
+and `parseUnsigned` in `swift/Sources/SpecArchKit/Source.swift`). It drops
+underscores, takes an optional sign, then `0x`, `0o` or `0b` in either case
+or a bare leading `0` for the base. So `0x1` is 1 in both builds and `017`
+is 15. The integer pattern also takes the capital prefixes, as yaml.v3 does.
+ADR-174 says why both builds follow yaml.v3 rather than the core schema's
+decimal reading of `017`. The case `model-integer-forms` prints hexadecimal,
+octal and binary integers from both builds.
 
 ## BUG-031 — extract go: the "wrote ... questions" line leaves out the questions the handler walk asks
 
@@ -713,13 +1157,29 @@ Fix: the Swift build reads a plain integer as yaml.v3 reads it (`parseInteger` a
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-031`
 
-`specarch extract go` says `wrote N operations on M paths, P permissions, R problems and K questions` from `write()` in `internal/extract/golang.go` before the handler walk runs, and the walk then asks its findings against each operation (`findings()` in `internal/extract/golang_findings.go`) as questions of their own, which neither that line nor the `handlers: followed ...` line counts. On `spec/tests/extract-go-dxlib-handler-shapes` the line says 49 questions and `spec/design/questions.yaml` holds 53, Q-50 to Q-53 being the findings; on `spec/tests/extract-go-handlers` it says 29 and the file holds 40.
+`specarch extract go` says
+`wrote N operations on M paths, P permissions, R problems and K questions`
+from `write()` in `internal/extract/golang.go` before the handler walk runs.
+The walk then asks its findings against each operation (`findings()` in
+`internal/extract/golang_findings.go`) as their own questions. Neither that
+line nor the `handlers: followed ...` line counts them. On
+`spec/tests/extract-go-dxlib-handler-shapes` the line says 49 questions and
+`spec/design/questions.yaml` holds 53, Q-50 to Q-53 being findings. On
+`spec/tests/extract-go-handlers` it says 29 and the file holds 40.
 
 Expected: the count printed is the number of questions written, the handler findings included, or the `handlers:` line says how many findings it asked.
 
 To repeat: run `specarch extract go` on either fixture as its `case.yaml` does and count the `Q-` entries in `spec/design/questions.yaml`.
 
-Fix: the `handlers:` line of `extract go` now ends its count with the questions the handler walk asked, `and asked N questions on what they do, not counted in the questions written above`, from the questions numbered while `readHandlers` in `internal/extract/golang_handlers.go` runs (its findings, faults and transaction-token questions). On `extract-go-dxlib-handler-shapes` it says 4 beside the 49, and on `extract-go-handlers` 11 beside the 29, matching the 53 and 40 in `questions.yaml`. The 18 goldens that print the line record the count; the design of `extract` says it.
+Fix: the `handlers:` line of `extract go` ends its count with the handler
+walk's questions,
+`and asked N questions on what they do, not counted in the questions written above`.
+They are numbered while `readHandlers` in
+`internal/extract/golang_handlers.go` runs: its findings, faults and
+transaction-token questions. On `extract-go-dxlib-handler-shapes` it says 4
+beside the 49, and on `extract-go-handlers` 11 beside the 29, matching the
+53 and 40 in `questions.yaml`. The 18 goldens that print the line record the
+count; the design of `extract` says it.
 
 ## BUG-030 — derive: a question that blocks one method of a path holds up the drafts of every method of that path
 
@@ -727,13 +1187,37 @@ Fix: the `handlers:` line of `extract go` now ends its count with the questions 
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-030`
 
-When a question's `blocks` names an operation by its pointer, `#/paths/~1parcels/post`, `specarch derive` holds up the draft tests of every operation on that path, `GET /parcels` as well as `POST /parcels`, and the "not derived" line of each names the other's questions. `Block.Element()` in `internal/spec/spec.go` keeps the first two tokens of the pointer, `/paths/~1parcels`, and `blockedBy` in `internal/validate/drafts.go` compares that element with the operation's pointer by prefix, so a block on one method matches every method of the path.
+A question's `blocks` may name an operation by pointer,
+`#/paths/~1parcels/post`. `specarch derive` then holds up the draft tests of
+every operation on that path, `GET /parcels` as well as `POST /parcels`. The
+"not derived" line of each names the other's questions. `Block.Element()` in
+`internal/spec/spec.go` keeps the first two tokens of the pointer,
+`/paths/~1parcels`. `blockedBy` in `internal/validate/drafts.go` compares it
+with the operation's pointer by prefix. So a block on one method matches
+every method of the path.
 
-Expected: a block on `#/paths/~1parcels/post` holds up the drafts of `POST /parcels` alone; `GET /parcels` is held up only by the questions that block it, or the path or stage as a whole.
+Expected: a block on `#/paths/~1parcels/post` holds up the drafts of
+`POST /parcels` alone. `GET /parcels` is held up only by the questions that
+block it, or the path or stage as a whole.
 
-To repeat: run `specarch extract go` on `spec/tests/extract-go-handlers/testdata/service` as its `case.yaml` does. The line for `listParcels` (`GET /parcels`) names the questions on `POST /parcels`'s body widths and on `storeParcel`'s dropped result and missing transaction, and the line for `storeParcel` names `listParcels`'s. The case's golden records this until the fix.
+To repeat: run `specarch extract go` on
+`spec/tests/extract-go-handlers/testdata/service` as its `case.yaml` does.
+The line for `listParcels` (`GET /parcels`) names the questions on
+`POST /parcels`'s body widths and `storeParcel`'s dropped result and missing
+transaction. The line for `storeParcel` names `listParcels`'s. The case's
+golden records this until the fix.
 
-Fix: a block holds up the subject `Block.Holds` names (`internal/spec/spec.go`, and `holds` in the Swift build's `Spec.swift`): its element, or, for a pointer into an operation, the path and its method. `blockedBy` in `internal/validate/drafts.go` and `heldUp` in `Tests.swift` compare with it, so a block on `#/paths/~1parcels/post` holds up `POST /parcels` alone, and a block on the path holds up every method. The case `validate-question-holds-one-method` shows a 0.3 specification's GET reported as missing its tests (an error) while its POST is held up (a warning), in both builds; the "not derived" lines of 20 extract and merge goldens now name only the questions on each operation, `listParcels` held up by Q-12 and Q-13 and `storeParcel` by its own six.
+Fix: a block holds up the subject `Block.Holds` names
+(`internal/spec/spec.go`, and `holds` in the Swift build's `Spec.swift`).
+That is its element, or for a pointer into an operation, the path and
+method. `blockedBy` in `internal/validate/drafts.go` and `heldUp` in
+`Tests.swift` compare with it. So a block on `#/paths/~1parcels/post` holds
+up `POST /parcels` alone, and a block on the path every method. The case
+`validate-question-holds-one-method` shows a 0.3 specification's GET
+reported missing its tests (an error) while its POST is held up (a warning),
+in both builds. The "not derived" lines of 20 extract and merge goldens name
+only each operation's questions: `listParcels` Q-12 and Q-13 and
+`storeParcel` its own six.
 
 ## BUG-045 — extract javascript: a use() on the application before a mount does not reach the mounted router's routes
 
@@ -741,13 +1225,28 @@ Fix: a block holds up the subject `Block.Holds` names (`internal/spec/spec.go`, 
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-045`
 
-Express runs the middleware an earlier `app.use(mw)` adds for every request after it, the routes of a router mounted later with `app.use('/admin', admin)` included. The reader adds only the middleware of an earlier `use` on the router that registers the route (`spec/design/commands/extract.yaml`: "of an earlier `use` on the same router"), so a permission check or a gate added by `use` on the application, or on any router above the mount, is not read for the mounted router's routes.
+Express runs the middleware an earlier `app.use(mw)` adds for every request
+after it, the routes of a router mounted later with
+`app.use('/admin', admin)` included. The reader adds only the middleware of
+an earlier `use` on the registering router
+(`spec/design/commands/extract.yaml`: "of an earlier `use` on the same
+router"). So a permission check or gate added by `use` on the application or
+a router above the mount is not read for the mounted routes.
 
-Expected: an earlier `use` without a path, on the router a mount is made on, is part of that mount's chain, cited where it is made, for every route under the mount.
+Expected: an earlier `use` without a path, on the router a mount is made on,
+is part of that mount's chain. It is cited where made, for every route under
+the mount.
 
 To repeat: run `specarch extract javascript` on `spec/tests/extract-javascript-caller-checks` as its `case.yaml` does. `app.use(requireAudience(...))` at `server/src/app.ts:9` guards 5 operations, and `POST /admin/invoices/{invoiceId}/restore`, whose router is mounted at line 16, is not among them. The case's golden records this until the fix.
 
-Fix: `mountsOfRouter` in `internal/extract/javascript_routes.go` adds to each mount's chain the middleware of every earlier `use` without a path on the router the mount is made on, in its file, cited at that `use`, before the mount's own middleware; `earlierUses` is shared with the route's own earlier uses. In `extract-javascript-caller-checks`, `requireAudience` from `app.use` at `server/src/app.ts:9` now guards 6 operations, `POST /admin/invoices/{invoiceId}/restore` among them, and that operation's cite says it is gated by requireAudience and requireClient. The design of `extract` says it.
+Fix: `mountsOfRouter` in `internal/extract/javascript_routes.go` adds to
+each mount's chain the middleware of every earlier `use` without a path on
+the mounting router, in its file. It is cited at that `use`, before the
+mount's own middleware. `earlierUses` is shared with the route's own earlier
+uses. In `extract-javascript-caller-checks`, `requireAudience` from
+`app.use` at `server/src/app.ts:9` guards 6 operations.
+`POST /admin/invoices/{invoiceId}/restore` is among them. Its cite says
+requireAudience and requireClient gate it. The design of `extract` says it.
 
 ## BUG-049 — document: a problem in an implementation file is never marked at the entry a document shows
 
@@ -755,13 +1254,40 @@ Fix: `mountsOfRouter` in `internal/extract/javascript_routes.go` adds to each mo
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-049`
 
-A document marks each problem by a Problem paragraph at the element its pointer leads to (ADR-065), but a `Mark`'s pointer leads only into the merged specification and is empty for a problem in an implementation file (`internal/generate/problems.go`). The handover, the deployment guide and the technical specification show deployments of the implementation files, yet a problem at one of them is counted in the notice under the summary and never marked at the deployment. The handover of a deployment the customer runs without `infrastructure` says of its `handover` error "None of them is in what this document covers", although the error is at the deployment its "What the hosts must provide" section describes.
+A document marks each problem by a Problem paragraph at its pointer's
+element (ADR-065). But a `Mark`'s pointer leads only into the merged
+specification and is empty for a problem in an implementation file
+(`internal/generate/problems.go`). The handover, deployment guide and
+technical specification show implementation files' deployments. Yet a
+problem at one of them is counted under the summary and never marked at the
+deployment. The handover of a customer-run deployment without
+`infrastructure` says of its `handover` error "None of them is in what this
+document covers". The error is at the deployment its "What the hosts must
+provide" section describes.
 
-Expected: a problem in an implementation file is marked at the entry of that file a document shows, and the notice counts it as concerning the document.
+Expected: a problem in an implementation file is marked at the file's entry
+a document shows. The notice counts it as concerning the document.
 
-To repeat: run `specarch document handover --out docs project` in a copy of `spec/tests/document-handover-links-without-infrastructure`; `docs/handover.md` has the notice "None of them is in what this document covers" and no Problem paragraph at "Shop in Go: production".
+To repeat: in a copy of
+`spec/tests/document-handover-links-without-infrastructure`, run
+`specarch document handover --out docs project`. `docs/handover.md` has the
+notice "None of them is in what this document covers" and no Problem
+paragraph at "Shop in Go: production".
 
-Fix: a `Mark` of a problem in an implementation file keeps the file's path and the pointer into it (`Implementation`, `InFile` in `internal/generate/problems.go`, set by `loaded.marks` in `cmd/specarch/document.go`), and every document finds the elements of the implementation files it is given by that file and pointer too (`newDoc`), so the mark stands at the deepest entry of the file the document shows and the notice counts it. The handover now marks a deployment under "What the hosts must provide"; the technical specification and the deployment guide already passed their deployments to the marking and now find them. Its problem line keeps the empty pointer it printed before. The cases `document-deployment-marks-implementation-problem` and `document-techspec-marks-implementation-problem` use the project of `document-handover-links-without-infrastructure`, whose handover now has the Problem paragraph at "Shop in Go: production".
+Fix: a `Mark` of a problem in an implementation file keeps the file's path
+and the pointer into it (`Implementation`, `InFile` in
+`internal/generate/problems.go`). `loaded.marks` in
+`cmd/specarch/document.go` sets them. Every document finds its
+implementation files' elements by that file and pointer too (`newDoc`). So
+the mark stands at the file's deepest shown entry and the notice counts it.
+The handover marks a deployment under "What the hosts must provide". The
+technical specification and deployment guide already passed their
+deployments to the marking and now find them. Its problem line keeps the
+empty pointer it printed before. The cases
+`document-deployment-marks-implementation-problem` and
+`document-techspec-marks-implementation-problem` use the project of
+`document-handover-links-without-infrastructure`, whose handover now has the
+Problem paragraph at "Shop in Go: production".
 
 ## BUG-054 — model (Swift): a float written with underscores is printed as text
 
@@ -769,13 +1295,26 @@ Fix: a `Mark` of a problem in an implementation file keeps the file's path and t
 - Closed: 2026-10-21, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-054`
 
-yaml.v3 drops the underscores of a plain scalar that starts with a digit or a sign before reading it as a number, so `0_8` is 8 and `1_0.5` is 10.5 in the Go build's `specarch model`. The Swift build matched its float pattern on the text as written and printed the strings `"0_8"` and `"1_0.5"`. The two builds print different bytes for the same specification, and no model case held such a float.
+yaml.v3 drops the underscores of a plain scalar that starts with a digit or
+sign before reading a number. So `0_8` is 8 and `1_0.5` is 10.5 in the Go
+build's `specarch model`. The Swift build matched its float pattern on the
+text as written and printed the strings `"0_8"` and `"1_0.5"`. The two
+builds print different bytes for the same specification, and no model case
+held such a float.
 
 Expected: both builds print 8 and 10.5, as yaml.v3 reads them.
 
 To repeat: run `specarch model` with each build on a specification whose theme holds `$value: [0_8, 1_0.5]` and compare the two values.
 
-Fix: the Swift build reads a plain float as yaml.v3 does (`isFloat` and the `!!float` case of `scalarValue` in `swift/Sources/SpecArchKit/Source.swift`): a scalar that starts with a digit or a sign is matched with its underscores dropped; one that starts with a dot keeps the reading of Go's ParseFloat, an underscore only between two digits, so `.5_0` is 0.5 and `._5` stays text. The value is read with the underscores dropped. ADR-175 says why both builds follow yaml.v3 rather than the core schema, which has no underscores in a float. The case `model-float-underscores` prints these forms from both builds.
+Fix: the Swift build reads a plain float as yaml.v3 does (`isFloat` and the
+`!!float` case of `scalarValue` in
+`swift/Sources/SpecArchKit/Source.swift`). A scalar starting with a digit or
+sign is matched with underscores dropped. One starting with a dot keeps Go's
+ParseFloat reading, an underscore only between two digits, so `.5_0` is 0.5
+and `._5` stays text. The value is read with the underscores dropped.
+ADR-175 says why both builds follow yaml.v3 rather than the core schema,
+which has no underscores in a float. The case `model-float-underscores`
+prints these forms from both builds.
 
 ## BUG-055 — model and validate (Swift): a scalar under an explicit tag, a sign after 0b or 0o, and some timestamps are read unlike yaml.v3
 
@@ -783,11 +1322,19 @@ Fix: the Swift build reads a plain float as yaml.v3 does (`isFloat` and the `!!f
 - Closed: 2026-10-22, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-055`
 
-The Swift build resolved a scalar by patterns of its own, where the Go build reads it through yaml.v3, so the two printed different bytes for the same specification. A table of every scalar form yaml.v3 tells apart, run through both builds' `model`, showed 35 values and 7 problems that differ, all from that one cause:
+The Swift build resolved a scalar by its own patterns, where the Go build
+reads it through yaml.v3. So the two printed different bytes for the same
+specification. A table of every scalar form yaml.v3 tells apart, run through
+both builds' `model`, showed 35 values and 7 problems that differ. All come
+from that one cause:
 
-- `!!str 1`, `!!str 0x1F`, `!!str true`, `!!str ~` and `!<tag:yaml.org,2002:str> 5` were numbers, bools and nulls; a local tag such as `!custom 1` was read by its text;
+- `!!str 1`, `!!str 0x1F`, `!!str true`, `!!str ~` and
+  `!<tag:yaml.org,2002:str> 5` were numbers, bools and nulls. The Swift
+  build read a local tag such as `!custom 1` by its text;
 - `!!bool` took any spelling, `yes`, `on`, `tRue`, `abc`, as false or true, where yaml.v3 takes only the core schema's six and leaves the rest text;
-- `!!int _1` was 1, `!!float 017` was 17 (yaml.v3: octal, 15), `!!float 0b101` and `!!float 0o17` were text (5 and 15), `!!float 0x1p3` was 8 (text), and `!!float 18446744073709551615` a number (text);
+- `!!int _1` was 1 and `!!float 017` was 17 (yaml.v3: octal, 15).
+  `!!float 0b101` and `!!float 0o17` were text (5 and 15). `!!float 0x1p3`
+  was 8 (text), and `!!float 18446744073709551615` a number (text);
 - `0b+1`, `0b-1` and `0o+7` were text, where yaml.v3 reads 1, -1 and 7;
 - `2001-12-14T21:59:43` with no zone, `2001-12-14 21:59:43Z`, `2001-13-01`, `2001-02-30` and `!!str 2001-12-14` were reported as unquoted dates, where yaml.v3 reads them as text;
 - a worked example of a double field read its number with `Double(text)`, so `017` was 17 and `1_000.5`, `!!float 0b101` and `.inf` were refused.
@@ -796,7 +1343,18 @@ Expected: both builds read every scalar as yaml.v3 does and print the same bytes
 
 To repeat: run `specarch model project` with each build in `spec/tests/model-scalar-forms`, and `specarch validate .` in `spec/tests/validate-example-double-forms`, and compare.
 
-Fix: the Swift build reads a scalar in one place, a port of yaml.v3 (`resolveScalar`, `resolveTag`, `isTimestamp` and `scalarValue` in `swift/Sources/SpecArchKit/Source.swift`): the tag as yaml.v3's parser sets it, the text resolved as its resolve does (Go's ParseInt, ParseUint and ParseFloat rules, and time.Parse of its four timestamp layouts), and a value under an explicit tag only where the text fits that tag. The Yams parser is given a resolver that leaves an untagged scalar marked untagged, so its YAML 1.1 resolver never replaces the tag written. A double example reads its number through the same port (`decodeFloat`). ADR-176 says why; the cases `model-scalar-forms` (the table) and `validate-example-double-forms` hold both builds to the same bytes in the conformance suite.
+Fix: the Swift build reads a scalar in one place, a port of yaml.v3
+(`resolveScalar`, `resolveTag`, `isTimestamp` and `scalarValue` in
+`swift/Sources/SpecArchKit/Source.swift`). The tag is as yaml.v3's parser
+sets it and the text resolved as its resolve does. That is Go's ParseInt,
+ParseUint and ParseFloat rules, and time.Parse of its four timestamp
+layouts. A value under an explicit tag is taken only where the text fits
+that tag. The Yams parser is given a resolver that leaves an untagged scalar
+marked untagged, so its YAML 1.1 resolver never replaces the tag written. A
+double example reads its number through the same port (`decodeFloat`).
+ADR-176 says why; the cases `model-scalar-forms` (the table) and
+`validate-example-double-forms` hold both builds to the same bytes in the
+conformance suite.
 
 ## BUG-056 — validate and model: a YAML syntax error is worded by each build's parser, and some texts are read by one build and refused by the other
 
@@ -804,20 +1362,43 @@ Fix: the Swift build reads a scalar in one place, a port of yaml.v3 (`resolveSca
 - Closed: 2026-10-22, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-056`
 
-The problem line of a yaml_syntax error passed the parser's message through, and the two builds use different parsers (yaml.v3 and libyaml through Yams), so the same broken file printed different bytes:
+The problem line of a yaml_syntax error passed the parser's message through.
+The builds use different parsers (yaml.v3, and libyaml through Yams), so the
+same broken file printed different bytes:
 
-- `enum: [!!null]` was "the [ that starts on this line is not closed" in the Go build and "did not find expected whitespace or line break" in the Swift build, at the same line and column; `[a, !!str]` the same;
-- an alias with no anchor, a control character and an unknown parser error were printed by the Swift build as Yams describes them, with the offending line and a caret inside the problem line;
+- `enum: [!!null]` was "the [ that starts on this line is not closed" in Go
+  and "did not find expected whitespace or line break" in Swift. Both were
+  at the same line and column; `[a, !!str]` the same;
+- The Swift build printed an alias with no anchor, a control character and
+  an unknown parser error as Yams describes them. It put the offending line
+  and a caret inside the problem line;
 - the Swift build decoded a file with bytes that are not UTF-8 with replacement characters and reported nothing, where the Go build reports yaml_syntax;
-- `[!!str, a]` was read by the Go build as the value a under the tag `!!str,`, and by the Swift build as an empty value and a, which the schema refused;
+- The Go build read `[!!str, a]` as the value a under the tag `!!str,`. The
+  Swift build read it as an empty value and a, which the schema refused;
 - `enums: {a: b, ? c ? d}`, `[a?b]` and `[?b]` were refused or read as a mapping by the Go build and read as plain values by the Swift build;
 - an unclosed `[` or `{` on line 1 of a file was reported at line 2 in both builds.
 
-Expected: both builds print the same bytes for a broken file, the error in words the validator owns with what to do, and the parser's own message still shown.
+Expected: both builds print the same bytes for a broken file. The error is
+in the validator's own words with what to do, and the parser's message is
+still shown.
 
 To repeat: run `specarch validate .` with each build in `spec/tests/validate-yaml-syntax-classes`, `validate-yaml-not-utf8`, `validate-yaml-tag-in-flow` and `validate-yaml-question-in-flow`, and compare.
 
-Fix: a table the same in both builds (`internal/source/syntax.go`, `swift/Sources/SpecArchKit/Syntax.swift`, held equal by `TestSwiftSyntaxTablesMatch`) gives every parser message a class and the class a sentence; the parser's own message is the problem's detail, printed on standard error as `<file>:<line>:<column>: yaml parser (<parser>): <message>`. Both builds read each flow collection's text for a tag that runs into `,` `[` `]` `{` or `}`, and for a `?` that is not a key's, and refuse them as yaml_syntax at the line where the collection starts, after a parse or to classify a parser's refusal. The Swift build reads a byte that is not UTF-8 as U+FFFE, which libyaml refuses, and reads a collection's flow style from the text, since Yams keeps the style of a collection's end event. A flow collection on line 1 is reported at line 1. ADR-177 says why; the four cases hold both builds to the same bytes, and `validate-yaml-syntax-entries` now says "a value is missing" where it printed the parser's "did not find expected node content".
+Fix: a table the same in both builds (`internal/source/syntax.go`,
+`swift/Sources/SpecArchKit/Syntax.swift`, held equal by
+`TestSwiftSyntaxTablesMatch`) gives every parser message a class and each
+class a sentence. The parser's message is the problem's detail, printed on
+standard error as
+`<file>:<line>:<column>: yaml parser (<parser>): <message>`. Both builds
+read each flow collection's text for two things. One is a tag that runs into
+`,` `[` `]` `{` or `}`. The other is a `?` that is not a key's. They refuse
+them as yaml_syntax at the collection's first line, after a parse or to
+classify a refusal. The Swift build reads a byte that is not UTF-8 as
+U+FFFE, which libyaml refuses. It reads a collection's flow style from the
+text, since Yams keeps the style of a collection's end event. A flow
+collection on line 1 is reported at line 1. ADR-177 says why. The four cases
+hold both builds to the same bytes. `validate-yaml-syntax-entries` now says
+"a value is missing" where it printed "did not find expected node content".
 
 ## BUG-057 — validate: list_of, limits and separation of duties read an integer written in another base or with underscores unlike the schema check
 
@@ -825,18 +1406,31 @@ Fix: a table the same in both builds (`internal/source/syntax.go`, `swift/Source
 - Closed: 2026-10-22, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-057`
 
-The schema check reads `0x64`, `0o144`, `0b1100100`, `1_00` and `0144` as the integer 100 (ADR-174 to ADR-176), but the checks after it read the text again with a decimal conversion of their own:
+The schema check reads `0x64`, `0o144`, `0b1100100`, `1_00` and `0144` as
+the integer 100 (ADR-174 to ADR-176). But later checks read the text again
+with their own decimal conversion:
 
 - `pageSize: { default: 20, maximum: 0x64 }` (or `0o144`, `0b1100100`, `1_00`) gave "list_of: the default page of 20 is above the maximum of 0"; `0144` was read as 144, not 100;
-- a rate's `burst` in any of these forms was read as 0, "below the requests the rate allows", and a `requests` so written was 0, so a burst below it was not reported;
+- A rate's `burst` in any of these forms was read as 0, "below the requests
+  the rate allows". A `requests` so written was 0, so a burst below it was
+  not reported;
 - a separation-of-duties `cardinality` so written was skipped, so a cardinality above the number of permissions was not reported;
-- the int64 bounds of unsafe_integer, a decimal's scale in expressions and a handler record's lines were read the same way in Go, and by `Int(...)` or `Decimal(string:)` in Swift, and the Swift build's idiom rows read a field's maxLength and precision from the text.
+- The int64 bounds of unsafe_integer, a decimal's scale in expressions and a
+  handler record's lines were read the same way in Go. Swift used `Int(...)`
+  or `Decimal(string:)`, and its idiom rows read a field's maxLength and
+  precision from text.
 
 Expected: every check reads an integer as the schema check does.
 
 To repeat: in a copy of `examples/library-lending/spec`, write `maximum: 0x64` in `design/paths/paths.yaml` line 15 and run `specarch validate`.
 
-Fix: one reader per build, `source.Int` in Go and `intValue` in Swift, gives a design's integer by its YAML tag, as the schema check and the model read it; every check that compares or counts an integer reads it there, and a value that is no integer is left to the schema check instead of being read as 0. ADR-178 says why; `validate-integer-forms` holds both builds to the same bytes, and `TestIntegerForms` holds every reader over the library lending example to the result of the decimal value.
+Fix: one reader per build, `source.Int` in Go and `intValue` in Swift, gives
+a design's integer by its YAML tag. The schema check and model read it the
+same way. Every check that compares or counts an integer reads it there. A
+value that is no integer is left to the schema check instead of being read
+as 0. ADR-178 says why. `validate-integer-forms` holds both builds to the
+same bytes. `TestIntegerForms` holds every reader over the library lending
+example to the decimal value's result.
 
 ## BUG-058 — validate and document: a derived case name keeps an integer as written, so tests that cover it by its value stop matching
 
@@ -844,13 +1438,20 @@ Fix: one reader per build, `source.Int` in Go and `intValue` in Swift, gives a d
 - Closed: 2026-10-22, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-058`
 
-With `maxLength: 2_00` on a query parameter the derived cases were "q longer than 2_00 characters" and "q of 2_00 characters", so the tests that cover "q longer than 200 characters" and "q of 200 characters" were reported as test_case errors. The same held for a minimum, maximum, minItems, maxItems, page size maximum, maxRequestBytes, rate requests and a child row maximum, and the technical specification, manual and site printed the written text.
+With `maxLength: 2_00` on a query parameter the derived cases were "q longer
+than 2_00 characters" and "q of 2_00 characters". So tests covering "q
+longer than 200 characters" and "q of 200 characters" were reported as
+test_case errors. The same held for minimum, maximum, minItems, maxItems,
+page size maximum, maxRequestBytes, rate requests and a child row maximum.
+The technical specification, manual and site printed the written text.
 
 Expected: a case name and a document say the integer's value in decimal.
 
 To repeat: in a copy of `examples/library-lending/spec`, write `maxLength: 2_00` in `design/paths/paths.yaml` line 12 and run `specarch validate`.
 
-Fix: the derived cases in both builds, and the documents, say the integer through `source.IntText` (Go) and `intText` (Swift), its value in decimal; a float keeps its written text (ADR-178).
+Fix: both builds' derived cases, and the documents, say the integer through
+`source.IntText` (Go) and `intText` (Swift), its decimal value. A float
+keeps its written text (ADR-178).
 
 ## BUG-059 — validate: a deployment's clients, which hold each client's client_id, are refused as a key of the specification
 
@@ -858,7 +1459,11 @@ Fix: the derived cases in both builds, and the documents, say the integer throug
 - Closed: 2026-10-24, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-059`
 
-An implementation file whose deployment gave `clients: { desk-web: { clientId: desk-web-test } }`, as the schema and ADR-106 describe, was refused with `design_key: clients belongs to the specification, not to one implementation`, in both builds, so no deployment could give a client's client_id.
+An implementation file whose deployment gave
+`clients: { desk-web: { clientId: desk-web-test } }`, as the schema and
+ADR-106 describe, was refused in both builds. The error was
+`design_key: clients belongs to the specification, not to one implementation`.
+So no deployment could give a client's client_id.
 
 Expected: `deployments.<environment>.clients` is read as the schema says; `clients` elsewhere in an implementation file is still a design key.
 
@@ -872,13 +1477,30 @@ Fix: the boundary check of both builds passes `clients` directly under a deploym
 - Closed: 2026-10-24, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-060`
 
-A flow step with no `event` was reported twice: `schema: event is missing; add it here` at the step, as expected, and `specarch.yaml:1:1: error: /flows/<flow>/steps/<n>/event: flow: page <page> , so it does not raise ` with nothing after "raise", at the first line of the file, which the step does not own. The flow check (`checkFlows`, `internal/validate/ui.go` and `swift/Sources/SpecArchKit/UI.swift`) looked the event up with no guard for a missing one, and a diagnostic on a missing node is placed at line 1. The same function had two more: a step with no `page` gave ` is not a page of the specification` at 1:1 beside `page is missing`, and a step with `event: action` and no `action` gave `has no action labelled , so it does not raise the action ` beside `action is missing`. A misspelt event was already dropped as an echo of the schema error at the same pointer; a missing key is reported at the step, so nothing dropped these.
+A flow step with no `event` was reported twice. One report was
+`schema: event is missing; add it here` at the step, as expected. The other
+was
+`specarch.yaml:1:1: error: /flows/<flow>/steps/<n>/event: flow: page <page> , so it does not raise `
+with nothing after "raise". It pointed at the first line of the file, which
+the step does not own. The flow check (`checkFlows`,
+`internal/validate/ui.go` and `swift/Sources/SpecArchKit/UI.swift`) looked
+the event up with no guard for a missing one. A diagnostic on a missing node
+is placed at line 1. The same function had two more. A step with no `page`
+gave ` is not a page of the specification` at 1:1 beside `page is missing`.
+A step with `event: action` and no `action` gave
+`has no action labelled , so it does not raise the action ` beside
+`action is missing`. A misspelt event was already dropped as an echo of the
+schema error at the same pointer. A missing key is reported at the step, so
+nothing dropped these.
 
 Expected: the schema error alone, at the step, in both builds.
 
 To repeat: in a copy of `spec/tests/validate-flows/specarch.yaml`, take `event: submitted` off the first step of `register-a-member` and run `specarch validate`.
 
-Fix: `checkFlows` in both builds skips the lookups of a step whose `page` or `event` is missing, or whose `event` is action with no `action`; the schema reports each. Case `validate-flow-step-missing-key` holds all three to the one schema error each, at the step.
+Fix: `checkFlows` in both builds skips the lookups of a step with no `page`
+or `event`, or with `event: action` and no `action`. The schema reports
+each. Case `validate-flow-step-missing-key` holds all three to the one
+schema error each, at the step.
 
 ## BUG-061 — generate ui: server/settings.ts writes empty paging names when the specification has no listOf
 
@@ -886,28 +1508,67 @@ Fix: `checkFlows` in both builds skips the lookups of a step whose `page` or `ev
 - Closed: 2026-10-25, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-061`
 
-With `settings.server` in the ui target and no `listOf` anywhere in the specification, specarch-gen-ui-typescript wrote `server/settings.ts` with `wire: { page: "", pageSize: "", items: "", totalItems: "", totalPages: "" }` (`internal/genuits/server.go`, the `wire` member, from `ListNames` in `internal/genscreens/lists.go`), and `tests/server.test.ts` built its paging query from those names. The names come from the paginated-list idiom, which `specarch generate` hands a plug-in only when the specification uses `listOf` (`reads: [listOf]`), so a specification that lists nothing itself gave the plug-in no idiom and the generator wrote the names empty, saying nothing. Visible in the golden `spec/tests/generate-ui-typescript-estate-picker`, whose derived test only failed; a specification with `settings.server.pages` and no `listOf` had a route page by empty names, and its own `tests/server.test.ts` failed on the page test, since the three envelope members collided on one empty key.
+With `settings.server` in the ui target and no `listOf` anywhere,
+specarch-gen-ui-typescript wrote `server/settings.ts` with
+`wire: { page: "", pageSize: "", items: "", totalItems: "", totalPages: "" }`.
+That is `internal/genuits/server.go`, the `wire` member, from `ListNames` in
+`internal/genscreens/lists.go`. `tests/server.test.ts` built its paging
+query from those names. The names come from the paginated-list idiom, which
+`specarch generate` hands a plug-in only when the specification uses
+`listOf` (`reads: [listOf]`). So a specification that lists nothing itself
+gave the plug-in no idiom. The generator wrote the names empty and said
+nothing. This shows in the golden
+`spec/tests/generate-ui-typescript-estate-picker`, whose derived test only
+failed. A specification with `settings.server.pages` and no `listOf` had a
+route page by empty names. Its own `tests/server.test.ts` failed on the page
+test, since the three envelope members collided on one empty key.
 
 Expected: the names on the wire, as the idiom gives them and the wire-name rule maps them, in every `server/settings.ts`; nothing empty.
 
 To repeat: in a copy of `spec/tests/generate-ui-typescript-paged-whole/project`, run `specarch generate ui --unapproved project` and read `web/server/settings.ts`.
 
-Fix: `specarch generate` hands the ui target's plug-ins the paginated-list idiom whether or not the design has a `listOf` (`validate.IdiomUsesWith`, `pluginIdioms` in `cmd/specarch/generate.go`), for the implementation files and the dependencies alike; the file's exclusion or override still applies. The other writers of these names, the list page and the picker in `internal/genscreens` and `internal/genui`, already refused when they were missing and are unchanged. The case `generate-ui-typescript-paged-whole` gives a specification with no `listOf` and a server-paged route, and its generated test passes under node.
+Fix: `specarch generate` hands the ui target's plug-ins the paginated-list
+idiom whether or not the design has a `listOf`. That is
+`validate.IdiomUsesWith` and `pluginIdioms` in `cmd/specarch/generate.go`,
+for implementation files and dependencies alike. The file's exclusion or
+override still applies. The other writers of these names, the list page and
+the picker in `internal/genscreens` and `internal/genui`, already refused
+when they were missing and are unchanged. The case
+`generate-ui-typescript-paged-whole` gives a specification with no `listOf`
+and a server-paged route, and its generated test passes under node.
 
 
 ## BUG-062 — generate: a reference inside another module's element resolves through this specification's dependency names
 
-- Reported: 2026-10-24, found while generating a module whose field is typed by a schema of another module that types a field of its own by a third module, against 0.7.5
+- Reported: 2026-10-24, against 0.7.5. One module's schema typed another
+  module's field. That schema types its own field by a third module.
 - Closed: 2026-10-25, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-062`
 
-`internal/xref` imported another module's schema, entity or enum and then what that element names, but looked a reference such as `streets#/schemas/Street` inside the copy up among this specification's dependency keys, since the plug-in request carried only the modules this specification names. With loans typing a field by `customer-registry#/schemas/Address`, and the registry's Address typing its street through its dependency `streets` on `places`, `specarch generate openapi` on loans exited 0 and wrote `$ref: '#/components/schemas/Street'`, a component the document does not have, with no diagnostic; the same happened when `places` was not in the run. Had loans named another module `streets`, the registry's reference would have resolved into that module.
+`internal/xref` imported another module's schema, entity or enum and then
+what that element names. But it looked a reference such as
+`streets#/schemas/Street` inside the copy up among this specification's
+dependency keys. The plug-in request carried only the modules this
+specification names. Loans typed a field by
+`customer-registry#/schemas/Address`, and the Address typed its street
+through its dependency `streets` on `places`. `specarch generate openapi` on
+loans exited 0 and wrote `$ref: '#/components/schemas/Street'`, a component
+the document lacks, with no diagnostic. The same happened when `places` was
+not in the run. Had loans named another module `streets`, the registry's
+reference would have resolved into that module.
 
 Expected: the reference means what the registry's own dependency says, and a module the run does not give is an error at the entry.
 
 To repeat: in a copy of `spec/tests/generate-openapi-estate-reference-chain`, built before this fix, run `specarch generate openapi --unapproved --estate project/specarch-estate.yaml project/loans` and read the street in `project/openapi/openapi.yaml`.
 
-Fix: ADR-185. Each dependency in the plug-in request carries its own dependencies with the specification and version each names, and the request carries `modules`, the specifications of the run the dependencies reach through their own, by `info.name`; `internal/xref` resolves a reference inside a copy through the dependencies of the module it came from, and reports a module the run does not give as `reference` at the entry, naming the module chain. Cases `generate-openapi-estate-reference-chain`, `-declared` and `-refused`, and `generate-sql-estate-reference-chain`.
+Fix: ADR-185. Each dependency in the plug-in request carries its own
+dependencies with the specification and version each names. The request
+carries `modules`, the specifications of the run the dependencies reach, by
+`info.name`. `internal/xref` resolves a reference inside a copy through the
+dependencies of the module it came from. It reports a module the run does
+not give as `reference` at the entry, naming the module chain. Cases
+`generate-openapi-estate-reference-chain`, `-declared` and `-refused`, and
+`generate-sql-estate-reference-chain`.
 
 ## BUG-063 — validate: a flow step with no event is also told its action is missing
 
@@ -921,7 +1582,16 @@ Expected: `event is missing` alone, in both builds and in an editor that loads t
 
 To repeat: in a copy of `spec/tests/validate-flow-step-missing-key/specarch.yaml`, built before this fix, run `specarch validate .` and read the errors at `/flows/missing-keys/steps/3`.
 
-Fix: the `if` also requires `event`, so `action` is required only of a step whose event is `action`; the `else`, which refuses `action` beside another event, holds only when `event` is there, so a step with no event and an action is not told its action is not allowed either. No file is accepted or refused that was not before, since `event` is required anyway: `TestFlowStepAcceptsWhatItDid` (`internal/validate/flow_step_schema_test.go`) checks the rule against the old one for every combination of page, event, action and an `x-` key. The fragment schema and the Swift embed follow; case `validate-flow-step-missing-key` gives the bare step.
+Fix: the `if` also requires `event`, so `action` is required only of a step
+whose event is `action`. The `else`, which refuses `action` beside another
+event, holds only when `event` is there. So a step with no event and an
+action is not told its action is not allowed either. No file is accepted or
+refused that was not before, since `event` is required anyway.
+`TestFlowStepAcceptsWhatItDid`
+(`internal/validate/flow_step_schema_test.go`) checks the rule against the
+old one for every combination of page, event, action and an `x-` key. The
+fragment schema and the Swift embed follow; case
+`validate-flow-step-missing-key` gives the bare step.
 
 ## BUG-064 — validate: the two builds read date() of an instant written with an offset other than Z on different days
 
@@ -929,13 +1599,39 @@ Fix: the `if` also requires `event`, so `action` is required only of a step whos
 - Closed: 2026-10-27, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-064`
 
-`date()` of an instant in an expression, evaluated over an algorithm's worked examples and a test's records, took the calendar date at the offset the instant was written with in the Go build (`internal/expr/eval.go`) and in UTC in the Swift build (`swift/Sources/SpecArchKit/ExprEval.swift`): `date(timestamp("2026-10-27T03:00:00+07:00"))` gave the 27th in one and the 26th in the other, against the rule that both builds print the same output. The Go build also printed such an instant with the offset it was written with, where the Swift build printed it in `Z`. No file in the repository held such a value.
+`date()` of an instant in an expression is evaluated over an algorithm's
+worked examples and a test's records. The Go build (`internal/expr/eval.go`)
+took the date at the instant's written offset. The Swift build
+(`swift/Sources/SpecArchKit/ExprEval.swift`) took it in UTC. So
+`date(timestamp("2026-10-27T03:00:00+07:00"))` gave the 27th in one and the
+26th in the other. That breaks the rule that both builds print the same
+output. The Go build also printed such an instant with the offset it was
+written with, where the Swift build printed it in `Z`. No file in the
+repository held such a value.
 
-Expected: one date in both builds, the one the specification means: the instant's calendar date in the specification's `timeZone`, and in UTC when it declares none, which is then said at the call.
+Expected: one date in both builds, the one the specification means. That is
+the instant's date in the specification's `timeZone`. Without one it is UTC,
+which is then said at the call.
 
-To repeat: in a copy of `spec/tests/validate-time-zone-missing`, built before this fix, run `specarch validate .` with the Go build and with the Swift build and compare the lines at `/algorithms/calendarDay`.
+To repeat: in a pre-fix copy of `spec/tests/validate-time-zone-missing`, run
+`specarch validate .` with the Go and Swift builds. Compare the lines at
+`/algorithms/calendarDay`.
 
-Fix: ADR-193's rule for `date()`, built. The design has the root key `timeZone`, a name of the IANA Time Zone Database spelled as the database spells it (`schema/specarch-design-1.0.schema.json`, `rootOnly` in both builds), and the rule `time_zone`: a name the database does not hold is an error at the key, and a `date()` of an instant in a specification that declares none is a warning at the call, since a 1.0 file may hold it. Both evaluators take the zone and give the instant's date in it; the Go build keeps every instant in UTC, so both print `2026-10-26T20:00:00Z` for one instant however it was written. A name is read the same on every host: its form is checked first, and a name a folder of the host's database holds in another spelling, or one a platform's own library knows beyond the database (`PST`, `GMT+7`), is refused in both builds. Cases `validate-time-zone`, `validate-time-zone-missing` and `validate-time-zone-unknown`; the library lending example declares `timeZone: UTC`, the zone for an example that names no place, and keeps every reading it had.
+Fix: ADR-193's rule for `date()`, built. The design has the root key
+`timeZone`, a name of the IANA Time Zone Database spelled as the database
+spells it. That is `schema/specarch-design-1.0.schema.json`, `rootOnly` in
+both builds. The rule `time_zone` makes a name the database lacks an error
+at the key. A `date()` of an instant in a specification with none is a
+warning at the call, since a 1.0 file may hold it. Both evaluators take the
+zone and give the instant's date in it. The Go build keeps every instant in
+UTC, so both print `2026-10-26T20:00:00Z` for one instant however it was
+written. A name is read the same on every host. Its form is checked first.
+Both builds refuse a name a host's database folder holds in another
+spelling. They also refuse one a platform library knows beyond the database
+(`PST`, `GMT+7`). The cases are `validate-time-zone`,
+`validate-time-zone-missing` and `validate-time-zone-unknown`. The library
+lending example declares `timeZone: UTC`, the zone for an example that names
+no place, and keeps every reading it had.
 
 ## BUG-065 — decide: the line for a blocked decision suggests origin decided, which validate refuses
 
@@ -949,7 +1645,14 @@ Expected: decide's line for a blocked decision names a link validate accepts.
 
 To repeat: in a copy of `spec/tests/decide-blocks-decision/project`, built before this fix, run `specarch decide Q-1 --by owner --answer "PostgreSQL holds the loans." --source owner-answer project`, follow the line it prints, and run `specarch validate project`.
 
-Fix: ADR-208. decide writes `restsOn` with each blocked decision in the new record and prints that the blocked decision keeps its own origin, or is superseded by the new record when the answer replaces it; the consequences say the record rests on it. On a meta-model before 1.0, which has no `restsOn`, it writes none and says to add it after `specarch upgrade`. validate's rule is unchanged. Cases `decide-blocks-decision`, `decide-blocks-decision-earlier` and `validate-decision-rests-on-blocked`.
+Fix: ADR-208. decide writes `restsOn` with each blocked decision in the new
+record. It prints that the blocked decision keeps its own origin. When the
+answer replaces the decision, it prints that the new record supersedes it.
+The consequences say the record rests on it. On a meta-model before 1.0,
+which has no `restsOn`, it writes none and says to add it after
+`specarch upgrade`. validate's rule is unchanged. Cases
+`decide-blocks-decision`, `decide-blocks-decision-earlier` and
+`validate-decision-rests-on-blocked`.
 
 ## BUG-066 — idioms: `--` before a folder is refused as an option
 
@@ -957,13 +1660,22 @@ Fix: ADR-208. decide writes `restsOn` with each blocked decision in the new reco
 - Closed: 2026-11-01, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-066`
 
-`specarch idioms -- <folder>` exited 2 with `specarch idioms has no option --`, and `specarch idioms diff -- <idiom> <folder>` with `-- is not an idiom SpecArch ships`, although every command's conventions (`specarch help conventions`, the agent guide, `capabilities --json`) say that the arguments after `--` are paths, even when they start with `-`. Every other command that takes a path took `--`.
+`specarch idioms -- <folder>` exited 2 with
+`specarch idioms has no option --`.
+`specarch idioms diff -- <idiom> <folder>` exited with
+`-- is not an idiom SpecArch ships`. Yet every command's conventions say
+that the arguments after `--` are paths, even when they start with `-`.
+Those are `specarch help conventions`, the agent guide and
+`capabilities --json`. Every other command that takes a path took `--`.
 
 Expected: `--` ends the options of both commands, and a folder after it is read as a folder.
 
 To repeat: built before this fix, run `specarch idioms -- examples/library-lending` from the repository root.
 
-Fix: both commands read their arguments through one function, `pathsAfterDash` (`cmd/specarch/idioms.go`), which takes every argument after `--` as given and refuses one before it that starts with `-`, naming `--` as the way to give such a path.
+Fix: both commands read their arguments through one function,
+`pathsAfterDash` (`cmd/specarch/idioms.go`). It takes every argument after
+`--` as given. It refuses one before it that starts with `-`, naming `--` as
+the way to give such a path.
 
 ## BUG-067 — capabilities --json: document's target is a $ref no program can resolve
 
@@ -971,13 +1683,23 @@ Fix: both commands read their arguments through one function, `pathsAfterDash` (
 - Closed: 2026-11-01, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-067`
 
-The `document` tool of `specarch capabilities --json` gave its `target` input the schema `{"$ref": "#/enums/DocumentTarget", "description": ""}`: the reference, copied from the command's definition, points into SpecArch's own specification, which the listing does not hold, so a client checking the inputs against the schema, as an MCP client does, could not resolve it, and the input had no description.
+The `document` tool of `specarch capabilities --json` gave its `target`
+input the schema `{"$ref": "#/enums/DocumentTarget", "description": ""}`.
+The reference, copied from the command's definition, points into SpecArch's
+own specification, which the listing does not hold. So a client checking
+inputs against the schema, as an MCP client does, could not resolve it, and
+the input had no description.
 
 Expected: every inputSchema of the listing stands alone, an enum's values written in it, and every input described.
 
 To repeat: built before this fix, run `specarch capabilities --json` and read `tools[name=document].inputSchema.properties.target`.
 
-Fix: the program embeds `spec/design/enums` beside the command definitions, and reading the definitions gives a schema that refers to an enum of the design that enum's type and values in place of the reference (`internal/capability/command.go`); a reference to an enum the folder does not hold fails the read, so the tests fail. The target argument of `spec/design/commands/document.yaml` has its description. `TestMCPToolsAreTheListing` fails on any `$ref` left in a tool's schema.
+Fix: the program embeds `spec/design/enums` beside the command definitions.
+Reading them gives a schema that refers to a design enum that enum's type
+and values in place of the reference (`internal/capability/command.go`). A
+reference to an enum the folder lacks fails the read, so the tests fail. The
+target argument of `spec/design/commands/document.yaml` has its description.
+`TestMCPToolsAreTheListing` fails on any `$ref` left in a tool's schema.
 
 ## BUG-068 — conformance record run drops the expected hand-written document of five document cases
 
@@ -985,13 +1707,30 @@ Fix: the program embeds `spec/design/enums` beside the command definitions, and 
 - Closed: 2026-11-03, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-068`
 
-A run of the Go conformance suite with `SPECARCH_CONFORMANCE_RECORD=1` deleted `expected/project/specarch.md` from `document-entity-diagram`, `document-pages-flowchart`, `document-permissions-table`, `document-sequence-diagram` and `document-state-diagram`, and `git status` showed the five files gone. The record writes `expected/` afresh with the files the run changed or added, and in those five cases the hand-written document's region already held the filled diagram or table, so the run rewrote the file to the bytes it had and the record left it out. The comparison passed either way, so the five tests never showed the region being filled, which is what their `then` says.
+A run of the Go conformance suite with `SPECARCH_CONFORMANCE_RECORD=1`
+deleted `expected/project/specarch.md` from `document-entity-diagram`,
+`document-pages-flowchart`, `document-permissions-table`,
+`document-sequence-diagram` and `document-state-diagram`, and `git status`
+showed the five files gone. The record writes `expected/` afresh with the
+files the run changed or added. In those five cases the hand-written
+document's region already held the filled diagram or table. So the run
+rewrote the file to the same bytes and the record left it out. The
+comparison passed either way, so the five tests never showed the region
+being filled, which is what their `then` says.
 
-Expected: a record run of a passing suite leaves every case as it is committed, and each of the five cases shows the run filling the region.
+Expected: a record run of a passing suite leaves every case as committed.
+Each of the five cases shows the run filling the region.
 
 To repeat: before this fix, run `SPECARCH_CONFORMANCE_RECORD=1 go test ./cmd/specarch -run TestConformance` and `git status`.
 
-Fix: the five hand-written documents hold `old text` between their markers, as `document-marker-unclosed` does, so `expected/project/specarch.md` is what the run writes and the record keeps it. `TestConformance` refuses an `expected/` file equal to the case's input of the same name, naming the file, why (a record run drops it) and the fix, so a record run of a passing suite is a no-op by construction: every expected file differs from its input and is written again, and every other file equals its input and is left out. The rule is in the Go implementation file's testing section.
+Fix: the five hand-written documents hold `old text` between their markers,
+as `document-marker-unclosed` does, so `expected/project/specarch.md` is
+what the run writes and the record keeps it. `TestConformance` refuses an
+`expected/` file equal to the case's input of the same name. It names the
+file, why (a record run drops it) and the fix. So a record run of a passing
+suite is a no-op by construction. Every expected file differs from its input
+and is written again. Every other file equals its input and is left out. The
+rule is in the Go implementation file's testing section.
 
 ## BUG-069 — Open Dependabot and CodeQL alerts on the public repository: test-fixture next and nuxt versions, and a vendored typescript-go conversion
 
@@ -999,13 +1738,37 @@ Fix: the five hand-written documents hold `old text` between their markers, as `
 - Closed: 2026-11-03, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-069`
 
-The repository showed 93 open Dependabot alerts (9 critical, 34 high, 41 medium, 9 low), every one for `next` or `nuxt` in three test-fixture manifests that `specarch extract pages` reads as input and that nothing installs or runs: `spec/tests/extract-pages-next-api-facts/repo/web/package.json` (`next` 16.0.0, 41 alerts), `spec/tests/extract-pages-next-pages-router/site/package.json` (`next` 15.5.4, 35 alerts) and `spec/tests/extract-pages-nuxt-pages/site/package.json` (`nuxt` 4.1.2, 17 alerts); and one open CodeQL warning, `go/incorrect-integer-conversion` (alert 6) in `third_party/typescript-go/jsnum/jsnum.go`, the copy of the TypeScript compiler that `tools/typescript-go/pull.sh` makes. None reaches the program, but a public repository with that many open alerts reads as unsafe to anyone who looks.
+The repository showed 93 open Dependabot alerts (9 critical, 34 high, 41
+medium, 9 low). Every one was for `next` or `nuxt` in three test-fixture
+manifests that `specarch extract pages` reads and nothing installs or runs.
+They are `spec/tests/extract-pages-next-api-facts/repo/web/package.json`
+(`next` 16.0.0, 41 alerts) and
+`spec/tests/extract-pages-next-pages-router/site/package.json` (`next`
+15.5.4, 35 alerts). The third is
+`spec/tests/extract-pages-nuxt-pages/site/package.json` (`nuxt` 4.1.2, 17
+alerts). There was also one open CodeQL warning,
+`go/incorrect-integer-conversion` (alert 6). It is in
+`third_party/typescript-go/jsnum/jsnum.go`, the compiler copy
+`tools/typescript-go/pull.sh` makes. None reaches the program, but a public
+repository with that many open alerts reads as unsafe to anyone who looks.
 
 Expected: no open alert, or only dismissed ones, each with its reason recorded.
 
 To repeat: `gh api --paginate 'repos/SpecArch/specarch/dependabot/alerts?state=open&per_page=100'` and `gh api 'repos/SpecArch/specarch/code-scanning/alerts?state=open'`.
 
-Fix: each fixture names the latest release of its framework's line, `next` 16.4.4, `next` 15.5.28 and `nuxt` 4.6.4, each at or above the highest first-patched version the alerts name (16.4.1, 15.5.28 and 4.6.2), so every alert's range is left. The cases keep testing what they did: the router is read from the dependency's name, never its version. The fixture commit each case's expected output names changed with the manifest, and the `facts.json` of `extract-pages-next-api-facts` names that commit too, so the three cases were recorded again and the dump's commit set to the new one. Dependabot closes its alerts by itself once the manifests on `main` are outside the ranges. The CodeQL alert was dismissed as "won't fix" with the reason: the copy is upstream's `typescript/v7.0.2`, the only release upstream has; upstream `main` has the same `jsnum.go`; nothing in the copy is edited by hand, so the finding is upstream's to fix and a later pull takes its fix.
+Fix: each fixture names the latest release of its framework's line: `next`
+16.4.4, `next` 15.5.28 and `nuxt` 4.6.4. Each is at or above the highest
+first-patched version the alerts name (16.4.1, 15.5.28 and 4.6.2), so every
+alert's range is left. The cases keep testing what they did: the router is
+read from the dependency's name, never its version. The fixture commit each
+case's expected output names changed with the manifest. The `facts.json` of
+`extract-pages-next-api-facts` names that commit too. So the three cases
+were recorded again and the dump's commit set to the new one. Dependabot
+closes its alerts by itself once the manifests on `main` are outside the
+ranges. The CodeQL alert was dismissed as "won't fix". The copy is
+upstream's `typescript/v7.0.2`, the only release upstream has. Upstream
+`main` has the same `jsnum.go`. Nobody edits the copy by hand, so upstream
+must fix the finding and a later pull takes the fix.
 
 ## BUG-070 — generate tests in Dart imports the library unused when every design test has a body written by hand
 
@@ -1013,13 +1776,30 @@ Fix: each fixture names the latest release of its framework's line, `next` 16.4.
 - Closed: 2026-11-04, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-070`
 
-`specarch-gen-tests-dart` wrote `import 'specarch_design.dart';` into `specarch_design_test.dart` whatever its tests named. When every design test leaves its body to be written by hand and stores no record, as the reading room's in `examples/estate` do, no line of the file names a value, a check or `mappingHarness`, and `dart analyze --fatal-infos` failed on the generated file with `warning - test/specarch_design_test.dart:8:8 - Unused import: 'specarch_design.dart'`. A project cannot change a generated file, so its strict analyzer run failed until it left the file out.
+`specarch-gen-tests-dart` wrote `import 'specarch_design.dart';` into
+`specarch_design_test.dart` whatever its tests named. Some design tests
+leave their body to be hand-written and store no record, as the reading
+room's in `examples/estate` do. Then no line of the file names a value, a
+check or `mappingHarness`. `dart analyze --fatal-infos` failed on the
+generated file with
+`warning - test/specarch_design_test.dart:8:8 - Unused import: 'specarch_design.dart'`.
+A project cannot change a generated file, so its strict analyzer run failed
+until it left the file out.
 
 Expected: the generated test file has no unused import, and `dart analyze --fatal-infos` is clean on it for any specification.
 
 To repeat: built before this fix, run `specarch generate tests --unapproved` on `spec/tests/generate-tests-dart-hand-written-bodies/project` and `dart analyze --fatal-infos` on the output beside a harness file.
 
-Fix: `GenerateDart` (`internal/gentests/dart.go`) writes `main` first and notes what each of its lines names: `test` and `group` from the framework, `newHarness` and the bodies from the harness file, and `Value`, the checks and `mappingHarness` from the library. Each import is written only when its code is named, so a file whose tests all have hand-written bodies imports the framework and the harness alone, and one whose tests all do not apply imports nothing. ADR-041 says so. The conformance case `generate-tests-dart-hand-written-bodies` shows the file, and `TestHandWrittenBodiesDartAnalyzes` analyzes it with infos fatal, and the file of a specification whose tests all do not apply.
+Fix: `GenerateDart` (`internal/gentests/dart.go`) writes `main` first and
+notes what each line names. That is `test` and `group` from the framework,
+`newHarness` and the bodies from the harness file, and `Value`, the checks
+and `mappingHarness` from the library. Each import is written only when its
+code is named. So a file whose tests all have hand-written bodies imports
+the framework and harness alone, and one whose tests all do not apply
+imports nothing. ADR-041 says so. The conformance case
+`generate-tests-dart-hand-written-bodies` shows the file.
+`TestHandWrittenBodiesDartAnalyzes` analyzes it with infos fatal, and also
+the file of a specification whose tests all do not apply.
 
 ## BUG-071 — `go test ./cmd/specarch` leaves a specarch-plugins-* folder of about 120 MB in the temporary folder after every run
 
@@ -1027,13 +1807,39 @@ Fix: `GenerateDart` (`internal/gentests/dart.go`) writes `main` first and notes 
 - Closed: 2026-11-04, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-071`
 
-Every run of `go test ./cmd/specarch` left a `specarch-plugins-<n>` folder in the temporary folder (`/tmp` on Linux, `$TMPDIR` on macOS), holding every plug-in the run built, about 120 MB. Ten such folders, about 1.2 GB from one afternoon's runs, were among what filled a test runner's disk, and later runs there failed with `no space left on device`. The tests built the plug-ins once per run into a folder made with `os.MkdirTemp("", "specarch-plugins-")` in `buildPlugin` (`cmd/specarch/conformance_test.go`), and nothing removed it: not after a passing run, a failing one or a panic.
+Every run of `go test ./cmd/specarch` left a `specarch-plugins-<n>` folder
+in the temporary folder. That is `/tmp` on Linux and `$TMPDIR` on macOS. It
+held every plug-in the run built, about 120 MB. Ten such folders, about 1.2
+GB from one afternoon's runs, were among what filled a test runner's disk,
+and later runs there failed with `no space left on device`. The tests built
+the plug-ins once per run into a folder made with
+`os.MkdirTemp("", "specarch-plugins-")` in `buildPlugin`
+(`cmd/specarch/conformance_test.go`). Nothing removed it, after a passing
+run, a failing one or a panic.
 
 Expected: a run, passed, failed or panicked, leaves no `specarch-plugins-*` folder behind.
 
 To repeat: before this fix, `ls -d "${TMPDIR:-/tmp}"/specarch-plugins-*`, then `go test ./cmd/specarch -count=1`, then the same `ls`: one folder more.
 
-Fix: each top-level test that runs plug-ins (`TestConformance`, `TestPluginsAnswerCapabilities`, `TestDryRunWritesNothing`, `TestStep2ReferenceComparesEqual` and the child run of `TestRecordRefusesExpectedEqualToInput`) makes its own plug-in folder with `newPlugins`, which registers its removal with `t.Cleanup` on that test, and passes it to the cases that build into it. Go runs the cleanups of a panicking test and of every test above it before the program stops, so a panic in any case removes the folder too. A single folder for the whole run, removed in `TestMain` after `m.Run`, was not taken: a panic never returns from `m.Run`. The folder keeps the `specarch-plugins-` prefix rather than taking `t.TempDir`'s name after the test, so a sweep of the temporary folder still finds one left by a run that timed out or was killed, the two cases that run no cleanups. The price is that each such test builds the plug-ins it needs again, a cached link of under a second each. `TestPluginFolderRemoved` runs the test binary again as a child with its own `TMPDIR`, once with a case that passes, once with one that fails and once with one that panics, and checks the folder the child built into is gone and no `specarch-plugins-*` folder is left; with the cleanup taken out it fails on all three. The conformance suite's description in the Go implementation file says so.
+Fix: each top-level test that runs plug-ins makes its own plug-in folder
+with `newPlugins` and passes it to its cases. Those tests are
+`TestConformance`, `TestPluginsAnswerCapabilities`,
+`TestDryRunWritesNothing`, `TestStep2ReferenceComparesEqual` and the child
+run of `TestRecordRefusesExpectedEqualToInput`. `newPlugins` registers the
+folder's removal with `t.Cleanup` on that test. Go runs the cleanups of a
+panicking test and every test above it before the program stops. So a panic
+in any case removes the folder too. A single folder for the whole run,
+removed in `TestMain` after `m.Run`, was not taken: a panic never returns
+from `m.Run`. The folder keeps the `specarch-plugins-` prefix rather than
+taking `t.TempDir`'s name. So a sweep of the temporary folder still finds
+one left by a run that timed out or was killed, the cases with no cleanups.
+The price is that each such test builds the plug-ins it needs again, a
+cached link of under a second each. `TestPluginFolderRemoved` runs the test
+binary again as a child with its own `TMPDIR`. It does so once with a
+passing case, once with a failing one and once with a panicking one. It
+checks the child's folder is gone and no `specarch-plugins-*` folder is
+left. With the cleanup taken out it fails on all three. The conformance
+suite's description in the Go implementation file says so.
 
 ## BUG-073 — The state machine design and two of its decisions name 1.4.0 as their release, though nothing of them is built
 
@@ -1041,13 +1847,29 @@ Fix: each top-level test that runs plug-ins (`TestConformance`, `TestPluginsAnsw
 - Closed: 2026-11-04, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-073`
 
-`docs/state-machines.md` (its summary, section 7, step 7 of the build plan in section 11, and section 12.5) and the decision records ADR-192 (title and context) and ADR-194 (why) said the state machines and date-times are carried by release 1.4.0. They are designed and not yet built, apart from the root `timeZone` and `date()` of an instant read in it; neither 1.4.0 nor 1.5.0 carries them. The technical specification, generated from the decisions, repeated the claim.
+`docs/state-machines.md` and the decision records ADR-192 (title and
+context) and ADR-194 (why) said release 1.4.0 carries the state machines and
+date-times. The places are its summary, section 7, step 7 of the build plan
+in section 11, and section 12.5. They are designed and not yet built, apart
+from the root `timeZone` and `date()` of an instant read in it. Neither
+1.4.0 nor 1.5.0 carries them. The technical specification, generated from
+the decisions, repeated the claim.
 
-Expected: each says the state machines are designed, not yet built, and have no release assigned, with no version number; the owner names the release when the work is planned.
+Expected: each says the state machines are designed, not built and assigned
+to no release, with no version number. The owner names the release when the
+work is planned.
 
 To repeat: before this fix, `grep -n "1\.4\.0" docs/state-machines.md spec/design/decisions/ADR-192.yaml spec/design/decisions/ADR-194.yaml` printed seven lines.
 
-Fix: each of the seven places says the step is a minor one with no release assigned yet, and the opening of `docs/state-machines.md` says the state machines and date-times are designed and not yet built, apart from what step 5 of its build plan names as built already, and that the owner names their release when the work is planned. The rule names stay frozen at the release that carries the step. The design text itself is unchanged. `docs/techspec.md` is regenerated by `scripts/regenerate.sh`; no other generated document, the roadmap or the README made the claim (the roadmap's 1.3.0 row already says designed and not yet built).
+Fix: each of the seven places says the step is a minor one with no release
+assigned yet. The opening of `docs/state-machines.md` says the state
+machines and date-times are designed and not built. The exception is what
+step 5 of its build plan names as built. It also says the owner names their
+release when the work is planned. The rule names stay frozen at the release
+that carries the step. The design text itself is unchanged.
+`scripts/regenerate.sh` regenerates `docs/techspec.md`. No other generated
+document, the roadmap or the README made the claim. The roadmap's 1.3.0 row
+already says designed and not yet built.
 
 ## BUG-074 — The refusal of a method call such as x.startsWith() advises a function that does not exist
 
@@ -1057,11 +1879,24 @@ Fix: each of the seven places says the step is a minor one with no release assig
 
 A formula or check that called a function as a method, `code.startsWith("a/")`, was refused with `the method form x.startsWith() is not part of SpecArch expressions; write startsWith(x)`. Written as advised, `startsWith(code, "a/")` was refused with `startsWith is not a function of SpecArch expressions; the functions are int, uint, double, ...`. The first message named a function the subset does not have, so the author followed it and was refused again. The same happened for any name outside the subset, a macro included (`x.exists(y, y > 1)` advised `exists(x)`).
 
-Expected: the advice `write f(x)` only when `f` is a function of the subset (`name.size()`); for any other name, the message says the subset has no such function and names the functions it has.
+Expected: the advice `write f(x)` only when `f` is a subset function
+(`name.size()`). For any other name, the message says the subset has no such
+function and names the functions it has.
 
 To repeat: before this fix, `specarch validate` on a specification whose formula is `code.startsWith("a/")`.
 
-Fix: both validator builds (`internal/expr/parse.go`, `swift/Sources/SpecArchKit/ExprParse.swift`) advise `f(x)` only when `f` is one of the subset's functions; any other method is refused with `the method form x.startsWith() is not part of SpecArch expressions, and startsWith is not a function of them; the functions are int, uint, ...`, the list the refusal of the function form gives. A method given arguments, `total.round(2)`, is advised `write round(x, ...)`, so the place of its arguments is not lost. The design test `validate-expression-method-form` covers the method form and the function form of `startsWith` and the method form of `size`; unit tests in both builds check the four messages, `x.exists()` included. `docs/conventions.md` (Expressions) says when the advice is given. No string-prefix function is added: the subset stays as it is.
+Fix: both validator builds (`internal/expr/parse.go`,
+`swift/Sources/SpecArchKit/ExprParse.swift`) advise `f(x)` only when `f` is
+a subset function. Any other method is refused with
+`the method form x.startsWith() is not part of SpecArch expressions, and startsWith is not a function of them; the functions are int, uint, ...`.
+That is the list the function form's refusal gives. A method given
+arguments, `total.round(2)`, is advised `write round(x, ...)`, so the place
+of its arguments is not lost. The design test
+`validate-expression-method-form` covers the method and function forms of
+`startsWith` and the method form of `size`. Unit tests in both builds check
+the four messages, `x.exists()` included. `docs/conventions.md`
+(Expressions) says when the advice is given. No string-prefix function is
+added: the subset stays as it is.
 
 ## BUG-075 — specarch diff names no version problem when a specification keeps the version of a released one
 
@@ -1069,13 +1904,37 @@ Fix: both validator builds (`internal/expr/parse.go`, `swift/Sources/SpecArchKit
 - Closed: 2026-11-06, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-075`
 
-When both folders carry the same `info.version`, `specarch diff` leaves the version check out and checks only the coverage (`cmd/specarch/diff.go`, the `oldText == newText` case). That skip is meant for one pre-release compared with itself in a round of acceptance (ADR-224), but it holds for any version, a released one too. So `specarch diff` from the folder of the released 0.1.0 to a working tree still at `info.version: 0.1.0` names no version problem, and a release 0.2.0 whose `info.version` never stepped passes the version step of the release checklist, shipping under the number of the release before it.
+When both folders carry the same `info.version`, `specarch diff` leaves the
+version check out and checks only the coverage (`cmd/specarch/diff.go`, the
+`oldText == newText` case). That skip is meant for one pre-release compared
+with itself in an acceptance round (ADR-224). But it holds for any version,
+released ones too. So `specarch diff` from the released 0.1.0 folder to a
+tree still at `info.version: 0.1.0` names no version problem. A release
+0.2.0 whose `info.version` never stepped then passes the release checklist's
+version step. It ships under the previous release's number.
 
-Expected: when the release record beside the old folder marks the old version released, diff reports the version that never stepped and exits 1; a version not yet released, compared with itself, still has only its coverage checked.
+Expected: when the release record beside the old folder marks the old
+version released, diff reports the unstepped version and exits 1. A version
+not yet released, compared with itself, still has only its coverage checked.
 
-To repeat: a folder at `info.version: 1.0.0` with `records/releases/1.0.0.yaml` at `status: released` beside it, and a copy that adds a value to a public enum and keeps `info.version: 1.0.0`; `specarch diff old/spec new/spec` exits 0 with no `error: version:` line.
+To repeat: make a folder at `info.version: 1.0.0` with
+`records/releases/1.0.0.yaml` at `status: released` beside it. Make a copy
+that adds a value to a public enum and keeps the version.
+`specarch diff old/spec new/spec` exits 0 with no `error: version:` line.
 
-Fix: in the same-version case diff reads the records beside the old folder, and when the release record of exactly that version says `released`, it reports `error: version:` naming that record and the version to step to (the next version the change list needs, at least a patch step), and exits 1; the coverage is still checked. A version whose record is planned, or that has none, compared with itself, keeps only the coverage check, as ADR-224 means. A `withdrawn` release is not counted as spent, since the validator reads it as one that never ships (ADR-061). The old folder's records decide, not the new one's: a round that ends by marking the release released has the approved commit still at `planned`. The test `diff-same-version-released` covers the released case; `diff-same-version` still passes unchanged as the pre-release case. The design of `diff` and the consequences of ADR-224 say the skip holds only for a version not yet released.
+Fix: in the same-version case diff reads the records beside the old folder.
+When that version's release record says `released`, it reports
+`error: version:` and exits 1. It names the record and the next version the
+change list needs, at least a patch step. The coverage is still checked. A
+version whose record is planned, or that has none, compared with itself,
+keeps only the coverage check, as ADR-224 means. A `withdrawn` release is
+not counted as spent, since the validator reads it as one that never ships
+(ADR-061). The old folder's records decide, not the new one's: a round that
+ends by marking the release released has the approved commit still at
+`planned`. The test `diff-same-version-released` covers the released case;
+`diff-same-version` still passes unchanged as the pre-release case. The
+design of `diff` and the consequences of ADR-224 say the skip holds only for
+a version not yet released.
 
 ## BUG-076 — TestReadmeExamples fails when examples/ holds local build folders
 
@@ -1083,13 +1942,32 @@ Fix: in the same-version case diff reads the records beside the old folder, and 
 - Closed: 2026-11-25, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-076`
 
-`go test ./cmd/specarch` failed twice in three runs with `TempDir RemoveAll cleanup: unlinkat .../TestReadmeExamples*/002/.git: directory not empty` (`cmd/specarch/readme_test.go:231`), exit 1. The test copies all of `examples/` with `os.CopyFS`, which takes the folders the repository ignores at its root and that exist only where the examples were built (`web-nextjs/*/node_modules`, `.next`, `ios/.build`: 58,559 files against 881 tracked here), into a new git repository and commits them. A commit of that many objects starts `git gc --auto` in the background, which is still writing `.git` when the test removes its folder.
+`go test ./cmd/specarch` failed twice in three runs with
+`TempDir RemoveAll cleanup: unlinkat .../TestReadmeExamples*/002/.git: directory not empty`
+(`cmd/specarch/readme_test.go:231`), exit 1. The test copies all of
+`examples/` with `os.CopyFS` into a new git repository and commits them.
+That includes ignored folders that exist only where the examples were built
+(`web-nextjs/*/node_modules`, `.next`, `ios/.build`). That is 58,559 files
+against 881 tracked here. A commit of that many objects starts
+`git gc --auto` in the background, which is still writing `.git` when the
+test removes its folder.
 
-Expected: the test passes whatever build folders the checkout holds, as it does on a clean checkout (the Linux runner) and on the third run here.
+Expected: the test passes whatever build folders the checkout holds. It
+already does on a clean checkout (the Linux runner) and on the third run
+here.
 
 To repeat: build the Next.js examples (`node_modules` present), then `go test -count=1 ./cmd/specarch -run TestReadmeExamples`.
 
-Fix: both of the ways the report named. The test copies only the files of `examples/` that `git ls-files` lists, with their permission bits, so a checkout where the examples were built gives it the same tree as a clean one. Where no git repository is around the source (a runner, which gets the tracked files alone) it copies the folder as before. The git commands that set up its own repository run with `gc.auto` 0, so no `git gc --auto` is left writing `.git` when the folder is removed (`GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`, `GIT_CONFIG_VALUE_0`). The owner chose this fix on 2026-11-25, when the bug blocked the finish of the 1.8.2 release on a Mac whose runner was refusing new jobs.
+Fix: both of the ways the report named. The test copies only the files of
+`examples/` that `git ls-files` lists, with their permission bits. So a
+checkout with built examples gives it the same tree as a clean one. Where no
+git repository is around the source (a runner, which gets the tracked files
+alone) it copies the folder as before. Its repository's git setup commands
+run with `gc.auto` 0. So no `git gc --auto` keeps writing `.git` when the
+folder is removed (`GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`,
+`GIT_CONFIG_VALUE_0`). The owner chose this fix on 2026-11-25. The bug then
+blocked the finish of the 1.8.2 release on a Mac whose runner was refusing
+new jobs.
 
 ## BUG-077 — origin_missing asks a menu for an origin its schema refuses
 
@@ -1103,7 +1981,13 @@ Expected: a menu can say where it comes from, and the warning can be followed.
 
 To repeat: on 1.8.2, validate a specification that tracks origin with a menu carrying `origin: stated` and `cites`.
 
-Fix: `menuItem` in the 1.0 design schema takes `why`, `cites`, `origin` and `decidedIn`, at every depth, checked as on any element, and the techspec writes them after the menu. The 0.3 schema stays as it is, so a file on an earlier meta-model is not warned of its menus. The cases are `validate-origin-menus`, `validate-origin-menus-refused`, `validate-origin-menus-earlier-meta-model` and `document-techspec-menu-origin`.
+Fix: `menuItem` in the 1.0 design schema takes `why`, `cites`, `origin` and
+`decidedIn` at every depth. They are checked as on any element, and the
+techspec writes them after the menu. The 0.3 schema stays as it is, so a
+file on an earlier meta-model is not warned of its menus. The cases are
+`validate-origin-menus`, `validate-origin-menus-refused`,
+`validate-origin-menus-earlier-meta-model` and
+`document-techspec-menu-origin`.
 
 ## BUG-078 — origin_missing reads a section that is one object as a map of elements
 
@@ -1118,11 +2002,25 @@ In a specification with `info.tracksOrigin: true`, `checkOriginTracked` (`intern
 
 `originCounts` (`internal/generate/questions.go`) and `namedElements` (`internal/generate/comparison.go`) had other lists, so the counts `gaps` prints and the comparison differed from the warnings.
 
-Expected: each section that is one object is warned of once, at the section, where its schema has `origin`; nothing inside it is; the counts follow the same list.
+Expected: each one-object section is warned of once, at the section, where
+its schema has `origin`. Nothing inside it is warned, and the counts follow
+the same list.
 
-To repeat: on 1.8.3, validate a specification on 1.0.0 with `tracksOrigin: true`, a `caller` with `properties` and an `origin`, a `theme` with `tokens`, and a `session` with no `origin`: it warns at `/caller/properties` and `/theme/tokens`, and not at `/session`.
+To repeat: on 1.8.3, validate a 1.0.0 specification with
+`tracksOrigin: true`. Give it a `caller` with `properties` and `origin`, a
+`theme` with `tokens` and a `session` with no `origin`. It warns at
+`/caller/properties` and `/theme/tokens`, not at `/session`.
 
-Fix: each build has one list of the sections that are one element and whose schema has `origin` (`originSections`: `problem`, `caller`, `tenant`, `securityEvents`, `session`, `signIn`, `release`, `rollback`, `handover`, `signoff`, `backup` and `restore`), warned of once, at the section. `theme` and `accessibility` carry neither `why` nor `cites`, so by ADR-018 they have no origin and are not warned of. In the Go build the counts and the comparison read the same list. The cases are `validate-origin-single-sections`, `validate-origin-single-sections-missing`, `gaps-origin-single-sections` and `document-comparison-origin-single-sections`.
+Fix: each build has one list of the one-element sections whose schema has
+`origin` (`originSections`). They are `problem`, `caller`, `tenant`,
+`securityEvents`, `session`, `signIn`, `release`, `rollback`, `handover`,
+`signoff`, `backup` and `restore`. Each is warned of once, at the section.
+`theme` and `accessibility` carry neither `why` nor `cites`, so by ADR-018
+they have no origin and are not warned of. In the Go build the counts and
+the comparison read the same list. The cases are
+`validate-origin-single-sections`,
+`validate-origin-single-sections-missing`, `gaps-origin-single-sections` and
+`document-comparison-origin-single-sections`.
 
 ## BUG-079 — diff reads a section that is one object as a map of elements
 
@@ -1130,13 +2028,30 @@ Fix: each build has one list of the sections that are one element and whose sche
 - Closed: 2026-12-06, completed
 - Fixed by: the commit on `main` whose message says `Fixes BUG-079`
 
-`singleSections` in `internal/diff/diff.go` takes only `session`, `release`, `rollback`, `handover`, `signoff`, `backup` and `restore` as one object. `problem`, `caller`, `tenant`, `securityEvents`, `signIn`, `accessibility` and `theme` are one object too, and `specarch diff` lists each of their keys as an element: a changed description of the caller is `patch changed #/caller/description`, where a changed timeout of the session is `patch changed #/session`. A change record then has to name the key, not the section.
+`singleSections` in `internal/diff/diff.go` takes only `session`, `release`,
+`rollback`, `handover`, `signoff`, `backup` and `restore` as one object.
+`problem`, `caller`, `tenant`, `securityEvents`, `signIn`, `accessibility`
+and `theme` are one object too. `specarch diff` lists each of their keys as
+an element. A changed caller description is
+`patch changed #/caller/description`, where a changed session timeout is
+`patch changed #/session`. A change record then has to name the key, not the
+section.
 
 Expected: each section that is one object is one element in `diff`, listed at the section.
 
 To repeat: run `specarch diff` on two copies of a specification that differ only in the description of `caller`.
 
-Fix: `diff` takes the sections that are one object from the meta-model's schema, the one place that defines them, through `spec.IsOneObject` (`internal/spec/oneobject.go`). A section is one object when its definition names properties of its own; a section of named elements takes each entry through `additionalProperties`. A section added to the schema as one object is one in `diff` with no list to update, and a test fails when the lists the loader and the origin rules keep by name no longer match the schema. The cases are `diff-one-object-problem`, `diff-one-object-caller`, `diff-one-object-tenant`, `diff-one-object-security-events`, `diff-one-object-sign-in`, `diff-one-object-accessibility` and `diff-one-object-theme`.
+Fix: `diff` takes the sections that are one object from the meta-model's
+schema, the one place that defines them, through `spec.IsOneObject`
+(`internal/spec/oneobject.go`). A section is one object when its definition
+names properties of its own; a section of named elements takes each entry
+through `additionalProperties`. A section added to the schema as one object
+is one in `diff` with no list to update. A test fails when the lists kept by
+name in the loader and origin rules no longer match the schema. The cases
+are `diff-one-object-problem`, `diff-one-object-caller`,
+`diff-one-object-tenant`, `diff-one-object-security-events`,
+`diff-one-object-sign-in`, `diff-one-object-accessibility` and
+`diff-one-object-theme`.
 
 ## BUG-080 — Open Dependabot alerts for next in the library lending web example and two extract pages fixtures
 
@@ -1146,7 +2061,13 @@ Fix: `diff` takes the sections that are one object from the meta-model's schema,
 
 GitHub showed 31 open Dependabot alerts (all medium) for `next`, from seven advisories (GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-mfr8-8qww-v76h, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj, GHSA-vc7v-qv4w-wrv8, GHSA-vvgp-ww4w-46vf), in five manifests:
 
-- `examples/library-lending/web-nextjs/pnpm-lock.yaml` (alerts 125 to 131), `acme/package.json` (102, 105, 108, 111, 113, 115, 117) and `carbon/package.json` (101, 104, 107, 110, 112, 114, 116): `next` 16.4.1, inside `>= 16.0.0, <= 16.4.4`. The example is installed, type-checked, linted, tested and built by the `web-nextjs` job of `.github/workflows/ci.yml`; nothing deploys or serves it.
+- The alerts were in three files, with `next` 16.4.1 inside
+  `>= 16.0.0, <= 16.4.4`. They are
+  `examples/library-lending/web-nextjs/pnpm-lock.yaml` (alerts 125 to 131),
+  `acme/package.json` (102, 105, 108, 111, 113, 115, 117) and
+  `carbon/package.json` (101, 104, 107, 110, 112, 114, 116). The example is
+  installed, type-checked, linted, tested and built by the `web-nextjs` job
+  of `.github/workflows/ci.yml`; nothing deploys or serves it.
 - `spec/tests/extract-pages-next-api-facts/repo/web/package.json` (alerts 103, 106, 109, 120 to 123): `next` 16.4.4. A fixture that `specarch extract pages` reads as text; it has no lock and nothing installs or runs it.
 - `spec/tests/extract-pages-next-pages-router/site/package.json` (alerts 118, 119, 132): `next` 15.5.28, inside `<= 15.5.28`. A fixture of the same kind.
 
@@ -1154,4 +2075,17 @@ Expected: no open alert for `next`.
 
 To repeat: `gh api 'repos/SpecArch/specarch/dependabot/alerts?state=open&per_page=100'`.
 
-Fix: each place takes the first fixed version, the smallest step out of every range: `next` 16.4.5 in the example (with `eslint-config-next` 16.4.5 beside it, as the two move together) and in the api-facts fixture, and `next` 15.5.29 in the pages-router fixture. The example's lock changed only in `next`, `@next/*` and `eslint-config-next`. The version is named again in both TypeScript implementation files, the ui-components idiom (with the Swift build's embedded copy) and `docs/ui-nextjs-carbon.md`, and the example's generated files carry the new digest of its specification. The two fixture cases were recorded again: only the fixture commit they name changed, and the `facts.json` of `extract-pages-next-api-facts` names the new commit. The cases test the router, which is read from the dependency's name, never its version. Dependabot closes the alerts by itself once `main` holds the new versions. Alert 124 is for `minimatch` and stays open under BUG-072.
+Fix: each place takes the first fixed version, the smallest step out of
+every range. The example takes `next` 16.4.5 with `eslint-config-next`
+16.4.5, since they move together. The api-facts fixture takes `next` 16.4.5
+too, and the pages-router fixture `next` 15.5.29. The example's lock changed
+only in `next`, `@next/*` and `eslint-config-next`. Both TypeScript
+implementation files, the ui-components idiom (with the Swift build's
+embedded copy) and `docs/ui-nextjs-carbon.md` name the version again. The
+example's generated files carry the new specification digest. The two
+fixture cases were recorded again: only the fixture commit they name
+changed, and the `facts.json` of `extract-pages-next-api-facts` names the
+new commit. The cases test the router, which is read from the dependency's
+name, never its version. Dependabot closes the alerts by itself once `main`
+holds the new versions. Alert 124 is for `minimatch` and stays open under
+BUG-072.

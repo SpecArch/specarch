@@ -104,4 +104,4 @@ A usage message on a usage error, the reason a refusal, one progress line per ca
 
 - 0: the results are written and no case failed or errored; a skipped case does not change the status.
 - 1: the results are written and a case failed or errored. Then: Read the failed and errored lines, and each case's output in the results file: settle each failure with the people who own the system or its specification, and record the run with specarch log test-run.
-- 2: usage error, a package, callers file or setup program that could not be read or found, no server chosen, or a results file that could not be written. Then: Read the usage message or the reason on standard error, correct the command line, the server or the path it names, and run it again.
+- 2: usage error. Or run could not read or find a package, callers file or setup program. Or no server is chosen, or run could not write a results file. Then: Read the usage message or the reason on standard error, correct the command line, the server or the path it names, and run it again.

@@ -337,8 +337,8 @@ it.
 These are not in these steps, and are open:
 
 - the pointer in the screens that the TypeScript, Vue and SwiftUI stacks
-draw. Their page schema is data read by hand-written runtimes (a member of
-that schema and a change in each runtime)
+  draw. Their page schema is data read by hand-written runtimes (a member of
+  that schema and a change in each runtime)
 - the native accessibility identifiers
 - the pointer under a failure in the Dart and Swift tests
 - the problem type's pointer on a refusal from the Go server

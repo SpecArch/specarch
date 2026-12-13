@@ -94,7 +94,7 @@ standardOutput: |
       [--open-defect <open-defect>]... [--severity <severity>]
       [--phase <phase>] [--dry-run]
         Record one run of the tests, from a JUnit XML results file, as a
-        test-run record beside the specification, each result mapped to its
+        test-run record beside the specification. Each result maps to its
         test.
     specarch mcp
         Serve every command as a tool of the Model Context Protocol, over

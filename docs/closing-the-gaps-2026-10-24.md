@@ -260,8 +260,8 @@ What an agent runs, in order, as the three examples did:
 4. `specarch document <target> <folder>` for every document target; the
    stakeholders read them.
 5. `specarch approve --by <role> <folder>`: it refuses until no `must` or
-`should` question is open. There must be no error, and every configured
-document on disk must be current. Then it writes
+   `should` question is open. There must be no error, and every configured
+   document on disk must be current. Then it writes
    `records/approvals/<version>.yaml`.
 6. `specarch generate <target> <folder>` for every code target. Before the
    approval, `--unapproved` writes a marked draft. A draft's migrations are

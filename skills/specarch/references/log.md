@@ -102,5 +102,5 @@ A usage message on a usage error, the reason a refusal, and one line naming the 
 ## Exit status
 
 - 0: the record is written.
-- 1: nothing written, since a required option is missing or a value names what the specification does not have; or written, while the specification has errors. Then: Read the lines on standard output: ask the analyst each question they put, and run the command again with the option each names; a refusal on standard error names the value to correct.
+- 1: nothing written. A required option is missing, or a value names what the specification does not have. Or log wrote the record while the specification has errors. Then: Read the lines on standard output: ask the analyst each question they put, and run the command again with the option each names; a refusal on standard error names the value to correct.
 - 2: usage error, or a file that could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.

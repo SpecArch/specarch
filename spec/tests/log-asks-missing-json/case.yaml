@@ -5,7 +5,7 @@ standardOutput: |
     "specarchOutput": "1.0.0",
     "command": "log",
     "exitStatus": 1,
-    "meaning": "nothing written, since a required option is missing or a value names what the specification does not have; or written, while the specification has errors",
+    "meaning": "nothing written. A required option is missing, or a value names what the specification does not have. Or log wrote the record while the specification has errors",
     "remedy": "Read the lines on standard output: ask the analyst each question they put, and run the command again with the option each names; a refusal on standard error names the value to correct.",
     "diagnostics": [],
     "lines": [

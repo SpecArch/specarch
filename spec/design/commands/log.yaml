@@ -129,7 +129,7 @@ commands:
     standardError: A usage message on a usage error, the reason a refusal, and one line naming the record written.
     exitCodes:
       "0": the record is written
-      "1": nothing written, since a required option is missing or a value names what the specification does not have; or written, while the specification has errors
+      "1": "nothing written. A required option is missing, or a value names what the specification does not have. Or log wrote the record while the specification has errors"
       "2": usage error, or a file that could not be read or written
     remedies:
       "1": "Read the lines on standard output: ask the analyst each question they put, and run the command again with the option each names; a refusal on standard error names the value to correct."
@@ -149,7 +149,7 @@ commands:
         clause: "6.4.3"
         says: "Each requirement is traceable to its source: the stakeholder need or the document it comes from."
   log test-run:
-    summary: Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification, each result mapped to its test
+    summary: Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification. Each result maps to its test
     description: |
       Validates its input first and prints the errors of an invalid
       specification. Then it works on what it could read (ADR-065). It reads
@@ -298,8 +298,8 @@ commands:
     standardOutput: The errors of an invalid specification; then, when something is missing, one line per missing option saying what to ask; or one unmapped line per testcase that maps to no test, the path of the record written and the path of each defect opened.
     standardError: A usage message on a usage error, the reason a refusal, and one line naming the record written with its counts.
     exitCodes:
-      "0": the record is written; a testcase that maps to no test is printed and kept, and does not change the status
-      "1": nothing written, since a required option is missing or a value names what the specification and its records do not have, or the results file is refused; or written, while the specification has errors
+      "0": "the record is written. A testcase that maps to no test is printed and kept. It does not change the status"
+      "1": "nothing written. A required option is missing, or a value names what the specification and its records do not have. Or the results file is refused. Or log wrote the record while the specification has errors"
       "2": usage error, or a file that could not be read or written
     remedies:
       "1": "Read the lines on standard output and the reason on standard error: give each missing option, move the results file under records/, or correct the value named, and run it again."

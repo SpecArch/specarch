@@ -6,7 +6,7 @@ package capability
 
 // Workflow is the order of work, one step each.
 var Workflow = []string{
-	"Pin the program: record the version and checksum in the repository's agent instructions. `go version -m` prints them for the installed specarch. Check them at the start of each session. `specarch capabilities --json` names the version, formats and plug-ins of this install.",
+	"Pin the program: record the module version and checksum in the repository's agent instructions. `go version -m` prints them for the installed specarch. Check them at the start of each session. `specarch capabilities --json` names the version, formats and plug-ins of this install.",
 	"A new specification: `specarch init <folder>` writes the smallest one that validates. `--profile lean` makes a missing test a warning for a small tool or internal daemon. `specarch help start` shows a first entity and operation, what lean relaxes and how to tighten it.",
 	"Specification first: change the specification before the code made from it, never a generated file. That means specarch.yaml, its stage folders and the implementation files. A generated file's first lines say which command made it.",
 	"After every edit run `specarch validate <folder>`. Exit 0 is valid, 1 lists the errors one per line, 2 is a usage or read error.",

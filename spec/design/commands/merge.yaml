@@ -349,7 +349,7 @@ commands:
     standardError: A usage message on a usage error, and the reason a tree could not be merged.
     exitCodes:
       "0": the merged specification was written
-      "1": "a tree could not be merged: it does not track origin, validate reports an error in it, it holds implementation files or records or a test that is not the draft derive writes for it, or it declares a source another tree declares differently, or whose paths changed after the commit a tree read them at; or a vocabulary that is not one this build reads"
+      "1": "merge could not merge a tree. It does not track origin, or validate reports an error in it. Or it holds implementation files, records or a test that is not the draft that derive writes for it. Or it declares a source that another tree declares differently. Or the paths of a source changed after the commit a tree read them at. Or a vocabulary is not one this build reads"
       "2": usage error, fewer than two trees, two vocabularies of one language, or a folder or file that could not be read or written
     remedies:
       "1": "Read the reason on standard error and settle the tree it names, running specarch validate on it, then run it again."

@@ -115,8 +115,8 @@ On standard error: A usage message on a usage error, the reason a refusal, one l
 
 | Exit status | It means | What to do |
 |---|---|---|
-| 0 | the approval was recorded; a warning on standard error when no role has confirmed that the stakeholder list is complete (stakeholdersComplete), and one when no session is named |   |
-| 1 | refused; the specification has errors or open questions, the stakeholder is unknown or was never heard, the session is not a record that lists it, no document is configured, or a document is not current | Run specarch gaps and specarch validate on the same paths and settle what they print; for a role never heard, record the session in which it read the documents under records/sessions/ with the role under present, or what it said with specarch log; run specarch document for each document not current, then approve again with --session naming that record. |
+| 0 | the approval was recorded. A warning goes to standard error when no role has confirmed that the stakeholder list is complete (stakeholdersComplete). Another goes there when no session is named |   |
+| 1 | refused. The specification has errors or open questions, or the stakeholder is unknown or was never heard. Or the session is not a record that lists the stakeholder. Or no document is configured, or a document is not current | Run specarch gaps and specarch validate on the same paths and settle what they print; for a role never heard, record the session in which it read the documents under records/sessions/ with the role under present, or what it said with specarch log; run specarch document for each document not current, then approve again with --session naming that record. |
 | 2 | usage error, or a file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch capabilities
@@ -363,9 +363,9 @@ On standard error: A usage message on a usage error, and the reason a dump, the 
 
 | Exit status | It means | What to do |
 |---|---|---|
-| 0 | every difference is one the allowlist names or a report, and every line of the allowlist names a difference and was there at --since |   |
-| 1 | a difference the allowlist does not name, a line of the allowlist that names none, repeats one or was added since --since, or a specification validate reports an error in | Change the specification or the code until the difference is gone, or name a difference that is meant in the allowlist, then run it again. |
-| 2 | usage error; a dump, the specification or the allowlist that could not be read; a dump of no format check reads, or one its reader refuses; a catalogue dump with no implementation file to compare it through, or with one whose tables cannot be written for PostgreSQL; or a revision git does not know | Read the reason on standard error; remake a dump that cannot be read with specarch facts, or correct the command line or the path it names, and run it again. |
+| 0 | every difference is a report or one that the allowlist names. Every line of the allowlist names a difference and was there at --since |   |
+| 1 | a difference that the allowlist does not name. Or a line of the allowlist names none, repeats one or was added since --since. Or validate reports an error in the specification | Change the specification or the code until the difference is gone, or name a difference that is meant in the allowlist, then run it again. |
+| 2 | usage error. Or check could not read a dump, the specification or the allowlist. Or a dump has no format that check reads, or its reader refuses it. Or a catalogue dump has no implementation file to compare it through. Or that file has tables that check cannot write for PostgreSQL. Or git does not know a revision | Read the reason on standard error; remake a dump that cannot be read with specarch facts, or correct the command line or the path it names, and run it again. |
 
 ### specarch compare
 
@@ -499,7 +499,7 @@ On standard error: A usage message on a usage error, the reason a refusal, and o
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the table is written or printed, its gaps marked in their cells and listed |   |
-| 1 | nothing written, since an implementation file, an option's name or a test-run record is not the specification's, or an input file is refused; or written, while the specification has errors | Read the reason on standard error: name the specification's own implementation files, give each option once per implementation by its name, move the input under records/ or correct its format, and run it again. |
+| 1 | nothing written. An implementation file, an option's name or a test-run record is not the specification's, or an input file is refused. Or compare wrote the table while the specification has errors | Read the reason on standard error: name the specification's own implementation files, give each option once per implementation by its name, move the input under records/ or correct its format, and run it again. |
 | 2 | usage error, or a folder or file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch decide
@@ -610,7 +610,7 @@ On standard error: A usage message on a usage error, the reason a refusal, and o
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the record is written and the question taken out |   |
-| 1 | refused; the question, the stakeholder or the source is unknown, the record is not an answer record linking the question and said by the stakeholder, the specification tracks origin and neither a source nor a record is given, design is not a stage, or the entry cannot be edited as text; or written, while the specification has errors | Read the refusal on standard error and correct the question, stakeholder, source or record it names, then run it again; when the record was written while the specification has errors, run specarch validate and settle them. |
+| 1 | refused. The question, the stakeholder or the source is unknown. Or the record is not an answer record that links the question and the stakeholder said. Or the specification tracks origin and gets no source and no record. Or design is not a stage, or decide cannot edit the entry as text. Or decide wrote the record while the specification has errors | Read the refusal on standard error and correct the question, stakeholder, source or record it names, then run it again; when the record was written while the specification has errors, run specarch validate and settle them. |
 | 2 | usage error, or a file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch decision rests
@@ -865,7 +865,7 @@ On standard error: A usage message on a usage error, the reason on an unreadable
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the tests were written, or there was nothing to write |   |
-| 1 | a specification has errors other than the missing tests it writes, or a draft's name is taken by another draft or by a test of another subject | Run specarch validate and settle the errors it prints, or rename the draft it names, then run it again. |
+| 1 | a specification has errors other than the missing tests that derive writes. Or another draft, or a test of another subject, takes a draft's name | Run specarch validate and settle the errors it prints, or rename the draft it names, then run it again. |
 | 2 | usage error, a path that could not be read or written, or a specification that keeps its tests in the root file | Read the reason on standard error; move tests kept in the root file into the tests stage's folder, or correct the command line or the path it names, and run it again. |
 
 ### specarch diff
@@ -1558,8 +1558,8 @@ On standard error: A usage message on a usage error, the reason a file cannot be
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | written, or with `--check` the output is current |   |
-| 1 | a specification has an error (after its files are written, or with `--check` compared), a marker is wrong, or with `--check` the output differs | Settle the errors and the markers it prints; with --check, run it once without --check to write the current output, then run it again. |
-| 2 | usage error, a target this build does not offer, --format with a value other than md, docx, pdf or all, a format the target does not write, or for html or problems, the implementation files of one naming different formats for the target, --audience with a value other than external, without --out or for the problems target, --language with a value other than en or id, or other than en without --out, --audience external or a language other than en with an --out that is the folder the implementation files name for the target, no output folder in any specification given (or, for the handover target, no handover in any), the implementation files of one naming different output folders, or a file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
+| 1 | a specification has an error (after document writes its files, or with `--check` compares them). Or a marker is wrong, or with `--check` the output differs | Settle the errors and the markers it prints; with --check, run it once without --check to write the current output, then run it again. |
+| 2 | usage error. Or this build does not offer the target. Or --format has a value other than md, docx, pdf or all. Or the target does not write the format. Or for html or problems, the implementation files of one name different formats for the target. Or --audience has a value other than external. Or --audience comes without --out or for the problems target. Or --language has a value other than en or id. Or a language other than en comes without --out. Or --audience external or such a language has an --out that the implementation files name for the target. Or no specification given names an output folder (or, for the handover target, holds a handover). Or the implementation files of one name different output folders. Or a file could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch extract
 
@@ -3837,8 +3837,8 @@ On standard error: A usage message on a usage error, and the reason a source cou
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the specification was written |   |
-| 1 | the surface could not be read as the source expects: a dump that does not parse or is stale, a dump whose repository is no gitlink of the repository holding it, is not checked out, pins a commit its history does not hold or whose checkout under the path is not the pinned commit's, a code-facts dump another parser version made, whose files are not the tracked files of its folder the reader reads, or, for pages, whose folder does not hold the router's folder, a route table that lists a method and path pair twice, a permission table that lists a grant, a rule or a gate twice, holds a gate with no check, with both a setting and a kind of caller or neither, or skipped for a kind other than client, names a matcher the reader does not know, or holds a rule without one of its four keys, a vocabulary that does not parse, lacks a key, holds one it does not have, gives a number, a duration or a language tag in another form, or lists one word twice in a list or in two lists of one group, a route table given with --routes from another repository or from a commit on another line of history than the permission table's, a router root that gives one route twice or holds no page, a path with changes not committed, untracked files, a shallow clone, a path outside a git repository, a document that is not Markdown, PDF, Word, PowerPoint, Excel or an email message by its extension, or that does not parse as its format or is a PDF encrypted with a password, a data file given to tables that is not CSV, TSV or Excel by its extension, is not UTF-8, has lone CR line ends, two delimiters that fit equally or a quote not closed, does not parse as a workbook, holds no row or whose header row holds no cell with a value, a register that gives no entity name, a template or instructions with no such table, two tables of fields, a template with two register sheets, or a template or instructions given to a run of several registers, a file that is not an OpenAPI 3.0 or 3.1 document, a file that is not BPMN 2.0 XML or holds no process, a workflow table that does not parse, is stale, lacks a key of the format or holds another, names a step kind other than approval, operation or other, lists a workflow twice or gives a workflow, a step or a form field no name, a gateway table that does not parse, is stale, lacks a key of the format or holds another, gives a row no value or a value twice, or names a gateway or a claim that is no name, a file given to systemd that is not a unit ending in .service or .timer, or an implementation file that does not parse as YAML | Read the reason on standard error; commit or remove the changes, remake a stale dump with specarch facts, or correct the source it names, then run it again. |
-| 2 | usage error, a source this build does not offer, --implementation given to a source other than go, swift, javascript, dart or pages, --facts given to a source other than pages, --routes given to a source other than permissions, --given-outside given to a source other than documents, --language or --vocabulary given to a source other than documents or tables, --entity, --template or --instructions given to a source other than tables, an --entity that is no PascalCase name, --source-key given to tables with more than one file, two files of one name given to tables, --table given to a source other than workflows, --implementation-out given to a source other than database, go or gateway, or naming a file that exists or whose name does not end in .yaml, a language that is not a BCP 47 tag, a language SpecArch ships no vocabulary for given without --vocabulary, a --language other than the vocabulary's own, more than one permission table, or a path that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
+| 1 | the surface could not be read as the source expects. A dump does not parse or is stale. Or a dump's repository is no gitlink of the repository that holds it, or is not checked out. Or that repository pins a commit that its history does not hold. Or the checkout under the path is not the pinned commit's. Or another parser version made a code-facts dump. Or the files of a code-facts dump are not the tracked files that the reader reads in its folder. Or, for pages, the folder of the dump does not hold the router's folder. Or a route table lists a method and path pair twice. Or a permission table lists a grant, a rule or a gate twice. Or it holds a gate with no check, with both a setting and a kind of caller or neither. Or a gate is skipped for a kind other than client. Or a table names a matcher the reader does not know, or holds a rule without one of its four keys. Or a vocabulary does not parse, lacks a key or holds one it does not have. Or it gives a number, a duration or a language tag in another form. Or it lists one word twice in a list or in two lists of one group. Or the route table from --routes is from another repository than the permission table. Or it is from a commit on another line of history than that table's commit. Or a router root gives one route twice or holds no page. Or a path has changes not committed or untracked files, is a shallow clone, or is outside a git repository. Or a document is not Markdown, PDF, Word, PowerPoint, Excel or an email message by its extension. Or it does not parse as its format, or is a PDF encrypted with a password. Or a data file given to tables is not CSV, TSV or Excel by its extension, or is not UTF-8. Or it has lone CR line ends, two delimiters that fit equally or a quote not closed. Or it does not parse as a workbook, holds no row or has a header row with no cell with a value. Or a register gives no entity name. Or a template or instructions have no such table or have two tables of fields. Or a template has two register sheets, or a run of several registers gets a template or instructions. Or a file is not an OpenAPI 3.0 or 3.1 document, or not BPMN 2.0 XML with a process. Or a workflow table does not parse, is stale, lacks a key of the format or holds another. Or it names a step kind other than approval, operation or other. Or it lists a workflow twice, or gives a workflow, a step or a form field no name. Or a gateway table does not parse, is stale, lacks a key of the format or holds another. Or it gives a row no value or a value twice, or names a gateway or a claim that is no name. Or a file given to systemd is not a unit ending in .service or .timer. Or an implementation file does not parse as YAML | Read the reason on standard error; commit or remove the changes, remake a stale dump with specarch facts, or correct the source it names, then run it again. |
+| 2 | usage error. Or this build does not offer the source. Or a source other than go, swift, javascript, dart or pages gets --implementation. Or a source other than pages gets --facts, or a source other than permissions gets --routes. Or a source other than documents gets --given-outside. Or a source other than documents or tables gets --language or --vocabulary. Or a source other than tables gets --entity, --template or --instructions. Or --entity is no PascalCase name, or tables gets --source-key with more than one file. Or tables gets two files of one name, or a source other than workflows gets --table. Or a source other than database, go or gateway gets --implementation-out. Or --implementation-out names a file that exists or whose name does not end in .yaml. Or a language is not a BCP 47 tag. Or a language that SpecArch ships no vocabulary for comes without --vocabulary. Or --language is not the vocabulary's own, or there is more than one permission table. Or a path could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch facts
 
@@ -3912,8 +3912,8 @@ On standard error: A usage message on a usage error; the reason a folder or a du
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the dump was written |   |
-| 1 | the folder could not be read as committed code: it is in no git repository, it has changes not committed or files not tracked, no commit has changed it, the dump file is in a repository that does not hold the code's, or the reader's toolchain failed to build or to run it | Commit the folder's changes and track its files, or install the toolchain of the reader named on standard error, then run it again. |
-| 2 | usage error, a language this build does not read, a folder that does not exist, a dump file whose folder does not exist or that could not be written, or a submodule folder with a quote or a backslash | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
+| 1 | facts could not read the folder as committed code. It is in no git repository, or it has changes not committed or files not tracked. Or no commit has changed it. Or the dump file is in a repository that does not hold the code's. Or the reader's toolchain failed to build or to run it | Commit the folder's changes and track its files, or install the toolchain of the reader named on standard error, then run it again. |
+| 2 | usage error. Or this build does not read the language, or the folder does not exist. Or the folder of the dump file does not exist, or facts could not write the file. Or a submodule folder has a quote or a backslash | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch gaps
 
@@ -4408,8 +4408,8 @@ On standard error: A usage message on a usage error, the reason a plug-in was no
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | written, a draft included, or with `--check` the output is current |   |
-| 1 | a specification has an error, an open question blocks what the target reads or the specification is not approved and `--unapproved` was not given, the plug-in reported an error (what it answered is written or checked), or with `--check` the output differs | Settle the errors, answer the questions that block the target, or approve the specification with specarch approve; with --check, run it once without --check to write the current output. |
-| 2 | usage error, no generator for the target (not built in and no plug-in on PATH), the plug-in failed or answered badly, no output folder in any specification given, a build for an environment that shows the trace without `--out`, or a file that could not be read or written | Put the plug-in specarch-gen-<target> on PATH, name an output folder for the target in an implementation file, give --out for a build that shows the trace, or correct the command line, and run it again. |
+| 1 | a specification has an error, or an open question blocks what the target reads. Or the specification is not approved and `--unapproved` was not given. Or the plug-in reported an error (generate writes or checks what it answered). Or with `--check` the output differs | Settle the errors, answer the questions that block the target, or approve the specification with specarch approve; with --check, run it once without --check to write the current output. |
+| 2 | usage error. Or the target has no generator (not built in and no plug-in on PATH). Or the plug-in failed or answered badly. Or no specification given names an output folder. Or a build for an environment shows the trace without `--out`. Or a file could not be read or written | Put the plug-in specarch-gen-<target> on PATH, name an output folder for the target in an implementation file, give --out for a build that shows the trace, or correct the command line, and run it again. |
 
 ### specarch guide
 
@@ -4764,7 +4764,7 @@ On standard error: A usage message on a usage error, the reason a refusal, and o
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the record is written |   |
-| 1 | nothing written, since a required option is missing or a value names what the specification does not have; or written, while the specification has errors | Read the lines on standard output: ask the analyst each question they put, and run the command again with the option each names; a refusal on standard error names the value to correct. |
+| 1 | nothing written. A required option is missing, or a value names what the specification does not have. Or log wrote the record while the specification has errors | Read the lines on standard output: ask the analyst each question they put, and run the command again with the option each names; a refusal on standard error names the value to correct. |
 | 2 | usage error, or a file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch log signoff
@@ -4843,7 +4843,7 @@ On standard error: A usage message on a usage error, the reason for a refusal, t
 
 ### specarch log test-run
 
-Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification, each result mapped to its test.
+Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification. Each result maps to its test.
 
 Validates its input first and prints the errors of an invalid
 specification. Then it works on what it could read (ADR-065). It reads
@@ -4988,8 +4988,8 @@ On standard error: A usage message on a usage error, the reason a refusal, and o
 
 | Exit status | It means | What to do |
 |---|---|---|
-| 0 | the record is written; a testcase that maps to no test is printed and kept, and does not change the status |   |
-| 1 | nothing written, since a required option is missing or a value names what the specification and its records do not have, or the results file is refused; or written, while the specification has errors | Read the lines on standard output and the reason on standard error: give each missing option, move the results file under records/, or correct the value named, and run it again. |
+| 0 | the record is written. A testcase that maps to no test is printed and kept. It does not change the status |   |
+| 1 | nothing written. A required option is missing, or a value names what the specification and its records do not have. Or the results file is refused. Or log wrote the record while the specification has errors | Read the lines on standard output and the reason on standard error: give each missing option, move the results file under records/, or correct the value named, and run it again. |
 | 2 | usage error, or a file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch mcp
@@ -5422,7 +5422,7 @@ On standard error: A usage message on a usage error, and the reason a tree could
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the merged specification was written |   |
-| 1 | a tree could not be merged: it does not track origin, validate reports an error in it, it holds implementation files or records or a test that is not the draft derive writes for it, or it declares a source another tree declares differently, or whose paths changed after the commit a tree read them at; or a vocabulary that is not one this build reads | Read the reason on standard error and settle the tree it names, running specarch validate on it, then run it again. |
+| 1 | merge could not merge a tree. It does not track origin, or validate reports an error in it. Or it holds implementation files, records or a test that is not the draft that derive writes for it. Or it declares a source that another tree declares differently. Or the paths of a source changed after the commit a tree read them at. Or a vocabulary is not one this build reads | Read the reason on standard error and settle the tree it names, running specarch validate on it, then run it again. |
 | 2 | usage error, fewer than two trees, two vocabularies of one language, or a folder or file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch model
@@ -5745,7 +5745,7 @@ On standard error: A usage message on a usage error, the reason a refusal, one p
 |---|---|---|
 | 0 | the results are written and no case failed or errored; a skipped case does not change the status |   |
 | 1 | the results are written and a case failed or errored | Read the failed and errored lines, and each case's output in the results file: settle each failure with the people who own the system or its specification, and record the run with specarch log test-run. |
-| 2 | usage error, a package, callers file or setup program that could not be read or found, no server chosen, or a results file that could not be written | Read the usage message or the reason on standard error, correct the command line, the server or the path it names, and run it again. |
+| 2 | usage error. Or run could not read or find a package, callers file or setup program. Or no server is chosen, or run could not write a results file | Read the usage message or the reason on standard error, correct the command line, the server or the path it names, and run it again. |
 
 ### specarch skill
 
@@ -5933,7 +5933,7 @@ On standard error: A usage message on a usage error, and the reason a refusal.
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | every evaluation is computed and every example evaluated holds |   |
-| 1 | refused, the algorithm, the operation or the example is not the specification's, a name is both an algorithm's and an operation's, --inputs or --file is given with an operation, or the formula does not check or the table cannot be read; or a rule no inputs reach, or an example fails, cannot be computed or cannot be read; or the specification has errors | Read the refusal on standard error or the failing evaluation's lines, and correct the formula, the example or the command line, or run specarch validate and settle the errors. |
+| 1 | refused. The algorithm, the operation or the example is not the specification's. Or a name is both an algorithm's and an operation's. Or an operation gets --inputs or --file. Or the formula does not check, or try cannot read the table. Or no inputs reach a rule, or an example fails, or try cannot compute or read it. Or the specification has errors | Read the refusal on standard error or the failing evaluation's lines, and correct the formula, the example or the command line, or run specarch validate and settle the errors. |
 | 2 | usage error, or a folder or file that could not be read | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch upgrade

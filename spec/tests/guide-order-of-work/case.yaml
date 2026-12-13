@@ -3,10 +3,11 @@ exitStatus: 0
 standardOutput: |
   SpecArch 1.8.3: the order of work
 
-  1. Pin the program: record the version and checksum in the repository's
-     agent instructions. `go version -m` prints them for the installed
-     specarch. Check them at the start of each session. `specarch capabilities
-     --json` names the version, formats and plug-ins of this install.
+  1. Pin the program: record the module version and checksum in the
+     repository's agent instructions. `go version -m` prints them for the
+     installed specarch. Check them at the start of each session. `specarch
+     capabilities --json` names the version, formats and plug-ins of this
+     install.
   2. A new specification: `specarch init <folder>` writes the smallest one
      that validates. `--profile lean` makes a missing test a warning for a
      small tool or internal daemon. `specarch help start` shows a first entity
@@ -160,7 +161,7 @@ standardOutput: |
       [--open-defect <open-defect>]... [--severity <severity>]
       [--phase <phase>] [--dry-run]
         Record one run of the tests, from a JUnit XML results file, as a
-        test-run record beside the specification, each result mapped to its
+        test-run record beside the specification. Each result maps to its
         test.
     specarch mcp
         Serve every command as a tool of the Model Context Protocol, over

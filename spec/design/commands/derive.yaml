@@ -143,7 +143,7 @@ commands:
     standardError: A usage message on a usage error, the reason on an unreadable path, each test left out, kept, not written or not filled with the reason, a question for each test whose name took a suffix, and the count written and filled.
     exitCodes:
       "0": the tests were written, or there was nothing to write
-      "1": a specification has errors other than the missing tests it writes, or a draft's name is taken by another draft or by a test of another subject
+      "1": "a specification has errors other than the missing tests that derive writes. Or another draft, or a test of another subject, takes a draft's name"
       "2": usage error, a path that could not be read or written, or a specification that keeps its tests in the root file
     remedies:
       "1": "Run specarch validate and settle the errors it prints, or rename the draft it names, then run it again."

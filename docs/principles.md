@@ -78,8 +78,9 @@ what it builds. So:
    output (`docs/acceptance.md`). So people see something long before the
    specification is finished.
 5. Everything that SpecArch generates says which element of the
-   specification it came from. So a person can look at a screen, an answer
-   or a test. That person can name the exact element of a remark.
+   specification it came from. So a person can name the exact
+   element that a remark is about. That person looks at a screen, an answer
+   or a test.
 6. A remark from someone who looks at the result is an input like any other.
    It is a change request. It says who asked, when and against which build.
    It also says what they saw and expected. It goes back into the
@@ -134,11 +135,10 @@ understood in about five seconds.
     says "number" leaves every implementation to guess. A design that says
     "int64, carried as a string in JSON" lets each one get it right.
 11. Before you adopt a standard, or deviate from one, ask why. Find out why
-it is the way it is and what led its authors there. Write that reason next
-to the
-    choice. Never relax a standard's rule for convenience. If you do relax
-    one, say what the rule protects against and why that does not apply
-    here.
+    it is the way it is and what led its authors there. Write that reason
+    next to the choice. Relax a standard's rule for convenience only if you
+    justify it. Say what the rule protects against and why that does not
+    apply here.
 
 ## A change carries its reason
 

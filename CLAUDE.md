@@ -89,9 +89,9 @@ Rules for agents here. The umbrella `MyOwnApps/CLAUDE.md` and
 
 - Before you adopt or deviate from a standard (CEL, JSON Schema, OpenAPI,
   SQL, a language's rules), find out why it is so. Write that reason next to
-  the choice in the design decisions. Never relax its rule for convenience.
-  If you relax one, say what it protects against and why that does not
-  apply.
+  the choice in the design decisions. Relax its rule for convenience only if
+  you justify it. Say what the rule protects against and why that does
+  not apply.
 - Types are concrete and width-aware (`docs/conventions.md`, Types).
 - There are two validator builds, Go (root) and Swift (`swift/`). A
   validator change goes into both, and a new case into `spec/tests/` with

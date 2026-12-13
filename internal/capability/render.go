@@ -74,7 +74,7 @@ func AgentCore(l Listing, commands []Command) string {
 		b.WriteString("- `" + c.Usage() + "`\n")
 		indent(&b, c.Summary+".", "  ")
 		for _, e := range c.ExitCodes {
-			indent(&b, fmt.Sprintf("exit %d: %s", e.Status, e.Meaning), "  ")
+			indent(&b, fmt.Sprintf("exit %d: %s.", e.Status, e.Meaning), "  ")
 		}
 	}
 	return b.String()

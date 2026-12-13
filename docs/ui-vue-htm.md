@@ -171,8 +171,8 @@ and the list page draws its rows through it. The shipped table, `DataTable`,
 is a plain HTML table. The contract is written at the part:
 
 - props `columns`, `rows`, `sort`, `rowKey`, `label` and `actionsLabel`.
-Each column has its field, its title as text, whether it sorts and whether
-it stays on a compact screen
+  Each column has its field, its title as text, whether it sorts and whether
+  it stays on a compact screen
 - the event `sort`
 - the slots `cell` and `actions`
 

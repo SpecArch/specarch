@@ -77,9 +77,9 @@ standardOutput: |
     the record holds the digest and commit. Topic: gaps.
 
   [building] Building the system from the specification
-    specarch generate sql, seed, sqlc, scripts, openapi, go-dxlib, tests,
-    ui, bpmn and register, each a plug-in on PATH, writes into the folders
-    the implementation file names. Use specarch idioms and idioms diff for
+    specarch generate writes into the folders the implementation file
+    names. Its targets are sql, seed, sqlc, scripts, openapi, go-dxlib,
+    tests, ui, bpmn and register, each a plug-in on PATH. Use specarch idioms and idioms diff for
     the overrides, and --estate for the modules of an estate. Topics:
     generate, plugins.
 
@@ -96,14 +96,14 @@ standardOutput: |
     keeps them. Topic: extract.
 
   [test-package] Running the tests in a customer's environment
-    specarch generate tests --package <environment> writes every test, and
-    every derived case no test covers, as requests to that environment.
-    specarch run runs it with the callers' headers and writes JUnit XML
+    specarch generate tests --package <environment> writes the requests
+    for that environment. They hold every test, and every derived case that
+    no test covers. specarch run runs it with the callers' headers and writes JUnit XML
     that specarch log test-run maps back. Topic: run.
 
   [test-results] Keeping the test results of each build
     specarch log test-run records a JUnit XML file under records/ as a
-    test run, each testcase mapped to its test. One that maps to none is
+    test run. Each testcase maps to its test. One that maps to none is
     kept and warned. specarch document testruns writes the failures per
     element and requirement, run by run. Topic: log test-run.
 
@@ -128,8 +128,8 @@ standardOutput: |
     decision rests.
 
   [absent-user-objects] A user who was absent objects at the acceptance test
-    Before the test, specarch validate warns unheard of a role no record
-    shows was heard. At the test, specarch log the objection. Raise a
+    Before the test, specarch validate warns unheard. It names each role
+    that no record shows was heard. At the test, specarch log the objection. Raise a
     change request with phase acceptance, the build, seenAt from the trace
     and cause unheard. The decision names it, and specarch decision why
     shows the chain. Topics: asking, decision why.

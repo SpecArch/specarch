@@ -153,5 +153,5 @@ A usage message on a usage error, the reason on an unreadable path, each test le
 ## Exit status
 
 - 0: the tests were written, or there was nothing to write.
-- 1: a specification has errors other than the missing tests it writes, or a draft's name is taken by another draft or by a test of another subject. Then: Run specarch validate and settle the errors it prints, or rename the draft it names, then run it again.
+- 1: a specification has errors other than the missing tests that derive writes. Or another draft, or a test of another subject, takes a draft's name. Then: Run specarch validate and settle the errors it prints, or rename the draft it names, then run it again.
 - 2: usage error, a path that could not be read or written, or a specification that keeps its tests in the root file. Then: Read the reason on standard error; move tests kept in the root file into the tests stage's folder, or correct the command line or the path it names, and run it again.

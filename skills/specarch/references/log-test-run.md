@@ -4,7 +4,7 @@
 specarch log test-run <folder> [--results <results>] [--environment <environment>] [--version <version>] [--build <build>] [--digest <digest>] [--at <at>] [--by <by>] [--open-defect <open-defect>]... [--severity <severity>] [--phase <phase>] [--dry-run]
 ```
 
-Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification, each result mapped to its test.
+Record one run of the tests, from a JUnit XML results file, as a test-run record beside the specification. Each result maps to its test.
 
 Validates its input first and prints the errors of an invalid
 specification. Then it works on what it could read (ADR-065). It reads
@@ -143,6 +143,6 @@ A usage message on a usage error, the reason a refusal, and one line naming the 
 
 ## Exit status
 
-- 0: the record is written; a testcase that maps to no test is printed and kept, and does not change the status.
-- 1: nothing written, since a required option is missing or a value names what the specification and its records do not have, or the results file is refused; or written, while the specification has errors. Then: Read the lines on standard output and the reason on standard error: give each missing option, move the results file under records/, or correct the value named, and run it again.
+- 0: the record is written. A testcase that maps to no test is printed and kept. It does not change the status.
+- 1: nothing written. A required option is missing, or a value names what the specification and its records do not have. Or the results file is refused. Or log wrote the record while the specification has errors. Then: Read the lines on standard output and the reason on standard error: give each missing option, move the results file under records/, or correct the value named, and run it again.
 - 2: usage error, or a file that could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.

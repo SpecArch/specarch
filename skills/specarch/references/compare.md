@@ -130,5 +130,5 @@ A usage message on a usage error, the reason a refusal, and one line counting th
 ## Exit status
 
 - 0: the table is written or printed, its gaps marked in their cells and listed.
-- 1: nothing written, since an implementation file, an option's name or a test-run record is not the specification's, or an input file is refused; or written, while the specification has errors. Then: Read the reason on standard error: name the specification's own implementation files, give each option once per implementation by its name, move the input under records/ or correct its format, and run it again.
+- 1: nothing written. An implementation file, an option's name or a test-run record is not the specification's, or an input file is refused. Or compare wrote the table while the specification has errors. Then: Read the reason on standard error: name the specification's own implementation files, give each option once per implementation by its name, move the input under records/ or correct its format, and run it again.
 - 2: usage error, or a folder or file that could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.

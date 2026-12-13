@@ -6,16 +6,16 @@ cites. Each stage is a folder of its name beside the root file, in
 life-cycle order:
 
   requirements/          stakeholders, stakeholdersComplete, needs,
-                         requirements, glossary, assumptions, constraints
+                         requirements, glossary, assumptions, constraints.
   design/                enums, entities, permissions, roles, endpoints,
                          routes, commands, channels, jobs, processes,
                          workflows, pages, scenarios, algorithms,
-                         decisions
-  implementation/<stack>/  one implementation file per stack
-  tests/<name>/          one folder per test: test.yaml and its files
-  deployment/            environments, configuration, release, handover
-  commissioning/         the checks before handover, and the sign-off
-  operation/             monitors, backup and restore
+                         decisions.
+  implementation/<stack>/  one implementation file per stack.
+  tests/<name>/          one folder per test: test.yaml and its files.
+  deployment/            environments, configuration, release, handover.
+  commissioning/         the checks before handover, and the sign-off.
+  operation/             monitors, backup and restore.
 
 A tiny specification is the root file alone, with its sections inside.
 The validator reads the tree as one document, so a reference is a plain

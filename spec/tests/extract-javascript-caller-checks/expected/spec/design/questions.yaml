@@ -22,7 +22,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1admin~1invoices~1{invoiceId}~1restore/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:15', says: 'Registers POST /admin/invoices/{invoiceId}/restore.'}
   # specarch-problem: question: open_question: (must, decision) What does GET /invoices do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -40,7 +40,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:10', says: Registers GET /invoices.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /invoices/{invoiceId} take: invoiceId? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -66,7 +66,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}/delete']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:11', says: 'Registers DELETE /invoices/{invoiceId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /invoices/{invoiceId}/archive take: invoiceId? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -92,7 +92,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1archive/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:13', says: 'Registers POST /invoices/{invoiceId}/archive.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /invoices/{invoiceId}/send take: invoiceId? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -130,7 +130,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1send/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:14', says: 'Registers POST /invoices/{invoiceId}/send.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /invoices/{invoiceId}/void take: invoiceId? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -156,7 +156,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1void/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:12', says: 'Registers POST /invoices/{invoiceId}/void.'}
   # specarch-problem: question: open_question: (must, decision) server/src/app.ts:14: requireClient passes "only the mailer sends invoices" after "mailer", the argument the implementation file names as the check's. Is it a name the check admits too, or something else, such as a reason? Decided by system-owner. Answer with a decision record that names Q-19 under answers. [Q-19]

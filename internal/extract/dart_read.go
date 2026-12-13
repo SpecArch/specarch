@@ -1279,7 +1279,7 @@ func (dr *dartReader) writeRoutes(routes []*dartRoute) {
 				[]string{rt.at + "/permission"}, "An operation open to everyone is how an open endpoint is usually found, so it is asked, never assumed.")
 		}
 		dr.question("must", fmt.Sprintf("Does the running system register %s? It is declared at %s, and no list the running system printed was read with it.", label, rt.clause),
-			[]string{rt.at}, "Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.", dr.at(rt.clause, "Registers "+label+"."))
+			[]string{rt.at}, "Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.", dr.at(rt.clause, "Registers "+label+"."))
 	}
 	gw.writeTrailing()
 	gw.writeGated(checkedBy)

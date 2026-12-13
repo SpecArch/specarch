@@ -14,7 +14,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:23', says: Registers GET /loans.}
   # specarch-problem: question: open_question: (must, decision) What does POST /loans do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -32,7 +32,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:24', says: Registers POST /loans.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /members/{cardNumber} take: cardNumber? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -58,7 +58,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members~1{cardNumber}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:25', says: 'Registers GET /members/{cardNumber}.'}
   # specarch-problem: question: open_question: (must, decision) GET /status checks no permission: none of the checks the implementation file names wraps its handler, is among its middleware or is called in its handler. Is it meant to be open to everyone (public), or which permission should it check? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -84,7 +84,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1status/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:26', says: Registers GET /status.}
   # specarch-problem: question: open_question: (must, decision) The check Require is skipped for every client: a client passes it whatever its roles grant. Is every client meant to reach each operation the check guards, or which ones are, and should the check hold the others to their roles' grants? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]

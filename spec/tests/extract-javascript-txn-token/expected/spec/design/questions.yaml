@@ -22,7 +22,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:6', says: Registers GET /invoices.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /invoices/{invoiceId}/send take: invoiceId? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -67,7 +67,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1send/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:8', says: 'Registers POST /invoices/{invoiceId}/send.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /invoices/{invoiceId}/void take: invoiceId? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -112,6 +112,6 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1void/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:7', says: 'Registers POST /invoices/{invoiceId}/void.'}

@@ -64,7 +64,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/src/notes.ts:21', says: Registers GET /notes.}
   # specarch-problem: question: open_question: (must, decision) What does POST /notes do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -82,7 +82,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/src/notes.ts:22', says: Registers POST /notes.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /notes/{noteId} take: noteId? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -108,7 +108,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes~1{noteId}/put']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/src/notes.ts:23', says: 'Registers PUT /notes/{noteId}.'}
   # specarch-problem: question: open_question: (must, decision) What does PATCH /notes/{noteId} do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -134,7 +134,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes~1{noteId}/patch']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/src/notes.ts:33', says: 'Registers PATCH /notes/{noteId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /notes/{noteId}/comments take: noteId? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -168,7 +168,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes~1{noteId}~1comments/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/src/notes.ts:29', says: 'Registers POST /notes/{noteId}/comments.'}
   # specarch-problem: question: open_question: (must, decision) What does GET /status do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]
@@ -194,7 +194,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1status/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/src/server.ts:6', says: Registers GET /status.}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: notes.read, notes.write? Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]

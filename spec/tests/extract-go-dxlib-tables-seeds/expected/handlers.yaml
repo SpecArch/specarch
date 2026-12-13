@@ -1,8 +1,8 @@
-# The mappings specarch extract go read from the Go source under . at commit
-# de0d49b00149d9c35633d90f9050a5f98ce9cf7a: each operation's handler, and for
-# each handler followed its logic step by step and its source, function by
-# function. They go under mappings in an implementation file of the
-# specification; each cites the source code.
+# The mappings that specarch extract go read from the Go source under . at
+# commit de0d49b00149d9c35633d90f9050a5f98ce9cf7a. They are each operation's
+# handler and, for each handler followed, its logic step by step and its
+# source, function by function. They go under mappings in an implementation
+# file of the specification. Each cites the source code.
 mappings:
   '#/paths/~1branches~1list/post':
     target: dxlib's RequestSearchPagingList of the table public.branches

@@ -230,7 +230,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1items/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:20', says: Registers GET /api/items.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /codes/{id} take: id? Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
@@ -264,7 +264,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1codes~1{id}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:28', says: 'Registers GET /codes/{id}.'}
   # specarch-problem: question: open_question: (must, decision) ginfallback/router.go:8: no implementation file names the project's permission check, so the reader does not know which permission GET /health checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -290,7 +290,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1health/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'ginfallback/router.go:8', says: Registers GET /health.}
   # specarch-problem: question: open_question: (must, decision) muxfallback/mux.go:12: no implementation file names the project's permission check, so the reader does not know which permission GET /loans checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]
@@ -316,7 +316,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:12', says: Registers GET /loans.}
   # specarch-problem: question: open_question: (must, decision) muxfallback/mux.go:9: no implementation file names the project's permission check, so the reader does not know which permission GET /metrics checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-33 under answers. [Q-33]
@@ -342,7 +342,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1metrics/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:9', says: Registers GET /metrics.}
   # specarch-problem: question: open_question: (must, decision) chifallback/router.go:12: no implementation file names the project's permission check, so the reader does not know which permission GET /ready checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-36 under answers. [Q-36]
@@ -368,7 +368,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1ready/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'chifallback/router.go:12', says: Registers GET /ready.}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:18: no implementation file names the project's permission check, so the reader does not know which permission GET /started checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-39 under answers. [Q-39]
@@ -394,7 +394,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1started/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:18', says: Registers GET /started.}
   # specarch-problem: question: open_question: (must, decision) muxfallback/mux.go:15: no implementation file names the project's permission check, so the reader does not know which permission GET /status checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-42 under answers. [Q-42]
@@ -420,7 +420,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1status/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:15', says: Registers GET /status.}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:30: no implementation file names the project's permission check, so the reader does not know which permission GET /v2/items checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-45 under answers. [Q-45]
@@ -446,7 +446,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1v2~1items/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:30', says: Registers GET /v2/items.}
   # specarch-problem: question: open_question: (must, decision) echofallback/router.go:8: no implementation file names the project's permission check, so the reader does not know which permission GET /version checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-48 under answers. [Q-48]
@@ -472,7 +472,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1version/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'echofallback/router.go:8', says: Registers GET /version.}
   # specarch-problem: question: open_question: (could, decision) Not held: gorillafallback/router.go:28: the route /codes/{id:[0-9]{3}}: the parameter id matches the pattern [0-9]{3}, which is not written as its schema, since the router's pattern syntax is not JSON Schema's. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-51 under answers. [Q-51]

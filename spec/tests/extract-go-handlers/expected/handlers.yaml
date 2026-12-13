@@ -1,8 +1,8 @@
-# The mappings specarch extract go read from the Go source under . at commit
-# 4333d50a28e2374b45920c7f352e3a77fc84f5e2: each operation's handler, and for
-# each handler followed its logic step by step and its source, function by
-# function. They go under mappings in an implementation file of the
-# specification; each cites the source code.
+# The mappings that specarch extract go read from the Go source under . at
+# commit 4333d50a28e2374b45920c7f352e3a77fc84f5e2. They are each operation's
+# handler and, for each handler followed, its logic step by step and its
+# source, function by function. They go under mappings in an implementation
+# file of the specification. Each cites the source code.
 mappings:
   '#/paths/~1health/get':
     target: lockers.Server.health

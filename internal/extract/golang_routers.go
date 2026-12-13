@@ -2690,7 +2690,7 @@ func (g *goReader) writeRoutes(items map[string]*yaml.Node, uris *[]string, chec
 				[]string{r.at}, "Syntax alone finds a function declared in the module and named directly, and no other.", g.at(r.clause, "Its handler is "+r.handler+"."))
 		}
 		g.question("must", fmt.Sprintf("Does the running system register %s? It is declared at %s, and no list the running system printed was read with it.", label, r.clause),
-			[]string{r.at}, "Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.", g.at(r.clause, "Registers "+label+"."))
+			[]string{r.at}, "Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.", g.at(r.clause, "Registers "+label+"."))
 	}
 	if snake {
 		g.wireSnake = true

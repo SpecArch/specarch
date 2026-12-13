@@ -32,7 +32,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1imports/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'shelf/server.go:24', says: Registers POST /imports.}
   # specarch-problem: question: open_question: (must, decision) shelf/server.go:22: no implementation file names the project's permission check, so the reader does not know which permission POST /items checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -58,7 +58,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1items/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'shelf/server.go:22', says: Registers POST /items.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /items/{id} take: id? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -92,7 +92,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1items~1{id}/put']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'shelf/server.go:23', says: 'Registers PUT /items/{id}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /items/{id}/policy take: id? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -136,7 +136,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1items~1{id}~1policy/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'shelf/server.go:25', says: 'Registers POST /items/{id}/policy.'}
   # specarch-problem: question: open_question: (must, decision) shelf/server.go:26: no implementation file names the project's permission check, so the reader does not know which permission POST /tags checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
@@ -172,7 +172,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1tags/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'shelf/server.go:26', says: Registers POST /tags.}
   # specarch-problem: question: open_question: (could, decision) Not held: shelf/server.go:48: the field Count of the struct written in place has no json tag, so encoding/json writes it as Count, which is neither camelCase nor snake_case; left out. Does the specification need it, written another way or described by hand? Decided by system-owner. Answer with a decision record that names Q-21 under answers. [Q-21]

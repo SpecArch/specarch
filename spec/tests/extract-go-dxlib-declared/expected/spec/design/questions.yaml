@@ -27,8 +27,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1close/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:70', says: Registers POST /loans/close with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) POST /loans/import declares no parameter where api/endpoints.go:74 registers it, and its handler decodes aepr.Request.Body at api/handlers.go:34 into rows, a stream dxlib has already read to its end into RequestBodyAsBytes for a JSON endpoint, and finds no data there, so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -49,8 +48,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1import/post/responses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
-    why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
+    why: The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /loans/import? It is declared at api/endpoints.go:74, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
   Q-6:
     question: Does the running system register POST /loans/import? It is declared at api/endpoints.go:74, and no list the running system printed was read with it.
@@ -58,8 +56,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1import/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:74', says: Registers POST /loans/import with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) What does GET /loans/list answer when it succeeds, and what does each response mean? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -69,8 +66,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/get/responses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
-    why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
+    why: The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register GET /loans/list? It is declared at api/endpoints.go:60, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:
     question: Does the running system register GET /loans/list? It is declared at api/endpoints.go:60, and no list the running system printed was read with it.
@@ -78,8 +74,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/get']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:60', says: Registers GET /loans/list with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:45: the parameter address.postal_code of POST /loans/open is declared, and its Type lookupType(...) is not one of dxlib's parameter types. Which values does it take? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -99,8 +94,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1open/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:37', says: Registers POST /loans/open with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:81 registers PATCH /loans/rename, and dxlib reads parameters for GET and DELETE from the query and for POST and PUT from the body, and refuses every other method with 422 ("Request method is not supported yet") before the handler runs. Does it answer anything but 422, and which parameters does it take, with their types? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
@@ -120,8 +114,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1rename/patch']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:81', says: Registers PATCH /loans/rename with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) What does PUT /loans/scan answer when it succeeds, and what does each response mean? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -131,8 +124,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1scan/put/responses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
+    why: The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register PUT /loans/scan? It is declared at api/endpoints.go:77, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
     question: Does the running system register PUT /loans/scan? It is declared at api/endpoints.go:77, and no list the running system printed was read with it.
@@ -140,8 +132,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1scan/put']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:77', says: Registers PUT /loans/scan with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) What does each response of POST /members/show mean? Its registration and its handler give no description of 200. Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -159,8 +150,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members~1show/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:64', says: Registers POST /members/show with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) Which width does each of these numbers take: int32, int64 within 2^53 or carried as text, or a double or a decimal with its precision and scale? Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]

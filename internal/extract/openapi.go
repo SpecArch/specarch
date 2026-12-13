@@ -624,8 +624,8 @@ func (o *openapiReader) dxlibPermission(out, op *yaml.Node, label, pointer, at s
 			o.question(fmt.Sprintf("%s checks the privilege %s, which gives the permission %s, and so %s %s, which dxlib checks as %s. Which permission should it check?", label, name, permission, doOrDoes(len(others)), joinAnd(others), anotherPrivilege(len(others))),
 				[]string{at + "/permission"}, "Two privileges dxlib tells apart would become one permission, which would write a check the code does not make.")
 		case permission == "":
-			o.question(fmt.Sprintf("%s checks the privilege %s, which is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission should it check?", label, name),
-				[]string{at + "/permission"}, "The meta-model names a permission in lower-case words joined by dots, and renaming the privilege by a rule of the reader's own would write a check the code does not make.")
+			o.question(fmt.Sprintf("%s checks the privilege %s. That is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission should it check?", label, name),
+				[]string{at + "/permission"}, "The meta-model names a permission in lower-case words joined by dots. A rule of the reader's own that renamed the privilege would write a check that the code does not make.")
 		default:
 			set(out, "permission", permission)
 			if o.checkedBy == nil {
@@ -645,7 +645,7 @@ func (o *openapiReader) dxlibPermission(out, op *yaml.Node, label, pointer, at s
 			chain = "its middlewares are " + joinAnd(names)
 		}
 		o.question(fmt.Sprintf("%s checks no privilege: its x-dxlib-privileges is empty or absent, so dxlib lets through every caller its middleware admits, and %s. Is it meant to be open to everyone (public), or which permission should it check?", label, chain),
-			[]string{at + "/permission"}, "dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.")
+			[]string{at + "/permission"}, "dxlib checks no privilege on an endpoint that names none. The endpoint's middlewares, which are code, decide whether a caller must sign in. An open endpoint is never written as public without the owner's word.")
 	default:
 		o.question(fmt.Sprintf("%s checks the privileges %s: dxlib lets a caller holding any one of them through, and an operation checks one permission. Which permission should it check?", label, joinAnd(privileges)),
 			[]string{at + "/permission"}, "An operation names one permission; choosing one of dxlib's would write a check the code does not make.")

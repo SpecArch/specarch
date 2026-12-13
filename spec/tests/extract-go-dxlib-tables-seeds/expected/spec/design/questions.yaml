@@ -139,8 +139,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1branches~1list/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
-    why: A whitelist computed at run time is not known by syntax, and only the whitelist says which fields a caller may search, order and filter by.
+    why: Syntax does not know a whitelist computed at run time. Only the whitelist says which fields a caller may search, order and filter by.
     cites:
       - {source: code, clause: 'api/tables.go:13', says: 'NewDXTableSimple makes the table public.branches, with whitelists that are not literal lists of names.'}
   # specarch-problem: question: open_question: (must, decision) The check RequireChecks runs only when the setting DESK_CHECKS_ON is true. Is a false DESK_CHECKS_ON ever meant to let every request through, or should the check refuse every request whatever it says? It blocks roles. Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -170,8 +169,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1branches~1list/post/responses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-22/why]
-    why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
+    why: The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /branches/list? It is declared at api/endpoints.go:16, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
   Q-23:
     question: Does the running system register POST /branches/list? It is declared at api/endpoints.go:16, and no list the running system printed was read with it.
@@ -179,8 +177,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1branches~1list/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-23/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:16', says: Registers POST /branches/list with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) What does POST /loans/list answer when it succeeds, and what does each response mean? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]
@@ -190,8 +187,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/post/responses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-24/why]
-    why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
+    why: The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /loans/list? It is declared at api/endpoints.go:12, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]
   Q-25:
     question: Does the running system register POST /loans/list? It is declared at api/endpoints.go:12, and no list the running system printed was read with it.
@@ -199,8 +195,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-25/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:12', says: Registers POST /loans/list with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:42: operation POST /loans/open, response 200, property branch is branch, which is not a literal, nor a name the handler declares with its type. Which type does it take? Decided by system-owner. Answer with a decision record that names Q-26 under answers. [Q-26]
@@ -228,8 +223,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1open/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-28/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:19', says: Registers POST /loans/open with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) What is each role for, and who holds it: supervisor? Decided by system-owner. Answer with a decision record that names Q-29 under answers. [Q-29]
@@ -299,8 +293,7 @@ questions:
     priority: must
     blocks: ['#/permissions/branches.read/description', '#/permissions/loans.renew/description', '#/permissions/loans.write/description']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-35/why]
-    why: The source names the privilege an endpoint checks or a seed grants, and a seed's description is read only as a literal of the privilege's insert.
+    why: The source names the privilege that an endpoint checks or a seed grants. The reader reads a seed's description only as a literal of the privilege's insert.
   # specarch-problem: question: open_question: (must, decision) Which role grants each permission: loans.write? Decided by system-owner. Answer with a decision record that names Q-36 under answers. [Q-36]
   Q-36:
     question: 'Which role grants each permission: loans.write?'

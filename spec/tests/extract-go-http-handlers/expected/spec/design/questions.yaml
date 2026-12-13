@@ -72,7 +72,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1fines~1{fineId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:32', says: 'Registers GET /fines/{fineId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /fines/{fineId}/waivers take: fineId? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -106,7 +106,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1fines~1{fineId}~1waivers/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:33', says: 'Registers POST /fines/{fineId}/waivers.'}
   # specarch-problem: question: open_question: (must, decision) POST /loans, request body, property copies: it is Go's int, as wide as the platform's word. How wide is it on the wire? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -145,7 +145,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:27', says: Registers POST /loans.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /loans/{loanId} take: loanId? Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]
@@ -181,7 +181,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1{loanId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:28', says: 'Registers GET /loans/{loanId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /members/{cardNumber} take: cardNumber? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]
@@ -207,7 +207,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members~1{cardNumber}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:29', says: 'Registers GET /members/{cardNumber}.'}
   # specarch-problem: question: open_question: (should, decision) PUT /members/{cardNumber}, request body: Member embeds Address, whose fields encoding/json writes as its own. Which of them does the body take? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -235,7 +235,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members~1{cardNumber}/put']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:38', says: 'Registers PUT /members/{cardNumber}.'}
   # specarch-problem: question: open_question: (must, decision) desk/server.go:36: GET /reports checks a permission s.Require gives as scope, which is not a literal. Which permission does it check? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]
@@ -263,7 +263,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1reports/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:36', says: Registers GET /reports.}
   # specarch-problem: question: open_question: (must, decision) GET /status checks no permission: none of the checks the implementation file names wraps its handler, is among its middleware or is called in its handler. Is it meant to be open to everyone (public), or which permission should it check? Decided by system-owner. Answer with a decision record that names Q-33 under answers. [Q-33]
@@ -289,7 +289,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1status/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:37', says: Registers GET /status.}
   # specarch-problem: question: open_question: (must, decision) What is the system catalogueExampleCom the source calls, and how long may one call to it take before the operation gives up? Decided by system-owner. Answer with a decision record that names Q-36 under answers. [Q-36]

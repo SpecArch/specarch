@@ -22,7 +22,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1fees~1settlements/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:27', says: Registers POST /fees/settlements.}
   # specarch-problem: question: open_question: (must, decision) What does GET /loans do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -40,7 +40,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:25', says: Registers GET /loans.}
   # specarch-problem: question: open_question: (must, decision) What does GET /reconciliation/loans do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -58,7 +58,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1reconciliation~1loans/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:26', says: Registers GET /reconciliation/loans.}
   # specarch-problem: question: open_question: (must, decision) POST /sessions checks no permission: none of the checks the implementation file names wraps its handler, is among its middleware or is called in its handler. Is it meant to be open to everyone (public), or which permission should it check? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -84,7 +84,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1sessions/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'desk/server.go:28', says: Registers POST /sessions.}
   # specarch-problem: question: open_question: (must, decision) The check RequireClient admits only a client, a caller on its own account rather than a person's, and it guards 1 operation. Which clients call each of them, and do people call any? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]

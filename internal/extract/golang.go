@@ -237,7 +237,7 @@ func Go(paths []string, out, key, implementation string, writeImplementation boo
 			stages = append(stages, s)
 		}
 	}
-	description := fmt.Sprintf("The Go source under %s, read at commit %s by the standard library's parser, by its syntax alone. Every operation cites the line that registers it; what the source does not say as a literal, or through a call the reader knows, is a question, and so is what the meta-model cannot hold.\n", strings.Join(r.Paths, ", "), r.Commit)
+	description := fmt.Sprintf("The Go source under %s at commit %s. The standard library's parser read it, by its syntax alone. Every operation cites the line that registers it. What the source does not say as a literal, or through a call that the reader knows, is a question. So is what the meta-model cannot hold.\n", strings.Join(r.Paths, ", "), r.Commit)
 	root := rootFile("Go source of "+strings.Join(r.Paths, ", "), description, stages, mapping(key, src))
 	if g.wireSnake {
 		set(child(root, "info"), "wireNames", wirename.SnakeCase)
@@ -276,7 +276,7 @@ func (g *goReader) sayHandlers(writeImplementation bool) {
 		return
 	}
 	g.res.Implementation = mapping("mappings", g.handlerMappings())
-	g.res.ImplementationNote = fmt.Sprintf("The mappings specarch extract go read from the Go source under %s at commit %s: each operation's handler, and for each handler followed its logic step by step and its source, function by function. They go under mappings in an implementation file of the specification; each cites the source %s.", strings.Join(g.r.Paths, ", "), g.r.Commit, g.key)
+	g.res.ImplementationNote = fmt.Sprintf("The mappings that specarch extract go read from the Go source under %s at commit %s. They are each operation's handler and, for each handler followed, its logic step by step and its source, function by function. They go under mappings in an implementation file of the specification. Each cites the source %s.", strings.Join(g.r.Paths, ", "), g.r.Commit, g.key)
 	g.res.say("wrote %s into the implementation fragment, with %s", plural(followed, "handler record"), plural(functions, "function"))
 }
 
@@ -625,7 +625,7 @@ func (g *goReader) registration(f *goFile, call *ast.CallExpr, name string, stac
 	}
 	if b := branch(stack); b != nil {
 		g.question("must", fmt.Sprintf("%s registers an endpoint with NewEndPoint %s at %s, so the reader cannot tell how many endpoints it registers, or whether it registers one. Which endpoints does the running system register here?", clause, branchWord(b), g.clause(f, b.Pos())),
-			[]string{"paths"}, "Syntax does not run the code; only the running system's own list of endpoints, such as the document dxlib emits, says what a loop or a condition registers.", g.at(clause, "Calls NewEndPoint "+branchWord(b)+"."))
+			[]string{"paths"}, "Syntax does not run the code. Only the running system's own list of endpoints, such as the document that dxlib emits, says what a loop or a condition registers.", g.at(clause, "Calls NewEndPoint "+branchWord(b)+"."))
 		return
 	}
 	ep := &goEndpoint{file: f, line: g.fset.Position(call.Pos()).Line, pos: call.Pos()}
@@ -714,7 +714,7 @@ func (g *goReader) handlerBody(ep *goEndpoint, h ast.Expr) {
 			})
 		} else {
 			g.question("should", fmt.Sprintf("%s: the table whose paging list %s serves is made with whitelists that are not literal lists of names. Which fields does its list search, order and filter by?", t.clause, label),
-				[]string{"#/paths/" + escapeToken(ep.uri) + "/" + strings.ToLower(ep.method)}, "A whitelist computed at run time is not known by syntax, and only the whitelist says which fields a caller may search, order and filter by.", g.at(t.clause, t.says()))
+				[]string{"#/paths/" + escapeToken(ep.uri) + "/" + strings.ToLower(ep.method)}, "Syntax does not know a whitelist computed at run time. Only the whitelist says which fields a caller may search, order and filter by.", g.at(t.clause, t.says()))
 		}
 		return
 	}
@@ -788,7 +788,7 @@ func (g *goReader) handlerBody(ep *goEndpoint, h ast.Expr) {
 				ep.reads = append(ep.reads, p)
 			}
 			if ep.declared != nil && !ep.declared[p] && !contains(ep.params, p) {
-				g.question("must", fmt.Sprintf("%s: the handler of %s %s reads the parameter %s, which the endpoint does not declare; dxlib answers such a read with an error at run time. Is %s a parameter of the operation, or is the read a mistake?", clause, ep.method, ep.uri, p, p),
+				g.question("must", fmt.Sprintf("%s: the handler of %s %s reads the parameter %s, which the endpoint does not declare. dxlib answers such a read with an error at run time. Is %s a parameter of the operation, or is the read a mistake?", clause, ep.method, ep.uri, p, p),
 					[]string{"#/paths/" + escapeToken(ep.uri) + "/" + ep.key, "#/paths/" + escapeToken(ep.uri) + "/" + ep.key + "/parameters"}, "dxlib's getter fails for a name the endpoint does not declare, so the code cannot work as written.", g.at(clause, fmt.Sprintf("Calls %s(%q).", name, p)))
 			}
 		case problemCalls[name]:
@@ -924,7 +924,7 @@ func (g *goReader) write() {
 					[]string{ep.at + "/permission"}, "A privilege computed at run time is not known by syntax, and an operation's permission is never guessed.", g.at(regAt, "Names its privileges with something other than a literal list."))
 			case len(distinct(ep.privileges)) == 0:
 				g.question("must", fmt.Sprintf("%s checks no privilege: it registers it with none, so dxlib lets through every caller its middlewares admit (%s). Is it meant to be open to everyone (public), or which permission should it check?", label, g.chainText(ep)),
-					[]string{ep.at + "/permission"}, "dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.")
+					[]string{ep.at + "/permission"}, "dxlib checks no privilege on an endpoint that names none. The endpoint's middlewares, which are code, decide whether a caller must sign in. An open endpoint is never written as public without the owner's word.")
 			case len(distinct(ep.privileges)) > 1:
 				g.question("must", fmt.Sprintf("%s checks the privileges %s: dxlib lets a caller holding any one of them through, and an operation checks one permission. Which permission should it check?", label, joinAnd(distinct(ep.privileges))),
 					[]string{ep.at + "/permission"}, "An operation names one permission; choosing one of dxlib's would write a check the code does not make.")
@@ -945,8 +945,8 @@ func (g *goReader) write() {
 					g.question("must", fmt.Sprintf("%s checks the privilege %s, which gives the permission %s, and so %s %s, which dxlib checks as %s. Which permission should it check?", label, name, p, doOrDoes(len(others)), joinAnd(others), anotherPrivilege(len(others))),
 						[]string{ep.at + "/permission"}, "Two privileges dxlib tells apart would become one permission, which would write a check the code does not make.")
 				case p == "":
-					g.question("must", fmt.Sprintf("%s checks the privilege %s, which is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission should it check?", label, name),
-						[]string{ep.at + "/permission"}, "The meta-model names a permission in lower-case words joined by dots, and renaming the privilege by a rule of the reader's own would write a check the code does not make.")
+					g.question("must", fmt.Sprintf("%s checks the privilege %s. That is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission should it check?", label, name),
+						[]string{ep.at + "/permission"}, "The meta-model names a permission in lower-case words joined by dots. A rule of the reader's own that renamed the privilege would write a check that the code does not make.")
 				default:
 					permission = p
 					if _, seen := firstAt[p]; !seen {
@@ -1054,17 +1054,17 @@ func (g *goReader) write() {
 					blocks = []string{ep.at + "/responses"}
 				}
 				g.question("must", fmt.Sprintf("What does %s answer when it succeeds, and what does each response mean?", label),
-					blocks, "The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.")
+					blocks, "The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.")
 			case len(undescribed) > 0:
 				g.question("must", fmt.Sprintf("What does each response of %s mean? Its registration and its handler give no description of %s.", label, joinAnd(codesOf(undescribed))),
 					undescribed, "A response needs a description, and neither the registration nor the handler gives one.")
 			}
 			if ep.handlerAt == "" {
-				g.question("should", fmt.Sprintf("%s's handler %s is not a function the reader finds by syntax in the files read, such as a method or a function outside the module, so the parameters it reads and the problems it answers are not read. Which does it read and answer?", label, ep.handler),
+				g.question("should", fmt.Sprintf("%s's handler %s is not a function that the reader finds by syntax in the files read, such as a method or a function outside the module. So the reader did not read the parameters that it reads and the problems that it answers. Which does it read and answer?", label, ep.handler),
 					[]string{ep.at}, "Syntax alone finds a function declared in the module and named directly, and no other.", g.at(regAt, "Its handler is "+ep.handler+"."))
 			}
 			g.question("must", fmt.Sprintf("Does the running system register %s? It is declared at %s, and no list the running system printed was read with it.", label, regAt),
-				[]string{ep.at}, "Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.", g.at(regAt, "Registers "+label+" with NewEndPoint."))
+				[]string{ep.at}, "Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.", g.at(regAt, "Registers "+label+" with NewEndPoint."))
 		}
 		items[uri] = item
 	}
@@ -1271,7 +1271,7 @@ func (g *goReader) declarePermissions(checkedBy map[string][]string, firstAt, fi
 	if len(undescribed) > 0 {
 		why := "The source names the privilege an endpoint checks and not what it is for."
 		if len(seeded) > 0 {
-			why = "The source names the privilege an endpoint checks or a seed grants, and a seed's description is read only as a literal of the privilege's insert."
+			why = "The source names the privilege that an endpoint checks or a seed grants. The reader reads a seed's description only as a literal of the privilege's insert."
 		}
 		g.question("must", fmt.Sprintf("What does each permission allow: %s?", strings.Join(undescribed, ", ")), blocks, why)
 	}
@@ -1296,7 +1296,7 @@ func (g *goReader) declareProblems(order []string, at map[string]goProblem, stat
 			}
 			sort.Strings(codes)
 			g.question("must", fmt.Sprintf("Handlers answer the reason %s with the statuses %s, and a problem has one status. Which status is it, or are these two problems?", p.reason, joinAnd(codes)),
-				append([]string{"errors"}, conflicts[name]...), "A problem type in the meta-model has one status, so the reason is not written as one, and the responses that answer it name no problem.", g.at(p.clause, fmt.Sprintf("Answers %d with the reason %s.", p.status, p.reason)))
+				append([]string{"errors"}, conflicts[name]...), "A problem type in the meta-model has one status. So the reason is not written as one, and the responses that answer it name no problem.", g.at(p.clause, fmt.Sprintf("Answers %d with the reason %s.", p.status, p.reason)))
 			continue
 		}
 		if g.problems == nil {

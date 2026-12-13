@@ -1,13 +1,12 @@
 questions:
-  # specarch-problem: question: open_question: (must, decision) POST /auditLoan checks the privilege Loans.Audit, which is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission should it check? Decided by system-owner. Answer with a decision record that names Q-1 under answers. [Q-1]
+  # specarch-problem: question: open_question: (must, decision) POST /auditLoan checks the privilege Loans.Audit. That is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission should it check? Decided by system-owner. Answer with a decision record that names Q-1 under answers. [Q-1]
   Q-1:
-    question: POST /auditLoan checks the privilege Loans.Audit, which is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission should it check?
+    question: POST /auditLoan checks the privilege Loans.Audit. That is not a permission name (lower-case words joined by dots), nor a privilege in capitals that the rule of ADR-076 maps to one. Which permission should it check?
     kind: decision
     priority: must
     blocks: ['#/paths/~1auditLoan/post/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: The meta-model names a permission in lower-case words joined by dots, and renaming the privilege by a rule of the reader's own would write a check the code does not make.
+    why: The meta-model names a permission in lower-case words joined by dots. A rule of the reader's own that renamed the privilege would write a check that the code does not make.
   # specarch-problem: question: open_question: (must, decision) POST /cancelLoan checks the privileges loans.write and loans.supervise: dxlib lets a caller holding any one of them through, and an operation checks one permission. Which permission should it check? Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
   Q-2:
     question: 'POST /cancelLoan checks the privileges loans.write and loans.supervise: dxlib lets a caller holding any one of them through, and an operation checks one permission. Which permission should it check?'
@@ -31,8 +30,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1listBooks/post/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
-    why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
+    why: dxlib checks no privilege on an endpoint that names none. The endpoint's middlewares, which are code, decide whether a caller must sign in. An open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) Which permission does POST /renewLoan check? The document gives it the security mutualTLS. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
   Q-5:
     question: Which permission does POST /renewLoan check? The document gives it the security mutualTLS.

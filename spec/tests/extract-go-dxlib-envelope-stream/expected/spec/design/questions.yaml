@@ -6,8 +6,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1attachments~1download/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:48', says: Registers POST /attachments/download with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /attachments/upload? It is declared at api/endpoints.go:43, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
@@ -17,8 +16,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1attachments~1upload/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:43', says: Registers POST /attachments/upload with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:82 registers POST /forms/upload as an upload stream with the content type application/json, and dxlib hands a handler the body unread, as a stream, only for application/octet-stream. Which media type does the upload take, and is it streamed? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -50,8 +48,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1forms~1upload/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:82', says: Registers POST /forms/upload with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) GET /health checks no privilege: it registers it with none, so dxlib lets through every caller its middlewares admit (it has no middleware). Is it meant to be open to everyone (public), or which permission should it check? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -61,8 +58,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1health/get/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
+    why: dxlib checks no privilege on an endpoint that names none. The endpoint's middlewares, which are code, decide whether a caller must sign in. An open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:77 registers GET /health with the endpoint type sessionType, which is not one of dxlib's constants the reader knows. Does it carry a JSON body, travel in an envelope, or stream a file, and which way? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
     question: api/endpoints.go:77 registers GET /health with the endpoint type sessionType, which is not one of dxlib's constants the reader knows. Does it carry a JSON body, travel in an envelope, or stream a file, and which way?
@@ -80,8 +76,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1health/get']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:77', says: Registers GET /health with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /notes/add? It is declared at api/endpoints.go:32, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -91,8 +86,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes~1add/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:32', says: Registers POST /notes/add with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) POST /ping checks no privilege: it registers it with none, so dxlib lets through every caller its middlewares admit (it has no middleware). Is it meant to be open to everyone (public), or which permission should it check? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -102,8 +96,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1ping/post/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
-    why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
+    why: dxlib checks no privilege on an endpoint that names none. The endpoint's middlewares, which are code, decide whether a caller must sign in. An open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) POST /ping declares no parameter where api/endpoints.go:72 registers it, and its handler reads none by name (api/handlers.go:54), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
   Q-11:
     question: POST /ping declares no parameter where api/endpoints.go:72 registers it, and its handler reads none by name (api/handlers.go:54), so its body is written as any object. Which fields does its body take, with their types?
@@ -122,8 +115,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1ping/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:72', says: Registers POST /ping with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) POST /prekey checks no privilege: it registers it with none, so dxlib lets through every caller its middlewares admit (it has no middleware). Is it meant to be open to everyone (public), or which permission should it check? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -133,8 +125,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1prekey/post/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
+    why: dxlib checks no privilege on an endpoint that names none. The endpoint's middlewares, which are code, decide whether a caller must sign in. An open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /prekey? It is declared at api/endpoints.go:17, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
     question: Does the running system register POST /prekey? It is declared at api/endpoints.go:17, and no list the running system printed was read with it.
@@ -142,8 +133,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1prekey/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:17', says: Registers POST /prekey with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) POST /session/open checks no privilege: it registers it with none, so dxlib lets through every caller its middlewares admit (it has no middleware). Is it meant to be open to everyone (public), or which permission should it check? Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -153,8 +143,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1session~1open/post/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
-    why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
+    why: dxlib checks no privilege on an endpoint that names none. The endpoint's middlewares, which are code, decide whether a caller must sign in. An open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:67 registers POST /session/open with EndPointTypeHTTPEndToEndEncryptionV3, a persistent-session envelope whose key exchange, cipher and session store the service supplies through dxlib's OnE2EEV3Unpack and OnE2EEV3Pack hooks, and the reader knows the envelope only when they open and seal dxlib's datablock: the module sets no OnE2EEV3Unpack; the module sets no OnE2EEV3Pack. Which handshake does it travel in, with its key agreement, signature, cipher and the operation that establishes it? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
   Q-16:
     question: 'api/endpoints.go:67 registers POST /session/open with EndPointTypeHTTPEndToEndEncryptionV3, a persistent-session envelope whose key exchange, cipher and session store the service supplies through dxlib''s OnE2EEV3Unpack and OnE2EEV3Pack hooks, and the reader knows the envelope only when they open and seal dxlib''s datablock: the module sets no OnE2EEV3Unpack; the module sets no OnE2EEV3Pack. Which handshake does it travel in, with its key agreement, signature, cipher and the operation that establishes it?'
@@ -183,8 +172,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1session~1open/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-18/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:67', says: Registers POST /session/open with NewEndPoint.}
   # specarch-problem: question: open_question: (should, decision) api/endpoints.go:57 registers POST /vault/export as a download stream, whose 200 response is the file's bytes, and its registration or handler gives that response a JSON body. Which does it answer? Decided by system-owner. Answer with a decision record that names Q-19 under answers. [Q-19]
@@ -205,8 +193,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1vault~1export/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-20/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:57', says: Registers POST /vault/export with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: notes.read, notes.write? Decided by system-owner. Answer with a decision record that names Q-21 under answers. [Q-21]

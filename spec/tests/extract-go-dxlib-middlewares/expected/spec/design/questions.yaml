@@ -28,8 +28,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1audit/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:39', says: Registers POST /desk/audit with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) POST /desk/close declares no parameter where api/endpoints.go:31 registers it, and its handler reads none by name (api/middleware.go:36), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -50,8 +49,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1close/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:31', says: Registers POST /desk/close with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) POST /desk/count declares no parameter where api/endpoints.go:43 registers it, and its handler reads none by name (api/middleware.go:36), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -72,8 +70,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1count/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:43', says: Registers POST /desk/count with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) POST /desk/open declares no parameter where api/endpoints.go:35 registers it, and its handler reads none by name (api/middleware.go:36), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -94,8 +91,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1open/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:35', says: Registers POST /desk/open with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) POST /desk/show declares no parameter where api/endpoints.go:27 registers it, and its handler reads none by name (api/middleware.go:36), so its body is written as any object. Which fields does its body take, with their types? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -116,8 +112,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1show/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:27', says: Registers POST /desk/show with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:47 registers POST /desk/sweep with the middlewares RequireSession, a function literal, of which a function literal names no function the reader can name. Which middlewares does it run, in order? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -149,8 +144,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1sweep/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:47', says: Registers POST /desk/sweep with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: desk.read, desk.write? Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]

@@ -73,7 +73,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1local/delete']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'more.go:32', says: Registers DELETE /api/local.}
   # specarch-problem: question: open_question: (must, decision) main.go:19: no implementation file names the project's permission check, so the reader does not know which permission GET /live checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -99,7 +99,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1live/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'main.go:19', says: Registers GET /live.}
   # specarch-problem: question: open_question: (must, decision) main.go:22: no implementation file names the project's permission check, so the reader does not know which permission GET /metrics checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -125,7 +125,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1metrics/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'main.go:22', says: Registers GET /metrics.}
   # specarch-problem: question: open_question: (must, decision) main.go:20: no implementation file names the project's permission check, so the reader does not know which permission GET /ready checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -151,7 +151,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1ready/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'main.go:20', says: Registers GET /ready.}
   # specarch-problem: question: open_question: (must, decision) main.go:21: no implementation file names the project's permission check, so the reader does not know which permission GET /started checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-19 under answers. [Q-19]
@@ -177,7 +177,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1started/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'main.go:21', says: Registers GET /started.}
   # specarch-problem: question: open_question: (must, decision) main.go:23: no implementation file names the project's permission check, so the reader does not know which permission GET /version checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-22 under answers. [Q-22]
@@ -203,7 +203,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1version/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'main.go:23', says: Registers GET /version.}
   # specarch-problem: question: open_question: (could, decision) Not held: main.go:19: the route HEAD /live: the method HEAD has no operation in the meta-model, which holds GET, POST, PUT, PATCH and DELETE; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]

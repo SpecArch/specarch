@@ -73,7 +73,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1v1~1items/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/Items.swift:27', says: Registers POST /api/v1/items.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /api/v1/items/{itemId} take: itemId? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -117,7 +117,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1v1~1items~1{itemId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/Items.swift:29', says: 'Registers GET /api/v1/items/{itemId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /api/v1/shelves/{shelfId} take: shelfId? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -151,7 +151,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1v1~1shelves~1{shelfId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:9', says: 'Registers GET /api/v1/shelves/{shelfId}.'}
   # specarch-problem: question: open_question: (must, decision) What does PUT /api/v1/shelves/{shelfId} do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
@@ -177,7 +177,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1v1~1shelves~1{shelfId}/put']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:15', says: 'Registers PUT /api/v1/shelves/{shelfId}.'}
   # specarch-problem: question: open_question: (must, decision) What does PATCH /api/v1/shelves/{shelfId} do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-21 under answers. [Q-21]
@@ -203,7 +203,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1v1~1shelves~1{shelfId}/patch']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:17', says: 'Registers PATCH /api/v1/shelves/{shelfId}.'}
   # specarch-problem: question: open_question: (must, decision) The handler of DELETE /api/v1/shelves/{shelfId} reads the path parameter id at server/Sources/App/routes.swift:44, which the path does not have, so it is always nil. Which parameter is meant? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]
@@ -231,7 +231,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1v1~1shelves~1{shelfId}/delete']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:13', says: 'Registers DELETE /api/v1/shelves/{shelfId}.'}
   # specarch-problem: question: open_question: (must, decision) What does GET /health do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -257,7 +257,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1health/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:4', says: Registers GET /health.}
   # specarch-problem: question: open_question: (must, decision) What does POST /items do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]
@@ -283,7 +283,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1items/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/Items.swift:27', says: Registers POST /items.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /items/{itemId} take: itemId? Decided by system-owner. Answer with a decision record that names Q-33 under answers. [Q-33]
@@ -327,7 +327,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1items~1{itemId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/Items.swift:29', says: 'Registers GET /items/{itemId}.'}
   # specarch-problem: question: open_question: (must, decision) What does GET /status do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-38 under answers. [Q-38]
@@ -353,7 +353,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1status/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:5', says: Registers GET /status.}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: shelves.admin? Decided by system-owner. Answer with a decision record that names Q-41 under answers. [Q-41]

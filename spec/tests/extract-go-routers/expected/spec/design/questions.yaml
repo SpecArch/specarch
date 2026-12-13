@@ -149,7 +149,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'stdmux/mux.go:13', says: Registers GET /.}
   # specarch-problem: question: open_question: (must, decision) gorillarouter/router.go:16: no implementation file names the project's permission check, so the reader does not know which permission POST /api/holds checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
@@ -175,7 +175,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1holds/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:16', says: Registers POST /api/holds.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /api/holds/{holdId} take: holdId? Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]
@@ -209,7 +209,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1holds~1{holdId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:14', says: 'Registers GET /api/holds/{holdId}.'}
   # specarch-problem: question: open_question: (must, decision) gorillarouter/router.go:15: no implementation file names the project's permission check, so the reader does not know which permission POST /api/holds/{holdId} checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]
@@ -235,7 +235,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1holds~1{holdId}/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:15', says: 'Registers POST /api/holds/{holdId}.'}
   # specarch-problem: question: open_question: (must, decision) gorillarouter/router.go:15: no implementation file names the project's permission check, so the reader does not know which permission DELETE /api/holds/{holdId} checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]
@@ -261,7 +261,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1holds~1{holdId}/delete']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:15', says: 'Registers DELETE /api/holds/{holdId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /branches/{branchId} take: branchId? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]
@@ -305,7 +305,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1branches~1{branchId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'chirouter/router.go:39', says: 'Registers GET /branches/{branchId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /fines/{fineId} take: fineId? Decided by system-owner. Answer with a decision record that names Q-35 under answers. [Q-35]
@@ -349,7 +349,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1fines~1{fineId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'echorouter/router.go:13', says: 'Registers GET /fines/{fineId}.'}
   # specarch-problem: question: open_question: (must, decision) echorouter/router.go:15: no implementation file names the project's permission check, so the reader does not know which permission PUT /fines/{fineId} checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-40 under answers. [Q-40]
@@ -375,7 +375,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1fines~1{fineId}/put']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'echorouter/router.go:15', says: 'Registers PUT /fines/{fineId}.'}
   # specarch-problem: question: open_question: (must, decision) echorouter/router.go:15: no implementation file names the project's permission check, so the reader does not know which permission PATCH /fines/{fineId} checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-43 under answers. [Q-43]
@@ -401,7 +401,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1fines~1{fineId}/patch']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'echorouter/router.go:15', says: 'Registers PATCH /fines/{fineId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /fines/{fineId}/waivers take: fineId? Decided by system-owner. Answer with a decision record that names Q-46 under answers. [Q-46]
@@ -435,7 +435,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1fines~1{fineId}~1waivers/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'echorouter/router.go:14', says: 'Registers POST /fines/{fineId}/waivers.'}
   # specarch-problem: question: open_question: (must, decision) gorillarouter/router.go:12: no implementation file names the project's permission check, so the reader does not know which permission GET /holds checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-50 under answers. [Q-50]
@@ -461,7 +461,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1holds/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'gorillarouter/router.go:12', says: Registers GET /holds.}
   # specarch-problem: question: open_question: (must, decision) stdmux/mux.go:9: no implementation file names the project's permission check, so the reader does not know which permission POST /loans checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-53 under answers. [Q-53]
@@ -487,7 +487,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'stdmux/mux.go:9', says: Registers POST /loans.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /loans/{loanId} take: loanId? Decided by system-owner. Answer with a decision record that names Q-56 under answers. [Q-56]
@@ -521,7 +521,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1{loanId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'stdmux/mux.go:8', says: 'Registers GET /loans/{loanId}.'}
   # specarch-problem: question: open_question: (must, decision) chirouter/router.go:14: no implementation file names the project's permission check, so the reader does not know which permission GET /members checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-60 under answers. [Q-60]
@@ -547,7 +547,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'chirouter/router.go:14', says: Registers GET /members.}
   # specarch-problem: question: open_question: (must, decision) chirouter/router.go:15: no implementation file names the project's permission check, so the reader does not know which permission POST /members checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-63 under answers. [Q-63]
@@ -573,7 +573,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'chirouter/router.go:15', says: Registers POST /members.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /members/{cardNumber} take: cardNumber? Decided by system-owner. Answer with a decision record that names Q-66 under answers. [Q-66]
@@ -607,7 +607,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members~1{cardNumber}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'chirouter/router.go:17', says: 'Registers GET /members/{cardNumber}.'}
   # specarch-problem: question: open_question: (must, decision) chirouter/router.go:18: no implementation file names the project's permission check, so the reader does not know which permission DELETE /members/{cardNumber} checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-70 under answers. [Q-70]
@@ -633,7 +633,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members~1{cardNumber}/delete']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'chirouter/router.go:18', says: 'Registers DELETE /members/{cardNumber}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /members/{cardNumber}/address take: cardNumber? Decided by system-owner. Answer with a decision record that names Q-73 under answers. [Q-73]
@@ -667,7 +667,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1members~1{cardNumber}~1address/put']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'chirouter/router.go:22', says: 'Registers PUT /members/{cardNumber}/address.'}
   # specarch-problem: question: open_question: (must, decision) stdmux/mux.go:16: no implementation file names the project's permission check, so the reader does not know which permission GET /reports/daily checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-77 under answers. [Q-77]
@@ -693,7 +693,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1reports~1daily/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'stdmux/mux.go:16', says: Registers GET /reports/daily.}
   # specarch-problem: question: open_question: (must, decision) ginrouter/router.go:11: no implementation file names the project's permission check, so the reader does not know which permission POST /v1/books checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-80 under answers. [Q-80]
@@ -719,7 +719,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1v1~1books/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'ginrouter/router.go:11', says: Registers POST /v1/books.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /v1/books/{isbn} take: isbn? Decided by system-owner. Answer with a decision record that names Q-83 under answers. [Q-83]
@@ -753,7 +753,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1v1~1books~1{isbn}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'ginrouter/router.go:10', says: 'Registers GET /v1/books/{isbn}.'}
   # specarch-problem: question: open_question: (must, decision) ginrouter/router.go:13: no implementation file names the project's permission check, so the reader does not know which permission PATCH /v1/books/{isbn} checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-87 under answers. [Q-87]
@@ -779,7 +779,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1v1~1books~1{isbn}/patch']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'ginrouter/router.go:13', says: 'Registers PATCH /v1/books/{isbn}.'}
   # specarch-problem: question: open_question: (could, decision) Not held: chirouter/router.go:22: the route /members/{cardNumber:[0-9]+}/address: the parameter cardNumber matches the pattern [0-9]+, which is not written as its schema, since the router's pattern syntax is not JSON Schema's. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-90 under answers. [Q-90]

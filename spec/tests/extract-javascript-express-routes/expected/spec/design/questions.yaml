@@ -84,7 +84,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1health/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/app.ts:11', says: Registers GET /api/health.}
   # specarch-problem: question: open_question: (must, decision) What does GET /api/tickets do, and what does it answer with each status code? Its handler declares that it answers a list of #/schemas/Ticket. Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -102,7 +102,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1tickets/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/routes/tickets.ts:12', says: Registers GET /api/tickets.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /api/tickets/{ticketId} take: ticketId? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -128,7 +128,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1tickets~1{ticketId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/routes/tickets.ts:13', says: 'Registers GET /api/tickets/{ticketId}.'}
   # specarch-problem: question: open_question: (must, decision) What does DELETE /api/tickets/{ticketId} do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -154,7 +154,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1tickets~1{ticketId}/delete']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/routes/tickets.ts:22', says: 'Registers DELETE /api/tickets/{ticketId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /api/tickets/{ticketId}/replies take: ticketId? Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
@@ -198,7 +198,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1tickets~1{ticketId}~1replies/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/routes/tickets.ts:16', says: 'Registers POST /api/tickets/{ticketId}/replies.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /api/tickets/{ticketId}/state take: ticketId? Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
@@ -235,7 +235,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1tickets~1{ticketId}~1state/put']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'server/src/routes/tickets.ts:19', says: 'Registers PUT /api/tickets/{ticketId}/state.'}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: tickets.read? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]

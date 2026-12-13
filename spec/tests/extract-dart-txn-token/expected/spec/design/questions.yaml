@@ -22,7 +22,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/lib/server.dart:9', says: Registers GET /invoices.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /invoices/{invoiceId}/send take: invoiceId? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -67,7 +67,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1send/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/lib/server.dart:11', says: 'Registers POST /invoices/{invoiceId}/send.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /invoices/{invoiceId}/void take: invoiceId? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -112,7 +112,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1void/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/lib/server.dart:10', says: 'Registers POST /invoices/{invoiceId}/void.'}
   # specarch-problem: question: open_question: (must, decision) What does GET /reports do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -138,7 +138,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1reports/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/frog/routes/reports/index.dart:3', says: Registers GET /reports.}
   # specarch-problem: question: open_question: (must, decision) svc/frog/routes/reports/index.dart:8: the handler of POST /reports reads the Txn-Token header, so the operation accepts a transaction token. Declare it under tokens with tokenType txn_token and its claims, name it in the operation's token, and list the services that call it on a person's behalf in via. Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
@@ -175,6 +175,6 @@ questions:
     priority: must
     blocks: ['#/paths/~1reports/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/frog/routes/reports/index.dart:3', says: Registers POST /reports.}

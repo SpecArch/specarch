@@ -44,7 +44,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1parts/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'service/src/app.js:18', says: Registers POST /parts.}
   # specarch-problem: question: open_question: (must, decision) The handler of POST /parts/import uses its body whole, with no validation schema or type the reader reads. What is the body? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -72,7 +72,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1parts~1import/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'service/src/app.js:23', says: Registers POST /parts/import.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /parts/{partId}/moves take: partId? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -108,7 +108,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1parts~1{partId}~1moves/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'service/src/app.js:19', says: 'Registers POST /parts/{partId}/moves.'}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: parts.write? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]

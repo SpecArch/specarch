@@ -34,7 +34,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1notes/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/lib/server.dart:9', says: Registers GET /api/notes.}
   # specarch-problem: question: open_question: (must, decision) What does POST /api/notes do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -52,7 +52,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1notes/post']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/lib/server.dart:10', says: Registers POST /api/notes.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /api/notes/{noteId} take: noteId? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -86,7 +86,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1notes~1{noteId}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/lib/server.dart:11', says: 'Registers GET /api/notes/{noteId}.'}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /notes/{id} take: id? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
@@ -112,7 +112,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes~1{id}/get']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/frog/routes/notes/[id].dart:5', says: 'Registers GET /notes/{id}.'}
   # specarch-problem: question: open_question: (must, decision) What does DELETE /notes/{id} do, and what does it answer? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -138,7 +138,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1notes~1{id}/delete']
     decidedBy: system-owner
-    why: Syntax shows a declaration and not what runs; a route table the running system prints says what it registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. A route table that the running system prints says what it registers. Merging it answers this.
     cites:
       - {source: code, clause: 'svc/frog/routes/notes/[id].dart:5', says: 'Registers DELETE /notes/{id}.'}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: notes.read, notes.write? Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]

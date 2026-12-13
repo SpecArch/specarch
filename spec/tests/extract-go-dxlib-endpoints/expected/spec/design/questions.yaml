@@ -16,8 +16,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: Syntax does not run the code; only the running system's own list of endpoints, such as the document dxlib emits, says what a loop or a condition registers.
+    why: Syntax does not run the code. Only the running system's own list of endpoints, such as the document that dxlib emits, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'api/endpoints.go:26', says: Calls NewEndPoint in a loop.}
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:31 registers an endpoint with NewEndPoint behind a condition at api/endpoints.go:30, so the reader cannot tell how many endpoints it registers, or whether it registers one. Which endpoints does the running system register here? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -27,8 +26,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: Syntax does not run the code; only the running system's own list of endpoints, such as the document dxlib emits, says what a loop or a condition registers.
+    why: Syntax does not run the code. Only the running system's own list of endpoints, such as the document that dxlib emits, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'api/endpoints.go:31', says: Calls NewEndPoint behind a condition.}
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:35 registers an endpoint whose URI archivePath(...) the reader does not read as a literal. Which method and path does it register? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -51,9 +49,9 @@ questions:
     why: Syntax cannot tell which name a computed value holds.
     cites:
       - {source: code, clause: 'api/endpoints.go:43', says: Calls GetParameterValueAsString with a name that is not a literal.}
-  # specarch-problem: question: open_question: (must, decision) api/endpoints.go:44: the handler of POST /loans/renew reads the parameter note, which the endpoint does not declare; dxlib answers such a read with an error at run time. Is note a parameter of the operation, or is the read a mistake? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
+  # specarch-problem: question: open_question: (must, decision) api/endpoints.go:44: the handler of POST /loans/renew reads the parameter note, which the endpoint does not declare. dxlib answers such a read with an error at run time. Is note a parameter of the operation, or is the read a mistake? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
   Q-6:
-    question: 'api/endpoints.go:44: the handler of POST /loans/renew reads the parameter note, which the endpoint does not declare; dxlib answers such a read with an error at run time. Is note a parameter of the operation, or is the read a mistake?'
+    question: 'api/endpoints.go:44: the handler of POST /loans/renew reads the parameter note, which the endpoint does not declare. dxlib answers such a read with an error at run time. Is note a parameter of the operation, or is the read a mistake?'
     kind: decision
     priority: must
     blocks: ['#/paths/~1loans~1renew/post', '#/paths/~1loans~1renew/post/parameters']
@@ -128,8 +126,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/post/responses/404/description', '#/paths/~1loans~1list/post/responses/422/description']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
+    why: The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /loans/list? It is declared at api/endpoints.go:17, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
     question: Does the running system register POST /loans/list? It is declared at api/endpoints.go:17, and no list the running system printed was read with it.
@@ -137,8 +134,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1list/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:17', says: Registers POST /loans/list with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) The handler of POST /loans/renew answers 409 with the reasons loan-on-hold and loan-overdue, and a response names one problem. Which problem does 409 answer, or should the reasons be one? Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -156,8 +152,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1renew/post/responses/400/description', '#/paths/~1loans~1renew/post/responses/409/description', '#/paths/~1loans~1renew/post/responses/422/description']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
-    why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
+    why: The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /loans/renew? It is declared at api/endpoints.go:38, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
   Q-17:
     question: Does the running system register POST /loans/renew? It is declared at api/endpoints.go:38, and no list the running system printed was read with it.
@@ -165,8 +160,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1renew/post']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:38', says: Registers POST /loans/renew with NewEndPoint.}
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /loans/{id} take: id? Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
@@ -184,8 +178,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1{id}/get/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; sentence 1 is in the passive voice ("is decided by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
-    why: dxlib checks no privilege on an endpoint that names none, and whether a caller must sign in is decided by its middlewares, which are code; an open endpoint is never written as public without the owner's word.
+    why: dxlib checks no privilege on an endpoint that names none. The endpoint's middlewares, which are code, decide whether a caller must sign in. An open endpoint is never written as public without the owner's word.
   # specarch-problem: question: open_question: (must, decision) api/endpoints.go:22: the parameter id of GET /loans/{id} is declared, and it gives no Type. Which values does it take? Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]
   Q-20:
     question: 'api/endpoints.go:22: the parameter id of GET /loans/{id} is declared, and it gives no Type. Which values does it take?'
@@ -203,11 +196,10 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1{id}/get/responses']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-21/why]
-    why: The source names the refusals a handler answers with a literal status, and its registration declares no success response; the document dxlib emits declares the responses an endpoint is given.
-  # specarch-problem: question: open_question: (should, decision) GET /loans/{id}'s handler handlers.ShowLoan is not a function the reader finds by syntax in the files read, such as a method or a function outside the module, so the parameters it reads and the problems it answers are not read. Which does it read and answer? Decided by system-owner. Answer with a decision record that names Q-22 under answers. [Q-22]
+    why: The source names the refusals that a handler answers with a literal status. Its registration declares no success response. The document that dxlib emits declares the responses that an endpoint is given.
+  # specarch-problem: question: open_question: (should, decision) GET /loans/{id}'s handler handlers.ShowLoan is not a function that the reader finds by syntax in the files read, such as a method or a function outside the module. So the reader did not read the parameters that it reads and the problems that it answers. Which does it read and answer? Decided by system-owner. Answer with a decision record that names Q-22 under answers. [Q-22]
   Q-22:
-    question: GET /loans/{id}'s handler handlers.ShowLoan is not a function the reader finds by syntax in the files read, such as a method or a function outside the module, so the parameters it reads and the problems it answers are not read. Which does it read and answer?
+    question: GET /loans/{id}'s handler handlers.ShowLoan is not a function that the reader finds by syntax in the files read, such as a method or a function outside the module. So the reader did not read the parameters that it reads and the problems that it answers. Which does it read and answer?
     kind: decision
     priority: should
     blocks: ['#/paths/~1loans~1{id}/get']
@@ -222,8 +214,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1{id}/get']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-23/why]
-    why: Syntax shows a declaration and not what runs; the document dxlib emits, or a route table, says what the running system registers, and merging it answers this.
+    why: Syntax shows a declaration and not what runs. The document that dxlib emits, or a route table, says what the running system registers. Merging it answers this.
     cites:
       - {source: code, clause: 'api/endpoints.go:21', says: 'Registers GET /loans/{id} with NewEndPoint.'}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: loans.read, loans.write? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]
@@ -249,8 +240,7 @@ questions:
     priority: must
     blocks: [errors, '#/paths/~1loans~1list/post/responses/422/problem']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-26/why]
-    why: A problem type in the meta-model has one status, so the reason is not written as one, and the responses that answer it name no problem.
+    why: A problem type in the meta-model has one status. So the reason is not written as one, and the responses that answer it name no problem.
     cites:
       - {source: code, clause: 'api/loans.go:15', says: Answers 422 with the reason LOAN_OVERDUE.}
   # specarch-problem: question: open_question: (must, decision) What is each problem's title, and when is it answered: loan-not-found, loan-on-hold? Decided by system-owner. Answer with a decision record that names Q-27 under answers. [Q-27]

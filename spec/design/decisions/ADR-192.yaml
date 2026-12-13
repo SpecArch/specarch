@@ -4,126 +4,132 @@ decisions:
     title: Both validators check a machine's reachability, dead ends, unused states, causes, names and ambiguity with the same lines; the diagram draws causes, conditions and updates on the arrows, the variables as a note, nested states and parallel machines; the documents, the test plan and the guarded script follow; the step is minor, with no release assigned yet
     status: accepted
     date: "2026-10-26"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/context]
     context: |
-      The validator checks a state field, a state value and a trigger
-      and nothing else of a machine; the diagram draws the trigger on
-      each arrow and marks the derived initial and final states; the test
-      plan derives the paths from an initial to a terminal state. The
-      owner asked for checks of unreachable states, dead ends without a
-      final state, a trigger naming nothing, a condition or update naming
-      an unknown variable, nondeterminism, and a transition missing for a
-      state the requirements name, in both builds with the same output,
-      and for a diagram showing the conditions and updates, the variables
-      and the nested and parallel states. A 1.x may add a key a file is
-      free to leave out and a warning, and never makes a valid 1.0 file
-      invalid (ADR-186). Mermaid's stateDiagram-v2 was checked on
-      2026-10-26 with mermaid-cli 12.0.0: nested states, the concurrency
-      separator, labels with brackets and slashes and multi-line notes
-      draw; a description line replaces a state's name; there is no
-      history pseudostate, and an arrow from outside into a state drawn
-      inside a composite pulls the state out of it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 372 words, more than 25 for a description; sentence 2 has 117 words, more than 25 for a description; sentence 3 has 105 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/decision]
+      The validator checks a state field, a state value and a trigger, and
+      nothing else of a machine. The diagram draws the trigger on each arrow
+      and marks the derived initial and final states. The test plan derives
+      the paths from an initial to a terminal state. The owner asked for
+      checks in both builds, with the same output. The checks are for
+      unreachable states, dead ends without a final state, and a trigger
+      that names nothing. They are also for a condition or update that names
+      an unknown variable, and for nondeterminism. They are also for a
+      transition missing for a state that the requirements name. The owner
+      also asked for a diagram that shows the conditions and updates, the
+      variables and the nested and parallel states. A 1.x may add a key that
+      a file is free to leave out, and a warning. It never makes a valid 1.0
+      file invalid (ADR-186). Mermaid's stateDiagram-v2 was checked on
+      2026-10-26 with mermaid-cli 12.0.0. Nested states, the concurrency
+      separator, labels with brackets and slashes, and multi-line notes
+      draw. A description line replaces a state's name. There is no history
+      pseudostate. An arrow from outside into a state drawn inside a
+      composite pulls the state out of it.
     decision: |
-      The checks of docs/state-machines.md, section 4, in both builds:
-      state_field, state_value and trigger as today, widened to the full
-      form; state_machine, an unknown entity, enum, within machine or a
-      history target that is not composite; state_initial, an error for a
-      composite without initial, a full-form entity machine whose field
-      has no default and a standalone machine without initial, and a
-      warning for a short-form entity whose derivation over the states its
-      transitions name finds two or more initial states, or none because
-      every state is reached; state_unreachable, a
-      warning for a state that is not initial and that no transition
-      reaches; state_dead_end, a warning for a full-form simple state no
-      transition leaves that final does not name; state_final, an error
-      for a transition from a final state; state_unused, a warning for an
-      enum value no transition names that is not the machine's initial
-      state, the field's default or initial, a value the derivation of
-      the short form never makes initial since it runs over the states
-      the transitions name; transition_cause, transition_ambiguous, a
-      warning for two transitions with neither when nor otherwise and an
-      error for the pairs that need either, and transition_overlap as
-      ADR-190 says; transition_history, an
-      error for enter: history to a state without history; time_zone, an
-      error for a date in at in a specification that declares no
-      timeZone, for a timeZone that is no IANA name, for a time-zone
-      default or example that is no IANA name and for a local-date-time
-      field without why, and a warning for a validity bounded by a date
-      or a date() of an instant without timeZone (ADR-193) and for a
-      date-time default or example written without its offset (ADR-194);
-      state_field also for a field an entity declares under a name the
-      machine's entry instants take and for the later of two entry
-      instants the entity's machines imply with one name,
-      <stateField>EnteredAt or <stateField><State>EnteredAt; and the
-      expression rules for when, set, invariant, at and the sets of entry
-      and exit, at giving a timestamp or a date and, reading a name that
-      may be null, carrying a when with <name> != null alone or as an
-      operand of its top-level conjunction, and a set naming a control
-      field or the primary key reported as expression_name. The
-      diagram is one
-      stateDiagram-v2 per machine, and stateDiagram <Entity> draws an
-      entity's machines as the concurrent regions of one state named
-      after it: each arrow labelled with its cause, then [when] or
-      [otherwise], then a slash and each set as name = expression; after
-      and at as the cause; a composite state as a nested state; a machine
-      within another as a region with a note after it naming the machine
-      and the states it is within; history as (history) after the cause
-      on the arrow into the composite; entry, exit and invariant as a
-      note at the state, one line each; the variables as a note at the
-      machine, one per line with type and default. The technical
-      specification adds the variables and transitions tables after each
-      diagram and lists standalone machines with the entities'; the test
-      plan derives paths over simple states per machine, a red case per
-      when, the two cases of a timer and from wrong state as today, and a
-      design test names a transition by its machine, from, to and, when
-      two share those, its cause; specarch-gen-scripts takes when and set
-      into the guarded script; specarch model lists the machines; generate
-      sql writes the entry instant columns of a machine with after beside
-      its state field, as the audit columns, and the technical
-      specification lists them. The step is minor, the rule names frozen at
-      the release that carries it; the machines are designed and not yet
-      built, and no release is assigned to them yet.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 140 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 6 has 69 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/why]
+      Both builds make the checks of docs/state-machines.md, section 4.
+      - state_field, state_value and trigger work as today, widened to the
+        full form.
+      - state_machine is an unknown entity, enum or within machine, or a
+        history target that is not composite.
+      - state_initial is an error for a composite without initial. It is
+        also an error for a full-form entity machine whose field has no
+        default, and for a standalone machine without initial. It is a
+        warning for a short-form entity whose derivation finds two or more
+        initial states, or none because every state is reached. The
+        derivation runs over the states that its transitions name.
+      - state_unreachable is a warning for a state that is not initial and
+        that no transition reaches.
+      - state_dead_end is a warning for a full-form simple state that no
+        transition leaves and that final does not name.
+      - state_final is an error for a transition from a final state.
+      - state_unused is a warning for an enum value that no transition
+        names. It does not apply to the machine's initial state, the field's
+        default or initial. It applies to a value that the derivation of the
+        short form never makes initial. That derivation runs over the states
+        that the transitions name.
+      - transition_cause, transition_ambiguous and transition_overlap work
+        as ADR-190 says. transition_ambiguous is a warning for two
+        transitions with neither when nor otherwise, and an error for the
+        pairs that need either.
+      - transition_history is an error for enter: history to a state
+        without history.
+      - time_zone is an error for a date in at in a specification that
+        declares no timeZone. It is also an error for a timeZone that is no
+        IANA name, and for a time-zone default or example that is no IANA
+        name. It is also an error for a local-date-time field without why.
+        It is a warning for a validity bounded by a date, or a date() of an
+        instant, without timeZone (ADR-193). It is also a warning for a
+        date-time default or example written without its offset (ADR-194).
+      - state_field also applies to a field that an entity declares under
+        a name that the machine's entry instants take. It also applies to
+        the later of two entry instants that the entity's machines imply
+        with one name, <stateField>EnteredAt or
+        <stateField><State>EnteredAt.
+      - The expression rules apply to when, set, invariant, at and the
+        sets of entry and exit. at gives a timestamp or a date. An at that
+        reads a name that may be null carries a when with <name> != null,
+        alone or as an operand of its top-level conjunction. A set that
+        names a control field or the primary key is reported as
+        expression_name.
+      The diagram is one stateDiagram-v2 per machine. stateDiagram <Entity>
+      draws an entity's machines as the concurrent regions of one state
+      named after it. Each arrow is labelled with its cause, then [when] or
+      [otherwise], then a slash and each set as name = expression. after and
+      at are drawn as the cause. A composite state is drawn as a nested
+      state. A machine within another is drawn as a region, with a note
+      after it that names the machine and the states it is within. history
+      is drawn as (history) after the cause on the arrow into the composite.
+      entry, exit and invariant are drawn as a note at the state, one line
+      each. The variables are drawn as a note at the machine, one per line
+      with type and default.
+      The technical specification adds the variables and transitions tables
+      after each diagram. It lists standalone machines with the entities'
+      machines. The test plan derives paths over simple states per machine
+      and a red case per when. It derives the two cases of a timer, and from
+      wrong state as today. A design test names a transition by its machine,
+      from and to. When two transitions share those, it also names the
+      cause. specarch-gen-scripts takes when and set into the guarded
+      script. specarch model lists the machines. generate sql writes the
+      entry instant columns of a machine with after beside its state field,
+      as the audit columns. The technical specification lists them. The step
+      is minor, and the rule names are frozen at the release that carries
+      it. The machines are designed and not yet built, and no release is
+      assigned to them yet.
     why: |
       Every check that can fire on a file written today is a warning,
-      because ADR-186 forbids a 1.x to make a valid file invalid, and
-      every error needs a key only the full form has or a pair that
-      needs when or otherwise; on this repository's specification and
-      the examples no line changes once the library lending example
-      declares its timeZone, which time_zone would otherwise warn about
-      at a date() of an instant and a validity bounded by dates, and
-      seven conformance cases gain warning lines their expected output
-      then records: state_unused for the enum value their transitions
-      never name, which the derivation never makes initial,
-      transition_cause for the transitions with no cause, which are not
-      grouped for ambiguity, transition_ambiguous for a pair on one
-      trigger with neither when nor otherwise, and time_zone for a
-      validity bounded by a date. A machine within
-      another is drawn as a region with a note, and not inside a
-      composite state, because the states it names need not be one
-      composite and one drawing for every case is read without a rule;
-      the note stands after the region's block, since Mermaid refuses a
-      note on a state it has not drawn yet, as the check showed.
-      Unreachable and dead-end states are
-      warnings and not errors because a machine with one is incomplete,
-      not wrong, and the compiler reads an incomplete definition and says
-      where. A transition missing for a state the requirements name is
-      state_unused, the enum value no transition touches, because the
-      validator does not read prose and the link from a requirement to a
-      state is the enum value it asked for. The same lines in both builds
-      is the rule every validator change follows. The arrow label follows
-      UML's trigger [guard] / effect so that a reader of UML reads it
-      without learning a notation; a note holds entry, exit, invariant
-      and the variables because Mermaid has no other place for them and a
-      description line would hide the state's name; history is a suffix
-      on the arrow because Mermaid draws no history pseudostate and pulls
-      a targeted nested state out of its composite. The step is minor
-      because everything is an addition, as docs/maintenance.md rule 7
-      reads semantic versioning. Compiler test: every rule reports at the
-      entry and the diagram still draws the machine, the entry marked;
-      acceptance test: a remark on a path in the test plan names the
-      transition it is about by machine, from, to and cause.
+      because ADR-186 forbids a 1.x to make a valid file invalid. Every
+      error needs a key that only the full form has, or a pair that needs
+      when or otherwise. On this repository's specification and the
+      examples, no line changes once the library lending example declares
+      its timeZone. Without it, time_zone would warn at a date() of an
+      instant and at a validity bounded by dates. Seven conformance cases
+      gain warning lines, and their expected output then records them.
+      state_unused is for the enum value that their transitions never name,
+      which the derivation never makes initial. transition_cause is for the
+      transitions with no cause, which are not grouped for ambiguity.
+      transition_ambiguous is for a pair on one trigger with neither when
+      nor otherwise. time_zone is for a validity bounded by a date. A
+      machine within another is drawn as a region with a note, and not
+      inside a composite state. The states that it names need not be one
+      composite, and one drawing for every case is read without a rule. The
+      note stands after the region's block. Mermaid refuses a note on a
+      state that it has not drawn yet, as the check showed. Unreachable and
+      dead-end states are warnings and not errors, because a machine with
+      one is incomplete, not wrong. The compiler reads an incomplete
+      definition and says where. A transition missing for a state that the
+      requirements name is state_unused, the enum value that no transition
+      touches. The validator does not read prose. The link from a
+      requirement to a state is the enum value that it asked for. Every
+      validator change follows the rule of the same lines in both builds.
+      The arrow label follows UML's trigger [guard] / effect, so a reader of
+      UML reads it without learning a notation. A note holds entry, exit,
+      invariant and the variables. Mermaid has no other place for them, and
+      a description line would hide the state's name. history is a suffix on
+      the arrow. Mermaid draws no history pseudostate, and pulls a targeted
+      nested state out of its composite. The step is minor because
+      everything is an addition, as docs/maintenance.md rule 7 reads
+      semantic versioning. Compiler test: every rule reports at the entry,
+      and the diagram still draws the machine, with the entry marked.
+      Acceptance test: a remark on a path in the test plan names the
+      transition that it is about by machine, from, to and cause.
     consequences: |
       Eleven rules join the Rule enum when they are built, and the
       conformance cases under spec/tests carry each. The documents of the

@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 283 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 261 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -18756,54 +18756,55 @@ Status: accepted, 2026-10-25.
 
 Rests on: [ADR-065](#adr-065-every-problem-is-one-record-listed-in-one-problems-file-with-its-sarif-form-and-marked-at-the-entry-in-every-file-specarch-writes), [ADR-155](#adr-155-specarch-decide-writes-the-decision-as-a-file-of-its-own-under-the-next-id-takes-the-question-out-of-its-file-as-text-prints-the-entries-to-write-rather-than-writing-them-and-asks-for-a-source-when-the-specification-tracks-origin), [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every-specarch-format-read-beside-every-earlier-version-with-two-keys-renamed-and-deprecated-the-schemas-conditionals-made-to-require-the-key-they-read-and-specarch-upgrade-to-move-a-file), [ADR-187](#adr-187-the-program-describes-itself-from-its-own-command-definitions-built-in---json-and---dry-run-are-conventions-of-every-command-plug-ins-answer---capabilities).
 
-Context: The goal (docs/principles.md) says a specification is layered human
-decisions, each resting on earlier ones, and that each must be cheap
+Context: The goal (docs/principles.md) says that a specification is layered
+human decisions, each resting on earlier ones. Each one must be cheap
 to review and traceable to the decisions it rests on. The decision
-record held the context, the decision, its consequences and why,
-and one link, supersededBy, from an old decision to its successor;
-what a decision rested on was in its prose, and a reader about to
-change one reconstructed the chain from the records by hand. The
-owner asked on 2026-10-25 for decision records with the shape of a
-change record (goal, why, where, proof, undo) plus the decisions a
-record rests on and a status of current or superseded by an ID; for
-the validator to refuse a link to a missing decision and a cycle and
-to warn at a link to a superseded decision; and for two commands
-printing the chain back and forward. The specification already had a
-decision record after Nygard, whose status enum and supersededBy
-say current and superseded, and the change record of
-docs/conventions.md is the form of a change's description for
-review, not a keyword: the two were kept apart on purpose.
+record held the context, the decision, its consequences and why. It
+held one link, supersededBy, from an old decision to its successor.
+What a decision rested on was in its prose. A reader about to change
+one rebuilt the chain from the records by hand. On 2026-10-25 the
+owner asked for three things. The first was decision records with the
+shape of a change record (goal, why, where, proof, undo). They also
+hold the decisions that a record rests on, and a status of current or
+superseded by an ID. The second was a validator that refuses a link to
+a missing decision and a cycle, and warns at a link to a superseded
+decision. The third was two commands that print the chain back and
+forward. The specification already had a decision record after Nygard,
+whose status enum and supersededBy say current and superseded. The
+change record of docs/conventions.md is the form of a change's
+description for review, not a keyword. The two were kept apart on
+purpose.
 
-Decision: A decision record gains one optional key, restsOn, a list of
-decision IDs, in the design schema and the implementation schema of
-1.0; nothing else of the record changes. A current decision is one
-with status accepted, and a superseded one says status superseded
-with supersededBy, as before; goal, where, proof and undo stay the
-keys of a change record in docs/conventions.md and are not keys of
-the decision record. A decision is never edited into a different
-decision: a change is a new record that supersedes the old one,
-which the conventions say and no rule checks, since the validator
-sees one version. The validator refuses a restsOn entry naming a
-decision the specification does not have, under the rule decision
-that supersededBy uses, at the entry; refuses a chain that comes
-back to its own decision, decision_cycle, at every restsOn entry
-on the cycle, each naming the chain from its decision in the order
-the links are written; and warns,
-decision_superseded, at a restsOn entry of a decision that is not
-itself superseded naming a superseded decision, with the successor,
-unless the resting decision is that successor; only a new decision
-that supersedes the resting one, resting on the successor, clears
-the warning, since no rule reads why. An implementation
-file's decision may rest on the specification's decisions and on
-the file's own. specarch decision why <ID> <folder> prints a summary
-line and the chain the decision rests on, each decision after the
-ones it rests on and the decision last; specarch decision rests <ID>
-<folder> prints a summary line, the decision and the decisions that
-rest on it, nearest first; both one decision per line with its ID,
-title, status, date, successor and restsOn, both refusing an ID that
-is no decision with exit 1 and taking --json as every command does.
-The technical specification and the site show restsOn and
-supersededBy as links to the records.
+Decision: A decision record gains one optional key, restsOn, a list of decision
+IDs. It is in the design schema and the implementation schema of 1.0.
+Nothing else of the record changes. A current decision is one with
+status accepted. A superseded one says status superseded with
+supersededBy, as before. goal, where, proof and undo stay the keys of
+a change record in docs/conventions.md. They are not keys of the
+decision record. A decision is never edited into a different decision.
+A change is a new record that supersedes the old one. The conventions
+say this, and no rule checks it, since the validator sees one version.
+The validator refuses a restsOn entry that names a decision that the
+specification does not have. It does this under the rule decision that
+supersededBy uses, at the entry. It refuses a chain that comes back to
+its own decision as decision_cycle, at every restsOn entry on the
+cycle. Each one names the chain from its decision in the order that
+the links are written. It warns as decision_superseded at a restsOn
+entry that names a superseded decision, with the successor. This
+applies only when the decision that holds the entry is not itself
+superseded. It also does not apply when the resting decision is that
+successor. Only a new decision that supersedes the resting one, and
+rests on the successor, clears the warning, since no rule reads why.
+An implementation file's decision may rest on the specification's
+decisions and on the file's own. specarch decision why <ID> <folder>
+prints a summary line and the chain that the decision rests on. Each
+decision comes after the ones it rests on, and the decision comes
+last. specarch decision rests <ID> <folder> prints a summary line, the
+decision and the decisions that rest on it, nearest first. Both print
+one decision per line with its ID, title, status, date, successor and
+restsOn. Both refuse an ID that is no decision with exit 1, and take
+--json as every command does. The technical specification and the site
+show restsOn and supersededBy as links to the records.
 
 Consequences: A 1.0 file with restsOn validates under the 1.0 schema; a 0.3 file
 cannot carry it, since the 0.3 schema is frozen (ADR-186). The
@@ -18811,13 +18812,7 @@ examples carry one chain of three records. specarch model does not
 yet list restsOn or supersededBy among the references an editor
 walks; that is a later item.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 71 words, more than 25 for a description; sentence 4 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-188.yaml#/decisions/ADR-188/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 34 words, more than 25 for a description; sentence 4 has 106 words, more than 25 for a description; sentence 6 has 80 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-188.yaml#/decisions/ADR-188/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 68 words, more than 25 for a description; sentence 2 has 47 words, more than 25 for a description; sentence 3 has 78 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 6 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-188.yaml#/decisions/ADR-188/why]
-
-**Insight:** One record with one vocabulary: the goal names the chain of decisions, and the record that already holds a decision is where its chain belongs, so the key is added there and no second record is made; status and supersededBy already say current and superseded by whom, and a second spelling of each would be two ways to say one thing, which the Low IQ Tax rules out. The change record's keys stay out of the decision record because a change is reviewed once and a decision is read for as long as it holds: proof and undo belong to the change that introduced it, as docs/conventions.md settled when the two forms were written apart. A missing decision and a cycle are errors because the chain is then not a chain, and the compiler principle wants the error at the entry with the rest of the file read; a link to a superseded decision is a warning because the record may be right as history, and a superseded decision is exempt because its links were true when it held and a record is never edited, so the warning could otherwise never be cleared. A link in the direction the record already has, from the old decision forward, is not added: supersededBy is the inverse of restsOn for that one case, and the commands walk both ways. The commands are read-only and print one line per record because the question before a change is which records to open, not their text. Compiler test: a decision with a missing or cyclic link is still read and every other problem listed, the error at the link; acceptance test: a change request that supersedes a decision is a new record resting on the successor, and decision rests names what else to look at.
+**Insight:** One record has one vocabulary. The goal names the chain of decisions. The record that already holds a decision is where its chain belongs. So the key is added there, and no second record is made. status and supersededBy already say current, and superseded by whom. A second spelling of each would be two ways to say one thing, which the Low IQ Tax rules out. The change record's keys stay out of the decision record. A change is reviewed once, and a decision is read for as long as it holds. proof and undo belong to the change that introduced the decision. docs/conventions.md settled this when the two forms were written apart. A missing decision and a cycle are errors, because the chain is then not a chain. The compiler principle wants the error at the entry, with the rest of the file read. A link to a superseded decision is a warning, because the record may be right as history. A superseded decision is exempt, because its links were true when it held, and a record is never edited. Otherwise nobody could ever clear the warning. A link in the direction that the record already has, from the old decision forward, is not added. For that one case, supersededBy is the inverse of restsOn, and the commands walk both ways. The commands are read-only and print one line per record. The question before a change is which records to open, not their text. Compiler test: a decision with a missing or cyclic link is still read, and every other problem is listed, with the error at the link. Acceptance test: a change request that supersedes a decision is a new record resting on the successor. decision rests names what else to look at.
 
 **Note:** From Documenting architecture decisions, 2011: A decision is superseded by a later one rather than edited, and the record says which decision superseded it. <https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions>
 
@@ -18828,54 +18823,47 @@ Status: accepted, 2026-10-26.
 Rests on: [ADR-003](#adr-003-the-validator-applies-the-published-json-schema-first-then-its-own-rules), [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every-specarch-format-read-beside-every-earlier-version-with-two-keys-renamed-and-deprecated-the-schemas-conditionals-made-to-require-the-key-they-read-and-specarch-upgrade-to-move-a-file).
 
 Context: The owner said on 2026-10-26 that state diagrams and state variables
-are among the most important parts of a system architecture, and
-that SpecArch models them only partly: an entity names one enum
-field as stateField and lists transitions of from, to and trigger,
-and nothing can say a variable a move reads or changes, a second
-control state of one entity, or a machine of a device, a connection
-or a session that no entity stores. Harel's statecharts, UML 2.5.1
-and SCXML 1.0 all split a machine into its control state, the one
-place it is, and its extended state, the data its conditions read
-and its actions write: UML as the attributes of the context object,
-SCXML as the data model. docs/state-machines.md designs the whole
-extension; this record holds where a machine lives and what its two
-kinds of state are.
+are among the most important parts of a system architecture. The owner
+also said that SpecArch models them only partly. An entity names one
+enum field as stateField and lists transitions of from, to and
+trigger. Nothing can say a variable that a move reads or changes.
+Nothing can say a second control state of one entity. Nothing can say
+a machine of a device, a connection or a session that no entity
+stores. Harel's statecharts, UML 2.5.1 and SCXML 1.0 all split a
+machine into two parts. Its control state is the one place it is. Its
+extended state is the data that its conditions read and its actions
+write. UML keeps the extended state as the attributes of the context
+object, and SCXML as the data model. docs/state-machines.md designs
+the whole extension. This record holds where a machine lives and what
+its two kinds of state are.
 
 Decision: A machine is an element of stateMachines, a map at the root of the
 design keyed like entities. A machine of a stored entity names the
-entity and the enum field that holds its control state, stateField;
-its extended state is the entity's other fields, the control fields
-of the entity's other machines included, with their types, widths,
-defaults and check constraints as declared, and it declares no
-variables, constraints or initial of its own. A machine with no
-entity names stateEnum, the enum whose values are its control
-states, variables, a map of fields as an entity's properties with a
-default as each one's initial value, constraints of kind check over
-them, and initial. Every state, composite or simple, is a value of
-that one enum, and a record holds a simple state. An entity's
-stateField and transitions keep their meaning and are read as one
-machine named after the entity, with the initial state the field's
-default or, without one, the states no transition reaches, and the
-final states those no transition leaves; its transitions take every
-key a transition has. A field is the control state of at most one
-machine, state_field at the second.
+entity and the enum field that holds its control state, stateField.
+Its extended state is the entity's other fields, with their types,
+widths, defaults and check constraints as declared. These include the
+control fields of the entity's other machines. It declares no
+variables, constraints or initial of its own. A machine with no entity
+names stateEnum, the enum whose values are its control states. It also
+names variables, a map of fields as an entity's properties, with a
+default as each one's initial value. It names constraints of kind
+check over them, and initial. Every state, composite or simple, is a
+value of that one enum, and a record holds a simple state. An entity's
+stateField and transitions keep their meaning. They are read as one
+machine named after the entity. Its initial state is the field's
+default or, without one, the states that no transition reaches. Its
+final states are those that no transition leaves. Its transitions take
+every key that a transition has. A field is the control state of at
+most one machine, and the second is state_field.
 
-Consequences: stateMachines is one optional root key, and every 1.0 file
-validates as before. Two spellings of a one-field flat machine
-exist, the short form on the entity and a full-form machine with no
-states; the full form is for a machine with states, final, within or
+Consequences: stateMachines is one optional root key, and every 1.0 file validates
+as before. A one-field flat machine has two spellings. One is the
+short form on the entity. The other is a full-form machine with no
+states. The full form is for a machine with states, final, within or
 no entity. The build adds the key to the design and fragment design
 schemas of 1.0, both validators and specarch model.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 77 words, more than 25 for a description; sentence 2 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-189.yaml#/decisions/ADR-189/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 57 words, more than 25 for a description; sentence 3 has 40 words, more than 25 for a description; sentence 5 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-189.yaml#/decisions/ADR-189/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; sentence 3 has 51 words, more than 25 for a description; sentence 5 has 81 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 29 words, more than 25 for a description; sentence 8 has 49 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-189.yaml#/decisions/ADR-189/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-189.yaml#/decisions/ADR-189/consequences]
-
-**Insight:** The owner's terms are kept because they name the split a reader has to see first, and both standards keep it too. The control state is always an enum value so that the stored column, the diagram, the test and the machine share one vocabulary and the validator has one rule, state_value, for every place a state is named. The extended state of an entity machine is the entity's fields and nothing is declared twice: a variable declared beside the field it mirrors would be two ways to say one thing, which the Low IQ Tax rules out, and a machine's field is where a condition's name is checked today. The short form stays and is not deprecated. The alternative, one spelling only with the short form deprecated and moved by specarch upgrade, lost: a flat machine on one field is the common case and is written in every specification, and the short form is the full form with the machine's own keys left out, as a field written inline is the field written under $ref, one definition at two amounts of detail, not two meanings; deprecating it would warn at every existing entity for no change of meaning. The alternative of machines under the entity lost because a machine with no entity has no entity to sit under, and one place for all machines is simpler than two. The alternative of regions inside one machine for the second control state lost because a stored record holds one value per field (ADR-191 says how parallel states are written). Compiler test: a machine naming an unknown entity, field or enum is read, the error at the key, and every other machine and problem listed; acceptance test: a second machine for an entity is one new element and one new field, and the entity's existing machine does not change.
+**Insight:** The owner's terms are kept because they name the split that a reader has to see first, and both standards keep it too. The control state is always an enum value. So the stored column, the diagram, the test and the machine share one vocabulary. The validator has one rule, state_value, for every place where a state is named. The extended state of an entity machine is the entity's fields, and nothing is declared twice. A variable declared beside the field that it mirrors would be two ways to say one thing, which the Low IQ Tax rules out. A machine's field is where a condition's name is checked today. The short form stays and is not deprecated. The alternative lost. It was one spelling only, with the short form deprecated and moved by specarch upgrade. A flat machine on one field is the common case and is written in every specification. The short form is the full form with the machine's own keys left out. In the same way, a field written inline is the field written under $ref. It is one definition at two amounts of detail, not two meanings. Deprecating it would warn at every existing entity for no change of meaning. The alternative of machines under the entity lost. A machine with no entity has no entity to sit under, and one place for all machines is simpler than two. The alternative of regions inside one machine for the second control state lost. A stored record holds one value per field (ADR-191 says how parallel states are written). Compiler test: a machine that names an unknown entity, field or enum is read, with the error at the key. Every other machine and problem is listed. Acceptance test: a second machine for an entity is one new element and one new field. The entity's existing machine does not change.
 
 **Note:** From Statecharts: a visual formalism for complex systems, Science of Computer Programming 8, pages 231 to 274, 1987: A statechart extends a state diagram with hierarchy, orthogonality and broadcast, and its transitions carry conditions and actions over the system's data.
 
@@ -18889,124 +18877,125 @@ Status: accepted, 2026-10-26.
 
 Rests on: [ADR-095](#adr-095-the-caller-is-a-declared-record-callerproperty-is-the-one-field-access-an-expression-may-use-and-a-roles-rows-rule-limits-an-entitys-rows-after-postgresqls-row-security-policies-with-a-record-outside-the-rows-not-found), [ADR-158](#adr-158-specarch-gen-scripts-writes-one-guarded-psql-script-per-guarded-entry-whose-change-the-design-says-checks-the-precondition-and-the-exact-count-inside-the-change-rolls-back-unless-told-to-apply-and-leaves-every-other-change-to-be-written-by-hand), [ADR-168](#adr-168-a-guards-writes-says-what-a-change-writes-when-no-keyword-of-its-entry-does-set-with-given-or-a-literal-for-each-field-or-delete-and-specarch-gen-scripts-writes-the-guarded-script-from-it), [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every-specarch-format-read-beside-every-earlier-version-with-two-keys-renamed-and-deprecated-the-schemas-conditionals-made-to-require-the-key-they-read-and-specarch-upgrade-to-move-a-file), [ADR-189](#adr-189-a-state-machine-is-a-named-element-with-a-control-state-that-is-one-enums-value-and-an-extended-state-that-is-the-entitys-fields-or-its-own-variables-an-entitys-statefield-and-transitions-stay-the-short-form-of-one-flat-machine-and-statemachines-is-the-full-form).
 
-Context: A transition says from, to and a trigger naming an operation, a
+Context: A transition says from, to and a trigger that names an operation, a
 command, a channel message or an algorithm. Nothing can say the
-condition under which it fires or what else changes with the move,
-so a retry counter, a deadline or a last error is kept outside the
+condition under which it fires, or what else changes with the move. So
+a retry counter, a deadline or a last error is kept outside the
 design. UML writes a transition as trigger [guard] / effect, with
-[else] for the remaining case, time events after(d) and at(t), and
-firing priorities for conflicting transitions that leave the rest
-undefined; SCXML writes event, cond and target with executable
-content, tries the transitions of a state in document order and
-takes the first whose cond holds, and sends a delayed event on
-entry for a timer. SpecArch's expressions are the subset of CEL of
-docs/conventions.md, with caller.<property> as the one field access
-(ADR-095); guard already names an operation's checked data change
-(ADR-158) and when the condition of a page action; writes.set is a
-map of field to value.
+[else] for the remaining case. It has the time events after(d) and
+at(t). It has firing priorities for conflicting transitions, and
+leaves the rest undefined. SCXML writes event, cond and target with
+executable content. It tries the transitions of a state in document
+order and takes the first whose cond holds. For a timer, it sends a
+delayed event on entry. SpecArch's expressions are the subset of CEL
+of docs/conventions.md, with caller.<property> as the one field access
+(ADR-095). guard already names an operation's checked data change
+(ADR-158). when already names the condition of a page action.
+writes.set is a map of field to value.
 
-Decision: A transition has at most one of trigger, as today, after, an ISO
-8601 duration of the meta-model since the from state was entered
-and cancelled on leaving it, and at, an expression over the extended
-state giving the moment it fires, an instant, or a date read as the
-first instant of that day in the specification's timeZone (ADR-193),
-the error time_zone at the transition when a date is written and no
-timeZone is declared; an at reading a name that may be null, a field not required
-or whose type allows null or a variable whose type does, needs a
-when that is <name> != null or has it as an operand of its
-top-level conjunction, expression_type otherwise, naming the form. A transition with
-none is a completion transition: from a
-composite state it fires when a child the state's final names is
-reached; from a simple state it is read and drawn as today and
-reported as the warning transition_cause. when is an expression
-giving a bool over the extended state and, with a trigger,
-event.<property>, the trigger's data: a message's payload
-properties, an operation's body properties and parameters, a
-command's arguments and options, an algorithm's inputs; event is the
-second reserved record after caller, and caller is not read in a
-machine. otherwise: true marks the one transition of a from and a
-cause that fires when no sibling's when holds. set is a map of
-variable to expression in the shape of writes.set, each a value of
-the variable's type over the extended state and event, never the
-control field of any machine and never the primary key. A move runs
-as one change with the operation, job or step that causes it: the
-exit of the states left, innermost first, the set, the entry of the
-states entered, outermost first; a self-transition runs both. A
-transition of a descendant state wins over one of an ancestor on
-the same cause. Every expression of one set reads the extended state
-as it was before that set, so the order of the map's entries means
-nothing, and the entry's set reads what the transition's set left; a
-message emitted goes out once the change is committed; no move
-starts inside another; moves of one record are serial, each one
-change under the record's lock, so two causes are never
-simultaneous, and of two at one instant the second is applied to
-the state the first left, a trigger fired from it or refused from
-wrong state and a timer silent; the order of the transitions list says nothing of which
-fires. An after is due at the entry instant plus its duration in
-seconds, an at at its expression's value read from the record as it
-is; a time transition fires at the first instant, while the machine
-is in its from state, at which the clock is at or past the moment,
-never earlier; leaving the state ends it, entering again starts an
-after afresh, an at past its moment fires at once, and an after on a composite
-state counts from entering it from outside; a time transition past
-its moment stays due while its state holds and is never consumed
-unfired: one whose when does not hold is read again with every
-later change of the record, and one whose change an invariant
-refuses is recorded once at the record, naming the machine, the
-transition and the invariant, and not tried again until the record
-changes; of two or more past their moments the earliest is read
-first and the first that fires ends the others, at one moment the at before the after and a descendant's
-before an ancestor's; the cause of a time transition is its moment,
-and when and otherwise are read among the transitions of the from
-whose moment it is, never a transition still due from an earlier
-moment, which a step reads first in its own cause, so a later
-otherwise fires beside it. A machine whose
-transitions use after implies the field <stateField>EnteredAt, an
-instant the system sets with every move of the machine and at the
-record's creation, never a caller, and <stateField><State>EnteredAt for each composite state that is the
-from of an after, <State> the value with each part between
-underscores begun in upper case and the underscores dropped, set on
-entry from outside it and kept across moves inside it; a field the
-entity declares under one of those names, and the later of two
-entry instants the entity's machines imply with one name,
-<stateField>EnteredAt or <stateField><State>EnteredAt, at the
-state or the machine's stateField, is state_field. The cause of a
-completion transition is the completion of its composite from;
-transitions with no cause from a simple state are not grouped, since
-each carries transition_cause. Among the transitions of one from on
-one cause (the at transitions of a state are held to be one cause, since two
-moments given by data may fall together and the validator cannot
-see them), two with neither
-when nor otherwise are the warning transition_ambiguous at each;
-one with neither beside one with either, two with the same when, or
-two otherwise, are the error transition_ambiguous at each; two with
-different when are shown exclusive when one is the negation of the
-other over the same operands, or each compares the same name with a
-literal and the ranges do not meet, or an operand of one's
-top-level conjunction is exclusive with the other or with an
-operand of the other's by those two forms; any other pair is the
-warning transition_overlap at both, which names otherwise as the
-way to settle it.
+Decision: A transition has at most one of three causes. trigger is as today.
+after is an ISO 8601 duration of the meta-model since the from state
+was entered, and leaving the state cancels it. at is an expression
+over the extended state that gives the moment it fires. The moment is
+an instant, or a date. A date is read as the first instant of that day
+in the specification's timeZone (ADR-193). A date written with no
+timeZone declared is the error time_zone at the transition. An at can
+read a name that may be null. That is a field not required, a field
+whose type allows null, or a variable whose type does. Such an at
+needs a when that is <name> != null, or that has it as an operand of
+its top-level conjunction. Otherwise it is expression_type, which
+names the form.
+A transition with none is a completion transition. From a composite
+state, it fires when a child that the state's final names is reached.
+From a simple state, it is read and drawn as today and reported as the
+warning transition_cause.
+when is an expression that gives a bool over the extended state. With
+a trigger, it also reads event.<property>, the trigger's data. That
+data is a message's payload properties, an operation's body properties
+and parameters, a command's arguments and options, or an algorithm's
+inputs. event is the second reserved record after caller, and a
+machine does not read caller. otherwise: true marks the one transition
+of a from and a cause that fires when no sibling's when holds. set is
+a map of variable to expression in the shape of writes.set. Each
+expression is a value of the variable's type over the extended state
+and event. A set never names the control field of any machine, and
+never the primary key.
+A move runs as one change with the operation, job or step that causes
+it. It runs the exit of the states left, innermost first. Then it runs
+the set. Then it runs the entry of the states entered, outermost
+first. A self-transition runs both the exit and the entry. A
+transition of a descendant state wins over one of an ancestor on the
+same cause. Every expression of one set reads the extended state as it
+was before that set. So the order of the map's entries means nothing.
+The entry's set reads what the transition's set left. A message
+emitted goes out once the change is committed. No move starts inside
+another. Moves of one record are serial, and each one is one change
+under the record's lock. So two causes are never simultaneous. Of two
+causes at one instant, the second is applied to the state that the
+first left. A trigger then fires from that state, or is refused from
+wrong state, and a timer stays silent. The order of the transitions
+list says nothing of which transition fires.
+An after is due at the entry instant plus its duration in seconds. An
+at is due at its expression's value, read from the record as it is. A
+time transition fires while the machine is in its from state. It fires
+at the first instant at which the clock is at or past the moment. It
+never fires earlier. Leaving the state ends it, and entering again
+starts an after afresh. An at past its moment fires at once. An after
+on a composite state counts from entering it from outside. A time
+transition past its moment stays due while its state holds, and is
+never consumed unfired. When its when does not hold, it is read again
+with every later change of the record. An invariant can refuse its
+change. Then that refusal is recorded once at the record, and names
+the machine, the transition and the invariant. It is not tried again
+until the record changes. Two or more can be past their moments. Then
+the earliest is read first, and the first that fires ends the others.
+At one moment, the at comes before the after, and a descendant's comes
+before an ancestor's. The cause of a time transition is its moment.
+when and otherwise are read among the transitions of the from whose
+moment it is. They are never read with a transition still due from an
+earlier moment. A step reads that transition first, in its own cause,
+so a later otherwise fires beside it.
+A machine whose transitions use after implies the field
+<stateField>EnteredAt. That field is an instant that the system sets
+with every move of the machine and at the record's creation, never a
+caller. The machine also implies <stateField><State>EnteredAt for each
+composite state that is the from of an after. <State> is the value
+with each part between underscores begun in upper case and the
+underscores dropped. That field is set on entry from outside the
+state, and kept across moves inside it. Two things are state_field, at
+the state or the machine's stateField. One is a field that the entity
+declares under one of those names. The other is the later of two entry
+instants that the entity's machines imply with one name,
+<stateField>EnteredAt or <stateField><State>EnteredAt.
+The cause of a completion transition is the completion of its
+composite from. Transitions with no cause from a simple state are not
+grouped, since each carries transition_cause. The validator groups the
+transitions of one from on one cause. The at transitions of a state
+are held to be one cause. Two moments given by data may fall together,
+and the validator cannot see them. In such a group, two transitions
+with neither when nor otherwise are the warning transition_ambiguous
+at each. Some pairs are the error transition_ambiguous at each: one
+with neither beside one with either, two with the same when, or two
+otherwise. Two with different when are shown exclusive in three forms.
+In the first, one is the negation of the other over the same operands.
+In the second, each compares the same name with a literal, and the
+ranges do not meet. In the third, an operand of one's top-level
+conjunction is exclusive with the other, or with an operand of the
+other's, by those two forms. Any other pair is the warning
+transition_overlap at both. The warning names otherwise as the way to
+settle it.
 
-Consequences: Five optional keys on a transition, in the short form and the full
+Consequences: Five optional keys are on a transition, in the short form and the full
 form alike. The guarded script of ADR-168 takes when into its
-precondition and set into its writes, and names a time transition
-as one it does not script. The test plan derives a red case per
-when and the two cases of a timer (ADR-192). Which program watches
-the clock for after and at is the implementation's, and nothing
-else of a timer is: generate sql writes the entry instant columns
-beside the state field as it writes the audit columns, and the
+precondition and set into its writes. It names a time transition as
+one that it does not script. The test plan derives a red case per when
+and the two cases of a timer (ADR-192). The implementation decides
+which program watches the clock for after and at. Nothing else of a
+timer is the implementation's. generate sql writes the entry instant
+columns beside the state field, as it writes the audit columns. The
 technical specification lists them with the entity's fields.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 31 words, more than 25 for a description; sentence 3 has 65 words, more than 25 for a description; sentence 4 has 42 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-190.yaml#/decisions/ADR-190/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 122 words, more than 25 for a description; sentence 2 has 40 words, more than 25 for a description; sentence 3 has 53 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 37 words, more than 25 for a description; sentence 8 has 109 words, more than 25 for a description; sentence 9 has 232 words, more than 25 for a description; sentence 10 has 106 words, more than 25 for a description; sentence 11 has 28 words, more than 25 for a description; sentence 12 has 144 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-190.yaml#/decisions/ADR-190/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 49 words, more than 25 for a description; sentence 2 has 30 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 5 has 43 words, more than 25 for a description; sentence 6 has 80 words, more than 25 for a description; sentence 7 has 60 words, more than 25 for a description; sentence 8 has 45 words, more than 25 for a description; sentence 9 has 43 words, more than 25 for a description; sentence 10 has 87 words, more than 25 for a description; sentence 11 has 38 words, more than 25 for a description; sentence 12 has 35 words, more than 25 for a description; sentence 13 has 32 words, more than 25 for a description; sentence 14 has 57 words, more than 25 for a description; sentence 15 has 48 words, more than 25 for a description; sentence 16 has 72 words, more than 25 for a description; sentence 17 has 68 words, more than 25 for a description; sentence 18 has 35 words, more than 25 for a description; sentence 19 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-190.yaml#/decisions/ADR-190/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-190.yaml#/decisions/ADR-190/consequences]
-
-**Insight:** The word is when, not guard, because guard already means an operation's precondition, count and writes and a borrowed word is never redefined, while when already means the condition under which a page action is offered, the same meaning; the owner may still prefer UML's word, which docs/state-machines.md asks. set keeps the shape it has because an update is what writes.set already says, with a fuller expression; CEL has no assignment and the map keeps the expression language pure. event follows SCXML's _event.data and takes the one form a field access already has, for the reason ADR-095 gave: one record with declared properties, no join. after and at follow UML's two words, with SpecArch's own duration, since a duration is the same shape everywhere in the meta-model. SCXML's document order was not taken because it chooses a meaning for an ambiguous pair silently, and SpecArch does not pick a meaning for an ambiguous entry; UML's undefined outcome was not taken because an undefined move is what the owner wants reported. The exclusivity check is exact where it can be and a warning where it cannot: overlap in general is a satisfiability question, and a claim the validator cannot prove would be a guess; the three forms it does show, the else of a comparison, the ranges of one value and a condition narrowed by a conjunction, are the forms a hand writes for a choice, and a conjunction holds only where each operand does, so the narrowing form is sound. Two transitions of one state on one trigger with neither when nor otherwise are a warning and not an error because an operation that may approve or reject is written so today, the operation decides, and a 1.x may not make a valid file invalid (ADR-186); the pairs that are errors need when or otherwise, which no 1.0 file holds. A completion transition from a simple state is a warning and not an error for the same reason: every transition without a trigger written so far is valid, and such transitions are not grouped for ambiguity, since reporting the missing cause twice says nothing more. The entry of the state entered runs after the transition's set, so a value a move records goes into a variable the target's entry does not set; the worked example's running clears lastError on entry, which establishes its invariant after a retried start. The entry instant is a field the machine implies and the system sets, as the audit fields follow from audited, because the alternative of a field the entity declares is two places for one fact; one field per machine with an after on a composite state counted from the last move lost because a move between the children would restart a long timer, against UML's time event, which starts when the state is entered, so the composite from of an after has a field of its own. An at past its moment fires at once rather than never because a deadline moved behind the clock is a deadline passed, and the alternative would make an overdue loan depend on when its due day was edited. An at is applied before an after due at the same instant because the moment given by data is the more particular statement, and the alternative, the list order, is SCXML's silent choice refused above. Moves are serial because a record is one row under one lock in every stack SpecArch generates for, and saying so removes the only reading in which two causes could be simultaneous. A time transition past its moment stays due rather than being discarded as UML discards a time event whose guard is false, because a loan paused past its due day would otherwise never become overdue when resumed, and because an at past its moment firing at once already says that a moment passed is a moment due. An invariant's refusal of a timer's change is recorded once and not tried again until the record changes, rather than at every step, because nothing a when or an invariant reads but the record can change the outcome, and a retry that cannot succeed only repeats the record. The at transitions of a state are held to be one cause for the validator while at run time only those whose moment is one moment are, because the validator cannot see the data; with when and otherwise read among the transitions whose moment it is, the whichever-comes-first pair is written with otherwise on the one that has no condition of its own, one key, and the pair without it is reported. A transition still due from an earlier moment is not among a later moment's transitions, as a trigger's otherwise reads no other trigger's transitions, because the alternative, every transition in due status, would make a later otherwise depend on the record's history of refusals and leave the machine in a state with a due default transition that fires nothing until the record changes, the silent stop refused above. The collision rule covers every entry instant the entity's machines imply, a machine's own as much as a composite state's, because both columns are implied and generate sql would write one column for two facts. Compiler test: a when naming an unknown variable is expression_name at the key and the transition is still drawn; acceptance test: a new condition on a move is one key on one entry, and the problems file lists the sibling it now overlaps.
+**Insight:** The word is when, not guard. guard already means an operation's precondition, count and writes, and a borrowed word is never redefined. when already means the condition under which a page action is offered, which is the same meaning. The owner may still prefer UML's word, and docs/state-machines.md asks this. set keeps the shape that it has, because an update is what writes.set already says, with a fuller expression. CEL has no assignment, and the map keeps the expression language pure. event follows SCXML's _event.data. It takes the one form that a field access already has, for the reason that ADR-095 gave: one record with declared properties, no join. after and at follow UML's two words, with SpecArch's own duration. A duration has the same shape everywhere in the meta-model. SCXML's document order was not taken, because it silently chooses a meaning for an ambiguous pair. SpecArch does not pick a meaning for an ambiguous entry. UML's undefined outcome was not taken, because an undefined move is what the owner wants reported. The exclusivity check is exact where it can be, and a warning where it cannot. Overlap in general is a satisfiability question, and a claim that the validator cannot prove would be a guess. It does show three forms: the else of a comparison, the ranges of one value, and a condition narrowed by a conjunction. These are the forms that a hand writes for a choice. A conjunction holds only where each operand does, so the narrowing form is sound. Two transitions of one state on one trigger can have neither when nor otherwise. That is a warning and not an error. An operation that may approve or reject is written so today, and the operation decides. A 1.x may not make a valid file invalid (ADR-186). The pairs that are errors need when or otherwise, which no 1.0 file holds. A completion transition from a simple state is a warning and not an error for the same reason. Every transition without a trigger written so far is valid. Such transitions are not grouped for ambiguity, since a second report of the missing cause says nothing more. The entry of the state entered runs after the transition's set. So a value that a move records goes into a variable that the target's entry does not set. In the worked example, running clears lastError on entry, which establishes its invariant after a retried start. The entry instant is a field that the machine implies and the system sets, as the audit fields follow from audited. The alternative, a field that the entity declares, is two places for one fact. Another alternative was one field per machine, with an after on a composite state counted from the last move. It lost, because a move between the children would restart a long timer. That is against UML's time event, which starts when the state is entered. So the composite from of an after has a field of its own. An at past its moment fires at once, and not never. A deadline moved behind the clock is a deadline passed. The alternative would make an overdue loan depend on when its due day was edited. An at is applied before an after due at the same instant. The moment given by data is the more particular statement. The alternative, the list order, is SCXML's silent choice, which this record refuses above. Moves are serial, because a record is one row under one lock in every stack that SpecArch generates for. Saying so removes the only reading in which two causes could be simultaneous. A time transition past its moment stays due. UML discards a time event whose guard is false, and SpecArch does not. Otherwise a loan paused past its due day would never become overdue when resumed. Also, an at past its moment that fires at once already says that a moment passed is a moment due. An invariant's refusal of a timer's change is recorded once. It is not tried again until the record changes, and not at every step. Nothing but the record that a when or an invariant reads can change the outcome. A retry that cannot succeed only repeats the record. For the validator, the at transitions of a state are held to be one cause. At run time, only those whose moment is one moment are one cause. The reason is that the validator cannot see the data. when and otherwise are read among the transitions whose moment it is. So the whichever-comes-first pair is written with otherwise on the one that has no condition of its own, one key. The pair without it is reported. A transition still due from an earlier moment is not among a later moment's transitions. In the same way, a trigger's otherwise reads no other trigger's transitions. The alternative was every transition in due status. That would make a later otherwise depend on the record's history of refusals. It would leave the machine in a state with a due default transition that fires nothing until the record changes. That is the silent stop that this record refuses above. The collision rule covers every entry instant that the entity's machines imply, a machine's own as much as a composite state's. Both columns are implied, and generate sql would write one column for two facts. Compiler test: a when that names an unknown variable is expression_name at the key, and the transition is still drawn. Acceptance test: a new condition on a move is one key on one entry. The problems file lists the sibling that it now overlaps.
 
 **Note:** From OMG Unified Modeling Language (OMG UML), Version 2.5.1, clause 14, StateMachines, formal/2017-12-05, clause 14.2.3.8, Transitions: A transition is written trigger [guard] / effect; a guard is a constraint evaluated when the event is dispatched, and [else] is the guard of the remaining case. <https://www.omg.org/spec/UML/2.5.1/>
 
@@ -19022,86 +19011,82 @@ Status: accepted, 2026-10-26.
 
 Rests on: [ADR-035](#adr-035-a-page-names-what-it-shows-when-empty-or-failed-from-a-fixed-set-of-states), [ADR-189](#adr-189-a-state-machine-is-a-named-element-with-a-control-state-that-is-one-enums-value-and-an-extended-state-that-is-the-entitys-fields-or-its-own-variables-an-entitys-statefield-and-transitions-stay-the-short-form-of-one-flat-machine-and-statemachines-is-the-full-form), [ADR-190](#adr-190-a-transition-has-one-cause-trigger-after-a-duration-or-at-a-moment-a-condition-when-over-the-extended-state-and-the-events-data-otherwise-for-the-one-that-fires-when-no-condition-holds-and-set-for-what-it-updates-two-transitions-of-one-state-on-one-cause-are-told-apart-or-reported).
 
-Context: A state is a bare enum value: nothing happens on entering or
-leaving it, nothing holds while in it, no state is inside another,
-and the initial and final states are derived from which states no
-transition reaches or leaves. UML has entry, exit and do
-behaviours, a state invariant, composite states with regions,
-shallow and deep history pseudostates, an initial pseudostate per
-region and final states; SCXML has onentry, onexit, nested state,
-parallel, history with a type, an initial attribute that defaults
-to the first child in document order, and final. A record of an
-entity holds one value per field, and a field with a default is
-created with it. ADR-035 keeps a page's states a fixed set.
+Context: A state is a bare enum value. Nothing happens on entering or leaving
+it, and nothing holds while in it. No state is inside another. The
+initial and final states are derived from which states no transition
+reaches or leaves. UML has entry, exit and do behaviours, a state
+invariant, composite states with regions, and shallow and deep history
+pseudostates. It also has an initial pseudostate per region, and final
+states. SCXML has onentry, onexit, nested state, parallel, history
+with a type, and final. It also has an initial attribute that defaults
+to the first child in document order. A record of an entity holds one
+value per field, and a field with a default is created with it.
+ADR-035 keeps a page's states a fixed set.
 
 Decision: A machine's states map, keyed by enum value, gives a state what its
-name does not: description; entry and exit, each a set of variable
-to expression and emits, messages as channel/Message; invariant, a
-bool expression over the extended state that holds while the
-machine is in the state, checked with its ancestors' and meaning
-the check constraint "state field is not this state, or the
-invariant"; states, its children in the same shape, which makes it
-composite; initial, the child entered when a transition targets the
-state and names no history, required with children; history,
-shallow or deep, and a transition to the state with enter: history
-enters the child or the configuration last left; final, the
-children at which the state completes. A composite's entry runs
-before its child's and its exit after; after on a composite counts
-from entering it from outside. Creating a record is the move into
-the initial state: the initial state's entry runs over the new
-record, with no exit and no transition set, and a machine with no
-entity starts the same way at its initial. A state's invariant is
-checked with its ancestors' at the end of every change that writes
-the record, and a change that leaves it false is refused, as the
-check constraint it means. The machine's final lists its final states. The
-initial state of an entity machine is the field's default, initial
-is refused on it, and a short-form entity without a default keeps
-the derivation over the states its transitions name, as today, with
-the warning state_initial when it finds two or more, or none because
-every state is reached; an enum value
-no transition names takes no part in it. A machine with no entity
-writes initial. Parallel states are
-several machines of one entity, one control field each, drawn side
-by side as the concurrent regions of one state named after the
-entity; a machine whose life is scoped to another's states says
-within, the machine and its states: it is in its initial state and
-fires nothing while the other is elsewhere, starts at its initial
-state when one of them is entered and is reset when they are left;
-it is inner to those states, so on leaving them its exits run
-before the other machine's and that move sets its field to its
-initial state and its entry instants to null, and on entering them
-from outside, or at a creation whose default puts the other machine
-in one of them, that move starts it after the other machine's
-entries, setting its field, its entry instants to the move's
-instant and running its initial state's entry, in the one change; a
-move of the other machine between two of those states touches
-nothing of it.
+name does not. It has these keys.
+- description.
+- entry and exit, each a set of variable to expression, and emits,
+  messages as channel/Message.
+- invariant, a bool expression over the extended state that holds
+  while the machine is in the state. It is checked with its ancestors'
+  invariants. It means the check constraint "state field is not this
+  state, or the invariant".
+- states, its children in the same shape, which makes it composite.
+- initial, the child entered when a transition targets the state and
+  names no history. It is required with children.
+- history, shallow or deep. A transition to the state with enter:
+  history enters the child or the configuration last left.
+- final, the children at which the state completes.
+A composite's entry runs before its child's entry, and its exit after
+its child's exit. after on a composite counts from entering it from
+outside. Creating a record is the move into the initial state. The
+initial state's entry runs over the new record, with no exit and no
+transition set. A machine with no entity starts the same way at its
+initial. A state's invariant is checked with its ancestors' at the end
+of every change that writes the record. A change that leaves it false
+is refused, as the check constraint that it means. The machine's final
+lists its final states. The initial state of an entity machine is the
+field's default, and initial is refused on it. A short-form entity
+without a default keeps the derivation over the states that its
+transitions name, as today. The derivation gives the warning
+state_initial when it finds two or more, or none because every state
+is reached. An enum value that no transition names takes no part in
+it. A machine with no entity writes initial.
+Parallel states are several machines of one entity, one control field
+each. They are drawn side by side as the concurrent regions of one
+state named after the entity. A machine whose life is scoped to
+another machine's states says within, the machine and its states.
+While the other machine is elsewhere, it is in its initial state and
+fires nothing. It starts at its initial state when one of those states
+is entered, and is reset when they are left. It is inner to those
+states. On leaving them, its exits run before the other machine's
+exits. That move sets its field to its initial state and its entry
+instants to null. Two moves start it: entering those states from
+outside, and a creation whose default puts the other machine in one of
+them. That move starts it after the other machine's entries, in the
+one change. It sets its field, sets its entry instants to the move's
+instant, and runs its initial state's entry. A move of the other
+machine between two of those states touches nothing of it.
 There is no region inside a state, no do activity, no choice,
 junction, fork or join vertex, no deferred event and no submachine
 state.
 
-Consequences: states, final, within and initial are keys of the full form only; a
-short-form entity that needs them becomes a full-form machine, its
-transitions unchanged. The diagram draws a composite state as
-Mermaid's nested state, parallel machines with its concurrency
-separator, a machine within another as such a region with a note
-naming the machine and the states it is within, never inside a
-composite state, since the states named need not be one composite
-and one drawing for every case is read without a rule, history as a
-suffix on the arrow into the composite, and entry, exit and
-invariant as notes. The test plan enters a
-composite at its initial child and a history at the child the path
-last left, and takes the within machine's parent state as its given.
+Consequences: states, final, within and initial are keys of the full form only. A
+short-form entity that needs them becomes a full-form machine, with
+its transitions unchanged. The diagram draws a composite state as
+Mermaid's nested state. It draws parallel machines with its
+concurrency separator. It draws a machine within another as such a
+region, with a note that names the machine and the states it is
+within. It never draws that machine inside a composite state. The
+states named need not be one composite, and one drawing for every case
+is read without a rule. The diagram draws history as a suffix on the
+arrow into the composite, and entry, exit and invariant as notes. The
+test plan enters a composite at its initial child, and a history at
+the child that the path last left. It takes the within machine's
+parent state as its given.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 52 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-191.yaml#/decisions/ADR-191/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 124 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; sentence 6 has 62 words, more than 25 for a description; sentence 8 has 172 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-191.yaml#/decisions/ADR-191/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 57 words, more than 25 for a description; sentence 2 has 54 words, more than 25 for a description; sentence 4 has 78 words, more than 25 for a description; sentence 5 has 67 words, more than 25 for a description; sentence 6 has 40 words, more than 25 for a description; sentence 7 has 31 words, more than 25 for a description; sentence 9 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-191.yaml#/decisions/ADR-191/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 78 words, more than 25 for a description; sentence 3 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-191.yaml#/decisions/ADR-191/consequences]
-
-**Insight:** Entry and exit hold a set and an emits and nothing else because those are what a design can say of an action without a stack: what the record holds afterwards and what is told; what runs while the machine waits is the operation or job already in the design, so the do activity is left out. The initial state of a stored machine is the field's default because a record is created with it and a second place could only agree or contradict; the alternative of an initial key on every machine with the default required to agree lost as two spellings of one fact, and docs/state-machines.md asks the owner. SCXML's first child by default was not taken because it decides silently. Parallel states are machines, not regions inside a state, because a stored record holds one value per field, so each region needs a field and a field is a machine; this also gives each region its own diagram, paths and tests, and within keeps the one thing a region inside a composite state has that two free machines do not, a life scoped to the parent's states, with the semantics UML gives a region's default entry and exit. The invariant is checked at the end of every change because that is when a check constraint is, and a moment of its own would be a second rule for one thing; creation runs the initial state's entry because UML enters the initial state through its entry, and a record whose first state had an entry that never ran would hold a state its entry never established. Every state is an enum value, composite ones included, so that from a composite state means from any descendant, as UML reads it, and the stored value is always a leaf because a transition to a composite enters a child. The pseudostates are left out because every decision they draw is a condition on a transition out of a state, which when and otherwise say with a cause the validator reads. Pages keep ADR-035: a flow across pages is a machine with no entity whose triggers are the operations the pages call. Compiler test: a composite without initial is state_initial at the key and the diagram still draws its children; acceptance test: a new sub-state is one child under one state, and the paths that pass through it are listed anew.
+**Insight:** Entry and exit hold a set and an emits and nothing else. Those are what a design can say of an action without a stack: what the record holds afterwards and what is told. What runs while the machine waits is the operation or job already in the design. So the do activity is left out. The initial state of a stored machine is the field's default, because a record is created with it. A second place could only agree or contradict. One alternative was an initial key on every machine, with the default required to agree. It lost as two spellings of one fact, and docs/state-machines.md asks the owner. SCXML's first child by default was not taken, because it decides silently. Parallel states are machines, not regions inside a state. A stored record holds one value per field, so each region needs a field, and a field is a machine. This also gives each region its own diagram, paths and tests. within keeps the one thing that a region inside a composite state has and two free machines do not. That is a life scoped to the parent's states, with the semantics that UML gives a region's default entry and exit. The invariant is checked at the end of every change, because that is when a check constraint is checked. A moment of its own would be a second rule for one thing. Creation runs the initial state's entry, because UML enters the initial state through its entry. Otherwise a record's first state could have an entry that never ran. The record would then hold a state that its entry never established. Every state is an enum value, composite ones included. So from a composite state means from any descendant, as UML reads it. The stored value is always a leaf, because a transition to a composite enters a child. The pseudostates are left out, because every decision they draw is a condition on a transition out of a state. when and otherwise say that condition, with a cause that the validator reads. Pages keep ADR-035. A flow across pages is a machine with no entity whose triggers are the operations that the pages call. Compiler test: a composite without initial is state_initial at the key, and the diagram still draws its children. Acceptance test: a new sub-state is one child under one state, and the paths that pass through it are listed anew.
 
 **Note:** From OMG Unified Modeling Language (OMG UML), Version 2.5.1, clause 14, StateMachines, formal/2017-12-05, clause 14.2.3.4, States: A state may have entry, exit and do behaviours and a state invariant; a composite state has one or more regions, each with at most one initial pseudostate and one history pseudostate, shallow or deep. <https://www.omg.org/spec/UML/2.5.1/>
 
@@ -19117,83 +19102,94 @@ Status: accepted, 2026-10-26.
 
 Rests on: [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every-specarch-format-read-beside-every-earlier-version-with-two-keys-renamed-and-deprecated-the-schemas-conditionals-made-to-require-the-key-they-read-and-specarch-upgrade-to-move-a-file), [ADR-189](#adr-189-a-state-machine-is-a-named-element-with-a-control-state-that-is-one-enums-value-and-an-extended-state-that-is-the-entitys-fields-or-its-own-variables-an-entitys-statefield-and-transitions-stay-the-short-form-of-one-flat-machine-and-statemachines-is-the-full-form), [ADR-190](#adr-190-a-transition-has-one-cause-trigger-after-a-duration-or-at-a-moment-a-condition-when-over-the-extended-state-and-the-events-data-otherwise-for-the-one-that-fires-when-no-condition-holds-and-set-for-what-it-updates-two-transitions-of-one-state-on-one-cause-are-told-apart-or-reported), [ADR-191](#adr-191-a-state-carries-entry-exit-an-invariant-child-states-with-their-initial-history-and-final-a-stored-machines-initial-state-is-its-fields-default-parallel-states-are-several-machines-of-one-entity-one-field-each-a-machine-within-anothers-states-when-its-life-is-scoped-to-them).
 
-Context: The validator checks a state field, a state value and a trigger
-and nothing else of a machine; the diagram draws the trigger on
-each arrow and marks the derived initial and final states; the test
-plan derives the paths from an initial to a terminal state. The
-owner asked for checks of unreachable states, dead ends without a
-final state, a trigger naming nothing, a condition or update naming
-an unknown variable, nondeterminism, and a transition missing for a
-state the requirements name, in both builds with the same output,
-and for a diagram showing the conditions and updates, the variables
-and the nested and parallel states. A 1.x may add a key a file is
-free to leave out and a warning, and never makes a valid 1.0 file
-invalid (ADR-186). Mermaid's stateDiagram-v2 was checked on
-2026-10-26 with mermaid-cli 12.0.0: nested states, the concurrency
-separator, labels with brackets and slashes and multi-line notes
-draw; a description line replaces a state's name; there is no
-history pseudostate, and an arrow from outside into a state drawn
-inside a composite pulls the state out of it.
+Context: The validator checks a state field, a state value and a trigger, and
+nothing else of a machine. The diagram draws the trigger on each arrow
+and marks the derived initial and final states. The test plan derives
+the paths from an initial to a terminal state. The owner asked for
+checks in both builds, with the same output. The checks are for
+unreachable states, dead ends without a final state, and a trigger
+that names nothing. They are also for a condition or update that names
+an unknown variable, and for nondeterminism. They are also for a
+transition missing for a state that the requirements name. The owner
+also asked for a diagram that shows the conditions and updates, the
+variables and the nested and parallel states. A 1.x may add a key that
+a file is free to leave out, and a warning. It never makes a valid 1.0
+file invalid (ADR-186). Mermaid's stateDiagram-v2 was checked on
+2026-10-26 with mermaid-cli 12.0.0. Nested states, the concurrency
+separator, labels with brackets and slashes, and multi-line notes
+draw. A description line replaces a state's name. There is no history
+pseudostate. An arrow from outside into a state drawn inside a
+composite pulls the state out of it.
 
-Decision: The checks of docs/state-machines.md, section 4, in both builds:
-state_field, state_value and trigger as today, widened to the full
-form; state_machine, an unknown entity, enum, within machine or a
-history target that is not composite; state_initial, an error for a
-composite without initial, a full-form entity machine whose field
-has no default and a standalone machine without initial, and a
-warning for a short-form entity whose derivation over the states its
-transitions name finds two or more initial states, or none because
-every state is reached; state_unreachable, a
-warning for a state that is not initial and that no transition
-reaches; state_dead_end, a warning for a full-form simple state no
-transition leaves that final does not name; state_final, an error
-for a transition from a final state; state_unused, a warning for an
-enum value no transition names that is not the machine's initial
-state, the field's default or initial, a value the derivation of
-the short form never makes initial since it runs over the states
-the transitions name; transition_cause, transition_ambiguous, a
-warning for two transitions with neither when nor otherwise and an
-error for the pairs that need either, and transition_overlap as
-ADR-190 says; transition_history, an
-error for enter: history to a state without history; time_zone, an
-error for a date in at in a specification that declares no
-timeZone, for a timeZone that is no IANA name, for a time-zone
-default or example that is no IANA name and for a local-date-time
-field without why, and a warning for a validity bounded by a date
-or a date() of an instant without timeZone (ADR-193) and for a
-date-time default or example written without its offset (ADR-194);
-state_field also for a field an entity declares under a name the
-machine's entry instants take and for the later of two entry
-instants the entity's machines imply with one name,
-<stateField>EnteredAt or <stateField><State>EnteredAt; and the
-expression rules for when, set, invariant, at and the sets of entry
-and exit, at giving a timestamp or a date and, reading a name that
-may be null, carrying a when with <name> != null alone or as an
-operand of its top-level conjunction, and a set naming a control
-field or the primary key reported as expression_name. The
-diagram is one
-stateDiagram-v2 per machine, and stateDiagram <Entity> draws an
-entity's machines as the concurrent regions of one state named
-after it: each arrow labelled with its cause, then [when] or
-[otherwise], then a slash and each set as name = expression; after
-and at as the cause; a composite state as a nested state; a machine
-within another as a region with a note after it naming the machine
-and the states it is within; history as (history) after the cause
-on the arrow into the composite; entry, exit and invariant as a
-note at the state, one line each; the variables as a note at the
-machine, one per line with type and default. The technical
-specification adds the variables and transitions tables after each
-diagram and lists standalone machines with the entities'; the test
-plan derives paths over simple states per machine, a red case per
-when, the two cases of a timer and from wrong state as today, and a
-design test names a transition by its machine, from, to and, when
-two share those, its cause; specarch-gen-scripts takes when and set
-into the guarded script; specarch model lists the machines; generate
-sql writes the entry instant columns of a machine with after beside
-its state field, as the audit columns, and the technical
-specification lists them. The step is minor, the rule names frozen at
-the release that carries it; the machines are designed and not yet
-built, and no release is assigned to them yet.
+Decision: Both builds make the checks of docs/state-machines.md, section 4.
+- state_field, state_value and trigger work as today, widened to the
+  full form.
+- state_machine is an unknown entity, enum or within machine, or a
+  history target that is not composite.
+- state_initial is an error for a composite without initial. It is
+  also an error for a full-form entity machine whose field has no
+  default, and for a standalone machine without initial. It is a
+  warning for a short-form entity whose derivation finds two or more
+  initial states, or none because every state is reached. The
+  derivation runs over the states that its transitions name.
+- state_unreachable is a warning for a state that is not initial and
+  that no transition reaches.
+- state_dead_end is a warning for a full-form simple state that no
+  transition leaves and that final does not name.
+- state_final is an error for a transition from a final state.
+- state_unused is a warning for an enum value that no transition
+  names. It does not apply to the machine's initial state, the field's
+  default or initial. It applies to a value that the derivation of the
+  short form never makes initial. That derivation runs over the states
+  that the transitions name.
+- transition_cause, transition_ambiguous and transition_overlap work
+  as ADR-190 says. transition_ambiguous is a warning for two
+  transitions with neither when nor otherwise, and an error for the
+  pairs that need either.
+- transition_history is an error for enter: history to a state
+  without history.
+- time_zone is an error for a date in at in a specification that
+  declares no timeZone. It is also an error for a timeZone that is no
+  IANA name, and for a time-zone default or example that is no IANA
+  name. It is also an error for a local-date-time field without why.
+  It is a warning for a validity bounded by a date, or a date() of an
+  instant, without timeZone (ADR-193). It is also a warning for a
+  date-time default or example written without its offset (ADR-194).
+- state_field also applies to a field that an entity declares under
+  a name that the machine's entry instants take. It also applies to
+  the later of two entry instants that the entity's machines imply
+  with one name, <stateField>EnteredAt or
+  <stateField><State>EnteredAt.
+- The expression rules apply to when, set, invariant, at and the
+  sets of entry and exit. at gives a timestamp or a date. An at that
+  reads a name that may be null carries a when with <name> != null,
+  alone or as an operand of its top-level conjunction. A set that
+  names a control field or the primary key is reported as
+  expression_name.
+The diagram is one stateDiagram-v2 per machine. stateDiagram <Entity>
+draws an entity's machines as the concurrent regions of one state
+named after it. Each arrow is labelled with its cause, then [when] or
+[otherwise], then a slash and each set as name = expression. after and
+at are drawn as the cause. A composite state is drawn as a nested
+state. A machine within another is drawn as a region, with a note
+after it that names the machine and the states it is within. history
+is drawn as (history) after the cause on the arrow into the composite.
+entry, exit and invariant are drawn as a note at the state, one line
+each. The variables are drawn as a note at the machine, one per line
+with type and default.
+The technical specification adds the variables and transitions tables
+after each diagram. It lists standalone machines with the entities'
+machines. The test plan derives paths over simple states per machine
+and a red case per when. It derives the two cases of a timer, and from
+wrong state as today. A design test names a transition by its machine,
+from and to. When two transitions share those, it also names the
+cause. specarch-gen-scripts takes when and set into the guarded
+script. specarch model lists the machines. generate sql writes the
+entry instant columns of a machine with after beside its state field,
+as the audit columns. The technical specification lists them. The step
+is minor, and the rule names are frozen at the release that carries
+it. The machines are designed and not yet built, and no release is
+assigned to them yet.
 
 Consequences: Eleven rules join the Rule enum when they are built, and the
 conformance cases under spec/tests carry each. The documents of the
@@ -19201,13 +19197,7 @@ examples do not change until an example uses the full form or
 declares a timeZone. generate sql writes an entity's entry instant
 columns for a machine with after.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 2 has 61 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 372 words, more than 25 for a description; sentence 2 has 117 words, more than 25 for a description; sentence 3 has 105 words, more than 25 for a description; sentence 4 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 140 words, more than 25 for a description; sentence 2 has 63 words, more than 25 for a description; sentence 3 has 28 words, more than 25 for a description; sentence 4 has 40 words, more than 25 for a description; sentence 6 has 69 words, more than 25 for a description; sentence 8 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-192.yaml#/decisions/ADR-192/why]
-
-**Insight:** Every check that can fire on a file written today is a warning, because ADR-186 forbids a 1.x to make a valid file invalid, and every error needs a key only the full form has or a pair that needs when or otherwise; on this repository's specification and the examples no line changes once the library lending example declares its timeZone, which time_zone would otherwise warn about at a date() of an instant and a validity bounded by dates, and seven conformance cases gain warning lines their expected output then records: state_unused for the enum value their transitions never name, which the derivation never makes initial, transition_cause for the transitions with no cause, which are not grouped for ambiguity, transition_ambiguous for a pair on one trigger with neither when nor otherwise, and time_zone for a validity bounded by a date. A machine within another is drawn as a region with a note, and not inside a composite state, because the states it names need not be one composite and one drawing for every case is read without a rule; the note stands after the region's block, since Mermaid refuses a note on a state it has not drawn yet, as the check showed. Unreachable and dead-end states are warnings and not errors because a machine with one is incomplete, not wrong, and the compiler reads an incomplete definition and says where. A transition missing for a state the requirements name is state_unused, the enum value no transition touches, because the validator does not read prose and the link from a requirement to a state is the enum value it asked for. The same lines in both builds is the rule every validator change follows. The arrow label follows UML's trigger [guard] / effect so that a reader of UML reads it without learning a notation; a note holds entry, exit, invariant and the variables because Mermaid has no other place for them and a description line would hide the state's name; history is a suffix on the arrow because Mermaid draws no history pseudostate and pulls a targeted nested state out of its composite. The step is minor because everything is an addition, as docs/maintenance.md rule 7 reads semantic versioning. Compiler test: every rule reports at the entry and the diagram still draws the machine, the entry marked; acceptance test: a remark on a path in the test plan names the transition it is about by machine, from, to and cause.
+**Insight:** Every check that can fire on a file written today is a warning, because ADR-186 forbids a 1.x to make a valid file invalid. Every error needs a key that only the full form has, or a pair that needs when or otherwise. On this repository's specification and the examples, no line changes once the library lending example declares its timeZone. Without it, time_zone would warn at a date() of an instant and at a validity bounded by dates. Seven conformance cases gain warning lines, and their expected output then records them. state_unused is for the enum value that their transitions never name, which the derivation never makes initial. transition_cause is for the transitions with no cause, which are not grouped for ambiguity. transition_ambiguous is for a pair on one trigger with neither when nor otherwise. time_zone is for a validity bounded by a date. A machine within another is drawn as a region with a note, and not inside a composite state. The states that it names need not be one composite, and one drawing for every case is read without a rule. The note stands after the region's block. Mermaid refuses a note on a state that it has not drawn yet, as the check showed. Unreachable and dead-end states are warnings and not errors, because a machine with one is incomplete, not wrong. The compiler reads an incomplete definition and says where. A transition missing for a state that the requirements name is state_unused, the enum value that no transition touches. The validator does not read prose. The link from a requirement to a state is the enum value that it asked for. Every validator change follows the rule of the same lines in both builds. The arrow label follows UML's trigger [guard] / effect, so a reader of UML reads it without learning a notation. A note holds entry, exit, invariant and the variables. Mermaid has no other place for them, and a description line would hide the state's name. history is a suffix on the arrow. Mermaid draws no history pseudostate, and pulls a targeted nested state out of its composite. The step is minor because everything is an addition, as docs/maintenance.md rule 7 reads semantic versioning. Compiler test: every rule reports at the entry, and the diagram still draws the machine, with the entry marked. Acceptance test: a remark on a path in the test plan names the transition that it is about by machine, from, to and cause.
 
 **Note:** From OMG Unified Modeling Language (OMG UML), Version 2.5.1, clause 14, StateMachines, formal/2017-12-05, clause 14.2.4, Notation: A transition is labelled trigger [guard] / effect, a composite state is drawn with its regions inside it, and concurrent regions are separated by a dashed line. <https://www.omg.org/spec/UML/2.5.1/>
 
@@ -19218,71 +19208,63 @@ Status: proposed, 2026-10-26.
 Rests on: [ADR-190](#adr-190-a-transition-has-one-cause-trigger-after-a-duration-or-at-a-moment-a-condition-when-over-the-extended-state-and-the-events-data-otherwise-for-the-one-that-fires-when-no-condition-holds-and-set-for-what-it-updates-two-transitions-of-one-state-on-one-cause-are-told-apart-or-reported), [ADR-191](#adr-191-a-state-carries-entry-exit-an-invariant-child-states-with-their-initial-history-and-final-a-stored-machines-initial-state-is-its-fields-default-parallel-states-are-several-machines-of-one-entity-one-field-each-a-machine-within-anothers-states-when-its-life-is-scoped-to-them).
 
 Context: ADR-190 let an at over a date fire at the start of that day in the
-time zone the implementation runs in, and the build item was to
-design the column that holds the instant a state was entered. The
-owner said on 2026-10-26 that nothing in a state machine may depend
-on the implementation or on a reading: at on a date resolves in a
-time zone the specification declares, an IANA name, and a
-specification that uses at on a date without one has a problem at
-that entry, read and never refused. Two more places already turn a
-date into an instant without saying where: a validity bounded by a
-date, which expires after that day, and date() of an instant in an
+time zone that the implementation runs in. The build item was to
+design the column that holds the instant when a state was entered. The
+owner said on 2026-10-26 that nothing in a state machine may depend on
+the implementation or on a reading. at on a date resolves in a time
+zone that the specification declares, an IANA name. A specification
+that uses at on a date without one has a problem at that entry, read
+and never refused. Two more places already turn a date into an instant
+without saying where. One is a validity bounded by a date, which
+expires after that day. The other is date() of an instant in an
 expression, which the library lending example writes as lentOn <=
-date(loanedAt). A job's schedule is the five fields of cron in UTC,
-said in docs/conventions.md. RFC 3339 writes every timestamp with
-its offset and calls a local time without one unusable on the
-Internet; RFC 9557 names a zone by its IANA name because an offset
-does not identify a zone and a zone's rules change; RFC 6557 keeps
-that database.
+date(loanedAt). A job's schedule is the five fields of cron in UTC, as
+docs/conventions.md says. RFC 3339 writes every timestamp with its
+offset, and calls a local time without one unusable on the Internet.
+RFC 9557 names a zone by its IANA name, because an offset does not
+identify a zone and a zone's rules change. RFC 6557 keeps that
+database.
 
-Decision: The design has one optional root key, timeZone, an IANA Time Zone
-Database name such as Asia/Jakarta, in the form a field of format
-time-zone takes (ADR-194). A date meets the clock only there: at
-over a date is due at the first instant of that day in timeZone; a
-validity whose until is a date expires from the first instant of
-the day after it and whose from is a date is valid from the first
-instant of that day; date() of an instant is the instant's calendar
-date in timeZone, and in UTC when none is declared, in the
-validator's evaluation of a worked example or a test's records and
-in any generator that renders it; a local-date-time or a time the implementation
-compares with the clock is read in timeZone. The first instant of a
-day whose midnight the zone skips is the first instant that exists.
-The rule time_zone reports, at the entry, a date in at in a
-specification with no timeZone, an error, since the key is new; a
-timeZone that is no name of the database, an error at the key; and
-a validity bounded by a date or a date() of an instant with no
-timeZone, a warning at each, since a 1.0 file may hold them. A
-date-time is an instant and reads no zone; a job's schedule stays
-in UTC. For the schedule the proposal, not taken here, is a timeZone
-on the trigger in the same form, UTC when absent, so that no job
-written today changes its meaning, and the root's name written on
-the trigger when the hour is a business hour, not a reference to
-the root.
+Decision: The design has one optional root key, timeZone. It is an IANA Time
+Zone Database name such as Asia/Jakarta, in the form that a field of
+format time-zone takes (ADR-194). A date meets the clock only there.
+at over a date is due at the first instant of that day in timeZone. A
+validity whose until is a date expires from the first instant of the
+day after it. A validity whose from is a date is valid from the first
+instant of that day. date() of an instant is the instant's calendar
+date in timeZone, and in UTC when none is declared. This holds in the
+validator's evaluation of a worked example or a test's records, and in
+any generator that renders it. A local-date-time, or a time that the
+implementation compares with the clock, is read in timeZone. The first
+instant of a day whose midnight the zone skips is the first instant
+that exists. The rule time_zone reports three things at the entry. A
+date in at in a specification with no timeZone is an error, since the
+key is new. A timeZone that is no name of the database is an error at
+the key. A validity bounded by a date, or a date() of an instant, with
+no timeZone is a warning at each. A 1.0 file may hold them. A
+date-time is an instant and reads no zone. A job's schedule stays in
+UTC. For the schedule, this record proposes but does not take a
+timeZone on the trigger in the same form, UTC when absent. So no job
+written today changes its meaning. When the hour is a business hour,
+the root's name is written on the trigger, and the trigger does not
+refer to the root.
 
-Consequences: The library lending example declares its timeZone in the build
-item, since its Loan's check reads date(loanedAt) and its Member's
-validity is bounded by dates; two conformance cases gain a warning
-at a validity bounded by a date. The implementation converts in the
-specification's zone, set once from it. A specification whose dates never meet the clock
+Consequences: The library lending example declares its timeZone in the build item.
+Its Loan's check reads date(loanedAt), and dates bound its Member's
+validity. Two conformance cases gain a warning at a validity bounded
+by a date. The implementation converts in the specification's zone,
+set once from it. A specification whose dates never meet the clock
 declares nothing and gets no line. date() of an instant changes its
-reading in the Go build, from the written offset to UTC, for an
-instant written with an offset other than Z whose date differs in
-UTC, and in both builds when a specification declares a zone other
-than UTC: a worked example or a test record over such an instant
-may change its outcome; none in this repository does, since the
-lending example's instants are all written in Z and no other
-expression reads date() of an instant. The jobs' schedule is an
-item of its own.
+reading in the Go build, from the written offset to UTC. This applies
+to an instant written with an offset other than Z whose date differs
+in UTC. In both builds, it also applies when a specification declares
+a zone other than UTC. A worked example or a test record over such an
+instant may change its outcome. None in this repository does. The
+lending example's instants are all written in Z, and no other
+expression reads date() of an instant. The jobs' schedule is an item
+of its own.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 56 words, more than 25 for a description; sentence 3 has 41 words, more than 25 for a description; sentence 5 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-193.yaml#/decisions/ADR-193/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 2 has 106 words, more than 25 for a description; sentence 4 has 65 words, more than 25 for a description; sentence 6 has 51 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-193.yaml#/decisions/ADR-193/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 42 words, more than 25 for a description; sentence 2 has 74 words, more than 25 for a description; sentence 3 has 39 words, more than 25 for a description; sentence 4 has 34 words, more than 25 for a description; sentence 5 has 34 words, more than 25 for a description; sentence 6 has 73 words, more than 25 for a description; sentence 7 has 79 words, more than 25 for a description; sentence 8 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-193.yaml#/decisions/ADR-193/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; sentence 1 is in the passive voice ("is bounded by"); put who acts first; sentence 4 has 84 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-193.yaml#/decisions/ADR-193/consequences]
-
-**Insight:** The zone is the specification's and not the host's because the owner's rule is that a specification leaves nothing to the implementation, and the day a date names is the day of the system's people, not of the machine that runs it. One zone for the specification and not one per entity because a specification describes one system with one business day, and a record that belongs to a place of its own can hold a time-zone field beside its wall-clock reading, which a later item may let a validity or an at read if a specification asks; the alternative of a zone on each entity lost as a name written many times for one fact. Not UTC by rule for dates because a day in UTC is not the business's day anywhere but under that meridian, and the loan due on the seventh would become overdue in the afternoon of the sixth in Jakarta. At the root and not in info because info holds how the document is written, its names and its version, and the zone is a fact of the system beside tenant, session and trustDomain. The validity and date() cases are warnings and the at case an error because ADR-186 forbids a 1.x to make a valid file invalid, and only at is a key no 1.0 file has. The schedule keeps UTC by default and is proposed to name its zone itself because reading the root by default would move every schedule of a specification the day it declares its zone, and because a cron hour in a zone with clock changes does not exist once a year and exists twice once a year, which schedulers handle differently; UTC has neither, so a zone on a schedule is chosen on purpose. date() reads UTC when no zone is declared, not the offset the instant was written with, because an instant's offset is not kept (ADR-194) and because the Swift build already reads UTC while the Go build reads the written offset, so the two builds disagree today on an instant written with another offset; UTC is the one zone that is no host's, and the warning at the expression says that the date is UTC's until the zone is declared. Compiler test: a date in at in a specification without timeZone is time_zone at the transition and the transition is drawn with the entry marked; acceptance test: the zone is one key at the root, and a change of it is one line.
+**Insight:** The zone is the specification's and not the host's. The owner's rule is that a specification leaves nothing to the implementation. The day that a date names is the day of the system's people, not of the machine that runs it. There is one zone for the specification and not one per entity. A specification describes one system with one business day. A record that belongs to a place of its own can hold a time-zone field beside its wall-clock reading. A later item may let a validity or an at read that field, if a specification asks. The alternative of a zone on each entity lost as a name written many times for one fact. Dates are not read in UTC by rule. A day in UTC is not the business's day anywhere but under that meridian. The loan due on the seventh would become overdue in the afternoon of the sixth in Jakarta. The key is at the root and not in info. info holds how the document is written, its names and its version. The zone is a fact of the system, beside tenant, session and trustDomain. The validity and date() cases are warnings, and the at case is an error. ADR-186 forbids a 1.x to make a valid file invalid, and only at is a key that no 1.0 file has. The schedule keeps UTC by default, and the proposal is that it names its zone itself. If it read the root by default, every schedule of a specification would move on the day that it declares its zone. Also, in a zone with clock changes, a cron hour does not exist once a year and exists twice once a year. Schedulers handle that differently. UTC has neither, so a zone on a schedule is chosen on purpose. date() reads UTC when no zone is declared, and not the offset that the instant was written with. An instant's offset is not kept (ADR-194). Also, the Swift build already reads UTC, while the Go build reads the written offset. So the two builds disagree today on an instant written with another offset. UTC is the one zone that is no host's. The warning at the expression says that the date is UTC's until the zone is declared. Compiler test: a date in at in a specification without timeZone is time_zone at the transition, and the transition is drawn with the entry marked. Acceptance test: the zone is one key at the root, and a change of it is one line.
 
 **Note:** From RFC 3339, Date and Time on the Internet: Timestamps, 2002, clause 4.4, Unqualified Local Time: Interpretation of an unqualified local time zone will fail in approximately 23/24 of the globe, so the interoperability problems of unqualified local time are deemed unacceptable for the Internet. <https://www.rfc-editor.org/rfc/rfc3339>
 

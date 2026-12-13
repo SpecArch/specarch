@@ -78,9 +78,8 @@ what it builds. So:
    output (`docs/acceptance.md`). So people see something long before the
    specification is finished.
 5. Everything that SpecArch generates says which element of the
-   specification it came from. So a person can name the exact
-   element that a remark is about. That person looks at a screen, an answer
-   or a test.
+   specification it came from. A person who sees a screen, an
+   answer or a test can name the exact element a remark is about.
 6. A remark from someone who looks at the result is an input like any other.
    It is a change request. It says who asked, when and against which build.
    It also says what they saw and expected. It goes back into the

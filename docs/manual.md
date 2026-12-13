@@ -610,7 +610,7 @@ On standard error: A usage message on a usage error, the reason a refusal, and o
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the record is written and the question taken out |   |
-| 1 | refused. The question, the stakeholder or the source is unknown. Or the record is not an answer record that links the question and the stakeholder said. Or the specification tracks origin and gets no source and no record. Or design is not a stage, or decide cannot edit the entry as text. Or decide wrote the record while the specification has errors | Read the refusal on standard error and correct the question, stakeholder, source or record it names, then run it again; when the record was written while the specification has errors, run specarch validate and settle them. |
+| 1 | refused. The question, the stakeholder or the source is unknown. Or the record is not an answer record that links the question. Or the stakeholder did not say what the record holds. Or the specification tracks origin and gets no source and no record. Or design is not a stage, or decide cannot edit the entry as text. Or decide wrote the record while the specification has errors | Read the refusal on standard error and correct the question, stakeholder, source or record it names, then run it again; when the record was written while the specification has errors, run specarch validate and settle them. |
 | 2 | usage error, or a file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch decision rests
@@ -4409,7 +4409,7 @@ On standard error: A usage message on a usage error, the reason a plug-in was no
 |---|---|---|
 | 0 | written, a draft included, or with `--check` the output is current |   |
 | 1 | a specification has an error, or an open question blocks what the target reads. Or the specification is not approved and `--unapproved` was not given. Or the plug-in reported an error (generate writes or checks what it answered). Or with `--check` the output differs | Settle the errors, answer the questions that block the target, or approve the specification with specarch approve; with --check, run it once without --check to write the current output. |
-| 2 | usage error. Or the target has no generator (not built in and no plug-in on PATH). Or the plug-in failed or answered badly. Or no specification given names an output folder. Or a build for an environment shows the trace without `--out`. Or a file could not be read or written | Put the plug-in specarch-gen-<target> on PATH, name an output folder for the target in an implementation file, give --out for a build that shows the trace, or correct the command line, and run it again. |
+| 2 | usage error. Or the target has no generator (not built in and no plug-in on PATH). Or the plug-in failed or answered badly. Or no specification given names an output folder. Or a build for an environment that shows the trace has no `--out`. Or a file could not be read or written | Put the plug-in specarch-gen-<target> on PATH, name an output folder for the target in an implementation file, give --out for a build that shows the trace, or correct the command line, and run it again. |
 
 ### specarch guide
 

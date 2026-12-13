@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 41 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 25 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -23249,123 +23249,113 @@ Rests on: [ADR-248](#adr-248-specarch-document-brd-writes-the-business-requireme
 Quality goals weighed, highest rank first: QG-2 (rank 2, interaction-capability), QG-3 (rank 3, maintainability).
 
 Alternatives not taken: mermaid-cli or a headless browser at document time: It needs Node.js and Chromium on every machine that writes a
-document, and its SVG changes with the version of Mermaid, the
-browser and the fonts, so --check and approve could never compare
-a pdf; SpecArch has no Node.js (ADR-249). Draw from the specification, as the html does, instead of from the Mermaid: The pdf is rendered from the Markdown so that it says nothing the
-Markdown does not (ADR-248, ADR-249); a drawing made from the
-specification beside it would be a second source of each diagram
-and could drift from the block it stands for. Every diagram the
-documents carry would need its own drawing code, where reading
-their Mermaid draws them all, the sequence, context, deployment
-and network diagrams included. Draw only the entity diagram and the workflows, and leave the rest as source: A reader would still find source text in the same book for the
-state, sequence, context, component and deployment diagrams;
-the four kinds of diagram cost little more than two. Draw the diagrams in the docx too: Word draws neither SVG without a PNG beside it nor a picture
-SpecArch can write without a rasteriser or DrawingML shapes; the
-request was for the Markdown, the html and the pdf, and the docx
+document. Its SVG changes with the version of Mermaid, the browser
+and the fonts. So --check and approve could never compare a pdf.
+SpecArch has no Node.js (ADR-249). Draw from the specification, as the html does, instead of from the Mermaid: The pdf is rendered from the Markdown so that it says nothing that
+the Markdown does not say (ADR-248, ADR-249). A drawing made from
+the specification beside it would be a second source of each
+diagram. It could drift from the block that it stands for. Every
+diagram that the documents carry would need its own drawing code.
+Reading their Mermaid draws them all, the sequence, context,
+deployment and network diagrams included. Draw only the entity diagram and the workflows, and leave the rest as source: A reader would still find source text in the same book for the
+state, sequence, context, component and deployment diagrams. The
+four kinds of diagram cost little more than two. Draw the diagrams in the docx too: Word does not draw SVG without a PNG beside it. SpecArch cannot
+write a picture for Word without a rasteriser or DrawingML shapes.
+The request was for the Markdown, the html and the pdf. The docx
 says where the drawing is.
 
 Context: The owner opened the generated documents and found the diagrams as
-source text in the pdf: a reader of the techspec's pdf, or of the
+source text in the pdf. A reader of the techspec's pdf, or of the
 technical specification book, saw the lines of an erDiagram or a
-flowchart where the entity diagram and the workflows should be.
-ADR-248 chose to print a Mermaid block as its source, labelled,
-because no Go renderer of Mermaid existed and a second renderer
-would draw differently from every other reader of the Markdown;
-ADR-249 kept that for every document's pdf and docx.
+flowchart. The entity diagram and the workflows should be there.
+ADR-248 chose to print a Mermaid block as its source, labelled. No Go
+renderer of Mermaid existed. A second renderer would draw differently
+from every other reader of the Markdown. ADR-249 kept that for every
+document's pdf and docx.
 
-A PDF reader has no Mermaid renderer at all, so the choice in a pdf
-is not between two drawings but between a drawing and none. Mermaid's
-own renderer is JavaScript running in a browser: mermaid-cli drives a
-headless Chromium, needs Node.js on the machine, and gives different
-SVG for a different version of Mermaid, Chromium or the fonts, so
---check and approve, which compare a pdf byte for byte (ADR-249),
-could not pass. The Mermaid in a document is SpecArch's own output,
-a closed part of the language that the document targets write:
-flowchart LR and TD with eleven node shapes, labelled solid and
-dashed arrows and subgraphs one level deep; stateDiagram-v2 with
-[*] and labelled transitions; erDiagram with attribute blocks and
-the four cardinalities on each end; and sequenceDiagram with
-participants, messages and notes. The html target already draws
-the entity diagram from the specification and the workflows through
-specarch-gen-bpmn, and the Markdown viewers that draw Mermaid
-(GitHub, an editor's preview) draw the Markdown's blocks.
+A PDF reader has no Mermaid renderer at all. So the choice in a pdf is
+not between two drawings, but between a drawing and none. Mermaid's
+own renderer is JavaScript that runs in a browser. mermaid-cli drives
+a headless Chromium and needs Node.js on the machine. It gives
+different SVG for a different version of Mermaid, Chromium or the
+fonts. --check and approve compare a pdf byte for byte (ADR-249), so
+they could not pass. The Mermaid in a document is SpecArch's own
+output. It is a closed part of the language that the document targets
+write.
+- flowchart LR and TD, with eleven node shapes, labelled solid and
+  dashed arrows, and subgraphs one level deep.
+- stateDiagram-v2, with [*] and labelled transitions.
+- erDiagram, with attribute blocks and the four cardinalities on
+  each end.
+- sequenceDiagram, with participants, messages and notes.
+The html target already draws the entity diagram from the
+specification, and the workflows through specarch-gen-bpmn. The
+Markdown viewers that draw Mermaid (GitHub, an editor's preview) draw
+the Markdown's blocks.
 
 Decision: 1. The pdf of every document and book draws each Mermaid block as a
-   picture. internal/diagram reads the part of Mermaid the document
-   targets write, the four kinds above, and lays each out in points
-   with the metrics of the Go fonts the pdf is set in:
-   - a flowchart, a state diagram and an entity diagram as a layered
-     graph (Sugiyama's method): a cycle is broken at the arrows that
-     lead back, each node takes the rank of the longest path to it,
-     an arrow crossing ranks gets a point per rank and its label a
-     point the size of its text, the ranks are ordered to cross
-     fewer arrows, each node is placed as near its neighbours as the
-     order allows, and a subgraph is a titled frame around its
-     nodes, moved across when it would cover another node or frame;
-     nodes no arrow touches stand in a grid per subgraph below. It
-     is laid out across or down, whichever the page shows larger,
-     the source's direction winning a tie;
-   - an entity as a table of its attributes (type, name, keys), a
-     relation as a line with its cardinality drawn at each end as a
-     bar for one, a ring for zero and a crow's foot for many;
-   - a sequence diagram as a box per participant at the top and the
-     bottom with its lifeline, the messages down the page in order,
-     each arrow with its text above it, solid or dashed, and a note
-     in a box over the lifelines it names.
-   Every step reads the source in order and no map in its order, so
-   one source gives the same picture and the pdf the same bytes.
+   picture. internal/diagram reads the part of Mermaid that the
+   document targets write, the four kinds above. It lays out each one
+   in points, with the metrics of the Go fonts that the pdf uses. It
+   draws them in these ways.
+   - It draws a flowchart, a state diagram and an entity diagram as
+     a layered graph (Sugiyama's method). It breaks a cycle at the
+     arrows that lead back. Each node takes the rank of the longest
+     path to it. An arrow that crosses ranks gets a point per rank.
+     Its label gets a point the size of its text. The ranks are
+     ordered to cross fewer arrows. Each node goes as near its
+     neighbours as the order allows. A subgraph is a titled frame
+     around its nodes. The frame moves across when it would cover
+     another node or frame. Nodes that no arrow touches stand in a
+     grid per subgraph below. The graph is laid out across or down,
+     whichever the page shows larger. The source's direction wins a
+     tie.
+   - It draws an entity as a table of its attributes (type, name,
+     keys). A relation is a line with its cardinality at each end. A
+     bar is one, a ring is zero and a crow's foot is many.
+   - It draws a sequence diagram as a box per participant at the top
+     and the bottom, with its lifeline. The messages go down the page
+     in order. Each arrow has its text above it, solid or dashed. A
+     note is in a box over the lifelines that it names.
+   Every step reads the source in order, and no step reads a map in
+   its order. So one source gives the same picture, and the pdf the
+   same bytes.
 2. A drawing wider than the text column, or taller than a page, is
-   scaled down to fit them; its text stays vector text and can be
-   zoomed. A heading followed at once by a diagram keeps it on its
-   page.
-3. The picture is a Figure of the pdf's structure tree with its
-   bounding box and a description for a reader who cannot see it:
-   the kind of diagram and what it draws (the nodes, states,
-   entities or participants, in order), in the document's language.
-   Its labels are real text in the Go fonts, so a search finds
-   them.
-4. A block internal/diagram cannot read (a kind or a line the
-   document targets never write) is printed as its source, as
-   before, under a label that gives the line and why it was not
-   drawn. Nothing of a block is left out. A test reads every
-   Mermaid block in the repository's documents, the expected
-   outputs of the design tests and the examples', in both
-   languages, and draws each, so the label never shows for what
-   SpecArch writes.
-5. The Markdown keeps its Mermaid blocks, unchanged: they are the
-   source form, and the viewers that draw Mermaid draw them. The
-   html target keeps drawing the entity diagram and the workflows.
-   A docx prints a Mermaid block as its labelled source, the label
-   saying that the pdf of the document draws it.
+   scaled down to fit them. Its text stays vector text and can be
+   zoomed. A heading followed at once by a diagram keeps the diagram
+   on its page.
+3. The picture is a Figure of the pdf's structure tree, with its
+   bounding box. It has a description for a reader who cannot see it,
+   in the document's language. The description gives the kind of
+   diagram and what it draws (the nodes, states, entities or
+   participants, in order). Its labels are real text in the Go fonts,
+   so a search finds them.
+4. internal/diagram may fail to read a block (a kind or a line that
+   the document targets never write). Then the block is printed as its
+   source, as before. A label above it gives the line and why it was
+   not drawn. Nothing of a block is left out. A test reads every
+   Mermaid block in the repository's documents, in both languages.
+   These include the expected outputs of the design tests and the
+   examples' documents. The test draws each one, so the label never
+   shows for what SpecArch writes.
+5. The Markdown keeps its Mermaid blocks, unchanged. They are the
+   source form, and the viewers that draw Mermaid draw them. The html
+   target keeps drawing the entity diagram and the workflows. A docx
+   prints a Mermaid block as its labelled source. The label says that
+   the pdf of the document draws it.
 
-Consequences: A pdf shows the entity diagram, the state diagrams, the workflows,
-the sequences of the operations and commands and the context,
-component, deployment and network diagrams as pictures, each a
-tagged figure with its description, and no Mermaid source. The
-picture is SpecArch's layout, not Mermaid's: the same nodes, arrows,
-labels and frames, placed differently. A generator that writes a new
-kind of Mermaid line fails the test over the generated blocks until
-internal/diagram draws it. A large diagram is drawn small, at down
-to about half its size on a page; its text zooms. The docx still
-prints the source.
+Consequences: A pdf shows these diagrams as pictures: the entity diagram, the state
+diagrams, the workflows, and the sequences of the operations and
+commands. It also shows the context, component, deployment and network
+diagrams. Each is a tagged figure with its description, and no Mermaid
+source remains. The picture is SpecArch's layout, not Mermaid's. It
+has the same nodes, arrows, labels and frames, placed differently. A
+generator that writes a new kind of Mermaid line fails the test over
+the generated blocks until internal/diagram draws it. A large diagram
+is drawn small, at down to about half its size on a page. Its text
+zooms. The docx still prints the source.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 26 words, more than 25 for a description; sentence 4 has 48 words, more than 25 for a description; sentence 5 has 61 words, more than 25 for a description; sentence 6 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; sentence 3 has 106 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 6 has 45 words, more than 25 for a description; sentence 7 has 26 words, more than 25 for a description; sentence 8 has 27 words, more than 25 for a description; sentence 10 has 44 words, more than 25 for a description; sentence 12 has 35 words, more than 25 for a description; sentence 14 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 54 words, more than 25 for a description; sentence 2 has 69 words, more than 25 for a description; sentence 3 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/alternatives/2/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/alternatives/3/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-250.yaml#/decisions/ADR-250/consequences]
-
-**Insight:** A diagram printed as source reads to most people as noise, and the pdf is the form a document is filed, signed and read in by those who never open the repository; drawing differently from Mermaid beats not drawing at all, and the Markdown keeps Mermaid's own drawing for the viewers that have it. Rendering the closed part of Mermaid that SpecArch writes, not Mermaid as a whole, is what makes a renderer of its own small enough to write and test here, as the pdf, docx, SARIF and BPMN writers are; the test over every block the generators have written is what keeps that part closed, since a new kind of line in a generator fails it until the renderer draws it. A layered layout is what Mermaid's own dagre layout and Graphviz's dot do for these diagrams, so the picture reads the same way round: the flow along the arrows, the labels on them, the subgraphs framed. Keeping the unreadable block as its source under the reason follows the compiler principle (docs/principles.md): nothing is dropped, and the reason is at the entry.
+**Insight:** A diagram printed as source reads to most people as noise. The pdf is the form in which people file, sign and read a document, when they never open the repository. Drawing differently from Mermaid is better than not drawing at all. The Markdown keeps Mermaid's own drawing for the viewers that have it. The renderer draws the closed part of Mermaid that SpecArch writes, not Mermaid as a whole. That makes a renderer of its own small enough to write and test here, as the pdf, docx, SARIF and BPMN writers are. A test runs over every block that the generators have written, and that keeps the part closed. A new kind of line in a generator fails the test until the renderer draws it. Mermaid's own dagre layout and Graphviz's dot use a layered layout for these diagrams. So the picture reads the same way round. The flow goes along the arrows, the labels are on them, and the subgraphs have frames. The unreadable block stays as its source under the reason. That follows the compiler principle (docs/principles.md). Nothing is dropped, and the reason is at the entry.
 
 ### ADR-251: A scenario is a design element under scenarios that tells one case as ordered steps across the operations, requirements, entity changes and tests the design defines, its branches steps under a condition in words, checked by validate, warned of where a must requirement is in no scenario, and shown by topic with a sequence diagram in the requirements and technical specification documents and traced both ways in the traceability matrix; it is an optional key of the 1.0 schemas
 
@@ -23376,121 +23366,113 @@ Rests on: [ADR-034](#adr-034-a-pages-events-say-where-each-leads-after-the-navig
 Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-2 (rank 2, interaction-capability).
 
 Alternatives not taken: User stories under needs, as a member I want ... so that : They repeat what a need says, name no element of the design, and
-so nothing could check them; the owner ruled them out. Extend flows with operation steps: A flow is a test subject walked across pages by the screen tests
-(ADR-034), its steps a page and an event; mixing operations,
-entity changes and branches into it would give one keyword two
-meanings and change what a flow's golden test walks. The condition of a branch as an expression in SpecArch's subset of CEL: A scenario has no subject whose fields the expression could read,
-and the analyst writes the case before those fields exist; an
-expression would be a check nobody can evaluate. Count a requirement as covered when a step's operation satisfies it or a step's test verifies it: The trace would then hold links the reader cannot see in the
-scenario, and a requirement satisfied by one operation would be
-covered by every scenario that calls it, whatever the case shows. Meta-model 1.1.0 with a specarch-design-1.1 schema: The 1.x promise lets a minor add optional keys, and since 1.0.0
-every addition went into the 1.0 schemas; opening 1.1 for this
-one would make one keyword the reason every reader of the
-version line learns a second minor. It stays a separate decision
-for the owner.
+so nothing could check them; the owner ruled them out. Extend flows with operation steps: A flow is a test subject that the screen tests walk across pages
+(ADR-034). Its steps are a page and an event. Operations, entity
+changes and branches mixed into it would give one keyword two
+meanings. They would also change what a flow's golden test walks. The condition of a branch as an expression in SpecArch's subset of CEL: A scenario has no subject whose fields the expression could read.
+The analyst writes the case before those fields exist. An
+expression would be a check that nobody can evaluate. Count a requirement as covered when a step's operation satisfies it or a step's test verifies it: The trace would then hold links that the reader cannot see in the
+scenario. One operation can satisfy a requirement. Then every
+scenario that calls the operation would cover the requirement,
+whatever the case shows. Meta-model 1.1.0 with a specarch-design-1.1 schema: The 1.x promise lets a minor add optional keys. Since 1.0.0, every
+addition went into the 1.0 schemas. Opening 1.1 for this one would
+make one keyword the reason for every reader of the version line
+to learn a second minor. It stays a separate decision for the
+owner.
 
-Context: The needs say what the stakeholders want, the requirements what the
-system shall do with their acceptance, and the tests what must hold
-for one subject at a time. Nothing showed one case as a sequence
-across requirements and operations, such as a member returning a
-book late and paying the fee: that sequence lived only in the steps
-of tests, one subject each, so a reader could not follow a case per
-topic and no rule checked it. The owner decided on 2026-11-25 that
-it belongs on the design side, as a flow across operations, and not
-as free-form user stories on the needs side, which would repeat the
-needs and which nothing would check.
+Context: The needs say what the stakeholders want. The requirements say what
+the system shall do, with their acceptance. The tests say what must
+hold for one subject at a time. Nothing showed one case as a sequence
+across requirements and operations. An example is a member who returns
+a book late and pays the fee. That sequence lived only in the steps of
+tests, one subject each. So a reader could not follow a case per
+topic, and no rule checked it. The owner decided on 2026-11-25 that it
+belongs on the design side, as a flow across operations. It does not
+belong on the needs side as free-form user stories. Those would repeat
+the needs, and nothing would check them.
 
-SpecArch has two neighbours. A flow (ADR-034) is a task a person does
-across pages, step by step, a test subject the screens are tested
-along; a workflow (ADR-054) is a request that finishes after people
-approve it, run by the system. Neither is a case read across the
-operations, the requirements, the entity changes and the tests.
-Meta-model 1.0 promises that a 1.x only adds (ADR-186), and every
-key added since 1.0.0 went into the 1.0 schemas as an optional key
-(ADR-233, ADR-244), read by the 1.0.0 version line.
+SpecArch has two neighbours. A flow (ADR-034) is a task that a person
+does across pages, step by step. It is a test subject, and the screens
+are tested along it. A workflow (ADR-054) is a request that finishes
+after people approve it, and the system runs it. Neither is a case
+read across the operations, the requirements, the entity changes and
+the tests. Meta-model 1.0 promises that a 1.x only adds (ADR-186).
+Every key added since 1.0.0 went into the 1.0 schemas as an optional
+key (ADR-233, ADR-244). The 1.0.0 version line reads it.
 
-Decision: 1. scenarios is a section of the design stage, keyed SC-n (ADR-253).
-   A scenario has title, topic and stakeholder (required), description
-   and steps; a step has description, actor (ADR-252), when,
-   precondition, operation, requirements, entity with change, tests
-   and result. Every key is optional in the 1.0 schemas, as ADR-233
-   and ADR-244 added theirs; no meta-model 1.1 is opened for it.
-2. A branch is a step with when, one plain sentence naming the
-   condition under which it runs instead of going on as the steps
-   before it lead ("the fee ledger does not answer within 5 seconds");
-   a step without when is on the main path. The condition is words,
-   not an expression: a scenario has no subject whose fields an
-   expression could read, and a test's given, when and then are words
-   too. The precondition and the expected result are precondition and
-   result, not a test's given and then, since a step's when means the
-   branch condition and a test's when the action.
-3. validate checks, under the rule of the kind each names: a
-   scenario's stakeholder and a step's actor (stakeholder), a step's
-   operation (operation), each of its requirements (requirement, as
-   satisfies and verifies are checked), and under the new rule
-   scenario a scenario with no step, a step that names no operation,
-   requirements, entity or tests, a step's entity or test that does
-   not exist, and a test's proves that names no scenario. Two
-   scenarios with one ID are duplicate_key, as every key defined
-   twice is. Every problem stands at its entry and nothing else of
+Decision: 1. scenarios is a section of the design stage, keyed SC-n
+   (ADR-253). A scenario has title, topic and stakeholder (required),
+   and description and steps. A step has description, actor (ADR-252),
+   when and precondition. It also has operation, requirements, entity
+   with change, tests and result. Every key is optional in the 1.0
+   schemas, as ADR-233 and ADR-244 added theirs. No meta-model 1.1 is
+   opened for it.
+2. A branch is a step with when. when is one plain sentence that
+   names the condition under which the step runs. The step then runs
+   instead of going on as the steps before it lead ("the fee ledger
+   does not answer within 5 seconds"). A step without when is on the
+   main path. The condition is words, not an expression. A scenario
+   has no subject whose fields an expression could read. A test's
+   given, when and then are words too. The precondition and the
+   expected result are precondition and result, not a test's given and
+   then. A step's when means the branch condition, and a test's when
+   means the action.
+3. validate checks each reference under the rule of the kind that
+   it names. These are a scenario's stakeholder and a step's actor
+   (stakeholder), and a step's operation (operation). They are also
+   each of its requirements (requirement, as satisfies and verifies
+   are checked). The new rule scenario applies to these cases.
+   - A scenario with no step.
+   - A step that names no operation, requirements, entity or tests.
+   - A step's entity or test that does not exist.
+   - A test's proves that names no scenario.
+   Two scenarios with one ID are duplicate_key, as every key defined
+   twice is. Every problem stands at its entry, and nothing else of
    the specification is left unread.
-4. scenario_uncovered warns at a requirement of priority must,
-   neither rejected nor retired nor held elsewhere, that no step of
-   any scenario names under requirements, once the specification has
-   a scenario. info.scenarioCoverage error makes it an error,
-   scenarios or none; warning, the default, leaves it a warning. A
-   requirement counts as covered only when a step names it: an
-   operation that satisfies it or a test that verifies it does not
-   count, so the matrix and the warning say the same thing a reader
-   sees in the step.
-5. A design test names under proves the scenarios it proves, by ID.
-   A scenario carries no satisfies: the requirements it exercises are
-   named in its steps.
+4. scenario_uncovered warns at a requirement of priority must that
+   no step of any scenario names under requirements. The requirement
+   is neither rejected nor retired nor held elsewhere. The rule warns
+   only once the specification has a scenario. info.scenarioCoverage
+   error makes it an error, with scenarios or none. warning, the
+   default, leaves it a warning. A requirement counts as covered only
+   when a step names it. An operation that satisfies it, or a test
+   that verifies it, does not count. So the matrix and the warning say
+   the same thing that a reader sees in the step.
+5. A design test names under proves the scenarios that it proves,
+   by ID. A scenario carries no satisfies. Its steps name the
+   requirements that it exercises.
 6. document requirements writes a section Scenarios after the
-   requirements and document techspec a part Scenarios at the end of
-   its runtime view, the arc42 chapter of runtime scenarios. Each
-   groups the scenarios by topic in the order the topics are first
-   named, and gives each scenario its description, its stakeholder
-   and the count of steps and branches, its problems marked, the
-   steps as a table (step and its condition, actor, before, what
-   happens, what it exercises, result), a Mermaid sequence diagram
-   drawn from the steps (the actors, the stakeholder first, and the
-   system; an operation step as a call and its result as the answer,
-   an entity change as the system's own step, a step naming only
-   requirements or tests as a note, a branch's condition as a note
-   before it) and the tests that prove it. The traceability matrix
-   writes Requirements to scenarios and Scenarios to requirements
-   and lists the uncovered must requirements among its gaps.
-7. derive drafts no test from a scenario in this build; extract lifts
-   no scenario from feature files (ADR-254).
+   requirements. document techspec writes a part Scenarios at the end
+   of its runtime view, the arc42 chapter of runtime scenarios. Each
+   groups the scenarios by topic, in the order in which the topics are
+   first named. Each gives a scenario these parts.
+   - Its description, its stakeholder, and the count of steps and
+     branches, with its problems marked.
+   - The steps as a table: step and its condition, actor, before,
+     what happens, what it exercises, result.
+   - A Mermaid sequence diagram drawn from the steps.
+   - The tests that prove it.
+   The diagram shows the actors, the stakeholder first, and the
+   system. An operation step is a call, and its result is the answer.
+   An entity change is the system's own step. A step that names only
+   requirements or tests is a note. A branch's condition is a note
+   before it. The traceability matrix writes Requirements to scenarios
+   and Scenarios to requirements. It lists the uncovered must
+   requirements among its gaps.
+7. derive drafts no test from a scenario in this build. extract
+   lifts no scenario from feature files (ADR-254).
 
-Consequences: A specification can show each case per topic with a diagram, and
-validate reports a scenario whose step names an operation, a
-requirement, an entity or a test that does not exist. A
-specification that writes one scenario sees every must requirement
-no scenario names as a warning, which is the point: the library
-lending example shows three. The test's key scenario (golden or red)
-and the section scenarios are two keys in two places, the first a
-kind of test case and the second a case of the system; the test's key
-is frozen by the 1.0 promise and keeps its meaning.
+Consequences: A specification can show each case per topic, with a diagram. validate
+reports a scenario whose step names an operation, a requirement, an
+entity or a test that does not exist. A specification that writes one
+scenario sees a warning for every must requirement that no scenario
+names. That is the point. The library lending example shows three. The
+test's key scenario (golden or red) and the section scenarios are two
+keys in two places. The first is a kind of test case, and the second
+is a case of the system. The 1.0 promise freezes the test's key, and
+it keeps its meaning.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; sentence 2 has 50 words, more than 25 for a description; sentence 3 has 37 words, more than 25 for a description; sentence 5 has 38 words, more than 25 for a description; sentence 7 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 27 words, more than 25 for a description; sentence 4 has 45 words, more than 25 for a description; sentence 5 has 28 words, more than 25 for a description; sentence 6 has 30 words, more than 25 for a description; sentence 7 has 71 words, more than 25 for a description; sentence 10 has 30 words, more than 25 for a description; sentence 12 has 41 words, more than 25 for a description; sentence 15 has 28 words, more than 25 for a description; sentence 16 has 109 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 63 words, more than 25 for a description; sentence 2 has 36 words, more than 25 for a description; sentence 3 has 55 words, more than 25 for a description; sentence 4 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 30 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/alternatives/2/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; sentence 1 is in the passive voice ("be covered by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/alternatives/3/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/alternatives/4/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; sentence 2 has 26 words, more than 25 for a description; sentence 3 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-251.yaml#/decisions/ADR-251/consequences]
-
-**Insight:** The decision a reader takes on a case is whether the system does the right thing in the right order, which neither a requirement nor a test of one subject shows; a scenario puts the case in one place, and since every step names elements of the design, validate can tell when an operation, a requirement or a test it names is gone. Keeping the condition in words follows the compiler principle: an analyst writes the case before the design has the fields an expression would need, and an incomplete scenario is still read and marked rather than refused. The coverage warning is silent until the first scenario, as need_without_goal is until the first goal (ADR-244), so a specification without scenarios reads as it did and no 1.0 file gets a new problem it did not ask for; a project that wants every must requirement in a case turns it into an error itself. Optional keys of the 1.0 schemas keep the line every specification already has: a meta-model 1.1 would make every specification that uses a scenario change its version line, and every reader of the line learn a second minor, for an addition the 1.x promise already allows.
+**Insight:** A reader takes a decision on a case: does the system do the right thing in the right order? Neither a requirement nor a test of one subject shows that. A scenario puts the case in one place. Every step names elements of the design. So validate can tell when an operation, a requirement or a test that it names is gone. The condition stays in words, and that follows the compiler principle. An analyst writes the case before the design has the fields that an expression would need. An incomplete scenario is still read and marked, and not refused. The coverage warning is silent until the first scenario, as need_without_goal is until the first goal (ADR-244). So a specification without scenarios reads as it did. No 1.0 file gets a new problem that it did not ask for. A project that wants every must requirement in a case turns the warning into an error itself. Optional keys of the 1.0 schemas keep the version line that every specification already has. A meta-model 1.1 would make every specification that uses a scenario change its version line. Every reader of the line would have to learn a second minor. That would be for an addition that the 1.x promise already allows.
 
 ### ADR-252: A scenario is for one stakeholder, and a step names another stakeholder that takes part as its actor
 

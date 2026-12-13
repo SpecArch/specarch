@@ -155,8 +155,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
-    why: A route file's place gives its path and not its methods; its code exports no handler named after a method, or its handler compares req.method with no literal, so the methods are not known by syntax.
+    why: A route file's place gives its path and not its methods. Its code exports no handler named after a method, or its handler compares req.method with no literal. So syntax does not know the methods.
     cites:
       - {source: code, clause: site/app/api/health/route.ts, says: 'The folder api/health holds route.ts, so the router serves /api/health from it.'}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: loans.write? Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]

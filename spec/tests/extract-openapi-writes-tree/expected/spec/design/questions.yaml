@@ -14,8 +14,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans/post/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.
+    why: A security scheme says how a caller proves who it is, not what it may do. So the reader asks for the permission, and never writes it as public.
   # specarch-problem: question: open_question: (must, decision) What values does each path parameter of /loans/{loanId} that the document does not declare take: loanId? Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
     question: 'What values does each path parameter of /loans/{loanId} that the document does not declare take: loanId?'
@@ -31,8 +30,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1loans~1{loanId}/get/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
-    why: A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.
+    why: A security scheme says how a caller proves who it is, not what it may do. So the reader asks for the permission, and never writes it as public.
   # specarch-problem: question: open_question: (must, decision) Which fields identify one Loan, its primary key? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
   Q-5:
     question: Which fields identify one Loan, its primary key?

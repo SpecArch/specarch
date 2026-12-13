@@ -6,8 +6,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'chifallback/router.go:13', says: Registers every method /assets/*.}
   # specarch-problem: question: open_question: (must, decision) chifallback/router.go:14 registers proxy with NotFound as the handler of every request no route answers. What does it answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]
@@ -17,8 +16,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
+    why: A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it.
     cites:
       - {source: code, clause: 'chifallback/router.go:14', says: Registers proxy with NotFound.}
   # specarch-problem: question: open_question: (must, decision) chifallback/router.go:15 registers refuse with MethodNotAllowed as the handler of every request whose path a route answers but not its method. What does it answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -28,8 +26,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
+    why: A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it.
     cites:
       - {source: code, clause: 'chifallback/router.go:15', says: Registers refuse with MethodNotAllowed.}
   # specarch-problem: question: open_question: (must, decision) echofallback/router.go:9 sets proxy with HTTPErrorHandler as the handler of every error, a request no route answers among them. What does it answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -39,8 +36,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
-    why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
+    why: A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it.
     cites:
       - {source: code, clause: 'echofallback/router.go:9', says: Sets proxy with HTTPErrorHandler.}
   # specarch-problem: question: open_question: (must, decision) ginfallback/router.go:9 registers /every for every method. Which methods does the running system answer there, and what does each do? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -60,8 +56,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'ginfallback/router.go:11', says: Registers every method /*path.}
   # specarch-problem: question: open_question: (must, decision) ginfallback/router.go:12 registers GET, HEAD under /static with the rest of the path matched by *filepath, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -71,8 +66,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'ginfallback/router.go:12', says: 'Registers GET, HEAD /static/*filepath.'}
   # specarch-problem: question: open_question: (must, decision) ginfallback/router.go:13 registers proxy with NoRoute as the handler of every request no route answers. What does it answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
@@ -82,8 +76,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
-    why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
+    why: A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it.
     cites:
       - {source: code, clause: 'ginfallback/router.go:13', says: Registers proxy with NoRoute.}
   # specarch-problem: question: open_question: (must, decision) ginfallback/router.go:14 registers refuse with NoMethod as the handler of every request whose path a route answers but not its method. What does it answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -93,8 +86,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
-    why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
+    why: A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it.
     cites:
       - {source: code, clause: 'ginfallback/router.go:14', says: Registers refuse with NoMethod.}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:22 registers every method under /files with the rest of the path matched by PathPrefix, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
@@ -104,8 +96,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:22', says: Registers every method under PathPrefix /files.}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:23 registers GET under /proxy with the rest of the path matched by {rest:.*}, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
@@ -115,8 +106,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:23', says: 'Registers GET /proxy/{rest:.*}.'}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:24 registers GET under /blobs with the rest of the path matched by {key:[a-z/]+}, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -126,8 +116,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:24', says: 'Registers GET /blobs/{key:[a-z/]+}.'}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:25 registers GET under /images with the rest of the path matched by {file:.+\.png}, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -137,8 +126,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:25', says: 'Registers GET /images/{file:.+\.png}.'}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:26 registers GET under /repos with the rest of the path matched by {p:[a-z]+/raw}, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -148,8 +136,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:26', says: 'Registers GET /repos/{p:[a-z]+/raw}.'}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:27 registers GET under /tail with the rest of the path matched by {rest:.{1,}}, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -159,8 +146,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:27', says: 'Registers GET /tail/{rest:.{1,}}.'}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:33 sets proxy with NotFoundHandler as the handler of every request no route answers. What does it answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
@@ -170,8 +156,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
-    why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
+    why: A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:33', says: Sets proxy with NotFoundHandler.}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:35 registers a route behind a condition at gorillafallback/router.go:34, so the reader cannot tell how many routes it registers, or whether it registers one. Which routes does the running system register here? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
@@ -181,8 +166,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
-    why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
+    why: Syntax does not run the code. Only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'gorillafallback/router.go:35', says: Registers a route behind a condition.}
   # specarch-problem: question: open_question: (must, decision) muxfallback/mux.go:10 registers GET under /files with the rest of the path matched by {path...}, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
@@ -192,8 +176,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-18/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:10', says: 'Registers GET /files/{path...}.'}
   # specarch-problem: question: open_question: (must, decision) muxfallback/mux.go:16 registers proxy for the pattern / with no method, which matches every request no other pattern answers. What does it answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-19 under answers. [Q-19]
@@ -203,8 +186,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
-    why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
+    why: A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it.
     cites:
       - {source: code, clause: 'muxfallback/mux.go:16', says: Registers proxy for the pattern /.}
   # specarch-problem: question: open_question: (must, decision) gorillafallback/router.go:20: no implementation file names the project's permission check, so the reader does not know which permission GET /api/items checks. Which permission does it check, or is it meant to be open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]

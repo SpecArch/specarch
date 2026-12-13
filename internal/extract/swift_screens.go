@@ -414,7 +414,7 @@ func (sw *swiftReader) writePage(view, page string, opened *swFact, actions []sw
 	}
 	asks = append(asks, "the operation it reads", "the operation it submits to", "the columns it lists")
 	blocks = append(blocks, at+"/source", at+"/submit", at+"/columns")
-	why := "A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link."
+	why := "A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link."
 	if len(titles) > 1 {
 		why += fmt.Sprintf(" Its navigation titles are %s.", joinAnd(quoteAll(titles)))
 	}
@@ -424,7 +424,7 @@ func (sw *swiftReader) writePage(view, page string, opened *swFact, actions []sw
 			labels, "A navigate action has a label, and a sheet, a navigationDestination or a link with a computed label gives none as a literal.", sw.at(decl, "struct "+view+": View."))
 	}
 	sw.question("must", fmt.Sprintf("Which permission does the screen %s check, or is it open to everyone (public)?", view),
-		[]string{at + "/permission"}, "An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.")
+		[]string{at + "/permission"}, "An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.")
 }
 
 // swAction is a navigate action a screen has: a way it opens another.

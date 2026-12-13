@@ -21,10 +21,10 @@ import (
 // line.
 
 // fallbackWhy is the why of every question at a fallback handler.
-const fallbackWhy = "A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped."
+const fallbackWhy = "A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it."
 
 // catchAllWhy is the why of every question at a catch-all route.
-const catchAllWhy = "A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server."
+const catchAllWhy = "A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server."
 
 // fallbackStage is what a fallback question blocks: the gateways
 // section, which the gateway table answers in the merge (ADR-142).

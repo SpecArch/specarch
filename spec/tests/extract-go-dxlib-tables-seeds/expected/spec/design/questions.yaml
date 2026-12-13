@@ -271,8 +271,7 @@ questions:
     priority: must
     blocks: ['#/roles/desk-staff']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-33/why]
-    why: A seed that did not run, or whose rows something removed, is not a grant; the tables the check reads, printed as a permission table, say what is granted, and merging it answers this.
+    why: A seed that did not run, or whose rows something removed, is not a grant. The tables that the check reads, printed as a permission table, say what is granted. Merging that table answers this.
     cites:
       - {source: code, clause: 'seed/seed.go:16', says: Seeds role desk-staff.}
   # specarch-problem: question: open_question: (must, decision) Does the running system grant role supervisor what the seeds grant it? It is seeded at seed/seed.go:20, and no permission table of the running system was read with it. Decided by system-owner. Answer with a decision record that names Q-34 under answers. [Q-34]
@@ -282,8 +281,7 @@ questions:
     priority: must
     blocks: ['#/roles/supervisor']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-34/why]
-    why: A seed that did not run, or whose rows something removed, is not a grant; the tables the check reads, printed as a permission table, say what is granted, and merging it answers this.
+    why: A seed that did not run, or whose rows something removed, is not a grant. The tables that the check reads, printed as a permission table, say what is granted. Merging that table answers this.
     cites:
       - {source: code, clause: 'seed/seed.go:20', says: Seeds role supervisor.}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: branches.read, loans.renew, loans.write? Decided by system-owner. Answer with a decision record that names Q-35 under answers. [Q-35]

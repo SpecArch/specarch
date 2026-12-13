@@ -24,8 +24,7 @@ questions:
     priority: must
     blocks: ['#/pages/orders-by-order-id/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: The folders name a page's route and not who may open it. A page open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the page at /, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
   Q-4:
     question: For the page at /, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -41,8 +40,7 @@ questions:
     priority: must
     blocks: ['#/pages/root/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
-    why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: The folders name a page's route and not who may open it. A page open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the page at /status, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
   Q-6:
     question: For the page at /status, what are its kind (list, form, view or task), its title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -58,8 +56,7 @@ questions:
     priority: must
     blocks: ['#/pages/status/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
-    why: The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: The folders name a page's route and not who may open it. A page open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) What is the primary key of Order, and what does each field the pages show hold: number, placedOn, total? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:
     question: 'What is the primary key of Order, and what does each field the pages show hold: number, placedOn, total?'
@@ -91,8 +88,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
-    why: A route file's place gives its path and not its methods, which the handlers it exports decide; an operation is a method and a path, so none is written until the JavaScript reader reads the handlers or the owner says.
+    why: A route file's place gives its path and not its methods, which the handlers that it exports decide. An operation is a method and a path. So none is written until the JavaScript reader reads the handlers, or the owner says.
     cites:
       - {source: code, clause: app/api/orders/route.ts, says: 'The folder api/orders holds route.ts, so the router serves /api/orders from it.'}
   # specarch-problem: question: open_question: (must, decision) middleware.ts runs before every route its matcher selects, pages and route handlers alike, and may check who is signed in, send them elsewhere or answer by itself. Which pages and operations does it cover, and what does it check on them? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
@@ -102,8 +98,7 @@ questions:
     priority: must
     blocks: ['#/pages/orders/permission', '#/pages/orders-by-order-id/permission', '#/pages/root/permission', '#/pages/status/permission', paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: Its place says the router runs it, and not which routes it acts on or what it checks; a check that runs before every route is how a permission is usually given, so it is asked, never assumed, until the JavaScript reader reads it.
+    why: Its place says that the router runs it, and not which routes it acts on or what it checks. A check that runs before every route is how a permission is usually given. So the reader asks, and never assumes, until the JavaScript reader reads it.
     cites:
       - {source: code, clause: middleware.ts, says: Its place says the router runs it before the routes it covers.}
   # specarch-problem: question: open_question: (could, decision) Not held: app/about/page.mdx: a page file the router serves only when its configuration adds the extension, which the folders do not say; left out. Does the specification need it, written another way or described by hand? It blocks pages. Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]

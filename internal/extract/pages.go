@@ -810,7 +810,7 @@ func (rd *pageReader) write() {
 			rd.question(
 				fmt.Sprintf("Which permission does the page at %s check, or is it open to everyone (public)?", pg.route),
 				[]string{"#/pages/" + pg.name + "/permission"},
-				"The folders name a page's route and not who may open it, and a page open to everyone is how an open screen is usually found, so it is asked, never assumed.",
+				"The folders name a page's route and not who may open it. A page open to everyone is how people usually find an open screen. So the reader asks, and never assumes.",
 			)
 		}
 	}

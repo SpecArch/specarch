@@ -26,7 +26,7 @@ questions:
     priority: must
     blocks: ['#/pages/history/permission']
     decidedBy: system-owner
-    why: An app's screen checks nothing for the server, and a guard written as code says nothing by syntax, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A guard written as code says nothing by syntax. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen NoteScreen, what are its kind, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
   Q-4:
     question: For the screen NoteScreen, what are its kind, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -54,7 +54,7 @@ questions:
     priority: must
     blocks: ['#/pages/note/permission']
     decidedBy: system-owner
-    why: An app's screen checks nothing for the server, and a guard written as code says nothing by syntax, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A guard written as code says nothing by syntax. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (should, decision) The field body of the screen NoteFormScreen at app/lib/screens/notes.dart:53 is checked by a validator the reader does not read: _check(...). What does it allow? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
     question: 'The field body of the screen NoteFormScreen at app/lib/screens/notes.dart:53 is checked by a validator the reader does not read: _check(...). What does it allow?'
@@ -92,7 +92,7 @@ questions:
     priority: must
     blocks: ['#/pages/note-form/permission']
     decidedBy: system-owner
-    why: An app's screen checks nothing for the server, and a guard written as code says nothing by syntax, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A guard written as code says nothing by syntax. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen NotesScreen, what are its kind, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
   Q-11:
     question: For the screen NotesScreen, what are its kind, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -120,7 +120,7 @@ questions:
     priority: must
     blocks: ['#/pages/notes/permission']
     decidedBy: system-owner
-    why: An app's screen checks nothing for the server, and a guard written as code says nothing by syntax, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A guard written as code says nothing by syntax. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen SettingsScreen, what are its kind, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
     question: For the screen SettingsScreen, what are its kind, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -138,7 +138,7 @@ questions:
     priority: must
     blocks: ['#/pages/settings/permission']
     decidedBy: system-owner
-    why: An app's screen checks nothing for the server, and a guard written as code says nothing by syntax, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A guard written as code says nothing by syntax. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) What is the title of the menu entry of NotesScreen, a branch of StatefulShellRoute at app/lib/router.dart:13? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
   Q-16:
     question: What is the title of the menu entry of NotesScreen, a branch of StatefulShellRoute at app/lib/router.dart:13?

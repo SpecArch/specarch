@@ -15,8 +15,7 @@ questions:
     blocks: ['#/workflows/refund/trigger']
     decidedBy: system-owner
     names: askRefund
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: The file names the operation and not its method or path, so the workflow's trigger waits for the tree that declares it; specarch merge writes it once one does.
+    why: The file names the operation and not its method or path. So the workflow's trigger waits for the tree that declares it. specarch merge writes it once a tree does.
   # specarch-problem: question: open_question: (must, decision) Which permission does step approve of workflow refund check? It cannot be the permission of the operation that starts the workflow. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
     question: Which permission does step approve of workflow refund check? It cannot be the permission of the operation that starts the workflow.
@@ -49,8 +48,7 @@ questions:
     blocks: ['#/workflows/refund/steps/4/operation']
     decidedBy: system-owner
     names: holdFunds
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
+    why: The file names the operation and not its method or path. So the step waits for the tree that declares it. specarch merge writes it once a tree does.
   # specarch-problem: question: open_question: (must, decision) Step hold of workflow refund is undone by operation releaseFunds, which the BPMN file names on its compensation task; the file does not declare it, so it waits for the tree that does. Is it that operation? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
     question: Step hold of workflow refund is undone by operation releaseFunds, which the BPMN file names on its compensation task; the file does not declare it, so it waits for the tree that does. Is it that operation?
@@ -59,8 +57,7 @@ questions:
     blocks: ['#/workflows/refund/steps/4/compensatedBy']
     decidedBy: system-owner
     names: releaseFunds
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
-    why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
+    why: The file names the operation and not its method or path. So the step waits for the tree that declares it. specarch merge writes it once a tree does.
   # specarch-problem: question: open_question: (must, decision) Step pay of workflow refund calls operation payRefund, which the BPMN file names on its service task; the file does not declare it, so it waits for the tree that does. Is it that operation? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:
     question: Step pay of workflow refund calls operation payRefund, which the BPMN file names on its service task; the file does not declare it, so it waits for the tree that does. Is it that operation?
@@ -69,8 +66,7 @@ questions:
     blocks: ['#/workflows/refund/steps/5/operation']
     decidedBy: system-owner
     names: payRefund
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
-    why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
+    why: The file names the operation and not its method or path. So the step waits for the tree that declares it. specarch merge writes it once a tree does.
   # specarch-problem: question: open_question: (must, decision) Step confirmed of workflow refund waits for message refunds/RefundPaid, which the BPMN file names and does not declare; is it the message refunds/RefundPaid declared under channels? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
   Q-9:
     question: Step confirmed of workflow refund waits for message refunds/RefundPaid, which the BPMN file names and does not declare; is it the message refunds/RefundPaid declared under channels?
@@ -87,8 +83,7 @@ questions:
     blocks: ['#/workflows/refund/steps/9/operation']
     decidedBy: system-owner
     names: closeRefund
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
-    why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
+    why: The file names the operation and not its method or path. So the step waits for the tree that declares it. specarch merge writes it once a tree does.
   # specarch-problem: question: open_question: (must, decision) Which permissions does role clerk grant? The BPMN file names it as a potential owner and says nothing of what it may do. Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
   Q-11:
     question: Which permissions does role clerk grant? The BPMN file names it as a potential owner and says nothing of what it may do.

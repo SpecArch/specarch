@@ -37,8 +37,7 @@ questions:
     priority: must
     blocks: ['#/pages/about/kind', '#/pages/about/route', '#/pages/about/title', '#/pages/about/entity', '#/pages/about/source', '#/pages/about/submit', '#/pages/about/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link.
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link.
     cites:
       - {source: code, clause: 'app/Others.swift:19', says: 'struct AboutView: View.'}
   # specarch-problem: question: open_question: (must, decision) Which permission does the screen AboutView check, or is it open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -48,8 +47,7 @@ questions:
     priority: must
     blocks: ['#/pages/about/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen HistoryView at app/Others.swift:3, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
   Q-6:
     question: For the screen HistoryView at app/Others.swift:3, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -57,8 +55,7 @@ questions:
     priority: must
     blocks: ['#/pages/history/kind', '#/pages/history/route', '#/pages/history/title', '#/pages/history/entity', '#/pages/history/source', '#/pages/history/submit', '#/pages/history/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link.
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link.
     cites:
       - {source: code, clause: 'app/Others.swift:3', says: 'struct HistoryView: View.'}
   # specarch-problem: question: open_question: (must, decision) Which permission does the screen HistoryView check, or is it open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -68,8 +65,7 @@ questions:
     priority: must
     blocks: ['#/pages/history/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-7/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen HomeView at app/HomeView.swift:3, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-8 under answers. [Q-8]
   Q-8:
     question: For the screen HomeView at app/HomeView.swift:3, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -77,8 +73,7 @@ questions:
     priority: must
     blocks: ['#/pages/home/kind', '#/pages/home/route', '#/pages/home/title', '#/pages/home/entity', '#/pages/home/source', '#/pages/home/submit', '#/pages/home/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link.
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link.
     cites:
       - {source: code, clause: 'app/HomeView.swift:3', says: 'struct HomeView: View.'}
   # specarch-problem: question: open_question: (must, decision) Which permission does the screen HomeView check, or is it open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -88,8 +83,7 @@ questions:
     priority: must
     blocks: ['#/pages/home/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-9/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen ItemDetailView at app/ItemDetailView.swift:3, what are its kind, route, title, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-10 under answers. [Q-10]
   Q-10:
     question: For the screen ItemDetailView at app/ItemDetailView.swift:3, what are its kind, route, title, the operation it reads, the operation it submits to and the columns it lists?
@@ -97,8 +91,7 @@ questions:
     priority: must
     blocks: ['#/pages/item-detail/kind', '#/pages/item-detail/route', '#/pages/item-detail/title', '#/pages/item-detail/source', '#/pages/item-detail/submit', '#/pages/item-detail/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link.
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link.
     cites:
       - {source: code, clause: 'app/ItemDetailView.swift:3', says: 'struct ItemDetailView: View.'}
   # specarch-problem: question: open_question: (must, decision) Which permission does the screen ItemDetailView check, or is it open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
@@ -108,8 +101,7 @@ questions:
     priority: must
     blocks: ['#/pages/item-detail/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-11/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen ItemFormView at app/ItemFormView.swift:3, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]
   Q-12:
     question: For the screen ItemFormView at app/ItemFormView.swift:3, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -117,8 +109,7 @@ questions:
     priority: must
     blocks: ['#/pages/item-form/kind', '#/pages/item-form/route', '#/pages/item-form/title', '#/pages/item-form/entity', '#/pages/item-form/source', '#/pages/item-form/submit', '#/pages/item-form/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link. Its navigation titles are "New item" and "Add".
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link. Its navigation titles are "New item" and "Add".
     cites:
       - {source: code, clause: 'app/ItemFormView.swift:3', says: 'struct ItemFormView: View.'}
   # specarch-problem: question: open_question: (must, decision) Which permission does the screen ItemFormView check, or is it open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -128,8 +119,7 @@ questions:
     priority: must
     blocks: ['#/pages/item-form/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen NotesView at app/Others.swift:7, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
   Q-14:
     question: For the screen NotesView at app/Others.swift:7, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -137,8 +127,7 @@ questions:
     priority: must
     blocks: ['#/pages/notes/kind', '#/pages/notes/route', '#/pages/notes/title', '#/pages/notes/entity', '#/pages/notes/source', '#/pages/notes/submit', '#/pages/notes/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-14/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link.
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link.
     cites:
       - {source: code, clause: 'app/Others.swift:7', says: 'struct NotesView: View.'}
   # specarch-problem: question: open_question: (must, decision) Which permission does the screen NotesView check, or is it open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-15 under answers. [Q-15]
@@ -148,8 +137,7 @@ questions:
     priority: must
     blocks: ['#/pages/notes/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-15/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen SearchScreen at app/Others.swift:23, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-16 under answers. [Q-16]
   Q-16:
     question: For the screen SearchScreen at app/Others.swift:23, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -157,8 +145,7 @@ questions:
     priority: must
     blocks: ['#/pages/search/kind', '#/pages/search/route', '#/pages/search/title', '#/pages/search/entity', '#/pages/search/source', '#/pages/search/submit', '#/pages/search/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link.
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link.
     cites:
       - {source: code, clause: 'app/Others.swift:23', says: 'struct SearchScreen: View.'}
   # specarch-problem: question: open_question: (must, decision) Which permission does the screen SearchScreen check, or is it open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
@@ -168,8 +155,7 @@ questions:
     priority: must
     blocks: ['#/pages/search/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-17/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen ShareView at app/Others.swift:11, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-18 under answers. [Q-18]
   Q-18:
     question: For the screen ShareView at app/Others.swift:11, what are its kind, route, title, the entity it shows, the operation it reads, the operation it submits to and the columns it lists?
@@ -177,8 +163,7 @@ questions:
     priority: must
     blocks: ['#/pages/share/kind', '#/pages/share/route', '#/pages/share/title', '#/pages/share/entity', '#/pages/share/source', '#/pages/share/submit', '#/pages/share/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-18/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link.
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link.
     cites:
       - {source: code, clause: 'app/Others.swift:11', says: 'struct ShareView: View.'}
   # specarch-problem: question: open_question: (must, decision) Which permission does the screen ShareView check, or is it open to everyone (public)? Decided by system-owner. Answer with a decision record that names Q-19 under answers. [Q-19]
@@ -188,8 +173,7 @@ questions:
     priority: must
     blocks: ['#/pages/share/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) For the screen ShelfListView at app/ShelfListView.swift:4, what are its kind, route, the operation it reads, the operation it submits to and the columns it lists? Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]
   Q-20:
     question: For the screen ShelfListView at app/ShelfListView.swift:4, what are its kind, route, the operation it reads, the operation it submits to and the columns it lists?
@@ -197,8 +181,7 @@ questions:
     priority: must
     blocks: ['#/pages/shelf-list/kind', '#/pages/shelf-list/route', '#/pages/shelf-list/source', '#/pages/shelf-list/submit', '#/pages/shelf-list/columns']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-20/why]
-    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is, and an app's screen has no route of its own unless it answers a link.
+    why: A SwiftUI view says what it draws and how it is opened, not which of the four kinds of page it is. An app's screen has no route of its own unless it answers a link.
     cites:
       - {source: code, clause: 'app/ShelfListView.swift:4', says: 'struct ShelfListView: View.'}
   # specarch-problem: question: open_question: (must, decision) What does a person tap on the screen ShelfListView to open ItemDetailView and ItemFormView? The source opens them with no literal label. Decided by system-owner. Answer with a decision record that names Q-21 under answers. [Q-21]
@@ -218,8 +201,7 @@ questions:
     priority: must
     blocks: ['#/pages/shelf-list/permission']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-22/why]
-    why: An app's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.
+    why: An app's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.
   # specarch-problem: question: open_question: (must, decision) What is the title of the tab of AboutView at app/HomeView.swift:7? Its tab item shows no literal text. Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
   Q-23:
     question: What is the title of the tab of AboutView at app/HomeView.swift:7? Its tab item shows no literal text.

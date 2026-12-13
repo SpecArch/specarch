@@ -822,7 +822,7 @@ func (w *declaredWriter) handlerBodySchema(ep *goEndpoint, label, schemaAt strin
 	for _, gd := range d.guards {
 		if !g.applyGuard(d, schema, gd, w.o.snake) {
 			g.question("should", fmt.Sprintf("%s: the handler of %s refuses the request when %s, a check of its body the reader does not write as a rule of the body's schema. Which rule does it hold the field to?", gd.clause, label, gd.text),
-				[]string{schemaAt}, "The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.", g.at(gd.clause, "Refuses the request when "+gd.text+"."))
+				[]string{schemaAt}, "The reader writes a check that compares a field with an empty value, a literal bound or a list of strings. Any other check is code, and syntax does not read its rule.", g.at(gd.clause, "Refuses the request when "+gd.text+"."))
 		}
 	}
 	return schema, ""

@@ -16,8 +16,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
+    why: Syntax does not run the code. Only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'chirouter/router.go:27', says: Registers a route behind a condition.}
   # specarch-problem: question: open_question: (must, decision) chirouter/router.go:29 registers GET under /assets with the rest of the path matched by *, a catch-all that takes every request under the prefix. What does its handler answer or forward, and by which claim of the token does it pick the service? It blocks gateways. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -27,8 +26,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'chirouter/router.go:29', says: Registers GET /assets/*.}
   # specarch-problem: question: open_question: (must, decision) ginrouter/router.go:12 registers /search for every method. Which methods does the running system answer there, and what does each do? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]
@@ -48,8 +46,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'ginrouter/router.go:14', says: Registers GET /static/*filepath.}
   # specarch-problem: question: open_question: (must, decision) gorillarouter/router.go:17 registers /holds/export for every method. Which methods does the running system answer there, and what does each do? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -79,8 +76,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
-    why: A route whose path ends in a catch-all takes every request under its prefix, as a fallback handler takes every request no route answers; a path parameter holds one segment, so no operation is written, and syntax cannot tell a gateway from a file server.
+    why: A route whose path ends in a catch-all takes every request under its prefix. A fallback handler takes every request that no route answers in the same way. A path parameter holds one segment, so no operation is written. Syntax cannot tell a gateway from a file server.
     cites:
       - {source: code, clause: 'stdmux/mux.go:12', says: 'Registers GET /files/{path...}.'}
   # specarch-problem: question: open_question: (must, decision) stdmux/mux.go:18: Handle hands every request under /admin/ to admin, which the reader does not read as a router. Which routes does it serve? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -100,8 +96,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
-    why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
+    why: Syntax does not run the code. Only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'stdmux/mux.go:20', says: Registers a route in a loop.}
   # specarch-problem: question: open_question: (must, decision) chirouter/router.go:32 registers GET /ping on a router whose place the reader does not know (chirouter/router.go:31: Route is given the prefix prefix, which is not a literal). Under which path does the running system serve it? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-12 under answers. [Q-12]

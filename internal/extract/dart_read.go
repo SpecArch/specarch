@@ -665,7 +665,7 @@ func (dr *dartReader) readScreens() {
 		if s.guard != "" {
 			text = fmt.Sprintf("%s; which permission does the screen %s check, or is it open to everyone (public)?", upperFirst(s.guard), s.widget)
 		}
-		dr.question("must", text, []string{at + "/permission"}, "An app's screen checks nothing for the server, and a guard written as code says nothing by syntax, so it is asked, never assumed.")
+		dr.question("must", text, []string{at + "/permission"}, "An app's screen checks nothing for the server. A guard written as code says nothing by syntax. So the reader asks, and never assumes.")
 	}
 	if len(menus) > 0 {
 		dr.menus = mapping()
@@ -860,7 +860,7 @@ func (dr *dartReader) readServer() {
 				where = "behind a condition"
 			}
 			dr.question("must", fmt.Sprintf("%s registers a route %s, so the reader cannot tell how many routes it registers, or whether it registers one. Which routes does the running system register here?", clause, where),
-				[]string{"paths"}, "Syntax does not run the code; only the running system's own list of routes says what a loop or a condition registers.", dr.at(clause, "Registers a route "+where+"."))
+				[]string{"paths"}, "Syntax does not run the code. Only the running system's own list of routes says what a loop or a condition registers.", dr.at(clause, "Registers a route "+where+"."))
 			continue
 		}
 		p, ok := raw.stringLiteral()

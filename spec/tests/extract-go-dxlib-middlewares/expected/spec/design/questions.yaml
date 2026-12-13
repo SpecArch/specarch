@@ -17,8 +17,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1audit/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
+    why: dxlib reads and checks only the parameters that an endpoint declares. A handler can read its body in another way, such as decoding it itself. Then it gives its fields only in code that syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:39', says: Declares no parameter.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /desk/audit? It is declared at api/endpoints.go:39, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
@@ -38,8 +37,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1close/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
-    why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
+    why: dxlib reads and checks only the parameters that an endpoint declares. A handler can read its body in another way, such as decoding it itself. Then it gives its fields only in code that syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:31', says: Declares no parameter.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /desk/close? It is declared at api/endpoints.go:31, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -59,8 +57,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1count/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
+    why: dxlib reads and checks only the parameters that an endpoint declares. A handler can read its body in another way, such as decoding it itself. Then it gives its fields only in code that syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:43', says: Declares no parameter.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /desk/count? It is declared at api/endpoints.go:43, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -80,8 +77,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1open/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
-    why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
+    why: dxlib reads and checks only the parameters that an endpoint declares. A handler can read its body in another way, such as decoding it itself. Then it gives its fields only in code that syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:35', says: Declares no parameter.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /desk/open? It is declared at api/endpoints.go:35, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]
@@ -101,8 +97,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1show/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-10/why]
-    why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
+    why: dxlib reads and checks only the parameters that an endpoint declares. A handler can read its body in another way, such as decoding it itself. Then it gives its fields only in code that syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:27', says: Declares no parameter.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /desk/show? It is declared at api/endpoints.go:27, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-11 under answers. [Q-11]
@@ -133,8 +128,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1desk~1sweep/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: dxlib reads and checks only the parameters an endpoint declares; a handler that reads its body in another way, such as decoding it itself, gives its fields only in code syntax does not follow.
+    why: dxlib reads and checks only the parameters that an endpoint declares. A handler can read its body in another way, such as decoding it itself. Then it gives its fields only in code that syntax does not follow.
     cites:
       - {source: code, clause: 'api/endpoints.go:47', says: Declares no parameter.}
   # specarch-problem: question: open_question: (must, decision) Does the running system register POST /desk/sweep? It is declared at api/endpoints.go:47, and no list the running system printed was read with it. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]

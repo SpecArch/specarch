@@ -110,8 +110,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1send/post/callers']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 35 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: Checks in sequence admit only the names every one lists; lists that disagree are as often a mistake as a narrowing, so the set the code admits is written and asked, never one list chosen.
+    why: Checks in sequence admit only the names that every one lists. Lists that disagree are as often a mistake as a narrowing. So the reader writes and asks about the set that the code admits, and never chooses one list.
     cites:
       - {source: code, clause: 'server/src/app.ts:14', says: Calls requireClients with "reporting" and "mailer".}
       - {source: code, clause: 'server/src/app.ts:14', says: Calls requireClient with "mailer".}
@@ -166,8 +165,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1send/post/callers']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-19/why]
-    why: Syntax does not say whether a check takes its names as one argument or as every argument from it on; the reader writes the named argument alone and asks about the rest, so neither a name is dropped nor a reason admitted as a caller.
+    why: Syntax does not say whether a check takes its names as one argument or as every argument from it on. The reader writes the named argument alone and asks about the rest. So it drops no name, and admits no reason as a caller.
     cites:
       - {source: code, clause: 'server/src/app.ts:14', says: 'Calls requireClient with "mailer", then "only the mailer sends invoices".'}
   # specarch-problem: question: open_question: (must, decision) The check requireApplication admits only the application admin-web, the one the person signed in through, at 1 operation, which check invoices.delete. On every role that grants it, write through with the applications the check admits, here or in the identity module. POST /invoices/{invoiceId}/archive and POST /invoices/{invoiceId}/void check the same without it, and through narrows the grant there too: is it meant there? It blocks roles. Decided by system-owner. Answer with a decision record that names Q-20 under answers. [Q-20]
@@ -177,8 +175,7 @@ questions:
     priority: must
     blocks: [roles]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-20/why]
-    why: The application is a condition on a grant, written on the role keyed by the permission (ADR-106); the reader writes no role, and the code shows the check, not which grant it narrows.
+    why: The application is a condition on a grant, written on the role under the permission's key (ADR-106). The reader writes no role. The code shows the check, not which grant it narrows.
     cites:
       - {source: code, clause: 'server/src/app.ts:11', says: 'Calls requireApplication, which the implementation file names as an application check.'}
   # specarch-problem: question: open_question: (must, decision) The check requireAudience compares a token's aud with process.env.TOKEN_AUDIENCE ?? '' at 6 operations. Which audience names this service: the const of aud on the access token it accepts? A value per environment goes in the implementation file's deployments. It blocks tokens. Decided by system-owner. Answer with a decision record that names Q-21 under answers. [Q-21]
@@ -188,8 +185,7 @@ questions:
     priority: must
     blocks: [tokens]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-21/why]
-    why: A token accepted without a fixed audience is refused, since a token minted for one service could be replayed at the next (ADR-109); the reader writes no token, and an audience read from a setting is the deployment's value.
+    why: A token accepted without a fixed audience is refused, since a token minted for one service could be replayed at the next (ADR-109). The reader writes no token. An audience read from a setting is the deployment's value.
     cites:
       - {source: code, clause: 'server/src/app.ts:9', says: 'Calls requireAudience, which the implementation file names as an audience check.'}
   # specarch-problem: question: open_question: (must, decision) The check requireCaller admits only the service middleware as the immediate caller on a person's behalf, written as the via of 1 operation. Declare each as a client of kind service with its workload-identity proof, mutualTls, spiffe or wimse, here or in the identity module, and the transaction token the operations accept with it. Decided by system-owner. Answer with a decision record that names Q-22 under answers. [Q-22]
@@ -199,8 +195,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}/delete/via']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-22/why]
-    why: The code names the services and not how each proves itself, which is the deployment's; via names the immediate callers one by one, each with a workload-identity proof, and needs the transaction token it is checked with (ADR-111).
+    why: The code names the services and not how each one proves itself, which the deployment says. via names the immediate callers one by one, each with a workload-identity proof. It needs the transaction token that it is checked with (ADR-111).
     cites:
       - {source: code, clause: 'server/src/app.ts:11', says: 'Calls requireCaller with "middleware", which the implementation file names as a caller check.'}
   # specarch-problem: question: open_question: (must, decision) The check requireCaller compares the immediate caller's workload identity with the services callers gives, and it guards 1 operation. Which services call each of them on a person's behalf: its via? Decided by system-owner. Answer with a decision record that names Q-23 under answers. [Q-23]
@@ -210,8 +205,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1invoices~1{invoiceId}~1void/post/via']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-23/why]
-    why: Names read at run time are not known by syntax. via names the immediate callers one by one, each a service with a workload-identity proof, with no wildcard, since a hop added later would then be admitted without anyone writing it (ADR-111).
+    why: Syntax does not know names read at run time. via names the immediate callers one by one, each a service with a workload-identity proof, with no wildcard. With a wildcard, a hop added later would be admitted without anyone writing it (ADR-111).
     cites:
       - {source: code, clause: 'server/src/app.ts:12', says: 'Calls requireCaller, which the implementation file names as a caller check.'}
   # specarch-problem: question: open_question: (must, decision) The check requireClient admits only the clients admin-console and mailer, written as the callers of 2 operations. Declare each under clients with its kind, the roles that grant the permissions it calls with and its proof, here or in the identity module. Do people call any of them? Decided by system-owner. Answer with a decision record that names Q-24 under answers. [Q-24]

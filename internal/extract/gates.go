@@ -246,7 +246,7 @@ func (w *gateWriter) sequencedNames(label, block, article, who string, uses []ch
 		passes = "no " + who + " passes every one, and none is written"
 	}
 	w.h.question("must", fmt.Sprintf("%s calls %s in turn, and each refuses %s %s it does not list, so %s. Which %ss is it meant to admit?", label, joinAnd(calls), article, who, passes, who),
-		[]string{block}, "Checks in sequence admit only the names every one lists; lists that disagree are as often a mistake as a narrowing, so the set the code admits is written and asked, never one list chosen.", cites...)
+		[]string{block}, "Checks in sequence admit only the names that every one lists. Lists that disagree are as often a mistake as a narrowing. So the reader writes and asks about the set that the code admits, and never chooses one list.", cites...)
 	if len(out) == 0 {
 		return nil
 	}
@@ -269,7 +269,7 @@ func (w *gateWriter) writeTrailing() {
 			ask = "Is it a name the check admits too, or something else, such as a reason?"
 		}
 		w.h.question("must", fmt.Sprintf("%s: %s passes %s after %s, the argument the implementation file names as the check's. %s", clause, c.check, joinAnd(goQuoted(c.trailing)), names, ask),
-			t.at, "Syntax does not say whether a check takes its names as one argument or as every argument from it on; the reader writes the named argument alone and asks about the rest, so neither a name is dropped nor a reason admitted as a caller.",
+			t.at, "Syntax does not say whether a check takes its names as one argument or as every argument from it on. The reader writes the named argument alone and asks about the rest. So it drops no name, and admits no reason as a caller.",
 			w.h.at(clause, fmt.Sprintf("Calls %s with %s, then %s.", c.check, c.argument, joinAnd(goQuoted(c.trailing)))))
 	}
 }
@@ -322,12 +322,12 @@ func (w *gateWriter) writeGated(checkedBy map[string][]string) {
 		case c.gate == "caller" && len(b.names) > 0:
 			h.say("gate: %s names %s.%s as a caller check, and it guards %s, whose via are the services it names", h.file, c.pkg, c.function, guards)
 			h.question("must", fmt.Sprintf("The check %s admits only the %s %s as the immediate caller on a person's behalf, written as the via of %s. Declare each as a client of kind service with its workload-identity proof, mutualTls, spiffe or wimse, here or in the identity module, and the transaction token the operations accept with it.", c.name(), pluralWord(len(b.names), "service"), joinAnd(b.names), guards),
-				b.at, "The code names the services and not how each proves itself, which is the deployment's; via names the immediate callers one by one, each with a workload-identity proof, and needs the transaction token it is checked with (ADR-111).",
+				b.at, "The code names the services and not how each one proves itself, which the deployment says. via names the immediate callers one by one, each with a workload-identity proof. It needs the transaction token that it is checked with (ADR-111).",
 				w.namedCites(b, "a caller check")...)
 		case c.gate == "caller":
 			h.say("gate: %s names %s.%s as a caller check, and it guards %s", h.file, c.pkg, c.function, guards)
 			h.question("must", fmt.Sprintf("The check %s compares the immediate caller's workload identity with the services %s gives, and it guards %s. Which services call each of them on a person's behalf: its via?", c.name(), gateSource(b.setting), guards),
-				b.at, "Names read at run time are not known by syntax. via names the immediate callers one by one, each a service with a workload-identity proof, with no wildcard, since a hop added later would then be admitted without anyone writing it (ADR-111).",
+				b.at, "Syntax does not know names read at run time. via names the immediate callers one by one, each a service with a workload-identity proof, with no wildcard. With a wildcard, a hop added later would be admitted without anyone writing it (ADR-111).",
 				h.at(b.clause, fmt.Sprintf("Calls %s, which the implementation file names as a caller check.", c.function)))
 		case c.gate == "application":
 			h.say("gate: %s names %s.%s as an application check, and it guards %s", h.file, c.pkg, c.function, guards)
@@ -349,7 +349,7 @@ func (w *gateWriter) writeGated(checkedBy map[string][]string) {
 			} else if len(elsewhere) > 0 {
 				text += fmt.Sprintf(" %s check the same without it, and through narrows the grant there too: is it meant there?", joinAnd(elsewhere))
 			}
-			h.question("must", text, []string{"roles"}, "The application is a condition on a grant, written on the role keyed by the permission (ADR-106); the reader writes no role, and the code shows the check, not which grant it narrows.",
+			h.question("must", text, []string{"roles"}, "The application is a condition on a grant, written on the role under the permission's key (ADR-106). The reader writes no role. The code shows the check, not which grant it narrows.",
 				h.at(b.clause, fmt.Sprintf("Calls %s, which the implementation file names as an application check.", c.function)))
 		case c.gate == "audience":
 			h.say("gate: %s names %s.%s as an audience check, and it guards %s", h.file, c.pkg, c.function, guards)
@@ -357,7 +357,7 @@ func (w *gateWriter) writeGated(checkedBy map[string][]string) {
 			if len(b.names) > 0 {
 				text = fmt.Sprintf("The check %s compares a token's aud with %s at %s. Write it as the const of aud on the access token they accept, or say which value per environment the implementation file's deployments give.", c.name(), joinAnd(goQuoted(b.names)), guards)
 			}
-			h.question("must", text, []string{"tokens"}, "A token accepted without a fixed audience is refused, since a token minted for one service could be replayed at the next (ADR-109); the reader writes no token, and an audience read from a setting is the deployment's value.",
+			h.question("must", text, []string{"tokens"}, "A token accepted without a fixed audience is refused, since a token minted for one service could be replayed at the next (ADR-109). The reader writes no token. An audience read from a setting is the deployment's value.",
 				h.at(b.clause, fmt.Sprintf("Calls %s, which the implementation file names as an audience check.", c.function)))
 		case c.gate == "event":
 			h.say("gate: %s names %s.%s as an event writer, and it guards %s; every security event is derived from the refusal that writes it, so the reader writes nothing from it", h.file, c.pkg, c.function, guards)
@@ -427,7 +427,7 @@ func gateNamesOf[V any](args []V, n int, str func(V) (string, bool), list func(V
 // it.
 func askTransactionToken(h gateHost, clause, label, at, header string) {
 	h.question("must", fmt.Sprintf("%s: the handler of %s reads the Txn-Token header, so the operation accepts a transaction token. Declare it under tokens with tokenType txn_token and its claims, name it in the operation's token, and list the services that call it on a person's behalf in via.", clause, label),
-		[]string{at + "/token", at + "/via"}, "The Txn-Token header carries a transaction token and nothing else (the Transaction Tokens draft, section 12); its claims and the immediate callers are the design's, and the code shows only that the header is read.",
+		[]string{at + "/token", at + "/via"}, "The Txn-Token header carries a transaction token and nothing else (the Transaction Tokens draft, section 12). Its claims and the immediate callers belong to the design. The code shows only that the header is read.",
 		h.at(clause, "Reads the header "+header+"."))
 }
 

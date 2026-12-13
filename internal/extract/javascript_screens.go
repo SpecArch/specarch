@@ -664,5 +664,5 @@ func (js *jsReader) writeScreen(s *jsScreen, byRoute map[string]*jsScreen, cat *
 			labels, "A navigate action has a label, and the link's text is computed or not one literal.", js.at(decl, "The component "+s.name+"."))
 	}
 	js.question("must", fmt.Sprintf("Which permission does the screen %s check, or is it open to everyone (public)?", s.name),
-		[]string{at + "/permission"}, "A browser's screen checks nothing for the server, and a screen open to everyone is how an open screen is usually found, so it is asked, never assumed.")
+		[]string{at + "/permission"}, "A browser's screen checks nothing for the server. A screen open to everyone is how people usually find an open screen. So the reader asks, and never assumes.")
 }

@@ -415,7 +415,7 @@ func (g *goReader) writeSettings() {
 	}
 	if len(describe) > 0 {
 		g.question("must", fmt.Sprintf("What is each setting for, where does its value come from, and is it a secret: %s?", strings.Join(describe, ", ")),
-			describeBlocks, "The source names the settings it reads and not what they are for; whether one is a secret is said only where the source marks it sensitive.")
+			describeBlocks, "The source names the settings that it reads and not what they are for. It says whether one is a secret only where it marks the setting sensitive.")
 	}
 	if len(secrets) > 0 {
 		g.question("must", fmt.Sprintf("Is each of these settings a secret: %s? Each name says it may hold a credential, and the source does not mark it sensitive.", strings.Join(secrets, ", ")),

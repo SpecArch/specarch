@@ -185,7 +185,7 @@ func writeTests(res *Result, out string, r *Read, files []*scriptFile, tests []*
 			subject = fmt.Sprintf("The script names %s.", oneLineText(t.subject))
 		}
 		ask(fmt.Sprintf("Which operation, command, page or other subject of the specification does test %s exercise? %s", name, subject), ptr,
-			"A test is about one subject of the specification, and a script names its own words for it, which only the specification the test is merged with can resolve.", cite)
+			"A test is about one subject of the specification, and a script names it in its own words. Only the specification that the test is merged with can resolve them.", cite)
 		missing["subject"]++
 		if len(t.given) == 0 {
 			ask(fmt.Sprintf("What is given before test %s runs: the records that exist, who calls, and the test data it uses?", name), ptr+"/given",

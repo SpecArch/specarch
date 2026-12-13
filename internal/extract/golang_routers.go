@@ -1910,7 +1910,7 @@ func (sc *routeScope) branched(clause string) bool {
 		return false
 	}
 	g.question("must", fmt.Sprintf("%s registers a route %s at %s, so the reader cannot tell how many routes it registers, or whether it registers one. Which routes does the running system register here?", clause, branchWord(b), g.clause(sc.branchFile(), b.Pos())),
-		[]string{"paths"}, "Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.", g.at(clause, "Registers a route "+branchWord(b)+"."))
+		[]string{"paths"}, "Syntax does not run the code. Only the running system's own list of routes, such as a route table, says what a loop or a condition registers.", g.at(clause, "Registers a route "+branchWord(b)+"."))
 	return true
 }
 
@@ -3025,7 +3025,7 @@ func (g *goReader) fieldSchema(f *goFile, e ast.Expr, at, where string, snake bo
 			return mapping("type", "number", "format", "double")
 		case "int64", "uint64":
 			g.question("must", fmt.Sprintf("%s: it is Go's %s, which encoding/json writes as a number, and a number above 2^53 loses digits in JavaScript and other readers. Is it bounded within 2^53, or carried as text?", where, t.Name),
-				[]string{at + "/format"}, "Every integer in a specification has a width, and a 64-bit one is held only within 2^53 or as text; which one the code needs is not in the source.", g.at(clause, where+": Go's "+t.Name+"."))
+				[]string{at + "/format"}, "Every integer in a specification has a width. A 64-bit one is held only within 2^53 or as text. The source does not say which one the code needs.", g.at(clause, where+": Go's "+t.Name+"."))
 			return mapping("type", "integer")
 		case "int", "uint", "uintptr":
 			g.question("must", fmt.Sprintf("%s: it is Go's %s, as wide as the platform's word. How wide is it on the wire?", where, t.Name),

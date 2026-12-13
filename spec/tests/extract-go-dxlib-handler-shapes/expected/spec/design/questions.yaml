@@ -36,8 +36,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1assign/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-4/why]
-    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
+    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings. Any other check is code, and syntax does not read its rule.
     cites:
       - {source: code, clause: 'api/handlers.go:130', says: 'Refuses the request when len(req.Email) > 254, under req.Email != "".'}
   # specarch-problem: question: open_question: (should, decision) api/handlers.go:135: the handler of POST /tasks/assign refuses the request when perr != nil, under req.DueAt != "", a check of its body the reader does not write as a rule of the body's schema. Which rule does it hold the field to? Decided by system-owner. Answer with a decision record that names Q-5 under answers. [Q-5]
@@ -47,8 +46,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1assign/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-5/why]
-    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
+    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings. Any other check is code, and syntax does not read its rule.
     cites:
       - {source: code, clause: 'api/handlers.go:135', says: 'Refuses the request when perr != nil, under req.DueAt != "".'}
   # specarch-problem: question: open_question: (should, decision) api/handlers.go:140: the handler of POST /tasks/assign refuses the request when req.Email == "", under req.Count > 10, a check of its body the reader does not write as a rule of the body's schema. Which rule does it hold the field to? Decided by system-owner. Answer with a decision record that names Q-6 under answers. [Q-6]
@@ -58,8 +56,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1assign/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
+    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings. Any other check is code, and syntax does not read its rule.
     cites:
       - {source: code, clause: 'api/handlers.go:140', says: 'Refuses the request when req.Email == "", under req.Count > 10.'}
   # specarch-problem: question: open_question: (must, decision) The handler of POST /tasks/assign answers 400 with the reasons body-not-json, due-at-invalid, email-needed, email-too-long and task-id-invalid, and a response names one problem. Which problem does 400 answer, or should the reasons be one? Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
@@ -121,8 +118,8 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1import/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: 'dxlib reads and checks only the parameters an endpoint declares, and the handler''s own decoding gives no fields the reader can write: it is a value of no declared type, a map that names no field, a body dxlib refuses or one the decode never sees.'
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
+    why: dxlib reads and checks only the parameters that an endpoint declares. The handler's own decoding gives no fields that the reader can write. It decodes a value of no declared type, a map that names no field, a body that dxlib refuses, or one that the decode never sees.
     cites:
       - {source: code, clause: 'api/handlers.go:104', says: Decodes the body into rows.}
   # specarch-problem: question: open_question: (must, decision) What does POST /tasks/import answer when it succeeds, and what does each response mean? Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]
@@ -150,8 +147,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1label/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-16/why]
-    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
+    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings. Any other check is code, and syntax does not read its rule.
     cites:
       - {source: code, clause: 'api/handlers.go:164', says: 'Refuses the request when l == "", inside the statement at api/handlers.go:163, in a loop over req.Labels.'}
   # specarch-problem: question: open_question: (must, decision) The handler of POST /tasks/label answers 400 with the reasons body-not-json, label-empty and title-empty, and a response names one problem. Which problem does 400 answer, or should the reasons be one? Decided by system-owner. Answer with a decision record that names Q-17 under answers. [Q-17]
@@ -225,8 +221,8 @@ questions:
     priority: must
     blocks: ['#/paths/~1tasks~1tag/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 46 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-24/why]
-    why: 'dxlib reads and checks only the parameters an endpoint declares, and the handler''s own decoding gives no fields the reader can write: it is a value of no declared type, a map that names no field, a body dxlib refuses or one the decode never sees.'
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 3 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-24/why]
+    why: dxlib reads and checks only the parameters that an endpoint declares. The handler's own decoding gives no fields that the reader can write. It decodes a value of no declared type, a map that names no field, a body that dxlib refuses, or one that the decode never sees.
     cites:
       - {source: code, clause: 'api/handlers.go:89', says: Decodes the body into req.}
   # specarch-problem: question: open_question: (must, decision) api/handlers.go:94: operation POST /tasks/tag, response 409 has the key field, which is not a literal. Which field is it, with its type? Decided by system-owner. Answer with a decision record that names Q-25 under answers. [Q-25]
@@ -274,8 +270,7 @@ questions:
     priority: should
     blocks: ['#/paths/~1tasks~1update/post/requestBody/content/application~1json/schema']
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 32 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-29/why]
-    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings; any other is code whose rule is not read by syntax.
+    why: The reader writes a check that compares a field with an empty value, a literal bound or a list of strings. Any other check is code, and syntax does not read its rule.
     cites:
       - {source: code, clause: 'api/handlers.go:70', says: Refuses the request when req.Done && req.Later.}
   # specarch-problem: question: open_question: (must, decision) api/handlers.go:79: the handler of POST /tasks/update answers with WriteResponseAsJSON the status status, which is not a literal status. Which status does it answer, with which body, and when? Decided by system-owner. Answer with a decision record that names Q-30 under answers. [Q-30]

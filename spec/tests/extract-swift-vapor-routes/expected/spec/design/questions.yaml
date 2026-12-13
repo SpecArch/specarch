@@ -26,8 +26,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-3/why]
-    why: Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
+    why: Syntax does not run the code. Only the running system's own list of routes, such as a route table, says what a loop or a condition registers.
     cites:
       - {source: code, clause: 'server/Sources/App/routes.swift:23', says: Registers a route behind a condition.}
   # specarch-problem: question: open_question: (must, decision) server/Sources/App/routes.swift:33 registers GET /helped on the RoutesBuilder the function helper is given by a caller the reader does not follow. Under which path does the running system serve it, and does it? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-4 under answers. [Q-4]

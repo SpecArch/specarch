@@ -550,9 +550,9 @@ func (rd *pageReader) writeRoutes() {
 		if len(rf.params) > 0 {
 			text += fmt.Sprintf(" Its path parameters are %s.", joinAnd(rf.params))
 		}
-		why := "A route file's place gives its path and not its methods, which the handlers it exports decide; an operation is a method and a path, so none is written until the JavaScript reader reads the handlers or the owner says."
+		why := "A route file's place gives its path and not its methods, which the handlers that it exports decide. An operation is a method and a path. So none is written until the JavaScript reader reads the handlers, or the owner says."
 		if rd.js != nil && rd.js.files[rf.file] != nil {
-			why = "A route file's place gives its path and not its methods; its code exports no handler named after a method, or its handler compares req.method with no literal, so the methods are not known by syntax."
+			why = "A route file's place gives its path and not its methods. Its code exports no handler named after a method, or its handler compares req.method with no literal. So syntax does not know the methods."
 			if rf.handler != nil {
 				text += fmt.Sprintf(" Its handler is at %s.", rf.handler.at)
 				rd.js.cite(rf.handler.at)
@@ -605,7 +605,7 @@ func (rd *pageReader) askMiddleware() {
 			text = fmt.Sprintf("%s runs before every route its matcher selects, pages and route handlers alike, and may check who is signed in, send them elsewhere or answer by itself. Which pages and operations does it cover, and what does it check on them?", f)
 		}
 		rd.citedQuestion(text, blocks,
-			"Its place says the router runs it, and not which routes it acts on or what it checks; a check that runs before every route is how a permission is usually given, so it is asked, never assumed, until the JavaScript reader reads it.",
+			"Its place says that the router runs it, and not which routes it acts on or what it checks. A check that runs before every route is how a permission is usually given. So the reader asks, and never assumes, until the JavaScript reader reads it.",
 			f, "Its place says the router runs it before the routes it covers.")
 	}
 }

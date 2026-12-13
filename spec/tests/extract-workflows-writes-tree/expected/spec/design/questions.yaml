@@ -15,8 +15,7 @@ questions:
     blocks: ['#/workflows/refund/trigger']
     decidedBy: system-owner
     names: requestRefund
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-2/why]
-    why: The file names the operation and not its method or path, so the workflow's trigger waits for the tree that declares it; specarch merge writes it once one does.
+    why: The file names the operation and not its method or path. So the workflow's trigger waits for the tree that declares it. specarch merge writes it once a tree does.
   # specarch-problem: question: open_question: (must, decision) Which permission does step checkRefund of workflow refund check? It cannot be the permission of the operation that starts the workflow. Decided by system-owner. Answer with a decision record that names Q-3 under answers. [Q-3]
   Q-3:
     question: Which permission does step checkRefund of workflow refund check? It cannot be the permission of the operation that starts the workflow.
@@ -49,8 +48,7 @@ questions:
     blocks: ['#/workflows/refund/steps/2/operation']
     decidedBy: system-owner
     names: payRefund
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-6/why]
-    why: The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.
+    why: The file names the operation and not its method or path. So the step waits for the tree that declares it. specarch merge writes it once a tree does.
   # specarch-problem: question: open_question: (must, decision) What does workflow audit-review do, in a sentence a reviewer can check? Process audit-review has no documentation. Decided by system-owner. Answer with a decision record that names Q-7 under answers. [Q-7]
   Q-7:
     question: What does workflow audit-review do, in a sentence a reviewer can check? Process audit-review has no documentation.

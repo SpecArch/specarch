@@ -332,7 +332,7 @@ func (wr *workflowReader) tableWorkflow(w tableWorkflow, clause string, order *i
 	switch {
 	case op != "" && stepWord.MatchString(op):
 		wr.question(fmt.Sprintf("Workflow %s is started by operation %s, which the workflow table names as its trigger; the table does not declare it, so it waits for the tree that does. Is it that operation?", name, op),
-			[]string{at + "/trigger"}, op, "The table names the operation and not its method or path, so the workflow's trigger waits for the tree that declares it; specarch merge writes it once one does.")
+			[]string{at + "/trigger"}, op, "The table names the operation and not its method or path. So the workflow's trigger waits for the tree that declares it. specarch merge writes it once a tree does.")
 	default:
 		if op != "" {
 			gap(at+"/trigger", "workflow %s: its trigger names operation %s, which is not a name an operationId can take; asked for instead", label, op)
@@ -378,7 +378,7 @@ func (wr *workflowReader) tableWorkflow(w tableWorkflow, clause string, order *i
 			}
 			if stepOp != "" && stepWord.MatchString(stepOp) {
 				wr.question(fmt.Sprintf("Step %s of workflow %s calls operation %s, which the workflow table names; the table does not declare it, so it waits for the tree that does. Is it that operation?", s.name, name, stepOp),
-					[]string{ptr + "/operation"}, stepOp, "The table names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.")
+					[]string{ptr + "/operation"}, stepOp, "The table names the operation and not its method or path. So the step waits for the tree that declares it. specarch merge writes it once a tree does.")
 			} else {
 				if stepOp != "" {
 					gap(ptr+"/operation", "workflow %s: step %s names operation %s, which is not a name an operationId can take; asked for instead", label, s.Name, stepOp)

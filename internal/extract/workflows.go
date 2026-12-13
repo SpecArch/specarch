@@ -392,7 +392,7 @@ func (wr *workflowReader) process(p *xmlElement) {
 		switch {
 		case opName != "" && stepWord.MatchString(opName):
 			wr.question(fmt.Sprintf("Workflow %s is started by operation %s, which the BPMN file names on its start event; the file does not declare it, so it waits for the tree that does. Is it that operation?", name, opName),
-				[]string{at + "/trigger"}, opName, "The file names the operation and not its method or path, so the workflow's trigger waits for the tree that declares it; specarch merge writes it once one does.")
+				[]string{at + "/trigger"}, opName, "The file names the operation and not its method or path. So the workflow's trigger waits for the tree that declares it. specarch merge writes it once a tree does.")
 		case opName != "":
 			wr.gap(start, at+"/trigger", "start event %s names operation %s, which is not a name an operationId can take; asked for instead", start.attr("id"), opName)
 			fallthrough
@@ -598,7 +598,7 @@ func (wr *workflowReader) process(p *xmlElement) {
 			opName := wr.operations[s.el.attr("operationRef")]
 			if opName != "" && stepWord.MatchString(opName) {
 				wr.question(fmt.Sprintf("Step %s of workflow %s calls operation %s, which the BPMN file names on its service task; the file does not declare it, so it waits for the tree that does. Is it that operation?", s.name, name, opName),
-					[]string{ptr + "/operation"}, opName, "The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.")
+					[]string{ptr + "/operation"}, opName, "The file names the operation and not its method or path. So the step waits for the tree that declares it. specarch merge writes it once a tree does.")
 			} else {
 				wr.question(fmt.Sprintf("Which operation does step %s of workflow %s call? Its service task names no operation the file declares.", s.name, name),
 					[]string{ptr + "/operation"}, "", "An operation step calls an operation of the specification; the service task does not say which.")
@@ -624,7 +624,7 @@ func (wr *workflowReader) process(p *xmlElement) {
 				opName := wr.operations[h.attr("operationRef")]
 				if opName != "" && stepWord.MatchString(opName) {
 					wr.question(fmt.Sprintf("Step %s of workflow %s is undone by operation %s, which the BPMN file names on its compensation task; the file does not declare it, so it waits for the tree that does. Is it that operation?", s.name, name, opName),
-						[]string{ptr + "/compensatedBy"}, opName, "The file names the operation and not its method or path, so the step waits for the tree that declares it; specarch merge writes it once one does.")
+						[]string{ptr + "/compensatedBy"}, opName, "The file names the operation and not its method or path. So the step waits for the tree that declares it. specarch merge writes it once a tree does.")
 				} else {
 					wr.question(fmt.Sprintf("Which operation undoes step %s of workflow %s? Its compensation task names no operation the file declares.", s.name, name),
 						[]string{ptr + "/compensatedBy"}, "", "A step is undone by an operation of the specification; the compensation task does not say which.")

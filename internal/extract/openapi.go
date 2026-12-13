@@ -575,7 +575,7 @@ func (o *openapiReader) operation(p, method string, op *yaml.Node, params []stri
 		return out
 	}
 	o.question(fmt.Sprintf("Which permission does %s check? %s", label, o.securityText(op)),
-		[]string{at + "/permission"}, "A security scheme says how a caller proves who it is, not what it may do, so the permission is asked and never written as public.")
+		[]string{at + "/permission"}, "A security scheme says how a caller proves who it is, not what it may do. So the reader asks for the permission, and never writes it as public.")
 	o.plainOps = append(o.plainOps, [2]string{label, at})
 	return out
 }

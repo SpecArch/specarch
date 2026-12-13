@@ -380,7 +380,7 @@ func (g *goReader) writeSeeds(privileges *privilegeNames, declare func(permissio
 			}
 		}
 		g.question("must", fmt.Sprintf("Does the running system grant role %s what the seeds grant it? It is seeded at %s, and no permission table of the running system was read with it.", name, where),
-			[]string{"#/roles/" + escapeToken(name)}, "A seed that did not run, or whose rows something removed, is not a grant; the tables the check reads, printed as a permission table, say what is granted, and merging it answers this.", g.at(where, "Seeds role "+name+"."))
+			[]string{"#/roles/" + escapeToken(name)}, "A seed that did not run, or whose rows something removed, is not a grant. The tables that the check reads, printed as a permission table, say what is granted. Merging that table answers this.", g.at(where, "Seeds role "+name+"."))
 	}
 }
 

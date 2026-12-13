@@ -6,8 +6,7 @@ questions:
     priority: must
     blocks: [gateways]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 38 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-1/why]
-    why: A handler that takes every request no route answers is where a gateway lives, and where a plain 404 lives too; syntax cannot tell which, and a registration the reader knows is written or asked about, never dropped.
+    why: A handler that takes every request that no route answers is where a gateway lives. A plain 404 lives there too, and syntax cannot tell which. The reader writes or asks about a registration that it knows, and never drops it.
     cites:
       - {source: code, clause: 'main.go:24', says: Registers proxy with NoRoute.}
   # specarch-problem: question: open_question: (must, decision) more.go:33 registers a route with Match on methods twice, which is a package-level list assigned again at more.go:24. Which methods and path does it register? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-2 under answers. [Q-2]

@@ -94,8 +94,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-12/why]
-    why: A route file's place gives its path and not its methods, which the handlers it exports decide; an operation is a method and a path, so none is written until the JavaScript reader reads the handlers or the owner says.
+    why: A route file's place gives its path and not its methods, which the handlers that it exports decide. An operation is a method and a path. So none is written until the JavaScript reader reads the handlers, or the owner says.
     cites:
       - {source: code, clause: server/api/health.ts, says: 'The file api/health.ts is under server, so the server serves /api/health from it.'}
   # specarch-problem: question: open_question: (must, decision) server/middleware/session.ts is server middleware, which runs before every route the server serves and may check who is signed in or answer by itself. Which routes does it act on, and what does it check on them? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-13 under answers. [Q-13]
@@ -105,8 +104,7 @@ questions:
     priority: must
     blocks: ['#/paths/~1api~1loans/get/permission', '#/paths/~1api~1loans/post/permission', '#/paths/~1api~1loans~1{loanId}/get/permission', '#/paths/~1api~1loans~1{loanId}/delete/permission', '#/paths/~1feed.xml/get/permission', paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 44 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-13/why]
-    why: Its place says the router runs it, and not which routes it acts on or what it checks; a check that runs before every route is how a permission is usually given, so it is asked, never assumed, until the JavaScript reader reads it.
+    why: Its place says that the router runs it, and not which routes it acts on or what it checks. A check that runs before every route is how a permission is usually given. So the reader asks, and never assumes, until the JavaScript reader reads it.
     cites:
       - {source: code, clause: server/middleware/session.ts, says: Its place says the router runs it before the routes it covers.}
   # specarch-problem: question: open_question: (could, decision) Not held: server/api/files/[...path].get.ts: the segment [...path] is a catch-all segment, and a path holds one whole parameter per segment; left out. Does the specification need it, written another way or described by hand? It blocks paths. Decided by system-owner. Answer with a decision record that names Q-14 under answers. [Q-14]

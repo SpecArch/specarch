@@ -68,8 +68,7 @@ questions:
     priority: must
     blocks: [paths]
     decidedBy: system-owner
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 36 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/questions.yaml#/questions/Q-8/why]
-    why: A route file's place gives its path and not its methods; its code exports no handler named after a method, or its handler compares req.method with no literal, so the methods are not known by syntax.
+    why: A route file's place gives its path and not its methods. Its code exports no handler named after a method, or its handler compares req.method with no literal. So syntax does not know the methods.
     cites:
       - {source: code, clause: web/pages/api/ping.js, says: 'The file api/ping.js is under web/pages/api, so the router serves the API route /api/ping from it.'}
   # specarch-problem: question: open_question: (must, decision) What does each permission allow: members.admin, members.read, members.write? Decided by system-owner. Answer with a decision record that names Q-9 under answers. [Q-9]

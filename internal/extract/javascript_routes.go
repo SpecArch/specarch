@@ -328,7 +328,7 @@ func (js *jsReader) readRoutes() {
 				where = "behind a condition"
 			}
 			js.question("must", fmt.Sprintf("%s registers a route %s, so the reader cannot tell how many routes it registers, or whether it registers one. Which routes does the running system register here?", clause, where),
-				[]string{"paths"}, "Syntax does not run the code; only the running system's own list of routes, such as a route table, says what a loop or a condition registers.", js.at(clause, "Registers a route "+where+"."))
+				[]string{"paths"}, "Syntax does not run the code. Only the running system's own list of routes, such as a route table, says what a loop or a condition registers.", js.at(clause, "Registers a route "+where+"."))
 			continue
 		}
 		raw, ok := js.constString(pathArg)

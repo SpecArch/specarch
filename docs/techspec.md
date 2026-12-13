@@ -6,7 +6,7 @@ Version 1.8.4-dev of the specification: 153 requirements, 5 entities, 32 command
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 25 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 7 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -23481,15 +23481,15 @@ Status: accepted, 2026-11-25.
 Rests on: [ADR-251](#adr-251-a-scenario-is-a-design-element-under-scenarios-that-tells-one-case-as-ordered-steps-across-the-operations-requirements-entity-changes-and-tests-the-design-defines-its-branches-steps-under-a-condition-in-words-checked-by-validate-warned-of-where-a-must-requirement-is-in-no-scenario-and-shown-by-topic-with-a-sequence-diagram-in-the-requirements-and-technical-specification-documents-and-traced-both-ways-in-the-traceability-matrix-it-is-an-optional-key-of-the-10-schemas).
 
 Alternatives not taken: A list of stakeholders on the scenario: It would say twice who takes part, once on the scenario and once
-in the steps, and leave open whose case it is. A step's actor names a role of the design: The roles come later than the case and change with the
-permissions; a role is checked by the flows, which walk the
-pages a role may open.
+in the steps, and leave open whose case it is. A step's actor names a role of the design: The roles come later than the case, and they change with the
+permissions. The flows check a role, because they walk the pages
+that a role may open.
 
-Context: A case often has more than one party: a member brings a book back and
+Context: A case often has more than one party. A member brings a book back, and
 a librarian records the return. The scenario has to say whose case it
-is, for the grouping and for the reader who looks for the cases of one
-stakeholder, and each step who does it, for the table and the
-sequence diagram.
+is. The grouping needs that, and so does a reader who looks for the
+cases of one stakeholder. Each step has to say who does it. The table
+and the sequence diagram need that.
 
 Decision: A scenario names one stakeholder, required, the one the case is for.
 A step names under actor the stakeholder that does it; left out, the
@@ -23500,13 +23500,7 @@ diagram draws each actor once, the scenario's stakeholder first.
 Consequences: A case two stakeholders share is written once, for the one it serves,
 with the other as the actor of its steps.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 37 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-252.yaml#/decisions/ADR-252/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 45 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-252.yaml#/decisions/ADR-252/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; sentence 1 is in the passive voice ("is checked by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-252.yaml#/decisions/ADR-252/alternatives/1/why]
-
-**Insight:** One stakeholder per scenario keeps the question "whose case is it" with one answer, so a scenario stands in one place in a reader's list, while the actors in the steps say who takes part without a second list to keep in step with them. Naming stakeholders, not roles, keeps the scenario readable before the roles and permissions are designed, as the needs are.
+**Insight:** One stakeholder per scenario gives the question "whose case is it" one answer. So a scenario stands in one place in a reader's list. The actors in the steps say who takes part. There is no second list to keep in step with them. The scenario names stakeholders, not roles. That keeps it readable before the roles and permissions are designed, as the needs are.
 
 ### ADR-253: A scenario's ID is SC- and a number, the one prefix every specification uses
 
@@ -23518,26 +23512,19 @@ Alternatives not taken: An ID with any upper-case prefix, as needs and goals tak
 would no longer say which is a scenario. A kebab-case name, as flows and tests take: A scenario is cited beside requirement IDs and from a test's
 proves, where an ID reads as a reference and a name as prose.
 
-Context: A test names the scenarios it proves, and a reader sees scenario IDs
+Context: A test names the scenarios that it proves. A reader sees scenario IDs
 beside requirement IDs in the traceability matrix. The requirements
-take a project's own prefix, and the needs, goals and quality goals
-are keyed by an ID whose prefix the schema leaves open; the decisions
-are keyed ADR- and a number.
+take a project's own prefix. The needs, goals and quality goals have
+IDs whose prefix the schema leaves open. The decisions have keys of
+ADR- and a number.
 
-Decision: A scenario is keyed SC- and a number (^SC-[0-9]+$), and a test's
-proves takes the same form; any other key is a schema error at the
-entry.
+Decision: A scenario's key is SC- and a number (^SC-[0-9]+$). A test's proves
+takes the same form. Any other key is a schema error at the entry.
 
 Consequences: Every specification's scenarios read SC-1, SC-2 and on; a project that
 kept its cases under another prefix renames them once.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 33 words, more than 25 for a description; sentence 2 is in the passive voice ("are keyed by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-253.yaml#/decisions/ADR-253/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-253.yaml#/decisions/ADR-253/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-253.yaml#/decisions/ADR-253/why]
-
-**Insight:** One way to say one thing: a fixed prefix tells a scenario from a requirement at a glance in a table or a list of links, as ADR- tells a decision, and gives a name nobody has to choose. SC is short and is the prefix the request named.
+**Insight:** There is one way to say one thing. A fixed prefix tells a scenario from a requirement at a glance, in a table or a list of links, as ADR- tells a decision. It also gives a name that nobody has to choose. SC is short, and it is the prefix that the request named.
 
 ### ADR-254: extract does not yet lift scenarios from feature files, and derive does not yet draft a test from a scenario; both are follow-up work
 
@@ -23548,10 +23535,10 @@ Rests on: [ADR-251](#adr-251-a-scenario-is-a-design-element-under-scenarios-that
 Alternatives not taken: Lift Gherkin scenarios in this build, one step per line: Each step would name nothing in the design, so every lifted
 scenario would be an error at every step until rewritten by hand.
 
-Context: Projects that already hold cases as Gherkin feature files could have
-them lifted into scenarios by specarch extract, and specarch derive
-could draft a golden test from a scenario's main path. Neither is
-needed to write, check or read a scenario.
+Context: Some projects already hold cases as Gherkin feature files. specarch
+extract could lift those into scenarios. specarch derive could draft a
+golden test from a scenario's main path. Neither is needed to write,
+check or read a scenario.
 
 Decision: extract reads no feature file and writes no scenario, and derive drafts
 no test from a scenario, in the build that adds scenarios. Each is a
@@ -23560,11 +23547,7 @@ follow-up item of its own.
 Consequences: A team with feature files writes its scenarios by hand for now, and
 names under proves the tests that prove them.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-254.yaml#/decisions/ADR-254/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-254.yaml#/decisions/ADR-254/why]
-
-**Insight:** A feature file's steps are free text bound to step definitions in code; lifting them means finding which operation, requirement and entity each step means, a reading of the code of its own that deserves its own design and cases. A design test is about one subject, and a scenario runs across several operations, so a draft from it would have to choose a subject and a fixture across steps the scenario does not give; settling that is its own decision. Leaving both out keeps this change to what the owner asked to check and document.
+**Insight:** A feature file's steps are free text bound to step definitions in code. Lifting them means finding which operation, requirement and entity each step means. That is a reading of the code of its own, and it needs its own design and cases. A design test is about one subject, and a scenario runs across several operations. So a draft from it would have to choose a subject and a fixture across steps. The scenario does not give those. Settling that is its own decision. Leaving both out keeps this change to what the owner asked to check and document.
 
 ### ADR-255: A question carries what follows from each of its options under consequences, keyed by the option's text; gaps --next prints why the question is asked and each option with its consequences, validate warns of an option of a must or should decision question left unexplained, and an agent explains every option and its consequences before it asks
 
@@ -23574,106 +23557,87 @@ Rests on: [ADR-186](#adr-186-meta-model-100-is-the-first-stable-version-of-every
 
 Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-2 (rank 2, interaction-capability).
 
-Alternatives not taken: Options as objects, each with its text and its consequences: options is a list of strings in every 1.0 file, and every reader
+Alternatives not taken: Options as objects, each with its text and its consequences: options is a list of strings in every 1.0 file. Every reader
 (gaps, decide, the documents, the problems file, merge) and the
---json output take it so; a second form would give one key two
-shapes and break the type agents read. consequences as a list in the order of options: Reordering or inserting an option would leave each explanation
-beside the wrong option with nothing to report it; a key that is
-the option's text turns that into a problem at the entry. Consequences only in the agent's words, at the time of asking: Nothing would check them, two agents would tell one person two
-different things, and the owner asked for the explanation to be
-written once beside the question. Warn only once a specification writes its first consequences: The owner asked for the warning on every must and should option;
-an option left unexplained is the gap the rule closes, and a
-silent default would leave every existing question as it was. specarch init writes an AGENTS.md with the rule: init writes the smallest specification and nothing else
-(ADR-210); a file of agent instructions is often written by hand,
-and the skill already carries the rule into the project. Meta-model 1.0.1 for the new key: A patch of the meta-model never changes what is valid, and an
-added key does; every addition since 1.0.0 is an optional key of
-the 1.0 schemas, and a 1.1 for one key stays the owner's call, as
+--json output take it so. A second form would give one key two
+shapes, and break the type that agents read. consequences as a list in the order of options: Reordering or inserting an option would leave each explanation
+beside the wrong option, with nothing to report it. A key that is
+the option's text turns that into a problem at the entry. Consequences only in the agent's words, at the time of asking: Nothing would check them. Two agents would tell one person two
+different things. The owner asked for the explanation to be
+written once beside the question. Warn only once a specification writes its first consequences: The owner asked for the warning on every must and should option.
+An option left unexplained is the gap that the rule closes. A
+silent default would leave every existing question as it was. specarch init writes an AGENTS.md with the rule: init writes the smallest specification and nothing else (ADR-210).
+People often write a file of agent instructions by hand. The skill
+already carries the rule into the project. Meta-model 1.0.1 for the new key: A patch of the meta-model never changes what is valid, and an
+added key does. Every addition since 1.0.0 is an optional key of
+the 1.0 schemas. A 1.1 for one key stays the owner's call, as
 ADR-251 left it.
 
-Context: A person was asked to approve an option by its ID alone, such as
-"is A-1 ok?", without being told what A-1 is or what choosing it
-leads to, so the decision could not be made from the question. The
-procedure of ADR-209 asked for the question, two to five options and
-one recommended, but not for what each option changes, costs or
-makes hard to undo, and a question's options were labels with
-nothing beside them to say so. Whoever put the question had to
-invent the consequences at the moment of asking, each time anew, and
-a reviewer could not check them, since they were nowhere in the
+Context: Someone asked a person to approve an option by its ID alone, such as
+"is A-1 ok?". Nobody told the person what A-1 is or what choosing it
+leads to. So the person could not make the decision from the question.
+The procedure of ADR-209 asked for the question, two to five options
+and one recommended. It did not ask for what each option changes,
+costs or makes hard to undo. A question's options were labels, with
+nothing beside them to say so. The person who put the question had to
+invent the consequences at the moment of asking, each time anew. A
+reviewer could not check them, since they were nowhere in the
 specification. The owner decided on 2026-11-25 that an agent never
-asks a bare option, and that the explanation is written once beside
-the question.
+asks a bare option. The explanation is written once beside the
+question.
 
-Meta-model 1.0 promises that a 1.x only adds (ADR-186), and every key
+Meta-model 1.0 promises that a 1.x only adds (ADR-186). Every key
 added since 1.0.0 went into the 1.0 schemas as an optional key
-(ADR-233, ADR-244, ADR-251), read by the 1.0.0 version line. A patch
-of the meta-model never changes what is valid, so an added key cannot
-be a patch of the format; it ships in the program's next patch.
+(ADR-233, ADR-244, ADR-251). The 1.0.0 version line reads it. A patch
+of the meta-model never changes what is valid. So an added key cannot
+be a patch of the format. It ships in the program's next patch.
 
-Decision: 1. A question takes consequences, a mapping from an option's text,
-   exactly as options gives it, to what follows when that option is
-   chosen: what changes, what it costs, what it makes easier or
-   harder later, what is hard to undo and who is affected, in plain
-   words. The option's text stays its meaning in the system's own
-   terms, and decide still records it whole. The key is optional in
-   the 1.0 schemas.
-2. validate, in both builds, under the new rule
-   question_consequences: an entry that names none of the question's
-   options, or an entry of a question with no options, is an error
-   at the entry; an option of a decision question of priority must
-   or should with no entry is a warning at the option. A could
-   question, a material question and a question with no options get
-   no warning. Every problem stands at its entry and the rest of the
-   question is read as it is.
-3. gaps --next prints, after who decides, what it blocks and what it
-   holds up, a line Why it is asked with the question's why, or what
-   to say when none is written, then each option on its line with a
-   Consequences line under it, the written text or what to explain
-   when there is none, and ends with the rule: say what it is about
-   and what it blocks, explain every option and its consequences
-   before naming any by its number, then recommend one and why. With
-   --json the question holds consequences, keyed by the option's
-   text, beside options, which keeps its type. The questions
+Decision: 1. A question takes consequences. It is a mapping from an option's
+   text, exactly as options gives it, to what follows when that option
+   is chosen. That is what changes, what it costs, and what it makes
+   easier or harder later. It is also what is hard to undo and who is
+   affected, in plain words. The option's text stays its meaning in
+   the system's own terms, and decide still records it whole. The key
+   is optional in the 1.0 schemas.
+2. validate, in both builds, checks the new rule
+   question_consequences. An entry that names none of the question's
+   options is an error at the entry. So is an entry of a question with
+   no options. An option of a decision question of priority must or
+   should with no entry is a warning at the option. A could question,
+   a material question and a question with no options get no warning.
+   Every problem stands at its entry, and the rest of the question is
+   read as it is.
+3. gaps --next prints who decides, what the question blocks and
+   what it holds up. After that, it prints a line Why it is asked,
+   with the question's why. When no why is written, the line says what
+   to say. Then it prints each option on its line, with a Consequences
+   line under it. That line has the written text, or what to explain
+   when there is none. It ends with the rule. Say what the question is
+   about and what it blocks. Explain every option and its consequences
+   before you name any by its number. Then recommend one, and say why.
+   With --json, the question holds consequences, keyed by the option's
+   text, beside options. options keeps its type. The questions
    document prints the written consequences under each option.
-4. specarch merge writes consequences for every question it asks
-   with options, so a fresh merge does not trip the warning its own
-   output would cause.
-5. The rule for agents is one entry of the facts the agent guide,
-   AGENTS.md and the skill print under Ask the owner, with a bad
+4. specarch merge writes consequences for every question that it
+   asks with options. So a fresh merge does not trip the warning that
+   its own output would cause.
+5. The rule for agents is one entry of the facts. The agent guide,
+   AGENTS.md and the skill print it under Ask the owner. It has a bad
    example (is A-1 ok?) and a good one from the library lending
-   example; specarch help asking holds the procedure. A project
-   carries it from the start through specarch skill --out, which
-   writes the skill with that text into the project's agent
-   folder; specarch init writes only the specification.
+   example. specarch help asking holds the procedure. A project
+   carries it from the start through specarch skill --out. That
+   command writes the skill, with that text, into the project's agent
+   folder. specarch init writes only the specification.
 
-Consequences: An existing specification whose must or should decision questions
-have options sees one warning per option until consequences are
-written; nothing becomes invalid. An option renamed after its
-consequences were written shows a warning at the option and an error
-at the entry until the key is renamed too. Agents put every question
-with its options explained, and a reviewer reads the same text in
-the specification.
+Consequences: An existing specification can have must or should decision questions
+with options. It sees one warning per option until the consequences
+are written. Nothing becomes invalid. An option can be renamed after
+its consequences were written. Then it shows a warning at the option
+and an error at the entry, until the key is renamed too. Agents put
+every question with its options explained. A reviewer reads the same
+text in the specification.
 
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/context]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; sentence 7 has 86 words, more than 25 for a description; sentence 11 has 29 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/decision]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/0/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/1/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/2/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/3/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/4/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/5/why]
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/consequences]
-
-**Insight:** The decision a person takes on a question is only as good as what they are told about each option; written beside the question, the consequences are reviewed with the specification, read the same by every agent and every person who puts the question, and changed in one place when the design moves. Keying them by the option's text, not by position, makes a renamed or reordered option an error or a warning at the entry instead of an explanation that silently describes another option. The warning follows the owner's word that every must and should option be explained; it departs from the pattern of ADR-244 and ADR-251, which stay silent until the specification opts in, because here the gap is in a question a person will be asked, where an unexplained option does harm at once. Leaving init alone keeps it writing the one file it promises (ADR-210) and never writing over agent instructions made by hand; the skill is already the file a project installs for its agents.
+**Insight:** A person's decision on a question is only as good as what they are told about each option. The consequences are written beside the question. So people review them with the specification. Every agent and every person who puts the question reads the same text. When the design moves, they change in one place. Their key is the option's text, not its position. So a renamed or reordered option becomes an error or a warning at the entry. It does not leave an explanation that silently describes another option. The warning follows the owner's word that every must and should option be explained. It departs from the pattern of ADR-244 and ADR-251, which stay silent until the specification opts in. Here the gap is in a question that a person will be asked, and an unexplained option does harm at once. init stays as it is. So it writes the one file that it promises (ADR-210), and never writes over agent instructions made by hand. The skill is already the file that a project installs for its agents.
 
 ### ADR-256: The text of a specification follows Simplified Technical English by default, and the validator warns once at each text that breaks a rule it can measure
 

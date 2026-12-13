@@ -4,128 +4,119 @@ decisions:
     title: A question carries what follows from each of its options under consequences, keyed by the option's text; gaps --next prints why the question is asked and each option with its consequences, validate warns of an option of a must or should decision question left unexplained, and an agent explains every option and its consequences before it asks
     status: accepted
     date: "2026-11-25"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 39 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; sentence 3 has 31 words, more than 25 for a description; sentence 5 has 33 words, more than 25 for a description; sentence 6 has 28 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/context]
     context: |
-      A person was asked to approve an option by its ID alone, such as
-      "is A-1 ok?", without being told what A-1 is or what choosing it
-      leads to, so the decision could not be made from the question. The
-      procedure of ADR-209 asked for the question, two to five options and
-      one recommended, but not for what each option changes, costs or
-      makes hard to undo, and a question's options were labels with
-      nothing beside them to say so. Whoever put the question had to
-      invent the consequences at the moment of asking, each time anew, and
-      a reviewer could not check them, since they were nowhere in the
+      Someone asked a person to approve an option by its ID alone, such as
+      "is A-1 ok?". Nobody told the person what A-1 is or what choosing it
+      leads to. So the person could not make the decision from the question.
+      The procedure of ADR-209 asked for the question, two to five options
+      and one recommended. It did not ask for what each option changes,
+      costs or makes hard to undo. A question's options were labels, with
+      nothing beside them to say so. The person who put the question had to
+      invent the consequences at the moment of asking, each time anew. A
+      reviewer could not check them, since they were nowhere in the
       specification. The owner decided on 2026-11-25 that an agent never
-      asks a bare option, and that the explanation is written once beside
-      the question.
+      asks a bare option. The explanation is written once beside the
+      question.
 
-      Meta-model 1.0 promises that a 1.x only adds (ADR-186), and every key
+      Meta-model 1.0 promises that a 1.x only adds (ADR-186). Every key
       added since 1.0.0 went into the 1.0 schemas as an optional key
-      (ADR-233, ADR-244, ADR-251), read by the 1.0.0 version line. A patch
-      of the meta-model never changes what is valid, so an added key cannot
-      be a patch of the format; it ships in the program's next patch.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 47 words, more than 25 for a description; sentence 4 has 53 words, more than 25 for a description; sentence 7 has 86 words, more than 25 for a description; sentence 11 has 29 words, more than 25 for a description; sentence 13 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/decision]
+      (ADR-233, ADR-244, ADR-251). The 1.0.0 version line reads it. A patch
+      of the meta-model never changes what is valid. So an added key cannot
+      be a patch of the format. It ships in the program's next patch.
     decision: |
-      1. A question takes consequences, a mapping from an option's text,
-         exactly as options gives it, to what follows when that option is
-         chosen: what changes, what it costs, what it makes easier or
-         harder later, what is hard to undo and who is affected, in plain
-         words. The option's text stays its meaning in the system's own
-         terms, and decide still records it whole. The key is optional in
-         the 1.0 schemas.
-      2. validate, in both builds, under the new rule
-         question_consequences: an entry that names none of the question's
-         options, or an entry of a question with no options, is an error
-         at the entry; an option of a decision question of priority must
-         or should with no entry is a warning at the option. A could
-         question, a material question and a question with no options get
-         no warning. Every problem stands at its entry and the rest of the
-         question is read as it is.
-      3. gaps --next prints, after who decides, what it blocks and what it
-         holds up, a line Why it is asked with the question's why, or what
-         to say when none is written, then each option on its line with a
-         Consequences line under it, the written text or what to explain
-         when there is none, and ends with the rule: say what it is about
-         and what it blocks, explain every option and its consequences
-         before naming any by its number, then recommend one and why. With
-         --json the question holds consequences, keyed by the option's
-         text, beside options, which keeps its type. The questions
+      1. A question takes consequences. It is a mapping from an option's
+         text, exactly as options gives it, to what follows when that option
+         is chosen. That is what changes, what it costs, and what it makes
+         easier or harder later. It is also what is hard to undo and who is
+         affected, in plain words. The option's text stays its meaning in
+         the system's own terms, and decide still records it whole. The key
+         is optional in the 1.0 schemas.
+      2. validate, in both builds, checks the new rule
+         question_consequences. An entry that names none of the question's
+         options is an error at the entry. So is an entry of a question with
+         no options. An option of a decision question of priority must or
+         should with no entry is a warning at the option. A could question,
+         a material question and a question with no options get no warning.
+         Every problem stands at its entry, and the rest of the question is
+         read as it is.
+      3. gaps --next prints who decides, what the question blocks and
+         what it holds up. After that, it prints a line Why it is asked,
+         with the question's why. When no why is written, the line says what
+         to say. Then it prints each option on its line, with a Consequences
+         line under it. That line has the written text, or what to explain
+         when there is none. It ends with the rule. Say what the question is
+         about and what it blocks. Explain every option and its consequences
+         before you name any by its number. Then recommend one, and say why.
+         With --json, the question holds consequences, keyed by the option's
+         text, beside options. options keeps its type. The questions
          document prints the written consequences under each option.
-      4. specarch merge writes consequences for every question it asks
-         with options, so a fresh merge does not trip the warning its own
-         output would cause.
-      5. The rule for agents is one entry of the facts the agent guide,
-         AGENTS.md and the skill print under Ask the owner, with a bad
+      4. specarch merge writes consequences for every question that it
+         asks with options. So a fresh merge does not trip the warning that
+         its own output would cause.
+      5. The rule for agents is one entry of the facts. The agent guide,
+         AGENTS.md and the skill print it under Ask the owner. It has a bad
          example (is A-1 ok?) and a good one from the library lending
-         example; specarch help asking holds the procedure. A project
-         carries it from the start through specarch skill --out, which
-         writes the skill with that text into the project's agent
-         folder; specarch init writes only the specification.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 53 words, more than 25 for a description; sentence 2 has 32 words, more than 25 for a description; sentence 3 has 52 words, more than 25 for a description; sentence 4 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/why]
+         example. specarch help asking holds the procedure. A project
+         carries it from the start through specarch skill --out. That
+         command writes the skill, with that text, into the project's agent
+         folder. specarch init writes only the specification.
     why: |
-      The decision a person takes on a question is only as good as what
-      they are told about each option; written beside the question, the
-      consequences are reviewed with the specification, read the same by
-      every agent and every person who puts the question, and changed in
-      one place when the design moves. Keying them by the option's text,
-      not by position, makes a renamed or reordered option an error or a
-      warning at the entry instead of an explanation that silently
-      describes another option. The warning follows the owner's word
-      that every must and should option be explained; it departs from
+      A person's decision on a question is only as good as what they are
+      told about each option. The consequences are written beside the
+      question. So people review them with the specification. Every agent
+      and every person who puts the question reads the same text. When the
+      design moves, they change in one place. Their key is the option's
+      text, not its position. So a renamed or reordered option becomes an
+      error or a warning at the entry. It does not leave an explanation that
+      silently describes another option. The warning follows the owner's
+      word that every must and should option be explained. It departs from
       the pattern of ADR-244 and ADR-251, which stay silent until the
-      specification opts in, because here the gap is in a question a
-      person will be asked, where an unexplained option does harm at
-      once. Leaving init alone keeps it writing the one file it promises
-      (ADR-210) and never writing over agent instructions made by hand;
-      the skill is already the file a project installs for its agents.
+      specification opts in. Here the gap is in a question that a person
+      will be asked, and an unexplained option does harm at once. init stays
+      as it is. So it writes the one file that it promises (ADR-210), and
+      never writes over agent instructions made by hand. The skill is
+      already the file that a project installs for its agents.
     alternatives:
       - option: Options as objects, each with its text and its consequences
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 43 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/0/why]
         why: |
-          options is a list of strings in every 1.0 file, and every reader
+          options is a list of strings in every 1.0 file. Every reader
           (gaps, decide, the documents, the problems file, merge) and the
-          --json output take it so; a second form would give one key two
-          shapes and break the type agents read.
+          --json output take it so. A second form would give one key two
+          shapes, and break the type that agents read.
       - option: consequences as a list in the order of options
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 33 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/1/why]
         why: |
           Reordering or inserting an option would leave each explanation
-          beside the wrong option with nothing to report it; a key that is
+          beside the wrong option, with nothing to report it. A key that is
           the option's text turns that into a problem at the entry.
       - option: Consequences only in the agent's words, at the time of asking
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/2/why]
         why: |
-          Nothing would check them, two agents would tell one person two
-          different things, and the owner asked for the explanation to be
+          Nothing would check them. Two agents would tell one person two
+          different things. The owner asked for the explanation to be
           written once beside the question.
       - option: Warn only once a specification writes its first consequences
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 34 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/3/why]
         why: |
-          The owner asked for the warning on every must and should option;
-          an option left unexplained is the gap the rule closes, and a
+          The owner asked for the warning on every must and should option.
+          An option left unexplained is the gap that the rule closes. A
           silent default would leave every existing question as it was.
       - option: specarch init writes an AGENTS.md with the rule
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 29 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/4/why]
         why: |
-          init writes the smallest specification and nothing else
-          (ADR-210); a file of agent instructions is often written by hand,
-          and the skill already carries the rule into the project.
+          init writes the smallest specification and nothing else (ADR-210).
+          People often write a file of agent instructions by hand. The skill
+          already carries the rule into the project.
       - option: Meta-model 1.0.1 for the new key
-        # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/alternatives/5/why]
         why: |
           A patch of the meta-model never changes what is valid, and an
-          added key does; every addition since 1.0.0 is an optional key of
-          the 1.0 schemas, and a 1.1 for one key stays the owner's call, as
+          added key does. Every addition since 1.0.0 is an optional key of
+          the 1.0 schemas. A 1.1 for one key stays the owner's call, as
           ADR-251 left it.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 2 has 26 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-255.yaml#/decisions/ADR-255/consequences]
     consequences: |
-      An existing specification whose must or should decision questions
-      have options sees one warning per option until consequences are
-      written; nothing becomes invalid. An option renamed after its
-      consequences were written shows a warning at the option and an error
-      at the entry until the key is renamed too. Agents put every question
-      with its options explained, and a reviewer reads the same text in
-      the specification.
+      An existing specification can have must or should decision questions
+      with options. It sees one warning per option until the consequences
+      are written. Nothing becomes invalid. An option can be renamed after
+      its consequences were written. Then it shows a warning at the option
+      and an error at the entry, until the key is renamed too. Agents put
+      every question with its options explained. A reviewer reads the same
+      text in the specification.
     weighs: [QG-1, QG-2]
     satisfies: [SA-151, SA-107]
     restsOn: [ADR-186, ADR-209, ADR-210, ADR-214, ADR-251]

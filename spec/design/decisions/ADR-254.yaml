@@ -4,27 +4,25 @@ decisions:
     title: extract does not yet lift scenarios from feature files, and derive does not yet draft a test from a scenario; both are follow-up work
     status: accepted
     date: "2026-11-25"
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 31 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-254.yaml#/decisions/ADR-254/context]
     context: |
-      Projects that already hold cases as Gherkin feature files could have
-      them lifted into scenarios by specarch extract, and specarch derive
-      could draft a golden test from a scenario's main path. Neither is
-      needed to write, check or read a scenario.
+      Some projects already hold cases as Gherkin feature files. specarch
+      extract could lift those into scenarios. specarch derive could draft a
+      golden test from a scenario's main path. Neither is needed to write,
+      check or read a scenario.
     decision: |
       extract reads no feature file and writes no scenario, and derive drafts
       no test from a scenario, in the build that adds scenarios. Each is a
       follow-up item of its own.
-    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 1 has 40 words, more than 25 for a description; sentence 2 has 41 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-254.yaml#/decisions/ADR-254/why]
     why: |
       A feature file's steps are free text bound to step definitions in
-      code; lifting them means finding which operation, requirement and
-      entity each step means, a reading of the code of its own that
-      deserves its own design and cases. A design test is about one
-      subject, and a scenario runs across several operations, so a draft
-      from it would have to choose a subject and a fixture across steps the
-      scenario does not give; settling that is its own decision. Leaving
-      both out keeps this change to what the owner asked to check and
-      document.
+      code. Lifting them means finding which operation, requirement and
+      entity each step means. That is a reading of the code of its own, and
+      it needs its own design and cases. A design test is about one subject,
+      and a scenario runs across several operations. So a draft from it
+      would have to choose a subject and a fixture across steps. The
+      scenario does not give those. Settling that is its own decision.
+      Leaving both out keeps this change to what the owner asked to check
+      and document.
     alternatives:
       - option: Lift Gherkin scenarios in this build, one step per line
         why: |

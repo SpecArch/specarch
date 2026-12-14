@@ -1,0 +1,35 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-64
+title: Warn at each text that breaks the writing standard of its language
+raisedBy: specification-author
+raised: "2026-12-08"
+phase: development
+type: additive
+urgency: normal
+reason: A specification is read by people who do not all read English or Indonesian well. Long sentences with many ideas make a decision slow to review. The tool did not check the texts of a specification against a writing standard.
+cause: omitted
+affects:
+  adds:
+    - "#/decisions/ADR-256"
+    - "#/decisions/ADR-257"
+    - "#/decisions/ADR-258"
+    - "#/requirements/SA-152"
+    - "#/requirements/SA-153"
+    - "#/tests/validate-writing-standard"
+    - "#/tests/validate-writing-standard-bits"
+    - "#/tests/validate-writing-standard-estate"
+    - "#/tests/validate-writing-standard-estate-none"
+    - "#/tests/validate-writing-standard-none"
+    - "#/tests/validate-writing-standard-places"
+    - "#/tests/validate-writing-standard-two-languages"
+  changes:
+    - "#/enums/Rule"
+impact: minor
+decision:
+  by: specification-author
+  date: "2026-12-09"
+  outcome: approved
+  why: ADR-256, ADR-257 and ADR-258, SA-152 and SA-153. info.writingStandard selects Simplified Technical English (ste), Bahasa Indonesia Teknik Sederhana (bits) or none. The key is optional in the 1.0 schemas, so a specification that validated on 1.8.3 still validates. Each finding is a warning at its text, so no build stops on a text.
+release: 1.9.0
+status: released

@@ -331,7 +331,7 @@ same schema gives editors validation and completion through
 `yaml-language-server`. Put this on the first line of a root file and most
 editors pick it up.
 
-    # yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.8.3/schema/specarch-design-1.0.schema.json
+    # yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/v1.9.0/schema/specarch-design-1.0.schema.json
 
 ## The rules SpecArch serves
 
@@ -429,7 +429,7 @@ SpecArch has two builds from the same design.
 
 **The Go build** has every command. With Go 1.27.3 or later:
 
-    go install github.com/SpecArch/specarch/cmd/specarch@v1.8.3
+    go install github.com/SpecArch/specarch/cmd/specarch@v1.9.0
 
 or, from a clone of this repository:
 
@@ -446,7 +446,7 @@ target. Install them at the same tag as `specarch`:
 
     for g in openapi sql seed sqlc scripts tests-go tests-swift tests-dart go-dxlib \
              ui ui-typescript ui-vue-htm ui-swiftui bpmn register deploy; do
-      go install github.com/SpecArch/specarch/cmd/specarch-gen-$g@v1.8.3
+      go install github.com/SpecArch/specarch/cmd/specarch-gen-$g@v1.9.0
     done
 
 | Generator | Run by | Writes |
@@ -780,7 +780,7 @@ answers with. `docs/generators.md` has the protocol.
 This is version 1.0.0 of the meta-model, October 2026, the first stable
 version. A file written against 0.3, 0.2 or 0.1 reads beside it with a
 warning. A 0.1 file's missing tests are warnings, and `specarch upgrade`
-moves it. Release 1.8.3 is the latest. These exist: the schemas, the tree
+moves it. Release 1.9.0 is the latest. These exist: the schemas, the tree
 layout, the seven stages, SpecArch's own specification, seven examples and
 the validator in Go and in Swift. So do twenty documents, open questions
 with the gaps report, `decide`, the comparison and the approval gate on

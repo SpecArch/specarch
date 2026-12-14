@@ -11,6 +11,10 @@ reason: The owner uses simplified scrum for products the team owns and simplifie
 cause: changed
 affects:
   adds:
+    - "#/commands/log signoff"
+    - "#/decisions/ADR-259"
+    - "#/decisions/ADR-260"
+    - "#/enums/DeliveryMode"
     - "#/requirements/SA-154"
     - "#/requirements/SA-155"
     - "#/requirements/SA-156"
@@ -33,10 +37,13 @@ affects:
     - "#/tests/log-signoff-warns-scrum"
     - "#/tests/log-signoff-warns-no-mode"
     - "#/tests/log-signoff-warns-unknown-mode"
+  changes:
+    - "#/enums/Rule"
 impact: minor
 decision:
   by: specification-author
   date: "2026-12-09"
   outcome: approved
-  why: ADR-259 and ADR-260. The new keys and record kinds are optional in the 1.0 schemas, so a specification that validated on 1.8.4 still validates. Every new check is a warning at its entry, so no build stops on a mode record.
-status: implemented
+  why: ADR-259 and ADR-260. The new keys and record kinds are optional in the 1.0 schemas, so a specification that validated on 1.8.3 still validates. Every new check is a warning at its entry, so no build stops on a mode record.
+release: 1.9.0
+status: released

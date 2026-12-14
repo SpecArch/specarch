@@ -1,7 +1,7 @@
 import Foundation
 
 /// The program version.
-public let programVersion = "1.8.3"
+public let programVersion = "1.9.0"
 
 let usage = """
 usage:

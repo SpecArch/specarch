@@ -1,0 +1,35 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-63
+title: Read a section that is one object as one element in origin_missing and diff
+raisedBy: specification-author
+raised: "2026-12-02"
+phase: development
+type: perfective
+urgency: normal
+reason: Some sections of a specification are one object, not a map of elements. origin_missing and diff read each key of such a section as an element of its own. Then a specification that tracks origin got a warning for each key, and diff listed each key as a changed element (BUG-078, BUG-079).
+cause: wrong
+affects:
+  adds:
+    - "#/tests/diff-one-object-accessibility"
+    - "#/tests/diff-one-object-caller"
+    - "#/tests/diff-one-object-problem"
+    - "#/tests/diff-one-object-security-events"
+    - "#/tests/diff-one-object-sign-in"
+    - "#/tests/diff-one-object-tenant"
+    - "#/tests/diff-one-object-theme"
+    - "#/tests/document-comparison-origin-single-sections"
+    - "#/tests/gaps-origin-single-sections"
+    - "#/tests/validate-origin-single-sections"
+    - "#/tests/validate-origin-single-sections-missing"
+  changes:
+    - "#/requirements/SA-18"
+    - "#/requirements/SA-25"
+impact: patch
+decision:
+  by: specification-author
+  date: "2026-12-06"
+  outcome: approved
+  why: SA-18 and SA-25. origin_missing and diff take a section that is one object as one element. No key of a schema changes, so a specification that validated on 1.8.3 still validates (BUG-078, BUG-079).
+release: 1.9.0
+status: released

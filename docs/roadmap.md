@@ -7,7 +7,7 @@ check the validator. The real projects check all of it.
 Each entry says where it stands in the code. It is built, with the release
 that first carried it and the file or conformance case that shows it. It is
 partly built, with what is missing, or it is not built. A release is a tag;
-1.8.3 is the latest.
+1.9.0 is the latest.
 
 ## Releases
 
@@ -38,6 +38,7 @@ partly built, with what is missing, or it is not built. A release is a tag;
 | 1.8.1, 2026-11-25 | every pdf, a document's or a book's, draws the Mermaid diagrams its Markdown carries, the entity diagram, the state diagrams, the sequences, the pages, the workflows and the context, component, deployment and network diagrams, as tagged figures laid out by SpecArch's own renderer, instead of printing their source (ADR-250) |
 | 1.8.2, 2026-11-25 | scenarios, each one case of one stakeholder told as ordered steps across the operations, requirements, entity changes and tests, with branches as steps under a condition, checked by `validate` with a warning for a must requirement no scenario names, and shown by topic with a sequence diagram in the requirements and technical specification documents and traced both ways in the traceability matrix (ADR-251 to ADR-254, SA-150); a question's `consequences` per option, warned of where a must or should decision question leaves an option unexplained, and `gaps --next` printing why a question is asked and each option with its consequences, in text and `--json` (ADR-255, SA-151) |
 | 1.8.3, 2026-12-01 | a menu, and an entry inside it at any depth, may carry `why`, `cites`, `origin` and `decidedIn`, so the `origin_missing` warning on a menu can be followed; the technical specification writes them after the menu; a file on an earlier meta-model, whose menu cannot hold them, is not warned (SA-18, BUG-077) |
+| 1.9.0, 2026-12-14 | the two delivery modes, simplified scrum and simplified waterfall: `info.deliveryMode` in the design root, cycle and gate sign-off records, `specarch log signoff`, and the scope lock that finds a change to a locked file with no change request after its sign-off, each as a warning at its entry (ADR-259, ADR-260, SA-154 to SA-156); the writing standard, `info.writingStandard` of `ste` (Simplified Technical English, the default), `bits` (Bahasa Indonesia Teknik Sederhana) or `none`, with the warning `writing_standard` at each text that breaks it (ADR-256 to ADR-258, SA-152, SA-153); SpecArch's own texts written in its official languages; `origin_missing` and `diff` taking a section that is one object as one element (SA-18, SA-25, BUG-078, BUG-079) |
 
 ## 1. Validator CLI
 

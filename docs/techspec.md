@@ -6820,7 +6820,7 @@ Stack: language Go 1.27; toolchain go 1.27.3; platforms darwin/arm64, darwin/amd
 | internal/genregister | Each entity's register template: the header row as CSV, the instructions as a table of fields in the English vocabulary's words, and a workbook holding both, written as the smallest Office Open XML package a spreadsheet program opens and internal/xlsx reads back (ADR-215). |   |
 | cmd/specarch-gen-deploy | The plug-in behind generate deploy. Reads the request on standard input, answers each deployment's files and the runbooks on standard output, and never touches the disk. | #/commands/generate |
 | internal/gendeploy | Each deployment of an implementation file as a Compose file with its env file, Kubernetes manifests or a cloud-init file per host, as the deploy target's settings name the form; the release, the rollback and each migration of the deployment stage as runbooks; and a fresh environment's script for a Compose deployment, which builds, loads the migrations and the seed, runs the test suite and tears the project down; every secret referenced where the form reads it from the host and never written (ADR-227). |   |
-| internal/genbpmn | Each workflow as a BPMN 2.0 process in the subset extract workflows reads, with BPMN DI laid out by a fixed rule, the same diagram as SVG, and the problems marked as XML comments before their elements. |   |
+| internal/genbpmn | Each workflow as a BPMN 2.0 process in the subset extract workflows reads, with BPMN DI laid out by a fixed rule on the grid of 4, the same diagram as SVG in the diagram style of internal/diagram (its role colours in both skins, its type roles, a tag per step, rounded routes with spread ports, a track each, hops and masked labels), and the problems marked as XML comments before their elements. |   |
 | cmd/specarch-gen-ui | The plug-in behind generate ui. Reads the request on standard input, answers the screens on standard output, and never touches the disk. | #/commands/generate |
 | internal/genui | The list, view, form and task pages for the web in plain JavaScript, the navigation between them in pages.js with the menu on every page, the confirmation that asks for a reason in ask.js, the events they raise, and the theme as CSS custom properties; a form's fields are native controls in its HTML and form.js adds the checks, conditions, pickers, values, rows and what follows a success; view.js, form.js, ask.js and the functions of pages.js are files under runtime/, written as they are. |   |
 | cmd/specarch-gen-ui-typescript | The plug-in behind generate ui for an implementation file in TypeScript. Reads the request on standard input, answers the screens on standard output, and never touches the disk. | #/commands/generate |
@@ -11799,8 +11799,8 @@ that name an element link to it.
 
 The page shows three kinds of picture:
 
-- the entity diagram, as SVG that SpecArch draws in a grid, with a
-  box per entity and a line per relation;
+- the entity diagram, as the SVG of the pdf's drawing (ADR-261),
+  with a linked box per entity and a line per relation;
 - each workflow, as the SVG that specarch-gen-bpmn draws, shown as
   an image so that its styles and ids stay its own;
 - each list page, as the screen that specarch-gen-ui writes, without
@@ -24120,7 +24120,12 @@ Decision: 1. One table of eleven role colours, in a light and a dark skin, in
    internal/diagram. The three writers read it. The pdf uses the
    light skin, and the white page is its paper. The SVGs use both
    skins. A test holds each text role to 4.5:1 and each line role to
-   3:1 against its paper.
+   3:1 against its paper. A second test reads each SVG as it is
+   written, in both skins, and measures each text on what is drawn
+   under it. A text inside a box is ink or muted, since soft and
+   accent fall under 4.5:1 on the dark card. A translucent stroke (a
+   zone's frame, a chip's border, the legend's hairline) is
+   decorative and has no contract.
 2. Type roles: Go Medium for a node's name, and Go Mono for a
    sublabel, a tag, an edge label and the legend. An SVG page sets
    its title in Instrument Serif by name, with no font file. In a
@@ -24169,7 +24174,9 @@ of a workflow that calls a dependency. A viewer
 draws them as before, with a stroke on each class. The parser reads
 classDef, class and the %% class comment. A diagram over its budget
 has a warning in the problems file. The editor that copies
-internal/diagram takes the new files.
+internal/diagram takes the new files. The goldens of the workflow
+SVG, of its BPMN DI and of the site's entity SVG move. The
+extract-workflows cases read the moved BPMN files.
 
 **Insight:** One style makes the diagrams of every document read the same way. The style guide is open, and its rules are exact. Its colours keep a contrast contract in both skins. Its connector rules keep each edge traceable. Its budget keeps a picture small enough to read. The pdf draws only from the Markdown (ADR-250). So the kind must be in the Mermaid text. A class is Mermaid's own way to name a style. A viewer that knows no kind still draws the shapes. The Go fonts stay for the sans and the mono roles. They are already embedded, and the body text of each book uses them. Go Mono has the width per character that the guide's budget uses. A text of the specification is an id or a name. Upper case would change it, so a copied id would not match the code. The compiler principle forbids a dropped text, so the text is not cut. A budget finding tells the author that a picture is too large. A split would change what the document shows, so the tool does not split.
 

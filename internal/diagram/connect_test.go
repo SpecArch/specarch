@@ -103,7 +103,10 @@ func connectorProblems(d *Diagram, g *Drawing, dir string) []string {
 	}
 	// Rule 3: two tracks, the pieces of two edges that run along a channel
 	// (horizontal down, vertical across) between their first and last
-	// piece, stand 12 apart where they run side by side.
+	// piece, stand 12 apart where they run side by side. The pieces that
+	// run through a rank are not tracks: they stand where their ports and
+	// points stand, and two of them may be less than 12 apart for a few
+	// units next to a channel.
 	track := func(s seg) bool {
 		return s.at > 0 && s.at+2 < len(g.routes[s.route].pts) && (s.a.X == s.b.X) == (dir == "LR")
 	}
@@ -304,6 +307,113 @@ func TestTurnsHaveRoom(t *testing.T) {
 	}
 }
 
+// nearCrossings names each place where two edges of one side of a node
+// cross within three pieces of their ports. Rule 4 orders the ports by
+// where each edge meets the rank beside the node (connectorProblems
+// checks that order); an edge that turns again after that rank, past a
+// label's point, can still cross its neighbour there when the order of
+// the ranks puts their far ends the other way round.
+func nearCrossings(g *Drawing) []string {
+	boxOf := map[string]Box{}
+	for _, b := range g.Boxes {
+		boxOf[b.ID] = b
+	}
+	type end struct {
+		pts  []Point
+		name string
+	}
+	sides := map[string][]end{}
+	var keys []string
+	for _, r := range g.routes {
+		if r.from == r.to || len(r.pts) < 2 {
+			continue
+		}
+		n := len(r.pts)
+		for k := 0; k < 2; k++ {
+			id, near := r.from, append([]Point(nil), r.pts[:min(4, n)]...)
+			if k == 1 {
+				id, near = r.to, nil
+				for i := n - 1; i >= max(n-4, 0); i-- {
+					near = append(near, r.pts[i])
+				}
+			}
+			b, p, q := boxOf[id], near[0], near[1]
+			key := fmt.Sprintf("%s x%v", id, p.X > b.X+b.W/2)
+			if p.X == q.X {
+				key = fmt.Sprintf("%s y%v", id, p.Y > b.Y+b.H/2)
+			}
+			if _, ok := sides[key]; !ok {
+				keys = append(keys, key)
+			}
+			sides[key] = append(sides[key], end{near, r.from + "->" + r.to})
+		}
+	}
+	cross := func(a, b, c, d Point) bool {
+		if a.X == b.X && c.Y == d.Y {
+			a, b, c, d = c, d, a, b
+		}
+		if a.Y != b.Y || c.X != d.X {
+			return false
+		}
+		return c.X > math.Min(a.X, b.X)+0.5 && c.X < math.Max(a.X, b.X)-0.5 && a.Y > math.Min(c.Y, d.Y)+0.5 && a.Y < math.Max(c.Y, d.Y)-0.5
+	}
+	var out []string
+	for _, key := range keys {
+		ends := sides[key]
+		for i, e := range ends {
+			for _, f := range ends[i+1:] {
+				met := false
+				for x := 0; x+1 < len(e.pts) && !met; x++ {
+					for y := 0; y+1 < len(f.pts) && !met; y++ {
+						met = cross(e.pts[x], e.pts[x+1], f.pts[y], f.pts[y+1])
+					}
+				}
+				if met {
+					out = append(out, fmt.Sprintf("%s: %s and %s cross within three pieces of their ports", key, e.name, f.name))
+				}
+			}
+		}
+	}
+	return out
+}
+
+// nearCrossingCeiling is how many such crossings the layout still draws
+// over every generated block, down and across. Each stands in a dense
+// graph (the package graph of docs/techspec.md, the context graph of
+// spec/specarch.md) where an edge turns again after a label's point. The
+// count may fall, never rise.
+const nearCrossingCeiling = 16
+
+// TestPortCrossingsNearNodes holds the aim of rule 4, that the lines of
+// one side do not cross near the node: none on the pressure diagrams, and
+// at most nearCrossingCeiling over every generated block, each logged.
+func TestPortCrossingsNearNodes(t *testing.T) {
+	for name, src := range pressure {
+		d, _ := Parse(src)
+		for _, dir := range []string{"TD", "LR"} {
+			for _, c := range nearCrossings(d.graph(approx, dir, Fit{})) {
+				t.Errorf("%s (%s): %s", name, dir, c)
+			}
+		}
+	}
+	n := 0
+	eachBlock(t, func(p, src string) {
+		d, err := Parse(src)
+		if err != nil || d.Kind == Sequence {
+			return
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			for _, c := range nearCrossings(d.graph(approx, dir, Fit{Width: 640, Height: 933})) {
+				t.Logf("%s (%s): %s", p, dir, c)
+				n++
+			}
+		}
+	})
+	if n > nearCrossingCeiling {
+		t.Errorf("%d crossings near a node over every block, more than %d", n, nearCrossingCeiling)
+	}
+}
+
 // TestConnectorRules lays out every flowchart, state diagram and entity
 // diagram of the repository across and down, and holds each to the
 // connector rules (docs/diagram-style.md, point 5; build item 3): no
@@ -329,23 +439,26 @@ func TestConnectorRules(t *testing.T) {
 	}
 }
 
+// pressure is the diagrams where the layout is pressed.
+var pressure = map[string]string{
+	"crossings":        "flowchart TD\n  a --> d\n  a --> e\n  b --> c\n  b --> e\n  c --> d\n  a --> f\n  b --> f\n  c --> f\n  d --> f\n  e --> f\n",
+	"back":             "flowchart TD\n  a --> b\n  b --> c\n  c --> d\n  d -->|\"again\"| a\n  c -.-> a\n",
+	"labels":           "flowchart LR\n  a -->|\"first label\"| b\n  a -->|\"second\"| c\n  b -->|\"long label of a step\"| d\n  c --> d\n  a --> d\n",
+	"loops":            "stateDiagram-v2\n  [*] --> open\n  open --> open : retry\n  open --> closed : close\n  closed --> [*]\n",
+	"long loop":        "stateDiagram-v2\n  [*] --> open\n  open --> open : retry the request after a pause\n  open --> closed : close\n  pending --> closed : expire\n  closed --> [*]\n",
+	"long loop beside": "stateDiagram-v2\n  [*] --> a\n  [*] --> b\n  a --> a : keep waiting for the next event\n  a --> c\n  b --> c\n",
+	"round ports":      "flowchart TD\n  a{\"choose\"} --> b\n  a --> c\n  a --> d\n  a --> e\n  f((\"hub\")) --> b\n  f --> c\n  f --> d\n  f --> e\n",
+	"many relations":   "erDiagram\n  A ||--o{ B : has\n  A ||--o{ C : has\n  A ||--o{ D : has\n  A ||--o{ E : has\n  A ||--o{ F : has\n  A ||--o{ G : has\n  A ||--o{ H : has\n",
+	"shapes":           "flowchart TD\n  a{\"choose\"} --> b((\"one\"))\n  a --> c[(\"two\")]\n  a --> d{{\"three\"}}\n  b --> e[/\"four\"/]\n  c --> e\n  d --> e\n  e --> f>\"five\"]\n",
+	"zones":            "flowchart LR\n  subgraph one [\"One\"]\n    a\n    b\n  end\n  subgraph two [\"Two\"]\n    c\n  end\n  a --> b\n  b --> c\n  a --> c\n  c --> d\n",
+	"entities":         "erDiagram\n  A ||--o{ B : has\n  A ||--|| C : owns\n  B }o--|| C : refers\n  B |o..o| D : may\n",
+}
+
 // The rules hold where the layout is pressed: crossing edges, a back
 // edge, a long edge over ranks, labels, loops, several edges on one side
 // and the round and pointed shapes.
 func TestConnectorRulesUnderPressure(t *testing.T) {
-	for name, src := range map[string]string{
-		"crossings":        "flowchart TD\n  a --> d\n  a --> e\n  b --> c\n  b --> e\n  c --> d\n  a --> f\n  b --> f\n  c --> f\n  d --> f\n  e --> f\n",
-		"back":             "flowchart TD\n  a --> b\n  b --> c\n  c --> d\n  d -->|\"again\"| a\n  c -.-> a\n",
-		"labels":           "flowchart LR\n  a -->|\"first label\"| b\n  a -->|\"second\"| c\n  b -->|\"long label of a step\"| d\n  c --> d\n  a --> d\n",
-		"loops":            "stateDiagram-v2\n  [*] --> open\n  open --> open : retry\n  open --> closed : close\n  closed --> [*]\n",
-		"long loop":        "stateDiagram-v2\n  [*] --> open\n  open --> open : retry the request after a pause\n  open --> closed : close\n  pending --> closed : expire\n  closed --> [*]\n",
-		"long loop beside": "stateDiagram-v2\n  [*] --> a\n  [*] --> b\n  a --> a : keep waiting for the next event\n  a --> c\n  b --> c\n",
-		"round ports":      "flowchart TD\n  a{\"choose\"} --> b\n  a --> c\n  a --> d\n  a --> e\n  f((\"hub\")) --> b\n  f --> c\n  f --> d\n  f --> e\n",
-		"many relations":   "erDiagram\n  A ||--o{ B : has\n  A ||--o{ C : has\n  A ||--o{ D : has\n  A ||--o{ E : has\n  A ||--o{ F : has\n  A ||--o{ G : has\n  A ||--o{ H : has\n",
-		"shapes":           "flowchart TD\n  a{\"choose\"} --> b((\"one\"))\n  a --> c[(\"two\")]\n  a --> d{{\"three\"}}\n  b --> e[/\"four\"/]\n  c --> e\n  d --> e\n  e --> f>\"five\"]\n",
-		"zones":            "flowchart LR\n  subgraph one [\"One\"]\n    a\n    b\n  end\n  subgraph two [\"Two\"]\n    c\n  end\n  a --> b\n  b --> c\n  a --> c\n  c --> d\n",
-		"entities":         "erDiagram\n  A ||--o{ B : has\n  A ||--|| C : owns\n  B }o--|| C : refers\n  B |o..o| D : may\n",
-	} {
+	for name, src := range pressure {
 		d, err := Parse(src)
 		if err != nil {
 			t.Fatalf("%s: %v", name, err)

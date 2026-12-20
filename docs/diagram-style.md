@@ -349,8 +349,11 @@ lays out (flowchart, state, entity):
    units from the next.
 4. **Spread ports.** The k-th of N edges on one side of a node sits at
    `L * k / (N + 1)` along it, at least 8 units from a corner. Ports are
-   ordered by where the other end lies, so the tracks do not cross near
-   the node. One port alone on a straight side meets its line where it
+   ordered by where each edge meets the rank beside the node, so the
+   tracks do not cross in the channel next to it. An edge that turns again
+   after that rank, past a label's point, can still cross its neighbour
+   there when the order of the ranks puts their far ends the other way
+   round. One port alone on a straight side meets its line where it
    comes from, so the edge runs straight. A round or a pointed side (a
    circle, a diamond, a cylinder's end) has no corner: it takes one port at
    its middle and several over its middle half, where the outline is near

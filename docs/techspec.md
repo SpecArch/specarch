@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 153 requirements, 5 entities, 32 commands, 7 algorithms, 1168 tests, 243 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 153 requirements, 5 entities, 32 commands, 7 algorithms, 1168 tests, 244 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -23979,6 +23979,74 @@ of the same gate replaces the old lock.
 
 **Insight:** A digest finds a change at once and needs no history. The tool writes the digests, so no person types one. Marks are left out of the digest, so a run of the validator does not break a lock. A warning keeps the build going and still shows the change to the owner and the client. The date check counts the day of the sign-off as after it. A client often decides a change request in the meeting that signs the gate, after the signature. A time of day would need a clock time and a time zone in each record, which nobody writes by hand.
 
+### ADR-261: Every diagram SpecArch draws follows the diagram-design style, with role colours in two skins, type roles, a kind and a tag per node, rounded orthogonal connectors with masked labels, a legend, a 4px grid and a budget finding; the Mermaid text carries the kind
+
+Status: proposed, 2026-12-20.
+
+Rests on: [ADR-250](#adr-250-a-pdf-draws-every-mermaid-diagram-its-markdown-carries-laid-out-by-specarchs-own-renderer-of-the-mermaid-the-documents-write-as-a-tagged-figure-with-a-description-the-markdown-keeps-the-mermaid-source-the-html-draws-the-entity-diagram-and-the-workflows-and-a-docx-prints-the-source), [ADR-134](#adr-134-a-dependency-says-what-it-is-with-kind-and-how-it-is-reached-with-protocol-after-asyncapi-a-channel-names-the-dependencies-that-carry-it-under-carriedby-and-the-technical-specification-draws-the-context-diagram-from-them), [ADR-136](#adr-136-a-server-of-a-deployment-has-a-name-a-kind-what-of-the-implementation-it-runs-or-the-dependency-it-is-in-that-environment-and-the-deployment-guide-and-technical-specification-draw-the-deployment-diagram-from-them).
+
+Quality goals weighed, highest rank first: QG-2 (rank 2, interaction-capability), QG-3 (rank 3, maintainability).
+
+Alternatives not taken: Keep the colours and the shapes of today: The owner asked for one style. The shapes of today are not in
+the guide, and the colours have no contrast contract. Embed Geist and Geist Mono, as the guide uses: Two more fonts in each pdf. A diagram would then differ from the
+text around it. The Go fonts hold the same roles. Draw the kind from the specification beside the Markdown: The pdf would then say something that the Markdown does not say.
+ADR-250 forbids a second source of a diagram. Split a diagram over its budget: A split changes what the document shows. The author decides the
+split in the specification, not the tool. Keep the crow's feet on a relation: The guide writes the cardinality as text. Text needs no legend,
+and a search finds it.
+
+Context: The owner asked on 2026-12-20 for one diagram style: the style of
+diagram-design, an open style guide for technical diagrams (MIT).
+SpecArch draws diagrams in three writers. internal/diagram draws each
+Mermaid block of a pdf (ADR-250). internal/genbpmn draws the workflow
+SVG. The html site draws the entity SVG. Each writer has fixed
+colours of its own. The pdf draws a shape per kind (ADR-134,
+ADR-136), curved edges, and crow's feet on a relation (ADR-250). An
+editor downstream copies internal/diagram, so the style goes there
+too. The design is docs/diagram-style.md.
+
+Decision: 1. One table of eleven role colours, in a light and a dark skin, in
+   internal/diagram. The three writers read it. The pdf uses the
+   light skin, and the white page is its paper. The SVGs use both
+   skins. A test holds each text role to 4.5:1 and each line role to
+   3:1 against its paper.
+2. Type roles: Go Medium for a node's name, and Go Mono for a
+   sublabel, a tag, an edge label and the legend. An SVG page sets
+   its title in Instrument Serif by name, with no font file. In a
+   pdf, the document's heading above a figure is its title.
+   SpecArch's own fixed words are in upper case. A text from the
+   specification keeps its case and its length.
+3. Each node gets one of seven treatments (focal, backend, store,
+   external, input, optional, security). The kind comes from the
+   specification's own keys. A node of the context, component,
+   deployment, network and estate diagrams carries a tag with its
+   kind. The drawing is a box with the treatment and the tag, not a
+   shape per kind. The Markdown keeps the shapes.
+4. A flowchart carries the kinds as Mermaid classDef and class lines.
+   A classDef carries a stroke only, so a dark viewer still draws
+   it. A sequence carries them as %% class comment lines. The parser
+   reads both.
+5. Every edge of a graph is a rounded orthogonal route with spread
+   ports and its own track. Its label is on a mask, 6 units clear of
+   the line. Where two edges cross, the less important one hops. An
+   entity relation shows its cardinality as text: 1, 0..1, 1..* or
+   0..*.
+6. A legend strip under the drawing names the kinds that it uses.
+   Each structural size is a multiple of 4 layout units. A drawing
+   over the budget of its kind is drawn in full. specarch document
+   writes the warning diagram_budget at its element.
+7. NOTICE names diagram-design (MIT), and its licence is kept in
+   third_party/diagram-design.
+
+Consequences: Every pdf golden moves, in colour, in face and in the routes of its
+edges. The Markdown of the context, component, deployment, network
+and estate diagrams and of the sequences gets class lines. A viewer
+draws them as before, with a stroke on each class. The parser reads
+classDef, class and the %% class comment. A diagram over its budget
+has a warning in the problems file. The editor that copies
+internal/diagram takes the new files.
+
+**Insight:** One style makes the diagrams of every document read the same way. The style guide is open, and its rules are exact. Its colours keep a contrast contract in both skins. Its connector rules keep each edge traceable. Its budget keeps a picture small enough to read. The pdf draws only from the Markdown (ADR-250). So the kind must be in the Mermaid text. A class is Mermaid's own way to name a style. A viewer that knows no kind still draws the shapes. The Go fonts stay for the sans and the mono roles. They are already embedded, and the body text of each book uses them. Go Mono has the width per character that the guide's budget uses. A text of the specification is an id or a name. Upper case or a cut would change it, and a search would miss it. The compiler principle forbids a dropped text. A budget finding tells the author that a picture is too large. A split would change what the document shows, so the tool does not split.
+
 ## 10. Quality requirements
 
 The design tests: what must hold on every implementation. Golden scenarios succeed; red scenarios are refused.
@@ -25849,7 +25917,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-146 | enums Rule; decisions ADR-247 | tests generate-sql-hashed-refused; tests validate-security-audit-not-append-only; tests validate-security-audit-not-append-only-changed; tests validate-security-audit-not-append-only-fixed; tests validate-security-audit-not-append-only-moved; tests validate-security-audit-not-append-only-moved-fixed; tests validate-security-duties-unseparated; tests validate-security-duties-unseparated-fixed; tests validate-security-hashed-at-rest; tests validate-security-internal-key-exposed; tests validate-security-internal-key-exposed-fixed; tests validate-security-object-unscoped; tests validate-security-object-unscoped-fixed; tests validate-security-query-from-caller; tests validate-security-query-from-caller-fixed; tests validate-security-refusal-reveals-record; tests validate-security-refusal-reveals-record-fixed; tests validate-security-secret-unprotected; tests validate-security-secret-unprotected-fixed |
 | SA-147 | commands document; decisions ADR-247 | tests document-problems-security-tags |
 | SA-148 | enums DocumentTarget; commands document; decisions ADR-248 | tests document-books; tests document-books-gaps; tests document-brd |
-| SA-149 | enums DocumentFormat; enums DocumentTarget; commands document; decisions ADR-249; decisions ADR-250 | tests document-books-docx; tests document-diagrams-drawn-in-pdf; tests document-estate-map-markdown-only; tests document-format-books-md-refused; tests document-format-check-missing; tests document-format-from-targets; tests document-format-gaps; tests document-format-html-refused; tests document-html-draws-diagrams; tests validate-document-format |
+| SA-149 | enums DocumentFormat; enums DocumentTarget; commands document; decisions ADR-249; decisions ADR-250; decisions ADR-261 | tests document-books-docx; tests document-diagrams-drawn-in-pdf; tests document-estate-map-markdown-only; tests document-format-books-md-refused; tests document-format-check-missing; tests document-format-from-targets; tests document-format-gaps; tests document-format-html-refused; tests document-html-draws-diagrams; tests validate-document-format |
 | SA-150 | enums Rule; commands document; decisions ADR-251; decisions ADR-252; decisions ADR-253; decisions ADR-254 | tests document-requirements-scenario-problems; tests document-requirements-scenarios; tests document-techspec-scenarios; tests document-traceability-scenarios; tests validate-scenario-coverage-error; tests validate-scenario-duplicate-id; tests validate-scenario-problems; tests validate-scenario-uncovered; tests validate-scenarios |
 | SA-151 | enums Rule; commands gaps; commands merge; decisions ADR-255 | tests gaps-next-consequences; tests gaps-next-consequences-json; tests validate-question-consequences |
 | SA-152 | enums Rule; decisions ADR-256 | tests validate-writing-standard; tests validate-writing-standard-estate; tests validate-writing-standard-estate-none; tests validate-writing-standard-none; tests validate-writing-standard-places |

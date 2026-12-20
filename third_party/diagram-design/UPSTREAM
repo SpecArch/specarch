@@ -1,0 +1,9 @@
+The diagram style of SpecArch follows diagram-design, a style guide for
+technical diagrams, read at
+https://github.com/cathrynlavery/diagram-design, commit 95425dd. SpecArch
+takes its colour roles, type roles, node treatments, connector rules,
+grid and budgets as values and rules (docs/diagram-style.md). No file of
+it is copied. Licensed under the MIT licence (LICENSE).
+
+diagram-design-lib 0.1.0, an MIT TypeScript port of the same guide, was
+read as a reference for the same values. No code of it is copied.

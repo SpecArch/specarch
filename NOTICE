@@ -24,3 +24,12 @@ Mono), copyright 2016 Bigelow & Holmes Inc., licensed under the BSD 3-Clause
 licence of the Go project, through the module golang.org/x/image. The licence
 is kept in third_party/go-fonts/LICENSE. The PDF books specarch document pdf
 writes embed subsets of these fonts and name them in their front matter.
+
+The diagrams SpecArch draws follow the style of diagram-design, copyright (c)
+2025 Cathryn Lavery, licensed under the MIT licence
+(https://github.com/cathrynlavery/diagram-design). Its colour roles, type
+roles, node treatments, connector rules, grid and budgets are taken as
+values and rules (docs/diagram-style.md). Its licence is kept in
+third_party/diagram-design/LICENSE, and UPSTREAM names the commit read. The
+values were also read in diagram-design-lib 0.1.0, an MIT TypeScript port of
+the same guide; no code of it or of the guide is copied.

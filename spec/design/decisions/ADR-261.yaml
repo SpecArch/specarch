@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-261:
+    title: Every diagram SpecArch draws follows the diagram-design style, with role colours in two skins, type roles, a kind and a tag per node, rounded orthogonal connectors with masked labels, a legend, a 4px grid and a budget finding; the Mermaid text carries the kind
+    status: proposed
+    date: "2026-12-20"
+    context: |
+      The owner asked on 2026-12-20 for one diagram style: the style of
+      diagram-design, an open style guide for technical diagrams (MIT).
+      SpecArch draws diagrams in three writers. internal/diagram draws each
+      Mermaid block of a pdf (ADR-250). internal/genbpmn draws the workflow
+      SVG. The html site draws the entity SVG. Each writer has fixed
+      colours of its own. The pdf draws a shape per kind (ADR-134,
+      ADR-136), curved edges, and crow's feet on a relation (ADR-250). An
+      editor downstream copies internal/diagram, so the style goes there
+      too. The design is docs/diagram-style.md.
+    decision: |
+      1. One table of eleven role colours, in a light and a dark skin, in
+         internal/diagram. The three writers read it. The pdf uses the
+         light skin, and the white page is its paper. The SVGs use both
+         skins. A test holds each text role to 4.5:1 and each line role to
+         3:1 against its paper.
+      2. Type roles: Go Medium for a node's name, and Go Mono for a
+         sublabel, a tag, an edge label and the legend. An SVG page sets
+         its title in Instrument Serif by name, with no font file. In a
+         pdf, the document's heading above a figure is its title.
+         SpecArch's own fixed words are in upper case. A text from the
+         specification keeps its case and its length.
+      3. Each node gets one of seven treatments (focal, backend, store,
+         external, input, optional, security). The kind comes from the
+         specification's own keys. A node of the context, component,
+         deployment, network and estate diagrams carries a tag with its
+         kind. The drawing is a box with the treatment and the tag, not a
+         shape per kind. The Markdown keeps the shapes.
+      4. A flowchart carries the kinds as Mermaid classDef and class lines.
+         A classDef carries a stroke only, so a dark viewer still draws
+         it. A sequence carries them as %% class comment lines. The parser
+         reads both.
+      5. Every edge of a graph is a rounded orthogonal route with spread
+         ports and its own track. Its label is on a mask, 6 units clear of
+         the line. Where two edges cross, the less important one hops. An
+         entity relation shows its cardinality as text: 1, 0..1, 1..* or
+         0..*.
+      6. A legend strip under the drawing names the kinds that it uses.
+         Each structural size is a multiple of 4 layout units. A drawing
+         over the budget of its kind is drawn in full. specarch document
+         writes the warning diagram_budget at its element.
+      7. NOTICE names diagram-design (MIT), and its licence is kept in
+         third_party/diagram-design.
+    why: |
+      One style makes the diagrams of every document read the same way.
+      The style guide is open, and its rules are exact. Its colours keep a
+      contrast contract in both skins. Its connector rules keep each edge
+      traceable. Its budget keeps a picture small enough to read.
+      The pdf draws only from the Markdown (ADR-250). So the kind must be
+      in the Mermaid text. A class is Mermaid's own way to name a style.
+      A viewer that knows no kind still draws the shapes.
+      The Go fonts stay for the sans and the mono roles. They are already
+      embedded, and the body text of each book uses them. Go Mono has the
+      width per character that the guide's budget uses.
+      A text of the specification is an id or a name. Upper case or a cut
+      would change it, and a search would miss it. The compiler principle
+      forbids a dropped text.
+      A budget finding tells the author that a picture is too large. A
+      split would change what the document shows, so the tool does not
+      split.
+    alternatives:
+      - option: Keep the colours and the shapes of today
+        why: |
+          The owner asked for one style. The shapes of today are not in
+          the guide, and the colours have no contrast contract.
+      - option: Embed Geist and Geist Mono, as the guide uses
+        why: |
+          Two more fonts in each pdf. A diagram would then differ from the
+          text around it. The Go fonts hold the same roles.
+      - option: Draw the kind from the specification beside the Markdown
+        why: |
+          The pdf would then say something that the Markdown does not say.
+          ADR-250 forbids a second source of a diagram.
+      - option: Split a diagram over its budget
+        why: |
+          A split changes what the document shows. The author decides the
+          split in the specification, not the tool.
+      - option: Keep the crow's feet on a relation
+        why: |
+          The guide writes the cardinality as text. Text needs no legend,
+          and a search finds it.
+    consequences: |
+      Every pdf golden moves, in colour, in face and in the routes of its
+      edges. The Markdown of the context, component, deployment, network
+      and estate diagrams and of the sequences gets class lines. A viewer
+      draws them as before, with a stroke on each class. The parser reads
+      classDef, class and the %% class comment. A diagram over its budget
+      has a warning in the problems file. The editor that copies
+      internal/diagram takes the new files.
+    weighs: [QG-2, QG-3]
+    satisfies: [SA-149]
+    restsOn: [ADR-250, ADR-134, ADR-136]

@@ -9,7 +9,8 @@ diagram-design, an open style guide for technical diagrams. It has role
 colours in a light and a dark skin, and type roles. It also has node kinds
 with tags, rounded orthogonal connectors with masked labels, a legend, a
 4px grid and a complexity budget. The decision record is ADR-261,
-proposed. The build items at the end follow from it.
+proposed until the first build item marks it accepted. The build items at
+the end follow from it.
 
 The three tests of `docs/diagrams.md` apply here too. The compiler test
 (`docs/principles.md`): a diagram that breaks the style is still drawn,
@@ -23,13 +24,13 @@ everything the style needs, and a Markdown viewer still draws it.
 
 | Point | What the style needs | Decision | Status |
 |---|---|---|---|
-| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | decided; the owner chose a light pdf on 2026-12-20; the pdf's paper is an owner decision point |
+| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | decided; the owner chose a light pdf on the white page on 2026-12-20 |
 | 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | decided; the owner chose the heading as the pdf's title and the full text of a label on 2026-12-20 |
 | 3. node kinds and the tag | seven treatments and a tag chip | a kind per node from the specification's own keys; a tag word per kind | decided |
-| 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | decided; the comment is an owner decision point |
-| 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | decided; the text cardinality is an owner decision point |
-| 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | decided; the finding's place is an owner decision point |
-| 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, below | decided |
+| 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | decided; the owner chose the comment on 2026-12-20 |
+| 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | decided; the owner chose the text cardinality on 2026-12-20 |
+| 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | decided; the owner chose the document-time finding on 2026-12-20 |
+| 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, and a rule per element for the two SVGs, below | decided |
 | 8. the notice | the MIT notice of the style, and of a font when one is embedded | `NOTICE` and `third_party/diagram-design/` | done |
 
 ## Standards first
@@ -102,14 +103,16 @@ The colours that `internal/diagram/draw.go` uses today map to the roles:
 `internal/generate/site.go` all read it. The BPMN SVG writes both skins,
 the dark one under `prefers-color-scheme: dark`, as it does today. The
 site writes the roles as its CSS variables for its light and dark theme.
+So a `Path` and a `Text` carry a role and an opacity, not a colour value.
+The writer reads the value from the skin that it draws.
 
 **The pdf is light.** A pdf has one layout and no theme
 (`docs/document-formats.md`). It is printed and filed on white paper. So
 the pdf uses the light skin, and its paper is the page. The drawing gets
 no background rectangle: the guide's default is a diagram on the page with
 no container, and a grey rectangle on a white page reads as a frame.
-`Color` has no alpha. So a translucent role (`rule`, `accent-tint`, a fill
-at an opacity) is composited over the paper when it is drawn. Every
+The pdf writer has no alpha. So a translucent role (`rule`, `accent-tint`,
+a fill at an opacity) is composited over the paper when it is drawn. Every
 light text role is darker against white than against `#f5f5f5`. So each
 ratio of the contract only grows (`accent` 4.71:1 on `#f5f5f5`, about
 5.1:1 on white).
@@ -183,10 +186,10 @@ The guide has seven treatments:
 | `optional` | `ink` at 0.02 | `ink` at 0.20, dashed 4,3 | nothing yet (point 7) |
 | `security` | `accent` at 0.05 | `accent` at 0.50, dashed 4,4 | an identity provider, the sign-in step of the pages flowchart |
 
-**The tag.** A node of the context, component, deployment and network
-diagrams carries a tag chip in its top-left corner. The chip is a
-rectangle with a 2-unit radius, 12 units high, 8 units in and 6 down. Its
-stroke is the node's stroke at 0.40. Its word is in the `eyebrow` role at
+**The tag.** A node of the context, component, deployment, network,
+estate and entity diagrams carries a tag chip in its top-left corner. So
+does a step of the workflow SVG (point 7). The chip is a rectangle with a
+2-unit radius, 12 units high, 8 units in and 6 down. Its stroke is the node's stroke at 0.40. Its word is in the `eyebrow` role at
 7 units, tracked 0.08em, in the node's stroke at 0.80. The word comes from
 the kind keyword. A kind keyword is a value of the specification, the same
 in every language, so the tag is not translated:
@@ -311,7 +314,25 @@ end, in the `arrow-label` role, 10 to 12 units from the box: `1`, `N`,
 `0..1`, `1..*`. SpecArch draws crow's feet today. The drawing takes the
 text, with the exact meaning of the four Mermaid cardinalities: `||` is
 `1`, `|o` is `0..1`, `}|` is `1..*`, `}o` is `0..*`. The Markdown keeps
-Mermaid's symbols.
+Mermaid's symbols. The owner chose the text on 2026-12-20.
+
+**A sequence diagram.** `sequence.go` lays it out, not the router. Each
+message is one straight horizontal line on a row of its own. So it needs
+no turn, no port and no track. A lifeline is not an edge, so a message
+crosses it with no hop.
+
+- A call is solid with a filled head. It is `muted`, or `link` when it
+  reaches an `external`, `store` or `security` participant.
+- A return (Mermaid `-->>`) is `muted`, dashed 5,4, with a filled head.
+- A message to oneself is a loop with rounded turns, and its label is at
+  the right of the loop.
+- A label is on a mask, 6 units above its line. It sits in the first gap
+  between two lifelines that holds it.
+- A lifeline is `ink` at 0.20, dashed 3,3.
+
+The guide draws the main success response in the accent. SpecArch draws
+it as any return: the Mermaid text does not say which answer is the main
+one, and the accent then marks only the focal participant.
 
 ## 6. Legend, grid and budget
 
@@ -335,9 +356,12 @@ diagram into an overview and its details. SpecArch does not split: the
 diagram is the specification's content, and a split is a reader's choice.
 It reports the overage. `specarch document` writes one finding per
 drawing over its budget, `diagram_budget`, a warning in the problems file
-at the element the diagram draws: the entity, the operation, the
-deployment or the root. The finding names the counts and the limit. The
-drawing is still drawn in full. The counts in the examples today: 4 of 10
+at the element the diagram draws: the entities, one entity, the operation,
+the scenario, the workflow, the deployment or the root. A diagram that is
+drawn in several documents gets one finding. The finding names the counts
+and the limit. The drawing is still drawn in full. It is not a validator
+rule, so `specarch validate` does not report it. The owner chose this on
+2026-12-20. The counts in the examples today: 4 of 10
 flowcharts and 1 of 59 sequences are over, no entity diagram or state
 diagram.
 
@@ -357,6 +381,41 @@ diagram.
 | the BPMN SVG | swimlane | the lanes as zones, the roles and colours of point 1; BPMN's own shapes kept, since the file is BPMN |
 | the traceability matrix | requirement traceability | already a table with a row per requirement; the guide's columns are the same facts; no change |
 | `optional` | all | no key of the specification marks a node optional today; the treatment waits for one |
+
+**The two SVGs.** Points 1 to 6 describe the pdf. The workflow SVG and the
+site's entity SVG follow the same points, element by element:
+
+| Element | The workflow SVG (`genbpmn`) | The entity SVG (`site.go`) |
+|---|---|---|
+| role colours | both skins in its own style sheet; a lane is a zone | both skins as the site's CSS variables |
+| type roles | its title in the `title` role above the lanes; a step's name in `node-name`; its operation or its approvers in `sublabel`; a branch in `arrow-label` | the title "Entity relationship diagram" in the `title` role above the drawing; an entity's name in `node-name`; its fields in `sublabel` |
+| node kinds and tags | each step `backend`, with its step kind as the tag: `OPERATION`, `APPROVAL`, `TASK`, `WAIT` or `UNDO` | each entity `backend`, with the tag `ENTITY` |
+| connectors | the flows are orthogonal already; each turn gets the 8-unit arc, each label its mask, each crossing its hop; flows that end on one side get spread ports and a track each | the router of point 5 |
+| legend | the rule of point 6; the dashed line from a step to its undo brings a legend | the rule of point 6; all nodes are of one kind, so there is none |
+| 4px grid | each measure of its `layout.go` is a multiple of 4: a gateway 48 units, not 50, and a lane's inset 12, not 10 | the layout of `internal/diagram` is on the grid |
+| budget | no finding of its own: the technical specification draws the same workflow, and its finding is at the workflow | no finding of its own: the technical specification draws the same diagram, and its finding is at the entities |
+
+- **The entity SVG is the pdf's drawing.** The site sets the entities in a
+  grid of its own today and joins them with straight diagonal lines. It
+  takes the drawing of `internal/diagram` for the same erDiagram and
+  writes it as SVG. So one router serves both, and one test holds both.
+  The `Drawing` gains the bounds of each node, so each box keeps its link
+  to its entity. The drawing shows every field, where the site stops at 14
+  today. It has no mark for an optional field, because the erDiagram has
+  none. The entity's entry, where the box links to, says which fields are
+  required.
+- **The workflow SVG keeps BPMN's shapes.** An event is a circle, a
+  gateway is a diamond, and BPMN's marker in it says its kind. So these
+  carry no tag. A step has a tag, since BPMN draws every step as the same
+  box. A flow leaves a gateway at a corner of its diamond, as BPMN draws
+  it, so the 8-unit distance from a corner does not apply there. The
+  `.bpmn` file takes the same positions and the plain waypoints, because
+  BPMN DI has no arc and no hop.
+- **The faces of an SVG.** An SVG ships no font file. The sans roles use
+  `system-ui, sans-serif`, and the mono roles use
+  `ui-monospace, monospace`. The layout measures the text in the Go fonts,
+  so each text of the entity SVG has a `textLength`. It keeps a wider face
+  inside its box.
 
 ## 8. The notice
 
@@ -378,6 +437,7 @@ own paragraph and its licence in `third_party/fonts/`.
 - A split of a diagram over its budget (point 6).
 - Geist and Geist Mono: the Go fonts already hold the sans and mono roles
   (point 2).
+- The accent on the main success response of a sequence (point 5).
 - Upper case and the 14-character cut on texts from the specification
   (point 2).
 
@@ -401,19 +461,21 @@ builds where a rule is added, the goldens it moves and a history entry.
    over every generated block finds no diagonal segment, no shared track,
    no mask on a node and no port nearer than 8 units to a corner.
 4. **The legend, the grid and the budget.** Add the legend strip, the grid
-   rounding and the `diagram_budget` finding. Done when a drawing over its
-   budget has the warning at its element, and the examples' counts above
-   are reproduced.
-5. **The SVG writers.** Move `genbpmn` and the site's entity SVG to the
-   table, in both skins. Done when both SVGs pass the contrast test in
-   light and dark.
+   rounding and the `diagram_budget` finding of `specarch document`. Done
+   when a drawing over its budget has the warning at its element, and the
+   examples' counts above are reproduced.
+5. **The SVG writers.** Move `genbpmn` to the style, as point 7 says. Draw
+   the site's entity SVG from `internal/diagram`. Done when both SVGs pass
+   the contrast test in light and dark, when the connector test of item 3
+   passes on both (the gateways' corners apart), and when each entity box
+   still links to its entity.
 6. **Downstream.** An editor that copies `internal/diagram` takes the new
    files after item 3. This repository only names the files to copy.
 
 ## The owner's decision points
 
-The owner decided points 1, 6 and 7 on 2026-12-20, each as recommended.
-Points 2 to 5 are open.
+The owner decided all seven points on 2026-12-20, each as recommended. No
+point is open.
 
 1. **The pdf's title** (point 2): the document's heading above the figure
    is the title (recommended, as the guide's page H1 is), or each figure
@@ -421,15 +483,19 @@ Points 2 to 5 are open.
    and repeats the heading. Decided by the owner: the heading is the title.
 2. **The sequence's kind as a comment** (point 4): `%% class` comments
    (recommended), or no kind in a sequence. A comment is read only by
-   SpecArch. No kind leaves the participants of a sequence plain.
+   SpecArch. No kind leaves the participants of a sequence plain. Decided
+   by the owner: the `%% class` comments.
 3. **The budget finding** (point 6): a document-time warning in the
    problems file (recommended), or a validator rule in both builds with a
    case in `spec/tests/`. The rule costs more and runs on every validate.
-   The document-time warning runs only where a diagram is drawn.
+   The document-time warning runs only where a diagram is drawn. Decided
+   by the owner: the document-time warning `diagram_budget`, not a
+   validator rule.
 4. **Text cardinality** (point 5): the guide's text (recommended), or the
-   crow's feet SpecArch draws today.
+   crow's feet SpecArch draws today. Decided by the owner: the text.
 5. **The pdf's paper** (point 1): the white page as the paper
-   (recommended), or the guide's `#f5f5f5` behind each figure.
+   (recommended), or the guide's `#f5f5f5` behind each figure. Decided by
+   the owner: the white page.
 6. **The case of a label** (point 2): a text from the specification keeps
    its case and its length (recommended), or every edge label is in upper
    case and cut to 14 characters, as the guide says. The guide's form

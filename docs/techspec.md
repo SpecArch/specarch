@@ -23991,7 +23991,11 @@ Alternatives not taken: Keep the colours and the shapes of today: The owner aske
 the guide, and the colours have no contrast contract. Embed Geist and Geist Mono, as the guide uses: Two more fonts in each pdf. A diagram would then differ from the
 text around it. The Go fonts hold the same roles. Draw the kind from the specification beside the Markdown: The pdf would then say something that the Markdown does not say.
 ADR-250 forbids a second source of a diagram. Split a diagram over its budget: A split changes what the document shows. The author decides the
-split in the specification, not the tool. Keep the crow's feet on a relation: The guide writes the cardinality as text. Text needs no legend,
+split in the specification, not the tool. Report the budget as a validator rule: The rule must be in both builds, with a case in spec/tests, and
+it runs on every validate. The document-time warning is made
+where the diagram is drawn. Give a sequence no kind: Mermaid has no class in a sequence. With no kind, every
+participant of a sequence looks the same. Keep the site's own grid for the entity SVG: The site would then need a second router for the same diagram,
+with its own tests. Keep the crow's feet on a relation: The guide writes the cardinality as text. Text needs no legend,
 and a search finds it.
 
 Context: The owner asked on 2026-12-20 for one diagram style: the style of
@@ -24003,9 +24007,12 @@ colours of its own. The pdf draws a shape per kind (ADR-134,
 ADR-136), curved edges, and crow's feet on a relation (ADR-250). An
 editor downstream copies internal/diagram, so the style goes there
 too. The design is docs/diagram-style.md.
-On 2026-12-20 the owner decided three points of the design. The pdf
-stays light. The document's heading above a figure is its title. A
-text from the specification keeps its case and its full length.
+On 2026-12-20 the owner decided the seven open points of the design.
+The pdf stays light, and its paper is the white page. The document's
+heading above a figure is its title. A text from the specification
+keeps its case and its full length. A sequence carries its kinds as
+%% class comments. The budget finding is a document-time warning,
+not a validator rule. A cardinality is text, not crow's feet.
 
 Decision: 1. One table of eleven role colours, in a light and a dark skin, in
    internal/diagram. The three writers read it. The pdf uses the
@@ -24036,8 +24043,13 @@ Decision: 1. One table of eleven role colours, in a light and a dark skin, in
 6. A legend strip under the drawing names the kinds that it uses.
    Each structural size is a multiple of 4 layout units. A drawing
    over the budget of its kind is drawn in full. specarch document
-   writes the warning diagram_budget at its element.
-7. NOTICE names diagram-design (MIT), and its licence is kept in
+   writes the warning diagram_budget at its element, in the problems
+   file. specarch validate does not report it.
+7. The html site writes the drawing of internal/diagram as its
+   entity SVG. The workflow SVG keeps the shapes of BPMN. It takes
+   the colours, the type roles, a tag per step, the rounded turns,
+   the masked labels, the legend and the grid.
+8. NOTICE names diagram-design (MIT), and its licence is kept in
    third_party/diagram-design.
 
 Consequences: Every pdf golden moves, in colour, in face and in the routes of its

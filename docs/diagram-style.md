@@ -8,9 +8,8 @@ is the design that gives all of them one style. The style is the one of
 diagram-design, an open style guide for technical diagrams. It has role
 colours in a light and a dark skin, and type roles. It also has node kinds
 with tags, rounded orthogonal connectors with masked labels, a legend, a
-4px grid and a complexity budget. The decision record is ADR-261,
-proposed until the first build item marks it accepted. The build items at
-the end follow from it.
+4px grid and a complexity budget. The decision record is ADR-261. The
+build items at the end follow from it.
 
 The three tests of `docs/diagrams.md` apply here too. The compiler test
 (`docs/principles.md`): a diagram that breaks the style is still drawn,
@@ -24,13 +23,13 @@ everything the style needs, and a Markdown viewer still draws it.
 
 | Point | What the style needs | Decision | Status |
 |---|---|---|---|
-| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | decided; the owner chose a light pdf on the white page on 2026-12-20 |
-| 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | decided; the owner chose the heading as the pdf's title and the full text of a label on 2026-12-20 |
-| 3. node kinds and the tag | seven treatments and a tag chip | a kind per node from the specification's own keys; a tag word per kind | decided |
-| 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | decided; the owner chose the comment on 2026-12-20 |
+| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | built in `internal/diagram` and the pdf; the SVGs wait for build item 5 |
+| 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | built in the pdf; the serif title waits for build item 5 |
+| 3. node kinds and the tag | seven treatments and a tag chip | a kind per node from the specification's own keys; a tag word per kind | built |
+| 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | built |
 | 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | decided; the owner chose the text cardinality on 2026-12-20 |
-| 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | decided; the owner chose the document-time finding on 2026-12-20 |
-| 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, and a rule per element for the two SVGs, below | decided |
+| 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | built; the legend's arrow samples wait for the router (point 5) |
+| 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, and a rule per element for the two SVGs, below | built for each kind in the pdf; the rules for the two SVGs wait for build item 5 |
 | 8. the notice | the MIT notice of the style, and of a font when one is embedded | `NOTICE` and `third_party/diagram-design/` | done |
 
 ## Standards first
@@ -83,6 +82,11 @@ takes the eleven roles with the guide's values:
 | `accent` | `#bf4520` | `#f08a59` | the focal node, at most two per drawing |
 | `accent-tint` | `accent` at 0.08 | `accent` at 0.10 | the fill of the focal node |
 | `link` | `#2e5aa8` | `#739fdf` | a call to another system |
+| `card` | `#ffffff` | `#393e53` | the fill of a `backend` node |
+
+The guide writes the `backend` fill as white in the light skin and as
+`paper-2` in the dark skin. SpecArch gives that fill a role of its own,
+`card`, so that one table gives each treatment in both skins.
 
 The colours that `internal/diagram/draw.go` uses today map to the roles:
 
@@ -179,7 +183,7 @@ The guide has seven treatments:
 | Treatment | Fill | Stroke | Used for |
 |---|---|---|---|
 | `focal` | `accent-tint` | `accent` | the system this specification describes; at most two per drawing |
-| `backend` | white | `ink` | a service, a package, a page, a step, a state, an entity, a proxy, a module of the estate, an operation in a delegation chain |
+| `backend` | `card` | `ink` | a service, a package, a page, a step, a state, an entity, a proxy, a module of the estate, an operation in a delegation chain |
 | `store` | `ink` at 0.05 | `muted` | a database, a message broker, a file store, a channel |
 | `external` | `ink` at 0.03 | `ink` at 0.30 | another system: a dependency of kind `system`, a client of kind `service`, a library, a module outside the estate |
 | `input` | `muted` at 0.10 | `soft` | a person: a role's holder, `anyone` for a public entry; the client side of a sequence |
@@ -191,8 +195,19 @@ estate, delegation chain and entity diagrams carries a tag chip in its
 top-left corner. So do the sign-in node of the pages flowchart, the
 dependencies of a workflow and a step of the workflow SVG (point 7). The
 chip is a rectangle with a 2-unit radius, 12 units high, 8 units in and 6
-down. Its stroke is the node's stroke at 0.40. Its word is in the
-`eyebrow` role at 7 units, tracked 0.08em, in the node's stroke at 0.80.
+down. Its stroke and its word follow the guide's table of tags:
+
+| Treatment | Stroke of the chip | Colour of the word |
+|---|---|---|
+| `focal` | `accent` at 0.50 | `accent` |
+| `backend` | `ink` at 0.40 | `ink` |
+| `store` | `muted` at 0.50 | `muted` |
+| `external` | `ink` at 0.22 | `soft` |
+| `input` | `soft` at 0.40 | `soft` |
+| `optional` | `ink` at 0.22 | `soft` |
+| `security` | `accent` at 0.50 | `accent` |
+
+The word is in the `eyebrow` role at 7 units, tracked 0.08em.
 The word comes from the kind keyword. A kind keyword is a value of the
 specification, the same in every language, so the tag is not translated.
 
@@ -390,8 +405,8 @@ zones, 6 nodes and 8 paths in a deployment. Over the budget it splits a
 diagram into an overview and its details. SpecArch does not split: the
 diagram is the specification's content, and a split is a reader's choice.
 It reports the overage. `specarch document` writes one finding per
-drawing over its budget, `diagram_budget`, a warning in the problems file
-at the element the diagram draws:
+element whose drawings go over their budget, `diagram_budget`, a warning
+in the problems file at the element the diagram draws:
 
 | Diagram | Element of the finding |
 |---|---|
@@ -410,9 +425,12 @@ the finding of the module map with the estate's other problems. A diagram
 that is drawn in several documents gets one finding. The finding names the counts
 and the limit. The drawing is still drawn in full. It is not a validator
 rule, so `specarch validate` does not report it. The owner chose this on
-2026-12-20. The counts in the examples today: 4 of 10
-flowcharts and 1 of 59 sequences are over, no entity diagram or state
-diagram.
+2026-12-20. The counts in the examples: two drawings are over, the
+context diagram (10 nodes) and the pages flowchart (25 nodes, 26 arrows)
+of library-lending. No sequence, entity diagram or state diagram is
+over. SpecArch's own technical specification has one more, its component
+diagram. The finding names each count with its limit, for example
+`the pages flowchart has 25 nodes (budget 9) and 26 arrows (budget 12)`.
 
 ## 7. Kinds with no upstream guide
 

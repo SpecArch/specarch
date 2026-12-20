@@ -205,6 +205,7 @@ public enum Rule: String, CaseIterable, Sendable {
     case gateSignoff = "gate_signoff"
     case scopeLock = "scope_lock"
     case changeRequestCheck = "change_request_check"
+    case diagramBudget = "diagram_budget"
 }
 
 /// Whether a diagnostic makes the file invalid.

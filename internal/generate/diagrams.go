@@ -746,7 +746,7 @@ func handlerLogic(d *doc, o operation, impls []Implementation) {
 		var stopped []string
 		for _, fn := range fns {
 			d.para(fmt.Sprintf(tr("**%s**, %s lines %s to %s."), str(fn, "name"), str(fn, "file"), str(fn, "firstLine"), str(fn, "lastLine")))
-			d.block(handlerFlowchart(fn))
+			d.diagram(rec, fmt.Sprintf("the flowchart of %s", str(fn, "name")), false, handlerFlowchart(fn))
 			d.block("```go\n" + str(fn, "source") + "\n```\n")
 			walkStepNodes(items(fn, "steps"), func(st *yaml.Node) {
 				if str(st, "kind") == "call" && str(st, "stopped") != "" {
@@ -1588,7 +1588,7 @@ func deploymentPicture(d *doc, root *yaml.Node, name string, dep *yaml.Node) {
 	if !usesServerKeys(dep) && !hasNetwork(dep) {
 		return
 	}
-	d.block(deploymentDiagram(root, name, dep))
+	d.diagram(dep, "the deployment diagram", true, deploymentDiagram(root, name, dep))
 	if hasNetwork(dep) {
 		d.para(tr("The servers by zone, with the links allowed between them on their ports; a dependency no server of the deployment is stands apart, not reached."))
 		return

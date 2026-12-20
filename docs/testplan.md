@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1168 design tests, 607 golden and 561 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1169 design tests, 608 golden and 561 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1168 design tests, 607 golden and 561 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1164 |
+| system | 1165 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1390,6 +1390,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - Given: a specification whose fragments lack the marks of its problems and hold the mark of a problem that is fixed, beside current problems files
 - When: document problems is run with --check
 - Then: it writes nothing, names each fragment whose marks are not the ones it would write as differing, and the problems files, whose lines the marks would move, and exits 1
+
+#### document-problems-diagram-budget
+
+Scenario: golden; level: system; verifies SA-149.
+
+- Given: a specification with nine entities, one over the budget of eight entities in a drawing
+- When: document problems is run
+- Then: problems.txt and problems.sarif hold one diagram_budget warning at the entities, which names 9 entities and the budget of 8, and it exits 0
 
 #### document-problems-implementation-broken
 
@@ -9461,7 +9469,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-727 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+728 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -9920,6 +9928,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-149 | acceptance 5 | golden | SA-149 names no harm |
 | requirement SA-149 | acceptance 6 | golden | SA-149 names no harm |
 | requirement SA-149 | acceptance 7 | golden | SA-149 names no harm |
+| requirement SA-149 | acceptance 8 | golden | SA-149 names no harm |
 | requirement SA-32 | acceptance 1 | golden | SA-32 names no harm |
 | requirement SA-32 | acceptance 2 | golden | SA-32 names no harm |
 | requirement SA-32 | acceptance 3 | golden | SA-32 names no harm |

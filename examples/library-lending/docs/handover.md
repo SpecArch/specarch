@@ -4,7 +4,9 @@
 
 Version 0.1.0 of Library Lending. The customer builds, installs and runs production from the source. This document says what the customer receives, what stays whose responsibility, how a release is built and installed, what the hosts must provide, and how the installed system is checked and accepted. It is written for the customer's engineers and needs nothing else to be read.
 
-**Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+
+**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@specarch.yaml#/]
 
 The library's IT staff receive each release as source. They build it,
 apply its migrations and install it on the library's hosts. The vendor

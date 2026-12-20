@@ -84,7 +84,7 @@ func gatewaySection(d *doc, root *yaml.Node, name string, g *yaml.Node) {
 	if len(tests) > 0 {
 		d.para(tr("Tested by ") + joinAnd(tests) + ".")
 	}
-	d.block(gatewaySequence(root, name, g))
+	d.diagram(g, "the sequence diagram", false, gatewaySequence(root, name, g))
 }
 
 // gatewaySequence is one forwarded request: the client to the gateway,

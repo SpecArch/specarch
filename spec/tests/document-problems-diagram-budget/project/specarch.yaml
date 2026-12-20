@@ -1,0 +1,76 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0, deliveryMode: scrum }
+
+sources:
+  old-doc: { kind: document, title: The old design document, edition: "2024", author: The team }
+stakeholders:
+  owner: { description: The product owner. }
+
+problem:
+  statement: The work this case stands for takes too long by hand.
+requirements:
+  CASE-1:
+    statement: A member shall borrow at most five books.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [A sixth loan is refused.]
+    origin: stated
+    cites: [{ source: old-doc, clause: "4.2", says: "Five books at a time." }]
+stakeholdersComplete: { by: owner, date: "2026-11-03", source: old-doc }
+entities:
+  Author:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]
+  Book:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]
+  Copy:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]
+  Branch:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]
+  Member:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]
+  Loan:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]
+    satisfies: [CASE-1]
+  Hold:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]
+  Fine:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]
+  Shelf:
+    type: object
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+    required: [id]
+    primaryKey: [id]

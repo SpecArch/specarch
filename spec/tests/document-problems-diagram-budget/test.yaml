@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with nine entities, one over the budget of eight entities in a drawing"
+when: "document problems is run"
+then: "problems.txt and problems.sarif hold one diagram_budget warning at the entities, which names 9 entities and the budget of 8, and it exits 0"
+verifies: [SA-149]

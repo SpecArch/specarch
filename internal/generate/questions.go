@@ -76,6 +76,9 @@ type State struct {
 	// documents mark at their elements.
 	Marks   []Mark
 	placing *placing
+	// budget records the drawings while DiagramBudget writes the
+	// documents; nil otherwise.
+	budget *budgetRecord
 	// Site is what the html target shows that other generators make, and
 	// the problems it lists.
 	Site *SiteParts

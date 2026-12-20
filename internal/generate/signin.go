@@ -61,7 +61,7 @@ func signInSection(d *doc, root *yaml.Node) {
 	if back := str(get(si, "logout"), "backChannel"); back != "" {
 		d.para(fmt.Sprintf(tr("When the person signs out at the provider, the provider calls %s on the back channel (OpenID Connect Back-Channel Logout 1.0), which only the service clients its callers list may call."), back))
 	}
-	d.block(signInSequence(root))
+	d.diagram(si, "the sign-in sequence", false, signInSequence(root))
 }
 
 // leavingPages names the pages whose events leave for the sign-in.

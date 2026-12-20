@@ -2,7 +2,7 @@
 decisions:
   ADR-261:
     title: Every diagram SpecArch draws follows the diagram-design style, with role colours in two skins, type roles, a kind and a tag per node, rounded orthogonal connectors with masked labels, a legend, a 4px grid and a budget finding; the Mermaid text carries the kind
-    status: proposed
+    status: accepted
     date: "2026-12-20"
     context: |
       The owner asked on 2026-12-20 for one diagram style: the style of

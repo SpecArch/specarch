@@ -65,6 +65,7 @@ func runProblems(paths []string, out string, check bool, w *disk.Writer, stdout,
 				l.impls = append(l.impls, generate.Implementation{Node: doc.Root, Path: impl.Path})
 			}
 		}
+		diags = append(diags, budgetDiags(s, l.impls, validate.Chains(s, given), covered)...)
 		if out == "" && !namesOutput(l, "problems") {
 			printErrors(diags, nil, stdout, stderr)
 			fmt.Fprintln(stdout, noOutputFolder(l, "problems", "document").String())
@@ -94,6 +95,7 @@ func runProblems(paths []string, out string, check bool, w *disk.Writer, stdout,
 			}
 			s = spec.Load(in.root)
 			diags, covered = validate.CheckSpecCovered(s, given)
+			diags = append(diags, budgetDiags(s, implementationsOf(s), validate.Chains(s, given), covered)...)
 			ps = problems.Collect(s, diags, covered, folder)
 			fragments, moved = problems.Mark(s, ps, problems.Files(s, ps))
 		}
@@ -201,6 +203,18 @@ func estateFolders(inputs []input) map[string]*spec.Spec {
 	for _, in := range inputs {
 		if in.root != "" {
 			out[filepath.Clean(in.root)] = spec.Load(in.root)
+		}
+	}
+	return out
+}
+
+// implementationsOf is the specification's implementation files that
+// parse, for the drawings the documents make of them.
+func implementationsOf(s *spec.Spec) []generate.Implementation {
+	var out []generate.Implementation
+	for _, impl := range s.Implementations {
+		if doc := source.Parse(impl.Data); doc.Root != nil {
+			out = append(out, generate.Implementation{Node: doc.Root, Path: impl.Path})
 		}
 	}
 	return out

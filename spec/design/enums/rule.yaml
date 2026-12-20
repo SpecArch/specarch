@@ -208,6 +208,7 @@ enums:
       - gate_signoff
       - scope_lock
       - change_request_check
+      - diagram_budget
     valueDescriptions:
       file_kind: a file given by name is neither `specarch.yaml` nor `*.specarch-implementation.yaml`, is part of a specification that should be checked as a whole, or its root key does not match its name
       yaml_syntax: an entry of the file, or the file as a whole, is not well-formed YAML; the entries that parse are still read (ADR-080)
@@ -411,4 +412,5 @@ enums:
       gate_signoff: "as a warning, at a gate sign-off record: no gate or a name that is not a gate, no signoff with by and date, a signer that is not a stakeholder, no sign-off of the gate in front of it on or before its date, or no locked files; and, at its place, every finding of the shape of a gate sign-off record (the schema, the file name, the YAML), such as a date that is not a date, none of which is an error (ADR-259)"
       scope_lock: "as a warning, at the latest sign-off of each gate: a locked file whose digest changed, a locked file removed, or a file added to a locked stage after the sign-off, with no approved change request that names it in lockedFiles, is decided on or after the sign-off and whose waitsFor gate is signed off, where no request covers a file of a sign-off with no date that can be read; a locked path outside the specification's folder; a locked file or stage folder that cannot be read, with the error text (ADR-260)"
       change_request_check: "as a warning, at a key of a change request that the delivery modes add: a risk, scheduleImpactDays, waitsFor or lockedFiles that breaks the schema, such as a text where a number stands; in a waterfall specification also an effort or a decision that breaks the schema, and an approved change request with no decision; the key is kept and is not an error (ADR-259)"
+      diagram_budget: "as a warning, from document and problems only: a drawing of a document that has more than 9 nodes or 12 arrows, more than 5 lifelines in a sequence, more than 8 entities, or more than 3 zones, 6 nodes or 8 paths in a deployment or network diagram. The finding is at the element the drawing shows. The drawing is still drawn in full. The validator makes no such finding (docs/diagram-style.md, point 6)"
     satisfies: [SA-2, SA-3, SA-4, SA-5, SA-6, SA-9, SA-10, SA-11, SA-12, SA-13, SA-17, SA-18, SA-23, SA-24, SA-27, SA-29, SA-41, SA-42, SA-47, SA-48, SA-49, SA-50, SA-62, SA-63, SA-67, SA-68, SA-69, SA-73, SA-77, SA-82, SA-83, SA-84, SA-88, SA-91, SA-93, SA-109, SA-114, SA-126, SA-129, SA-140, SA-141, SA-146, SA-150, SA-151, SA-152, SA-153, SA-154, SA-155, SA-156]

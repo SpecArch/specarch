@@ -397,7 +397,7 @@ func Handover(root *yaml.Node, relRoot string, impls []Implementation, state *St
 				if links, ports := linkSentences(dep.Value); links != "" || ports != "" {
 					d.para(links)
 					d.para(ports)
-					d.block(networkDiagram(root, dep.Key.Value, dep.Value))
+					d.diagram(dep.Value, "the network diagram", true, networkDiagram(root, dep.Key.Value, dep.Value))
 				}
 				infrastructureTable(d, get(dep.Value, "infrastructure"))
 				if servers := items(dep.Value, "servers"); len(servers) > 0 {

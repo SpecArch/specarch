@@ -73,6 +73,7 @@ type doc struct {
 	questions               []question            // the open questions, for Open paragraphs and draft notices
 	changes                 []openChange          // the open change requests, shown at the elements they name
 	pointerOf               map[*yaml.Node]string // every mapping's pointer, to find the questions about it
+	budget                  *budgetRecord         // the drawings, while DiagramBudget counts them
 	marks                   []Mark                // the errors and warnings, for Problem paragraphs
 	placing                 *placing              // where the marks stand, while the document is written twice
 	withheld                *Withheld             // for a document for everyone, what it left out
@@ -96,6 +97,7 @@ func newDoc(target string, root *yaml.Node, relRoot string, impls []Implementati
 	d := &doc{sources: get(root, "sources"), decisions: get(root, "decisions"), questions: questionsOf(root), pointerOf: pointers(root), unconfirmedStakeholders: validate.StakeholdersUnconfirmed(root)}
 	if state != nil {
 		d.marks, d.placing, d.withheld = state.Marks, state.placing, state.Withheld
+		d.budget = state.budget
 		d.changes = openChangesOf(state)
 	}
 	// The elements of the implementation files are found by their file
@@ -275,7 +277,7 @@ func context(d *doc, root *yaml.Node) {
 		// names its carrier, so a specification without the keys renders
 		// as before (ADR-134).
 		d.para(tr("Who uses the system and what it reaches: a person per role, a system per calling service with the roles it holds, and the dependencies by kind with their protocol, each edge naming the operations and jobs that call it or the channel it carries."))
-		d.block(contextDiagram(root))
+		d.diagram(root, "the context diagram", false, contextDiagram(root))
 	}
 	if str(source.Child(root, "info"), "wireNames") == wirename.SnakeCase {
 		d.para(tr("Every property goes on the wire in snake_case (info.wireNames): a field this specification names dueOn is due_on in a body, a parameter's schema and a message. A parameter's own name is written as it is on the wire."))
@@ -383,7 +385,7 @@ func buildingBlocks(d *doc, root *yaml.Node, impls []Implementation) {
 		return
 	}
 	d.heading(2, tr("5. Building blocks"))
-	d.block(entityDiagram(root))
+	d.diagram(get(root, "entities"), "the entity diagram", false, entityDiagram(root))
 	for _, e := range entities {
 		d.headed("entities", e.Key.Value, d.heading(3, e.Key.Value))
 		d.para(str(e.Value, "description"))
@@ -515,7 +517,7 @@ func buildingBlocks(d *doc, root *yaml.Node, impls []Implementation) {
 	for _, i := range components {
 		d.heading(3, tr("Components: ")+str(get(i.Node, "info"), "title"))
 		d.para(fmt.Sprintf(tr("The packages of %s and which calls which, from its layout's dependsOn, with the libraries it uses apart."), i.Rel))
-		d.block(componentsDiagram(i.Node))
+		d.diagram(get(i.Node, "layout"), "the component diagram", false, componentsDiagram(i.Node))
 	}
 }
 
@@ -540,7 +542,7 @@ func runtime(d *doc, root *yaml.Node, impls []Implementation) {
 	for _, e := range states {
 		d.heading(3, tr("States of ")+e)
 		diagram, _ := stateDiagram(root, e)
-		d.block(diagram)
+		d.diagram(get(get(root, "entities"), e), "the state diagram", false, diagram)
 		var rows []row
 		for _, t := range items(get(get(root, "entities"), e), "transitions") {
 			rows = append(rows, row{fmt.Sprintf(tr("%s to %s"), str(t, "from"), str(t, "to")), t})
@@ -571,7 +573,7 @@ func runtime(d *doc, root *yaml.Node, impls []Implementation) {
 		operationDetails(d, root, o.node)
 		operationResponses(d, root, o, told)
 		d.openOperation(o, told)
-		d.block(operationSequence(root, o))
+		d.diagram(o.node, "the sequence diagram", false, operationSequence(root, o))
 		handlerLogic(d, o, impls)
 	}
 	if routes := pairs(root, "routes"); len(routes) > 0 {
@@ -610,7 +612,7 @@ func runtime(d *doc, root *yaml.Node, impls []Implementation) {
 		d.para(str(w.Value, "description"))
 		d.explain(w.Value)
 		workflowDetails(d, root, w.Key.Value, w.Value)
-		d.block(workflowFlowchart(d, root, w.Key.Value, w.Value))
+		d.diagram(w.Value, "the workflow flowchart", false, workflowFlowchart(d, root, w.Key.Value, w.Value))
 	}
 	for _, c := range cmds {
 		d.heading(3, tr("Command ")+c.Key.Value)
@@ -618,7 +620,7 @@ func runtime(d *doc, root *yaml.Node, impls []Implementation) {
 		d.explain(c.Value)
 		commandDetails(d, c.Value)
 		guardText(d, c.Value)
-		d.block(commandSequence(root, c.Key.Value, c.Value))
+		d.diagram(c.Value, "the sequence diagram", false, commandSequence(root, c.Key.Value, c.Value))
 	}
 	if len(scenarios) > 0 {
 		d.heading(3, tr("Scenarios"))
@@ -960,10 +962,10 @@ func crossCutting(d *doc, root *yaml.Node, state *State) {
 			d.explainRows(pairRows(root, "tokens"))
 			if chain := chainsDiagram(chains); chain != "" {
 				d.para(tr("The delegation chains that reach the operations with a via, as the induction through calls finds them across the modules given with this one: from the person's application at the edge, hop by hop, with the token each hop accepts and the workload identity the caller presents on each arrow."))
-				d.block(fence(chain))
+				d.diagram(get(root, "tokens"), "the delegation chain", false, fence(chain))
 			} else if chain := callChain(root); chain != "" {
 				d.para(tr("The delegation chain each operation accepts, hop by hop, with the token on each arrow: the services via names call the operation on the person's behalf, each presenting its workload identity."))
-				d.block(fence(chain))
+				d.diagram(get(root, "tokens"), "the delegation chain", false, fence(chain))
 			}
 		}
 		if se := source.Child(root, "securityEvents"); se != nil {
@@ -1070,7 +1072,7 @@ func crossCutting(d *doc, root *yaml.Node, state *State) {
 	}
 	if len(pages) > 0 {
 		d.heading(3, tr("Pages"))
-		d.block(pagesFlowchart(root))
+		d.diagram(get(root, "pages"), "the pages flowchart", false, pagesFlowchart(root))
 		if menus := pairs(root, "menus"); len(menus) > 0 {
 			d.para(tr("The menu, each entry shown to who may open its page:"))
 			menuList(d, root, menus, "")
@@ -1154,7 +1156,7 @@ func crossCutting(d *doc, root *yaml.Node, state *State) {
 	for _, f := range pairs(root, "flows") {
 		d.heading(3, tr("Flow ")+f.Key.Value)
 		d.para(str(f.Value, "description") + tr(" Done by ") + str(f.Value, "actor") + ".")
-		d.block(flowFlowchart(f.Value))
+		d.diagram(f.Value, "the flowchart", false, flowFlowchart(f.Value))
 		d.explain(f.Value)
 	}
 	if a := get(root, "accessibility"); a != nil {

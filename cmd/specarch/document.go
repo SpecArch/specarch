@@ -138,6 +138,10 @@ func (l loaded) documentInputs(target, folder string, stderr io.Writer) ([]gener
 	for _, i := range l.impls {
 		impls = append(impls, generate.Implementation{Node: i.Node, Rel: relSlash(folder, i.Path), Path: i.Path, Idioms: i.Idioms})
 	}
+	// The drawings over their budget are warned only where the documents
+	// draw them, not by validate or generate (docs/diagram-style.md,
+	// point 6).
+	l.diags = append(slices.Clip(l.diags), budgetDiags(l.spec, l.impls, l.chains, l.covered)...)
 	st := l.state()
 	st.RecordsRel = relSlash(folder, l.spec.RecordsDir)
 	st.Marks = l.marks(folder)
@@ -251,7 +255,10 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 	var plan []planned
 	if target == "techspec" {
 		for _, ce := range estates {
-			p := estatePlan(ce, specs, out)
+			p, over, ok := estatePlan(ce, specs, out)
+			if ok {
+				fmt.Fprintln(stdout, over.String())
+			}
 			plan = append(plan, p)
 			if d, ok := estateMarkdownOnly(ce, p.path, given); ok {
 				fmt.Fprintln(stdout, d.String())
@@ -983,7 +990,7 @@ func estateMarkdownOnly(ce checkedEstate, path string, given []string) (validate
 // estatePlan is the module map of an estate, written to --out or to the
 // folder docs beside the estate file, since an estate has no
 // implementation file to name one (ADR-113).
-func estatePlan(ce checkedEstate, specs []loaded, out string) planned {
+func estatePlan(ce checkedEstate, specs []loaded, out string) (p planned, over validate.Diagnostic, ok bool) {
 	folder := filepath.Join(filepath.Dir(ce.estate.Path), "docs")
 	if out != "" {
 		folder = filepath.Clean(out)
@@ -1006,5 +1013,101 @@ func estatePlan(ce checkedEstate, specs []loaded, out string) planned {
 		marks = append(marks, generate.Mark{Severity: string(d.Severity), File: relSlash(folder, d.File), Line: d.Line, Column: d.Column, Rule: string(d.Rule), Message: d.Message, ID: d.ID, Pointer: d.Path})
 	}
 	text := generate.Estate(ce.estate.Root, relSlash(folder, ce.estate.Path), modules, marks)
-	return planned{path: filepath.Join(folder, generate.EstateName), content: text}
+	if over, ok = estateBudget(ce.estate, text); ok {
+		marks = append(marks, generate.Mark{Severity: string(over.Severity), File: relSlash(folder, over.File), Line: over.Line, Column: over.Column, Rule: string(over.Rule), Message: over.Message, ID: over.ID, Pointer: over.Path})
+		text = generate.Estate(ce.estate.Root, relSlash(folder, ce.estate.Path), modules, marks)
+	}
+	return planned{path: filepath.Join(folder, generate.EstateName), content: text}, over, ok
+}
+
+// budgetDiags are the warnings for the drawings of the specification's
+// documents that go over the complexity budget of the diagram style
+// (docs/diagram-style.md, point 6), one per element whose drawings go
+// over: at the element in the file that defines it, or in the
+// implementation file for a drawing of an implementation's element,
+// placed and given its id as validate's are. The validator makes none:
+// the drawings are what the documents draw.
+func budgetDiags(s *spec.Spec, impls []generate.Implementation, chains []validate.Chain, covered []validate.Diagnostic) []validate.Diagnostic {
+	if s.Root == nil {
+		return nil
+	}
+	st := &generate.State{Missing: map[string][]string{}}
+	for _, d := range covered {
+		if d.Rule == validate.RuleSchema && strings.HasSuffix(d.Message, " is missing; add it here") {
+			st.Missing[d.Path] = append(st.Missing[d.Path], strings.TrimSuffix(d.Message, " is missing; add it here"))
+		}
+	}
+	for _, c := range chains {
+		ch := generate.Chain{Operation: c.Operation}
+		for _, h := range c.Hops {
+			ch.Hops = append(ch.Hops, generate.Hop(h))
+		}
+		st.Chains = append(st.Chains, ch)
+	}
+	for _, r := range s.Records {
+		if doc := source.Parse(r.Data); doc.Root != nil {
+			st.Records = append(st.Records, doc.Root)
+		}
+	}
+	nodes := map[string]*yaml.Node{}
+	for _, i := range impls {
+		nodes[i.Path] = i.Node
+	}
+	var ds []validate.Diagnostic
+	for _, o := range generate.DiagramBudget(s.Root, impls, st) {
+		d := validate.Diagnostic{File: s.RootFile, Line: 1, Severity: validate.Warning, Path: o.Pointer, Rule: validate.RuleDiagramBudget, Message: o.Message}
+		root := s.Root
+		if o.Implementation != "" {
+			d.File, root = o.Implementation, nodes[o.Implementation]
+		}
+		if start, value, _ := validate.Locate(root, validate.Tokens(o.Pointer)); start != nil {
+			d.Line = start.Line
+			if o.Implementation == "" {
+				file := s.Files[value]
+				if file == "" {
+					file = s.Files[start]
+				}
+				if file != "" {
+					d.File = file
+				}
+			}
+		}
+		if d.Line < 1 {
+			d.Line = 1
+		}
+		ds = append(ds, d)
+	}
+	validate.SpecPlacer(s).Place(ds)
+	return ds
+}
+
+// estateBudget is the warning for an estate whose map of references
+// between modules goes over the complexity budget, at the estate's
+// modules, placed as the estate's own problems are; ok is false when the
+// map is within it or not drawn.
+func estateBudget(e *validate.Estate, text string) (d validate.Diagnostic, ok bool) {
+	_, after, found := strings.Cut(text, "## References between modules")
+	if !found {
+		return d, false
+	}
+	start := strings.Index(after, "```mermaid")
+	if start < 0 {
+		return d, false
+	}
+	end := strings.Index(after[start+len("```mermaid"):], "```")
+	if end < 0 {
+		return d, false
+	}
+	over := generate.Over(after[start:start+len("```mermaid")+end+3], false)
+	if over == "" {
+		return d, false
+	}
+	d = validate.Diagnostic{File: e.Path, Line: 1, Severity: validate.Warning, Path: "/", Rule: validate.RuleDiagramBudget,
+		Message: fmt.Sprintf("the map of references between modules has %s%s", over, generate.BudgetAdvice)}
+	if k := source.Key(e.Root, "modules"); k != nil {
+		d.Line, d.Path = k.Line, "/modules"
+	}
+	ds := []validate.Diagnostic{d}
+	(&validate.Placer{Dir: filepath.Dir(e.Path)}).Place(ds)
+	return ds[0], true
 }

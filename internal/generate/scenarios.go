@@ -84,7 +84,7 @@ func (d *doc) scenarios(root *yaml.Node, level int) {
 						cell(str(st, "description")), cell(stepExercises(st)), cell(str(st, "result")))
 				}
 				d.blank()
-				d.block(scenarioSequence(root, s.Value))
+				d.diagram(s.Value, "the sequence diagram", false, scenarioSequence(root, s.Value))
 			}
 			if by := provers[id]; len(by) > 0 {
 				d.para(tr("Proved by ") + strings.Join(by, ", ") + ".")

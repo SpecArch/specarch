@@ -672,54 +672,99 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 			low, high = math.Min(low, l), math.Max(high, h)
 		}
 	}
+	// fitsAt says whether point u may take the line t: in its rank's
+	// order, gapDummy clear of its neighbours and inside the drawing.
+	fitsAt := func(u int, t float64) bool {
+		keep := moved[u]
+		defer func() { moved[u] = keep }()
+		moved[u] = t - lineCross(vs[u])
+		l, h := extent(u)
+		r := ranks[vs[u].rank]
+		i := posOf[u]
+		if l < low-0.01 || h > high+0.01 {
+			return false
+		}
+		if i > 0 {
+			if _, oh := extent(r[i-1]); l < oh+gapDummy-0.01 {
+				return false
+			}
+		}
+		if i+1 < len(r) {
+			if ol, _ := extent(r[i+1]); h > ol-gapDummy+0.01 {
+				return false
+			}
+		}
+		return true
+	}
 	for ci, c := range chains {
 		last := len(c.vs) - 1
 		if last < 2 {
 			continue
 		}
-		turns := func(cs []float64) int {
-			n := 0
+		// cost counts the small jogs of a chain first (two turns less
+		// than 2*6 apart, which leaves no room for a turn's radius), then
+		// its turns. An end that follows its line costs nothing.
+		cost := func(cs []float64) (int, int) {
+			jogs, turns := 0, 0
 			for k := 0; k < last; k++ {
-				if math.Abs(cs[k+1]-cs[k]) < 0.5 || k == 0 && follows(ci, 0, cs[1]) || k == last-1 && follows(ci, last, cs[last-1]) {
+				d := math.Abs(cs[k+1] - cs[k])
+				if d < 0.5 || k == 0 && follows(ci, 0, cs[1]) || k == last-1 && follows(ci, last, cs[last-1]) {
 					continue
 				}
-				n++
+				turns++
+				if d < 12 {
+					jogs++
+				}
 			}
-			return n
+			return jogs, turns
 		}
-		best, bestTurns := 0.0, turns(crosses[ci])
-		found := false
+		better := func(cand, cs []float64) bool {
+			cj, ct := cost(cand)
+			j, t := cost(cs)
+			return cj < j || cj == j && ct < t
+		}
+		set := func(j int, t float64) {
+			moved[c.vs[j]] = t - lineCross(vs[c.vs[j]])
+			crosses[ci][j] = t
+		}
+		// The whole chain on one line first, then each point on the line
+		// of a neighbour, while that lowers the cost.
+		var best []float64
 		for _, t := range crosses[ci] {
 			cand := append([]float64(nil), crosses[ci]...)
 			fits := true
 			for j := 1; j < last && fits; j++ {
 				cand[j] = t
-				u := c.vs[j]
-				keep := moved[u]
-				moved[u] = t - lineCross(vs[u])
-				l, h := extent(u)
-				r := ranks[vs[u].rank]
-				i := posOf[u]
-				fits = l >= low-0.01 && h <= high+0.01
-				if fits && i > 0 {
-					_, oh := extent(r[i-1])
-					fits = l >= oh+gapDummy-0.01
-				}
-				if fits && i+1 < len(r) {
-					ol, _ := extent(r[i+1])
-					fits = h <= ol-gapDummy+0.01
-				}
-				moved[u] = keep
+				fits = fitsAt(c.vs[j], t)
 			}
-			if n := turns(cand); fits && n < bestTurns {
-				best, bestTurns, found = t, n, true
+			ref := crosses[ci]
+			if best != nil {
+				ref = best
+			}
+			if fits && better(cand, ref) {
+				best = cand
 			}
 		}
-		if found {
+		for j := 1; best != nil && j < last; j++ {
+			set(j, best[j])
+		}
+		for round := 0; round < last; round++ {
+			changed := false
 			for j := 1; j < last; j++ {
-				u := c.vs[j]
-				moved[u] = best - lineCross(vs[u])
-				crosses[ci][j] = best
+				for _, t := range []float64{crosses[ci][j-1], crosses[ci][j+1]} {
+					if math.Abs(t-crosses[ci][j]) < 0.5 || !fitsAt(c.vs[j], t) {
+						continue
+					}
+					cand := append([]float64(nil), crosses[ci]...)
+					cand[j] = t
+					if better(cand, crosses[ci]) {
+						set(j, t)
+						changed = true
+					}
+				}
+			}
+			if !changed {
+				break
 			}
 		}
 	}
@@ -735,6 +780,47 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		}
 		size := crossSize(v)
 		crosses[e.chain][e.at] = spreadPorts(crossOf(v)-size/2, size, true, []float64{crosses[e.chain][next]})[0]
+	}
+	// A port that stands less than 12 from the line it meets would draw a
+	// jog with no room for a turn's radius: it moves onto that line when it
+	// keeps its order among the ports of its side, trackGap from each and
+	// inside the part of the side ports may take (portEdge from a corner,
+	// the middle half of a round or pointed side).
+	for _, key := range faceKeys {
+		ends := faces[key]
+		if len(ends) < 2 {
+			continue
+		}
+		v := vs[key[0]]
+		size := crossSize(v)
+		lo, hi := crossOf(v)-size/2+portEdge, crossOf(v)+size/2-portEdge
+		if !boxLike(v.n, across) {
+			lo, hi = crossOf(v)-size/4, crossOf(v)+size/4
+		}
+		for _, e := range ends {
+			next := e.at + 1
+			if e.at > 0 {
+				next = e.at - 1
+			}
+			at, t := crosses[e.chain][e.at], crosses[e.chain][next]
+			if d := math.Abs(t - at); d < 0.5 || d >= 12 || t < lo || t > hi {
+				continue
+			}
+			ok := true
+			for _, o := range ends {
+				if o == e {
+					continue
+				}
+				s := crosses[o.chain][o.at]
+				if math.Abs(t-s) < trackGap-0.01 || (t-s)*(at-s) < 0 {
+					ok = false
+					break
+				}
+			}
+			if ok {
+				crosses[e.chain][e.at] = t
+			}
+		}
 	}
 	// A piece whose two ends are less than half a unit apart runs
 	// straight; every other piece turns on a track of its channel.

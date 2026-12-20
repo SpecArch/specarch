@@ -334,7 +334,9 @@ lays out (flowchart, state, entity):
    is no room). Two cubic curves draw the arc, since `Path` has `C`.
    Ends on one line are joined by a straight line. No edge is diagonal.
    An edge that spans several ranks runs through its points (the dummy
-   vertices) in the same way.
+   vertices) in the same way. Where a node is too narrow for a port to
+   meet the line beside it (a box of one short word), a turn takes half of
+   the short piece, and its radius is less than 6.
 2. **Masked labels with a gap.** A label sits on a `paper` mask rectangle
    with a 2-unit radius. The mask is 6 units clear of the line: above a
    horizontal segment, beside a vertical one. The label goes beside the
@@ -352,9 +354,11 @@ lays out (flowchart, state, entity):
    comes from, so the edge runs straight. A round or a pointed side (a
    circle, a diamond, a cylinder's end) has no corner: it takes one port at
    its middle and several over its middle half, where the outline is near
-   the side's line. The points of an edge between its ports move onto one
-   line where they stand a few units apart, so the edge draws no small
-   jog.
+   the side's line. A port that stands less than 12 units from the line
+   it meets moves onto that line, if it keeps its order, 12 units from the
+   next port and 8 from a corner. The points of an edge between its ports
+   move onto one line where they stand a few units apart. So the edge
+   draws no small jog where the nodes leave room.
 5. **No edge behind a node.** A track that would pass through a node is
    moved round it.
 6. **No mask on a node.** A label whose mask would touch a node moves to

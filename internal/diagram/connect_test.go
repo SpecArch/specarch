@@ -109,6 +109,72 @@ func connectorProblems(g *Drawing) []string {
 
 func near(a, b float64) bool { return math.Abs(a-b) < 0.5 }
 
+// minTurn is the least radius of a turn where there is no room for
+// TurnRadius (docs/diagram-style.md, point 5, rule 1).
+const minTurn = 6.0
+
+// jogs names each piece between two turns that is shorter than 2*minTurn:
+// each turn takes half of it, so a shorter one leaves a turn less than
+// minTurn, a small jog.
+func jogs(g *Drawing) []string {
+	var out []string
+	for _, r := range g.routes {
+		for i := 1; i+2 < len(r.pts); i++ {
+			a, b := r.pts[i], r.pts[i+1]
+			if l := math.Abs(a.X-b.X) + math.Abs(a.Y-b.Y); l < 2*minTurn-0.01 {
+				out = append(out, fmt.Sprintf("%s->%s: a jog of %.1f between two turns at %v-%v", r.from, r.to, l, a, b))
+			}
+		}
+	}
+	return out
+}
+
+// jogCeiling is how many small jogs the layout still draws over every
+// generated block, down and across. Each stands where a node is too
+// narrow for a port to meet the line of the point beside it (a box of one
+// short word, a point kept gapDummy from its neighbour). The count may
+// fall, never rise.
+const jogCeiling = 83
+
+// TestTurnsHaveRoom holds rule 1 of point 5: a turn has a radius of 8, or
+// 6 where there is no room. The diagrams below, whose nodes leave room,
+// draw no small jog: a start dot's centre off the grid, points a few units
+// apart, and ports spread on one side. Over every generated block the
+// jogs that remain stay at most jogCeiling, each logged.
+func TestTurnsHaveRoom(t *testing.T) {
+	for name, src := range map[string]string{
+		"start dot": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> Submitted: submit\n  Submitted --> Approved: approve\n  Approved --> [*]\n",
+		"labels across": "flowchart LR\n  A[Start request] --> B{Valid?}\n  B -->|yes| C[Store record]\n  B -->|no| D[Reject with reason]\n  C --> E[(Database)]\n  C --> F[Notify user]\n",
+		"entities": "erDiagram\n  CUSTOMER ||--o{ LOAN : holds\n  LOAN ||--|{ PAYMENT : receives\n  LOAN }o--|| PRODUCT : of\n  CUSTOMER |o--o| ADDRESS : lives\n",
+	} {
+		d, err := Parse(src)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			for _, j := range jogs(d.graph(approx, dir, Fit{})) {
+				t.Errorf("%s (%s): %s", name, dir, j)
+			}
+		}
+	}
+	n := 0
+	eachBlock(t, func(p, src string) {
+		d, err := Parse(src)
+		if err != nil || d.Kind == Sequence {
+			return
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			for _, j := range jogs(d.graph(approx, dir, Fit{Width: 640, Height: 933})) {
+				t.Logf("%s (%s): %s", p, dir, j)
+				n++
+			}
+		}
+	})
+	if n > jogCeiling {
+		t.Errorf("%d small jogs over every block, more than %d", n, jogCeiling)
+	}
+}
+
 // TestConnectorRules lays out every flowchart, state diagram and entity
 // diagram of the repository across and down, and holds each to the
 // connector rules (docs/diagram-style.md, point 5; build item 3): no

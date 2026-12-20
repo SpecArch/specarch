@@ -26,6 +26,10 @@ flowchart LR
   general_ledger[/"general-ledger, not in the estate"/]
   loans -->|"customerRegistry, written against 2.4.0"| customer_registry
   loans -->|"ledger, written against 3.0.0"| general_ledger
+  classDef module stroke-width:1px
+  classDef external stroke-width:1px
+  class loans,customer_registry module
+  class general_ledger external
 ```
 
 | Module | Dependency | Specification it names | Written against |

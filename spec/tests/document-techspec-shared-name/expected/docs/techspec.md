@@ -88,6 +88,8 @@ Body of the 200 response:
 sequenceDiagram
   participant C as Client
   participant S as Reading Room
+  %% class C client
+  %% class S focal
   C->>S: GET /shelves
   S-->>C: 200 object
 ```

@@ -54,6 +54,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lockers
+  %% class C client
+  %% class S focal
   C->>S: POST /parcels
   S-->>C: 201 
 ```
@@ -247,6 +249,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lockers
+  %% class C client
+  %% class S focal
   C->>S: POST /lockers/sweep
   S-->>C: 200 
 ```

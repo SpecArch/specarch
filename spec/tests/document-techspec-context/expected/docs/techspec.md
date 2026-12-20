@@ -35,6 +35,22 @@ flowchart LR
   dependency_eventBus -.->|"card.blocked"| system
   channel_desk_notes>"desk.notes (channel)"]
   system -.-> channel_desk_notes
+  classDef focal stroke:#bf4520,stroke-width:2px
+  classDef person stroke-width:1px
+  classDef external stroke-width:1px
+  classDef identityProvider stroke-dasharray:4 3
+  classDef database stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef fileStore stroke-width:1px
+  classDef channel stroke-width:1px
+  class system focal
+  class person_librarian person
+  class client_ledger_batch,dependency_ledger external
+  class dependency_tokenIssuer identityProvider
+  class dependency_catalogueStore database
+  class dependency_eventBus messageBroker
+  class dependency_statementDrop fileStore
+  class channel_desk_notes channel
 ```
 
 ### Channels

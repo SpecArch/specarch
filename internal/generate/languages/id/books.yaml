@@ -23,6 +23,7 @@ translations:
   "State diagram of %s.": "State diagram %s."
   "Entity diagram of %s.": "Diagram entity %s."
   "Sequence diagram between %s.": "Sequence diagram antara %s."
+  "Legend: %s.": "Legenda: %s."
   "%s, version %s": "%s, versi %s"
   "not approved": "belum di-approve"
   "a draft: %s concern it (%s)": "masih draft: %s menyangkut buku ini (%s)"

@@ -114,6 +114,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Shop
+  %% class C client
+  %% class S focal
   C->>S: GET /orders
   S-->>C: 200 list of Order
 ```
@@ -150,6 +152,9 @@ sequenceDiagram
   participant C as Client
   participant S as Shop
   participant Q1 as order.events
+  %% class C client
+  %% class S focal
+  %% class Q1 channel
   C->>S: POST /orders/{orderId}/pay
   S-->>Q1: OrderPaid
   S-->>C: 200 Order

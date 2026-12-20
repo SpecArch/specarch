@@ -67,6 +67,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: GET /invoices
   S-->>C: 200 
 ```
@@ -89,6 +91,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: DELETE /invoices/{invoiceId}
   S-->>C: 204 
 ```
@@ -129,6 +133,10 @@ The delegation chain each operation accepts, hop by hop, with the token on each 
 ```mermaid
 flowchart LR
     middleware -->|transaction| deleteInvoice
+  classDef external stroke-width:1px
+  classDef operation stroke-width:1px
+  class middleware external
+  class deleteInvoice operation
 ```
 
 ### Security events

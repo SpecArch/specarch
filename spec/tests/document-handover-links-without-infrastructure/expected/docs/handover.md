@@ -90,6 +90,10 @@ flowchart LR
   server_till["till, service, till.shop.example"]
   server_db[("db, database, db.shop.internal:5432")]
   server_till -->|"5432 postgresql"| server_db
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  class server_till service
+  class server_db database
 ```
 
 | Server | Description |

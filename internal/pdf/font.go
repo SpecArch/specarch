@@ -11,6 +11,7 @@ import (
 	"golang.org/x/image/font/gofont/gobold"
 	"golang.org/x/image/font/gofont/gobolditalic"
 	"golang.org/x/image/font/gofont/goitalic"
+	"golang.org/x/image/font/gofont/gomedium"
 	"golang.org/x/image/font/gofont/gomono"
 	"golang.org/x/image/font/gofont/goregular"
 	"golang.org/x/image/font/sfnt"
@@ -26,6 +27,7 @@ const (
 	italic
 	boldItalic
 	mono
+	medium // a node's name in a diagram (docs/diagram-style.md, point 2)
 	faces
 )
 
@@ -40,6 +42,7 @@ var fontData = [faces]struct {
 	italic:     {"GoItalic", goitalic.TTF},
 	boldItalic: {"GoBoldItalic", gobolditalic.TTF},
 	mono:       {"GoMono", gomono.TTF},
+	medium:     {"GoMedium", gomedium.TTF},
 }
 
 // metrics are what layout needs of a face, read once per program: the

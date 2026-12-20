@@ -758,6 +758,10 @@ flowchart LR
     library_golang_org_x_sys["golang.org/x/sys v0.50.0"]
     library_analyzer["analyzer 14.4.0"]
   end
+  classDef package stroke-width:1px
+  classDef library stroke-width:1px
+  class package_cmd_specarch,package_schema,package_idioms,package_internal_extract,package_internal_ooxml,package_internal_xlsx,package_internal_facts,package_third_party_typescript_go,package_readers,package_readers_dart,package_internal_canonical,package_internal_source,package_internal_spec,package_cmd_specarch_gen_sql,package_internal_gensql,package_cmd_specarch_gen_seed,package_internal_genseed,package_cmd_specarch_gen_sqlc,package_internal_gensqlc,package_cmd_specarch_gen_scripts,package_internal_genscripts,package_internal_xref,package_internal_ownership,package_internal_mark,package_internal_typerows,package_cmd_specarch_gen_openapi,package_internal_genopenapi,package_cmd_specarch_gen_go_dxlib,package_cmd_specarch_gen_bpmn,package_cmd_specarch_gen_register,package_internal_genregister,package_cmd_specarch_gen_deploy,package_internal_gendeploy,package_internal_genbpmn,package_cmd_specarch_gen_ui,package_internal_genui,package_cmd_specarch_gen_ui_typescript,package_internal_genuits,package_cmd_specarch_gen_ui_swiftui,package_internal_genswiftui,package_cmd_specarch_gen_ui_vue_htm,package_internal_genvuehtm,package_internal_genscreens,package_internal_literal,package_internal_gendxlib,package_cmd_specarch_gen_tests_go,package_cmd_specarch_gen_tests_swift,package_cmd_specarch_gen_tests_dart,package_internal_gentests,package_internal_testpackage,package_internal_semver,package_internal_diff,package_internal_approval,package_internal_expr,package_internal_generate,package_internal_refine,package_internal_problems,package_internal_validate package
+  class library_github_com_santhosh_tekuri_jsonschema_v6,library_golang_org_x_text,library_golang_org_x_image,library_go_yaml_in_yaml_v3,library_cel_dev_cel_go,library_cel_dev_expr,library_github_com_antlr4_go_antlr_v4,library_google_golang_org_protobuf,library_google_golang_org_genproto_googleapis_api,library_google_golang_org_genproto_googleapis_rpc,library_golang_org_x_exp,library_github_com_microsoft_typescript_go,library_github_com_ledongthuc_pdf,library_github_com_go_json_experiment_json,library_github_com_zeebo_xxh3,library_github_com_klauspost_cpuid_v2,library_golang_org_x_sync,library_golang_org_x_sys,library_analyzer library
 ```
 
 ## 6. Runtime view
@@ -830,6 +834,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: approve <paths>
   P->>F: read {paths}
   P->>F: read <output>/<target>.md
@@ -895,6 +902,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: capabilities
   P->>F: read PATH
   P-->>U: exit status 0, 2
@@ -1063,6 +1073,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: check <specification> <dumps>
   P->>F: read {specification}
   P->>F: read {dumps}
@@ -1186,6 +1199,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: compare <folder> <implementations>
   P->>F: read {folder}
   P->>F: read {implementations}
@@ -1289,6 +1305,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: decide <question> <folder>
   P->>F: read {folder}
   P->>F: write design/decisions/<ID>.yaml
@@ -1333,6 +1352,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: decision why <decision> <folder>
   P->>F: read {folder}
   P-->>U: exit status 0, 1, 2
@@ -1372,6 +1394,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: decision rests <decision> <folder>
   P->>F: read {folder}
   P-->>U: exit status 0, 1, 2
@@ -1519,6 +1544,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: derive <paths>
   P->>F: read {paths}
   P->>F: write tests/<name>/test.yaml under each specification's folder
@@ -1586,6 +1614,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: diff <old> <new>
   P->>F: read {old}
   P->>F: read {new}
@@ -2183,6 +2214,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: document <target> <paths>
   P->>F: read {paths}
   P->>F: read specarch.md
@@ -4463,6 +4497,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: extract <source> <paths>
   P->>F: read {paths}
   P->>F: write {implementation-out}
@@ -4529,6 +4566,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: facts <language> <folder> <dump>
   P->>F: read {folder}
   P->>F: write {dump}
@@ -4647,6 +4687,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: gaps <paths>
   P->>F: read {paths}
   P->>F: read records/approvals/<version>.yaml
@@ -5000,6 +5043,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: generate <target> <paths>
   P->>F: read {paths}
   P->>F: read records/approvals/<version>.yaml
@@ -5049,6 +5095,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: guide
   P->>F: read PATH
   P-->>U: exit status 0, 2
@@ -5094,6 +5143,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: help <topic>
   P->>F: read PATH
   P-->>U: exit status 0, 2
@@ -5129,6 +5181,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: idioms <paths>
   P->>F: read {paths}
   P-->>U: exit status 0, 2
@@ -5161,6 +5216,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: idioms diff <idiom> <paths>
   P->>F: read {paths}
   P-->>U: exit status 0, 2
@@ -5215,6 +5273,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: init <folder>
   P->>F: read {folder}/specarch.yaml
   P->>F: write {folder}/specarch.yaml
@@ -5313,6 +5374,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: log <folder>
   P->>F: read {folder}
   P->>F: read records/<evidence path>
@@ -5453,6 +5517,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: log test-run <folder>
   P->>F: read {folder}
   P->>F: read records/<results path>
@@ -5519,6 +5586,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: log signoff <folder>
   P->>F: read {folder}
   P->>F: write records/gate-signoffs/GS-<n>.yaml
@@ -5584,6 +5654,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: mcp
   P->>F: read standard input
   P->>F: read PATH
@@ -5936,6 +6009,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: merge <trees>
   P->>F: read {trees}
   P->>F: write {out}/
@@ -6033,6 +6109,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: model <paths>
   P->>F: read {paths}
   P->>F: read each estate's modules, at their location
@@ -6132,6 +6211,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: plan <folder>
   P->>F: read {folder}
   P->>F: read {import}
@@ -6230,6 +6312,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: run <package>
   P->>F: read {package}
   P->>F: read {callers}
@@ -6286,6 +6371,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: skill
   P->>F: read {out}/specarch
   P->>F: write {out}/specarch/SKILL.md
@@ -6402,6 +6490,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: try <name> <folder>
   P->>F: read {folder}
   P->>F: read {file}
@@ -6483,6 +6574,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: upgrade <paths>
   P->>F: read {paths}
   P->>F: write every file of each specification read, the implementation files, idioms and records beside it, and an estate named
@@ -6543,6 +6637,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: validate <paths>
   P->>F: read {paths}
   P->>F: read records/ beside each specification's folder
@@ -6562,6 +6659,8 @@ Standard output: The program version, then one line for specifications, one for 
 sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
+  %% class U person
+  %% class P focal
   U->>P: version
   P-->>U: exit status 0
 ```

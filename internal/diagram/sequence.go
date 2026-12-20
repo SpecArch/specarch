@@ -5,11 +5,11 @@ import (
 	"sort"
 )
 
+// The sizes of a sequence, in layout units.
 const (
-	partMax    = 110.0
-	messageMax = 200.0
-	noteMax    = 220.0
-	seqSize    = 7.5
+	partMax    = 148.0
+	messageMax = 268.0
+	noteMax    = 292.0
 )
 
 // sequence lays a sequence diagram out: a box per participant at the top
@@ -26,14 +26,14 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 	for i, p := range d.Participants {
 		at[p.ID] = i
 		g.Names = append(g.Names, p.Label)
-		lines[i] = wrap(m, p.Label, nodeSize, true, partMax)
-		ws[i] = widest(m, lines[i], nodeSize, true) + 2*padX
-		hs[i] = float64(len(lines[i]))*nodeSize*lead + 2*padY
+		lines[i] = wrap(m, p.Label, nodeSize, NodeName, partMax)
+		ws[i] = grid(widest(m, lines[i], nodeSize, NodeName) + 2*padX)
+		hs[i] = grid(float64(len(lines[i]))*nodeSize*lead + 2*padY)
 		boxH = math.Max(boxH, hs[i])
 	}
 	gaps := make([]float64, max(n-1, 0))
 	for k := range gaps {
-		gaps[k] = (ws[k]+ws[k+1])/2 + 18
+		gaps[k] = (ws[k]+ws[k+1])/2 + 24
 	}
 	type need struct {
 		lo, hi int
@@ -48,8 +48,8 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 		}
 		switch {
 		case s.Note:
-			texts[i] = wrap(m, s.Text, seqSize, false, noteMax)
-			w := widest(m, texts[i], seqSize, false) + 12
+			texts[i] = wrap(m, s.Text, noteSize, NoteText, noteMax)
+			w := widest(m, texts[i], noteSize, NoteText) + 16
 			switch s.Place {
 			case "left of":
 				if lo > 0 {
@@ -65,14 +65,14 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 				}
 			}
 		case lo == hi:
-			texts[i] = wrap(m, s.Text, seqSize, false, messageMax)
-			w := widest(m, texts[i], seqSize, false) + 34
+			texts[i] = wrap(m, s.Text, labelSize, ArrowLabel, messageMax)
+			w := widestTracked(m, texts[i], labelSize, ArrowLabel, labelTrack) + 40
 			if lo < n-1 {
 				needs = append(needs, need{lo, lo + 1, w})
 			}
 		default:
-			texts[i] = wrap(m, s.Text, seqSize, false, messageMax)
-			needs = append(needs, need{lo, hi, widest(m, texts[i], seqSize, false) + 24})
+			texts[i] = wrap(m, s.Text, labelSize, ArrowLabel, messageMax)
+			needs = append(needs, need{lo, hi, widestTracked(m, texts[i], labelSize, ArrowLabel, labelTrack) + 28})
 		}
 	}
 	sort.SliceStable(needs, func(i, j int) bool { return needs[i].hi-needs[i].lo < needs[j].hi-needs[j].lo })
@@ -93,44 +93,55 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 		xs[0] = ws[0] / 2
 	}
 	for k := 1; k < n; k++ {
-		xs[k] = xs[k-1] + gaps[k-1]
+		// Each box's origin on the 4-unit grid, never nearer than its gap.
+		xs[k] = math.Ceil((xs[k-1]+gaps[k-1]-ws[k]/2)/4-1e-9)*4 + ws[k]/2
 	}
 
 	// The steps, down the page.
-	y := boxH + 14
+	y := boxH + 16
 	ys := make([]float64, len(d.Steps))
 	for i, s := range d.Steps {
-		th := float64(len(texts[i])) * seqSize * lead
 		ys[i] = y
 		switch {
 		case s.Note:
-			y += th + 8 + 10
+			y += grid(float64(len(texts[i]))*noteSize*lead+8) + 12
 		case s.From == s.To:
-			y += th + 3 + 12 + 12
+			y += float64(len(texts[i]))*labelSize*lead + 6 + 16 + 16
 		default:
-			y += th + 3 + 12
+			y += float64(len(texts[i]))*labelSize*lead + 6 + 16
 		}
+		y = grid(y)
 	}
 	bottom := y + 4
 
 	// Lifelines and the boxes at the top and the bottom.
 	for i := range d.Participants {
-		g.path(Path{Segs: polyline([]Point{{xs[i], boxH}, {xs[i], bottom}}), Stroke: col(groupEdg), Width: 0.6, Dash: true})
+		g.path(Path{Segs: polyline([]Point{{xs[i], boxH}, {xs[i], bottom}}), Stroke: tint(Ink, 0.20), Width: 1, Dash: []float64{3, 3}})
 	}
 	for i := range d.Participants {
 		for _, top := range []float64{0, bottom} {
 			bx := xs[i] - ws[i]/2
-			g.path(Path{Segs: rounded(bx, top+(boxH-hs[i])/2, ws[i], hs[i], 3), Fill: col(headFill), Stroke: col(nodeEdge), Width: 0.8})
-			g.centred(m, lines[i], xs[i], top+boxH/2, nodeSize, true, ink)
+			lk := looks[Backend]
+			if c, ok := classOf(d.Participants[i].Class); ok {
+				lk = looks[c.Treatment]
+			}
+			fill, edge := lk.fill, lk.stroke
+			by := top + (boxH-hs[i])/2
+			g.path(Path{Segs: rounded(bx, by, ws[i], hs[i], radius), Fill: paint(Paper)})
+			g.path(Path{Segs: rounded(bx, by, ws[i], hs[i], radius), Fill: &fill, Stroke: &edge, Width: 1, Dash: lk.dash})
+			g.centred(m, lines[i], xs[i], top+boxH/2, nodeSize, NodeName, Paint{Ink, 1})
 		}
 	}
 	for i, s := range d.Steps {
 		a, b := at[s.From], at[s.To]
-		th := float64(len(texts[i])) * seqSize * lead
+		th := float64(len(texts[i])) * labelSize * lead
+		if s.Note {
+			th = float64(len(texts[i])) * noteSize * lead
+		}
 		y := ys[i]
 		switch {
 		case s.Note:
-			w := widest(m, texts[i], seqSize, false) + 12
+			w := widest(m, texts[i], noteSize, NoteText) + 16
 			lo, hi := xs[min(a, b)], xs[max(a, b)]
 			var x0, x1 float64
 			switch s.Place {
@@ -145,24 +156,25 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 				span := math.Max(w, hi-lo+30)
 				x0, x1 = c-span/2, c+span/2
 			}
-			g.path(Path{Segs: rect(x0, y, x1-x0, th+8), Fill: col(noteFill), Stroke: col(noteEdge), Width: 0.6})
-			g.centred(m, texts[i], (x0+x1)/2, y+(th+8)/2, seqSize, false, ink)
+			nh := grid(th + 8)
+			g.path(Path{Segs: rounded(x0, y, x1-x0, nh, 4), Fill: paint(Paper2), Stroke: paint(Rule), Width: 0.8})
+			g.centred(m, texts[i], (x0+x1)/2, y+nh/2, noteSize, NoteText, Paint{Ink, 1})
 		case a == b:
 			x := xs[a]
-			ay := y + th + 3
-			g.Texts = append(g.Texts, textLines(m, texts[i], x+6, y, seqSize)...)
-			g.path(Path{Segs: polyline([]Point{{x, ay}, {x + 26, ay}, {x + 26, ay + 12}, {x + 1, ay + 12}}), Stroke: col(line), Width: 0.8, Dash: s.Dashed})
+			ay := y + th + 6
+			g.Texts = append(g.Texts, textLines(texts[i], x+8, y)...)
+			g.path(Path{Segs: polyline([]Point{{x, ay}, {x + 32, ay}, {x + 32, ay + 16}, {x + 1, ay + 16}}), Stroke: paint(Muted), Width: 1.2, Dash: edgeDash(s.Dashed)})
 			if s.Head {
-				g.arrowHead(Point{x + 26, ay + 12}, Point{x + 1, ay + 12}, line)
+				g.arrowHead(Point{x + 32, ay + 16}, Point{x + 1, ay + 16}, Paint{Muted, 1})
 			}
 		default:
 			x0, x1 := xs[a], xs[b]
-			ay := y + th + 3
-			g.centred(m, texts[i], (x0+x1)/2, y+th/2, seqSize, false, ink)
+			ay := y + th + 6
+			g.centredTracked(m, texts[i], (x0+x1)/2, y+th/2, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
 			end := x1 - math.Copysign(1, x1-x0)
-			g.path(Path{Segs: polyline([]Point{{x0, ay}, {end, ay}}), Stroke: col(line), Width: 0.8, Dash: s.Dashed})
+			g.path(Path{Segs: polyline([]Point{{x0, ay}, {end, ay}}), Stroke: paint(Muted), Width: 1.2, Dash: edgeDash(s.Dashed)})
 			if s.Head {
-				g.arrowHead(Point{x0, ay}, Point{end, ay}, line)
+				g.arrowHead(Point{x0, ay}, Point{end, ay}, Paint{Muted, 1})
 			}
 		}
 	}
@@ -170,15 +182,15 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 	return g
 }
 
-// textLines are lines of text from (x, top), left-aligned.
-func textLines(m Measure, lines []string, x, top, size float64) []Text {
+// textLines are lines of an arrow's label from (x, top), left-aligned.
+func textLines(lines []string, x, top float64) []Text {
 	var out []Text
-	y := top + size*0.95
+	y := top + labelSize*0.95
 	for _, l := range lines {
 		if l != "" {
-			out = append(out, Text{X: x, Y: y, Size: size, Color: ink, S: l})
+			out = append(out, Text{X: x, Y: y, Size: labelSize, Type: ArrowLabel, Paint: Paint{Soft, 1}, Track: labelTrack, S: l})
 		}
-		y += size * lead
+		y += labelSize * lead
 	}
 	return out
 }

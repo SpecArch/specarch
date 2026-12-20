@@ -361,3 +361,27 @@ func TestSubsetKeepsGlyphs(t *testing.T) {
 		t.Errorf("%d of %d glyphs are empty; all but A, .notdef and A's components should be", empty, n)
 	}
 }
+
+// TestTrackedTextResetsSpacing: Tc is part of the graphics state and
+// outlives ET, so a tracked text of a diagram sets it back to 0, and the
+// body text after it keeps its own spacing.
+func TestTrackedTextResetsSpacing(t *testing.T) {
+	m, err := fonts()
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := &emitter{b: newBook(Options{}, m)}
+	for f := range e.used {
+		e.used[f] = map[uint16]rune{}
+	}
+	var s bytes.Buffer
+	e.text(&s, mono, 6, rgb{}, 0.5, 10, 10, "TAG")
+	e.text(&s, regular, 10, rgb{}, 0, 10, 30, "body")
+	out := s.String()
+	if !strings.Contains(out, "0.5 Tc") || !strings.Contains(out, "Tj 0 Tc ET") {
+		t.Errorf("the tracked text sets no spacing or does not set it back to 0:\n%s", out)
+	}
+	if strings.Count(out, "Tc") != 2 {
+		t.Errorf("the untracked text writes a spacing of its own:\n%s", out)
+	}
+}

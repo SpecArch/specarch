@@ -2300,18 +2300,26 @@ func acceptedTokenOf(root, op *yaml.Node) string {
 // client of the identity module is drawn by its name.
 func callChain(root *yaml.Node) string {
 	var b strings.Builder
+	var callers, ops classes
 	for _, o := range operations(root) {
 		for _, caller := range strs(o.node, "via") {
 			if _, ptr, ok := strings.Cut(caller, "#"); ok {
 				caller = strings.TrimPrefix(ptr, tr("/clients/"))
 			}
 			fmt.Fprintf(&b, "    %s -->|%s| %s\n", mermaidID(caller), acceptedTokenOf(root, o.node), o.id)
+			callers.add(mermaidID(caller), "external")
+			ops.add(o.id, "operation")
 		}
 	}
 	if b.Len() == 0 {
 		return ""
 	}
-	return tr("flowchart LR\n") + b.String()
+	for _, id := range ops.nodes["operation"] {
+		if !callers.seen[id] {
+			callers.add(id, "operation")
+		}
+	}
+	return tr("flowchart LR\n") + b.String() + callers.String()
 }
 
 // chainsDiagram draws the chains the induction found: the person at the
@@ -2319,6 +2327,7 @@ func callChain(root *yaml.Node) string {
 // the next hop accepts and the proof the caller presents.
 func chainsDiagram(chains []Chain) string {
 	var b strings.Builder
+	var cl classes
 	seen := map[string]bool{}
 	line := func(s string) {
 		if !seen[s] {
@@ -2334,6 +2343,10 @@ func chainsDiagram(chains []Chain) string {
 			return fmt.Sprintf("%s[\"%s %s\"]", mermaidID(h.Module+"_"+h.Operation), h.Module, h.Operation)
 		}
 		line(fmt.Sprintf(tr("    person([\"a person\"]) -->|%s| %s\n"), c.Hops[0].Token, node(c.Hops[0])))
+		cl.add("person", "person")
+		for _, h := range c.Hops {
+			cl.add(mermaidID(h.Module+"_"+h.Operation), "operation")
+		}
 		for i := 1; i < len(c.Hops); i++ {
 			label := c.Hops[i].Token
 			if p := c.Hops[i-1].Proof; p != "" {
@@ -2345,5 +2358,5 @@ func chainsDiagram(chains []Chain) string {
 	if b.Len() == 0 {
 		return ""
 	}
-	return tr("flowchart LR\n") + b.String()
+	return tr("flowchart LR\n") + b.String() + cl.String()
 }

@@ -76,6 +76,9 @@ sequenceDiagram
   actor A1 as member
   actor A2 as clerk
   participant S as Case
+  %% class A1 person
+  %% class A2 person
+  %% class S focal
   A2->>S: 1. listLoans (GET /loans)
   S->>S: Loan: Nothing changes, the loans are read
   S-->>A2: The two loans are listed.

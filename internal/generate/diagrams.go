@@ -165,6 +165,14 @@ func operationSequence(root *yaml.Node, o operation) string {
 	for i, dep := range calls {
 		fmt.Fprintf(&b, tr("  participant D%d as %s\n"), i+1, callLabel(dep))
 	}
+	participantClass(&b, "C", "client")
+	participantClass(&b, "S", "focal")
+	for _, ch := range chOrder {
+		participantClass(&b, channels[ch], "channel")
+	}
+	for i, dep := range calls {
+		participantClass(&b, fmt.Sprintf("D%d", i+1), dependencyClass(root, calledDependency(dep)))
+	}
 	request := fmt.Sprintf("%s %s", strings.ToUpper(o.method), o.path)
 	if streamDirection(o.node) == "upload" {
 		request += tr(", the file streamed")
@@ -224,6 +232,11 @@ func commandSequence(root *yaml.Node, name string, c *yaml.Node) string {
 	if files {
 		b.WriteString(tr("  participant F as Files\n"))
 	}
+	participantClass(&b, "U", "person")
+	participantClass(&b, "P", "focal")
+	if files {
+		participantClass(&b, "F", "fileStore")
+	}
 	args := []string{name}
 	for _, a := range items(c, "arguments") {
 		args = append(args, "<"+str(a, "name")+">")
@@ -261,6 +274,7 @@ func pagesFlowchart(root *yaml.Node) string {
 		// navigate: signIn leaves the application for the provider (ADR-182).
 		fmt.Fprintf(&b, tr("  signIn{{\"sign-in at %s\"}}\n"), mermaidText(str(si, "provider")))
 	}
+	var cl classes
 	for _, p := range pages {
 		if str(p.Value, "kind") != "task" {
 			continue
@@ -322,6 +336,10 @@ func pagesFlowchart(root *yaml.Node) string {
 			}
 		}
 	}
+	if get(root, "signIn") != nil {
+		cl.add("signIn", "identityProvider")
+	}
+	b.WriteString(cl.String())
 	return fence(b.String())
 }
 
@@ -526,6 +544,7 @@ func workflowFlowchart(d *doc, root *yaml.Node, name string, w *yaml.Node) strin
 	refused, failed := false, false
 	drawn := map[string]bool{}
 	var deps, calledBy []string
+	var cl classes
 	for i, st := range steps {
 		index[str(st, "name")] = i
 		at := []string{"workflows", name, "steps", fmt.Sprint(i)}
@@ -587,6 +606,7 @@ func workflowFlowchart(d *doc, root *yaml.Node, name string, w *yaml.Node) strin
 							label += ", " + p
 						}
 						deps = append(deps, dependencyShape(id, mermaidText(label), kind))
+						cl.add(id, kindClass(kind))
 					}
 					edge := ""
 					if _, op, ok := strings.Cut(c, "#/operations/"); ok {
@@ -671,6 +691,7 @@ func workflowFlowchart(d *doc, root *yaml.Node, name string, w *yaml.Node) strin
 	for _, e := range calledBy {
 		b.WriteString(e)
 	}
+	b.WriteString(cl.String())
 	return fence(b.String())
 }
 
@@ -1029,6 +1050,8 @@ func contextDiagram(root *yaml.Node) string {
 	b.WriteString(tr("flowchart LR\n"))
 	system := "system"
 	fmt.Fprintf(&b, "  %s[\"%s\"]\n", system, mermaidText(str(get(root, "info"), "title")))
+	var cl classes
+	cl.add(system, "focal")
 	// An application client is the way a person reaches the system, drawn
 	// on the person's edge, not as a node.
 	through := ""
@@ -1047,15 +1070,18 @@ func contextDiagram(root *yaml.Node) string {
 		}
 		id := "person_" + mermaidID(r.Key.Value)
 		fmt.Fprintf(&b, tr("  %s([\"%s (person)\"])\n"), id, mermaidText(r.Key.Value))
+		cl.add(id, "person")
 		fmt.Fprintf(&b, "  %s%s %s\n", id, through, system)
 	}
 	if public {
 		b.WriteString(tr("  person_anyone([\"anyone (person)\"])\n"))
+		cl.add("person_anyone", "person")
 		fmt.Fprintf(&b, tr("  person_anyone%s %s\n"), through, system)
 	}
 	for _, c := range services {
 		id := "client_" + mermaidID(c.Key.Value)
 		fmt.Fprintf(&b, tr("  %s[\"%s (system, as %s)\"]\n"), id, mermaidText(c.Key.Value), mermaidText(strings.Join(strs(c.Value, "roles"), ", ")))
+		cl.add(id, "external")
 		fmt.Fprintf(&b, "  %s --> %s\n", id, system)
 	}
 	// Who calls each dependency, who emits on each channel and which jobs
@@ -1123,6 +1149,7 @@ func contextDiagram(root *yaml.Node) string {
 			}
 			id := "dependency_" + mermaidID(dep.Key.Value)
 			fmt.Fprintf(&b, "  %s\n", dependencyShape(id, label, kind))
+			cl.add(id, kindClass(kind))
 			if names := callers[dep.Key.Value]; len(names) > 0 {
 				fmt.Fprintf(&b, "  %s -->|\"%s\"| %s\n", system, mermaidText(fewNames(names)), id)
 			}
@@ -1142,6 +1169,7 @@ func contextDiagram(root *yaml.Node) string {
 		if len(carriers) == 0 {
 			id := "channel_" + mermaidID(ch.Key.Value)
 			fmt.Fprintf(&b, tr("  %s>\"%s (channel)\"]\n"), id, name)
+			cl.add(id, "channel")
 			if consumers[ch.Key.Value] {
 				fmt.Fprintf(&b, "  %s -.-> %s\n", id, system)
 			}
@@ -1160,6 +1188,7 @@ func contextDiagram(root *yaml.Node) string {
 			}
 		}
 	}
+	b.WriteString(cl.String())
 	return fence(b.String())
 }
 
@@ -1208,6 +1237,10 @@ func componentsDiagram(impl *yaml.Node) string {
 		}
 		fmt.Fprintf(&b, "  %s[\"%s\"]\n", "package_"+mermaidID(l.Key.Value), label)
 	}
+	var cl classes
+	for _, l := range layout {
+		cl.add("package_"+mermaidID(l.Key.Value), "package")
+	}
 	for _, l := range layout {
 		for _, to := range strs(l.Value, "dependsOn") {
 			if keys[to] && to != l.Key.Value {
@@ -1219,9 +1252,11 @@ func componentsDiagram(impl *yaml.Node) string {
 		b.WriteString(tr("  subgraph libraries\n"))
 		for _, l := range libs {
 			fmt.Fprintf(&b, tr("    library_%s[\"%s %s\"]\n"), mermaidID(l.Key.Value), mermaidText(l.Key.Value), mermaidText(str(l.Value, "version")))
+			cl.add("library_"+mermaidID(l.Key.Value), "library")
 		}
 		b.WriteString(tr("  end\n"))
 	}
+	b.WriteString(cl.String())
 	return fence(b.String())
 }
 
@@ -1311,16 +1346,18 @@ func deploymentDiagram(root *yaml.Node, name string, dep *yaml.Node) string {
 		title += tr(", environment ") + env
 	}
 	fmt.Fprintf(&b, tr("  subgraph deployment_%s[\"%s\"]\n"), mermaidID(name), mermaidText(title))
+	var cl classes
 	for i, s := range servers {
-		fmt.Fprintf(&b, "    %s\n", serverNode(root, s, i))
+		fmt.Fprintf(&b, "    %s\n", serverNode(root, s, i, &cl))
 	}
 	b.WriteString(tr("  end\n"))
+	b.WriteString(cl.String())
 	return fence(b.String())
 }
 
 // serverNode is a server's node: its name, its kind or the dependency it
 // is, its URL's host and what it runs, in its kind's shape.
-func serverNode(root, s *yaml.Node, i int) string {
+func serverNode(root, s *yaml.Node, i int, cl *classes) string {
 	label := str(s, "name")
 	kind := str(s, "kind")
 	if kind == "" {
@@ -1344,7 +1381,17 @@ func serverNode(root, s *yaml.Node, i int) string {
 	if len(runs) > 0 {
 		label += tr("<br/>runs ") + strings.Join(runs, ", ")
 	}
+	cl.add(serverID(s, i), serverClass(kind))
 	return serverShape(serverID(s, i), mermaidText(label), kind)
+}
+
+// serverClass is the class of a server's kind: a service or a proxy, or
+// the class of the dependency's kind it is.
+func serverClass(kind string) string {
+	if kind == "service" || kind == "proxy" {
+		return kind
+	}
+	return kindClass(kind)
 }
 
 // hasNetwork says whether a deployment declares links or puts a server in
@@ -1412,13 +1459,14 @@ func networkDiagram(root *yaml.Node, name string, dep *yaml.Node) string {
 			placed[d] = true
 		}
 	}
+	var cl classes
 	for _, i := range inZone[""] {
-		fmt.Fprintf(&b, "  %s\n", serverNode(root, servers[i], i))
+		fmt.Fprintf(&b, "  %s\n", serverNode(root, servers[i], i, &cl))
 	}
 	for _, z := range zones {
 		fmt.Fprintf(&b, tr("  subgraph zone_%s[\"zone %s\"]\n"), mermaidID(z), mermaidText(z))
 		for _, i := range inZone[z] {
-			fmt.Fprintf(&b, "    %s\n", serverNode(root, servers[i], i))
+			fmt.Fprintf(&b, "    %s\n", serverNode(root, servers[i], i, &cl))
 		}
 		b.WriteString(tr("  end\n"))
 	}
@@ -1448,9 +1496,11 @@ func networkDiagram(root *yaml.Node, name string, dep *yaml.Node) string {
 				kind = "system"
 			}
 			fmt.Fprintf(&b, "    %s\n", dependencyShape("dependency_"+mermaidID(d.Key.Value), mermaidText(d.Key.Value), kind))
+			cl.add("dependency_"+mermaidID(d.Key.Value), kindClass(kind))
 		}
 		b.WriteString(tr("  end\n"))
 	}
+	b.WriteString(cl.String())
 	return fence(b.String())
 }
 

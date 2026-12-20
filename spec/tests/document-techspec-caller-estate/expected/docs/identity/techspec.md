@@ -34,6 +34,12 @@ flowchart LR
   dependency_bff["bff"]
   dependency_securityLog["securityLog"]
   dependency_pager["pager"]
+  classDef focal stroke:#bf4520,stroke-width:2px
+  classDef person stroke-width:1px
+  classDef external stroke-width:1px
+  class system focal
+  class person_invoice_manager person
+  class client_reporting,client_bff,client_middleware,dependency_core,dependency_middleware,dependency_bff,dependency_securityLog,dependency_pager external
 ```
 
 ### Dependencies

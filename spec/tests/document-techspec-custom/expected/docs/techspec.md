@@ -73,6 +73,8 @@ Body of the 200 response:
 sequenceDiagram
   participant C as Client
   participant S as Writing desk
+  %% class C client
+  %% class S focal
   C->>S: GET /sessions/current
   S-->>C: 200 object
 ```
@@ -95,6 +97,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Writing desk
+  %% class C client
+  %% class S focal
   C->>S: GET /documents/{id}
   S-->>C: 200 Document
 ```

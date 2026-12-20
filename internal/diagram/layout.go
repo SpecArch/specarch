@@ -42,60 +42,91 @@ type chain struct {
 	reversed bool
 }
 
+// The sizes of the layout, in layout units, each a multiple of the 4-unit
+// grid (docs/diagram-style.md, point 6).
 const (
-	padX     = 8.0
-	padY     = 5.0
-	nodeMax  = 120.0
-	labelMax = 110.0
-	gapCross = 14.0
-	gapDummy = 6.0
-	laneGap  = 26.0
-	attrSize = 7.0
-	attrRow  = 10.5
-	headRow  = 15.0
+	padX     = 12.0
+	padY     = 8.0
+	nodeMax  = 160.0
+	labelMax = 148.0
+	gapCross = 20.0
+	gapDummy = 8.0
+	laneGap  = 32.0
+	attrRow  = 12.0
+	headRow  = 28.0 // an entity's header: its tag and its name
+	tagTop   = 28.0 // the room a tag takes above a boxed node's name
+	zoneHead = 16.0 // the room a zone's name takes
+	radius   = 6.0  // the corner of a node box
 )
 
-// measureNode gives a vertex of a node its text and size.
+// boxed says whether a node is drawn as a box with the treatment of its
+// class: a node whose class SpecArch knows.
+func (n *Node) boxed() bool {
+	_, ok := classOf(n.Class)
+	return ok && n.Shape != Start && n.Shape != End && n.Shape != Table
+}
+
+// tagWidth is the width of a tag chip.
+func tagWidth(m Measure, tag string) float64 {
+	return grid(tracked(m, tag, tagSize, Eyebrow, tagTrack) + 12)
+}
+
+// measureNode gives a vertex of a node its text and size, each size on
+// the 4-unit grid.
 func measureNode(m Measure, n *Node, v *vertex) {
 	if n.Shape == Table {
 		v.lines = []string{n.ID}
-		nameW := m(n.ID, nodeSize, true) + 2*padX
+		nameW := m(n.ID, nodeSize, NodeName) + 2*(tagWidth(m, entityTag)+16)
 		for _, a := range n.Attrs {
-			v.attrW[0] = math.Max(v.attrW[0], m(a.Type, attrSize, false))
-			v.attrW[1] = math.Max(v.attrW[1], m(a.Name, attrSize, false))
-			v.attrW[2] = math.Max(v.attrW[2], m(a.Keys, attrSize, false))
+			v.attrW[0] = math.Max(v.attrW[0], m(a.Type, subSize, Sublabel))
+			v.attrW[1] = math.Max(v.attrW[1], m(a.Name, subSize, Sublabel))
+			v.attrW[2] = math.Max(v.attrW[2], m(a.Keys, subSize, Sublabel))
 		}
 		rows := v.attrW[0] + v.attrW[1] + v.attrW[2] + 2*padX + 16
-		v.w = math.Max(math.Max(nameW, rows), 60)
-		v.h = headRow + float64(len(n.Attrs))*attrRow + 3
+		v.w = grid(math.Max(math.Max(nameW, rows), 80))
+		v.h = grid(headRow + float64(len(n.Attrs))*attrRow + 4)
 		return
 	}
 	switch n.Shape {
 	case Start:
-		v.w, v.h = 11, 11
+		v.w, v.h = 12, 12
 		return
 	case End:
-		v.w, v.h = 13, 13
+		v.w, v.h = 16, 16
+		return
+	}
+	if n.boxed() {
+		c, _ := classOf(n.Class)
+		v.lines = wrap(m, n.Label, nodeSize, NodeName, nodeMax)
+		tw := widest(m, v.lines, nodeSize, NodeName)
+		th := float64(len(v.lines)) * nodeSize * lead
+		top := padY
+		w := tw + 2*padX + 8
+		if c.Tag != "" {
+			top = tagTop
+			w = math.Max(w, tagWidth(m, c.Tag)+16)
+		}
+		v.w, v.h = grid(math.Max(w, 80)), grid(top+th+padY+4)
 		return
 	}
 	max := nodeMax
 	if n.Shape == Diamond {
 		max = 80
 	}
-	v.lines = wrap(m, n.Label, nodeSize, false, max)
-	tw := widest(m, v.lines, nodeSize, false)
+	v.lines = wrap(m, n.Label, nodeSize, NodeName, max)
+	tw := widest(m, v.lines, nodeSize, NodeName)
 	th := float64(len(v.lines)) * nodeSize * lead
 	w, h := tw+2*padX, th+2*padY
 	switch n.Shape {
 	case Stadium:
 		w += h / 2
 	case Circle:
-		d := math.Max(tw, th) + 12
+		d := math.Max(tw, th) + 16
 		w, h = d, d
 	case Cylinder:
 		h += 8
 	case Subroutine:
-		w += 10
+		w += 12
 	case Diamond:
 		w, h = tw+th*1.2+24, th+tw*0.35+16
 	case Hexagon:
@@ -105,7 +136,7 @@ func measureNode(m Measure, n *Node, v *vertex) {
 	case Asymmetric:
 		w += h * 0.45
 	}
-	v.w, v.h = w, h
+	v.w, v.h = grid(w), grid(h)
 }
 
 // graph lays a flowchart, a state diagram or an entity diagram out across
@@ -249,9 +280,9 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 			p := &vertex{rank: r, lane: vs[a].lane, index: len(vs)}
 			if r == vs[a].rank+1 && e.Label != "" {
 				p.label = e
-				p.lines = wrap(m, e.Label, labelSize, false, labelMax)
-				p.w = widest(m, p.lines, labelSize, false) + 6
-				p.h = float64(len(p.lines))*labelSize*lead + 3
+				p.lines = wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
+				p.w = grid(widestTracked(m, p.lines, labelSize, ArrowLabel, labelTrack) + 8)
+				p.h = grid(float64(len(p.lines))*labelSize*lead + 4)
 			}
 			vs = append(vs, p)
 			links = append(links, link{prev, len(vs) - 1})
@@ -393,9 +424,9 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		}
 	}
 	// Place the ranks along.
-	rankGap := 16.0
+	rankGap := 24.0
 	if !across && len(d.Groups) > 0 {
-		rankGap = 24
+		rankGap = 32
 	}
 	at := 0.0
 	for r, members := range ranks {
@@ -411,11 +442,13 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		}
 		at += size
 	}
+	// A vertex's centre, with its origin on the 4-unit grid.
+	snap := func(c, size float64) float64 { return math.Round((c-size/2)/4)*4 + size/2 }
 	xy := func(v *vertex) (float64, float64) {
 		if across {
-			return v.main, v.cross
+			return snap(v.main, v.w), snap(v.cross, v.h)
 		}
-		return v.cross, v.main
+		return snap(v.cross, v.w), snap(v.main, v.h)
 	}
 
 	// A subgraph's frame holds only its own nodes: a lane whose frame
@@ -440,7 +473,7 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		}
 	}
 	sort.Ints(laneIDs)
-	title := labelSize*lead + 4
+	title := zoneHead
 	var placed []span
 	for _, l := range laneIDs {
 		var f span
@@ -464,8 +497,8 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		for moved := true; moved; {
 			moved = false
 			for _, o := range placed {
-				if f.m0 < o.m1+6 && o.m0 < f.m1+6 && f.c0+shift < o.c1+10 && o.c0 < f.c1+shift+10 {
-					shift = o.c1 + 10 - f.c0
+				if f.m0 < o.m1+8 && o.m0 < f.m1+8 && f.c0+shift < o.c1+12 && o.c0 < f.c1+shift+12 {
+					shift = o.c1 + 12 - f.c0
 					moved = true
 				}
 			}
@@ -548,7 +581,7 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 			rows := (len(members) + cols - 1) / cols
 			pad, title := 0.0, 0.0
 			if gi >= 0 {
-				pad, title = 8, labelSize*lead+4
+				pad, title = 8, zoneHead
 			}
 			fw, fh := float64(cols)*cw+2*pad, float64(rows)*ch+2*pad+title
 			if bx > 0 && bx+fw > limit {
@@ -585,12 +618,12 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		if math.IsInf(x0, 1) {
 			continue
 		}
-		title := labelSize*lead + 4
+		title := zoneHead
 		frames = append(frames, frame{x0 - 8, y0 - 8 - title, x1 - x0 + 16, y1 - y0 + 16 + title, gr.Title})
 	}
 	for _, f := range frames {
-		g.path(Path{Segs: rounded(f.x, f.y, f.w, f.h, 4), Fill: col(group), Stroke: col(groupEdg), Width: 0.6})
-		g.Texts = append(g.Texts, Text{X: f.x + 6, Y: f.y + labelSize + 3, Size: labelSize, Bold: true, Color: soft, S: f.title})
+		g.path(Path{Segs: rounded(f.x, f.y, f.w, f.h, 8), Fill: tint(Ink, 0.02), Stroke: tint(Ink, 0.20), Width: 0.8, Dash: []float64{4, 4}})
+		g.Texts = append(g.Texts, Text{X: f.x + 12, Y: f.y + 12, Size: zoneSize, Type: Eyebrow, Paint: Paint{Soft, 1}, Track: zoneTrack, S: f.title})
 	}
 
 	// The arrows, under the nodes.
@@ -621,10 +654,10 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	for ci, c := range chains {
 		pts := paths[ci]
 		segs, tail := smooth(pts)
-		p := Path{Segs: segs, Stroke: col(line), Width: 0.8, Dash: c.e.Dashed}
+		p := Path{Segs: segs, Stroke: paint(Muted), Width: 1.2, Dash: edgeDash(c.e.Dashed)}
 		g.path(p)
 		if c.e.Head {
-			g.arrowHead(tail, pts[len(pts)-1], line)
+			g.arrowHead(tail, pts[len(pts)-1], Paint{Muted, 1})
 		}
 		if d.Kind == Entity {
 			g.cardinality(pts[0], pts[1], c.e.Card[0])
@@ -632,22 +665,22 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		}
 	}
 	for _, l := range labels {
-		g.path(Path{Segs: rounded(l.x-l.v.w/2, l.y-l.v.h/2, l.v.w, l.v.h, 2), Fill: col(white)})
-		g.centred(m, l.v.lines, l.x, l.y, labelSize, false, soft)
+		g.path(Path{Segs: rounded(l.x-l.v.w/2, l.y-l.v.h/2, l.v.w, l.v.h, 2), Fill: paint(Paper)})
+		g.centredTracked(m, l.v.lines, l.x, l.y, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
 	}
 	for _, e := range loops {
 		v := vs[of[e.From]]
 		x, y, w, _ := box(v)
 		rx := x + w
 		cy := y + v.h/2
-		g.path(Path{Segs: []Seg{{'M', []Point{{rx, cy - 4}}}, {'C', []Point{{rx + 22, cy - 16}, {rx + 22, cy + 16}, {rx + 1, cy + 4}}}}, Stroke: col(line), Width: 0.8, Dash: e.Dashed})
+		g.path(Path{Segs: []Seg{{'M', []Point{{rx, cy - 4}}}, {'C', []Point{{rx + 28, cy - 20}, {rx + 28, cy + 20}, {rx + 1, cy + 4}}}}, Stroke: paint(Muted), Width: 1.2, Dash: edgeDash(e.Dashed)})
 		if e.Head {
-			g.arrowHead(Point{rx + 8, cy + 8}, Point{rx + 1, cy + 4}, line)
+			g.arrowHead(Point{rx + 10, cy + 10}, Point{rx + 1, cy + 4}, Paint{Muted, 1})
 		}
 		if e.Label != "" {
-			ls := wrap(m, e.Label, labelSize, false, labelMax)
-			lw := widest(m, ls, labelSize, false)
-			g.centred(m, ls, rx+20+lw/2, cy, labelSize, false, soft)
+			ls := wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
+			lw := widestTracked(m, ls, labelSize, ArrowLabel, labelTrack)
+			g.centredTracked(m, ls, rx+28+lw/2, cy, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
 		}
 	}
 
@@ -679,7 +712,7 @@ func ports(paths [][]Point, chains []chain, vs []*vertex, of map[string]int, acr
 				near = pts[len(pts)-2]
 			}
 			pts[at[1]] = clip(v, near, xy)
-			if v.n == nil || !boxLike(v.n.Shape, across) {
+			if v.n == nil || !boxLike(v.n, across) {
 				continue
 			}
 			cx, cy := xy(v)
@@ -725,8 +758,11 @@ func ports(paths [][]Point, chains []chain, vs []*vertex, of map[string]int, acr
 // boxLike says whether the sides of a shape that arrows meet, its left
 // and right across or its top and bottom down, are straight, so arrows
 // can meet it anywhere along one.
-func boxLike(s Shape, across bool) bool {
-	switch s {
+func boxLike(n *Node, across bool) bool {
+	if n.boxed() {
+		return true
+	}
+	switch n.Shape {
 	case Rect, Rounded, Subroutine, Table:
 		return true
 	case Cylinder:
@@ -808,7 +844,7 @@ func clip(v *vertex, p Point, xy func(*vertex) (float64, float64)) Point {
 	hw, hh := v.w/2, v.h/2
 	var t float64
 	shape := Rect
-	if v.n != nil {
+	if v.n != nil && !v.n.boxed() {
 		shape = v.n.Shape
 	}
 	switch shape {
@@ -857,7 +893,7 @@ func (g *Drawing) cardinality(p, q Point, card string) {
 	px, py := -uy, ux
 	at := func(d, s float64) Point { return Point{p.X + ux*d + px*s, p.Y + uy*d + py*s} }
 	stroke := func(a, b Point) {
-		g.path(Path{Segs: polyline([]Point{a, b}), Stroke: col(line), Width: 0.8})
+		g.path(Path{Segs: polyline([]Point{a, b}), Stroke: paint(Muted), Width: 1.2})
 	}
 	many := card == "}o" || card == "o{" || card == "}|" || card == "|{"
 	zero := card == "|o" || card == "o|" || card == "}o" || card == "o{"
@@ -869,37 +905,65 @@ func (g *Drawing) cardinality(p, q Point, card string) {
 	}
 	if zero {
 		c := at(13, 0)
-		g.path(Path{Segs: ellipse(c.X, c.Y, 2.8, 2.8), Fill: col(white), Stroke: col(line), Width: 0.8})
+		g.path(Path{Segs: ellipse(c.X, c.Y, 3.5, 3.5), Fill: paint(Paper), Stroke: paint(Muted), Width: 1.2})
 	} else {
 		stroke(at(11, -4), at(11, 4))
 	}
 }
 
-// node draws a node in its shape, with its text.
+// tag draws a tag chip at the top left of a box, in the look of its
+// treatment.
+func (g *Drawing) tag(m Measure, word string, x, y float64, lk look) {
+	tw := tagWidth(m, word)
+	stroke := lk.tagStroke
+	g.path(Path{Segs: rounded(x+8, y+8, tw, 12, 2), Stroke: &stroke, Width: 0.8})
+	g.Texts = append(g.Texts, Text{X: x + 8 + (tw-tracked(m, word, tagSize, Eyebrow, tagTrack))/2, Y: y + 16.5, Size: tagSize, Type: Eyebrow, Paint: lk.tagFg, Track: tagTrack, S: word})
+}
+
+// node draws a node: a box in the treatment of its class, with its tag;
+// else in its shape, in the backend treatment, with its text.
 func (g *Drawing) node(m Measure, n *Node, v *vertex, xy func(*vertex) (float64, float64)) {
 	cx, cy := xy(v)
 	x, y, w, h := cx-v.w/2, cy-v.h/2, v.w, v.h
-	fill, edge := col(nodeFill), col(nodeEdge)
-	shape := func(s []Seg) { g.path(Path{Segs: s, Fill: fill, Stroke: edge, Width: 0.8}) }
+	lk := looks[Backend]
+	if c, ok := classOf(n.Class); ok {
+		lk = looks[c.Treatment]
+	}
+	fill, edge := lk.fill, lk.stroke
+	shape := func(s []Seg) { g.path(Path{Segs: s, Fill: &fill, Stroke: &edge, Width: 1, Dash: lk.dash}) }
+	if n.boxed() {
+		c, _ := classOf(n.Class)
+		// A paper box under a translucent fill, so nothing shows through.
+		g.path(Path{Segs: rounded(x, y, w, h, radius), Fill: paint(Paper)})
+		shape(rounded(x, y, w, h, radius))
+		top := padY
+		if c.Tag != "" {
+			g.tag(m, c.Tag, x, y, lk)
+			top = tagTop
+		}
+		g.centred(m, v.lines, cx, y+top+(h-top-padY)/2, nodeSize, NodeName, Paint{Ink, 1})
+		return
+	}
 	switch n.Shape {
 	case Start:
-		g.path(Path{Segs: ellipse(cx, cy, w/2, h/2), Fill: col(ink)})
+		g.path(Path{Segs: ellipse(cx, cy, w/2, h/2), Fill: paint(Ink)})
 		return
 	case End:
-		g.path(Path{Segs: ellipse(cx, cy, w/2, h/2), Fill: col(white), Stroke: col(ink), Width: 0.9})
-		g.path(Path{Segs: ellipse(cx, cy, w/2-2.6, h/2-2.6), Fill: col(ink)})
+		g.path(Path{Segs: ellipse(cx, cy, w/2, h/2), Fill: paint(Paper), Stroke: paint(Ink), Width: 1.2})
+		g.path(Path{Segs: ellipse(cx, cy, w/2-3.5, h/2-3.5), Fill: paint(Ink)})
 		return
 	case Table:
-		shape(rect(x, y, w, h))
-		g.path(Path{Segs: rect(x, y, w, headRow), Fill: col(headFill), Stroke: edge, Width: 0.8})
-		g.centred(m, []string{n.ID}, cx, y+headRow/2, nodeSize, true, ink)
-		ry := y + headRow
+		shape(rounded(x, y, w, h, radius))
+		g.path(Path{Segs: []Seg{{'M', []Point{{x, y + headRow}}}, {'L', []Point{{x + w, y + headRow}}}}, Stroke: paint(Ink), Width: 0.8})
+		g.tag(m, entityTag, x, y, lk)
+		g.centred(m, []string{n.ID}, cx, y+headRow/2, nodeSize, NodeName, Paint{Ink, 1})
+		ry := y + headRow + 2
 		for _, a := range n.Attrs {
-			base := ry + attrSize + 1.5
-			g.Texts = append(g.Texts, Text{X: x + padX, Y: base, Size: attrSize, Color: soft, S: a.Type})
-			g.Texts = append(g.Texts, Text{X: x + padX + v.attrW[0] + 8, Y: base, Size: attrSize, Color: ink, S: a.Name})
+			base := ry + subSize + 0.5
+			g.Texts = append(g.Texts, Text{X: x + padX, Y: base, Size: subSize, Type: Sublabel, Paint: Paint{Soft, 1}, S: a.Type})
+			g.Texts = append(g.Texts, Text{X: x + padX + v.attrW[0] + 8, Y: base, Size: subSize, Type: Sublabel, Paint: Paint{Ink, 1}, S: a.Name})
 			if a.Keys != "" {
-				g.Texts = append(g.Texts, Text{X: x + padX + v.attrW[0] + v.attrW[1] + 16, Y: base, Size: attrSize, Bold: true, Color: soft, S: a.Keys})
+				g.Texts = append(g.Texts, Text{X: x + padX + v.attrW[0] + v.attrW[1] + 16, Y: base, Size: subSize, Type: Sublabel, Paint: Paint{Accent, 1}, S: a.Keys})
 			}
 			ry += attrRow
 		}
@@ -907,7 +971,7 @@ func (g *Drawing) node(m Measure, n *Node, v *vertex, xy func(*vertex) (float64,
 	case Rect:
 		shape(rect(x, y, w, h))
 	case Rounded:
-		shape(rounded(x, y, w, h, 5))
+		shape(rounded(x, y, w, h, radius))
 	case Stadium:
 		shape(rounded(x, y, w, h, h/2))
 	case Circle:
@@ -929,12 +993,12 @@ func (g *Drawing) node(m Measure, n *Node, v *vertex, xy func(*vertex) (float64,
 			{'M', []Point{{x, y + ry}}},
 			{'C', []Point{{x, y + ry + k}, {cx - hw*kappa, y + 2*ry}, {cx, y + 2*ry}}},
 			{'C', []Point{{cx + hw*kappa, y + 2*ry}, {x + w, y + ry + k}, {x + w, y + ry}}},
-		}, Stroke: edge, Width: 0.8})
+		}, Stroke: &edge, Width: 1})
 		cy += ry / 2
 	case Subroutine:
 		shape(rect(x, y, w, h))
-		g.path(Path{Segs: polyline([]Point{{x + 5, y}, {x + 5, y + h}}), Stroke: edge, Width: 0.8})
-		g.path(Path{Segs: polyline([]Point{{x + w - 5, y}, {x + w - 5, y + h}}), Stroke: edge, Width: 0.8})
+		g.path(Path{Segs: polyline([]Point{{x + 6, y}, {x + 6, y + h}}), Stroke: &edge, Width: 1})
+		g.path(Path{Segs: polyline([]Point{{x + w - 6, y}, {x + w - 6, y + h}}), Stroke: &edge, Width: 1})
 	case Diamond:
 		shape(polygon(Point{cx, y}, Point{x + w, cy}, Point{cx, y + h}, Point{x, cy}))
 	case Hexagon:
@@ -951,7 +1015,7 @@ func (g *Drawing) node(m Measure, n *Node, v *vertex, xy func(*vertex) (float64,
 		shape(polygon(Point{x, y}, Point{x + w, y}, Point{x + w, y + h}, Point{x, y + h}, Point{x + s, cy}))
 		cx += s / 2
 	}
-	g.centred(m, v.lines, cx, cy, nodeSize, false, ink)
+	g.centred(m, v.lines, cx, cy, nodeSize, NodeName, Paint{Ink, 1})
 }
 
 // normalise moves the drawing so that everything drawn starts a margin
@@ -970,13 +1034,14 @@ func (g *Drawing) normalise(m Measure) {
 	}
 	for _, t := range g.Texts {
 		see(t.X, t.Y-t.Size)
-		see(t.X+m(t.S, t.Size, t.Bold), t.Y+t.Size*0.3)
+		see(t.X+tracked(m, t.S, t.Size, t.Type, t.Track), t.Y+t.Size*0.3)
 	}
 	if math.IsInf(x0, 1) {
 		return
 	}
+	// The shift keeps every origin on the 4-unit grid.
 	const margin = 2.0
-	dx, dy := margin-x0, margin-y0
+	dx, dy := math.Ceil((margin-x0)/4)*4, math.Ceil((margin-y0)/4)*4
 	for i := range g.Paths {
 		for j := range g.Paths[i].Segs {
 			for k := range g.Paths[i].Segs[j].Pts {
@@ -989,5 +1054,5 @@ func (g *Drawing) normalise(m Measure) {
 		g.Texts[i].X += dx
 		g.Texts[i].Y += dy
 	}
-	g.W, g.H = x1-x0+2*margin, y1-y0+2*margin
+	g.W, g.H = x1+dx+margin, y1+dy+margin
 }

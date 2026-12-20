@@ -52,6 +52,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Desk
+  %% class C client
+  %% class S focal
   C->>S: GET /desk
   S-->>C: 200 
 ```
@@ -72,6 +74,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Desk
+  %% class C client
+  %% class S focal
   C->>S: GET /health
   S-->>C: 200 
 ```

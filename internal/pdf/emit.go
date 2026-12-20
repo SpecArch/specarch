@@ -303,10 +303,10 @@ func (e *emitter) content(p *page) []byte {
 	if header == "" {
 		header = b.opt.Title
 	}
-	e.text(&s, regular, 7.5, grey, left, headerY, header)
+	e.text(&s, regular, 7.5, grey, 0, left, headerY, header)
 	fmt.Fprintf(&s, "%s RG 0.4 w %s %s m %s %s l S\n", colour(ruleGrey), num(left), num(pageH-headerY-5), num(right), num(pageH-headerY-5))
 	footer := fmt.Sprintf(b.opt.Texts.PageOf, p.n, len(b.pages))
-	e.text(&s, regular, 7.5, grey, (pageW-b.m[regular].width(footer, 7.5))/2, footerY, footer)
+	e.text(&s, regular, 7.5, grey, 0, (pageW-b.m[regular].width(footer, 7.5))/2, footerY, footer)
 	s.WriteString("EMC\n")
 	var open *mcSeq
 	artifact := false
@@ -337,7 +337,7 @@ func (e *emitter) content(p *page) []byte {
 			if o.alignRight {
 				x -= b.m[o.face].width(text, o.size)
 			}
-			e.text(&s, o.face, o.size, o.color, x, o.y, text)
+			e.text(&s, o.face, o.size, o.color, o.track, x, o.y, text)
 		case rectOp:
 			fmt.Fprintf(&s, "%s rg %s %s %s %s re f\n", colour(o.color), num(o.x), num(pageH-o.y-o.h), num(o.w), num(o.h))
 		case strokeOp:
@@ -352,7 +352,7 @@ func (e *emitter) content(p *page) []byte {
 
 // text writes a text at a baseline, as the glyphs of a face, a character
 // the face lacks as its code point.
-func (e *emitter) text(s *bytes.Buffer, f face, size float64, c rgb, x, baseline float64, text string) {
+func (e *emitter) text(s *bytes.Buffer, f face, size float64, c rgb, track, x, baseline float64, text string) {
 	if text == "" {
 		return
 	}
@@ -376,7 +376,13 @@ func (e *emitter) text(s *bytes.Buffer, f face, size float64, c rgb, x, baseline
 			}
 		}
 	}
-	fmt.Fprintf(s, "BT %s rg /F%d %s Tf %s %s Td <%s> Tj ET\n", colour(c), f, num(size), num(x), num(pageH-baseline), hex.String())
+	// Tc is part of the graphics state and outlives ET, so a tracked text
+	// sets it back to 0 after it, and the texts after it are not spaced.
+	spacing, reset := "", ""
+	if track != 0 {
+		spacing, reset = num(track)+" Tc ", " 0 Tc"
+	}
+	fmt.Fprintf(s, "BT %s rg /F%d %s Tf %s%s %s Td <%s> Tj%s ET\n", colour(c), f, num(size), spacing, num(x), num(pageH-baseline), hex.String(), reset)
 }
 
 // font writes a face as a Type 0 font over a CID font of the TrueType
@@ -435,8 +441,11 @@ func (e *emitter) font(f face) (int, error) {
 		angle = "-11"
 	}
 	stem := "80"
-	if f == bold || f == boldItalic {
+	switch f {
+	case bold, boldItalic:
 		stem = "140"
+	case medium:
+		stem = "110"
 	}
 	e.obj(t0, "<< /Type /Font /Subtype /Type0 /BaseFont /%s /Encoding /Identity-H /DescendantFonts [%d 0 R] /ToUnicode %d 0 R >>", base, cid, tu)
 	e.obj(cid, "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /%s /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor %d 0 R /CIDToGIDMap /Identity /DW 1000 /W [%s] >>", base, fd, strings.TrimSpace(w.String()))

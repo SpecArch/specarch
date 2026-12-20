@@ -31,6 +31,12 @@ flowchart LR
   system -->|"returnLoan"| dependency_feeLedger
   dependency_auditLog["auditLog"]
   system -->|"returnLoan"| dependency_auditLog
+  classDef focal stroke:#bf4520,stroke-width:2px
+  classDef person stroke-width:1px
+  classDef external stroke-width:1px
+  class system focal
+  class person_librarian,person_supervisor person
+  class dependency_feeLedger,dependency_auditLog external
 ```
 
 ### HTTP operations
@@ -116,6 +122,11 @@ sequenceDiagram
   participant D1 as feeLedger
   participant D2 as feeLedger
   participant D3 as auditLog
+  %% class C client
+  %% class S focal
+  %% class D1 external
+  %% class D2 external
+  %% class D3 external
   C->>S: POST /loans/{loanId}/return
   S->>D1: call, within PT5S
   D1-->>S: answer
@@ -146,6 +157,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: POST /loans/{loanId}/waivers
   S-->>C: 202 
 ```
@@ -175,6 +188,8 @@ flowchart LR
   s1 -.->|"postCharge"| dependency_feeLedger
   s1 -.->|"queueCharge"| dependency_feeLedger
   s1 -.->|"record"| dependency_auditLog
+  classDef external stroke-width:1px
+  class dependency_feeLedger,dependency_auditLog external
 ```
 
 ## 7. Deployment and implementation

@@ -31,6 +31,14 @@ flowchart LR
   dependency_pager["pager"]
   dependency_identityProvider{{"identityProvider, https"}}
   system -->|"finishSignIn"| dependency_identityProvider
+  classDef focal stroke:#bf4520,stroke-width:2px
+  classDef person stroke-width:1px
+  classDef external stroke-width:1px
+  classDef identityProvider stroke-dasharray:4 3
+  class system focal
+  class person_clerk,person_anyone person
+  class client_identity_provider,dependency_securityLog,dependency_pager external
+  class dependency_identityProvider identityProvider
 ```
 
 ### HTTP operations
@@ -97,6 +105,9 @@ sequenceDiagram
   participant B as Browser
   participant S as Case desk
   participant I as identityProvider
+  %% class B client
+  %% class S focal
+  %% class I identityProvider
   B->>B: navigate signIn: a new state, nonce and PKCE verifier, kept in the __Host-sign-in cookie
   B->>I: GET the discovery document at issuerUrl
   B->>I: authorisation request: code, client_id of desk-web, redirect_uri /auth/callback, openid, state, nonce, S256 challenge
@@ -134,6 +145,9 @@ sequenceDiagram
   participant C as Client
   participant S as Case desk
   participant D1 as identityProvider
+  %% class C client
+  %% class S focal
+  %% class D1 identityProvider
   C->>S: GET /auth/callback
   S->>D1: call, within PT5S
   D1-->>S: answer
@@ -159,6 +173,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case desk
+  %% class C client
+  %% class S focal
   C->>S: POST /auth/back-channel-logout
   S-->>C: 200 
 ```
@@ -183,6 +199,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case desk
+  %% class C client
+  %% class S focal
   C->>S: POST /sign-in/discovery
   S-->>C: 200 
 ```
@@ -201,6 +219,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case desk
+  %% class C client
+  %% class S focal
   C->>S: GET /cases
   S-->>C: 200 
 ```
@@ -274,6 +294,8 @@ flowchart LR
   op_findAccount(["findAccount"])
   sign_in -.->|"submit"| op_findAccount
   op_findAccount -->|"200"| signIn
+  classDef identityProvider stroke-dasharray:4 3
+  class signIn identityProvider
 ```
 
 | Page | Kind | Route | Entity | Permission | Shows |

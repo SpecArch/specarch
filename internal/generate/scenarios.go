@@ -151,6 +151,10 @@ func scenarioSequence(root *yaml.Node, scenario *yaml.Node) string {
 		fmt.Fprintf(&b, tr("  actor %s as %s\n"), actors[a], mermaidText(a))
 	}
 	fmt.Fprintf(&b, tr("  participant S as %s\n"), mermaidText(str(get(root, "info"), "title")))
+	for _, a := range order {
+		participantClass(&b, actors[a], "person")
+	}
+	participantClass(&b, "S", "focal")
 	for i, st := range steps {
 		a := actors[stepActor(scenario, st)]
 		if a == "" {

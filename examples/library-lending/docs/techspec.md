@@ -77,6 +77,16 @@ flowchart LR
   system -.-> channel_fee_waivers
   system -.->|"loan.lifecycle"| dependency_eventBus
   system -.->|"loan.overdue"| dependency_eventBus
+  classDef focal stroke:#bf4520,stroke-width:2px
+  classDef person stroke-width:1px
+  classDef external stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef channel stroke-width:1px
+  class system focal
+  class person_librarian,person_head_librarian,person_member,person_desk_supervisor,person_anyone person
+  class client_fee_ledger_batch,dependency_feeLedger external
+  class dependency_eventBus messageBroker
+  class channel_fee_waivers channel
 ```
 
 ### HTTP operations
@@ -351,6 +361,10 @@ flowchart LR
     library_github_com_go_chi_chi_v5["github.com/go-chi/chi/v5 v5.3.2"]
     library_github_com_jackc_pgx_v5["github.com/jackc/pgx/v5 v5.11.0"]
   end
+  classDef package stroke-width:1px
+  classDef library stroke-width:1px
+  class package_internal_api,package_internal_lending,package_internal_worker,package_migrations package
+  class library_github_com_oapi_codegen_oapi_codegen_v2,library_github_com_oapi_codegen_runtime,library_github_com_go_chi_chi_v5,library_github_com_jackc_pgx_v5 library
 ```
 
 ## 6. Runtime view
@@ -410,6 +424,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /books
   S-->>C: 200 list of Book
 ```
@@ -442,6 +458,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /sessions
   S-->>C: 200 
 ```
@@ -474,6 +492,8 @@ Body of the 200 response:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /sessions/current
   S-->>C: 200 object
 ```
@@ -499,6 +519,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /profile
   S-->>C: 200 Member
 ```
@@ -531,6 +553,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /sessions/second-factor
   S-->>C: 200 
 ```
@@ -563,6 +587,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /password-resets
   S-->>C: 204 
 ```
@@ -590,6 +616,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /members
   S-->>C: 200 list of Member
 ```
@@ -622,6 +650,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /members
   S-->>C: 201 Member
 ```
@@ -648,6 +678,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /members/{memberId}
   S-->>C: 200 MemberWithLoans
 ```
@@ -696,6 +728,8 @@ Body of the 201 response:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /members/{memberId}/loans
   S-->>C: 201 object
 ```
@@ -728,6 +762,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /members/{memberId}/deactivate
   S-->>C: 200 Member
 ```
@@ -756,6 +792,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /loans
   S-->>C: 200 list of Loan
 ```
@@ -801,6 +839,9 @@ sequenceDiagram
   participant C as Client
   participant S as Library Lending
   participant Q1 as loan.lifecycle
+  %% class C client
+  %% class S focal
+  %% class Q1 channel
   C->>S: POST /loans
   S-->>Q1: LoanCreated
   S-->>C: 201 Loan
@@ -844,6 +885,10 @@ sequenceDiagram
   participant S as Library Lending
   participant Q1 as loan.lifecycle
   participant D1 as feeLedger
+  %% class C client
+  %% class S focal
+  %% class Q1 channel
+  %% class D1 external
   C->>S: POST /loans/{loanId}/return
   S->>D1: call, within PT5S
   D1-->>S: answer
@@ -884,6 +929,10 @@ sequenceDiagram
   participant S as Library Lending
   participant Q1 as loan.lifecycle
   participant D1 as feeLedger
+  %% class C client
+  %% class S focal
+  %% class Q1 channel
+  %% class D1 external
   C->>S: POST /loans/{loanId}/lost
   S->>D1: call, within PT5S
   D1-->>S: answer
@@ -923,6 +972,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /loans/{loanId}/fee-waivers
   S-->>C: 202 FeeWaiverRequest
 ```
@@ -945,6 +996,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /fee-waivers
   S-->>C: 200 list of FeeWaiverRequest
 ```
@@ -973,6 +1026,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /fee-waivers/{waiverId}/waive
   S-->>C: 200 FeeWaiverRequest
 ```
@@ -1004,6 +1059,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /fee-waivers/{waiverId}/approve
   S-->>C: 200 FeeWaiverRequest
 ```
@@ -1040,6 +1097,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Library Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /fee-waivers/{waiverId}/refuse
   S-->>C: 200 FeeWaiverRequest
 ```
@@ -1102,6 +1161,9 @@ sequenceDiagram
   actor A1 as member
   actor A2 as librarian
   participant S as Library Lending
+  %% class A1 person
+  %% class A2 person
+  %% class S focal
   A2->>S: 1. createLoan (POST /loans)
   S->>S: Loan: An open loan is created, due at the end of the member's loan period
   S-->>A2: The loan is open, the book has one copy fewer available, and LoanCreated is published.
@@ -1135,6 +1197,9 @@ sequenceDiagram
   actor A1 as member
   actor A2 as librarian
   participant S as Library Lending
+  %% class A1 person
+  %% class A2 person
+  %% class S focal
   S->>S: 1. Loan: The loan's status goes from open to overdue, and the member is told
   A2->>S: 2. returnLoan (POST /loans/{loanId}/return)
   S-->>A2: The loan is returned with a late fee of 3.50 for seven days, and the copy is available again.
@@ -1449,6 +1514,14 @@ flowchart LR
     dependency_eventBus[["eventBus"]]
     dependency_feeLedger["feeLedger"]
   end
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef external stroke-width:1px
+  class server_api service
+  class server_db database
+  class dependency_eventBus messageBroker
+  class dependency_feeLedger external
 ```
 
 The servers by zone, with the links allowed between them on their ports; a dependency no server of the deployment is stands apart, not reached.
@@ -1464,6 +1537,14 @@ flowchart LR
     dependency_eventBus[["eventBus"]]
     dependency_feeLedger["feeLedger"]
   end
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef external stroke-width:1px
+  class server_api service
+  class server_db database
+  class dependency_eventBus messageBroker
+  class dependency_feeLedger external
 ```
 
 The servers by zone, with the links allowed between them on their ports; a dependency no server of the deployment is stands apart, not reached.
@@ -1487,6 +1568,14 @@ flowchart LR
   subgraph unreached_production["not a server of production"]
     dependency_feeLedger["feeLedger"]
   end
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef external stroke-width:1px
+  class server_api,server_worker service
+  class server_db database
+  class server_bus messageBroker
+  class dependency_feeLedger external
 ```
 
 The servers by zone, with the links allowed between them on their ports; a dependency no server of the deployment is stands apart, not reached.

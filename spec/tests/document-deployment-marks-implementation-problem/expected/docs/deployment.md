@@ -57,6 +57,10 @@ flowchart LR
   server_till["till, service, till.shop.example"]
   server_db[("db, database, db.shop.internal:5432")]
   server_till -->|"5432 postgresql"| server_db
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  class server_till service
+  class server_db database
 ```
 
 The servers by zone, with the links allowed between them on their ports; a dependency no server of the deployment is stands apart, not reached.

@@ -22,6 +22,10 @@ Who uses the system and what it reaches: a person per role, a system per calling
 flowchart LR
   system["Core"]
   dependency_identity{{"identity"}}
+  classDef focal stroke:#bf4520,stroke-width:2px
+  classDef identityProvider stroke-dasharray:4 3
+  class system focal
+  class dependency_identity identityProvider
 ```
 
 ### HTTP operations
@@ -72,6 +76,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Core
+  %% class C client
+  %% class S focal
   C->>S: GET /invoices
   S-->>C: 200 
 ```
@@ -94,6 +100,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Core
+  %% class C client
+  %% class S focal
   C->>S: DELETE /invoices/{invoiceId}
   S-->>C: 204 
 ```
@@ -159,6 +167,10 @@ flowchart LR
     person(["a person"]) -->|access| bff_deleteInvoice["bff deleteInvoice"]
     bff_deleteInvoice["bff deleteInvoice"] -->|transaction, spiffe| middleware_deleteInvoice["middleware deleteInvoice"]
     middleware_deleteInvoice["middleware deleteInvoice"] -->|transaction, spiffe| core_deleteInvoice["core deleteInvoice"]
+  classDef person stroke-width:1px
+  classDef operation stroke-width:1px
+  class person person
+  class bff_deleteInvoice,middleware_deleteInvoice,core_deleteInvoice operation
 ```
 
 ## 10. Quality requirements

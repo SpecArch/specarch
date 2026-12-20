@@ -184,6 +184,9 @@ sequenceDiagram
   actor A1 as member
   actor A2 as librarian
   participant S as Library Lending
+  %% class A1 person
+  %% class A2 person
+  %% class S focal
   A2->>S: 1. createLoan (POST /loans)
   S->>S: Loan: An open loan is created, due at the end of the member's loan period
   S-->>A2: The loan is open, the book has one copy fewer available, and LoanCreated is published.
@@ -217,6 +220,9 @@ sequenceDiagram
   actor A1 as member
   actor A2 as librarian
   participant S as Library Lending
+  %% class A1 person
+  %% class A2 person
+  %% class S focal
   S->>S: 1. Loan: The loan's status goes from open to overdue, and the member is told
   A2->>S: 2. returnLoan (POST /loans/{loanId}/return)
   S-->>A2: The loan is returned with a late fee of 3.50 for seven days, and the copy is available again.

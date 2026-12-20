@@ -46,6 +46,16 @@ flowchart LR
   system -.-> channel_fee_waivers
   system -.->|"loan.lifecycle"| dependency_eventBus
   system -.->|"loan.overdue"| dependency_eventBus
+  classDef focal stroke:#bf4520,stroke-width:2px
+  classDef person stroke-width:1px
+  classDef external stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef channel stroke-width:1px
+  class system focal
+  class person_librarian,person_head_librarian,person_member,person_desk_supervisor,person_anyone person
+  class client_fee_ledger_batch,dependency_feeLedger external
+  class dependency_eventBus messageBroker
+  class channel_fee_waivers channel
 ```
 <!-- specarch:end -->
 
@@ -123,6 +133,10 @@ flowchart LR
     library_github_com_go_chi_chi_v5["github.com/go-chi/chi/v5 v5.3.2"]
     library_github_com_jackc_pgx_v5["github.com/jackc/pgx/v5 v5.11.0"]
   end
+  classDef package stroke-width:1px
+  classDef library stroke-width:1px
+  class package_internal_api,package_internal_lending,package_internal_worker,package_migrations package
+  class library_github_com_oapi_codegen_oapi_codegen_v2,library_github_com_oapi_codegen_runtime,library_github_com_go_chi_chi_v5,library_github_com_jackc_pgx_v5 library
 ```
 <!-- specarch:end -->
 
@@ -153,6 +167,10 @@ sequenceDiagram
   participant S as Library Lending
   participant Q1 as loan.lifecycle
   participant D1 as feeLedger
+  %% class C client
+  %% class S focal
+  %% class Q1 channel
+  %% class D1 external
   C->>S: POST /loans/{loanId}/return
   S->>D1: call, within PT5S
   D1-->>S: answer
@@ -189,6 +207,14 @@ flowchart LR
   subgraph unreached_production["not a server of production"]
     dependency_feeLedger["feeLedger"]
   end
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef external stroke-width:1px
+  class server_api,server_worker service
+  class server_db database
+  class server_bus messageBroker
+  class dependency_feeLedger external
 ```
 <!-- specarch:end -->
 

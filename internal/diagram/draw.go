@@ -6,18 +6,19 @@ import (
 	"unicode/utf8"
 )
 
-// Measure is the width in points of a text at a size, in the bold face or
-// the regular one, as the writer that draws it sets it.
-type Measure func(text string, size float64, bold bool) float64
+// Measure is the width of a text at a size, in layout units, in the face
+// of its type role, as the writer that draws it sets it, with no tracking.
+type Measure func(text string, size float64, t Type) float64
 
-// Fit is the room a drawing should fit: its width, and the height of a
-// page. A graph is laid out across or down, whichever fits it larger.
+// Fit is the room a drawing should fit, in layout units: its width, and
+// the height of a page. A graph is laid out across or down, whichever
+// fits it larger.
 type Fit struct{ Width, Height float64 }
 
 // Color is red, green and blue from 0 to 1.
 type Color [3]float64
 
-// Point is a point in points, y growing downward.
+// Point is a point in layout units, y growing downward.
 type Point struct{ X, Y float64 }
 
 // Seg is one segment of a path: M moves, L draws a line, C a cubic curve
@@ -27,54 +28,38 @@ type Seg struct {
 	Pts []Point
 }
 
-// Path is a shape: filled, stroked or both.
+// Path is a shape: filled, stroked or both, in the paints of its roles.
+// Dash is the dash pattern of the stroke, nil for a solid one.
 type Path struct {
 	Segs   []Seg
-	Fill   *Color
-	Stroke *Color
+	Fill   *Paint
+	Stroke *Paint
 	Width  float64
-	Dash   bool
+	Dash   []float64
 }
 
-// Text is one line of text at its baseline.
+// Text is one line of text at its baseline, in the face of its type role.
+// Track is the space added after each character, in em.
 type Text struct {
 	X, Y  float64
 	Size  float64
-	Bold  bool
-	Color Color
+	Type  Type
+	Paint Paint
+	Track float64
 	S     string
 }
 
 // Drawing is a laid-out diagram: its size, its paths in the order they
 // are drawn, then its texts, and a description for a reader who cannot
-// see it.
+// see it. Kinds are the treatments and arrow kinds its legend names.
 type Drawing struct {
-	W, H  float64
-	Paths []Path
-	Texts []Text
-	Names []string // the nodes, states, entities or participants, in order
-	Kind  Kind
+	W, H   float64
+	Paths  []Path
+	Texts  []Text
+	Names  []string // the nodes, states, entities or participants, in order
+	Kind   Kind
+	Legend []string
 }
-
-var (
-	ink      = Color{0.15, 0.15, 0.18}
-	soft     = Color{0.35, 0.35, 0.4}
-	line     = Color{0.35, 0.38, 0.45}
-	nodeFill = Color{0.93, 0.95, 0.99}
-	nodeEdge = Color{0.42, 0.5, 0.68}
-	headFill = Color{0.85, 0.89, 0.96}
-	white    = Color{1, 1, 1}
-	group    = Color{0.97, 0.97, 0.94}
-	groupEdg = Color{0.7, 0.7, 0.6}
-	noteFill = Color{1, 0.97, 0.82}
-	noteEdge = Color{0.8, 0.72, 0.4}
-)
-
-const (
-	nodeSize  = 8.0
-	labelSize = 7.0
-	lead      = 1.25
-)
 
 // Draw parses a Mermaid diagram and lays it out.
 func Draw(src string, m Measure, fit Fit) (*Drawing, error) {
@@ -108,6 +93,7 @@ func (d *Diagram) Draw(m Measure, fit Fit) *Drawing {
 		out = best
 	}
 	out.Kind = d.Kind
+	out.legend(m, d.treatmentsUsed())
 	return out
 }
 
@@ -125,7 +111,7 @@ func scaleFor(g *Drawing, fit Fit) float64 {
 
 // wrap breaks a text into lines no wider than max, at spaces, and a word
 // wider than max where it fills the line.
-func wrap(m Measure, s string, size float64, bold bool, max float64) []string {
+func wrap(m Measure, s string, size float64, t Type, max float64) []string {
 	var out []string
 	for _, para := range strings.Split(s, "\n") {
 		words := strings.Fields(para)
@@ -139,7 +125,7 @@ func wrap(m Measure, s string, size float64, bold bool, max float64) []string {
 			if cur != "" {
 				try = cur + " " + w
 			}
-			if m(try, size, bold) <= max || cur == "" && m(w, size, bold) <= max {
+			if m(try, size, t) <= max || cur == "" && m(w, size, t) <= max {
 				cur = try
 				continue
 			}
@@ -147,10 +133,10 @@ func wrap(m Measure, s string, size float64, bold bool, max float64) []string {
 				out = append(out, cur)
 				cur = ""
 			}
-			for m(w, size, bold) > max && utf8.RuneCountInString(w) > 1 {
+			for m(w, size, t) > max && utf8.RuneCountInString(w) > 1 {
 				cut := 0
 				for i := range w {
-					if i > 0 && m(w[:i], size, bold) > max {
+					if i > 0 && m(w[:i], size, t) > max {
 						break
 					}
 					cut = i
@@ -171,29 +157,59 @@ func wrap(m Measure, s string, size float64, bold bool, max float64) []string {
 }
 
 // widest is the width of the widest line.
-func widest(m Measure, lines []string, size float64, bold bool) float64 {
+func widest(m Measure, lines []string, size float64, t Type) float64 {
 	w := 0.0
 	for _, l := range lines {
-		w = math.Max(w, m(l, size, bold))
+		w = math.Max(w, m(l, size, t))
+	}
+	return w
+}
+
+// tracked is the width of a text set with a tracking of track em.
+func tracked(m Measure, s string, size float64, t Type, track float64) float64 {
+	n := utf8.RuneCountInString(s)
+	if n == 0 {
+		return 0
+	}
+	return m(s, size, t) + track*size*float64(n-1)
+}
+
+// widestTracked is the width of the widest line set with a tracking.
+func widestTracked(m Measure, lines []string, size float64, t Type, track float64) float64 {
+	w := 0.0
+	for _, l := range lines {
+		w = math.Max(w, tracked(m, l, size, t, track))
 	}
 	return w
 }
 
 // centred adds lines of text centred on (cx, cy).
-func (g *Drawing) centred(m Measure, lines []string, cx, cy, size float64, bold bool, c Color) {
+func (g *Drawing) centred(m Measure, lines []string, cx, cy, size float64, t Type, p Paint) {
+	g.centredTracked(m, lines, cx, cy, size, t, 0, p)
+}
+
+// centredTracked adds lines of text set with a tracking, centred on
+// (cx, cy).
+func (g *Drawing) centredTracked(m Measure, lines []string, cx, cy, size float64, t Type, track float64, p Paint) {
 	h := float64(len(lines)) * size * lead
 	y := cy - h/2 + size*0.95
 	for _, l := range lines {
 		if l != "" {
-			g.Texts = append(g.Texts, Text{X: cx - m(l, size, bold)/2, Y: y, Size: size, Bold: bold, Color: c, S: l})
+			g.Texts = append(g.Texts, Text{X: cx - tracked(m, l, size, t, track)/2, Y: y, Size: size, Type: t, Paint: p, Track: track, S: l})
 		}
 		y += size * lead
 	}
 }
 
-func (g *Drawing) path(p Path) { g.Paths = append(g.Paths, p) }
+// edgeDash is the dash of an edge: the guide's 5,4 for a dashed one.
+func edgeDash(dashed bool) []float64 {
+	if dashed {
+		return []float64{5, 4}
+	}
+	return nil
+}
 
-func col(c Color) *Color { return &c }
+func (g *Drawing) path(p Path) { g.Paths = append(g.Paths, p) }
 
 // rect is a rectangle path.
 func rect(x, y, w, h float64) []Seg {
@@ -244,18 +260,18 @@ func rounded(x, y, w, h, r float64) []Seg {
 	}
 }
 
-// arrowHead is a filled arrowhead whose tip is at p, pointing along the
-// direction from q to p.
-func (g *Drawing) arrowHead(q, p Point, c Color) {
+// arrowHead is the guide's filled arrowhead, 8 units long and 6 wide,
+// whose tip is at p, pointing along the direction from q to p.
+func (g *Drawing) arrowHead(q, p Point, c Paint) {
 	dx, dy := p.X-q.X, p.Y-q.Y
 	l := math.Hypot(dx, dy)
 	if l == 0 {
 		return
 	}
 	ux, uy := dx/l, dy/l
-	const length, half = 6.0, 2.6
+	const length, half = 8.0, 3.0
 	bx, by := p.X-ux*length, p.Y-uy*length
-	g.path(Path{Segs: polygon(p, Point{bx - uy*half, by + ux*half}, Point{bx + uy*half, by - ux*half}), Fill: col(c)})
+	g.path(Path{Segs: polygon(p, Point{bx - uy*half, by + ux*half}, Point{bx + uy*half, by - ux*half}), Fill: &c})
 }
 
 // polyline is an open path through points.

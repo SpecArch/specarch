@@ -101,6 +101,8 @@ Body of the 200 response:
 sequenceDiagram
   participant C as Client
   participant S as Vault
+  %% class C client
+  %% class S focal
   C->>S: POST /prekey
   S-->>C: 200 object
 ```
@@ -142,6 +144,8 @@ Body of the 200 response:
 sequenceDiagram
   participant C as Client
   participant S as Vault
+  %% class C client
+  %% class S focal
   Note over C,S: in the envelope of handshake preKey
   C->>S: POST /notes, sealed
   S-->>C: 200 object, sealed
@@ -185,6 +189,8 @@ Body of the 200 response:
 sequenceDiagram
   participant C as Client
   participant S as Vault
+  %% class C client
+  %% class S focal
   C->>S: POST /attachments, the file streamed
   S-->>C: 200 object
 ```
@@ -220,6 +226,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Vault
+  %% class C client
+  %% class S focal
   C->>S: POST /attachments/download
   S-->>C: 200 the file, streamed
 ```
@@ -260,6 +268,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Vault
+  %% class C client
+  %% class S focal
   Note over C,S: in the envelope of handshake preKey
   C->>S: POST /vault/export, sealed
   S-->>C: 200 the file, streamed

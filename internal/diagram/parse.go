@@ -56,6 +56,8 @@ type Diagram struct {
 	Participants []*Participant
 	Steps        []*Step
 
+	ClassDefs []string // the classes a classDef line defines, in order
+
 	byID       map[string]*Node
 	groupNow   int   // the subgraph being read, -1 for none
 	entityOpen *Node // the entity whose attributes are being read
@@ -68,7 +70,8 @@ type Node struct {
 	Shape Shape
 	Group int // index in Groups, -1 for none
 	Attrs []Attr
-	given bool // its label or shape was given, not only its id
+	Class string // the class word a class line gives it (docs/diagram-style.md, point 4)
+	given bool   // its label or shape was given, not only its id
 }
 
 // Attr is one attribute of an entity.
@@ -87,7 +90,7 @@ type Edge struct {
 type Group struct{ ID, Title string }
 
 // Participant is a lifeline of a sequence diagram.
-type Participant struct{ ID, Label string }
+type Participant struct{ ID, Label, Class string }
 
 // Step is a message or a note of a sequence diagram, in order.
 type Step struct {
@@ -143,6 +146,14 @@ func Parse(src string) (*Diagram, error) {
 	d.groupNow = -1
 	for i := first + 1; i < len(lines); i++ {
 		t := strings.TrimSpace(lines[i])
+		if d.Kind == Sequence && strings.HasPrefix(t, "%%") {
+			if f := strings.Fields(strings.TrimPrefix(t, "%%")); len(f) > 0 && f[0] == "class" {
+				if err := d.sequenceClass(f); err != nil {
+					return nil, fmt.Errorf("line %d, %q: %v", i+1, t, err)
+				}
+				continue
+			}
+		}
 		if t == "" || strings.HasPrefix(t, "%%") {
 			continue
 		}
@@ -235,7 +246,25 @@ func (d *Diagram) flowLine(_ int, t string) error {
 		}
 		d.groupNow = -1
 		return nil
-	case "direction", "classDef", "class", "style", "linkStyle", "click":
+	case "classDef":
+		if len(f) < 2 {
+			return fmt.Errorf("a classDef names its class")
+		}
+		d.ClassDefs = append(d.ClassDefs, f[1])
+		return nil
+	case "class":
+		if len(f) != 3 {
+			return fmt.Errorf("a class line is class, the nodes separated by commas, and the class")
+		}
+		for _, id := range strings.Split(f[1], ",") {
+			n := d.byID[strings.TrimSpace(id)]
+			if n == nil {
+				return fmt.Errorf("class names %s, which no line before it draws", id)
+			}
+			n.Class = f[2]
+		}
+		return nil
+	case "direction", "style", "linkStyle", "click":
 		return fmt.Errorf("%s is not drawn by this writer", f[0])
 	}
 	rest := t
@@ -493,6 +522,21 @@ func (d *Diagram) participant(id string) *Participant {
 	p := &Participant{ID: id, Label: id}
 	d.Participants = append(d.Participants, p)
 	return p
+}
+
+// sequenceClass reads a %% class comment of a sequence: the participant
+// and its class word. A Mermaid viewer skips the comment.
+func (d *Diagram) sequenceClass(f []string) error {
+	if len(f) != 3 {
+		return fmt.Errorf("a class comment is %%%% class, a participant and its class")
+	}
+	for _, p := range d.Participants {
+		if p.ID == f[1] {
+			p.Class = f[2]
+			return nil
+		}
+	}
+	return fmt.Errorf("the class comment names %s, which no participant line before it declares", f[1])
 }
 
 func (d *Diagram) sequenceLine(_ int, t string) error {

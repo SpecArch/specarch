@@ -53,6 +53,14 @@ flowchart LR
     dependency_eventBus[["eventBus"]]
     dependency_feeLedger["feeLedger"]
   end
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef external stroke-width:1px
+  class server_api service
+  class server_db database
+  class dependency_eventBus messageBroker
+  class dependency_feeLedger external
 ```
 
 The servers by zone, with the links allowed between them on their ports; a dependency no server of the deployment is stands apart, not reached.
@@ -84,6 +92,14 @@ flowchart LR
     dependency_eventBus[["eventBus"]]
     dependency_feeLedger["feeLedger"]
   end
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef external stroke-width:1px
+  class server_api service
+  class server_db database
+  class dependency_eventBus messageBroker
+  class dependency_feeLedger external
 ```
 
 The servers by zone, with the links allowed between them on their ports; a dependency no server of the deployment is stands apart, not reached.
@@ -125,6 +141,14 @@ flowchart LR
   subgraph unreached_production["not a server of production"]
     dependency_feeLedger["feeLedger"]
   end
+  classDef service stroke-width:1px
+  classDef database stroke-width:1px
+  classDef messageBroker stroke-width:1px
+  classDef external stroke-width:1px
+  class server_api,server_worker service
+  class server_db database
+  class server_bus messageBroker
+  class dependency_feeLedger external
 ```
 
 The servers by zone, with the links allowed between them on their ports; a dependency no server of the deployment is stands apart, not reached.

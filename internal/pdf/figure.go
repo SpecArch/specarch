@@ -15,7 +15,11 @@ type Figures struct {
 	State     string
 	Entity    string
 	Sequence  string
+	Legend    string // the treatments its legend names, with %s
 }
+
+// unit is the size of a layout unit in points: a CSS pixel.
+const unit = 0.75
 
 // figure draws a Mermaid block as a picture, scaled to the width and to
 // one page, as a Figure of the structure tree with its description. It
@@ -40,12 +44,16 @@ func (b *book) figure(parent *elem, src string, x, avail float64) error {
 		var ops strings.Builder
 		ops.WriteString("q ")
 		if p.Fill != nil {
-			fmt.Fprintf(&ops, "%s rg ", colour(rgb(*p.Fill)))
+			fmt.Fprintf(&ops, "%s rg ", colour(rgb(diagram.Print.Of(*p.Fill))))
 		}
 		if p.Stroke != nil {
-			fmt.Fprintf(&ops, "%s RG %s w ", colour(rgb(*p.Stroke)), num(math.Max(p.Width*s, 0.25)))
-			if p.Dash {
-				fmt.Fprintf(&ops, "[%s %s] 0 d ", num(2.5*s), num(2*s))
+			fmt.Fprintf(&ops, "%s RG %s w ", colour(rgb(diagram.Print.Of(*p.Stroke))), num(math.Max(p.Width*s, 0.25)))
+			if len(p.Dash) > 0 {
+				dash := make([]string, len(p.Dash))
+				for i, d := range p.Dash {
+					dash[i] = num(d * s)
+				}
+				fmt.Fprintf(&ops, "[%s] 0 d ", strings.Join(dash, " "))
 			}
 		}
 		for _, sg := range p.Segs {
@@ -73,11 +81,9 @@ func (b *book) figure(parent *elem, src string, x, avail float64) error {
 		b.cur.ops = append(b.cur.ops, o)
 	}
 	for _, t := range g.Texts {
-		f := regular
-		if t.Bold {
-			f = bold
-		}
-		b.draw(e, x0+t.X*s, y0+t.Y*s, f, t.Size*s, rgb(t.Color), t.S)
+		o := op{kind: textOp, x: x0 + t.X*s, y: y0 + t.Y*s, face: faceOf(t.Type), size: t.Size * s, color: rgb(diagram.Print.Of(t.Paint)), track: t.Track * t.Size * s, text: t.S}
+		b.mark(e, &o)
+		b.cur.ops = append(b.cur.ops, o)
 	}
 	b.y += g.H*s + 8
 	return nil
@@ -86,26 +92,33 @@ func (b *book) figure(parent *elem, src string, x, avail float64) error {
 // drawing lays a Mermaid block out for a width and gives the scale that
 // fits it to that width and to one page.
 func (b *book) drawing(src string, avail float64) (*diagram.Drawing, float64, error) {
-	measure := func(s string, size float64, isBold bool) float64 {
-		f := regular
-		if isBold {
-			f = bold
-		}
-		return b.m[f].width(s, size)
+	measure := func(s string, size float64, t diagram.Type) float64 {
+		return b.m[faceOf(t)].width(s, size)
 	}
 	room := bottom - top - 20
-	g, err := diagram.Draw(src, measure, diagram.Fit{Width: avail, Height: room})
+	g, err := diagram.Draw(src, measure, diagram.Fit{Width: avail / unit, Height: room / unit})
 	if err != nil {
 		return nil, 0, err
 	}
-	s := 1.0
-	if g.W > avail {
+	s := unit
+	if g.W*s > avail {
 		s = avail / g.W
 	}
 	if g.H*s > room {
 		s = room / g.H
 	}
 	return g, s, nil
+}
+
+// faceOf is the face of a type role (docs/diagram-style.md, point 2).
+func faceOf(t diagram.Type) face {
+	switch t {
+	case diagram.NodeName:
+		return medium
+	case diagram.Sublabel, diagram.Eyebrow, diagram.ArrowLabel:
+		return mono
+	}
+	return regular
 }
 
 // figureHeight is the height a block takes when it is a diagram drawn
@@ -135,5 +148,9 @@ func (b *book) figureAlt(g *diagram.Drawing) string {
 			names = append(names, n)
 		}
 	}
-	return fmt.Sprintf(format, strings.Join(names, ", "))
+	alt := fmt.Sprintf(format, strings.Join(names, ", "))
+	if len(g.Legend) > 0 && f.Legend != "" {
+		alt += " " + fmt.Sprintf(f.Legend, strings.Join(g.Legend, ", "))
+	}
+	return alt
 }

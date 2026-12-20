@@ -224,6 +224,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending Desk
+  %% class C client
+  %% class S focal
   C->>S: POST /members
   S-->>C: 201 
 ```
@@ -258,6 +260,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending Desk
+  %% class C client
+  %% class S focal
   C->>S: POST /loans
   S-->>C: 201 Loan
 ```
@@ -290,6 +294,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending Desk
+  %% class C client
+  %% class S focal
   C->>S: POST /loans/{loanId}/return
   S-->>C: 200 
 ```
@@ -322,6 +328,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending Desk
+  %% class C client
+  %% class S focal
   C->>S: POST /loans/{loanId}/renew
   S-->>C: 200 
 ```
@@ -352,6 +360,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending Desk
+  %% class C client
+  %% class S focal
   C->>S: GET /members/{cardNumber}/loans
   S-->>C: 200 list of Loan
 ```

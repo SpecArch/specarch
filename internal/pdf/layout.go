@@ -51,6 +51,7 @@ type op struct {
 	face       face
 	size       float64
 	color      rgb
+	track      float64 // the space after each character, in points (Tc)
 	text       string
 	deferred   func() string // a text known only once every page is laid out
 	alignRight bool          // x is the right edge of a deferred text

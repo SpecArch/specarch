@@ -10,12 +10,15 @@ import (
 	"unicode/utf8"
 )
 
-// approx measures a text as half its size per character, which is near
-// enough for a layout test.
-func approx(s string, size float64, bold bool) float64 {
+// approx measures a text as half its size per character, and a mono
+// face as 0.6 of it, which is near enough for a layout test.
+func approx(s string, size float64, t Type) float64 {
 	w := float64(utf8.RuneCountInString(s)) * size * 0.5
-	if bold {
+	switch t {
+	case NodeName:
 		w *= 1.1
+	case Sublabel, Eyebrow, ArrowLabel:
+		w *= 1.2
 	}
 	return w
 }
@@ -54,11 +57,29 @@ func TestEveryGeneratedDiagramIsDrawn(t *testing.T) {
 		}
 		for _, m := range fenced.FindAllStringSubmatch(text, -1) {
 			blocks++
-			g, err := Draw(m[1], approx, Fit{Width: 480, Height: 700})
+			d, err := Parse(m[1])
 			if err != nil {
 				t.Errorf("%s: %v", p, err)
 				continue
 			}
+			// Every class word a generator writes is a class of the style,
+			// so no node is drawn as backend for want of one.
+			for _, n := range d.Nodes {
+				if _, ok := classOf(n.Class); n.Class != "" && !ok {
+					t.Errorf("%s: node %s has the class %q, which is not a class of docs/diagram-style.md point 3", p, n.ID, n.Class)
+				}
+			}
+			for _, pa := range d.Participants {
+				if _, ok := classOf(pa.Class); pa.Class != "" && !ok {
+					t.Errorf("%s: participant %s has the class %q, which is not a class of docs/diagram-style.md point 3", p, pa.ID, pa.Class)
+				}
+			}
+			for _, c := range d.ClassDefs {
+				if _, ok := classOf(c); !ok {
+					t.Errorf("%s: classDef %s is not a class of docs/diagram-style.md point 3", p, c)
+				}
+			}
+			g := d.Draw(approx, Fit{Width: 640, Height: 933})
 			if g.W <= 0 || g.H <= 0 || len(g.Paths) == 0 {
 				t.Errorf("%s: a block drew nothing:\n%s", p, m[1])
 			}
@@ -145,7 +166,9 @@ func TestParseEntityAndSequenceAndState(t *testing.T) {
 // a line left out.
 func TestUnknownLineIsAnErrorNamingIt(t *testing.T) {
 	for _, src := range []string{
-		"flowchart LR\n  a --> b\n  classDef x fill:#f00\n",
+		"flowchart LR\n  a --> b\n  style a fill:#f00\n",
+		"flowchart LR\n  a --> b\n  class c focal\n",
+		"sequenceDiagram\n  A->>B: hi\n  %% class C focal\n",
 		"sequenceDiagram\n  A->>B: hi\n  loop every minute\n  end\n",
 		"pie\n  \"a\" : 1\n",
 		"erDiagram\n  A {\n    string x\n",
@@ -155,8 +178,8 @@ func TestUnknownLineIsAnErrorNamingIt(t *testing.T) {
 			t.Errorf("no error for:\n%s", src)
 		}
 	}
-	_, err := Parse("flowchart LR\n  a --> b\n  classDef x fill:#f00\n")
-	if err == nil || !strings.Contains(err.Error(), "line 3") || !strings.Contains(err.Error(), "classDef") {
+	_, err := Parse("flowchart LR\n  a --> b\n  style a fill:#f00\n")
+	if err == nil || !strings.Contains(err.Error(), "line 3") || !strings.Contains(err.Error(), "style") {
 		t.Errorf("the error does not name the line and what it holds: %v", err)
 	}
 }
@@ -193,7 +216,7 @@ func TestNodesDoNotOverlap(t *testing.T) {
 	type box struct{ x0, y0, x1, y1 float64 }
 	var boxes []box
 	for _, p := range g.Paths {
-		if p.Fill == nil || *p.Fill != nodeFill {
+		if p.Fill == nil || *p.Fill != looks[Backend].fill {
 			continue
 		}
 		b := box{1e9, 1e9, -1e9, -1e9}

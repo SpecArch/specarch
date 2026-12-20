@@ -51,6 +51,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Studio site
+  %% class C client
+  %% class S focal
   C->>S: POST /enquiries
   S-->>C: 204 
 ```

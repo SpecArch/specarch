@@ -36,6 +36,8 @@ flowchart LR
   reading_room -->|"catalogue, written against 0.1.0"| catalogue_service
   library_gateway -->|"loans, written against 0.1.0"| lending_desk
   library_gateway -->|"catalogue, written against 0.1.0"| catalogue_service
+  classDef module stroke-width:1px
+  class lending_desk,catalogue_service,reading_room,library_gateway module
 ```
 
 | Module | Dependency | Specification it names | Written against |

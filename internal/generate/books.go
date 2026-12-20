@@ -135,6 +135,7 @@ func writeBook(format string, root *yaml.Node, relRoot string, state *State, tit
 					State:     tr("State diagram of %s."),
 					Entity:    tr("Entity diagram of %s."),
 					Sequence:  tr("Sequence diagram between %s."),
+					Legend:    tr("Legend: %s."),
 				},
 			},
 		})

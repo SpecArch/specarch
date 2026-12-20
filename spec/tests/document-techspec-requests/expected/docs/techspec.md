@@ -103,6 +103,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Reading Room
+  %% class C client
+  %% class S focal
   C->>S: GET /shelves
   S-->>C: 200 list of Genre
 ```
@@ -135,6 +137,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Reading Room
+  %% class C client
+  %% class S focal
   C->>S: POST /shelves
   S-->>C: 201 Shelf
 ```
@@ -170,6 +174,8 @@ Body of the 200 response:
 sequenceDiagram
   participant C as Client
   participant S as Reading Room
+  %% class C client
+  %% class S focal
   C->>S: GET /shelves/{shelfId}
   S-->>C: 200 object
 ```
@@ -197,6 +203,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Reading Room
+  %% class C client
+  %% class S focal
   C->>S: POST /shelves/{shelfId}/notes
   S-->>C: 204 
 ```
@@ -219,6 +227,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Reading Room
+  %% class C client
+  %% class S focal
   C->>S: GET /notices
   S-->>C: 200 list of string
 ```

@@ -88,6 +88,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: POST /waivers
   S-->>C: 202 
 ```
@@ -120,6 +122,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: POST /waivers/{waiverId}/grant
   S-->>C: 200 
 ```

@@ -92,6 +92,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /loans
   S-->>C: 200 list of Loan
 ```
@@ -114,6 +116,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending
+  %% class C client
+  %% class S focal
   C->>S: POST /loans
   S-->>C: 201 
 ```
@@ -136,6 +140,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending
+  %% class C client
+  %% class S focal
   C->>S: GET /members/{memberId}
   S-->>C: 200 Member
 ```
@@ -160,6 +166,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Lending
+  %% class C client
+  %% class S focal
   C->>S: PUT /members/{memberId}
   S-->>C: 200 
 ```

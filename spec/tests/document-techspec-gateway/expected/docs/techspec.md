@@ -29,6 +29,14 @@ flowchart LR
   system -->|"api by aud"| dependency_catalogue
   dependency_identity{{"identity, https"}}
   system -->|"api"| dependency_identity
+  classDef focal stroke:#bf4520,stroke-width:2px
+  classDef person stroke-width:1px
+  classDef external stroke-width:1px
+  classDef identityProvider stroke-dasharray:4 3
+  class system focal
+  class person_anyone person
+  class dependency_loans,dependency_catalogue external
+  class dependency_identity identityProvider
 ```
 
 ### HTTP operations
@@ -73,6 +81,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: GET /health
   S-->>C: 200 
 ```
@@ -104,6 +114,10 @@ sequenceDiagram
   participant G as Gateway api
   participant I1 as identity
   participant S as the service the aud names
+  %% class C client
+  %% class G focal
+  %% class I1 identityProvider
+  %% class S external
   C->>G: any request no operation answers, with a serviceAccess token
   G->>I1: the signing keys, within PT2S
   I1-->>G: the keys

@@ -107,6 +107,12 @@ func gatewaySequence(root *yaml.Node, name string, g *yaml.Node) string {
 	}
 	claim := str(g, "claim")
 	b.WriteString(tr("  participant S as the service the ") + mermaidText(claim) + tr(" names\n"))
+	participantClass(&b, "C", "client")
+	participantClass(&b, "G", "focal")
+	for i := range keys {
+		participantClass(&b, fmt.Sprintf("I%d", i+1), "identityProvider")
+	}
+	participantClass(&b, "S", "external")
 	fmt.Fprintf(&b, tr("  C->>G: any request no operation answers, with a %s token\n"), mermaidText(str(g, "token")))
 	for i := range keys {
 		fmt.Fprintf(&b, tr("  G->>I%d: the signing keys, within %s\n"), i+1, str(get(deps, keys[i]), "timeout"))

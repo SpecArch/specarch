@@ -29,6 +29,8 @@ flowchart LR
   middleware -->|"identity, written against 1.0.0"| identity
   middleware -->|"core, written against 1.0.0"| core
   core -->|"identity, written against 1.0.0"| identity
+  classDef module stroke-width:1px
+  class identity,bff,middleware,core module
 ```
 
 | Module | Dependency | Specification it names | Written against |

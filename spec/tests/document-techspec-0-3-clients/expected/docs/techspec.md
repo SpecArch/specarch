@@ -41,6 +41,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: GET /loans
   S-->>C: 200 
 ```
@@ -59,6 +61,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: POST /returns
   S-->>C: 202 
 ```
@@ -77,6 +81,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: GET /legacy
 ```
 
@@ -94,6 +100,8 @@ Responses:
 sequenceDiagram
   participant C as Client
   participant S as Case
+  %% class C client
+  %% class S focal
   C->>S: GET /status
   S-->>C: 200 
 ```

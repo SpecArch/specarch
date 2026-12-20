@@ -103,6 +103,10 @@ func Estate(root *yaml.Node, relEstate string, modules []EstateModule, marks []M
 		}
 		fmt.Fprintf(&b, "  %s[\"%s\"]\n", mermaidID(m.Key), mermaidText(label))
 	}
+	var cl classes
+	for _, m := range modules {
+		cl.add(mermaidID(m.Key), "module")
+	}
 	var others []string
 	for o := range outside {
 		others = append(others, o)
@@ -110,10 +114,12 @@ func Estate(root *yaml.Node, relEstate string, modules []EstateModule, marks []M
 	sort.Strings(others)
 	for _, o := range others {
 		fmt.Fprintf(&b, tr("  %s[/\"%s, not in the estate\"/]\n"), mermaidID(o), mermaidText(o))
+		cl.add(mermaidID(o), "external")
 	}
 	for _, e := range edges {
 		fmt.Fprintf(&b, "  %s -->|\"%s\"| %s\n", mermaidID(e.from), mermaidText(e.dep+tr(", written against ")+e.version), mermaidID(e.to))
 	}
+	b.WriteString(cl.String())
 	d.WriteString(fence(b.String()))
 	d.blank()
 	d.line(tr("| Module | Dependency | Specification it names | Written against |"))

@@ -175,6 +175,9 @@ sequenceDiagram
   participant U as User
   participant P as SpecArch toolchain
   participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
   U->>P: validate <paths>
   P->>F: read {paths}
   P->>F: read records/ beside each specification's folder

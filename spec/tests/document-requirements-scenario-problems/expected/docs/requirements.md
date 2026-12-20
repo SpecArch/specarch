@@ -91,6 +91,9 @@ sequenceDiagram
   actor A1 as membr
   actor A2 as clrk
   participant S as Case
+  %% class A1 person
+  %% class A2 person
+  %% class S focal
   A2->>S: 1. listLoan
   S->>S: Lone
   Note over A1,S: 2. The clerk says goodbye.

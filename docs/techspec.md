@@ -24028,10 +24028,17 @@ Decision: 1. One table of eleven role colours, in a light and a dark skin, in
 3. Each node gets one of seven treatments (focal, backend, store,
    external, input, optional, security). The kind comes from the
    specification's own keys. A node of the context, component,
-   deployment, network and estate diagrams carries a tag with its
-   kind. The drawing is a box with the treatment and the tag, not a
-   shape per kind. The Markdown keeps the shapes.
+   deployment, network, estate, delegation chain and entity diagrams
+   carries a tag with its kind. So do the sign-in node of the pages
+   flowchart, the dependencies of a workflow and a step of the
+   workflow SVG. In a delegation chain, a person is input, a service that
+   via names is external, and an operation is backend. The drawing of
+   a tagged node is a box with the treatment and the tag, not a shape
+   per kind. A step of a flowchart keeps its shape. The Markdown
+   keeps the shapes.
 4. A flowchart carries the kinds as Mermaid classDef and class lines.
+   Each kind has one class word, which gives the treatment and the
+   tag. A step of a flowchart carries no class.
    A classDef carries a stroke only, so a dark viewer still draws
    it. A sequence carries them as %% class comment lines. The parser
    reads both.
@@ -24053,8 +24060,10 @@ Decision: 1. One table of eleven role colours, in a light and a dark skin, in
    third_party/diagram-design.
 
 Consequences: Every pdf golden moves, in colour, in face and in the routes of its
-edges. The Markdown of the context, component, deployment, network
-and estate diagrams and of the sequences gets class lines. A viewer
+edges. The Markdown of the context, component, deployment, network,
+estate and delegation chain diagrams and of the sequences gets class
+lines. So does the Markdown of a pages flowchart with a sign-in and
+of a workflow that calls a dependency. A viewer
 draws them as before, with a stroke on each class. The parser reads
 classDef, class and the %% class comment. A diagram over its budget
 has a warning in the problems file. The editor that copies

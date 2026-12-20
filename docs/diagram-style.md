@@ -179,41 +179,67 @@ The guide has seven treatments:
 | Treatment | Fill | Stroke | Used for |
 |---|---|---|---|
 | `focal` | `accent-tint` | `accent` | the system this specification describes; at most two per drawing |
-| `backend` | white | `ink` | a service, a package, a page, a step, a state, an entity, a proxy |
-| `store` | `ink` at 0.05 | `muted` | a database, a message broker, a file store |
-| `external` | `ink` at 0.03 | `ink` at 0.30 | another system: a dependency of kind `system`, a client of kind `service` |
-| `input` | `muted` at 0.10 | `soft` | a person: a role's holder, `anyone` for a public entry |
+| `backend` | white | `ink` | a service, a package, a page, a step, a state, an entity, a proxy, a module of the estate, an operation in a delegation chain |
+| `store` | `ink` at 0.05 | `muted` | a database, a message broker, a file store, a channel |
+| `external` | `ink` at 0.03 | `ink` at 0.30 | another system: a dependency of kind `system`, a client of kind `service`, a library, a module outside the estate |
+| `input` | `muted` at 0.10 | `soft` | a person: a role's holder, `anyone` for a public entry; the client side of a sequence |
 | `optional` | `ink` at 0.02 | `ink` at 0.20, dashed 4,3 | nothing yet (point 7) |
 | `security` | `accent` at 0.05 | `accent` at 0.50, dashed 4,4 | an identity provider, the sign-in step of the pages flowchart |
 
 **The tag.** A node of the context, component, deployment, network,
-estate and entity diagrams carries a tag chip in its top-left corner. So
-does a step of the workflow SVG (point 7). The chip is a rectangle with a
-2-unit radius, 12 units high, 8 units in and 6 down. Its stroke is the node's stroke at 0.40. Its word is in the `eyebrow` role at
-7 units, tracked 0.08em, in the node's stroke at 0.80. The word comes from
-the kind keyword. A kind keyword is a value of the specification, the same
-in every language, so the tag is not translated:
+estate, delegation chain and entity diagrams carries a tag chip in its
+top-left corner. So do the sign-in node of the pages flowchart, the
+dependencies of a workflow and a step of the workflow SVG (point 7). The
+chip is a rectangle with a 2-unit radius, 12 units high, 8 units in and 6
+down. Its stroke is the node's stroke at 0.40. Its word is in the
+`eyebrow` role at 7 units, tracked 0.08em, in the node's stroke at 0.80.
+The word comes from the kind keyword. A kind keyword is a value of the
+specification, the same in every language, so the tag is not translated.
 
-| Where the kind comes from | Kind | Tag |
-|---|---|---|
-| the root `info.title` in the context diagram | the system | `SYSTEM` (focal) |
-| a role's holder (ADR-135) | person | `PERSON` |
-| a client of kind `service` | another system | `EXT` |
-| `dependencies.<name>.kind` (`dependencyShape`) | `system` | `EXT` |
-| | `database` | `DB` |
-| | `messageBroker` | `QUEUE` |
-| | `fileStore` | `FILES` |
-| | `identityProvider` | `IDP` |
-| `servers[].kind` (`serverShape`) | `service` | `SVC` |
-| | `proxy` | `PROXY` |
-| | a server that is a dependency | the dependency's tag |
-| a layout entry of the component diagram | package | `PKG` |
-| an entity of the entity diagram | entity | `ENTITY` |
-| a module of the estate's module map | module | `MODULE` |
+**The class.** Each kind has one class word, which the Mermaid text
+carries (point 4). One table in `internal/diagram` gives the treatment and
+the tag of each class. So the drawing needs the class only: two kinds with
+one treatment, such as a database and a message broker, keep their own
+tags.
+
+| Where the kind comes from | Kind | Class | Treatment | Tag |
+|---|---|---|---|---|
+| the root `info.title` in the context diagram | the system | `focal` | `focal` | `SYSTEM` |
+| a role's holder (ADR-135); the person at the edge of a delegation chain | person | `person` | `input` | `PERSON` |
+| a client of kind `service`; a service that `via` names | another system | `external` | `external` | `EXT` |
+| `dependencies.<name>.kind` (`dependencyShape`) | `system` | `external` | `external` | `EXT` |
+| | `database` | `database` | `store` | `DB` |
+| | `messageBroker` | `messageBroker` | `store` | `QUEUE` |
+| | `fileStore` | `fileStore` | `store` | `FILES` |
+| | `identityProvider` | `identityProvider` | `security` | `IDP` |
+| `signIn.provider`, the sign-in node of the pages flowchart | `identityProvider` | `identityProvider` | `security` | `IDP` |
+| a channel of the context diagram that no dependency carries | channel | `channel` | `store` | `CHANNEL` |
+| `servers[].kind` (`serverShape`) | `service` | `service` | `backend` | `SVC` |
+| | `proxy` | `proxy` | `backend` | `PROXY` |
+| | a server that is a dependency | the dependency's class | the dependency's | the dependency's tag |
+| a layout entry of the component diagram | package | `package` | `backend` | `PKG` |
+| a library of the component diagram | library | `library` | `external` | `LIB` |
+| a module of the estate's module map | module | `module` | `backend` | `MODULE` |
+| a module outside the estate | another system | `external` | `external` | `EXT` |
+| an operation in a delegation chain | operation | `operation` | `backend` | `OPERATION` |
+| an entity of the entity diagram | entity | none: every node is one | `backend` | `ENTITY` |
 
 States, the steps of a flowchart and the participants of a sequence carry
 no tag. There, the shape or the row says the kind, as the guide's state,
-flowchart and sequence guides do.
+flowchart and sequence guides do. A participant still has a treatment, so
+it has a class:
+
+| Participant of a sequence | Class | Treatment |
+|---|---|---|
+| the system, in an operation, a command, a scenario and the sign-in | `focal` | `focal` |
+| the gateway, in a forwarded request | `focal` | `focal` |
+| `Client` of an operation or a gateway; `Browser` of the sign-in | `client` | `input` |
+| `User` of a command; an actor of a scenario | `person` | `input` |
+| a channel that an operation emits on | `channel` | `store` |
+| `Files` of a command | `fileStore` | `store` |
+| a dependency that an operation calls | the class of its kind | by its kind |
+| the provider of the sign-in, or of a gateway's keys | `identityProvider` | `security` |
+| the service that a gateway forwards to | `external` | `external` |
 
 **Shapes.** ADR-134 and ADR-136 draw each kind in its own shape: a
 cylinder for a database, a double box for a broker, a slanted box for a
@@ -228,31 +254,37 @@ so a viewer that does not read the classes still shows the kind.
 The pdf draws only from the Markdown (ADR-250). So the kind must be in
 the Mermaid text, in a form that every Mermaid viewer still draws:
 
-- **A flowchart** (context, component, deployment, network, estate)
-  carries one `classDef` per kind it uses and one `class` line per kind
-  that lists its nodes, in the order of the nodes. Examples:
-  `classDef focal stroke:#bf4520,stroke-width:2px` and
-  `class system focal`. The class name is the kind word of point 3.
+- **A flowchart** (context, component, deployment, network, estate,
+  delegation chain) carries one `classDef` per class it uses and one
+  `class` line per class that lists its nodes, in the order of the nodes.
+  Examples: `classDef focal stroke:#bf4520,stroke-width:2px` and
+  `class system focal`. The class name is the class word of point 3.
 - **A `classDef` carries no fill and no text colour.** A Markdown viewer
   in a dark theme draws its own dark fill and light text. A light fill
   from SpecArch would put light text on a light box there. A class carries
   a stroke only: `focal` the accent (3.7:1 against a dark viewer's
-  background, `#0d1117`), `optional` and `security` a dash
+  background, `#0d1117`), `identityProvider` a dash
   (`stroke-dasharray:4 3`, with a space, since a comma ends a style). The
-  other kinds carry `stroke-width:1px`, which changes nothing in a viewer
+  other classes carry `stroke-width:1px`, which changes nothing in a viewer
   and names the class.
-- **The flowcharts of pages, flows, workflows and handlers carry no
+- **A step of the pages, flow, workflow and handler flowcharts carries no
   class.** The guide's flowchart says the shape carries the type, not the
-  colour. Their shapes already do.
+  colour. Their shapes already do. Two kinds of node there are not steps,
+  and they carry a class: the sign-in node of the pages flowchart
+  (`identityProvider`), and each dependency that a workflow calls (the
+  class of its kind).
+- **A node with a class is a box** with the treatment and the tag of its
+  class. A node with no class keeps its Mermaid shape and has the
+  `backend` treatment.
 - **A state diagram and an entity diagram carry no class.** Mermaid
-  refuses a class on `[*]`, and no kind applies there.
+  refuses a class on `[*]`, and every node there is of one kind.
 - **A sequence diagram** has no class in Mermaid. Its kinds go in a
-  comment line, `%% class <participant> <kind>`, after the participants.
+  comment line, `%% class <participant> <class>`, after the participants.
   A viewer skips a comment. The pdf reads it.
 
 **The parser.** `internal/diagram/parse.go` refuses `classDef`, `class`
 and `style` today. It learns `classDef` and `class`, and the `%% class`
-comment in a sequence. A class name that is not a kind of point 3 draws
+comment in a sequence. A class name that is not a class of point 3 draws
 the node as `backend`, and the test over the generated blocks fails on
 it. `style` stays refused: no generator writes it.
 
@@ -290,9 +322,11 @@ lays out (flowchart, state, entity):
 solid one. Between two solid edges, the later one in the source hops.
 
 **Arrows.** A head is the guide's 8 by 6 triangle, filled in the stroke's
-colour. An edge is `muted`, or `link` when it reaches an `external`,
-`store` or `security` node in the context, deployment and network
-diagrams. A dashed edge (Mermaid `-.->`) uses the dash 5,4. The drawing
+colour. An edge is `muted`, or `link` in two cases. In a diagram with no
+zones, it is `link` when it reaches an `external`, `store` or `security`
+node. In a diagram with zones (a Mermaid `subgraph`), it is `link` when it
+joins two zones, or a zone and a node outside every zone. Both cases are
+in the Mermaid text. A dashed edge (Mermaid `-.->`) uses the dash 5,4. The drawing
 paints the zones first, then the edges, then the masks, then the nodes.
 
 **What changes in `layout.go`.** The ranks, the order and the positions
@@ -356,9 +390,23 @@ diagram into an overview and its details. SpecArch does not split: the
 diagram is the specification's content, and a split is a reader's choice.
 It reports the overage. `specarch document` writes one finding per
 drawing over its budget, `diagram_budget`, a warning in the problems file
-at the element the diagram draws: the entities, one entity, the operation,
-the scenario, the workflow, the deployment or the root. A diagram that is
-drawn in several documents gets one finding. The finding names the counts
+at the element the diagram draws:
+
+| Diagram | Element of the finding |
+|---|---|
+| the context diagram | the root |
+| the entity diagram; a state diagram | `entities`; its entity |
+| a sequence | its operation, command, scenario or gateway, or `signIn` |
+| the pages flowchart; a flow; a workflow | `pages`; the flow; the workflow |
+| a handler flowchart | the `handler` record of its mapping, in the implementation file |
+| the delegation chain | `tokens`, whose section draws it |
+| the component diagram | `layout` of its implementation file |
+| the deployment or network diagram | the deployment, in its implementation file |
+| the estate's module map | `modules` of the estate file |
+
+An estate has no problems file of its own, so `specarch document` prints
+the finding of the module map with the estate's other problems. A diagram
+that is drawn in several documents gets one finding. The finding names the counts
 and the limit. The drawing is still drawn in full. It is not a validator
 rule, so `specarch validate` does not report it. The owner chose this on
 2026-12-20. The counts in the examples today: 4 of 10
@@ -370,17 +418,26 @@ diagram.
 | What SpecArch draws | Closest guide | Rule |
 |---|---|---|
 | the context diagram | architecture | the system `focal`, people `input`, other systems `external`, dependencies by kind; edges to other systems `link` |
-| the component diagram | dependency | one `PKG` node per layout entry, `backend`; edges `muted` |
+| the component diagram | dependency | one `PKG` node per layout entry, `backend`; the libraries a zone of `LIB` nodes, `external`; edges `muted` |
 | the network diagram | deployment | zones as the deployment's zones; a link that crosses a zone `link`, one inside a zone `muted` |
 | the estate's module map | architecture | each module of the estate `backend` with tag `MODULE`; a module outside the estate `external` with tag `EXT` |
-| the pages flowchart and a flow | flowchart | pages as steps; the sign-in step `security` |
-| a workflow (Mermaid) | flowchart, swimlane | the shapes it writes today (a box, a diamond, a flag, a subroutine box) carry the type, as the guide's flowchart says; the undo edge dashed 4,3 |
+| the delegation chain, across the modules given (`chainsDiagram`) | architecture | the person at the edge `input` with tag `PERSON`; each hop, a module and its operation, `backend` with tag `OPERATION`; edges `muted`, each with the token and the caller's proof as its label |
+| the delegation chain of one specification (`callChain`) | architecture | each service that `via` names `external` with tag `EXT`; each operation it calls `backend` with tag `OPERATION`; edges `muted`, each with the token as its label |
+| the pages flowchart and a flow | flowchart | pages as steps; the sign-in node `security` with tag `IDP` |
+| a workflow (Mermaid) | flowchart, swimlane | the shapes it writes today (a box, a diamond, a flag, a subroutine box) carry the type of a step, as the guide's flowchart says; each dependency a box by its kind, with its tag; the edge to a dependency and the undo edge dashed 5,4 |
 | a handler flowchart | flowchart | the guide as it is |
 | a sequence note | none | a `paper-2` box with a `rule` hairline and a 4-unit radius, its text in the `node-name` face at weight 400; not a callout, since the guide keeps callouts to two per drawing and a scenario has a note per step |
 | the permissions matrix | none | a table, not a diagram; it stays a table |
 | the BPMN SVG | swimlane | the lanes as zones, the roles and colours of point 1; BPMN's own shapes kept, since the file is BPMN |
 | the traceability matrix | requirement traceability | already a table with a row per requirement; the guide's columns are the same facts; no change |
 | `optional` | all | no key of the specification marks a node optional today; the treatment waits for one |
+
+**The delegation chain.** A hop is `backend`, not `focal`. A chain holds
+several operations of one module, and the guide allows two `focal` nodes
+per drawing. A hop in another module is `backend` too: its specification
+is given with this one, as a module of the estate is. A service that `via`
+names is `external`, because the drawing has only its name. No edge is
+`link`, since every edge ends at an operation.
 
 **The two SVGs.** Points 1 to 6 describe the pdf. The workflow SVG and the
 site's entity SVG follow the same points, element by element:
@@ -451,8 +508,9 @@ builds where a rule is added, the goldens it moves and a history entry.
    `Measure` by role. Move `draw.go` to the roles. Done when the contrast test passes and every
    pdf golden moves only in colour and face.
 2. **The kinds in the Mermaid and the parser.** Add the class lines to the
-   context, component, deployment, network and estate generators and the
-   `%% class` comment to the sequences. Teach `parse.go` both. Draw the
+   context, component, deployment, network, estate and delegation chain
+   generators, to the sign-in node of the pages flowchart and to the
+   dependencies of a workflow. Add the `%% class` comment to the sequences. Teach `parse.go` both. Draw the
    treatments and the tags. Done when the test over every generated block
    draws each class, and the library-lending techspec shows the system
    focal and its dependencies by kind.

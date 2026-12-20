@@ -103,93 +103,93 @@
   <bpmndi:BPMNDiagram id="diagram-refund">
     <bpmndi:BPMNPlane id="plane-refund" bpmnElement="process">
       <bpmndi:BPMNShape id="shape-lane" bpmnElement="lane" isHorizontal="true">
-        <dc:Bounds x="10" y="10" width="942" height="324"/>
+        <dc:Bounds x="12" y="12" width="1076" height="372"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-lane-manager" bpmnElement="lane-manager" isHorizontal="true">
-        <dc:Bounds x="10" y="334" width="942" height="160"/>
+        <dc:Bounds x="12" y="384" width="1076" height="160"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-start" bpmnElement="start">
-        <dc:Bounds x="40" y="190" width="36" height="36"/>
+        <dc:Bounds x="40" y="224" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-step-route" bpmnElement="step-route" isMarkerVisible="true">
-        <dc:Bounds x="136" y="183" width="50" height="50"/>
+        <dc:Bounds x="144" y="220" width="48" height="48"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-step-approve" bpmnElement="step-approve">
-        <dc:Bounds x="246" y="356" width="110" height="80"/>
+        <dc:Bounds x="332" y="408" width="120" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-deadline-approve" bpmnElement="deadline-approve">
-        <dc:Bounds x="308" y="418" width="36" height="36"/>
+        <dc:Bounds x="400" y="468" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-decision-approve" bpmnElement="decision-approve" isMarkerVisible="true">
-        <dc:Bounds x="416" y="183" width="50" height="50"/>
+        <dc:Bounds x="516" y="220" width="48" height="48"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-step-hold" bpmnElement="step-hold">
-        <dc:Bounds x="526" y="168" width="110" height="80"/>
+        <dc:Bounds x="628" y="204" width="120" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-compensation-hold" bpmnElement="compensation-hold">
-        <dc:Bounds x="588" y="150" width="36" height="36"/>
+        <dc:Bounds x="696" y="184" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-undo-hold" bpmnElement="undo-hold">
-        <dc:Bounds x="526" y="32" width="110" height="80"/>
+        <dc:Bounds x="628" y="36" width="120" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-step-pay" bpmnElement="step-pay">
-        <dc:Bounds x="696" y="168" width="110" height="80"/>
+        <dc:Bounds x="812" y="204" width="120" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-end-done" bpmnElement="end-done">
-        <dc:Bounds x="866" y="190" width="36" height="36"/>
+        <dc:Bounds x="996" y="224" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-end-refused" bpmnElement="end-refused">
-        <dc:Bounds x="866" y="270" width="36" height="36"/>
+        <dc:Bounds x="996" y="316" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="edge-flow-1" bpmnElement="flow-1">
-        <di:waypoint x="76" y="208"/>
-        <di:waypoint x="136" y="208"/>
+        <di:waypoint x="80" y="244"/>
+        <di:waypoint x="144" y="244"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-2" bpmnElement="flow-2">
-        <di:waypoint x="186" y="208"/>
-        <di:waypoint x="216" y="208"/>
-        <di:waypoint x="216" y="396"/>
-        <di:waypoint x="246" y="396"/>
+        <di:waypoint x="192" y="244"/>
+        <di:waypoint x="262" y="244"/>
+        <di:waypoint x="262" y="448"/>
+        <di:waypoint x="332" y="448"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-3" bpmnElement="flow-3">
-        <di:waypoint x="356" y="396"/>
-        <di:waypoint x="386" y="396"/>
-        <di:waypoint x="386" y="208"/>
-        <di:waypoint x="416" y="208"/>
+        <di:waypoint x="452" y="448"/>
+        <di:waypoint x="484" y="448"/>
+        <di:waypoint x="484" y="244"/>
+        <di:waypoint x="516" y="244"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-4" bpmnElement="flow-4">
-        <di:waypoint x="466" y="208"/>
-        <di:waypoint x="526" y="208"/>
+        <di:waypoint x="564" y="244"/>
+        <di:waypoint x="628" y="244"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-5" bpmnElement="flow-5">
-        <di:waypoint x="161" y="183"/>
-        <di:waypoint x="161" y="158"/>
-        <di:waypoint x="581" y="158"/>
-        <di:waypoint x="581" y="168"/>
+        <di:waypoint x="168" y="220"/>
+        <di:waypoint x="168" y="172"/>
+        <di:waypoint x="662" y="172"/>
+        <di:waypoint x="662" y="204"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-6" bpmnElement="flow-6">
-        <di:waypoint x="636" y="208"/>
-        <di:waypoint x="696" y="208"/>
+        <di:waypoint x="748" y="244"/>
+        <di:waypoint x="812" y="244"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-7" bpmnElement="flow-7">
-        <di:waypoint x="806" y="208"/>
-        <di:waypoint x="866" y="208"/>
+        <di:waypoint x="932" y="244"/>
+        <di:waypoint x="996" y="244"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-8" bpmnElement="flow-8">
-        <di:waypoint x="441" y="233"/>
-        <di:waypoint x="441" y="288"/>
-        <di:waypoint x="866" y="288"/>
+        <di:waypoint x="540" y="268"/>
+        <di:waypoint x="540" y="336"/>
+        <di:waypoint x="996" y="336"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-9" bpmnElement="flow-9">
-        <di:waypoint x="326" y="454"/>
-        <di:waypoint x="326" y="468"/>
-        <di:waypoint x="922" y="468"/>
-        <di:waypoint x="922" y="288"/>
-        <di:waypoint x="902" y="288"/>
+        <di:waypoint x="420" y="508"/>
+        <di:waypoint x="420" y="532"/>
+        <di:waypoint x="1060" y="532"/>
+        <di:waypoint x="1060" y="336"/>
+        <di:waypoint x="1036" y="336"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-association-hold" bpmnElement="association-hold">
-        <di:waypoint x="606" y="150"/>
-        <di:waypoint x="606" y="112"/>
+        <di:waypoint x="716" y="184"/>
+        <di:waypoint x="716" y="116"/>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

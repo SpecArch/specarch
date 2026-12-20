@@ -65,15 +65,6 @@ figcaption{color:var(--muted);font-size:13px}
 figure.diagram{overflow-x:auto}
 figure.diagram img{max-width:none;background:var(--bg)}
 figure.preview iframe{width:100%;height:340px;border:1px solid var(--line);border-radius:6px;background:#fff}
-svg.er{max-width:none}
-.er-box{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
-.er-title{fill:var(--soft);stroke:var(--fg);stroke-width:1.5}
-.er-name{fill:var(--fg);font:600 13px system-ui,sans-serif}
-.er-field{fill:var(--fg);font:12px ui-monospace,Menlo,monospace}
-.er-type{fill:var(--muted);font:12px ui-monospace,Menlo,monospace}
-.er-line{fill:none;stroke:var(--muted);stroke-width:1.5}
-.er-head{fill:var(--muted)}
-.er-label{fill:var(--fg);font:11px system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
 ol.problems{padding-left:22px}
 ol.problems>li{margin:8px 0;padding:6px 10px;border-left:4px solid var(--warning)}
 ol.problems>li.error{border-color:var(--error)}
@@ -81,6 +72,32 @@ ol.problems>li.question{border-color:var(--question)}
 ol.problems p{margin:2px 0}
 .problem-note{padding-left:16px;color:var(--muted)}
 [hidden]{display:none!important}
+:root{--diagram-paper:#f5f5f5;--diagram-paper-2:#ececec;--diagram-ink:#2d3142;--diagram-ink-strong:#111111;--diagram-muted:#4f5d75;--diagram-soft:#5a6580;--diagram-rule:rgba(45,49,66,0.12);--diagram-rule-solid:#bfc0c0;--diagram-accent:#bf4520;--diagram-accent-tint:rgba(191,69,32,0.08);--diagram-link:#2e5aa8;--diagram-card:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--diagram-paper:#2d3142;--diagram-paper-2:#393e53;--diagram-ink:#f5f5f5;--diagram-ink-strong:#111111;--diagram-muted:#bfc0c0;--diagram-soft:#949eb2;--diagram-rule:rgba(245,245,245,0.12);--diagram-rule-solid:rgba(191,192,192,0.25);--diagram-accent:#f08a59;--diagram-accent-tint:rgba(240,138,89,0.1);--diagram-link:#739fdf;--diagram-card:#393e53}}
+:root[data-theme="dark"]{--diagram-paper:#2d3142;--diagram-paper-2:#393e53;--diagram-ink:#f5f5f5;--diagram-ink-strong:#111111;--diagram-muted:#bfc0c0;--diagram-soft:#949eb2;--diagram-rule:rgba(245,245,245,0.12);--diagram-rule-solid:rgba(191,192,192,0.25);--diagram-accent:#f08a59;--diagram-accent-tint:rgba(240,138,89,0.1);--diagram-link:#739fdf;--diagram-card:#393e53}
+svg.er .fill-paper{fill:var(--diagram-paper)}
+svg.er .line-paper{stroke:var(--diagram-paper)}
+svg.er .fill-ink{fill:var(--diagram-ink)}
+svg.er .line-ink{stroke:var(--diagram-ink)}
+svg.er .fill-muted{fill:var(--diagram-muted)}
+svg.er .line-muted{stroke:var(--diagram-muted)}
+svg.er .fill-soft{fill:var(--diagram-soft)}
+svg.er .line-soft{stroke:var(--diagram-soft)}
+svg.er .fill-accent{fill:var(--diagram-accent)}
+svg.er .line-accent{stroke:var(--diagram-accent)}
+svg.er .fill-link{fill:var(--diagram-link)}
+svg.er .line-link{stroke:var(--diagram-link)}
+svg.er .fill-card{fill:var(--diagram-card)}
+svg.er .line-card{stroke:var(--diagram-card)}
+svg.er .type-node-name{font-family:system-ui,sans-serif;font-weight:600}
+svg.er .type-sublabel{font-family:ui-monospace,monospace;font-weight:400}
+svg.er .type-eyebrow{font-family:ui-monospace,monospace;font-weight:500}
+svg.er .type-arrow-label{font-family:ui-monospace,monospace;font-weight:400}
+svg.er .type-title{font-family:'Instrument Serif',serif;font-weight:400}
+.diagram-title{margin:0 0 8px;font:400 28px/1.2 'Instrument Serif',serif}
+svg.er{max-width:none;background:var(--diagram-paper)}
+.er-link{fill:none;pointer-events:all}
+svg.er a:hover .er-link,svg.er a:focus .er-link{stroke:var(--diagram-accent);stroke-width:2}
 </style>
 </head>
 <body>

@@ -194,7 +194,7 @@ layout:
     description: "Each deployment of an implementation file as a Compose file with its env file, Kubernetes manifests or a cloud-init file per host, as the deploy target's settings name the form; the release, the rollback and each migration of the deployment stage as runbooks; and a fresh environment's script for a Compose deployment, which builds, loads the migrations and the seed, runs the test suite and tears the project down; every secret referenced where the form reads it from the host and never written (ADR-227)."
     dependsOn: [internal/gensql, internal/mark]
   internal/genbpmn:
-    description: Each workflow as a BPMN 2.0 process in the subset extract workflows reads, with BPMN DI laid out by a fixed rule, the same diagram as SVG, and the problems marked as XML comments before their elements.
+    description: Each workflow as a BPMN 2.0 process in the subset extract workflows reads, with BPMN DI laid out by a fixed rule on the grid of 4, the same diagram as SVG in the diagram style of internal/diagram (its role colours in both skins, its type roles, a tag per step, rounded routes with spread ports, a track each, hops and masked labels), and the problems marked as XML comments before their elements.
     dependsOn: [internal/mark, internal/ownership]
   cmd/specarch-gen-ui:
     description: The plug-in behind generate ui. Reads the request on standard input, answers the screens on standard output, and never touches the disk.

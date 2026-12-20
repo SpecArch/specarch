@@ -8,6 +8,8 @@ import (
 	"testing"
 
 	reader "github.com/ledongthuc/pdf"
+
+	"github.com/SpecArch/specarch/internal/diagram"
 )
 
 // TestDiagramsInEveryFormat reads what the design tests
@@ -79,9 +81,33 @@ func TestDiagramsInEveryFormat(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{`<svg class="er"`, `<text class="er-name"`, "Member", "Waiver", `alt="The workflow waiver as BPMN 2.0"`} {
+	for _, want := range []string{`<svg class="er"`, `<text class="fill-ink type-node-name"`, "Member", "Waiver", `alt="The workflow waiver as BPMN 2.0"`,
+		`<p class="diagram-title">Entity relationship diagram</p>`, `.diagram-title{margin:0 0 8px;font:400 28px/1.2 'Instrument Serif',serif}`,
+		`<a href="#/entities/Member"><title>Member</title><rect class="er-link"`, `<a href="#/entities/Waiver"><title>Waiver</title><rect class="er-link"`} {
 		if !bytes.Contains(html, []byte(want)) {
 			t.Errorf("index.html does not draw %q", want)
+		}
+	}
+	// The title's face is named, never loaded (docs/diagram-style.md,
+	// point 2).
+	for _, font := range []string{"@font-face", "<link", "fonts.googleapis"} {
+		if bytes.Contains(html, []byte(font)) {
+			t.Errorf("index.html loads a font: %q", font)
+		}
+	}
+	// The entity SVG keeps its contrast in both skins.
+	start := bytes.Index(html, []byte(`<svg class="er"`))
+	end := bytes.Index(html[max(start, 0):], []byte("</svg>"))
+	if start < 0 || end < 0 {
+		t.Fatal("index.html has no entity SVG")
+	}
+	for _, s := range []diagram.Skin{diagram.Light, diagram.Dark} {
+		found, err := diagram.ContrastFindings(string(html[start:start+end+len("</svg>")]), s)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, f := range found {
+			t.Errorf("the entity SVG: %s", f)
 		}
 	}
 	for _, source := range []string{"```mermaid", "erDiagram", "flowchart LR", "flowchart TD"} {

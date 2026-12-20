@@ -25,7 +25,12 @@ decisions:
          internal/diagram. The three writers read it. The pdf uses the
          light skin, and the white page is its paper. The SVGs use both
          skins. A test holds each text role to 4.5:1 and each line role to
-         3:1 against its paper.
+         3:1 against its paper. A second test reads each SVG as it is
+         written, in both skins, and measures each text on what is drawn
+         under it. A text inside a box is ink or muted, since soft and
+         accent fall under 4.5:1 on the dark card. A translucent stroke (a
+         zone's frame, a chip's border, the legend's hairline) is
+         decorative and has no contract.
       2. Type roles: Go Medium for a node's name, and Go Mono for a
          sublabel, a tag, an edge label and the legend. An SVG page sets
          its title in Instrument Serif by name, with no font file. In a
@@ -125,7 +130,9 @@ decisions:
       draws them as before, with a stroke on each class. The parser reads
       classDef, class and the %% class comment. A diagram over its budget
       has a warning in the problems file. The editor that copies
-      internal/diagram takes the new files.
+      internal/diagram takes the new files. The goldens of the workflow
+      SVG, of its BPMN DI and of the site's entity SVG move. The
+      extract-workflows cases read the moved BPMN files.
     weighs: [QG-2, QG-3]
     satisfies: [SA-149]
     restsOn: [ADR-250, ADR-134, ADR-136]

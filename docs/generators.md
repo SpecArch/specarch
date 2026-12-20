@@ -277,7 +277,9 @@ person does with an item a job keeps apart (ADR-160, ADR-166).
 It opens from the disk and makes no request. Its styles, script and diagrams
 are inside it, and a Content-Security-Policy allows nothing else. It starts
 with an overview, then every section in life-cycle order. It has an SVG
-diagram of the entities, the permissions each role grants and a table of the
+diagram of the entities, the same drawing the pdf makes of the entity
+erDiagram, in the site's light or dark theme, with each box a link to its
+entity, the permissions each role grants and a table of the
 HTTP operations. It has each workflow as `generate bpmn` draws it. It has
 each list page's screen as `generate ui` writes it in plain JavaScript,
 without its scripts, and the traceability matrix. It ends with the problems
@@ -1599,12 +1601,16 @@ owner). An approval with several approvers sits in the first-listed role's
 lane and keeps every role as a potential owner. A BPMN flow node is in one
 lane. A role never listed first gets no lane of its own. Every workflow has
 the lane set, one lane or many (ADR-139). BPMN DI lays the lanes as rows,
-the system's on top, and steps left to right with fixed sizes. A flow
-between lanes turns halfway between its shapes. Each timer is on its task's
+the system's on top, and steps left to right with fixed sizes, each a
+multiple of 4. A flow between lanes turns halfway between its shapes,
+clear of the texts under its source. Each flow has a port of its own on
+each shape and a track of its own. Each timer is on its task's
 bottom edge, its flow along the bottom of its lane. Every refusal is on a
 line under the system's row. So the same workflow is always the same bytes.
-The SVG draws the same coordinates and follows the reader's light or dark
-scheme. Every element is a group whose `id` is the BPMN element's id. The
+The SVG draws the same coordinates in the diagram style
+(`docs/diagram-style.md`) and follows the reader's light or dark scheme.
+Each turn is a rounded arc, each crossing a hop, and each label sits on a
+mask clear of the shapes and the lines. Every element is a group whose `id` is the BPMN element's id. The
 ids are `start`, `step-<step>`, `deadline-<step>`, `decision-<step>`,
 `failure-<step>`, `compensation-<step>`, `undo-<step>` and
 `association-<step>`. The rest are `end-done`, `end-refused`, `end-failed`,

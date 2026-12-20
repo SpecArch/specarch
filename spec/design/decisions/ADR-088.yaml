@@ -30,8 +30,8 @@ decisions:
 
       The page shows three kinds of picture:
 
-      - the entity diagram, as SVG that SpecArch draws in a grid, with a
-        box per entity and a line per relation;
+      - the entity diagram, as the SVG of the pdf's drawing (ADR-261),
+        with a linked box per entity and a line per relation;
       - each workflow, as the SVG that specarch-gen-bpmn draws, shown as
         an image so that its styles and ids stay its own;
       - each list page, as the screen that specarch-gen-ui writes, without

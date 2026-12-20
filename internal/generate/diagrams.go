@@ -19,8 +19,19 @@ func fence(body string) string {
 	return "```mermaid\n" + body + "```\n"
 }
 
-// entityDiagram is the erDiagram of every entity, its fields and relations.
+// entityDiagram is the erDiagram of every entity, its fields and
+// relations, as a Mermaid block of Markdown.
 func entityDiagram(root *yaml.Node) string {
+	body := entityMermaid(root)
+	if body == "" {
+		return ""
+	}
+	return fence(body)
+}
+
+// entityMermaid is the Mermaid text of the entity diagram, which the html
+// site draws as SVG.
+func entityMermaid(root *yaml.Node) string {
 	entities := pairs(root, "entities")
 	if len(entities) == 0 {
 		return ""
@@ -83,7 +94,7 @@ func entityDiagram(root *yaml.Node) string {
 		}
 		b.WriteString("  }\n")
 	}
-	return fence(b.String())
+	return b.String()
 }
 
 // stateDiagram draws one entity's transitions.

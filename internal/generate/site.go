@@ -4,13 +4,16 @@ import (
 	"encoding/base64"
 	"fmt"
 	"html"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
 
+	"github.com/SpecArch/specarch/internal/diagram"
 	"github.com/SpecArch/specarch/internal/implies"
+	"github.com/SpecArch/specarch/internal/pdf"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 )
@@ -258,7 +261,7 @@ func (s *site) write() {
 	s.line(tr(`<meta name="viewport" content="width=device-width, initial-scale=1">`))
 	s.line(tr(`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">`))
 	s.line(tr("<title>%s %s</title>"), esc(title), esc(str(info, "version")))
-	s.line(tr("<style>%s</style>"), siteCSS)
+	s.line(tr("<style>%s</style>"), siteCSS+diagramCSS)
 	s.line(tr("</head>"))
 	s.line(tr("<body>"))
 	s.line(tr(`<header class="top"><a class="home" href="#overview">%s</a> <span class="version">version %s</span>`), esc(title), esc(str(info, "version")))
@@ -288,7 +291,7 @@ func (s *site) write() {
 		s.line(tr(`<section class="group" id="%s">`), groupID(g.title))
 		s.line(tr("<h2>%s</h2>"), esc(tr(g.title)))
 		if g.title == "Data" && len(pairs(s.root, "entities")) > 0 {
-			s.line(tr(`<figure class="diagram">%s<figcaption>The entities and their relations; each box links to its entity.</figcaption></figure>`), s.entityDiagram())
+			s.entityDiagram()
 		}
 		if g.title == "Roles and permissions" {
 			s.permissionMatrix()
@@ -1116,130 +1119,51 @@ func (s *site) problems() {
 	s.line(tr("</section>"))
 }
 
-// entityDiagram draws the entities and their relations as SVG: a box per
-// entity with its fields, in a grid in the order the specification lists
-// them, and a line per relation, drawn once.
-func (s *site) entityDiagram() string {
-	entities := pairs(s.root, "entities")
-	const width, head, rowH, gapX, gapY, maxFields = 230, 26, 17, 150, 70, 14
-	cols := 1
-	for cols*cols < len(entities) {
-		cols++
+// entityDiagram is the figure of the entities and their relations: the
+// drawing a pdf has of the same erDiagram (docs/diagram-style.md, point
+// 7), as SVG, with a link over each box to its entity. A diagram that
+// cannot be drawn is printed as its source, with the reason.
+func (s *site) entityDiagram() {
+	src := entityMermaid(s.root)
+	measure, err := pdf.DiagramMeasure()
+	var g *diagram.Drawing
+	if err == nil {
+		// The width of the page's text; a wider drawing scrolls.
+		g, err = diagram.Draw(src, measure, diagram.Fit{Width: 1036})
 	}
-	type box struct{ x, y, h int }
-	boxes := map[string]box{}
-	heights := make([]int, (len(entities)+cols-1)/cols)
-	for i, e := range entities {
-		n := len(pairs(e.Value, "properties"))
-		if n > maxFields {
-			n = maxFields + 1
+	if err != nil {
+		s.line(tr(`<p class="note">The entity diagram is not drawn: %s Its source follows.</p>`), esc(err.Error()+"."))
+		s.line("<pre><code>%s</code></pre>", esc(src))
+		return
+	}
+	s.line(tr(`<figure class="diagram"><p class="diagram-title">Entity relationship diagram</p>`))
+	size := fmt.Sprintf(`viewBox="0 0 %[1]g %[2]g" width="%[1]g" height="%[2]g"`, math.Ceil(g.W), math.Ceil(g.H))
+	s.line(tr(`<svg class="er" xmlns="http://www.w3.org/2000/svg" %s role="img" aria-label="Entity relationship diagram">`), size)
+	s.WriteString(g.SVG(measure))
+	entities := get(s.root, "entities")
+	for _, b := range g.Boxes {
+		// A box of another specification's entity has no entry here.
+		if get(entities, b.ID) == nil {
+			continue
 		}
-		h := head + n*rowH + 8
-		if h > heights[i/cols] {
-			heights[i/cols] = h
-		}
+		s.line(`<a href="%s"><title>%s</title><rect class="er-link" x="%g" y="%g" width="%g" height="%g" rx="6"/></a>`,
+			s.href(source.Pointer("entities", b.ID)), esc(b.ID), b.X, b.Y, b.W, b.H)
 	}
-	tops := make([]int, len(heights))
-	y := 20
-	for r, h := range heights {
-		tops[r] = y
-		y += h + gapY
-	}
-	totalW := cols*(width+gapX) - gapX + 40
-	totalH := y - gapY + 20
-	var b strings.Builder
-	fmt.Fprintf(&b, tr(`<svg class="er" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="img" aria-label="Entity relationship diagram">`), totalW, totalH, totalW, totalH)
-	b.WriteString(tr(`<defs><marker id="er-head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="er-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>`))
-	for i, e := range entities {
-		n := len(pairs(e.Value, "properties"))
-		if n > maxFields {
-			n = maxFields + 1
-		}
-		boxes[e.Key.Value] = box{20 + (i%cols)*(width+gapX), tops[i/cols], head + n*rowH + 8}
-	}
-	drawn := map[string]bool{}
-	var labels strings.Builder
-	for _, e := range entities {
-		for _, r := range pairs(e.Value, "relations") {
-			target, via := str(r.Value, "target"), str(r.Value, "via")
-			kind := str(r.Value, "kind")
-			key := e.Key.Value + "|" + target + "|" + via
-			if kind == "one-to-many" {
-				key = target + "|" + e.Key.Value + "|" + via
-			}
-			if drawn[key] {
-				continue
-			}
-			drawn[key] = true
-			from, ok1 := boxes[e.Key.Value]
-			to, ok2 := boxes[target]
-			if !ok1 || !ok2 {
-				continue
-			}
-			x1, y1 := from.x+width/2, from.y+from.h/2
-			x2, y2 := to.x+width/2, to.y+to.h/2
-			if e.Key.Value == target {
-				fmt.Fprintf(&b, tr(`<path class="er-line" d="M%d,%d C%d,%d %d,%d %d,%d" marker-end="url(#er-head)"/>`), from.x+width, from.y+head, from.x+width+50, from.y+head, from.x+width+50, from.y+head+40, from.x+width, from.y+head+40)
-				fmt.Fprintf(&labels, tr(`<text class="er-label" x="%d" y="%d">%s</text>`), from.x+width+8, from.y+head+24, esc(r.Key.Value+" ("+kind+")"))
-				continue
-			}
-			sx, sy := clip(x1, y1, x2, y2, width/2, from.h/2)
-			ex, ey := clip(x2, y2, x1, y1, width/2, to.h/2)
-			fmt.Fprintf(&b, tr(`<line class="er-line" x1="%d" y1="%d" x2="%d" y2="%d" marker-end="url(#er-head)"/>`), sx, sy, ex, ey)
-			fmt.Fprintf(&labels, tr(`<text class="er-label" x="%d" y="%d" text-anchor="middle">%s</text>`), (sx+ex)/2, (sy+ey)/2-4, esc(r.Key.Value+" ("+kind+")"))
-		}
-	}
-	for _, e := range entities {
-		bx := boxes[e.Key.Value]
-		fmt.Fprintf(&b, tr(`<a href="%s"><rect class="er-box" x="%d" y="%d" width="%d" height="%d" rx="4"/>`), s.href(source.Pointer("entities", e.Key.Value)), bx.x, bx.y, width, bx.h)
-		fmt.Fprintf(&b, tr(`<rect class="er-title" x="%d" y="%d" width="%d" height="%d" rx="4"/>`), bx.x, bx.y, width, head)
-		fmt.Fprintf(&b, tr(`<text class="er-name" x="%d" y="%d">%s</text></a>`), bx.x+10, bx.y+18, esc(e.Key.Value))
-		required := strs(e.Value, "required")
-		keys := strs(e.Value, "primaryKey")
-		for i, f := range pairs(e.Value, "properties") {
-			fy := bx.y + head + 14 + i*rowH
-			if i == maxFields {
-				fmt.Fprintf(&b, tr(`<text class="er-field" x="%d" y="%d">and %d more</text>`), bx.x+10, fy, len(pairs(e.Value, "properties"))-maxFields)
-				break
-			}
-			mark := ""
-			if slices.Contains(keys, f.Key.Value) {
-				mark = " (key)"
-			} else if !slices.Contains(required, f.Key.Value) {
-				mark = "?"
-			}
-			fmt.Fprintf(&b, tr(`<text class="er-field" x="%d" y="%d">%s%s</text>`), bx.x+10, fy, esc(f.Key.Value), esc(mark))
-			fmt.Fprintf(&b, tr(`<text class="er-type" x="%d" y="%d" text-anchor="end">%s</text>`), bx.x+width-10, fy, esc(typeLabel(f.Value)))
-		}
-	}
-	b.WriteString(labels.String())
-	b.WriteString(tr("</svg>"))
-	return b.String()
+	s.line("</svg>")
+	s.line(tr(`<figcaption>The entities and their relations; each box links to its entity.</figcaption></figure>`))
 }
 
-// clip is where the line from (x1, y1) to (x2, y2) leaves the box of half
-// width w and half height h centred on (x1, y1).
-func clip(x1, y1, x2, y2, w, h int) (int, int) {
-	dx, dy := float64(x2-x1), float64(y2-y1)
-	if dx == 0 && dy == 0 {
-		return x1, y1
-	}
-	t := 1.0
-	if dx != 0 {
-		t = min(t, float64(w)/abs(dx))
-	}
-	if dy != 0 {
-		t = min(t, float64(h)/abs(dy))
-	}
-	return x1 + int(dx*t), y1 + int(dy*t)
-}
-
-func abs(f float64) float64 {
-	if f < 0 {
-		return -f
-	}
-	return f
-}
+// diagramCSS are the rules of the entity SVG: the role colours of the
+// diagram style in both skins, as the variables of the page's light and
+// dark theme, and the classes that read them.
+var diagramCSS = ":root{" + diagram.Light.Variables() + "}\n" +
+	`@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){` + diagram.Dark.Variables() + "}}\n" +
+	`:root[data-theme="dark"]{` + diagram.Dark.Variables() + "}\n" +
+	diagram.ColourRules("svg.er ", diagram.Variable) + diagram.TypeRules("svg.er ") +
+	fmt.Sprintf(".diagram-title{margin:0 0 8px;font:400 %dpx/1.2 %s}\n", diagram.TitleSize, diagram.TitleFont) +
+	"svg.er{max-width:none;background:" + diagram.Variable(diagram.Paper) + "}\n" +
+	".er-link{fill:none;pointer-events:all}\n" +
+	"svg.er a:hover .er-link,svg.er a:focus .er-link{stroke:" + diagram.Variable(diagram.Accent) + ";stroke-width:2}\n"
 
 const siteCSS = `
 :root{color-scheme:light;--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--soft:#f6f8fa;--accent:#0969da;--error:#cf222e;--warning:#9a6700;--question:#8250df;--target:#fff8c5}
@@ -1300,15 +1224,6 @@ figcaption{color:var(--muted);font-size:13px}
 figure.diagram{overflow-x:auto}
 figure.diagram img{max-width:none;background:var(--bg)}
 figure.preview iframe{width:100%;height:340px;border:1px solid var(--line);border-radius:6px;background:#fff}
-svg.er{max-width:none}
-.er-box{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
-.er-title{fill:var(--soft);stroke:var(--fg);stroke-width:1.5}
-.er-name{fill:var(--fg);font:600 13px system-ui,sans-serif}
-.er-field{fill:var(--fg);font:12px ui-monospace,Menlo,monospace}
-.er-type{fill:var(--muted);font:12px ui-monospace,Menlo,monospace}
-.er-line{fill:none;stroke:var(--muted);stroke-width:1.5}
-.er-head{fill:var(--muted)}
-.er-label{fill:var(--fg);font:11px system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
 ol.problems{padding-left:22px}
 ol.problems>li{margin:8px 0;padding:6px 10px;border-left:4px solid var(--warning)}
 ol.problems>li.error{border-color:var(--error)}

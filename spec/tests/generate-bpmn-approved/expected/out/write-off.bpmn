@@ -70,63 +70,63 @@
   <bpmndi:BPMNDiagram id="diagram-write-off">
     <bpmndi:BPMNPlane id="plane-write-off" bpmnElement="process">
       <bpmndi:BPMNShape id="shape-lane" bpmnElement="lane" isHorizontal="true">
-        <dc:Bounds x="10" y="10" width="679" height="188"/>
+        <dc:Bounds x="12" y="12" width="740" height="204"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-lane-desk-supervisor" bpmnElement="lane-desk-supervisor" isHorizontal="true">
-        <dc:Bounds x="10" y="198" width="679" height="160"/>
+        <dc:Bounds x="12" y="216" width="740" height="160"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-start" bpmnElement="start">
-        <dc:Bounds x="42" y="54" width="36" height="36"/>
+        <dc:Bounds x="56" y="56" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-step-approve" bpmnElement="step-approve">
-        <dc:Bounds x="138" y="220" width="125" height="80"/>
+        <dc:Bounds x="180" y="240" width="120" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-deadline-approve" bpmnElement="deadline-approve">
-        <dc:Bounds x="215" y="282" width="36" height="36"/>
+        <dc:Bounds x="248" y="300" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-decision-approve" bpmnElement="decision-approve" isMarkerVisible="true">
-        <dc:Bounds x="323" y="47" width="50" height="50"/>
+        <dc:Bounds x="364" y="52" width="48" height="48"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-step-writeOff" bpmnElement="step-writeOff">
-        <dc:Bounds x="433" y="32" width="110" height="80"/>
+        <dc:Bounds x="476" y="36" width="120" height="80"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-end-done" bpmnElement="end-done">
-        <dc:Bounds x="603" y="54" width="36" height="36"/>
+        <dc:Bounds x="660" y="56" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="shape-end-refused" bpmnElement="end-refused">
-        <dc:Bounds x="603" y="134" width="36" height="36"/>
+        <dc:Bounds x="660" y="148" width="40" height="40"/>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="edge-flow-1" bpmnElement="flow-1">
-        <di:waypoint x="78" y="72"/>
-        <di:waypoint x="108" y="72"/>
-        <di:waypoint x="108" y="260"/>
-        <di:waypoint x="138" y="260"/>
+        <di:waypoint x="96" y="76"/>
+        <di:waypoint x="138" y="76"/>
+        <di:waypoint x="138" y="280"/>
+        <di:waypoint x="180" y="280"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-2" bpmnElement="flow-2">
-        <di:waypoint x="263" y="260"/>
-        <di:waypoint x="293" y="260"/>
-        <di:waypoint x="293" y="72"/>
-        <di:waypoint x="323" y="72"/>
+        <di:waypoint x="300" y="280"/>
+        <di:waypoint x="332" y="280"/>
+        <di:waypoint x="332" y="76"/>
+        <di:waypoint x="364" y="76"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-3" bpmnElement="flow-3">
-        <di:waypoint x="373" y="72"/>
-        <di:waypoint x="433" y="72"/>
+        <di:waypoint x="412" y="76"/>
+        <di:waypoint x="476" y="76"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-4" bpmnElement="flow-4">
-        <di:waypoint x="543" y="72"/>
-        <di:waypoint x="603" y="72"/>
+        <di:waypoint x="596" y="76"/>
+        <di:waypoint x="660" y="76"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-5" bpmnElement="flow-5">
-        <di:waypoint x="348" y="97"/>
-        <di:waypoint x="348" y="152"/>
-        <di:waypoint x="603" y="152"/>
+        <di:waypoint x="388" y="100"/>
+        <di:waypoint x="388" y="168"/>
+        <di:waypoint x="660" y="168"/>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="edge-flow-6" bpmnElement="flow-6">
-        <di:waypoint x="233" y="318"/>
-        <di:waypoint x="233" y="332"/>
-        <di:waypoint x="659" y="332"/>
-        <di:waypoint x="659" y="152"/>
-        <di:waypoint x="639" y="152"/>
+        <di:waypoint x="268" y="340"/>
+        <di:waypoint x="268" y="364"/>
+        <di:waypoint x="724" y="364"/>
+        <di:waypoint x="724" y="168"/>
+        <di:waypoint x="700" y="168"/>
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

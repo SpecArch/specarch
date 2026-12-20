@@ -163,6 +163,7 @@ const (
 	labelSize   = 8.0
 	noteSize    = 10.0
 	lead        = 1.25
+	edgeWidth   = 1.2 // the stroke of an edge
 
 	// eyebrowTrack is the eyebrow role's tracking (docs/diagram-style.md,
 	// point 2): the legend's title and words and a zone's title. tagTrack

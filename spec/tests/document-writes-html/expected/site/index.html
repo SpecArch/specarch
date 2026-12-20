@@ -65,15 +65,6 @@ figcaption{color:var(--muted);font-size:13px}
 figure.diagram{overflow-x:auto}
 figure.diagram img{max-width:none;background:var(--bg)}
 figure.preview iframe{width:100%;height:340px;border:1px solid var(--line);border-radius:6px;background:#fff}
-svg.er{max-width:none}
-.er-box{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
-.er-title{fill:var(--soft);stroke:var(--fg);stroke-width:1.5}
-.er-name{fill:var(--fg);font:600 13px system-ui,sans-serif}
-.er-field{fill:var(--fg);font:12px ui-monospace,Menlo,monospace}
-.er-type{fill:var(--muted);font:12px ui-monospace,Menlo,monospace}
-.er-line{fill:none;stroke:var(--muted);stroke-width:1.5}
-.er-head{fill:var(--muted)}
-.er-label{fill:var(--fg);font:11px system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
 ol.problems{padding-left:22px}
 ol.problems>li{margin:8px 0;padding:6px 10px;border-left:4px solid var(--warning)}
 ol.problems>li.error{border-color:var(--error)}
@@ -81,6 +72,32 @@ ol.problems>li.question{border-color:var(--question)}
 ol.problems p{margin:2px 0}
 .problem-note{padding-left:16px;color:var(--muted)}
 [hidden]{display:none!important}
+:root{--diagram-paper:#f5f5f5;--diagram-paper-2:#ececec;--diagram-ink:#2d3142;--diagram-ink-strong:#111111;--diagram-muted:#4f5d75;--diagram-soft:#5a6580;--diagram-rule:rgba(45,49,66,0.12);--diagram-rule-solid:#bfc0c0;--diagram-accent:#bf4520;--diagram-accent-tint:rgba(191,69,32,0.08);--diagram-link:#2e5aa8;--diagram-card:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--diagram-paper:#2d3142;--diagram-paper-2:#393e53;--diagram-ink:#f5f5f5;--diagram-ink-strong:#111111;--diagram-muted:#bfc0c0;--diagram-soft:#949eb2;--diagram-rule:rgba(245,245,245,0.12);--diagram-rule-solid:rgba(191,192,192,0.25);--diagram-accent:#f08a59;--diagram-accent-tint:rgba(240,138,89,0.1);--diagram-link:#739fdf;--diagram-card:#393e53}}
+:root[data-theme="dark"]{--diagram-paper:#2d3142;--diagram-paper-2:#393e53;--diagram-ink:#f5f5f5;--diagram-ink-strong:#111111;--diagram-muted:#bfc0c0;--diagram-soft:#949eb2;--diagram-rule:rgba(245,245,245,0.12);--diagram-rule-solid:rgba(191,192,192,0.25);--diagram-accent:#f08a59;--diagram-accent-tint:rgba(240,138,89,0.1);--diagram-link:#739fdf;--diagram-card:#393e53}
+svg.er .fill-paper{fill:var(--diagram-paper)}
+svg.er .line-paper{stroke:var(--diagram-paper)}
+svg.er .fill-ink{fill:var(--diagram-ink)}
+svg.er .line-ink{stroke:var(--diagram-ink)}
+svg.er .fill-muted{fill:var(--diagram-muted)}
+svg.er .line-muted{stroke:var(--diagram-muted)}
+svg.er .fill-soft{fill:var(--diagram-soft)}
+svg.er .line-soft{stroke:var(--diagram-soft)}
+svg.er .fill-accent{fill:var(--diagram-accent)}
+svg.er .line-accent{stroke:var(--diagram-accent)}
+svg.er .fill-link{fill:var(--diagram-link)}
+svg.er .line-link{stroke:var(--diagram-link)}
+svg.er .fill-card{fill:var(--diagram-card)}
+svg.er .line-card{stroke:var(--diagram-card)}
+svg.er .type-node-name{font-family:system-ui,sans-serif;font-weight:600}
+svg.er .type-sublabel{font-family:ui-monospace,monospace;font-weight:400}
+svg.er .type-eyebrow{font-family:ui-monospace,monospace;font-weight:500}
+svg.er .type-arrow-label{font-family:ui-monospace,monospace;font-weight:400}
+svg.er .type-title{font-family:'Instrument Serif',serif;font-weight:400}
+.diagram-title{margin:0 0 8px;font:400 28px/1.2 'Instrument Serif',serif}
+svg.er{max-width:none;background:var(--diagram-paper)}
+.er-link{fill:none;pointer-events:all}
+svg.er a:hover .er-link,svg.er a:focus .er-link{stroke:var(--diagram-accent);stroke-width:2}
 </style>
 </head>
 <body>
@@ -193,7 +210,45 @@ ol.problems p{margin:2px 0}
 </section>
 <section class="group" id="data">
 <h2>Data</h2>
-<figure class="diagram"><svg class="er" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 229" width="650" height="229" role="img" aria-label="Entity relationship diagram"><defs><marker id="er-head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="er-head" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="er-line" x1="234" y1="141" x2="442" y2="70" marker-end="url(#er-head)"/><a href="#/entities/Loan"><rect class="er-box" x="20" y="20" width="230" height="34" rx="4"/><rect class="er-title" x="20" y="20" width="230" height="26" rx="4"/><text class="er-name" x="30" y="38">Loan</text></a><a href="#/entities/Member"><rect class="er-box" x="400" y="20" width="230" height="51" rx="4"/><rect class="er-title" x="400" y="20" width="230" height="26" rx="4"/><text class="er-name" x="410" y="38">Member</text></a><text class="er-field" x="410" y="60">id (key)</text><text class="er-type" x="620" y="60" text-anchor="end">string</text><a href="#/entities/Card"><rect class="er-box" x="20" y="141" width="230" height="68" rx="4"/><rect class="er-title" x="20" y="141" width="230" height="26" rx="4"/><text class="er-name" x="30" y="159">Card</text></a><text class="er-field" x="30" y="181">id (key)</text><text class="er-type" x="240" y="181" text-anchor="end">string</text><text class="er-field" x="30" y="198">memberId?</text><text class="er-type" x="240" y="198" text-anchor="end">string</text><text class="er-label" x="338" y="101" text-anchor="middle">member (many-to-one)</text></svg><figcaption>The entities and their relations; each box links to its entity.</figcaption></figure>
+<figure class="diagram"><p class="diagram-title">Entity relationship diagram</p>
+<svg class="er" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 234" width="250" height="234" role="img" aria-label="Entity relationship diagram">
+<path class="line-muted" fill="none" stroke-width="1.2" d="M86.93,60C87.11,65.33 87.82,81.33 88,92C88.18,102.67 88,118.67 88,124"/>
+<path class="line-muted" fill="none" stroke-width="1.2" d="M87.2,68L90.93,59.87"/>
+<path class="line-muted" fill="none" stroke-width="1.2" d="M87.2,68L82.94,60.13"/>
+<path class="fill-paper line-muted" stroke-width="1.2" d="M90.87,72.99C90.87,74.93 89.3,76.49 87.37,76.49C85.43,76.49 83.87,74.93 83.87,72.99C83.87,71.06 85.43,69.49 87.37,69.49C89.3,69.49 90.87,71.06 90.87,72.99Z"/>
+<path class="line-muted" fill="none" stroke-width="1.2" d="M84,120L92,120"/>
+<path class="line-muted" fill="none" stroke-width="1.2" d="M84,113L92,113"/>
+<path class="fill-paper" d="M70,84L106,84C107.1,84 108,84.9 108,86L108,98C108,99.1 107.1,100 106,100L70,100C68.9,100 68,99.1 68,98L68,86C68,84.9 68.9,84 70,84Z"/>
+<path class="fill-card line-ink" stroke-width="1" d="M18,4L154,4C157.31,4 160,6.69 160,10L160,54C160,57.31 157.31,60 154,60L18,60C14.69,60 12,57.31 12,54L12,10C12,6.69 14.69,4 18,4Z"/>
+<path class="line-ink" fill="none" stroke-width="0.8" d="M12,32L160,32"/>
+<path class="line-ink" fill="none" stroke-opacity="0.4" stroke-width="0.8" d="M22,10L62,10C63.1,10 64,10.9 64,12L64,20C64,21.1 63.1,22 62,22L22,22C20.9,22 20,21.1 20,20L20,12C20,10.9 20.9,10 22,10Z"/>
+<path class="fill-card line-ink" stroke-width="1" d="M10,124L166,124C169.31,124 172,126.69 172,130L172,162C172,165.31 169.31,168 166,168L10,168C6.69,168 4,165.31 4,162L4,130C4,126.69 6.69,124 10,124Z"/>
+<path class="line-ink" fill="none" stroke-width="0.8" d="M4,152L172,152"/>
+<path class="line-ink" fill="none" stroke-opacity="0.4" stroke-width="0.8" d="M14,130L54,130C55.1,130 56,130.9 56,132L56,140C56,141.1 55.1,142 54,142L14,142C12.9,142 12,141.1 12,140L12,132C12,130.9 12.9,130 14,130Z"/>
+<path class="fill-card line-ink" stroke-width="1" d="M106,200L242,200C245.31,200 248,202.69 248,206L248,226C248,229.31 245.31,232 242,232L106,232C102.69,232 100,229.31 100,226L100,206C100,202.69 102.69,200 106,200Z"/>
+<path class="line-ink" fill="none" stroke-width="0.8" d="M100,228L248,228"/>
+<path class="line-ink" fill="none" stroke-opacity="0.4" stroke-width="0.8" d="M110,206L150,206C151.1,206 152,206.9 152,208L152,216C152,217.1 151.1,218 150,218L110,218C108.9,218 108,217.1 108,216L108,208C108,206.9 108.9,206 110,206Z"/>
+<text class="fill-soft type-arrow-label" x="72.4" y="94.6" font-size="8" letter-spacing="0.48" textLength="31.2" lengthAdjust="spacingAndGlyphs">member</text>
+<text class="fill-ink type-eyebrow" x="28" y="18.5" font-size="7" letter-spacing="0.56" textLength="28" lengthAdjust="spacingAndGlyphs">ENTITY</text>
+<text class="fill-ink type-node-name" x="72.66" y="21.9" font-size="12" textLength="26.67" lengthAdjust="spacingAndGlyphs">Card</text>
+<text class="fill-muted type-sublabel" x="24" y="43.5" font-size="9" textLength="32.41" lengthAdjust="spacingAndGlyphs">string</text>
+<text class="fill-ink type-sublabel" x="64.41" y="43.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">id</text>
+<text class="fill-muted type-sublabel" x="115.61" y="43.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">PK</text>
+<text class="fill-muted type-sublabel" x="24" y="55.5" font-size="9" textLength="32.41" lengthAdjust="spacingAndGlyphs">string</text>
+<text class="fill-ink type-sublabel" x="64.41" y="55.5" font-size="9" textLength="43.21" lengthAdjust="spacingAndGlyphs">memberId</text>
+<text class="fill-muted type-sublabel" x="115.61" y="55.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">FK</text>
+<text class="fill-ink type-eyebrow" x="20" y="138.5" font-size="7" letter-spacing="0.56" textLength="28" lengthAdjust="spacingAndGlyphs">ENTITY</text>
+<text class="fill-ink type-node-name" x="65.5" y="141.9" font-size="12" textLength="45.01" lengthAdjust="spacingAndGlyphs">Member</text>
+<text class="fill-muted type-sublabel" x="16" y="163.5" font-size="9" textLength="32.41" lengthAdjust="spacingAndGlyphs">string</text>
+<text class="fill-ink type-sublabel" x="56.41" y="163.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">id</text>
+<text class="fill-muted type-sublabel" x="75.21" y="163.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">PK</text>
+<text class="fill-ink type-eyebrow" x="116" y="214.5" font-size="7" letter-spacing="0.56" textLength="28" lengthAdjust="spacingAndGlyphs">ENTITY</text>
+<text class="fill-ink type-node-name" x="160.16" y="217.9" font-size="12" textLength="27.68" lengthAdjust="spacingAndGlyphs">Loan</text>
+<a href="#/entities/Card"><title>Card</title><rect class="er-link" x="12" y="4" width="148" height="56" rx="6"/></a>
+<a href="#/entities/Member"><title>Member</title><rect class="er-link" x="4" y="124" width="168" height="44" rx="6"/></a>
+<a href="#/entities/Loan"><title>Loan</title><rect class="er-link" x="100" y="200" width="148" height="32" rx="6"/></a>
+</svg>
+<figcaption>The entities and their relations; each box links to its entity.</figcaption></figure>
 <section class="section" id="/entities">
 <h3>Entities <a class="ptr" href="#/entities">/entities</a></h3>
 <div class="scroll"><table><thead><tr><th scope="col">Name</th>

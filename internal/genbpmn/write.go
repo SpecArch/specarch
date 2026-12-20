@@ -2,9 +2,12 @@ package genbpmn
 
 import (
 	"fmt"
+	"math"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
+	"github.com/SpecArch/specarch/internal/diagram"
 	"github.com/SpecArch/specarch/internal/mark"
 )
 
@@ -242,46 +245,135 @@ func (wf *workflow) bpmn(header, draft string) string {
 	return b.String()
 }
 
-// svg draws the same diagram as an SVG picture, in the colours of the
-// reader's light or dark scheme.
-func (wf *workflow) svg(header, draft string) string {
-	top := 0
-	if draft != "" {
-		top = 24
+// mono is the width of a text in the faces of the SVG: 0.6 em per
+// character in the mono face, and nameW at 12 in the sans face, rounded
+// up.
+func mono(s string, size float64, t diagram.Type) float64 {
+	em := 0.6
+	if t == diagram.NodeName || t == diagram.NoteText {
+		em = nameW / 12.0
 	}
+	return float64(utf8.RuneCountInString(s)) * size * em
+}
+
+// caption is a text beside a shape: how it is anchored, and the room it
+// takes.
+type caption struct {
+	text   diagram.Text
+	anchor string
+	box    rect
+}
+
+// captions are the texts beside a shape: the name under an event and a
+// wait's time under its name, and a decision's name above it on the left,
+// clear of its branches.
+func (wf *workflow) captions(s *shape) []caption {
+	add := func(t diagram.Type, anchor string, x, y int, text string) caption {
+		out := caption{text: diagram.Word(t, float64(x), float64(y), text), anchor: anchor}
+		w := int(math.Ceil(out.text.Width(mono)))
+		out.box = rect{x - w, y - 10, x, y + 4}
+		switch anchor {
+		case "middle":
+			out.box.x0, out.box.x1 = x-w/2, x+w/2+1
+		case "start":
+			out.box.x0, out.box.x1 = x, x+w
+		}
+		return out
+	}
+	switch s.kind {
+	case "startEvent", "endEvent":
+		return []caption{add(diagram.NodeName, "middle", s.cx(), s.bottom()+16, s.name)}
+	case "intermediateCatchEvent":
+		anchor, x := "middle", s.cx()
+		if s.aside {
+			anchor, x = "start", s.right()+asideGap
+		}
+		return []caption{add(diagram.NodeName, anchor, x, s.bottom()+16, s.name),
+			add(diagram.Sublabel, anchor, x, s.bottom()+30, s.sub)}
+	case "exclusiveGateway":
+		if text(s.step["kind"]) == "decision" {
+			return []caption{add(diagram.NodeName, "end", s.x, s.y-4, s.name)}
+		}
+	}
+	return nil
+}
+
+// laneName is a lane's name, as the diagram style names a zone.
+func laneName(l *lane) diagram.Text {
+	return diagram.Word(diagram.Eyebrow, float64(laneX+8), float64(l.y+14), l.name)
+}
+
+// stepTag is the tag of a step: its kind, a fixed word in upper case.
+func stepTag(s *shape) string {
+	switch {
+	case s.forCompensation:
+		return "UNDO"
+	case s.kind == "serviceTask":
+		return "OPERATION"
+	case s.kind == "receiveTask":
+		return "WAIT"
+	case text(s.step["kind"]) == "task":
+		return "TASK"
+	}
+	return "APPROVAL"
+}
+
+// points are waypoints as the style's primitives take them.
+func points(ps [][2]int) []diagram.Point {
+	out := make([]diagram.Point, len(ps))
+	for i, p := range ps {
+		out[i] = diagram.Point{X: float64(p[0]), Y: float64(p[1])}
+	}
+	return out
+}
+
+// styleSheet is the SVG's own style sheet: the role colours of the diagram
+// style in the light skin, and in the dark one for a reader's dark scheme,
+// and its type roles.
+func styleSheet() string {
+	var b strings.Builder
+	write := func(indent, rules string) {
+		for _, l := range strings.Split(strings.TrimSpace(rules), "\n") {
+			b.WriteString(indent + l + "\n")
+		}
+	}
+	b.WriteString("  <style>\n")
+	write("    ", diagram.ColourRules("", diagram.Light.CSS))
+	write("    ", diagram.TypeRules(""))
+	b.WriteString("    @media (prefers-color-scheme: dark) {\n")
+	write("      ", diagram.ColourRules("", diagram.Dark.CSS))
+	b.WriteString("    }\n  </style>\n")
+	return b.String()
+}
+
+// svg draws the same diagram as an SVG picture in the diagram style
+// (docs/diagram-style.md), in the colours of the reader's light or dark
+// scheme, with its title above the lanes.
+func (wf *workflow) svg(header, draft string) string {
+	const titleRoom, draftRoom = 56, 24
+	top := titleRoom
+	if draft != "" {
+		top += draftRoom
+	}
+	title := "Workflow " + wf.name
+	w := max(wf.width, grid4(width(title, diagram.TitleSize/2)+2*laneX))
+	// A workflow with a dashed line, from a step to its undo, names its
+	// lines in a legend; its nodes are all of one treatment.
+	legend := &diagram.Drawing{W: float64(w - 2*laneX), H: float64(wf.height)}
+	if len(wf.associations) > 0 {
+		legend.AddLegend(mono, []diagram.Treatment{diagram.Backend}, []diagram.Arrow{{Word: "FLOW"}, {Word: "UNDO", Dash: diagram.EdgeLine(nil, true).Dash}})
+	}
+	h := top + grid4(int(math.Ceil(legend.H)))
 	var b strings.Builder
 	b.WriteString(comment(header) + "\n")
 	fmt.Fprintf(&b, "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" width=\"%d\" height=\"%d\" role=\"img\" aria-labelledby=\"title-%s\">\n",
-		wf.width, wf.height+top, wf.width, wf.height+top, esc(wf.name))
-	fmt.Fprintf(&b, "  <title id=\"title-%s\">Workflow %s</title>\n", esc(wf.name), esc(wf.name))
-	b.WriteString(`  <style>
-    .line { fill: none; stroke: #1f2328; stroke-width: 1.5; }
-    .shape { fill: #ffffff; stroke: #1f2328; stroke-width: 2; }
-    .end { fill: #ffffff; stroke: #1f2328; stroke-width: 4; }
-    .head { fill: #1f2328; }
-    text { fill: #1f2328; font-family: system-ui, sans-serif; font-size: 12px; }
-    .name { font-weight: 600; }
-    .small { font-size: 11px; fill: #57606a; }
-    .draft { fill: #9a6700; font-weight: 600; }
-    .lane { fill: none; stroke: #d1d9e0; stroke-width: 1; }
-    @media (prefers-color-scheme: dark) {
-      .line { stroke: #d1d7e0; }
-      .shape, .end { fill: #151b23; stroke: #d1d7e0; }
-      .head { fill: #d1d7e0; }
-      text { fill: #d1d7e0; }
-      .small { fill: #9198a1; }
-      .draft { fill: #d29922; }
-      .lane { stroke: #3d444d; }
-    }
-  </style>
-  <defs>
-    <marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path class="head" d="M0,0 L10,5 L0,10 z"/>
-    </marker>
-  </defs>
-`)
+		w, h, w, h, esc(wf.name))
+	fmt.Fprintf(&b, "  <title id=\"title-%s\">%s</title>\n", esc(wf.name), esc(title))
+	b.WriteString(styleSheet())
+	fmt.Fprintf(&b, "  <rect class=\"fill-paper\" x=\"0\" y=\"0\" width=\"%d\" height=\"%d\"/>\n", w, h)
+	fmt.Fprintf(&b, "  <text class=\"fill-ink type-title\" x=\"%d\" y=\"36\" font-size=\"%d\">%s</text>\n", laneX, diagram.TitleSize, esc(title))
 	if draft != "" {
-		fmt.Fprintf(&b, "  %s\n  <text class=\"draft\" x=\"16\" y=\"20\">%s</text>\n", comment(draft), esc("Draft: not the approved output"))
+		fmt.Fprintf(&b, "  %s\n  <text class=\"fill-accent type-node-name\" x=\"%d\" y=\"60\" font-size=\"12\">%s</text>\n", comment(draft), laneX, esc("Draft: not the approved output"))
 	}
 	fmt.Fprintf(&b, "  <g transform=\"translate(0,%d)\">\n", top)
 	for _, m := range wf.marks[definitionsID] {
@@ -300,38 +392,32 @@ func (wf *workflow) svg(header, draft string) string {
 			role = fmt.Sprintf(" data-role=\"%s\"", esc(l.role))
 		}
 		fmt.Fprintf(&b, "      <g id=\"%s\"%s>\n", esc(l.id), role)
-		fmt.Fprintf(&b, "        <rect class=\"lane\" x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\"/>\n", laneX, l.y, wf.width-2*laneX, l.h)
-		fmt.Fprintf(&b, "        <text class=\"small\" x=\"%d\" y=\"%d\">%s</text>\n", laneX+8, l.y+15, esc(l.name))
+		fmt.Fprintf(&b, "        <rect%s x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\"/>\n", diagram.Zone().Attributes(), laneX, l.y, wf.width-2*laneX, l.h)
+		fmt.Fprintf(&b, "        %s\n", laneName(l).SVG("start", 0))
 		b.WriteString("      </g>\n")
 	}
 	b.WriteString("    </g>\n")
 	for _, f := range wf.flows {
-		var pts []string
-		for _, p := range f.points {
-			pts = append(pts, fmt.Sprintf("%d,%d", p[0], p[1]))
-		}
+		ps := points(f.points)
 		fmt.Fprintf(&b, "    <g id=\"%s\">\n", f.id)
-		fmt.Fprintf(&b, "      <polyline class=\"line\" points=\"%s\" marker-end=\"url(#head)\"/>\n", strings.Join(pts, " "))
-		if f.label != "" {
-			a, c := f.points[0], f.points[1]
-			x, y := a[0]+6, a[1]-6
-			if a[0] == c[0] { // a flow that goes down first is labelled beside it
-				x, y = a[0]+6, a[1]+16
-			}
-			if f.corner { // a branch is labelled where it turns
-				x, y = c[0]+6, c[1]-6
-			}
-			fmt.Fprintf(&b, "      <text class=\"small\" x=\"%d\" y=\"%d\">%s</text>\n", x, y, esc(f.label))
+		fmt.Fprintf(&b, "      %s\n", diagram.EdgeLine(diagram.Route(ps, points(f.hops)), false).SVG())
+		fmt.Fprintf(&b, "      %s\n", diagram.ArrowHead(ps[len(ps)-2], ps[len(ps)-1]).SVG())
+		if m := f.mask; m != nil {
+			fmt.Fprintf(&b, "      %s\n", diagram.Mask(float64(m.x0), float64(m.y0), float64(m.x1-m.x0), float64(m.y1-m.y0)).SVG())
+			fmt.Fprintf(&b, "      %s\n", diagram.Word(diagram.ArrowLabel, float64(m.x0+m.x1)/2, float64(m.y1)-3, f.label).SVG("middle", 0))
 		}
 		b.WriteString("    </g>\n")
 	}
 	for _, a := range wf.associations {
-		var pts []string
-		for _, p := range a.points {
-			pts = append(pts, fmt.Sprintf("%d,%d", p[0], p[1]))
-		}
-		fmt.Fprintf(&b, "    <g id=\"%s\">\n      <polyline class=\"line\" stroke-dasharray=\"4 3\" points=\"%s\"/>\n    </g>\n", esc(a.id), strings.Join(pts, " "))
+		fmt.Fprintf(&b, "    <g id=\"%s\">\n      %s\n    </g>\n", esc(a.id), diagram.EdgeLine(diagram.Route(points(a.points), points(a.hops)), true).SVG())
 	}
+	// The outline of a shape, the bar of an end, which BPMN draws thick,
+	// and the line and the fill of the sign in an event or a gateway.
+	outline := diagram.Backend.Shape()
+	bar := outline
+	bar.Width = 3
+	line := diagram.Path{Stroke: &diagram.Paint{Role: diagram.Ink, Alpha: 1}, Width: 1.2}.Attributes()
+	solid := diagram.Path{Fill: &diagram.Paint{Role: diagram.Ink, Alpha: 1}}.Attributes()
 	for _, s := range wf.shapes {
 		for _, m := range wf.shapeMarks(s) {
 			b.WriteString("    " + m + "\n")
@@ -343,53 +429,47 @@ func (wf *workflow) svg(header, draft string) string {
 		fmt.Fprintf(&b, "    <g id=\"%s\"%s>\n", esc(s.id), step)
 		switch s.kind {
 		case "startEvent", "endEvent":
-			class := "shape"
+			look := outline
 			if s.kind == "endEvent" {
-				class = "end"
+				look = bar
 			}
-			fmt.Fprintf(&b, "      <circle class=\"%s\" cx=\"%d\" cy=\"%d\" r=\"%d\"/>\n", class, s.cx(), s.cy(), s.w/2)
-			fmt.Fprintf(&b, "      <text x=\"%d\" y=\"%d\" text-anchor=\"middle\">%s</text>\n", s.cx(), s.bottom()+16, esc(s.name))
+			fmt.Fprintf(&b, "      <circle%s cx=\"%d\" cy=\"%d\" r=\"%d\"/>\n", look.Attributes(), s.cx(), s.cy(), s.w/2)
 		case "userTask", "serviceTask", "receiveTask":
-			kind := "approval"
-			switch {
-			case s.forCompensation:
-				kind = "undo"
-			case s.kind == "serviceTask":
-				kind = "operation"
-			case s.kind == "receiveTask":
-				kind = "wait"
-			case text(s.step["kind"]) == "task":
-				kind = "task"
-			}
-			fmt.Fprintf(&b, "      <rect class=\"shape\" x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"10\"/>\n", s.x, s.y, s.w, s.h)
-			fmt.Fprintf(&b, "      <text class=\"small\" x=\"%d\" y=\"%d\">%s</text>\n", s.x+8, s.y+16, kind)
-			fmt.Fprintf(&b, "      <text class=\"name\" x=\"%d\" y=\"%d\" text-anchor=\"middle\">%s</text>\n", s.cx(), s.cy()+2, esc(s.name))
+			fmt.Fprintf(&b, "      <rect%s x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" rx=\"6\"/>\n", outline.Attributes(), s.x, s.y, s.w, s.h)
+			chip, word := diagram.TagChip(mono, stepTag(s), float64(s.x), float64(s.y), diagram.Backend)
+			fmt.Fprintf(&b, "      %s\n      %s\n", chip.SVG(), word.SVG("start", 0))
+			fmt.Fprintf(&b, "      %s\n", diagram.Word(diagram.NodeName, float64(s.cx()), float64(s.y+40), s.name).SVG("middle", 0))
 			if s.sub != "" {
-				fmt.Fprintf(&b, "      <text class=\"small\" x=\"%d\" y=\"%d\" text-anchor=\"middle\">%s</text>\n", s.cx(), s.cy()+20, esc(s.sub))
+				sub := diagram.Word(diagram.Sublabel, float64(s.cx()), float64(s.y+54), s.sub)
+				sub.Paint.Role = diagram.Muted // soft keeps its contrast on the paper only
+				fmt.Fprintf(&b, "      %s\n", sub.SVG("middle", 0))
 			}
 		case "boundaryEvent", "intermediateCatchEvent":
-			fmt.Fprintf(&b, "      <circle class=\"shape\" cx=\"%d\" cy=\"%d\" r=\"%d\"/>\n", s.cx(), s.cy(), s.w/2)
-			fmt.Fprintf(&b, "      <circle class=\"line\" cx=\"%d\" cy=\"%d\" r=\"%d\"/>\n", s.cx(), s.cy(), s.w/2-4)
+			fmt.Fprintf(&b, "      <circle%s cx=\"%d\" cy=\"%d\" r=\"%d\"/>\n", outline.Attributes(), s.cx(), s.cy(), s.w/2)
+			fmt.Fprintf(&b, "      <circle%s cx=\"%d\" cy=\"%d\" r=\"%d\"/>\n", line, s.cx(), s.cy(), s.w/2-4)
 			switch s.event {
 			case "error":
-				fmt.Fprintf(&b, "      <polyline class=\"line\" points=\"%d,%d %d,%d %d,%d %d,%d\"/>\n", s.cx()-7, s.cy()+7, s.cx()-2, s.cy()-6, s.cx()+2, s.cy()+2, s.cx()+7, s.cy()-7)
+				fmt.Fprintf(&b, "      <polyline%s points=\"%d,%d %d,%d %d,%d %d,%d\"/>\n", line, s.cx()-7, s.cy()+7, s.cx()-2, s.cy()-6, s.cx()+2, s.cy()+2, s.cx()+7, s.cy()-7)
 			case "compensate":
-				fmt.Fprintf(&b, "      <path class=\"head\" d=\"M%d,%d L%d,%d L%d,%d z M%d,%d L%d,%d L%d,%d z\"/>\n",
+				fmt.Fprintf(&b, "      <path%s d=\"M%d,%d L%d,%d L%d,%d z M%d,%d L%d,%d L%d,%d z\"/>\n", solid,
 					s.cx()-8, s.cy(), s.cx(), s.cy()-5, s.cx(), s.cy()+5, s.cx(), s.cy(), s.cx()+8, s.cy()-5, s.cx()+8, s.cy()+5)
 			default:
-				fmt.Fprintf(&b, "      <polyline class=\"line\" points=\"%d,%d %d,%d %d,%d\"/>\n", s.cx(), s.cy()-9, s.cx(), s.cy(), s.cx()+7, s.cy())
-			}
-			if s.kind == "intermediateCatchEvent" {
-				fmt.Fprintf(&b, "      <text x=\"%d\" y=\"%d\" text-anchor=\"middle\">%s</text>\n", s.cx(), s.bottom()+16, esc(s.name))
-				fmt.Fprintf(&b, "      <text class=\"small\" x=\"%d\" y=\"%d\" text-anchor=\"middle\">%s</text>\n", s.cx(), s.bottom()+30, esc(s.sub))
+				fmt.Fprintf(&b, "      <polyline%s points=\"%d,%d %d,%d %d,%d\"/>\n", line, s.cx(), s.cy()-9, s.cx(), s.cy(), s.cx()+7, s.cy())
 			}
 		case "exclusiveGateway":
 			cx, cy, r := s.cx(), s.cy(), s.w/2
-			fmt.Fprintf(&b, "      <polygon class=\"shape\" points=\"%d,%d %d,%d %d,%d %d,%d\"/>\n", cx, cy-r, cx+r, cy, cx, cy+r, cx-r, cy)
-			fmt.Fprintf(&b, "      <path class=\"line\" d=\"M%d,%d L%d,%d M%d,%d L%d,%d\"/>\n", cx-8, cy-8, cx+8, cy+8, cx+8, cy-8, cx-8, cy+8)
-			if text(s.step["kind"]) == "decision" { // above on the left, clear of the branches
-				fmt.Fprintf(&b, "      <text x=\"%d\" y=\"%d\" text-anchor=\"end\">%s</text>\n", cx-r/2, s.y-4, esc(s.name))
-			}
+			fmt.Fprintf(&b, "      <polygon%s points=\"%d,%d %d,%d %d,%d %d,%d\"/>\n", outline.Attributes(), cx, cy-r, cx+r, cy, cx, cy+r, cx-r, cy)
+			fmt.Fprintf(&b, "      <path%s d=\"M%d,%d L%d,%d M%d,%d L%d,%d\"/>\n", line, cx-8, cy-8, cx+8, cy+8, cx+8, cy-8, cx-8, cy+8)
+		}
+		for _, c := range wf.captions(s) {
+			fmt.Fprintf(&b, "      %s\n", c.text.SVG(c.anchor, 0))
+		}
+		b.WriteString("    </g>\n")
+	}
+	if len(legend.Legend) > 0 {
+		fmt.Fprintf(&b, "    <g id=\"legend\" transform=\"translate(%d,0)\">\n", laneX)
+		for _, l := range strings.Split(strings.TrimSpace(legend.SVG(nil)), "\n") {
+			b.WriteString("      " + l + "\n")
 		}
 		b.WriteString("    </g>\n")
 	}

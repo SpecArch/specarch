@@ -622,8 +622,10 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		frames = append(frames, frame{x0 - 8, y0 - 8 - title, x1 - x0 + 16, y1 - y0 + 16 + title, gr.Title})
 	}
 	for _, f := range frames {
-		g.path(Path{Segs: rounded(f.x, f.y, f.w, f.h, 8), Fill: tint(Ink, 0.02), Stroke: tint(Ink, 0.20), Width: 0.8, Dash: []float64{4, 4}})
-		g.Texts = append(g.Texts, Text{X: f.x + 12, Y: f.y + 12, Size: zoneSize, Type: Eyebrow, Paint: Paint{Soft, 1}, Track: eyebrowTrack, S: f.title})
+		zone := Zone()
+		zone.Segs = rounded(f.x, f.y, f.w, f.h, 8)
+		g.path(zone)
+		g.Texts = append(g.Texts, Word(Eyebrow, f.x+12, f.y+12, f.title))
 	}
 
 	// The arrows, under the nodes.
@@ -686,6 +688,8 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 
 	// The nodes.
 	for i, n := range d.Nodes {
+		x, y, w, h := box(vs[i])
+		g.Boxes = append(g.Boxes, Box{ID: n.ID, X: x, Y: y, W: w, H: h})
 		g.node(m, n, vs[i], xy)
 	}
 	g.normalise(m)
@@ -913,11 +917,28 @@ func (g *Drawing) cardinality(p, q Point, card string) {
 
 // tag draws a tag chip at the top left of a box, in the look of its
 // treatment.
-func (g *Drawing) tag(m Measure, word string, x, y float64, lk look) {
-	tw := tagWidth(m, word)
+func (g *Drawing) tag(m Measure, word string, x, y float64, t Treatment) {
+	p, tx := TagChip(m, word, x, y, t)
+	g.path(p)
+	g.Texts = append(g.Texts, tx)
+}
+
+// TagChip is the tag chip of a box whose top left corner is (x, y), in
+// the look of its treatment: 8 units in and 6 down.
+func TagChip(m Measure, word string, x, y float64, t Treatment) (Path, Text) {
+	lk := looks[t]
 	stroke := lk.tagStroke
-	g.path(Path{Segs: rounded(x+8, y+8, tw, 12, 2), Stroke: &stroke, Width: 0.8})
-	g.Texts = append(g.Texts, Text{X: x + 8 + (tw-tracked(m, word, tagSize, Eyebrow, tagTrack))/2, Y: y + 16.5, Size: tagSize, Type: Eyebrow, Paint: lk.tagFg, Track: tagTrack, S: word})
+	tw := tagWidth(m, word)
+	return Path{Segs: rounded(x+8, y+6, tw, 12, 2), Stroke: &stroke, Width: 0.8},
+		Text{X: x + 8 + (tw-tracked(m, word, tagSize, Eyebrow, tagTrack))/2, Y: y + 14.5, Size: tagSize, Type: Eyebrow, Paint: lk.tagFg, Track: tagTrack, S: word}
+}
+
+// Shape is the fill and the stroke of a node of a treatment, for a writer
+// that gives it its own outline.
+func (t Treatment) Shape() Path {
+	lk := looks[t]
+	fill, stroke := lk.fill, lk.stroke
+	return Path{Fill: &fill, Stroke: &stroke, Width: 1, Dash: lk.dash}
 }
 
 // node draws a node: a box in the treatment of its class, with its tag;
@@ -925,10 +946,11 @@ func (g *Drawing) tag(m Measure, word string, x, y float64, lk look) {
 func (g *Drawing) node(m Measure, n *Node, v *vertex, xy func(*vertex) (float64, float64)) {
 	cx, cy := xy(v)
 	x, y, w, h := cx-v.w/2, cy-v.h/2, v.w, v.h
-	lk := looks[Backend]
+	treatment := Backend
 	if c, ok := classOf(n.Class); ok {
-		lk = looks[c.Treatment]
+		treatment = c.Treatment
 	}
+	lk := looks[treatment]
 	fill, edge := lk.fill, lk.stroke
 	shape := func(s []Seg) { g.path(Path{Segs: s, Fill: &fill, Stroke: &edge, Width: 1, Dash: lk.dash}) }
 	if n.boxed() {
@@ -938,7 +960,7 @@ func (g *Drawing) node(m Measure, n *Node, v *vertex, xy func(*vertex) (float64,
 		shape(rounded(x, y, w, h, radius))
 		top := padY
 		if c.Tag != "" {
-			g.tag(m, c.Tag, x, y, lk)
+			g.tag(m, c.Tag, x, y, treatment)
 			top = tagTop
 		}
 		g.centred(m, v.lines, cx, y+top+(h-top-padY)/2, nodeSize, NodeName, Paint{Ink, 1})
@@ -955,15 +977,15 @@ func (g *Drawing) node(m Measure, n *Node, v *vertex, xy func(*vertex) (float64,
 	case Table:
 		shape(rounded(x, y, w, h, radius))
 		g.path(Path{Segs: []Seg{{'M', []Point{{x, y + headRow}}}, {'L', []Point{{x + w, y + headRow}}}}, Stroke: paint(Ink), Width: 0.8})
-		g.tag(m, entityTag, x, y, lk)
+		g.tag(m, entityTag, x, y, treatment)
 		g.centred(m, []string{n.ID}, cx, y+headRow/2, nodeSize, NodeName, Paint{Ink, 1})
 		ry := y + headRow + 2
 		for _, a := range n.Attrs {
 			base := ry + subSize + 0.5
-			g.Texts = append(g.Texts, Text{X: x + padX, Y: base, Size: subSize, Type: Sublabel, Paint: Paint{Soft, 1}, S: a.Type})
+			g.Texts = append(g.Texts, Text{X: x + padX, Y: base, Size: subSize, Type: Sublabel, Paint: Paint{Muted, 1}, S: a.Type})
 			g.Texts = append(g.Texts, Text{X: x + padX + v.attrW[0] + 8, Y: base, Size: subSize, Type: Sublabel, Paint: Paint{Ink, 1}, S: a.Name})
 			if a.Keys != "" {
-				g.Texts = append(g.Texts, Text{X: x + padX + v.attrW[0] + v.attrW[1] + 16, Y: base, Size: subSize, Type: Sublabel, Paint: Paint{Accent, 1}, S: a.Keys})
+				g.Texts = append(g.Texts, Text{X: x + padX + v.attrW[0] + v.attrW[1] + 16, Y: base, Size: subSize, Type: Sublabel, Paint: Paint{Muted, 1}, S: a.Keys})
 			}
 			ry += attrRow
 		}
@@ -1049,6 +1071,10 @@ func (g *Drawing) normalise(m Measure) {
 				g.Paths[i].Segs[j].Pts[k].Y += dy
 			}
 		}
+	}
+	for i := range g.Boxes {
+		g.Boxes[i].X += dx
+		g.Boxes[i].Y += dy
 	}
 	for i := range g.Texts {
 		g.Texts[i].X += dx

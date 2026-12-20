@@ -51,14 +51,23 @@ type Text struct {
 
 // Drawing is a laid-out diagram: its size, its paths in the order they
 // are drawn, then its texts, and a description for a reader who cannot
-// see it. Kinds are the treatments and arrow kinds its legend names.
+// see it. Boxes are the bounds of its nodes, in the order of the source,
+// so a writer can link each to what it shows. Legend are the treatments
+// and arrow kinds its legend names.
 type Drawing struct {
 	W, H   float64
 	Paths  []Path
 	Texts  []Text
+	Boxes  []Box
 	Names  []string // the nodes, states, entities or participants, in order
 	Kind   Kind
 	Legend []string
+}
+
+// Box is the bounds of a node, by the node's id.
+type Box struct {
+	ID         string
+	X, Y, W, H float64
 }
 
 // Draw parses a Mermaid diagram and lays it out.
@@ -93,7 +102,7 @@ func (d *Diagram) Draw(m Measure, fit Fit) *Drawing {
 		out = best
 	}
 	out.Kind = d.Kind
-	out.legend(m, d.treatmentsUsed())
+	out.AddLegend(m, d.treatmentsUsed(), nil)
 	return out
 }
 

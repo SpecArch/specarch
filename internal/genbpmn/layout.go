@@ -2,7 +2,9 @@ package genbpmn
 
 import (
 	"fmt"
+	"slices"
 	"strings"
+	"unicode/utf8"
 )
 
 // shape is one element of a process with its place in the diagram.
@@ -23,6 +25,9 @@ type shape struct {
 	// lane is the index of the lane the shape is in: 0 the system's, then
 	// one per role in the order of its first approval.
 	lane int
+	// aside puts the texts of a catch event on the right under it and not
+	// in the middle, because a flow enters it from below.
+	aside bool
 	// The shape's bounds, in the diagram's pixels.
 	x, y, w, h int
 }
@@ -38,16 +43,31 @@ type flow struct {
 	label              string // what the SVG writes beside it, or ""
 	condition          string // the condition a gateway's flow carries, or ""
 	language           string // the language of the condition, or "" for none named
-	corner             bool   // the label is written at the flow's first bend, as a branch's is
-	points             [][2]int
+	// way is how the router takes the flow from its source to its target,
+	// and line the y of the line it runs along, for a way that has one.
+	way    way
+	line   int
+	points [][2]int
+	hops   [][2]int // where the flow hops over another
+	mask   *rect    // the mask its label is written on, or nil with no label
 }
+
+// way is the form of a flow's route.
+type way int
+
+const (
+	across  way = iota // from the right side to the next shape's left side
+	above              // from the top, along a line above the row, to the target's top
+	intoEnd            // from the bottom of a gateway to the left side of an end
+	below              // from a boundary event, along a line at its lane's bottom, to the target's nearest side
+	round              // the same, and up the right of an end into its right side
+)
 
 // lane is one lane of the process's lane set with its band in the
 // diagram.
 type lane struct {
 	id, name, role string // role is "" for the system's lane
 	y, h           int
-	lines          int // the timer lines drawn along its bottom so far
 }
 
 // workflow is one workflow laid out as a process.
@@ -70,19 +90,37 @@ type workflow struct {
 	width, height            int
 }
 
-// The diagram's measures, in pixels: the row the steps stand on, the
+// The diagram's measures, in pixels, each a multiple of 4
+// (docs/diagram-style.md, point 6): the row the steps stand on, the
 // shapes' sizes and the gap between them.
 const (
 	margin    = 40
-	eventSize = 36
+	eventSize = 40
 	taskH     = 80
-	gateSize  = 50
-	gap       = 60
-	charW     = 7 // the width of a character at the SVG's font size, rounded up
-	laneX     = 10
-	laneTop   = 22 // the room above a lane's shapes for its name
-	lineGap   = 16 // between two timer lines along a lane's bottom
+	taskMin   = 120 // holds the widest tag beside a compensation event
+	gateSize  = 48
+	gap       = 64
+	laneX     = 12
+	laneTop   = 24 // the room above a lane's shapes for its name
+	lineGap   = 24 // between two lines of flows, so a label fits between them
+	lineRoom  = 12 // below the last line of a lane
+	asideGap  = 4  // from the side of an event to a text beside its ports
 )
+
+// The width of a character of each type role, in pixels, rounded up: a
+// name in the sans face at 12, a sublabel and a label in the mono face,
+// 0.6 em each, at 9 and at 8 with its tracking.
+const (
+	nameW  = 7
+	subW   = 6
+	labelW = 6
+)
+
+// width is the width of a text of characters c wide.
+func width(s string, c int) int { return utf8.RuneCountInString(s) * c }
+
+// grid4 rounds a measure up to the next multiple of 4.
+func grid4(v int) int { return (v + 3) / 4 * 4 }
 
 // expressionLanguage names the language of the conditions and moments a
 // workflow's file carries: SpecArch's subset of CEL over the subject's
@@ -107,7 +145,6 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 		ptr: "/workflows/" + escape(name), trigger: text(w["trigger"]), defaults: map[string]string{},
 		opPointers: operationPointers(spec), marks: map[string][]string{}}
 	steps := list(w["steps"])
-	approvals := 0
 	laneOf := map[string]int{} // a role -> its lane
 	wf.lanes = []*lane{{id: "lane", name: wf.title}}
 	// What the system's lane needs room for beyond the sequential subset:
@@ -115,9 +152,18 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 	// passes over steps along, the refused and failed ends, and a line per
 	// timer or error event on a step in it.
 	refusedUsed, failedUsed, approvedSkips, skips, sysLines := false, false, 0, 0, 0
+	intoRefused, intoFailed := 0, 0 // the flows that enter each end from the left
 	names := map[string]int{}
+	fromBelow := map[string]bool{} // the steps a deadline or a failure goes on at
 	for i, s := range steps {
-		names[text(obj(s)["name"])] = i
+		st := obj(s)
+		names[text(st["name"])] = i
+		if to := text(st["escalateTo"]); to != "" {
+			fromBelow[to] = true
+		}
+		if to := text(obj(st["onFailure"])["to"]); to != "" {
+			fromBelow[to] = true
+		}
 	}
 	for i, s := range steps {
 		st := obj(s)
@@ -131,8 +177,8 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 		switch kind {
 		case "approval", "task":
 			if kind == "approval" {
-				approvals++
 				refusedUsed = true
+				intoRefused++
 			}
 			if kind == "task" && st["deadline"] != nil && text(st["onDeadline"]) != "escalate" {
 				refusedUsed = true
@@ -148,14 +194,19 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 				laneOf[role] = len(wf.lanes)
 				wf.lanes = append(wf.lanes, &lane{id: "lane-" + role, name: role, role: role})
 			}
+			if role == "" && (kind == "approval" || st["deadline"] != nil) {
+				sysLines++ // a step with no role yet stands in the system's lane
+			}
 		case "decision":
 			for _, b := range list(st["branches"]) {
 				br := obj(b)
 				switch end := text(br["end"]); {
 				case end == "refused":
 					refusedUsed = true
+					intoRefused++
 				case end == "failed":
 					failedUsed = true
+					intoFailed++
 				case end == "approved" && i+1 < len(steps):
 					approvedSkips++
 				case end == "" && names[text(br["to"])] != i+1:
@@ -178,35 +229,41 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 	}
 	skips += approvedSkips
 	compBand, skipBand := 0, 0
+	skipBase := 12 // from the top of the row's tasks to the first line above them
 	if wf.compensated {
-		compBand = taskH + 30
+		compBand = taskH + 32
+		skipBase += eventSize / 2 // clear of the compensation events
 	}
 	if skips > 0 {
-		skipBand = lineGap*skips + 10
+		skipBand = skipBase + lineGap*skips
 	}
-	// The bands: the system's lane holds the row and, below it, the line
+	// The bands: the system's lane holds the row and, below it, the lines
 	// the refusals run along; a role's lane holds a row of tasks and the
 	// timer lines under them, one per approval in it.
 	sys := wf.lanes[0]
 	sys.y = laneX
 	row := sys.y + laneTop + compBand + skipBand + taskH/2 // the centre line of the system's row
-	refusedY := row + taskH/2 + 40
-	failedY := refusedY
+	// An end's lines spread above and below its centre; the part beyond
+	// its circle needs room of its own.
+	refusedOut := max(0, grid4(spreadOf(intoRefused)-eventSize/2))
+	failedOut := max(0, grid4(spreadOf(intoFailed)-eventSize/2))
+	refusedY := row + taskH/2 + 52 + refusedOut
+	failedY := row + taskH/2 + 52 + failedOut
 	if refusedUsed {
-		failedY = refusedY + eventSize + 30 // below the refused end and its name
+		failedY = refusedY + refusedOut + 76 + failedOut // below the refused end and its name
 	}
-	sysLineY := failedY // the first line of the system's timers and failures
+	sysLineY := row + taskH/2 + 48 // the first line of the system's timers and failures
 	if failedUsed {
-		sysLineY = failedY + eventSize/2 + 28
+		sysLineY = failedY + failedOut + 48
 	} else if refusedUsed {
-		sysLineY = refusedY + eventSize/2 + 28
+		sysLineY = refusedY + refusedOut + 48
 	}
-	sys.h = row + taskH/2 + 30 - sys.y
+	sys.h = row + taskH/2 + 32 - sys.y
 	if refusedUsed || failedUsed {
 		sys.h = sysLineY - sys.y
 	}
 	if sysLines > 0 {
-		sys.h = sysLineY + lineGap*sysLines + 10 - sys.y
+		sys.h = sysLineY + lineGap*(sysLines-1) + lineRoom - sys.y
 	}
 	inLane := map[int]int{}
 	for _, s := range steps {
@@ -223,7 +280,7 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 		l := wf.lanes[i]
 		l.y = wf.lanes[i-1].y + wf.lanes[i-1].h
 		centre[i] = l.y + laneTop + taskH/2
-		l.h = laneTop + taskH + eventSize/2 + 14 + lineGap*inLane[i] + 10
+		l.h = laneTop + taskH + eventSize/2 + lineGap*inLane[i] + lineRoom
 	}
 	useOp := func(op string) {
 		if op == "" {
@@ -247,10 +304,10 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 	useOp(wf.trigger)
 
 	start := &shape{id: "start", kind: "startEvent", name: wf.trigger, ptr: wf.ptr + "/trigger", w: eventSize, h: eventSize}
-	start.x = max(margin, len(start.name)*charW/2-eventSize/2+8)
+	start.x = max(margin, grid4(laneX+8+(width(start.name, nameW)+1)/2-eventSize/2)) // its name 8 inside the lane
 	start.y = row - eventSize/2
 	wf.shapes = append(wf.shapes, start)
-	x := start.right() + gap
+	x := start.right() + gap + overhang(start.name, "")
 	prev := start
 	var pending []*shape // gateways whose approved flow goes to the next shape
 	// jumps are the flows that wait for a later step's shape: a branch of
@@ -294,11 +351,8 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 				f.language = ""
 			}
 			if j.around {
-				y := row - taskH/2 - 10 - lineGap*skipLine
+				f.way, f.line = above, row-taskH/2-skipBase-lineGap*skipLine
 				skipLine++
-				end := s.y
-				f.points = [][2]int{{j.from.cx(), j.from.y}, {j.from.cx(), y}, {s.cx(), y}, {s.cx(), end}}
-				f.corner = true
 			}
 			if j.otherwise {
 				wf.defaults[j.from.id] = f.id
@@ -353,7 +407,23 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 			useOp(task.sub)
 		}
 		if task.w == 0 {
-			task.w = max(110, max(len(task.name), len(task.sub))*charW+20)
+			task.w = max(taskMin, grid4(max(width(task.name, nameW), width(task.sub, subW))+24))
+		}
+		// Room for a name that is wider than its shape.
+		switch task.kind {
+		case "exclusiveGateway": // above on the left, clear of the shape before
+			x = max(x, x-gap+grid4(width(task.name, nameW)+16))
+		case "intermediateCatchEvent":
+			if task.aside = fromBelow[stepName]; !task.aside {
+				x += overhang(task.name, task.sub)
+			}
+		}
+		// A flow into another row turns down midway between the two shapes:
+		// the turn stays 8 clear of the texts under the shape before.
+		if prev != nil && centre[task.lane] != prev.cy() {
+			for _, c := range wf.captions(prev) {
+				x = max(x, grid4(2*(c.box.x1+8)-prev.right()))
+			}
 		}
 		task.x, task.y = x, centre[task.lane]-task.h/2
 		wf.shapes = append(wf.shapes, task)
@@ -361,16 +431,22 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 		next(task)
 		arrive(stepName, task)
 		x = task.right() + gap
+		if task.kind == "intermediateCatchEvent" {
+			x += overhang(task.name, task.sub)
+			if task.aside { // the whole text is on the right
+				x = max(x, task.right()+asideGap+grid4(max(width(task.name, nameW), width(task.sub, subW))+16))
+			}
+		}
 		switch {
 		case kind == "decision":
 			prev = nil
-			x = task.right() + gap
 			for _, b := range list(st["branches"]) {
 				br := obj(b)
 				label, cond, otherwise := text(br["when"]), text(br["when"]), br["otherwise"] != nil
 				if otherwise {
 					label = "otherwise"
 				}
+				x = max(x, task.right()+grid4(width(label, labelW)+24)) // a label fits before the next shape
 				if end := text(br["end"]); end != "" {
 					if end == "approved" {
 						toDone = append(toDone, jump{from: task, label: label, condition: cond, otherwise: otherwise, around: i+1 < len(steps)})
@@ -428,6 +504,7 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 		pending = []*shape{g}
 		x = g.right() + gap
 	}
+	x += spreadRoom(max(intoRefused, intoFailed))
 	done := &shape{id: "end-done", kind: "endEvent", name: "done", ptr: wf.ptr, w: eventSize, h: eventSize}
 	done.x, done.y = x, row-eventSize/2
 	wf.shapes = append(wf.shapes, done)
@@ -438,22 +515,16 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 			f.language = expressionLanguage
 		}
 		if j.around {
-			y := row - taskH/2 - 10 - lineGap*skipLine
+			f.way, f.line = above, row-taskH/2-skipBase-lineGap*skipLine
 			skipLine++
-			f.points = [][2]int{{j.from.cx(), j.from.y}, {j.from.cx(), y}, {done.cx(), y}, {done.cx(), done.y}}
-			f.corner = true
 		}
 		if j.otherwise {
 			wf.defaults[j.from.id] = f.id
 		}
 	}
 
-	wf.width = done.right() + margin + 20
 	last := wf.lanes[len(wf.lanes)-1]
-	wf.height = last.y + last.h + 10
-	if !refusedUsed && !failedUsed {
-		return wf
-	}
+	wf.height = last.y + last.h + laneX
 	ends := map[string]*shape{}
 	if refusedUsed {
 		refused := &shape{id: "end-refused", kind: "endEvent", name: "refused", ptr: wf.ptr, w: eventSize, h: eventSize}
@@ -473,7 +544,7 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 		if s.kind == "exclusiveGateway" && s.step != nil && text(s.step["kind"]) == "approval" {
 			refused := ends["refused"]
 			f := wf.connect(s, refused, "refused", "")
-			f.points = [][2]int{{s.cx(), s.bottom()}, {s.cx(), refusedY}, {refused.x, refusedY}}
+			f.way = intoEnd
 			wf.defaults[s.id] = f.id
 		}
 	}
@@ -485,77 +556,78 @@ func layout(spec map[string]any, name string, w map[string]any) *workflow {
 		if e.condition != "" {
 			f.language = expressionLanguage
 		}
-		f.points = [][2]int{{e.from.cx(), e.from.bottom()}, {e.from.cx(), end.cy()}, {end.x, end.cy()}}
-		f.corner = true
+		f.way = intoEnd
 		if e.otherwise {
 			wf.defaults[e.from.id] = f.id
 		}
 	}
-	// A timer's flow goes down to a line along the bottom of its lane, one
-	// line per timer, and along it to the task it escalates to, or up the
-	// right of the refused end and into it.
-	sysLine := 0
-	lineOf := func(t *shape) int {
-		if t.lane == 0 && text(t.step["kind"]) != "approval" {
-			y := sysLineY + lineGap*sysLine
-			sysLine++
-			return y
+	// A timer's or a failure's flow goes down to a line along the bottom of
+	// its lane, one line per flow, and along it to the step it goes on at,
+	// or up the right of an end and into it. The first event of a lane has
+	// the lowest line, so the flows after it start above it and do not
+	// cross it.
+	events := append(append([]timer{}, timers...), failures...)
+	fromRight := slices.Clone(events)
+	slices.SortStableFunc(fromRight, func(a, b timer) int { return b.t.cx() - a.t.cx() })
+	lines := map[*shape]int{}
+	taken := map[int]int{} // by lane
+	for _, ev := range fromRight {
+		first := sysLineY
+		if ev.t.lane != 0 {
+			first = centre[ev.t.lane] + taskH/2 + eventSize/2 + lineGap
 		}
-		l := wf.lanes[t.lane]
-		y := centre[t.lane] + taskH/2 + eventSize/2 + 14 + lineGap*l.lines
-		l.lines++
-		return y
+		lines[ev.t] = first + lineGap*taken[ev.t.lane]
+		taken[ev.t.lane]++
 	}
-	toward := func(t, target *shape, label string, y int) {
-		end := target.bottom()
-		if target.lane > t.lane {
-			end = target.y
+	for _, ev := range events {
+		t, y := ev.t, lines[ev.t]
+		label, to, end := "after "+t.name, "", "refused"
+		if t.event == "error" {
+			label, to, end = "fails", text(obj(ev.step["onFailure"])["to"]), "failed"
+		} else if text(ev.step["onDeadline"]) == "escalate" {
+			to = text(ev.step["escalateTo"])
 		}
-		f := wf.connect(t, target, label, "")
-		f.points = [][2]int{{t.cx(), t.bottom()}, {t.cx(), y}, {target.x + 24, y}, {target.x + 24, end}}
-	}
-	intoEnd := func(t, end *shape, label string, y int) {
-		if end == nil {
+		target, how := byStep[to], below
+		if target == nil {
+			target, how = ends[end], round
+		}
+		if target == nil {
 			// A target a question still holds open, with no end of its
 			// kind drawn: the event is drawn with no flow.
-			return
-		}
-		f := wf.connect(t, end, label, "")
-		side := end.right() + 20 // up the right of the end, clear of its name
-		f.points = [][2]int{{t.cx(), t.bottom()}, {t.cx(), y}, {side, y}, {side, end.cy()}, {end.right(), end.cy()}}
-	}
-	for _, tm := range timers {
-		t := tm.t
-		y := lineOf(t)
-		if text(tm.step["onDeadline"]) == "escalate" {
-			if target := byStep[text(tm.step["escalateTo"])]; target != nil {
-				toward(t, target, "after "+t.name, y)
-				continue
-			}
-		}
-		intoEnd(t, ends["refused"], "after "+t.name, y)
-	}
-	for _, fl := range failures {
-		e := fl.t
-		y := lineOf(e)
-		if target := byStep[text(obj(fl.step["onFailure"])["to"])]; target != nil {
-			toward(e, target, "fails", y)
 			continue
 		}
-		intoEnd(e, ends["failed"], "fails", y)
+		f := wf.connect(t, target, label, "")
+		f.way, f.line = how, y
 	}
+	wf.route()
+	wf.width = grid4(wf.rightmost() + margin)
 	return wf
 }
 
-// connect adds a flow from one shape to the next: straight along a row,
-// or across to the next shape's lane halfway between the two.
-func (wf *workflow) connect(from, to *shape, label, condition string) *flow {
-	f := &flow{id: fmt.Sprintf("flow-%d", len(wf.flows)+1), source: from.id, target: to.id, label: label, condition: condition,
-		points: [][2]int{{from.right(), from.cy()}, {to.x, to.cy()}}}
-	if from.cy() != to.cy() {
-		mid := (from.right() + to.x) / 2
-		f.points = [][2]int{{from.right(), from.cy()}, {mid, from.cy()}, {mid, to.cy()}, {to.x, to.cy()}}
+// overhang is the room a shape needs on each side for the texts written
+// under it, beyond what the gap gives.
+func overhang(name, sub string) int {
+	return max(0, grid4(max(width(name, nameW), width(sub, subW))/2-eventSize/2-gap/2+8))
+}
+
+// rightmost is the x of the last thing drawn.
+func (wf *workflow) rightmost() int {
+	x := 0
+	for _, s := range wf.shapes {
+		x = max(x, s.right())
 	}
+	for _, f := range wf.flows {
+		for _, p := range f.points {
+			x = max(x, p[0])
+		}
+	}
+	return x
+}
+
+// connect adds a flow from one shape to another, which the router takes
+// across to the target unless the caller sets another way.
+func (wf *workflow) connect(from, to *shape, label, condition string) *flow {
+	f := &flow{id: fmt.Sprintf("flow-%d", len(wf.flows)+1), source: from.id, target: to.id, label: label, condition: condition}
 	wf.flows = append(wf.flows, f)
 	return f
 }

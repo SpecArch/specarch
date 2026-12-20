@@ -3,8 +3,7 @@
 SpecArch draws every diagram that its documents carry. The pdf of a
 document draws each Mermaid block (ADR-250). The html site draws the entity
 diagram as an SVG, and `specarch-gen-bpmn` draws each workflow as an SVG.
-Each of these writers has its own colours and its own look today. This file
-is the design that gives all of them one style. The style is the one of
+This file is the design that gives all of them one style. The style is the one of
 diagram-design, an open style guide for technical diagrams. It has role
 colours in a light and a dark skin, and type roles. It also has node kinds
 with tags, rounded orthogonal connectors with masked labels, a legend, a
@@ -23,13 +22,13 @@ everything the style needs, and a Markdown viewer still draws it.
 
 | Point | What the style needs | Decision | Status |
 |---|---|---|---|
-| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | built in `internal/diagram` and the pdf; the SVGs wait for build item 5 |
-| 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | built in the pdf; the serif title waits for build item 5 |
+| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | built in `internal/diagram`, the pdf and both SVGs |
+| 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | built in the pdf and both SVGs |
 | 3. node kinds and the tag | seven treatments and a tag chip | a kind per node from the specification's own keys; a tag word per kind | built |
 | 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | built |
 | 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | decided; the owner chose the text cardinality on 2026-12-20 |
 | 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | built; the legend's arrow samples wait for the router (point 5) |
-| 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, and a rule per element for the two SVGs, below | built for each kind in the pdf; the rules for the two SVGs wait for build item 5 |
+| 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, and a rule per element for the two SVGs, below | built for each kind in the pdf and for both SVGs; the entity SVG's connectors wait for the router (point 5) |
 | 8. the notice | the MIT notice of the style, and of a font when one is embedded | `NOTICE` and `third_party/diagram-design/` | done |
 
 ## Standards first
@@ -124,7 +123,25 @@ ratio of the contract only grows (`accent` 4.71:1 on `#f5f5f5`, about
 **The contract as a test.** A test composites every role over its skin's
 paper, and over the white page for the pdf. It fails when a text role
 falls under 4.5:1 or a line role under 3:1. The guide checks the same
-with its own script.
+with its own script. A second test reads each SVG as it is written, in
+the light and the dark skin. It composites what is drawn under each text
+and measures the text on it. It measures each opaque line and mark on
+every ground a text of the drawing stands on.
+
+**Text in a box.** The fill of a box is `card`. In the dark skin, `soft`
+on `card` is 3.92:1 and `accent` on `card` is 4.27:1, under 4.5:1. So a
+text inside a box is `ink` or `muted` (5.79:1 on the dark `card`), never
+`soft` or `accent`. `soft` keeps its jobs on the paper and in a zone.
+
+**Decorative lines.** A zone's frame, a tag chip's border and the
+legend's hairline are translucent strokes. They separate areas and carry
+no meaning of their own, so the 3:1 contract of a line does not apply to
+them. Every line that carries meaning is opaque: a flow, an edge, an
+outline, an arrowhead, a sign in an event.
+
+**The ground of an SVG.** A workflow SVG stands alone, so it draws a
+`paper` rectangle under everything. The site's entity SVG takes `paper` as
+its background. A viewer's own page colour then never changes a ratio.
 
 ## 2. Type roles
 
@@ -466,15 +483,13 @@ site's entity SVG follow the same points, element by element:
 | role colours | both skins in its own style sheet; a lane is a zone | both skins as the site's CSS variables |
 | type roles | its title in the `title` role above the lanes; a step's name in `node-name`; its operation or its approvers in `sublabel`; a branch in `arrow-label` | the title "Entity relationship diagram" in the `title` role above the drawing; an entity's name in `node-name`; its fields in `sublabel` |
 | node kinds and tags | each step `backend`, with its step kind as the tag: `OPERATION`, `APPROVAL`, `TASK`, `WAIT` or `UNDO` | each entity `backend`, with the tag `ENTITY` |
-| connectors | the flows are orthogonal already; each turn gets the 8-unit arc, each label its mask, each crossing its hop; flows that end on one side get spread ports and a track each | the router of point 5 |
+| connectors | the flows are orthogonal already; each turn gets the 8-unit arc, each label its mask, each crossing its hop; flows that end on one side get spread ports, 24 units apart for two and 12 for more, and a track each; a flow into another row turns 8 units clear of the texts under its source | the router of point 5 |
 | legend | the rule of point 6; the dashed line from a step to its undo brings a legend | the rule of point 6; all nodes are of one kind, so there is none |
-| 4px grid | each measure of its `layout.go` is a multiple of 4: a gateway 48 units, not 50, and a lane's inset 12, not 10 | the layout of `internal/diagram` is on the grid |
+| 4px grid | each measure of its `layout.go` is a multiple of 4: an event 40 units, a gateway 48, a task 80 high, the gap between shapes 64, the gap between two lines of flows 24, and a lane's inset 12 | the layout of `internal/diagram` is on the grid |
 | budget | no finding of its own: the technical specification draws the same workflow, and its finding is at the workflow | no finding of its own: the technical specification draws the same diagram, and its finding is at the entities |
 
-- **The entity SVG is the pdf's drawing.** The site sets the entities in a
-  grid of its own today and joins them with straight diagonal lines. It
-  takes the drawing of `internal/diagram` for the same erDiagram and
-  writes it as SVG. So one router serves both, and one test holds both.
+- **The entity SVG is the pdf's drawing.** The site takes the drawing of
+  `internal/diagram` for the same erDiagram and writes it as SVG. So one router serves both, and one test holds both.
   The `Drawing` gains the bounds of each node, so each box keeps its link
   to its entity. The drawing shows every field, where the site stops at 14
   today. It has no mark for an optional field, because the erDiagram has
@@ -492,6 +507,10 @@ site's entity SVG follow the same points, element by element:
   `ui-monospace, monospace`. The layout measures the text in the Go fonts,
   so each text of the entity SVG has a `textLength`. It keeps a wider face
   inside its box.
+- **A sublabel in a step.** A step's operation or its approvers is in the
+  `sublabel` face, in `muted`, since the step's box is `card` (point 1).
+  An event's or a decision's text stands on the lane, in `soft` or
+  `ink`.
 
 ## 8. The notice
 

@@ -65,15 +65,6 @@ figcaption{color:var(--muted);font-size:13px}
 figure.diagram{overflow-x:auto}
 figure.diagram img{max-width:none;background:var(--bg)}
 figure.preview iframe{width:100%;height:340px;border:1px solid var(--line);border-radius:6px;background:#fff}
-svg.er{max-width:none}
-.er-box{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
-.er-title{fill:var(--soft);stroke:var(--fg);stroke-width:1.5}
-.er-name{fill:var(--fg);font:600 13px system-ui,sans-serif}
-.er-field{fill:var(--fg);font:12px ui-monospace,Menlo,monospace}
-.er-type{fill:var(--muted);font:12px ui-monospace,Menlo,monospace}
-.er-line{fill:none;stroke:var(--muted);stroke-width:1.5}
-.er-head{fill:var(--muted)}
-.er-label{fill:var(--fg);font:11px system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
 ol.problems{padding-left:22px}
 ol.problems>li{margin:8px 0;padding:6px 10px;border-left:4px solid var(--warning)}
 ol.problems>li.error{border-color:var(--error)}
@@ -81,6 +72,32 @@ ol.problems>li.question{border-color:var(--question)}
 ol.problems p{margin:2px 0}
 .problem-note{padding-left:16px;color:var(--muted)}
 [hidden]{display:none!important}
+:root{--diagram-paper:#f5f5f5;--diagram-paper-2:#ececec;--diagram-ink:#2d3142;--diagram-ink-strong:#111111;--diagram-muted:#4f5d75;--diagram-soft:#5a6580;--diagram-rule:rgba(45,49,66,0.12);--diagram-rule-solid:#bfc0c0;--diagram-accent:#bf4520;--diagram-accent-tint:rgba(191,69,32,0.08);--diagram-link:#2e5aa8;--diagram-card:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--diagram-paper:#2d3142;--diagram-paper-2:#393e53;--diagram-ink:#f5f5f5;--diagram-ink-strong:#111111;--diagram-muted:#bfc0c0;--diagram-soft:#949eb2;--diagram-rule:rgba(245,245,245,0.12);--diagram-rule-solid:rgba(191,192,192,0.25);--diagram-accent:#f08a59;--diagram-accent-tint:rgba(240,138,89,0.1);--diagram-link:#739fdf;--diagram-card:#393e53}}
+:root[data-theme="dark"]{--diagram-paper:#2d3142;--diagram-paper-2:#393e53;--diagram-ink:#f5f5f5;--diagram-ink-strong:#111111;--diagram-muted:#bfc0c0;--diagram-soft:#949eb2;--diagram-rule:rgba(245,245,245,0.12);--diagram-rule-solid:rgba(191,192,192,0.25);--diagram-accent:#f08a59;--diagram-accent-tint:rgba(240,138,89,0.1);--diagram-link:#739fdf;--diagram-card:#393e53}
+svg.er .fill-paper{fill:var(--diagram-paper)}
+svg.er .line-paper{stroke:var(--diagram-paper)}
+svg.er .fill-ink{fill:var(--diagram-ink)}
+svg.er .line-ink{stroke:var(--diagram-ink)}
+svg.er .fill-muted{fill:var(--diagram-muted)}
+svg.er .line-muted{stroke:var(--diagram-muted)}
+svg.er .fill-soft{fill:var(--diagram-soft)}
+svg.er .line-soft{stroke:var(--diagram-soft)}
+svg.er .fill-accent{fill:var(--diagram-accent)}
+svg.er .line-accent{stroke:var(--diagram-accent)}
+svg.er .fill-link{fill:var(--diagram-link)}
+svg.er .line-link{stroke:var(--diagram-link)}
+svg.er .fill-card{fill:var(--diagram-card)}
+svg.er .line-card{stroke:var(--diagram-card)}
+svg.er .type-node-name{font-family:system-ui,sans-serif;font-weight:600}
+svg.er .type-sublabel{font-family:ui-monospace,monospace;font-weight:400}
+svg.er .type-eyebrow{font-family:ui-monospace,monospace;font-weight:500}
+svg.er .type-arrow-label{font-family:ui-monospace,monospace;font-weight:400}
+svg.er .type-title{font-family:'Instrument Serif',serif;font-weight:400}
+.diagram-title{margin:0 0 8px;font:400 28px/1.2 'Instrument Serif',serif}
+svg.er{max-width:none;background:var(--diagram-paper)}
+.er-link{fill:none;pointer-events:all}
+svg.er a:hover .er-link,svg.er a:focus .er-link{stroke:var(--diagram-accent);stroke-width:2}
 </style>
 </head>
 <body>
@@ -128,7 +145,48 @@ ol.problems p{margin:2px 0}
 </section>
 <section class="group" id="data">
 <h2>Data</h2>
-<figure class="diagram"><svg class="er" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 142" width="650" height="142" role="img" aria-label="Entity relationship diagram"><defs><marker id="er-head" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="er-head" d="M0,0 L10,5 L0,10 z"/></marker></defs><line class="er-line" x1="250" y1="71" x2="400" y2="71" marker-end="url(#er-head)"/><a href="#/entities/Member"><rect class="er-box" x="20" y="20" width="230" height="102" rx="4"/><rect class="er-title" x="20" y="20" width="230" height="26" rx="4"/><text class="er-name" x="30" y="38">Member</text></a><text class="er-field" x="30" y="60">id (key)</text><text class="er-type" x="240" y="60" text-anchor="end">string</text><text class="er-field" x="30" y="77">fullName</text><text class="er-type" x="240" y="77" text-anchor="end">string</text><text class="er-field" x="30" y="94">outstandingFees</text><text class="er-type" x="240" y="94" text-anchor="end">decimal</text><text class="er-field" x="30" y="111">nicknames?</text><text class="er-type" x="240" y="111" text-anchor="end">list of string</text><a href="#/entities/Loan"><rect class="er-box" x="400" y="20" width="230" height="102" rx="4"/><rect class="er-title" x="400" y="20" width="230" height="26" rx="4"/><text class="er-name" x="410" y="38">Loan</text></a><text class="er-field" x="410" y="60">id (key)</text><text class="er-type" x="620" y="60" text-anchor="end">string</text><text class="er-field" x="410" y="77">memberId</text><text class="er-type" x="620" y="77" text-anchor="end">string</text><text class="er-field" x="410" y="94">dueOn</text><text class="er-type" x="620" y="94" text-anchor="end">string</text><text class="er-field" x="410" y="111">renewals?</text><text class="er-type" x="620" y="111" text-anchor="end">int32</text><text class="er-label" x="325" y="67" text-anchor="middle">loans (one-to-many)</text></svg><figcaption>The entities and their relations; each box links to its entity.</figcaption></figure>
+<figure class="diagram"><p class="diagram-title">Entity relationship diagram</p>
+<svg class="er" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 230" width="198" height="230" role="img" aria-label="Entity relationship diagram">
+<path class="line-muted" fill="none" stroke-width="1.2" d="M98.89,84C98.74,89.33 98.15,105.33 98,116C97.85,126.67 98,142.67 98,148"/>
+<path class="line-muted" fill="none" stroke-width="1.2" d="M102.78,88.11L94.78,87.89"/>
+<path class="line-muted" fill="none" stroke-width="1.2" d="M102.58,95.11L94.58,94.88"/>
+<path class="line-muted" fill="none" stroke-width="1.2" d="M98,140L94,148"/>
+<path class="line-muted" fill="none" stroke-width="1.2" d="M98,140L102,148"/>
+<path class="fill-paper line-muted" stroke-width="1.2" d="M101.5,135C101.5,136.93 99.93,138.5 98,138.5C96.07,138.5 94.5,136.93 94.5,135C94.5,133.07 96.07,131.5 98,131.5C99.93,131.5 101.5,133.07 101.5,135Z"/>
+<path class="fill-paper" d="M82,108L114,108C115.1,108 116,108.9 116,110L116,122C116,123.1 115.1,124 114,124L82,124C80.9,124 80,123.1 80,122L80,110C80,108.9 80.9,108 82,108Z"/>
+<path class="fill-card line-ink" stroke-width="1" d="M10,4L190,4C193.31,4 196,6.69 196,10L196,78C196,81.31 193.31,84 190,84L10,84C6.69,84 4,81.31 4,78L4,10C4,6.69 6.69,4 10,4Z"/>
+<path class="line-ink" fill="none" stroke-width="0.8" d="M4,32L196,32"/>
+<path class="line-ink" fill="none" stroke-opacity="0.4" stroke-width="0.8" d="M14,10L54,10C55.1,10 56,10.9 56,12L56,20C56,21.1 55.1,22 54,22L14,22C12.9,22 12,21.1 12,20L12,12C12,10.9 12.9,10 14,10Z"/>
+<path class="fill-card line-ink" stroke-width="1" d="M30,148L166,148C169.31,148 172,150.69 172,154L172,222C172,225.31 169.31,228 166,228L30,228C26.69,228 24,225.31 24,222L24,154C24,150.69 26.69,148 30,148Z"/>
+<path class="line-ink" fill="none" stroke-width="0.8" d="M24,176L172,176"/>
+<path class="line-ink" fill="none" stroke-opacity="0.4" stroke-width="0.8" d="M34,154L74,154C75.1,154 76,154.9 76,156L76,164C76,165.1 75.1,166 74,166L34,166C32.9,166 32,165.1 32,164L32,156C32,154.9 32.9,154 34,154Z"/>
+<text class="fill-soft type-arrow-label" x="85.04" y="118.6" font-size="8" letter-spacing="0.48" textLength="25.92" lengthAdjust="spacingAndGlyphs">loans</text>
+<text class="fill-ink type-eyebrow" x="20" y="18.5" font-size="7" letter-spacing="0.56" textLength="28" lengthAdjust="spacingAndGlyphs">ENTITY</text>
+<text class="fill-ink type-node-name" x="77.5" y="21.9" font-size="12" textLength="45.01" lengthAdjust="spacingAndGlyphs">Member</text>
+<text class="fill-muted type-sublabel" x="16" y="43.5" font-size="9" textLength="32.41" lengthAdjust="spacingAndGlyphs">string</text>
+<text class="fill-ink type-sublabel" x="83.41" y="43.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">id</text>
+<text class="fill-muted type-sublabel" x="172.42" y="43.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">PK</text>
+<text class="fill-muted type-sublabel" x="16" y="55.5" font-size="9" textLength="32.41" lengthAdjust="spacingAndGlyphs">string</text>
+<text class="fill-ink type-sublabel" x="83.41" y="55.5" font-size="9" textLength="43.21" lengthAdjust="spacingAndGlyphs">fullName</text>
+<text class="fill-muted type-sublabel" x="16" y="67.5" font-size="9" textLength="37.81" lengthAdjust="spacingAndGlyphs">decimal</text>
+<text class="fill-ink type-sublabel" x="83.41" y="67.5" font-size="9" textLength="81.01" lengthAdjust="spacingAndGlyphs">outstandingFees</text>
+<text class="fill-muted type-sublabel" x="16" y="79.5" font-size="9" textLength="59.41" lengthAdjust="spacingAndGlyphs">list_string</text>
+<text class="fill-ink type-sublabel" x="83.41" y="79.5" font-size="9" textLength="48.61" lengthAdjust="spacingAndGlyphs">nicknames</text>
+<text class="fill-ink type-eyebrow" x="40" y="162.5" font-size="7" letter-spacing="0.56" textLength="28" lengthAdjust="spacingAndGlyphs">ENTITY</text>
+<text class="fill-ink type-node-name" x="84.16" y="165.9" font-size="12" textLength="27.68" lengthAdjust="spacingAndGlyphs">Loan</text>
+<text class="fill-muted type-sublabel" x="36" y="187.5" font-size="9" textLength="32.41" lengthAdjust="spacingAndGlyphs">string</text>
+<text class="fill-ink type-sublabel" x="76.41" y="187.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">id</text>
+<text class="fill-muted type-sublabel" x="127.61" y="187.5" font-size="9" textLength="10.8" lengthAdjust="spacingAndGlyphs">PK</text>
+<text class="fill-muted type-sublabel" x="36" y="199.5" font-size="9" textLength="32.41" lengthAdjust="spacingAndGlyphs">string</text>
+<text class="fill-ink type-sublabel" x="76.41" y="199.5" font-size="9" textLength="43.21" lengthAdjust="spacingAndGlyphs">memberId</text>
+<text class="fill-muted type-sublabel" x="36" y="211.5" font-size="9" textLength="32.41" lengthAdjust="spacingAndGlyphs">string</text>
+<text class="fill-ink type-sublabel" x="76.41" y="211.5" font-size="9" textLength="27" lengthAdjust="spacingAndGlyphs">dueOn</text>
+<text class="fill-muted type-sublabel" x="36" y="223.5" font-size="9" textLength="27" lengthAdjust="spacingAndGlyphs">int32</text>
+<text class="fill-ink type-sublabel" x="76.41" y="223.5" font-size="9" textLength="43.21" lengthAdjust="spacingAndGlyphs">renewals</text>
+<a href="#/entities/Member"><title>Member</title><rect class="er-link" x="4" y="4" width="192" height="80" rx="6"/></a>
+<a href="#/entities/Loan"><title>Loan</title><rect class="er-link" x="24" y="148" width="148" height="80" rx="6"/></a>
+</svg>
+<figcaption>The entities and their relations; each box links to its entity.</figcaption></figure>
 <section class="section" id="/entities">
 <h3>Entities <a class="ptr" href="#/entities">/entities</a></h3>
 <article class="element" data-search id="/entities/Member">

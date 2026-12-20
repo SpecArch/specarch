@@ -92,9 +92,7 @@ func (b *book) figure(parent *elem, src string, x, avail float64) error {
 // drawing lays a Mermaid block out for a width and gives the scale that
 // fits it to that width and to one page.
 func (b *book) drawing(src string, avail float64) (*diagram.Drawing, float64, error) {
-	measure := func(s string, size float64, t diagram.Type) float64 {
-		return b.m[faceOf(t)].width(s, size)
-	}
+	measure := measureIn(b.m)
 	room := bottom - top - 20
 	g, err := diagram.Draw(src, measure, diagram.Fit{Width: avail / unit, Height: room / unit})
 	if err != nil {
@@ -108,6 +106,23 @@ func (b *book) drawing(src string, avail float64) (*diagram.Drawing, float64, er
 		s = room / g.H
 	}
 	return g, s, nil
+}
+
+// measureIn measures a text of a diagram in the face of its type role.
+func measureIn(m [faces]*metrics) diagram.Measure {
+	return func(s string, size float64, t diagram.Type) float64 {
+		return m[faceOf(t)].width(s, size)
+	}
+}
+
+// DiagramMeasure is the measure a pdf lays its diagrams out with, for
+// another writer of the same drawings.
+func DiagramMeasure() (diagram.Measure, error) {
+	m, err := fonts()
+	if err != nil {
+		return nil, err
+	}
+	return measureIn(m), nil
 }
 
 // faceOf is the face of a type role (docs/diagram-style.md, point 2).

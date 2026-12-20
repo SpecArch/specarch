@@ -44,10 +44,18 @@ func (d *Diagram) treatmentsUsed() []Treatment {
 	return out
 }
 
-// legend draws the legend strip under a laid-out drawing and grows the
-// drawing to hold it.
-func (g *Drawing) legend(m Measure, used []Treatment) {
-	if len(used) == 0 {
+// Arrow is an arrow kind that a legend names: its word, in upper case,
+// and the dash of its line, nil for a solid one.
+type Arrow struct {
+	Word string
+	Dash []float64
+}
+
+// AddLegend draws the legend strip under a laid-out drawing, one sample
+// per treatment and then one per arrow kind, and grows the drawing to hold
+// it. With neither it draws nothing.
+func (g *Drawing) AddLegend(m Measure, used []Treatment, arrows []Arrow) {
+	if len(used) == 0 && len(arrows) == 0 {
 		return
 	}
 	width := math.Max(g.W, 240)
@@ -55,20 +63,30 @@ func (g *Drawing) legend(m Measure, used []Treatment) {
 	g.path(Path{Segs: polyline([]Point{{0, y0}, {width, y0}}), Stroke: tint(Ink, 0.10), Width: 0.8})
 	g.Texts = append(g.Texts, Text{X: 0, Y: y0 + 16, Size: legendTitle, Type: Eyebrow, Paint: Paint{Muted, 1}, Track: eyebrowTrack, S: "LEGEND"})
 	x, y := 0.0, y0+36
-	for _, t := range used {
-		word := strings.ToUpper(t.String())
-		lw := tracked(m, word, legendTitle, Eyebrow, eyebrowTrack)
-		w := grid(14 + 8 + lw + 24)
+	// entry places the word of a sample sw wide and gives the sample's x.
+	entry := func(word string, sw float64) float64 {
+		w := grid(sw + 8 + tracked(m, word, legendTitle, Eyebrow, eyebrowTrack) + 24)
 		if x > 0 && x+w-24 > width {
 			x, y = 0, y+24
 		}
+		g.Texts = append(g.Texts, Text{X: x + sw + 8, Y: y, Size: legendTitle, Type: Eyebrow, Paint: Paint{Muted, 1}, Track: eyebrowTrack, S: word})
+		x += w
+		return x - w
+	}
+	for _, t := range used {
+		x := entry(strings.ToUpper(t.String()), 14)
 		lk := looks[t]
 		fill, edge := lk.fill, lk.stroke
 		g.path(Path{Segs: rounded(x, y-9, 14, 10, 2), Fill: paint(Paper)})
 		g.path(Path{Segs: rounded(x, y-9, 14, 10, 2), Fill: &fill, Stroke: &edge, Width: 1, Dash: lk.dash})
-		g.Texts = append(g.Texts, Text{X: x + 22, Y: y, Size: legendTitle, Type: Eyebrow, Paint: Paint{Muted, 1}, Track: eyebrowTrack, S: word})
 		g.Legend = append(g.Legend, t.String())
-		x += w
+	}
+	for _, a := range arrows {
+		x := entry(a.Word, 28)
+		line := EdgeLine(polyline([]Point{{x, y - 4}, {x + 28, y - 4}}), false)
+		line.Dash = a.Dash
+		g.path(line)
+		g.Legend = append(g.Legend, strings.ToLower(a.Word))
 	}
 	g.W = math.Max(g.W, width)
 	g.H = y + 8

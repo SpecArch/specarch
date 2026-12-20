@@ -10,7 +10,7 @@ Version 1.0.0 of the specification: 5 dependencies. The chapters follow arc42, a
 
 **Problem:** warning: stakeholders_unconfirmed: the specification lists no stakeholders, so no role has confirmed that the list is complete; list under stakeholders every role with an interest in the system, then add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]
 
-**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@specarch.yaml#/]
+**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@specarch.yaml#/]
 
 ## 1. Introduction and goals
 

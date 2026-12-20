@@ -19,7 +19,7 @@ requirements:
     cites: [{ source: old-doc, clause: "4.2", says: "Five books at a time." }]
 stakeholdersComplete: { by: owner, date: "2026-11-03", source: old-doc }
 entities:
-  # specarch-problem: warning: diagram_budget: the entity diagram has 9 entities (budget 8); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@specarch.yaml#/entities]
+  # specarch-problem: warning: diagram_budget: the entity diagram has 9 entities (budget 8); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@specarch.yaml#/entities]
   Author:
     type: object
     properties:

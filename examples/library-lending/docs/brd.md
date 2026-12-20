@@ -8,7 +8,7 @@ Version 0.1.0 of the specification: why the system is built, for whom, and what 
 
 **Problem:** warning: problem_missing: the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why [problem_missing@requirements/requirements/lending.yaml#/requirements]
 
-**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@specarch.yaml#/]
+**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@specarch.yaml#/]
 
 ## 1. Purpose and scope
 

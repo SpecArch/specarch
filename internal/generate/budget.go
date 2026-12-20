@@ -105,7 +105,7 @@ func DiagramBudget(root *yaml.Node, impls []Implementation, state *State) []Over
 
 // BudgetAdvice ends every budget finding: the drawing is drawn in full,
 // and the finding says how to bring it under.
-const BudgetAdvice = "; each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning"
+const BudgetAdvice = "; each drawing is still drawn in full; split the element so that each drawing stays within the budget"
 
 // Over is how a drawing, a Mermaid fence or its text, goes over its
 // budget; "" when it does not, or when it does not parse (the pdf says

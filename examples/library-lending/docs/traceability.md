@@ -14,9 +14,9 @@ Version 0.1.0 of the specification: 4 needs, 8 requirements, and 3 gaps. Each re
 
 **Problem:** warning: scenario_uncovered: requirement LIB-8 has priority must and no step of any scenario names it, so no case shows it in sequence with the operations it runs through; add LIB-8 to the requirements of the scenario step that exercises it, or write a scenario for it [scenario_uncovered@requirements/requirements/lending.yaml#/requirements/LIB-8]
 
-**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@specarch.yaml#/]
+**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@specarch.yaml#/]
 
-**Problem:** warning: diagram_budget: the pages flowchart has 25 nodes (budget 9) and 26 arrows (budget 12); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@design/pages/fee-waiver-form.yaml#/pages]
+**Problem:** warning: diagram_budget: the pages flowchart has 25 nodes (budget 9) and 26 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@design/pages/fee-waiver-form.yaml#/pages]
 
 ## 1. Needs to requirements
 

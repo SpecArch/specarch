@@ -6,9 +6,9 @@ Version 0.1.0 of the specification: 1 task, 12 pages and 0 commands. For the peo
 
 **Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
 
-**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@specarch.yaml#/]
+**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@specarch.yaml#/]
 
-**Problem:** warning: diagram_budget: the pages flowchart has 25 nodes (budget 9) and 26 arrows (budget 12); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@design/pages/fee-waiver-form.yaml#/pages]
+**Problem:** warning: diagram_budget: the pages flowchart has 25 nodes (budget 9) and 26 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@design/pages/fee-waiver-form.yaml#/pages]
 
 A small public library lends books to its members. Members borrow a copy
 and keep it for a fixed loan period. They pay a late fee when they

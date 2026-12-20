@@ -10,9 +10,9 @@ Version 1.0.0 of the specification: 2 HTTP operations and 6 tests. The chapters 
 
 **Problem:** warning: stakeholders_unconfirmed: the specification lists no stakeholders, so no role has confirmed that the list is complete; list under stakeholders every role with an interest in the system, then add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]
 
-**Problem:** warning: diagram_budget: the flowchart of lockers.Server.storeParcel has 24 nodes (budget 9) and 23 arrows (budget 12); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@lockers.go.specarch-implementation.yaml#/mappings/#~1paths~1~01parcels~1post/handler]
+**Problem:** warning: diagram_budget: the flowchart of lockers.Server.storeParcel has 24 nodes (budget 9) and 23 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@lockers.go.specarch-implementation.yaml#/mappings/#~1paths~1~01parcels~1post/handler]
 
-**Problem:** warning: diagram_budget: the flowchart of lockers.Server.sweepLockers has 22 nodes (budget 9) and 25 arrows (budget 12); the flowchart of lockers.Server.release has 13 nodes (budget 9); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@lockers.go.specarch-implementation.yaml#/mappings/#~1paths~1~01lockers~01sweep~1post/handler]
+**Problem:** warning: diagram_budget: the flowchart of lockers.Server.sweepLockers has 22 nodes (budget 9) and 25 arrows (budget 12); the flowchart of lockers.Server.release has 13 nodes (budget 9); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@lockers.go.specarch-implementation.yaml#/mappings/#~1paths~1~01lockers~01sweep~1post/handler]
 
 ## 1. Introduction and goals
 

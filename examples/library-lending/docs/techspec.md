@@ -10,9 +10,9 @@ Version 0.1.0 of the specification: 8 requirements, 4 entities, 1 view, 2 schema
 
 **Problem:** warning: problem_missing: the specification has requirements and no problem, so nothing says what the system is for, and no goal or requirement can be judged against it; add problem with statement, the problem the system solves in plain words, and, when they are known, the stakeholders it hurts, how things stand today and why [problem_missing@requirements/requirements/lending.yaml#/requirements]
 
-**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@specarch.yaml#/]
+**Problem:** warning: diagram_budget: the context diagram has 10 nodes (budget 9); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@specarch.yaml#/]
 
-**Problem:** warning: diagram_budget: the pages flowchart has 25 nodes (budget 9) and 26 arrows (budget 12); each drawing is still drawn in full: split the element so that each drawing stays within the budget, or accept the warning [diagram_budget@design/pages/fee-waiver-form.yaml#/pages]
+**Problem:** warning: diagram_budget: the pages flowchart has 25 nodes (budget 9) and 26 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@design/pages/fee-waiver-form.yaml#/pages]
 
 ## 1. Introduction and goals
 

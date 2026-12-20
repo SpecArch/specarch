@@ -395,7 +395,7 @@ loop there would cross them.
 
 **An entity diagram.** The guide writes the cardinality as text at each
 end, in the `arrow-label` role, 10 to 12 units from the box: `1`, `N`,
-`0..1`, `1..*`. SpecArch draws crow's feet today. The drawing takes the
+`0..1`, `1..*`. The drawing takes this
 text, with the exact meaning of the four Mermaid cardinalities: `||` is
 `1`, `|o` is `0..1`, `}|` is `1..*`, `}o` is `0..*`. The Markdown keeps
 Mermaid's symbols. The owner chose the text on 2026-12-20. The text is
@@ -609,7 +609,7 @@ point is open.
    by the owner: the document-time warning `diagram_budget`, not a
    validator rule.
 4. **Text cardinality** (point 5): the guide's text (recommended), or the
-   crow's feet SpecArch draws today. Decided by the owner: the text.
+   crow's feet. Decided by the owner: the text.
 5. **The pdf's paper** (point 1): the white page as the paper
    (recommended), or the guide's `#f5f5f5` behind each figure. Decided by
    the owner: the white page.

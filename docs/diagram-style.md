@@ -23,8 +23,8 @@ everything the style needs, and a Markdown viewer still draws it.
 
 | Point | What the style needs | Decision | Status |
 |---|---|---|---|
-| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | decided |
-| 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | decided; the pdf's title is an owner decision point |
+| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | decided; the owner chose a light pdf on 2026-12-20 |
+| 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | decided; the owner chose the heading as the pdf's title and the full text of a label on 2026-12-20 |
 | 3. node kinds and the tag | seven treatments and a tag chip | a kind per node from the specification's own keys; a tag word per kind | decided |
 | 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | decided; the comment is an owner decision point |
 | 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | decided |
@@ -161,9 +161,9 @@ keeps an arrow label to 14 characters. SpecArch sets its own fixed words
 in upper case: a tag, `LEGEND`, a combined-fragment operator. Every text
 that comes from the specification keeps its case and its length. Such a
 text is an operation id, an event, a guard, a field or a zone's name. Upper
-case would change an id and break the search that ADR-250 promises. A cut
-would drop text, which the compiler principle forbids. A long label wraps,
-as it does today.
+case would change an id, so an id copied from the pdf would not match the
+code. A cut would drop text, which the compiler principle forbids. A long
+label wraps, as it does today. The owner chose this on 2026-12-20.
 
 **Sizes.** The layout works in the guide's units, the CSS pixel. One unit
 is 0.75 pt, the CSS ratio of a pixel to a point. A 12-unit name is 9 pt
@@ -412,10 +412,13 @@ builds where a rule is added, the goldens it moves and a history entry.
 
 ## The owner's decision points
 
+The owner decided points 1, 6 and 7 on 2026-12-20, each as recommended.
+Points 2 to 5 are open.
+
 1. **The pdf's title** (point 2): the document's heading above the figure
    is the title (recommended, as the guide's page H1 is), or each figure
    draws its own title in Instrument Serif. The second embeds a new font
-   and repeats the heading.
+   and repeats the heading. Decided by the owner: the heading is the title.
 2. **The sequence's kind as a comment** (point 4): `%% class` comments
    (recommended), or no kind in a sequence. A comment is read only by
    SpecArch. No kind leaves the participants of a sequence plain.
@@ -430,10 +433,12 @@ builds where a rule is added, the goldens it moves and a history entry.
 6. **The case of a label** (point 2): a text from the specification keeps
    its case and its length (recommended), or every edge label is in upper
    case and cut to 14 characters, as the guide says. The guide's form
-   changes ids, so a search for an operation or an event misses it, and a
-   cut drops text that the compiler principle keeps.
+   changes ids, so a copied id does not match the code, and a cut drops
+   text that the compiler principle keeps. Decided by the owner: the case
+   and the full text are kept.
 7. **A dark pdf** (point 1): the pdf stays light (recommended), since it
    has one layout and no theme (`docs/document-formats.md`, "There is one
    layout per format") and is printed on white paper. The other choice is
    a dark variant of each pdf. It doubles every pdf golden and needs a
-   theme option that the formats do not have.
+   theme option that the formats do not have. Decided by the owner: the
+   pdf stays light.

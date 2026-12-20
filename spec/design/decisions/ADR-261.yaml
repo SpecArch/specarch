@@ -14,6 +14,9 @@ decisions:
       ADR-136), curved edges, and crow's feet on a relation (ADR-250). An
       editor downstream copies internal/diagram, so the style goes there
       too. The design is docs/diagram-style.md.
+      On 2026-12-20 the owner decided three points of the design. The pdf
+      stays light. The document's heading above a figure is its title. A
+      text from the specification keeps its case and its full length.
     decision: |
       1. One table of eleven role colours, in a light and a dark skin, in
          internal/diagram. The three writers read it. The pdf uses the
@@ -58,9 +61,9 @@ decisions:
       The Go fonts stay for the sans and the mono roles. They are already
       embedded, and the body text of each book uses them. Go Mono has the
       width per character that the guide's budget uses.
-      A text of the specification is an id or a name. Upper case or a cut
-      would change it, and a search would miss it. The compiler principle
-      forbids a dropped text.
+      A text of the specification is an id or a name. Upper case would
+      change it, so a copied id would not match the code. The compiler
+      principle forbids a dropped text, so the text is not cut.
       A budget finding tells the author that a picture is too large. A
       split would change what the document shows, so the tool does not
       split.

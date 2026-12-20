@@ -24003,6 +24003,9 @@ colours of its own. The pdf draws a shape per kind (ADR-134,
 ADR-136), curved edges, and crow's feet on a relation (ADR-250). An
 editor downstream copies internal/diagram, so the style goes there
 too. The design is docs/diagram-style.md.
+On 2026-12-20 the owner decided three points of the design. The pdf
+stays light. The document's heading above a figure is its title. A
+text from the specification keeps its case and its full length.
 
 Decision: 1. One table of eleven role colours, in a light and a dark skin, in
    internal/diagram. The three writers read it. The pdf uses the
@@ -24045,7 +24048,7 @@ classDef, class and the %% class comment. A diagram over its budget
 has a warning in the problems file. The editor that copies
 internal/diagram takes the new files.
 
-**Insight:** One style makes the diagrams of every document read the same way. The style guide is open, and its rules are exact. Its colours keep a contrast contract in both skins. Its connector rules keep each edge traceable. Its budget keeps a picture small enough to read. The pdf draws only from the Markdown (ADR-250). So the kind must be in the Mermaid text. A class is Mermaid's own way to name a style. A viewer that knows no kind still draws the shapes. The Go fonts stay for the sans and the mono roles. They are already embedded, and the body text of each book uses them. Go Mono has the width per character that the guide's budget uses. A text of the specification is an id or a name. Upper case or a cut would change it, and a search would miss it. The compiler principle forbids a dropped text. A budget finding tells the author that a picture is too large. A split would change what the document shows, so the tool does not split.
+**Insight:** One style makes the diagrams of every document read the same way. The style guide is open, and its rules are exact. Its colours keep a contrast contract in both skins. Its connector rules keep each edge traceable. Its budget keeps a picture small enough to read. The pdf draws only from the Markdown (ADR-250). So the kind must be in the Mermaid text. A class is Mermaid's own way to name a style. A viewer that knows no kind still draws the shapes. The Go fonts stay for the sans and the mono roles. They are already embedded, and the body text of each book uses them. Go Mono has the width per character that the guide's budget uses. A text of the specification is an id or a name. Upper case would change it, so a copied id would not match the code. The compiler principle forbids a dropped text, so the text is not cut. A budget finding tells the author that a picture is too large. A split would change what the document shows, so the tool does not split.
 
 ## 10. Quality requirements
 

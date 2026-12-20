@@ -206,6 +206,7 @@ tags.
 |---|---|---|---|---|
 | the root `info.title` in the context diagram | the system | `focal` | `focal` | `SYSTEM` |
 | a role's holder (ADR-135); the person at the edge of a delegation chain | person | `person` | `input` | `PERSON` |
+| the caller's program in a sequence: `Client`, `Browser` | client | `client` | `input` | none: a participant carries no tag |
 | a client of kind `service`; a service that `via` names | another system | `external` | `external` | `EXT` |
 | `dependencies.<name>.kind` (`dependencyShape`) | `system` | `external` | `external` | `EXT` |
 | | `database` | `database` | `store` | `DB` |

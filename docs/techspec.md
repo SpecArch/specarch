@@ -10,7 +10,7 @@ Version 1.9.0 of the specification: 153 requirements, 5 entities, 32 commands, 7
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
-**Problem:** warning: diagram_budget: the component diagram has 77 nodes (budget 9) and 118 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@implementation/go/specarch.go.specarch-implementation.yaml#/layout]
+**Problem:** warning: diagram_budget: the component diagram has 78 nodes (budget 9) and 120 arrows (budget 12); each drawing is still drawn in full; split the element so that each drawing stays within the budget [diagram_budget@implementation/go/specarch.go.specarch-implementation.yaml#/layout]
 
 ## 1. Introduction and goals
 
@@ -588,6 +588,7 @@ flowchart LR
   package_internal_xref["internal/xref"]
   package_internal_ownership["internal/ownership"]
   package_internal_mark["internal/mark"]
+  package_internal_diagram["internal/diagram"]
   package_internal_typerows["internal/typerows"]
   package_cmd_specarch_gen_openapi["cmd/specarch-gen-openapi, implements 1"]
   package_internal_genopenapi["internal/genopenapi"]
@@ -688,6 +689,7 @@ flowchart LR
   package_cmd_specarch_gen_deploy --> package_internal_gendeploy
   package_internal_gendeploy --> package_internal_gensql
   package_internal_gendeploy --> package_internal_mark
+  package_internal_genbpmn --> package_internal_diagram
   package_internal_genbpmn --> package_internal_mark
   package_internal_genbpmn --> package_internal_ownership
   package_cmd_specarch_gen_ui --> package_internal_genui
@@ -725,6 +727,7 @@ flowchart LR
   package_internal_diff --> package_internal_semver
   package_internal_diff --> package_internal_source
   package_internal_approval --> package_internal_source
+  package_internal_generate --> package_internal_diagram
   package_internal_generate --> package_internal_semver
   package_internal_generate --> package_internal_source
   package_internal_generate --> package_internal_spec
@@ -763,7 +766,7 @@ flowchart LR
   end
   classDef package stroke-width:1px
   classDef library stroke-width:1px
-  class package_cmd_specarch,package_schema,package_idioms,package_internal_extract,package_internal_ooxml,package_internal_xlsx,package_internal_facts,package_third_party_typescript_go,package_readers,package_readers_dart,package_internal_canonical,package_internal_source,package_internal_spec,package_cmd_specarch_gen_sql,package_internal_gensql,package_cmd_specarch_gen_seed,package_internal_genseed,package_cmd_specarch_gen_sqlc,package_internal_gensqlc,package_cmd_specarch_gen_scripts,package_internal_genscripts,package_internal_xref,package_internal_ownership,package_internal_mark,package_internal_typerows,package_cmd_specarch_gen_openapi,package_internal_genopenapi,package_cmd_specarch_gen_go_dxlib,package_cmd_specarch_gen_bpmn,package_cmd_specarch_gen_register,package_internal_genregister,package_cmd_specarch_gen_deploy,package_internal_gendeploy,package_internal_genbpmn,package_cmd_specarch_gen_ui,package_internal_genui,package_cmd_specarch_gen_ui_typescript,package_internal_genuits,package_cmd_specarch_gen_ui_swiftui,package_internal_genswiftui,package_cmd_specarch_gen_ui_vue_htm,package_internal_genvuehtm,package_internal_genscreens,package_internal_literal,package_internal_gendxlib,package_cmd_specarch_gen_tests_go,package_cmd_specarch_gen_tests_swift,package_cmd_specarch_gen_tests_dart,package_internal_gentests,package_internal_testpackage,package_internal_semver,package_internal_diff,package_internal_approval,package_internal_expr,package_internal_generate,package_internal_refine,package_internal_problems,package_internal_validate package
+  class package_cmd_specarch,package_schema,package_idioms,package_internal_extract,package_internal_ooxml,package_internal_xlsx,package_internal_facts,package_third_party_typescript_go,package_readers,package_readers_dart,package_internal_canonical,package_internal_source,package_internal_spec,package_cmd_specarch_gen_sql,package_internal_gensql,package_cmd_specarch_gen_seed,package_internal_genseed,package_cmd_specarch_gen_sqlc,package_internal_gensqlc,package_cmd_specarch_gen_scripts,package_internal_genscripts,package_internal_xref,package_internal_ownership,package_internal_mark,package_internal_diagram,package_internal_typerows,package_cmd_specarch_gen_openapi,package_internal_genopenapi,package_cmd_specarch_gen_go_dxlib,package_cmd_specarch_gen_bpmn,package_cmd_specarch_gen_register,package_internal_genregister,package_cmd_specarch_gen_deploy,package_internal_gendeploy,package_internal_genbpmn,package_cmd_specarch_gen_ui,package_internal_genui,package_cmd_specarch_gen_ui_typescript,package_internal_genuits,package_cmd_specarch_gen_ui_swiftui,package_internal_genswiftui,package_cmd_specarch_gen_ui_vue_htm,package_internal_genvuehtm,package_internal_genscreens,package_internal_literal,package_internal_gendxlib,package_cmd_specarch_gen_tests_go,package_cmd_specarch_gen_tests_swift,package_cmd_specarch_gen_tests_dart,package_internal_gentests,package_internal_testpackage,package_internal_semver,package_internal_diff,package_internal_approval,package_internal_expr,package_internal_generate,package_internal_refine,package_internal_problems,package_internal_validate package
   class library_github_com_santhosh_tekuri_jsonschema_v6,library_golang_org_x_text,library_golang_org_x_image,library_go_yaml_in_yaml_v3,library_cel_dev_cel_go,library_cel_dev_expr,library_github_com_antlr4_go_antlr_v4,library_google_golang_org_protobuf,library_google_golang_org_genproto_googleapis_api,library_google_golang_org_genproto_googleapis_rpc,library_golang_org_x_exp,library_github_com_microsoft_typescript_go,library_github_com_ledongthuc_pdf,library_github_com_go_json_experiment_json,library_github_com_zeebo_xxh3,library_github_com_klauspost_cpuid_v2,library_golang_org_x_sync,library_golang_org_x_sys,library_analyzer library
 ```
 
@@ -6811,6 +6814,7 @@ Stack: language Go 1.27; toolchain go 1.27.3; platforms darwin/arm64, darwin/amd
 | internal/xref | Reads, for a generator, the elements a specification names in another module of its estate as <dependency>#/<pointer>: imports a schema, an entity or an enum a field is typed by into the specification the generator writes, under its own name and marked x-specarch-ref with the module and the pointer, resolving a reference inside an imported element through that module's own dependencies, and finds the operation and the entity a page or a picker reads there (ADR-184, ADR-185). |   |
 | internal/ownership | Reads the ownedBy marks of an implementation file's mappings, which every generator that builds code or data follows by leaving the owned elements out. |   |
 | internal/mark | The rule every generator plug-in places the request's problems by, at the deepest entry its output shows, a question at what it blocks and a target's own problem where the whole output is marked, and the mark's text each target writes in its comment form. |   |
+| internal/diagram | The diagram style every drawing of specarch shares (ADR-261): the role colours of the light and the dark skin, the type roles, the tags, the zones and the legend; the layout and the router of a Mermaid block (rounded routes with spread ports, a track each, hops and masked labels); the drawing written as SVG; the contrast test of a written SVG; and the diagram_budget count. |   |
 | internal/typerows | Matches a field to a row of a type rendering, for the validator and the generators alike. |   |
 | cmd/specarch-gen-openapi | The plug-in behind generate openapi. Reads the request on standard input, answers the OpenAPI document on standard output, and never touches the disk. | #/commands/generate |
 | internal/genopenapi | The OpenAPI 3.1 document in the standard dialect, the design field for field, with the problem catalogue and lists paged through the paginated-list idiom; and in the dxlib dialect, what dxlib's reader binds. |   |

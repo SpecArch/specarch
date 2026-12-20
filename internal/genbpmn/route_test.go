@@ -97,7 +97,8 @@ func inside(p [2][2]int, r rect) bool {
 
 // The router's rules (docs/diagram-style.md, points 5, 6 and 7): the shapes
 // on the grid of 4, every piece upright or level, no two flows on one
-// track, no flow behind a shape or a text, a hop at each crossing with room
+// track, no port nearer than 8 to a corner of a task, no flow behind a
+// shape or a text, a hop at each crossing with room
 // beside it, and each label's mask clear of the shapes, the texts, the
 // lines and the other masks.
 func TestRouterRules(t *testing.T) {
@@ -170,6 +171,36 @@ func TestRouterRules(t *testing.T) {
 					}
 				}
 			}
+		}
+		ends := 0
+		for _, f := range all {
+			for _, end := range []struct {
+				id string
+				p  [2]int
+			}{{f.source, f.points[0]}, {f.target, f.points[len(f.points)-1]}} {
+				i := slices.IndexFunc(wf.shapes, func(s *shape) bool { return s.id == end.id })
+				if i < 0 || inset(wf.shapes[i], 12) != 0 {
+					continue
+				}
+				s, x, y := wf.shapes[i], end.p[0], end.p[1]
+				var gap int
+				switch {
+				case y == s.y || y == s.bottom():
+					gap = min(x-s.x, s.right()-x)
+				case x == s.x || x == s.right():
+					gap = min(y-s.y, s.bottom()-y)
+				default:
+					t.Errorf("%s: %s ends at %v, off the edge of %s", name, f.id, end.p, s.id)
+					continue
+				}
+				ends++
+				if gap < 8 {
+					t.Errorf("%s: the port of %s on %s at %v is %d from a corner, under 8", name, f.id, s.id, end.p, gap)
+				}
+			}
+		}
+		if ends == 0 {
+			t.Errorf("%s: no flow ends on a task, so the ports were not checked", name)
 		}
 		const clear = int(diagram.TurnRadius + diagram.HopRadius)
 		for _, f := range all {

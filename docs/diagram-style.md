@@ -491,8 +491,7 @@ site's entity SVG follow the same points, element by element:
 - **The entity SVG is the pdf's drawing.** The site takes the drawing of
   `internal/diagram` for the same erDiagram and writes it as SVG. So one router serves both, and one test holds both.
   The `Drawing` gains the bounds of each node, so each box keeps its link
-  to its entity. The drawing shows every field, where the site stops at 14
-  today. It has no mark for an optional field, because the erDiagram has
+  to its entity. The drawing shows every field. It has no mark for an optional field, because the erDiagram has
   none. The entity's entry, where the box links to, says which fields are
   required.
 - **The workflow SVG keeps BPMN's shapes.** An event is a circle, a

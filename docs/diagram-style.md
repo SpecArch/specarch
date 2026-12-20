@@ -23,11 +23,11 @@ everything the style needs, and a Markdown viewer still draws it.
 
 | Point | What the style needs | Decision | Status |
 |---|---|---|---|
-| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | decided; the owner chose a light pdf on 2026-12-20 |
+| 1. colour roles, light and dark | eleven role colours in two skins | one table of roles in `internal/diagram`; the pdf uses the light skin on the white page; the SVGs use both skins | decided; the owner chose a light pdf on 2026-12-20; the pdf's paper is an owner decision point |
 | 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | decided; the owner chose the heading as the pdf's title and the full text of a label on 2026-12-20 |
 | 3. node kinds and the tag | seven treatments and a tag chip | a kind per node from the specification's own keys; a tag word per kind | decided |
 | 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | decided; the comment is an owner decision point |
-| 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | decided |
+| 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | decided; the text cardinality is an owner decision point |
 | 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | decided; the finding's place is an owner decision point |
 | 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, below | decided |
 | 8. the notice | the MIT notice of the style, and of a font when one is embedded | `NOTICE` and `third_party/diagram-design/` | done |

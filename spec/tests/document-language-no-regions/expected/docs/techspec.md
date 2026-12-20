@@ -4,7 +4,7 @@
 
 Spesifikasi versi 1.0.0: 3 requirement dan 2 entity. Bab-babnya mengikuti arc42, dan bab yang isinya tidak ada di spesifikasi tidak dimuat.
 
-**Masalah:** 4 warning menyangkut dokumen ini; masing-masing ditandai dengan paragraf Masalah di elemennya, atau di bawah bila dokumen ini tidak menampilkan elemennya. File masalah memuat semua masalah, dan specarch validate juga mencetaknya.
+**Masalah:** 4 warning menyangkut dokumen ini; masing-masing ditandai dengan paragraf Masalah di elemennya, atau di bawah bila dokumen ini tidak menampilkan elemennya. File masalah memuat semua masalah. specarch validate mencetak semuanya kecuali warning diagram_budget, yang hanya ditemukan oleh specarch document.
 
 **Masalah:** warning: meta_model_version: the implementation file is written against version 0.1 of its format, an earlier version read beside 1.0.0 with this warning; run specarch upgrade --dry-run on the specification to see what moving it to 1.0.0 changes, and specarch upgrade to move it [meta_model_version@desk.go.specarch-implementation.yaml#/specarchImplementation]
 

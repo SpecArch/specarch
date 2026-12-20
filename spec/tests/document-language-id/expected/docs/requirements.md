@@ -4,7 +4,7 @@
 
 Spesifikasi versi 1.0.0: 2 stakeholder, 2 kebutuhan, dan 3 requirement. Urutannya mengikuti spesifikasi requirement ISO/IEC/IEEE 29148: siapa yang berkepentingan, apa yang mereka butuhkan, lalu tiap requirement dengan atributnya.
 
-**Masalah:** 2 warning menyangkut dokumen ini; masing-masing ditandai dengan paragraf Masalah di elemennya, atau di bawah bila dokumen ini tidak menampilkan elemennya. File masalah memuat semua masalah, dan specarch validate juga mencetaknya.
+**Masalah:** 2 warning menyangkut dokumen ini; masing-masing ditandai dengan paragraf Masalah di elemennya, atau di bawah bila dokumen ini tidak menampilkan elemennya. File masalah memuat semua masalah. specarch validate mencetak semuanya kecuali warning diagram_budget, yang hanya ditemukan oleh specarch document.
 
 ## 1. Tujuan dan cakupan
 

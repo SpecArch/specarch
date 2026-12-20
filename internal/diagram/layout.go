@@ -623,7 +623,7 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	}
 	for _, f := range frames {
 		g.path(Path{Segs: rounded(f.x, f.y, f.w, f.h, 8), Fill: tint(Ink, 0.02), Stroke: tint(Ink, 0.20), Width: 0.8, Dash: []float64{4, 4}})
-		g.Texts = append(g.Texts, Text{X: f.x + 12, Y: f.y + 12, Size: zoneSize, Type: Eyebrow, Paint: Paint{Soft, 1}, Track: zoneTrack, S: f.title})
+		g.Texts = append(g.Texts, Text{X: f.x + 12, Y: f.y + 12, Size: zoneSize, Type: Eyebrow, Paint: Paint{Soft, 1}, Track: eyebrowTrack, S: f.title})
 	}
 
 	// The arrows, under the nodes.

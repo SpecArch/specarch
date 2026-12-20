@@ -197,7 +197,7 @@ func (d *doc) problemsNotice(target string) {
 			text = append(text, fmt.Sprintf(tr("%s concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it."), strings.Join(parts, tr(" and "))))
 		}
 	}
-	text = append(text, tr("The problems file lists every problem, and specarch validate prints them."))
+	text = append(text, tr("The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds."))
 	d.para(tr("**Problems:** ") + strings.Join(text, " "))
 	for _, m := range here {
 		if !d.shows(m) {

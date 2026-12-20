@@ -8,7 +8,7 @@ translations:
   "warnings": "warning"
   "%s concerns this document; it is marked by a Problem paragraph at its element, or below when the document shows no element for it.": "%s menyangkut dokumen ini; ditandai dengan paragraf Masalah di elemennya, atau di bawah bila dokumen ini tidak menampilkan elemennya."
   "%s concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it.": "%s menyangkut dokumen ini; masing-masing ditandai dengan paragraf Masalah di elemennya, atau di bawah bila dokumen ini tidak menampilkan elemennya."
-  "The problems file lists every problem, and specarch validate prints them.": "File masalah memuat semua masalah, dan specarch validate juga mencetaknya."
+  "The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.": "File masalah memuat semua masalah. specarch validate mencetak semuanya kecuali warning diagram_budget, yang hanya ditemukan oleh specarch document."
   "Errors": "Error"
   "The specification has %s, so it is invalid: the questions below are those of what could be read, and nothing is ready until the errors are fixed. Each line gives the file, line and column, the pointer, the rule and how to fix it.": "Spesifikasi ini punya %s, jadi tidak valid: pertanyaan di bawah berasal dari bagian yang bisa dibaca, dan belum ada yang siap sampai error-nya diperbaiki. Tiap baris memuat file, baris dan kolom, pointer, rule, dan cara memperbaikinya."
   "Problems of %s: no problems.": "Masalah di %s: tidak ada masalah."

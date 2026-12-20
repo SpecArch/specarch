@@ -3,7 +3,7 @@ translations:
   "Version %s of the estate: %s. Each module is specified on its own; this map lists them, the version the estate holds each at, and what each names in another through its dependencies.": "Versi %s dari estate: %s. Tiap modul punya spesifikasinya sendiri; peta ini mendaftar modul-modul itu, versi yang dipegang estate untuk masing-masing, dan apa yang dirujuk tiap modul di modul lain lewat dependency-nya."
   "module": "modul"
   "modules": "modul"
-  "**Problems:** %s the estate; each is shown below the modules, at its entry, and specarch validate prints them.": "**Masalah:** %s estate ini; masing-masing ditampilkan di bawah daftar modul, pada entry-nya, dan specarch validate juga mencetaknya."
+  "**Problems:** %s the estate; each is shown below the modules, at its entry. specarch validate prints them all except a diagram_budget warning, which only specarch document finds.": "**Masalah:** %s estate ini; masing-masing ditampilkan di bawah daftar modul, pada entry-nya. specarch validate mencetak semuanya kecuali warning diagram_budget, yang hanya ditemukan oleh specarch document."
   "problem concerns": "masalah menyangkut"
   "problems concern": "masalah menyangkut"
   "## Modules": "## Modul"

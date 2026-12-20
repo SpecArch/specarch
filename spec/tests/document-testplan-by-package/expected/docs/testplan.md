@@ -4,7 +4,7 @@
 
 Version 1.0.0 of the specification: 4 design tests, 2 golden and 2 red, about 2 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
-**Problems:** 5 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 5 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
 
 **Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 1 is in the passive voice ("be known by"); put who acts first; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@specarch.yaml#/requirements/CASE-1/statement]
 

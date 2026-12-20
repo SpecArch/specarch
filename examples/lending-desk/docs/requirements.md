@@ -8,7 +8,7 @@ Version 0.1.0 of the specification: 4 stakeholders, 0 needs and 7 requirements. 
 
 **Draft:** 3 open questions concern this document (Q-1, Q-2, Q-3); see the open questions document, or run specarch gaps.
 
-**Problems:** 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 3 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/requirements.yaml#/stakeholders]
 

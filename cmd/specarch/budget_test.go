@@ -27,18 +27,29 @@ func TestEstateBudget(t *testing.T) {
 		}
 		return out
 	}
-	over := generate.Estate(e.Root, "specarch-estate.yaml", modules(10), nil)
-	d, ok := estateBudget(e, over)
-	if !ok {
-		t.Fatalf("10 modules: no warning; the map:\n%s", over)
-	}
-	if d.Rule != validate.RuleDiagramBudget || d.Path != "/modules" || d.Line != 3 || d.Severity != validate.Warning {
-		t.Errorf("10 modules: got %+v, want a diagram_budget warning at /modules, line 3", d)
-	}
-	if !strings.Contains(d.Message, "10 nodes (budget 9)") {
-		t.Errorf("10 modules: the message %q does not name the count and the limit", d.Message)
-	}
-	if _, ok := estateBudget(e, generate.Estate(e.Root, "specarch-estate.yaml", modules(9), nil)); ok {
-		t.Errorf("9 modules: a warning, want none")
+	for _, language := range []string{generate.DefaultLanguage, "id"} {
+		t.Run(language, func(t *testing.T) {
+			release, err := generate.UseLanguage(language)
+			if err != nil {
+				t.Fatalf("use language %s: %v", language, err)
+			}
+			defer release()
+			d, ok := estateBudget(e, modules(10))
+			if !ok {
+				t.Fatalf("10 modules: no warning; the map:\n%s", generate.EstateMap(modules(10)))
+			}
+			if d.Rule != validate.RuleDiagramBudget || d.Path != "/modules" || d.Line != 3 || d.Severity != validate.Warning {
+				t.Errorf("10 modules: got %+v, want a diagram_budget warning at /modules, line 3", d)
+			}
+			if !strings.Contains(d.Message, "10 nodes (budget 9)") {
+				t.Errorf("10 modules: the message %q does not name the count and the limit", d.Message)
+			}
+			if _, ok := estateBudget(e, modules(9)); ok {
+				t.Errorf("9 modules: a warning, want none")
+			}
+			if text := generate.Estate(e.Root, "specarch-estate.yaml", modules(10), nil); !strings.Contains(text, generate.EstateMap(modules(10))) {
+				t.Errorf("the estate document does not draw the map the budget counts:\n%s", text)
+			}
+		})
 	}
 }

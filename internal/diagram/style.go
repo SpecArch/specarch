@@ -164,10 +164,12 @@ const (
 	noteSize    = 10.0
 	lead        = 1.25
 
-	tagTrack    = 0.08
-	zoneTrack   = 0.14
-	legendTrack = 0.18
-	labelTrack  = 0.06
+	// eyebrowTrack is the eyebrow role's tracking (docs/diagram-style.md,
+	// point 2): the legend's title and words and a zone's title. tagTrack
+	// is the tag's own, narrower (point 3).
+	eyebrowTrack = 0.18
+	tagTrack     = 0.08
+	labelTrack   = 0.06
 )
 
 // Treatment is one of the guide's seven node treatments.

@@ -1013,7 +1013,7 @@ func estatePlan(ce checkedEstate, specs []loaded, out string) (p planned, over v
 		marks = append(marks, generate.Mark{Severity: string(d.Severity), File: relSlash(folder, d.File), Line: d.Line, Column: d.Column, Rule: string(d.Rule), Message: d.Message, ID: d.ID, Pointer: d.Path})
 	}
 	text := generate.Estate(ce.estate.Root, relSlash(folder, ce.estate.Path), modules, marks)
-	if over, ok = estateBudget(ce.estate, text); ok {
+	if over, ok = estateBudget(ce.estate, modules); ok {
 		marks = append(marks, generate.Mark{Severity: string(over.Severity), File: relSlash(folder, over.File), Line: over.Line, Column: over.Column, Rule: string(over.Rule), Message: over.Message, ID: over.ID, Pointer: over.Path})
 		text = generate.Estate(ce.estate.Root, relSlash(folder, ce.estate.Path), modules, marks)
 	}
@@ -1084,21 +1084,14 @@ func budgetDiags(s *spec.Spec, impls []generate.Implementation, chains []validat
 // estateBudget is the warning for an estate whose map of references
 // between modules goes over the complexity budget, at the estate's
 // modules, placed as the estate's own problems are; ok is false when the
-// map is within it or not drawn.
-func estateBudget(e *validate.Estate, text string) (d validate.Diagnostic, ok bool) {
-	_, after, found := strings.Cut(text, "## References between modules")
-	if !found {
+// map is within it or not drawn. It counts the map that generate.Estate
+// draws, not the written document, so the count holds in every language.
+func estateBudget(e *validate.Estate, modules []generate.EstateModule) (d validate.Diagnostic, ok bool) {
+	text := generate.EstateMap(modules)
+	if text == "" {
 		return d, false
 	}
-	start := strings.Index(after, "```mermaid")
-	if start < 0 {
-		return d, false
-	}
-	end := strings.Index(after[start+len("```mermaid"):], "```")
-	if end < 0 {
-		return d, false
-	}
-	over := generate.Over(after[start:start+len("```mermaid")+end+3], false)
+	over := generate.Over(text, false)
 	if over == "" {
 		return d, false
 	}

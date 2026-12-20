@@ -4,7 +4,7 @@
 
 Version 1.0.0 of the specification: 0 stakeholders, 0 needs and 1 requirement. The order follows the requirements specification of ISO/IEC/IEEE 29148: who has a stake, what they need, then each requirement with its attributes.
 
-**Problems:** The specification has 2 errors, so it is invalid, and this document shows what could be read of it. None of them is in what this document covers. The problems file lists every problem, and specarch validate prints them.
+**Problems:** The specification has 2 errors, so it is invalid, and this document shows what could be read of it. None of them is in what this document covers. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
 
 ## 1. Purpose and scope
 

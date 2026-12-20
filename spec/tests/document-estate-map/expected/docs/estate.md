@@ -6,7 +6,7 @@ Version 1.0.0 of the estate: 2 modules. Each module is specified on its own; thi
 
 The modules of a lending business, each specified by its own team.
 
-**Problems:** 1 problem concerns the estate; each is shown below the modules, at its entry, and specarch validate prints them.
+**Problems:** 1 problem concerns the estate; each is shown below the modules, at its entry. specarch validate prints them all except a diagram_budget warning, which only specarch document finds.
 
 ## Modules
 

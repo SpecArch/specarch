@@ -38,7 +38,7 @@ func Estate(root *yaml.Node, relEstate string, modules []EstateModule, marks []M
 		d.para(desc)
 	}
 	if len(marks) > 0 {
-		d.para(fmt.Sprintf(tr("**Problems:** %s the estate; each is shown below the modules, at its entry, and specarch validate prints them."), countText(len(marks), tr("problem concerns"), tr("problems concern"))))
+		d.para(fmt.Sprintf(tr("**Problems:** %s the estate; each is shown below the modules, at its entry. specarch validate prints them all except a diagram_budget warning, which only specarch document finds."), countText(len(marks), tr("problem concerns"), tr("problems concern"))))
 	}
 
 	known := map[string]bool{}
@@ -73,26 +73,69 @@ func Estate(root *yaml.Node, relEstate string, modules []EstateModule, marks []M
 		d.para(fmt.Sprintf(tr("**Problem** at %s (%s:%d): %s"), mk.Pointer, mk.File, mk.Line, mk.Message))
 	}
 
-	type edge struct{ from, dep, to, version string }
-	var edges []edge
-	outside := map[string]bool{}
+	edges := estateEdges(modules)
+	d.line(tr("## References between modules"))
+	d.blank()
+	if len(edges) == 0 {
+		d.para(tr("No module names another through a dependency."))
+		return d.String()
+	}
+	d.WriteString(fence(EstateMap(modules)))
+	d.blank()
+	d.line(tr("| Module | Dependency | Specification it names | Written against |"))
+	d.line("|---|---|---|---|")
+	for _, e := range edges {
+		to := e.to
+		if !e.known {
+			to += tr(" (not in the estate)")
+		}
+		d.line("| %s | %s | %s | %s |", e.from, e.dep, to, e.version)
+	}
+	d.blank()
+	return d.String()
+}
+
+// estateEdge is a reference from one module of an estate to the
+// specification one of its dependencies names.
+type estateEdge struct {
+	from, dep, to, version string
+	known                  bool // to is a module of the estate
+}
+
+// estateEdges are the references between the modules of an estate,
+// through their dependencies, in the order of the modules.
+func estateEdges(modules []EstateModule) []estateEdge {
+	known := map[string]bool{}
+	for _, m := range modules {
+		known[m.Key] = true
+	}
+	var edges []estateEdge
 	for _, m := range modules {
 		for _, dp := range pairs(m.Root, "dependencies") {
 			to := str(dp.Value, "specification")
 			if to == "" {
 				continue
 			}
-			edges = append(edges, edge{m.Key, dp.Key.Value, to, str(dp.Value, "version")})
-			if !known[to] {
-				outside[to] = true
-			}
+			edges = append(edges, estateEdge{m.Key, dp.Key.Value, to, str(dp.Value, "version"), known[to]})
 		}
 	}
-	d.line(tr("## References between modules"))
-	d.blank()
+	return edges
+}
+
+// EstateMap is the Mermaid text of an estate's module map, the drawing
+// the estate document shows under its references between modules, in
+// the language documents are written in now; "" when no module names
+// another, since the document then draws no map.
+func EstateMap(modules []EstateModule) string {
+	edges := estateEdges(modules)
 	if len(edges) == 0 {
-		d.para(tr("No module names another through a dependency."))
-		return d.String()
+		return ""
+	}
+	outside := map[string]bool{}
+	for _, e := range edges {
+		if !e.known {
+			outside[e.to] = true
+		}
 	}
 	var b strings.Builder
 	b.WriteString(tr("flowchart LR\n"))
@@ -120,17 +163,5 @@ func Estate(root *yaml.Node, relEstate string, modules []EstateModule, marks []M
 		fmt.Fprintf(&b, "  %s -->|\"%s\"| %s\n", mermaidID(e.from), mermaidText(e.dep+tr(", written against ")+e.version), mermaidID(e.to))
 	}
 	b.WriteString(cl.String())
-	d.WriteString(fence(b.String()))
-	d.blank()
-	d.line(tr("| Module | Dependency | Specification it names | Written against |"))
-	d.line("|---|---|---|---|")
-	for _, e := range edges {
-		to := e.to
-		if !known[to] {
-			to += tr(" (not in the estate)")
-		}
-		d.line("| %s | %s | %s | %s |", e.from, e.dep, to, e.version)
-	}
-	d.blank()
-	return d.String()
+	return b.String()
 }

@@ -4,7 +4,7 @@
 
 Version 1.0.0 of the specification: 3 needs, 2 requirements, and 4 gaps. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.
 
-**Problems:** 5 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 5 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
 
 **Problem:** warning: need_unrefined: no requirement refines need NEED-2; add a requirement with needs: [NEED-2], or set the need's status to rejected [need_unrefined@specarch.yaml#/needs/NEED-2]
 

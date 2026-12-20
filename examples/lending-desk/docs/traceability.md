@@ -8,7 +8,7 @@ Version 0.1.0 of the specification: 0 needs, 7 requirements, and 8 gaps. Each re
 
 **Draft:** 5 open questions concern this document (Q-1, Q-2, Q-3, Q-8, Q-5); see the open questions document, or run specarch gaps.
 
-**Problems:** 6 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem, and specarch validate prints them.
+**Problems:** 6 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
 
 **Problem:** warning: internal_key_exposed: the 201 response of lendBook carries Loan.id, a whole number a caller counts up or down to reach records nobody gave it; carry a public identifier instead, a field of format uuid with generatedDefault: identifier, and keep the number inside the system [internal_key_exposed@design/design.yaml#/paths/~1loans/post/responses/201]
 

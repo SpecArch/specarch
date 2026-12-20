@@ -53,11 +53,11 @@ func (g *Drawing) legend(m Measure, used []Treatment) {
 	width := math.Max(g.W, 240)
 	y0 := grid(g.H + 8)
 	g.path(Path{Segs: polyline([]Point{{0, y0}, {width, y0}}), Stroke: tint(Ink, 0.10), Width: 0.8})
-	g.Texts = append(g.Texts, Text{X: 0, Y: y0 + 16, Size: legendTitle, Type: Eyebrow, Paint: Paint{Muted, 1}, Track: legendTrack, S: "LEGEND"})
+	g.Texts = append(g.Texts, Text{X: 0, Y: y0 + 16, Size: legendTitle, Type: Eyebrow, Paint: Paint{Muted, 1}, Track: eyebrowTrack, S: "LEGEND"})
 	x, y := 0.0, y0+36
 	for _, t := range used {
 		word := strings.ToUpper(t.String())
-		lw := tracked(m, word, legendTitle, Eyebrow, tagTrack)
+		lw := tracked(m, word, legendTitle, Eyebrow, eyebrowTrack)
 		w := grid(14 + 8 + lw + 24)
 		if x > 0 && x+w-24 > width {
 			x, y = 0, y+24
@@ -66,7 +66,7 @@ func (g *Drawing) legend(m Measure, used []Treatment) {
 		fill, edge := lk.fill, lk.stroke
 		g.path(Path{Segs: rounded(x, y-9, 14, 10, 2), Fill: paint(Paper)})
 		g.path(Path{Segs: rounded(x, y-9, 14, 10, 2), Fill: &fill, Stroke: &edge, Width: 1, Dash: lk.dash})
-		g.Texts = append(g.Texts, Text{X: x + 22, Y: y, Size: legendTitle, Type: Eyebrow, Paint: Paint{Muted, 1}, Track: tagTrack, S: word})
+		g.Texts = append(g.Texts, Text{X: x + 22, Y: y, Size: legendTitle, Type: Eyebrow, Paint: Paint{Muted, 1}, Track: eyebrowTrack, S: word})
 		g.Legend = append(g.Legend, t.String())
 		x += w
 	}

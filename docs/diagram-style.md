@@ -26,9 +26,9 @@ everything the style needs, and a Markdown viewer still draws it.
 | 2. type roles | a serif title, a sans name, a mono sublabel, tag and edge label | the Go fonts for sans and mono; the serif title on the SVG pages; in the pdf the document's heading is the title | built in the pdf and both SVGs |
 | 3. node kinds and the tag | seven treatments and a tag chip | a kind per node from the specification's own keys; a tag word per kind | built |
 | 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | built |
-| 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | decided; the owner chose the text cardinality on 2026-12-20 |
-| 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | built; the legend's arrow samples wait for the router (point 5) |
-| 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, and a rule per element for the two SVGs, below | built for each kind in the pdf and for both SVGs; the entity SVG's connectors wait for the router (point 5) |
+| 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | built in the pdf and the entity SVG, with the text cardinality the owner chose |
+| 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | built, with an arrow sample per kind when a drawing uses more than one |
+| 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, and a rule per element for the two SVGs, below | built for each kind in the pdf and for both SVGs |
 | 8. the notice | the MIT notice of the style, and of a font when one is embedded | `NOTICE` and `third_party/diagram-design/` | done |
 
 ## Standards first
@@ -337,14 +337,24 @@ lays out (flowchart, state, entity):
    vertices) in the same way.
 2. **Masked labels with a gap.** A label sits on a `paper` mask rectangle
    with a 2-unit radius. The mask is 6 units clear of the line: above a
-   horizontal segment, beside a vertical one. The label goes on the
-   longest segment that runs through open canvas.
+   horizontal segment, beside a vertical one. The label goes beside the
+   piece of its edge in the rank after the source. The layout keeps room
+   for it there: the label's point in that rank is as wide as the mask and
+   its gap, so the mask is clear of each node and line of the rank. The
+   longest segment is not used, because the room for a mask on it is not
+   known before the tracks are placed.
 3. **No shared stroke.** Each edge gets its own track in a channel, 12
    units from the next.
 4. **Spread ports.** The k-th of N edges on one side of a node sits at
    `L * k / (N + 1)` along it, at least 8 units from a corner. Ports are
    ordered by where the other end lies, so the tracks do not cross near
-   the node.
+   the node. One port alone on a straight side meets its line where it
+   comes from, so the edge runs straight. A round or a pointed side (a
+   circle, a diamond, a cylinder's end) has no corner: it takes one port at
+   its middle and several over its middle half, where the outline is near
+   the side's line. The points of an edge between its ports move onto one
+   line where they stand a few units apart, so the edge draws no small
+   jog.
 5. **No edge behind a node.** A track that would pass through a node is
    moved round it.
 6. **No mask on a node.** A label whose mask would touch a node moves to
@@ -373,15 +383,20 @@ pattern in place of `Dash bool`, since the guide uses 4,3, 4,4 and 5,4.
 **A state diagram.** The guide's state example draws a forward transition
 straight and a transition back as one curve. SpecArch draws a back edge
 (an arrow the cycle breaking turned) as a rounded orthogonal route round
-the outside of the ranks. A self-transition is a loop above its state, as
-the guide says.
+the outside of the ranks. A self-transition is a loop beside its state:
+right of it when the ranks run down, under it when they run across. Its
+label is beyond the loop. The guide puts the loop above the state, but
+above a state is the channel where the arrows into the state run, so a
+loop there would cross them.
 
 **An entity diagram.** The guide writes the cardinality as text at each
 end, in the `arrow-label` role, 10 to 12 units from the box: `1`, `N`,
 `0..1`, `1..*`. SpecArch draws crow's feet today. The drawing takes the
 text, with the exact meaning of the four Mermaid cardinalities: `||` is
 `1`, `|o` is `0..1`, `}|` is `1..*`, `}o` is `0..*`. The Markdown keeps
-Mermaid's symbols. The owner chose the text on 2026-12-20.
+Mermaid's symbols. The owner chose the text on 2026-12-20. The text is
+beside the line, 10 units from the box. The channel next to an entity is
+wide enough that the text is clear of the first track.
 
 **A sequence diagram.** `sequence.go` lays it out, not the router. Each
 message is one straight horizontal line on a row of its own. So it needs
@@ -407,8 +422,11 @@ one, and the accent then marks only the focal participant.
 0.10. It starts with `LEGEND` in the `eyebrow` role, then one sample per
 treatment and one per arrow kind that the drawing uses, in the order of
 point 3, each with its kind word. A drawing that uses only `backend`
-nodes and plain arrows has no legend. The legend is part of the Figure,
-and the Figure's description names the kinds.
+nodes and plain arrows has no legend. The arrow samples are there only
+when the drawing uses more than one arrow kind (`ARROW`, `DASHED`, `LINK`;
+`CALL` and `RETURN` in a sequence): one kind alone needs no key. The
+legend is part of the Figure, and the Figure's description names the
+kinds.
 
 **The 4px grid.** Every node origin, width, height, gap and padding is a
 multiple of 4 layout units: before the fit scale, not after it. A node's

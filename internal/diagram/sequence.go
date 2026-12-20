@@ -10,6 +10,8 @@ const (
 	partMax    = 148.0
 	messageMax = 268.0
 	noteMax    = 292.0
+	selfReach  = 32.0 // how far a message to oneself stands out from its lifeline
+	selfDrop   = 16.0 // how far down it comes back
 )
 
 // sequence lays a sequence diagram out: a box per participant at the top
@@ -66,7 +68,7 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 			}
 		case lo == hi:
 			texts[i] = wrap(m, s.Text, labelSize, ArrowLabel, messageMax)
-			w := widestTracked(m, texts[i], labelSize, ArrowLabel, labelTrack) + 40
+			w := selfReach + maskGap + widestTracked(m, texts[i], labelSize, ArrowLabel, labelTrack) + 8 + 8
 			if lo < n-1 {
 				needs = append(needs, need{lo, lo + 1, w})
 			}
@@ -106,7 +108,7 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 		case s.Note:
 			y += grid(float64(len(texts[i]))*noteSize*lead+8) + 12
 		case s.From == s.To:
-			y += float64(len(texts[i]))*labelSize*lead + 6 + 16 + 16
+			y += math.Max(float64(len(texts[i]))*labelSize*lead+4, selfDrop) + 4 + 16
 		default:
 			y += float64(len(texts[i]))*labelSize*lead + 6 + 16
 		}
@@ -132,6 +134,7 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 			g.centred(m, lines[i], xs[i], top+boxH/2, nodeSize, NodeName, Paint{Ink, 1})
 		}
 	}
+	var kinds arrowsUsed
 	for i, s := range d.Steps {
 		a, b := at[s.From], at[s.To]
 		th := float64(len(texts[i])) * labelSize * lead
@@ -160,37 +163,69 @@ func (d *Diagram) sequence(m Measure) *Drawing {
 			g.path(Path{Segs: rounded(x0, y, x1-x0, nh, 4), Fill: paint(Paper2), Stroke: paint(Rule), Width: 0.8})
 			g.centred(m, texts[i], (x0+x1)/2, y+nh/2, noteSize, NoteText, Paint{Ink, 1})
 		case a == b:
+			// A message to oneself: a loop with rounded turns, its label on
+			// a mask at the right of the loop.
 			x := xs[a]
-			ay := y + th + 6
-			g.Texts = append(g.Texts, textLines(texts[i], x+8, y)...)
-			g.path(Path{Segs: polyline([]Point{{x, ay}, {x + 32, ay}, {x + 32, ay + 16}, {x + 1, ay + 16}}), Stroke: paint(Muted), Width: 1.2, Dash: edgeDash(s.Dashed)})
+			mh := th + 4
+			top := y + 4 + math.Max(mh, selfDrop)/2 - selfDrop/2
+			pts := []Point{{x, top}, {x + selfReach, top}, {x + selfReach, top + selfDrop}, {x + 1, top + selfDrop}}
+			col := messagePaint(s, d.Participants[b].Class)
+			kinds.add(col == Link, s.Dashed)
+			line := EdgeLine(Route(pts, nil), s.Dashed)
+			line.Stroke = paint(col)
+			g.path(line)
 			if s.Head {
-				g.arrowHead(Point{x + 32, ay + 16}, Point{x + 1, ay + 16}, Paint{Muted, 1})
+				g.arrowHead(pts[2], pts[3], Paint{col, 1})
 			}
+			mw := widestTracked(m, texts[i], labelSize, ArrowLabel, labelTrack) + 8
+			mx, my := x+selfReach+maskGap, top+selfDrop/2-mh/2
+			g.path(Mask(mx, my, mw, mh))
+			g.centredTracked(m, texts[i], mx+mw/2, my+mh/2, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
 		default:
+			// A message: one straight line on its row, its label on a mask
+			// maskGap above it, in the first gap between two lifelines from
+			// its source that holds the label, else over the whole span.
 			x0, x1 := xs[a], xs[b]
 			ay := y + th + 6
-			g.centredTracked(m, texts[i], (x0+x1)/2, y+th/2, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
-			end := x1 - math.Copysign(1, x1-x0)
-			g.path(Path{Segs: polyline([]Point{{x0, ay}, {end, ay}}), Stroke: paint(Muted), Width: 1.2, Dash: edgeDash(s.Dashed)})
-			if s.Head {
-				g.arrowHead(Point{x0, ay}, Point{end, ay}, Paint{Muted, 1})
+			mw, mh := widestTracked(m, texts[i], labelSize, ArrowLabel, labelTrack)+8, th+4
+			cx := (x0 + x1) / 2
+			step := 1
+			if b < a {
+				step = -1
 			}
+			for k := a; k != b; k += step {
+				if math.Abs(xs[k+step]-xs[k]) >= mw+8 {
+					cx = (xs[k] + xs[k+step]) / 2
+					break
+				}
+			}
+			end := x1 - math.Copysign(1, x1-x0)
+			col := messagePaint(s, d.Participants[b].Class)
+			kinds.add(col == Link, s.Dashed)
+			line := EdgeLine(polyline([]Point{{x0, ay}, {end, ay}}), s.Dashed)
+			line.Stroke = paint(col)
+			g.path(line)
+			if s.Head {
+				g.arrowHead(Point{x0, ay}, Point{end, ay}, Paint{col, 1})
+			}
+			g.path(Mask(cx-mw/2, ay-maskGap-mh, mw, mh))
+			g.centredTracked(m, texts[i], cx, ay-maskGap-mh/2, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
 		}
 	}
+	g.arrows = kinds.legend(true)
 	g.normalise(m)
 	return g
 }
 
-// textLines are lines of an arrow's label from (x, top), left-aligned.
-func textLines(lines []string, x, top float64) []Text {
-	var out []Text
-	y := top + labelSize*0.95
-	for _, l := range lines {
-		if l != "" {
-			out = append(out, Text{X: x, Y: y, Size: labelSize, Type: ArrowLabel, Paint: Paint{Soft, 1}, Track: labelTrack, S: l})
-		}
-		y += labelSize * lead
+// messagePaint is the colour of a message: a call is link where it
+// reaches an external, store or security participant, else muted; a
+// return is muted.
+func messagePaint(s *Step, class string) Role {
+	if s.Dashed {
+		return Muted
 	}
-	return out
+	if c, ok := classOf(class); ok && (c.Treatment == External || c.Treatment == Store || c.Treatment == Security) {
+		return Link
+	}
+	return Muted
 }

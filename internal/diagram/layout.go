@@ -29,6 +29,11 @@ type vertex struct {
 	label *Edge // the arrow whose label this point carries
 	attrW [3]float64
 	index int
+	// maskW and maskH are the size of a label's mask; the label's vertex
+	// is larger across the ranks by the gap to its line.
+	maskW, maskH float64
+	back         bool    // a point of an arrow that leads back
+	loop         float64 // the room a node's loops take after it across the ranks
 }
 
 // link joins two vertices of adjacent ranks.
@@ -50,7 +55,7 @@ const (
 	nodeMax  = 160.0
 	labelMax = 148.0
 	gapCross = 20.0
-	gapDummy = 8.0
+	gapDummy = 12.0
 	laneGap  = 32.0
 	attrRow  = 12.0
 	headRow  = 28.0 // an entity's header: its tag and its name
@@ -278,11 +283,18 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		prev := a
 		for r := vs[a].rank + 1; r < vs[b].rank; r++ {
 			p := &vertex{rank: r, lane: vs[a].lane, index: len(vs)}
+			p.back = back[i]
 			if r == vs[a].rank+1 && e.Label != "" {
+				// The label stands beside its line, maskGap clear of it:
+				// right of a line down, above a line across.
 				p.label = e
 				p.lines = wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
-				p.w = grid(widestTracked(m, p.lines, labelSize, ArrowLabel, labelTrack) + 8)
-				p.h = grid(float64(len(p.lines))*labelSize*lead + 4)
+				p.maskW = grid(widestTracked(m, p.lines, labelSize, ArrowLabel, labelTrack) + 8)
+				p.maskH = grid(float64(len(p.lines))*labelSize*lead + 4)
+				p.w, p.h = grid(p.maskW+maskGap), p.maskH
+				if across {
+					p.w, p.h = p.maskW, grid(p.maskH+maskGap)
+				}
 			}
 			vs = append(vs, p)
 			links = append(links, link{prev, len(vs) - 1})
@@ -368,7 +380,35 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		}
 	}
 	ranks = saved
+	// An arrow that leads back goes round the outside of the ranks: its
+	// points stand after the rest of their lane.
+	for _, r := range ranks {
+		sort.SliceStable(r, func(i, j int) bool {
+			a, b := vs[r[i]], vs[r[j]]
+			if a.lane != b.lane {
+				return a.lane < b.lane
+			}
+			return !a.back && b.back
+		})
+	}
 	setPos()
+
+	// A node's loops stand beside it, after it across the ranks, with
+	// their labels beyond them.
+	for _, e := range loops {
+		v := vs[of[e.From]]
+		room := loopReach + 4
+		if e.Label != "" {
+			ls := wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
+			mw := grid(widestTracked(m, ls, labelSize, ArrowLabel, labelTrack) + 8)
+			mh := grid(float64(len(ls))*labelSize*lead + 4)
+			if across {
+				mw = mh
+			}
+			room += maskGap + mw
+		}
+		v.loop = math.Max(v.loop, grid(room))
+	}
 
 	// Place each rank's vertices across, each as near the mean of its
 	// neighbours as the order and the gaps allow.
@@ -380,7 +420,7 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		if a.lane != b.lane {
 			g += laneGap
 		}
-		return g
+		return g + a.loop
 	}
 	for _, r := range ranks {
 		c := 0.0
@@ -423,25 +463,35 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 			}
 		}
 	}
-	// Place the ranks along.
+	// Place the ranks along: each channel between two ranks as wide as
+	// widths says.
 	rankGap := 24.0
 	if !across && len(d.Groups) > 0 {
 		rankGap = 32
 	}
-	at := 0.0
-	for r, members := range ranks {
-		size := 0.0
-		for _, u := range members {
-			size = math.Max(size, mainSize(vs[u]))
+	rankEnd := make([]float64, len(ranks))
+	placeAlong := func(widths []float64) {
+		at := 0.0
+		for r, members := range ranks {
+			size := 0.0
+			for _, u := range members {
+				size = math.Max(size, mainSize(vs[u]))
+			}
+			if r > 0 {
+				at += widths[r-1]
+			}
+			for _, u := range members {
+				vs[u].main = at + size/2
+			}
+			at += size
+			rankEnd[r] = at
 		}
-		if r > 0 {
-			at += rankGap
-		}
-		for _, u := range members {
-			vs[u].main = at + size/2
-		}
-		at += size
 	}
+	widths := make([]float64, len(ranks))
+	for r := range widths {
+		widths[r] = rankGap
+	}
+	placeAlong(widths)
 	// A vertex's centre, with its origin on the 4-unit grid.
 	snap := func(c, size float64) float64 { return math.Round((c-size/2)/4)*4 + size/2 }
 	xy := func(v *vertex) (float64, float64) {
@@ -456,7 +506,7 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	// what it covers.
 	type span struct{ m0, m1, c0, c1 float64 }
 	boxOf := func(v *vertex) span {
-		return span{v.main - mainSize(v)/2, v.main + mainSize(v)/2, v.cross - crossSize(v)/2, v.cross + crossSize(v)/2}
+		return span{v.main - mainSize(v)/2, v.main + mainSize(v)/2, v.cross - crossSize(v)/2, v.cross + crossSize(v)/2 + v.loop}
 	}
 	var laneIDs []int
 	members := map[int][]int{}
@@ -521,6 +571,199 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 			}
 		}
 	}
+
+	// The connectors (docs/diagram-style.md, point 5). Each arrow has a
+	// cross per vertex of its chain: its ports on its two nodes, and its
+	// line through each point between them.
+	crossOf := func(v *vertex) float64 {
+		x, y := xy(v)
+		if across {
+			return y
+		}
+		return x
+	}
+	lineCross := func(v *vertex) float64 {
+		c := crossOf(v)
+		if v.label != nil {
+			if across {
+				return c + v.h/2
+			}
+			return c - v.w/2
+		}
+		return c
+	}
+	crosses := make([][]float64, len(chains))
+	for ci, c := range chains {
+		crosses[ci] = make([]float64, len(c.vs))
+		for k, u := range c.vs {
+			crosses[ci][k] = lineCross(vs[u])
+		}
+	}
+	// The ports: an arrow leaves its first node on the side after it and
+	// meets its last node on the side before it.
+	type end struct {
+		chain, at int
+		toward    float64
+	}
+	faces := map[[2]int][]end{}
+	var faceKeys [][2]int
+	for ci, c := range chains {
+		last := len(c.vs) - 1
+		for _, e := range []end{{ci, 0, crosses[ci][1]}, {ci, last, crosses[ci][last-1]}} {
+			side := 1
+			if e.at > 0 {
+				side = -1
+			}
+			key := [2]int{c.vs[e.at], side}
+			if _, ok := faces[key]; !ok {
+				faceKeys = append(faceKeys, key)
+			}
+			faces[key] = append(faces[key], e)
+		}
+	}
+	for _, key := range faceKeys {
+		ends := faces[key]
+		sort.SliceStable(ends, func(i, j int) bool { return ends[i].toward < ends[j].toward })
+		v := vs[key[0]]
+		toward := make([]float64, len(ends))
+		for i, e := range ends {
+			toward[i] = e.toward
+		}
+		size := crossSize(v)
+		for i, at := range spreadPorts(crossOf(v)-size/2, size, boxLike(v.n, across), toward) {
+			crosses[ends[i].chain][ends[i].at] = at
+		}
+	}
+	// An end alone on a straight side meets the line it comes from: once
+	// every port and point is placed, it takes its neighbour's final
+	// place, so it draws no small jog.
+	lone := func(ci, at int) (*vertex, bool) {
+		side := 1
+		if at > 0 {
+			side = -1
+		}
+		v := vs[chains[ci].vs[at]]
+		return v, len(faces[[2]int{chains[ci].vs[at], side}]) == 1 && boxLike(v.n, across)
+	}
+	follows := func(ci, at int, t float64) bool {
+		v, ok := lone(ci, at)
+		size := crossSize(v)
+		return ok && t >= crossOf(v)-size/2+portEdge && t <= crossOf(v)+size/2-portEdge
+	}
+	// The points of a chain that stand a few units apart move onto one
+	// line, so the chain draws no small jog. Of the lines its ports and
+	// points run on, the one that leaves the fewest turns wins, where it
+	// keeps each point in its rank's order, gapDummy clear of its
+	// neighbours and inside the drawing; with no gain the points stay.
+	// A point moves only its line and its label's mask, off the grid if
+	// need be: the grid is for the nodes.
+	moved := make([]float64, len(vs))
+	posOf := make([]int, len(vs))
+	low, high := math.Inf(1), math.Inf(-1)
+	extent := func(u int) (float64, float64) {
+		v := vs[u]
+		c := crossOf(v) + moved[u]
+		return c - crossSize(v)/2, c + crossSize(v)/2 + v.loop
+	}
+	for _, r := range ranks {
+		for i, u := range r {
+			posOf[u] = i
+			l, h := extent(u)
+			low, high = math.Min(low, l), math.Max(high, h)
+		}
+	}
+	for ci, c := range chains {
+		last := len(c.vs) - 1
+		if last < 2 {
+			continue
+		}
+		turns := func(cs []float64) int {
+			n := 0
+			for k := 0; k < last; k++ {
+				if math.Abs(cs[k+1]-cs[k]) < 0.5 || k == 0 && follows(ci, 0, cs[1]) || k == last-1 && follows(ci, last, cs[last-1]) {
+					continue
+				}
+				n++
+			}
+			return n
+		}
+		best, bestTurns := 0.0, turns(crosses[ci])
+		found := false
+		for _, t := range crosses[ci] {
+			cand := append([]float64(nil), crosses[ci]...)
+			fits := true
+			for j := 1; j < last && fits; j++ {
+				cand[j] = t
+				u := c.vs[j]
+				keep := moved[u]
+				moved[u] = t - lineCross(vs[u])
+				l, h := extent(u)
+				r := ranks[vs[u].rank]
+				i := posOf[u]
+				fits = l >= low-0.01 && h <= high+0.01
+				if fits && i > 0 {
+					_, oh := extent(r[i-1])
+					fits = l >= oh+gapDummy-0.01
+				}
+				if fits && i+1 < len(r) {
+					ol, _ := extent(r[i+1])
+					fits = h <= ol-gapDummy+0.01
+				}
+				moved[u] = keep
+			}
+			if n := turns(cand); fits && n < bestTurns {
+				best, bestTurns, found = t, n, true
+			}
+		}
+		if found {
+			for j := 1; j < last; j++ {
+				u := c.vs[j]
+				moved[u] = best - lineCross(vs[u])
+				crosses[ci][j] = best
+			}
+		}
+	}
+	for _, key := range faceKeys {
+		e := faces[key][0]
+		v, ok := lone(e.chain, e.at)
+		if !ok {
+			continue
+		}
+		next := e.at + 1
+		if e.at > 0 {
+			next = e.at - 1
+		}
+		size := crossSize(v)
+		crosses[e.chain][e.at] = spreadPorts(crossOf(v)-size/2, size, true, []float64{crosses[e.chain][next]})[0]
+	}
+	// A piece whose two ends are less than half a unit apart runs
+	// straight; every other piece turns on a track of its channel.
+	channels := make([][]*piece, len(ranks))
+	pieceOf := make([][]*piece, len(chains))
+	for ci, c := range chains {
+		cs := crosses[ci]
+		pieceOf[ci] = make([]*piece, len(c.vs)-1)
+		for k := 0; k+1 < len(cs); k++ {
+			if math.Abs(cs[k+1]-cs[k]) < 0.5 {
+				cs[k+1] = cs[k]
+				continue
+			}
+			p := &piece{chain: ci, link: k, a: cs[k], b: cs[k+1]}
+			r := vs[c.vs[k]].rank
+			channels[r] = append(channels[r], p)
+			pieceOf[ci][k] = p
+		}
+	}
+	stub := stubMin
+	if d.Kind == Entity {
+		stub = math.Max(stub, cardinalityRoom(m, across))
+	}
+	tracks := make([]int, len(ranks))
+	for r := range channels {
+		tracks[r] = assignTracks(channels[r])
+		widths[r] = channelWidth(rankGap, stub, tracks[r])
+	}
+	placeAlong(widths)
 
 	g := &Drawing{}
 	for _, n := range d.Nodes {
@@ -613,6 +856,11 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 				continue
 			}
 			x, y, w, h := box(vs[i])
+			if across {
+				h += vs[i].loop
+			} else {
+				w += vs[i].loop
+			}
 			x0, y0, x1, y1 = math.Min(x0, x), math.Min(y0, y), math.Max(x1, x+w), math.Max(y1, y+h)
 		}
 		if math.IsInf(x0, 1) {
@@ -628,63 +876,138 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		g.Texts = append(g.Texts, Word(Eyebrow, f.x+12, f.y+12, f.title))
 	}
 
-	// The arrows, under the nodes.
+	// The arrows, under the nodes: each through its ports and its tracks,
+	// in the direction of its arrow.
+	pt := func(along, crossAt float64) Point {
+		if across {
+			return Point{along, crossAt}
+		}
+		return Point{crossAt, along}
+	}
 	type labelAt struct {
-		v *vertex
-		x float64
-		y float64
+		lines []string
+		mask  [4]float64
 	}
 	var labels []labelAt
-	paths := make([][]Point, len(chains))
+	var routes []*route
+	var edgeOf []*Edge
 	for ci, c := range chains {
-		var pts []Point
-		for _, u := range c.vs {
-			x, y := xy(vs[u])
-			pts = append(pts, Point{x, y})
-			if vs[u].label != nil {
-				labels = append(labels, labelAt{vs[u], x, y})
+		cs := crosses[ci]
+		first, last := vs[c.vs[0]], vs[c.vs[len(c.vs)-1]]
+		fx, fy := xy(first)
+		lx, ly := xy(last)
+		pts := []Point{pt(outline(first, across, fx, fy, 1, cs[0]), cs[0])}
+		for k, p := range pieceOf[ci] {
+			if p == nil {
+				continue
 			}
+			r := vs[c.vs[k]].rank
+			t := rankEnd[r] + (widths[r]-trackGap*float64(tracks[r]-1))/2 + trackGap*float64(p.track)
+			pts = append(pts, pt(t, p.a), pt(t, p.b))
 		}
+		pts = append(pts, pt(outline(last, across, lx, ly, -1, cs[len(cs)-1]), cs[len(cs)-1]))
+		pts = clean(pts)
 		if c.reversed {
 			for i, j := 0, len(pts)-1; i < j; i, j = i+1, j-1 {
 				pts[i], pts[j] = pts[j], pts[i]
 			}
 		}
-		paths[ci] = pts
-	}
-	ports(paths, chains, vs, of, across, xy)
-	for ci, c := range chains {
-		pts := paths[ci]
-		segs, tail := smooth(pts)
-		p := Path{Segs: segs, Stroke: paint(Muted), Width: 1.2, Dash: edgeDash(c.e.Dashed)}
-		g.path(p)
-		if c.e.Head {
-			g.arrowHead(tail, pts[len(pts)-1], Paint{Muted, 1})
+		rt := &route{pts: pts, from: c.e.From, to: c.e.To, dashed: c.e.Dashed, headless: !c.e.Head}
+		rt.boxLike = [2]bool{boxLike(vs[of[c.e.From]].n, across), boxLike(vs[of[c.e.To]].n, across)}
+		for k, u := range c.vs {
+			v := vs[u]
+			if v.label == nil {
+				continue
+			}
+			x, y := xy(v)
+			line := cs[k]
+			if across {
+				rt.mask = [4]float64{x - v.maskW/2, line - maskGap - v.maskH, v.maskW, v.maskH}
+			} else {
+				rt.mask = [4]float64{line + maskGap, y - v.maskH/2, v.maskW, v.maskH}
+			}
+			labels = append(labels, labelAt{v.lines, rt.mask})
 		}
-		if d.Kind == Entity {
-			g.cardinality(pts[0], pts[1], c.e.Card[0])
-			g.cardinality(pts[len(pts)-1], pts[len(pts)-2], c.e.Card[1])
-		}
+		routes = append(routes, rt)
+		edgeOf = append(edgeOf, c.e)
 	}
-	for _, l := range labels {
-		g.path(Path{Segs: rounded(l.x-l.v.w/2, l.y-l.v.h/2, l.v.w, l.v.h, 2), Fill: paint(Paper)})
-		g.centredTracked(m, l.v.lines, l.x, l.y, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
-	}
+	// A loop stands beside its node, after it across the ranks: right of
+	// it down, under it across, its label beyond it.
 	for _, e := range loops {
 		v := vs[of[e.From]]
-		x, y, w, _ := box(v)
-		rx := x + w
-		cy := y + v.h/2
-		g.path(Path{Segs: []Seg{{'M', []Point{{rx, cy - 4}}}, {'C', []Point{{rx + 28, cy - 20}, {rx + 28, cy + 20}, {rx + 1, cy + 4}}}}, Stroke: paint(Muted), Width: 1.2, Dash: edgeDash(e.Dashed)})
-		if e.Head {
-			g.arrowHead(Point{rx + 10, cy + 10}, Point{rx + 1, cy + 4}, Paint{Muted, 1})
-		}
+		cx, cy := xy(v)
+		var ls []string
+		var mw, mh float64
 		if e.Label != "" {
-			ls := wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
-			lw := widestTracked(m, ls, labelSize, ArrowLabel, labelTrack)
-			g.centredTracked(m, ls, rx+28+lw/2, cy, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
+			ls = wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
+			mw = grid(widestTracked(m, ls, labelSize, ArrowLabel, labelTrack) + 8)
+			mh = grid(float64(len(ls))*labelSize*lead + 4)
+		}
+		rt := &route{from: e.From, to: e.To, dashed: e.Dashed, headless: !e.Head}
+		if across {
+			half := math.Min(loopHalf, math.Max(v.w/2-portEdge, 2))
+			far := cy + v.h/2 + loopReach
+			rt.pts = []Point{{cx - half, outline(v, false, cx, cy, 1, cx-half)}, {cx - half, far}, {cx + half, far}, {cx + half, outline(v, false, cx, cy, 1, cx+half)}}
+			rt.mask = [4]float64{cx - mw/2, far + maskGap, mw, mh}
+			rt.boxLike = [2]bool{boxLike(v.n, false), boxLike(v.n, false)}
+		} else {
+			half := math.Min(loopHalf, math.Max(v.h/2-portEdge, 2))
+			far := cx + v.w/2 + loopReach
+			rt.pts = []Point{{outline(v, true, cx, cy, 1, cy-half), cy - half}, {far, cy - half}, {far, cy + half}, {outline(v, true, cx, cy, 1, cy+half), cy + half}}
+			rt.mask = [4]float64{far + maskGap, cy - mh/2, mw, mh}
+			rt.boxLike = [2]bool{boxLike(v.n, true), boxLike(v.n, true)}
+		}
+		if e.Label == "" {
+			rt.mask = [4]float64{}
+		} else {
+			labels = append(labels, labelAt{ls, rt.mask})
+		}
+		routes = append(routes, rt)
+		edgeOf = append(edgeOf, e)
+	}
+	placeHops(routes)
+	// An arrow is link where it reaches an external, store or security
+	// node, or, in a diagram with zones, where it joins two zones or a zone
+	// and a node outside every zone; else muted.
+	isLink := func(e *Edge) bool {
+		from, to := vs[of[e.From]].n, vs[of[e.To]].n
+		if len(d.Groups) > 0 {
+			return from.Group != to.Group
+		}
+		if !to.boxed() {
+			return false
+		}
+		c, _ := classOf(to.Class)
+		return c.Treatment == External || c.Treatment == Store || c.Treatment == Security
+	}
+	var kinds arrowsUsed
+	for i, rt := range routes {
+		e := edgeOf[i]
+		link := isLink(e)
+		kinds.add(link, e.Dashed)
+		col := Muted
+		if link {
+			col = Link
+		}
+		line := EdgeLine(Route(rt.pts, rt.hops), e.Dashed)
+		line.Stroke = paint(col)
+		g.path(line)
+		n := len(rt.pts)
+		if e.Head {
+			g.arrowHead(rt.pts[n-2], rt.pts[n-1], Paint{col, 1})
+		}
+		if d.Kind == Entity && e.From != e.To {
+			g.cardinality(m, rt.pts[0], rt.pts[1], e.Card[0])
+			g.cardinality(m, rt.pts[n-1], rt.pts[n-2], e.Card[1])
 		}
 	}
+	g.arrows = kinds.legend(false)
+	for _, l := range labels {
+		x, y, w, h := l.mask[0], l.mask[1], l.mask[2], l.mask[3]
+		g.path(Mask(x, y, w, h))
+		g.centredTracked(m, l.lines, x+w/2, y+h/2, labelSize, ArrowLabel, labelTrack, Paint{Soft, 1})
+	}
+	g.routes = routes
 
 	// The nodes.
 	for i, n := range d.Nodes {
@@ -694,69 +1017,6 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	}
 	g.normalise(m)
 	return g
-}
-
-// ports gives each arrow the point where it meets its nodes: where
-// several arrows meet one side of a box, they are spread along that side
-// in the order of where they come from, so their ends and an entity's
-// cardinality marks stand apart; else the point where the line to the
-// node's centre crosses its outline.
-func ports(paths [][]Point, chains []chain, vs []*vertex, of map[string]int, across bool, xy func(*vertex) (float64, float64)) {
-	type end struct {
-		path, at int // the path and the index of its end point
-		toward   Point
-	}
-	sides := map[[2]int][]end{} // by node and side, -1 before it, 1 after it
-	var keys [][2]int
-	for pi, pts := range paths {
-		for k, at := range [][2]int{{of[chains[pi].e.From], 0}, {of[chains[pi].e.To], len(pts) - 1}} {
-			v := vs[at[0]]
-			near := pts[1]
-			if k == 1 {
-				near = pts[len(pts)-2]
-			}
-			pts[at[1]] = clip(v, near, xy)
-			if v.n == nil || !boxLike(v.n, across) {
-				continue
-			}
-			cx, cy := xy(v)
-			side := 1
-			if across && near.X < cx || !across && near.Y < cy {
-				side = -1
-			}
-			key := [2]int{at[0], side}
-			if _, ok := sides[key]; !ok {
-				keys = append(keys, key)
-			}
-			sides[key] = append(sides[key], end{pi, at[1], near})
-		}
-	}
-	for _, key := range keys {
-		ends := sides[key]
-		if len(ends) < 2 {
-			continue
-		}
-		v := vs[key[0]]
-		cx, cy := xy(v)
-		sort.SliceStable(ends, func(i, j int) bool {
-			if across {
-				return ends[i].toward.Y < ends[j].toward.Y
-			}
-			return ends[i].toward.X < ends[j].toward.X
-		})
-		span := v.h * 0.7
-		if !across {
-			span = v.w * 0.7
-		}
-		for j, e := range ends {
-			off := (float64(j)+1)/float64(len(ends)+1)*span - span/2
-			if across {
-				paths[e.path][e.at] = Point{cx + float64(key[1])*v.w/2, cy + off}
-			} else {
-				paths[e.path][e.at] = Point{cx + off, cy + float64(key[1])*v.h/2}
-			}
-		}
-	}
 }
 
 // boxLike says whether the sides of a shape that arrows meet, its left
@@ -836,83 +1096,6 @@ func isotonic(want, sep []float64) []float64 {
 		}
 	}
 	return out
-}
-
-// clip is where a line from the centre of v toward p leaves v's outline.
-func clip(v *vertex, p Point, xy func(*vertex) (float64, float64)) Point {
-	cx, cy := xy(v)
-	dx, dy := p.X-cx, p.Y-cy
-	if dx == 0 && dy == 0 {
-		return Point{cx, cy}
-	}
-	hw, hh := v.w/2, v.h/2
-	var t float64
-	shape := Rect
-	if v.n != nil && !v.n.boxed() {
-		shape = v.n.Shape
-	}
-	switch shape {
-	case Circle, Start, End:
-		t = 1 / math.Sqrt(dx*dx/(hw*hw)+dy*dy/(hh*hh))
-	case Diamond:
-		t = 1 / (math.Abs(dx)/hw + math.Abs(dy)/hh)
-	default:
-		t = math.Min(hw/math.Max(math.Abs(dx), 1e-9), hh/math.Max(math.Abs(dy), 1e-9))
-	}
-	if t > 1 {
-		t = 1
-	}
-	return Point{cx + dx*t, cy + dy*t}
-}
-
-// smooth draws a line through points: straight for two, else a curve
-// through each of them. It returns the path and the point the last piece
-// comes from, for the arrowhead.
-func smooth(pts []Point) ([]Seg, Point) {
-	if len(pts) == 2 {
-		return polyline(pts), pts[0]
-	}
-	segs := []Seg{{'M', []Point{pts[0]}}}
-	var c2 Point
-	for i := 0; i+1 < len(pts); i++ {
-		p0 := pts[max(i-1, 0)]
-		p1, p2 := pts[i], pts[i+1]
-		p3 := pts[min(i+2, len(pts)-1)]
-		c1 := Point{p1.X + (p2.X-p0.X)/6, p1.Y + (p2.Y-p0.Y)/6}
-		c2 = Point{p2.X - (p3.X-p1.X)/6, p2.Y - (p3.Y-p1.Y)/6}
-		segs = append(segs, Seg{'C', []Point{c1, c2, p2}})
-	}
-	return segs, c2
-}
-
-// cardinality draws an entity relation's end at p, the line coming from
-// q: a bar for one, a ring for zero, a crow's foot for many.
-func (g *Drawing) cardinality(p, q Point, card string) {
-	dx, dy := q.X-p.X, q.Y-p.Y
-	l := math.Hypot(dx, dy)
-	if l == 0 || card == "" {
-		return
-	}
-	ux, uy := dx/l, dy/l // from the entity outward
-	px, py := -uy, ux
-	at := func(d, s float64) Point { return Point{p.X + ux*d + px*s, p.Y + uy*d + py*s} }
-	stroke := func(a, b Point) {
-		g.path(Path{Segs: polyline([]Point{a, b}), Stroke: paint(Muted), Width: 1.2})
-	}
-	many := card == "}o" || card == "o{" || card == "}|" || card == "|{"
-	zero := card == "|o" || card == "o|" || card == "}o" || card == "o{"
-	if many {
-		stroke(at(8, 0), at(0, -4))
-		stroke(at(8, 0), at(0, 4))
-	} else {
-		stroke(at(4, -4), at(4, 4))
-	}
-	if zero {
-		c := at(13, 0)
-		g.path(Path{Segs: ellipse(c.X, c.Y, 3.5, 3.5), Fill: paint(Paper), Stroke: paint(Muted), Width: 1.2})
-	} else {
-		stroke(at(11, -4), at(11, 4))
-	}
 }
 
 // tag draws a tag chip at the top left of a box, in the look of its
@@ -1079,6 +1262,20 @@ func (g *Drawing) normalise(m Measure) {
 	for i := range g.Texts {
 		g.Texts[i].X += dx
 		g.Texts[i].Y += dy
+	}
+	for _, r := range g.routes {
+		for i := range r.pts {
+			r.pts[i].X += dx
+			r.pts[i].Y += dy
+		}
+		for i := range r.hops {
+			r.hops[i].X += dx
+			r.hops[i].Y += dy
+		}
+		if r.mask[2] > 0 {
+			r.mask[0] += dx
+			r.mask[1] += dy
+		}
 	}
 	g.W, g.H = x1+dx+margin, y1+dy+margin
 }

@@ -45,10 +45,61 @@ func (d *Diagram) treatmentsUsed() []Treatment {
 }
 
 // Arrow is an arrow kind that a legend names: its word, in upper case,
-// and the dash of its line, nil for a solid one.
+// the dash of its line, nil for a solid one, and whether it is drawn in
+// link rather than muted.
 type Arrow struct {
 	Word string
 	Dash []float64
+	Link bool
+}
+
+// arrowsUsed records the arrow kinds a drawing draws: plain, dashed and
+// link.
+type arrowsUsed struct{ plain, dashed, link bool }
+
+func (a *arrowsUsed) add(link, dashed bool) {
+	switch {
+	case link:
+		a.link = true
+	case dashed:
+		a.dashed = true
+	default:
+		a.plain = true
+	}
+	if link && dashed {
+		a.dashed = true
+	}
+}
+
+// legend is the arrow samples of the legend: none when the drawing uses
+// one kind only, since a single kind needs no key; else one per kind, a
+// plain arrow, a dashed one and a link. A sequence names its plain arrow
+// a call and its dashed one a return.
+func (a arrowsUsed) legend(sequence bool) []Arrow {
+	n := 0
+	for _, used := range []bool{a.plain, a.dashed, a.link} {
+		if used {
+			n++
+		}
+	}
+	if n < 2 {
+		return nil
+	}
+	plain, dashed := "ARROW", "DASHED"
+	if sequence {
+		plain, dashed = "CALL", "RETURN"
+	}
+	var out []Arrow
+	if a.plain {
+		out = append(out, Arrow{Word: plain})
+	}
+	if a.dashed {
+		out = append(out, Arrow{Word: dashed, Dash: edgeDash(true)})
+	}
+	if a.link {
+		out = append(out, Arrow{Word: "LINK", Link: true})
+	}
+	return out
 }
 
 // AddLegend draws the legend strip under a laid-out drawing, one sample
@@ -85,6 +136,9 @@ func (g *Drawing) AddLegend(m Measure, used []Treatment, arrows []Arrow) {
 		x := entry(a.Word, 28)
 		line := EdgeLine(polyline([]Point{{x, y - 4}, {x + 28, y - 4}}), false)
 		line.Dash = a.Dash
+		if a.Link {
+			line.Stroke = paint(Link)
+		}
 		g.path(line)
 		g.Legend = append(g.Legend, strings.ToLower(a.Word))
 	}

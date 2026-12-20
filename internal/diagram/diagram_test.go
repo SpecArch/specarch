@@ -25,12 +25,12 @@ func approx(s string, size float64, t Type) float64 {
 
 var fenced = regexp.MustCompile("(?s)```mermaid\n(.*?)```")
 
-// TestEveryGeneratedDiagramIsDrawn reads every Mermaid block of every
-// Markdown file in the repository, the documents the generators wrote,
-// the expected outputs of the tests and the examples' documents in every
-// language among them, and draws each: a block this package cannot read
-// would be printed as its source in a pdf, so none may be.
-func TestEveryGeneratedDiagramIsDrawn(t *testing.T) {
+// eachBlock calls each with every Mermaid block of every Markdown file in
+// the repository: the documents the generators wrote, the expected outputs
+// of the tests and the examples' documents in every language among them.
+// It fails the test when the walk finds fewer than 100.
+func eachBlock(t *testing.T, each func(path, src string)) {
+	t.Helper()
 	root := filepath.Join("..", "..")
 	blocks := 0
 	err := filepath.WalkDir(root, func(p string, e fs.DirEntry, err error) error {
@@ -57,32 +57,7 @@ func TestEveryGeneratedDiagramIsDrawn(t *testing.T) {
 		}
 		for _, m := range fenced.FindAllStringSubmatch(text, -1) {
 			blocks++
-			d, err := Parse(m[1])
-			if err != nil {
-				t.Errorf("%s: %v", p, err)
-				continue
-			}
-			// Every class word a generator writes is a class of the style,
-			// so no node is drawn as backend for want of one.
-			for _, n := range d.Nodes {
-				if _, ok := classOf(n.Class); n.Class != "" && !ok {
-					t.Errorf("%s: node %s has the class %q, which is not a class of docs/diagram-style.md point 3", p, n.ID, n.Class)
-				}
-			}
-			for _, pa := range d.Participants {
-				if _, ok := classOf(pa.Class); pa.Class != "" && !ok {
-					t.Errorf("%s: participant %s has the class %q, which is not a class of docs/diagram-style.md point 3", p, pa.ID, pa.Class)
-				}
-			}
-			for _, c := range d.ClassDefs {
-				if _, ok := classOf(c); !ok {
-					t.Errorf("%s: classDef %s is not a class of docs/diagram-style.md point 3", p, c)
-				}
-			}
-			g := d.Draw(approx, Fit{Width: 640, Height: 933})
-			if g.W <= 0 || g.H <= 0 || len(g.Paths) == 0 {
-				t.Errorf("%s: a block drew nothing:\n%s", p, m[1])
-			}
+			each(p, m[1])
 		}
 		return nil
 	})
@@ -92,6 +67,40 @@ func TestEveryGeneratedDiagramIsDrawn(t *testing.T) {
 	if blocks < 100 {
 		t.Fatalf("only %d Mermaid blocks found; the walk missed the generated documents", blocks)
 	}
+}
+
+// TestEveryGeneratedDiagramIsDrawn draws every Mermaid block of the
+// repository: a block this package cannot read would be printed as its
+// source in a pdf, so none may be.
+func TestEveryGeneratedDiagramIsDrawn(t *testing.T) {
+	eachBlock(t, func(p, src string) {
+		d, err := Parse(src)
+		if err != nil {
+			t.Errorf("%s: %v", p, err)
+			return
+		}
+		// Every class word a generator writes is a class of the style,
+		// so no node is drawn as backend for want of one.
+		for _, n := range d.Nodes {
+			if _, ok := classOf(n.Class); n.Class != "" && !ok {
+				t.Errorf("%s: node %s has the class %q, which is not a class of docs/diagram-style.md point 3", p, n.ID, n.Class)
+			}
+		}
+		for _, pa := range d.Participants {
+			if _, ok := classOf(pa.Class); pa.Class != "" && !ok {
+				t.Errorf("%s: participant %s has the class %q, which is not a class of docs/diagram-style.md point 3", p, pa.ID, pa.Class)
+			}
+		}
+		for _, c := range d.ClassDefs {
+			if _, ok := classOf(c); !ok {
+				t.Errorf("%s: classDef %s is not a class of docs/diagram-style.md point 3", p, c)
+			}
+		}
+		g := d.Draw(approx, Fit{Width: 640, Height: 933})
+		if g.W <= 0 || g.H <= 0 || len(g.Paths) == 0 {
+			t.Errorf("%s: a block drew nothing:\n%s", p, src)
+		}
+	})
 }
 
 func TestParseFlowchartShapesAndLabels(t *testing.T) {

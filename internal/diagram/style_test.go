@@ -99,7 +99,9 @@ func TestClassesGiveTreatmentsAndTags(t *testing.T) {
 			t.Errorf("no %s among the eyebrow texts: %s", want, got)
 		}
 	}
-	if strings.Join(g.Legend, ",") != "focal,store,security" {
+	// reader --> system is muted; the arrows to the store and the
+	// identity provider are link, so the legend names both kinds.
+	if strings.Join(g.Legend, ",") != "focal,store,security,arrow,link" {
 		t.Errorf("the legend names %v", g.Legend)
 	}
 	s, err := Parse("sequenceDiagram\n  participant C as Client\n  participant S as Library\n  %% class C client\n  %% class S focal\n  C->>S: GET /loans\n")

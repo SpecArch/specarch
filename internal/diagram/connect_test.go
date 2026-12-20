@@ -1,0 +1,289 @@
+package diagram
+
+import (
+	"fmt"
+	"math"
+	"strings"
+	"testing"
+)
+
+// connectorProblems checks a laid-out graph against the connector rules
+// of docs/diagram-style.md point 5 and names each break: a diagonal
+// piece, two edges on one line, a piece through a node, a mask on a node
+// or on a line, and a port nearer than 8 units to a corner of a straight
+// side.
+func connectorProblems(g *Drawing) []string {
+	var out []string
+	boxOf := map[string]Box{}
+	for _, b := range g.Boxes {
+		boxOf[b.ID] = b
+	}
+	type seg struct {
+		route, at int
+		a, b      Point
+	}
+	var segs []seg
+	for ri, r := range g.routes {
+		name := r.from + "->" + r.to
+		for i := 0; i+1 < len(r.pts); i++ {
+			a, b := r.pts[i], r.pts[i+1]
+			if a.X != b.X && a.Y != b.Y {
+				out = append(out, fmt.Sprintf("%s: diagonal piece %v to %v", name, a, b))
+			}
+			segs = append(segs, seg{ri, i, a, b})
+		}
+		for k, at := range []int{0, len(r.pts) - 1} {
+			if !r.boxLike[k] {
+				continue
+			}
+			id := r.from
+			if k == 1 {
+				id = r.to
+			}
+			b, p := boxOf[id], r.pts[at]
+			var along, length float64
+			switch {
+			case near(p.Y, b.Y) || near(p.Y, b.Y+b.H):
+				along, length = p.X-b.X, b.W
+			case near(p.X, b.X) || near(p.X, b.X+b.W):
+				along, length = p.Y-b.Y, b.H
+			default:
+				out = append(out, fmt.Sprintf("%s: the port %v is not on a side of %s %+v", name, p, id, b))
+				continue
+			}
+			if along < portEdge-0.01 || length-along < portEdge-0.01 {
+				out = append(out, fmt.Sprintf("%s: the port %v is %.1f from a corner of %s", name, p, math.Min(along, length-along), id))
+			}
+		}
+	}
+	lo := func(a, b float64) float64 { return math.Min(a, b) }
+	hi := func(a, b float64) float64 { return math.Max(a, b) }
+	for i, s := range segs {
+		for _, t := range segs[i+1:] {
+			if s.route == t.route {
+				continue
+			}
+			sv, tv := s.a.X == s.b.X, t.a.X == t.b.X
+			if sv && tv && near(s.a.X, t.a.X) && hi(lo(s.a.Y, s.b.Y), lo(t.a.Y, t.b.Y))+0.5 < lo(hi(s.a.Y, s.b.Y), hi(t.a.Y, t.b.Y)) ||
+				!sv && !tv && near(s.a.Y, t.a.Y) && hi(lo(s.a.X, s.b.X), lo(t.a.X, t.b.X))+0.5 < lo(hi(s.a.X, s.b.X), hi(t.a.X, t.b.X)) {
+				out = append(out, fmt.Sprintf("%s->%s and %s->%s share a line: %v-%v and %v-%v",
+					g.routes[s.route].from, g.routes[s.route].to, g.routes[t.route].from, g.routes[t.route].to, s.a, s.b, t.a, t.b))
+			}
+		}
+	}
+	inside := func(x0, y0, x1, y1 float64, s seg) bool {
+		return lo(s.a.X, s.b.X) < x1-0.5 && hi(s.a.X, s.b.X) > x0+0.5 && lo(s.a.Y, s.b.Y) < y1-0.5 && hi(s.a.Y, s.b.Y) > y0+0.5
+	}
+	for _, s := range segs {
+		r := g.routes[s.route]
+		last := s.at+2 == len(r.pts)
+		for _, b := range g.Boxes {
+			own := b.ID == r.from || b.ID == r.to
+			if own && (s.at == 0 || last) {
+				continue
+			}
+			if inside(b.X, b.Y, b.X+b.W, b.Y+b.H, s) {
+				out = append(out, fmt.Sprintf("%s->%s runs through %s: %v-%v", r.from, r.to, b.ID, s.a, s.b))
+			}
+		}
+	}
+	for _, r := range g.routes {
+		x, y, w, h := r.mask[0], r.mask[1], r.mask[2], r.mask[3]
+		if w == 0 {
+			continue
+		}
+		for _, b := range g.Boxes {
+			if x < b.X+b.W && b.X < x+w && y < b.Y+b.H && b.Y < y+h {
+				out = append(out, fmt.Sprintf("the label of %s->%s lies on %s", r.from, r.to, b.ID))
+			}
+		}
+		for _, s := range segs {
+			if inside(x, y, x+w, y+h, s) {
+				o := g.routes[s.route]
+				out = append(out, fmt.Sprintf("the label of %s->%s lies on the line of %s->%s", r.from, r.to, o.from, o.to))
+			}
+		}
+	}
+	return out
+}
+
+func near(a, b float64) bool { return math.Abs(a-b) < 0.5 }
+
+// TestConnectorRules lays out every flowchart, state diagram and entity
+// diagram of the repository across and down, and holds each to the
+// connector rules (docs/diagram-style.md, point 5; build item 3): no
+// diagonal piece, no shared track, no edge through a node, no mask on a
+// node or a line, and no port nearer than 8 units to a corner.
+func TestConnectorRules(t *testing.T) {
+	graphs := 0
+	eachBlock(t, func(p, src string) {
+		d, err := Parse(src)
+		if err != nil || d.Kind == Sequence {
+			return
+		}
+		graphs++
+		for _, dir := range []string{"TD", "LR"} {
+			g := d.graph(approx, dir, Fit{Width: 640, Height: 933})
+			for _, problem := range connectorProblems(g) {
+				t.Errorf("%s (%s): %s", p, dir, problem)
+			}
+		}
+	})
+	if graphs < 50 {
+		t.Fatalf("only %d graphs checked", graphs)
+	}
+}
+
+// The rules hold where the layout is pressed: crossing edges, a back
+// edge, a long edge over ranks, labels, loops, several edges on one side
+// and the round and pointed shapes.
+func TestConnectorRulesUnderPressure(t *testing.T) {
+	for name, src := range map[string]string{
+		"crossings": "flowchart TD\n  a --> d\n  a --> e\n  b --> c\n  b --> e\n  c --> d\n  a --> f\n  b --> f\n  c --> f\n  d --> f\n  e --> f\n",
+		"back":      "flowchart TD\n  a --> b\n  b --> c\n  c --> d\n  d -->|\"again\"| a\n  c -.-> a\n",
+		"labels":    "flowchart LR\n  a -->|\"first label\"| b\n  a -->|\"second\"| c\n  b -->|\"long label of a step\"| d\n  c --> d\n  a --> d\n",
+		"loops":     "stateDiagram-v2\n  [*] --> open\n  open --> open : retry\n  open --> closed : close\n  closed --> [*]\n",
+		"shapes":    "flowchart TD\n  a{\"choose\"} --> b((\"one\"))\n  a --> c[(\"two\")]\n  a --> d{{\"three\"}}\n  b --> e[/\"four\"/]\n  c --> e\n  d --> e\n  e --> f>\"five\"]\n",
+		"zones":     "flowchart LR\n  subgraph one [\"One\"]\n    a\n    b\n  end\n  subgraph two [\"Two\"]\n    c\n  end\n  a --> b\n  b --> c\n  a --> c\n  c --> d\n",
+		"entities":  "erDiagram\n  A ||--o{ B : has\n  A ||--|| C : owns\n  B }o--|| C : refers\n  B |o..o| D : may\n",
+	} {
+		d, err := Parse(src)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		for _, dir := range []string{"TD", "LR"} {
+			g := d.graph(approx, dir, Fit{})
+			for _, problem := range connectorProblems(g) {
+				t.Errorf("%s (%s): %s", name, dir, problem)
+			}
+		}
+	}
+}
+
+// A crossing gets a hop on the less important edge: the dashed one, or of
+// two solid ones the later in the source.
+func TestHopsOnTheLessImportantEdge(t *testing.T) {
+	for _, src := range []string{
+		"flowchart TD\n  a --> c\n  b --> d\n  a --> d\n  b --> c\n",
+		"flowchart TD\n  a -.-> d\n  b --> c\n  a --> c\n  b --> d\n",
+	} {
+		d, _ := Parse(src)
+		g := d.graph(approx, "TD", Fit{})
+		hops := 0
+		for i, r := range g.routes {
+			for _, h := range r.hops {
+				hops++
+				for j, o := range g.routes {
+					if j == i || !onRoute(o, h) {
+						continue
+					}
+					if !r.dashed && o.dashed || r.dashed == o.dashed && i < j {
+						t.Errorf("%s->%s hops over %s->%s, which is less important", r.from, r.to, o.from, o.to)
+					}
+				}
+			}
+		}
+		if hops == 0 {
+			t.Errorf("crossing edges, no hop:\n%s", src)
+		}
+	}
+}
+
+// onRoute says whether a point lies on a piece of a route.
+func onRoute(r *route, p Point) bool {
+	for i := 0; i+1 < len(r.pts); i++ {
+		a, b := r.pts[i], r.pts[i+1]
+		if near(a.X, p.X) && near(b.X, p.X) && p.Y > math.Min(a.Y, b.Y) && p.Y < math.Max(a.Y, b.Y) ||
+			near(a.Y, p.Y) && near(b.Y, p.Y) && p.X > math.Min(a.X, b.X) && p.X < math.Max(a.X, b.X) {
+			return true
+		}
+	}
+	return false
+}
+
+// An entity relation writes its cardinality as text at each end, with the
+// meaning of Mermaid's four symbols, and draws no crow's foot.
+func TestCardinalityIsText(t *testing.T) {
+	d, _ := Parse("erDiagram\n  A ||--o{ B : has\n  C |o--|{ D : may\n")
+	g := d.Draw(approx, Fit{})
+	var words []string
+	for _, tx := range g.Texts {
+		if tx.Type == ArrowLabel {
+			words = append(words, tx.S)
+		}
+	}
+	got := strings.Join(words, " ")
+	for _, want := range []string{"1", "0..*", "0..1", "1..*"} {
+		if !strings.Contains(" "+got+" ", " "+want+" ") {
+			t.Errorf("cardinality %q not written; texts: %q", want, got)
+		}
+	}
+	for _, p := range g.Paths {
+		if p.Fill == nil && p.Stroke != nil && len(p.Segs) == 2 && p.Segs[1].Op == 'L' {
+			a, b := p.Segs[0].Pts[0], p.Segs[1].Pts[0]
+			if a.X != b.X && a.Y != b.Y {
+				t.Errorf("a diagonal stroke, a crow's foot: %v to %v", a, b)
+			}
+		}
+	}
+}
+
+// An arrow that reaches an external, store or security node is link; in a
+// diagram with zones, one that joins two zones is. Others are muted.
+func TestLinkArrows(t *testing.T) {
+	strokes := func(src string) map[Role]int {
+		d, _ := Parse(src)
+		g := d.graph(approx, "LR", Fit{})
+		n := map[Role]int{}
+		for _, p := range g.Paths {
+			if p.Stroke != nil && p.Width == edgeWidth && p.Fill == nil {
+				n[p.Stroke.Role]++
+			}
+		}
+		return n
+	}
+	got := strokes("flowchart LR\n  a[\"App\"] --> b[\"Store\"]\n  a --> c[\"Other\"]\n  class b database\n  class a service\n  class c service\n")
+	if got[Link] != 1 || got[Muted] != 1 {
+		t.Errorf("no zones: want one link and one muted arrow, got %v", got)
+	}
+	got = strokes("flowchart LR\n  subgraph z [\"Zone\"]\n    a\n    b\n  end\n  a --> b\n  b --> c\n")
+	if got[Link] != 1 || got[Muted] != 1 {
+		t.Errorf("zones: want one link and one muted arrow, got %v", got)
+	}
+}
+
+// The legend names the arrow kinds when a drawing uses more than one.
+func TestLegendNamesArrowKinds(t *testing.T) {
+	d, _ := Parse("flowchart LR\n  a --> b\n  b -.-> c\n")
+	g := d.Draw(approx, Fit{})
+	if strings.Join(g.Legend, " ") != "arrow dashed" {
+		t.Errorf("legend %q, want the plain and the dashed arrow", g.Legend)
+	}
+	d, _ = Parse("flowchart LR\n  a --> b\n  b --> c\n")
+	if g := d.Draw(approx, Fit{}); len(g.Legend) != 0 {
+		t.Errorf("one arrow kind and backend nodes drew a legend: %q", g.Legend)
+	}
+}
+
+// A message's label stands on a mask 6 units above its line, and a call to
+// a store is link.
+func TestSequenceMessages(t *testing.T) {
+	d, _ := Parse("sequenceDiagram\n  participant a as App\n  participant b as Db\n  %% class b database\n  a->>b: read the row\n  b-->>a: the row\n  a->>a: check it\n")
+	g := d.Draw(approx, Fit{})
+	masks, links := 0, 0
+	for _, p := range g.Paths {
+		if p.Fill != nil && p.Fill.Role == Paper && p.Stroke == nil && len(p.Segs) > 5 {
+			masks++
+		}
+		if p.Stroke != nil && p.Stroke.Role == Link && p.Fill == nil {
+			links++
+		}
+	}
+	if masks < 3 {
+		t.Errorf("%d masks, want one under each of the 3 labels", masks)
+	}
+	// The call to the store, and the legend's sample of a link.
+	if links != 2 || !strings.Contains(strings.Join(g.Legend, " "), "link") {
+		t.Errorf("%d link lines and the legend %q, want the call to the store and its sample", links, g.Legend)
+	}
+}

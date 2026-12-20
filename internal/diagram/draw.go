@@ -62,6 +62,9 @@ type Drawing struct {
 	Names  []string // the nodes, states, entities or participants, in order
 	Kind   Kind
 	Legend []string
+
+	routes []*route // the edges as the router laid them out
+	arrows []Arrow  // the arrow kinds the legend names
 }
 
 // Box is the bounds of a node, by the node's id.
@@ -102,7 +105,7 @@ func (d *Diagram) Draw(m Measure, fit Fit) *Drawing {
 		out = best
 	}
 	out.Kind = d.Kind
-	out.AddLegend(m, d.treatmentsUsed(), nil)
+	out.AddLegend(m, d.treatmentsUsed(), out.arrows)
 	return out
 }
 

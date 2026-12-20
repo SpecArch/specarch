@@ -112,11 +112,11 @@ SpecArch lays them out itself from the Mermaid that the documents write. So
 the pdf needs no browser and is the same bytes on every run:
 
 - a flowchart or a state diagram as layers along its arrows, across or down,
-  whichever shows it larger on the page. Each label sits on its arrow, and a
+  whichever shows it larger on the page. Each label sits beside its arrow, and a
   subgraph is a titled frame around its nodes;
 - an entity diagram as a table per entity with its attributes, and a line
-  per relation with its cardinality at each end. A bar means one, a ring
-  means zero and a crow's foot means many;
+  per relation with its cardinality at each end as text: `1`, `0..1`,
+  `1..*` or `0..*`;
 - a sequence diagram as a box per participant with its lifeline, and the
   messages and notes in order down the page.
 

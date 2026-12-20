@@ -34,6 +34,9 @@ type vertex struct {
 	maskW, maskH float64
 	back         bool    // a point of an arrow that leads back
 	loop         float64 // the room a node's loops take after it across the ranks
+	// loopMain is the room a loop's label takes along the ranks: its rank
+	// is at least this long, so the mask stays clear of the channels.
+	loopMain float64
 }
 
 // link joins two vertices of adjacent ranks.
@@ -160,9 +163,9 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 	// ranks.
 	mainSize := func(v *vertex) float64 {
 		if across {
-			return v.w
+			return math.Max(v.w, v.loopMain)
 		}
-		return v.h
+		return math.Max(v.h, v.loopMain)
 	}
 	crossSize := func(v *vertex) float64 {
 		if across {
@@ -305,6 +308,29 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 		c.vs = append(c.vs, b)
 		chains = append(chains, c)
 	}
+	// Each end of a relation writes its cardinality beside its line: an
+	// entity's side is long enough for a pitch per end, so no text lies
+	// on the line of the end beside it.
+	if d.Kind == Entity {
+		pitch := cardinalityPitch(m, across)
+		count := map[[2]int]int{}
+		for _, c := range chains {
+			count[[2]int{c.vs[0], 1}]++
+			count[[2]int{c.vs[len(c.vs)-1], -1}]++
+		}
+		for key, n := range count {
+			v := vs[key[0]]
+			if v.n == nil || n < 2 {
+				continue
+			}
+			need := grid(float64(n+1) * pitch)
+			if across {
+				v.h = math.Max(v.h, need)
+			} else {
+				v.w = math.Max(v.w, need)
+			}
+		}
+	}
 
 	// The ranks, each in the order of the source, lanes kept together.
 	top := 0
@@ -402,10 +428,16 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 			ls := wrap(m, e.Label, labelSize, ArrowLabel, labelMax)
 			mw := grid(widestTracked(m, ls, labelSize, ArrowLabel, labelTrack) + 8)
 			mh := grid(float64(len(ls))*labelSize*lead + 4)
+			// Across the ranks the loop and its label stand after the
+			// node; along them the mask is centred on the node and its
+			// rank keeps room for its whole length, with a grid step on
+			// each side for the snap of the node to the grid.
+			along := mh
 			if across {
-				mw = mh
+				mw, along = mh, mw
 			}
 			room += maskGap + mw
+			v.loopMain = math.Max(v.loopMain, along+8)
 		}
 		v.loop = math.Max(v.loop, grid(room))
 	}
@@ -999,6 +1031,10 @@ func (d *Diagram) graph(m Measure, dir string, fit Fit) *Drawing {
 			}
 		}
 		rt := &route{pts: pts, from: c.e.From, to: c.e.To, dashed: c.e.Dashed, headless: !c.e.Head}
+		rt.next = [2]float64{cs[1], cs[len(cs)-2]}
+		if c.reversed {
+			rt.next[0], rt.next[1] = rt.next[1], rt.next[0]
+		}
 		rt.boxLike = [2]bool{boxLike(vs[of[c.e.From]].n, across), boxLike(vs[of[c.e.To]].n, across)}
 		for k, u := range c.vs {
 			v := vs[u]

@@ -105,7 +105,13 @@ func (d *Diagram) Draw(m Measure, fit Fit) *Drawing {
 		out = best
 	}
 	out.Kind = d.Kind
-	out.AddLegend(m, d.treatmentsUsed(), out.arrows)
+	// One sample per treatment and per arrow kind used (point 6); a
+	// drawing of backend nodes and plain arrows alone has no legend.
+	used, arrows := d.treatmentsUsed(), out.arrows
+	if len(used) == 0 && len(arrows) == 1 && arrows[0].Dash == nil && !arrows[0].Link {
+		arrows = nil
+	}
+	out.AddLegend(m, used, arrows)
 	return out
 }
 

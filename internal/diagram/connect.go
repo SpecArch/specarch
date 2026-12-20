@@ -29,6 +29,9 @@ type route struct {
 	from, to string
 	mask     [4]float64 // x, y, w, h; w is 0 for no label
 	boxLike  [2]bool    // whether each end meets a straight side
+	// next is, for each end, where across the ranks the edge meets the
+	// rank beside its node: the ports of one side are in its order.
+	next     [2]float64
 	hops     []Point
 	dashed   bool
 	headless bool
@@ -335,6 +338,21 @@ func cardinalityRoom(m Measure, across bool) float64 {
 		w = math.Max(w, tracked(m, s, labelSize, ArrowLabel, labelTrack))
 	}
 	return grid(10 + w + 8)
+}
+
+// cardinalityPitch is the least distance between two ends on one side of
+// an entity: the cardinality text beside one line, 4 units from it, and
+// 6 clear of the next line. Down, the text stands right of a vertical
+// line; across, above a horizontal one.
+func cardinalityPitch(m Measure, across bool) float64 {
+	if across {
+		return grid(4 + labelSize + 6)
+	}
+	w := 0.0
+	for _, s := range []string{"1", "0..1", "1..*", "0..*"} {
+		w = math.Max(w, tracked(m, s, labelSize, ArrowLabel, labelTrack))
+	}
+	return grid(4 + w + 6)
 }
 
 // clean drops repeated points and the middle one of three on a line.

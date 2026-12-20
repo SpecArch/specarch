@@ -71,20 +71,10 @@ func (a *arrowsUsed) add(link, dashed bool) {
 	}
 }
 
-// legend is the arrow samples of the legend: none when the drawing uses
-// one kind only, since a single kind needs no key; else one per kind, a
-// plain arrow, a dashed one and a link. A sequence names its plain arrow
-// a call and its dashed one a return.
+// legend is the arrow samples of the legend, one per kind the drawing
+// uses: a plain arrow, a dashed one and a link. A sequence names its plain
+// arrow a call and its dashed one a return.
 func (a arrowsUsed) legend(sequence bool) []Arrow {
-	n := 0
-	for _, used := range []bool{a.plain, a.dashed, a.link} {
-		if used {
-			n++
-		}
-	}
-	if n < 2 {
-		return nil
-	}
 	plain, dashed := "ARROW", "DASHED"
 	if sequence {
 		plain, dashed = "CALL", "RETURN"

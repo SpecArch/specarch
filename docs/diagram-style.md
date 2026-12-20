@@ -27,7 +27,7 @@ everything the style needs, and a Markdown viewer still draws it.
 | 3. node kinds and the tag | seven treatments and a tag chip | a kind per node from the specification's own keys; a tag word per kind | built |
 | 4. the kind in the Mermaid text | the pdf reads the kind from the Markdown | `classDef` and `class` lines in flowcharts; a `%% class` comment in a sequence | built |
 | 5. connectors | rounded orthogonal routes, masked labels, spread ports, hops | a new edge router in `layout.go` after the ranks are placed | built in the pdf and the entity SVG, with the text cardinality the owner chose |
-| 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | built, with an arrow sample per kind when a drawing uses more than one |
+| 6. legend, grid, budget | a legend of the kinds used, a 4px grid, about 9 nodes and 12 arrows | a legend strip under each drawing; the grid in layout units; the budget as a document-time finding | built, with an arrow sample per kind used |
 | 7. kinds with no upstream guide | a treatment for each diagram SpecArch draws that the guide does not cover | a rule per kind, and a rule per element for the two SVGs, below | built for each kind in the pdf and for both SVGs |
 | 8. the notice | the MIT notice of the style, and of a font when one is embedded | `NOTICE` and `third_party/diagram-design/` | done |
 
@@ -361,8 +361,9 @@ lays out (flowchart, state, entity):
    draws no small jog where the nodes leave room.
 5. **No edge behind a node.** A track that would pass through a node is
    moved round it.
-6. **No mask on a node.** A label whose mask would touch a node moves to
-   another segment of its edge.
+6. **No mask on a node.** No mask touches a node or a line. The router
+   does not move a label: the room the layout keeps for it (rule 2, and
+   for a loop's label the room beside its node) holds it clear.
 
 **Hops.** Where two edges still cross, the less important one gets an
 8-unit half circle over the other. A dashed edge is less important than a
@@ -381,7 +382,8 @@ of the Sugiyama method stay. `smooth`, which draws a curve through the
 points, makes way for an orthogonal router. The router runs after the
 positions are set. It gives each edge its ports, its channel track and
 its hops. The gap between two ranks grows to hold the tracks of its
-channel. `ports` keeps its job of spreading the ends. `Path` gets a dash
+channel. `spreadPorts` in `connect.go` spreads the ends of each side, as
+rule 4 says. `Path` gets a dash
 pattern in place of `Dash bool`, since the guide uses 4,3, 4,4 and 5,4.
 
 **A state diagram.** The guide's state example draws a forward transition
@@ -389,7 +391,10 @@ straight and a transition back as one curve. SpecArch draws a back edge
 (an arrow the cycle breaking turned) as a rounded orthogonal route round
 the outside of the ranks. A self-transition is a loop beside its state:
 right of it when the ranks run down, under it when they run across. Its
-label is beyond the loop. The guide puts the loop above the state, but
+label is beyond the loop. The layout keeps room for the loop and its
+label after the node across the ranks, and along the ranks the node's
+rank is at least as long as the label's mask, so the mask is clear of the
+channels on both sides. The guide puts the loop above the state, but
 above a state is the channel where the arrows into the state run, so a
 loop there would cross them.
 
@@ -400,7 +405,9 @@ text, with the exact meaning of the four Mermaid cardinalities: `||` is
 `1`, `|o` is `0..1`, `}|` is `1..*`, `}o` is `0..*`. The Markdown keeps
 Mermaid's symbols. The owner chose the text on 2026-12-20. The text is
 beside the line, 10 units from the box. The channel next to an entity is
-wide enough that the text is clear of the first track.
+wide enough that the text is clear of the first track. A side of an
+entity with several ends is long enough for one pitch per end: the text,
+4 units from its line, and 6 clear of the next line.
 
 **A sequence diagram.** `sequence.go` lays it out, not the router. Each
 message is one straight horizontal line on a row of its own. So it needs
@@ -426,11 +433,9 @@ one, and the accent then marks only the focal participant.
 0.10. It starts with `LEGEND` in the `eyebrow` role, then one sample per
 treatment and one per arrow kind that the drawing uses, in the order of
 point 3, each with its kind word. A drawing that uses only `backend`
-nodes and plain arrows has no legend. The arrow samples are there only
-when the drawing uses more than one arrow kind (`ARROW`, `DASHED`, `LINK`;
-`CALL` and `RETURN` in a sequence): one kind alone needs no key. The
-legend is part of the Figure, and the Figure's description names the
-kinds.
+nodes and plain arrows has no legend. The arrow kinds are `ARROW`,
+`DASHED` and `LINK`, and `CALL` and `RETURN` in a sequence. The legend is
+part of the Figure, and the Figure's description names the kinds.
 
 **The 4px grid.** Every node origin, width, height, gap and padding is a
 multiple of 4 layout units: before the fit scale, not after it. A node's

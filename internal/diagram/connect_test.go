@@ -9,10 +9,18 @@ import (
 
 // connectorProblems checks a laid-out graph against the connector rules
 // of docs/diagram-style.md point 5 and names each break: a diagonal
-// piece, two edges on one line, a piece through a node, a mask on a node
-// or on a line, and a port nearer than 8 units to a corner of a straight
-// side.
-func connectorProblems(g *Drawing) []string {
+// piece (rule 1), two edges on one line or two tracks nearer than 12
+// (rule 3), ports out of the order of where their edges go, a port nearer
+// than 8 units to a corner of a straight side, and a port on a round or
+// pointed side off its outline or outside its middle half (rule 4), a
+// piece through a node (rule 5), a mask on a node or on a line (rule 6), a
+// mask nearer than 6 to its own line (rule 2), and a cardinality text on
+// a line.
+func connectorProblems(d *Diagram, g *Drawing, dir string) []string {
+	nodeOf := map[string]*Node{}
+	for _, n := range d.Nodes {
+		nodeOf[n.ID] = n
+	}
 	var out []string
 	boxOf := map[string]Box{}
 	for _, b := range g.Boxes {
@@ -33,14 +41,36 @@ func connectorProblems(g *Drawing) []string {
 			segs = append(segs, seg{ri, i, a, b})
 		}
 		for k, at := range []int{0, len(r.pts) - 1} {
-			if !r.boxLike[k] {
-				continue
-			}
 			id := r.from
 			if k == 1 {
 				id = r.to
 			}
 			b, p := boxOf[id], r.pts[at]
+			if !r.boxLike[k] {
+				// A round or pointed side: the port is on the outline and
+				// over the middle half of the side.
+				q := r.pts[1]
+				if k == 1 {
+					q = r.pts[len(r.pts)-2]
+				}
+				across := p.Y == q.Y
+				c, lo, length, pm, cm := p.X, b.X, b.W, p.Y, b.Y+b.H/2
+				if across {
+					c, lo, length, pm, cm = p.Y, b.Y, b.H, p.X, b.X+b.W/2
+				}
+				if c < lo+length/4-0.5 || c > lo+length*3/4+0.5 {
+					out = append(out, fmt.Sprintf("%s: the port %v on the round side of %s is outside its middle half", name, p, id))
+				}
+				side := 1
+				if pm < cm {
+					side = -1
+				}
+				v := &vertex{n: nodeOf[id], w: b.W, h: b.H}
+				if o := outline(v, across, b.X+b.W/2, b.Y+b.H/2, side, c); math.Abs(o-pm) > 1 {
+					out = append(out, fmt.Sprintf("%s: the port %v is %.1f off the outline of %s", name, p, math.Abs(o-pm), id))
+				}
+				continue
+			}
 			var along, length float64
 			switch {
 			case near(p.Y, b.Y) || near(p.Y, b.Y+b.H):
@@ -68,6 +98,71 @@ func connectorProblems(g *Drawing) []string {
 				!sv && !tv && near(s.a.Y, t.a.Y) && hi(lo(s.a.X, s.b.X), lo(t.a.X, t.b.X))+0.5 < lo(hi(s.a.X, s.b.X), hi(t.a.X, t.b.X)) {
 				out = append(out, fmt.Sprintf("%s->%s and %s->%s share a line: %v-%v and %v-%v",
 					g.routes[s.route].from, g.routes[s.route].to, g.routes[t.route].from, g.routes[t.route].to, s.a, s.b, t.a, t.b))
+			}
+		}
+	}
+	// Rule 3: two tracks, the pieces of two edges that run along a channel
+	// (horizontal down, vertical across) between their first and last
+	// piece, stand 12 apart where they run side by side.
+	track := func(s seg) bool {
+		return s.at > 0 && s.at+2 < len(g.routes[s.route].pts) && (s.a.X == s.b.X) == (dir == "LR")
+	}
+	for i, s := range segs {
+		if !track(s) {
+			continue
+		}
+		for _, t := range segs[i+1:] {
+			if s.route == t.route || !track(t) {
+				continue
+			}
+			sv, tv := s.a.X == s.b.X, t.a.X == t.b.X
+			var gap float64
+			switch {
+			case sv && tv && hi(lo(s.a.Y, s.b.Y), lo(t.a.Y, t.b.Y))+0.5 < lo(hi(s.a.Y, s.b.Y), hi(t.a.Y, t.b.Y)):
+				gap = math.Abs(s.a.X - t.a.X)
+			case !sv && !tv && hi(lo(s.a.X, s.b.X), lo(t.a.X, t.b.X))+0.5 < lo(hi(s.a.X, s.b.X), hi(t.a.X, t.b.X)):
+				gap = math.Abs(s.a.Y - t.a.Y)
+			default:
+				continue
+			}
+			if gap > 0.5 && gap < trackGap-0.5 {
+				out = append(out, fmt.Sprintf("the tracks of %s->%s and %s->%s are %.1f apart: %v-%v and %v-%v",
+					g.routes[s.route].from, g.routes[s.route].to, g.routes[t.route].from, g.routes[t.route].to, gap, s.a, s.b, t.a, t.b))
+			}
+		}
+	}
+	// Rule 4: the ports of one side of a node are in the order of where
+	// their edges meet the rank beside it, so their lines do not cross
+	// near the node.
+	type end struct {
+		port, next float64
+		name       string
+	}
+	sides := map[string][]end{}
+	for _, r := range g.routes {
+		if r.from == r.to || len(r.pts) < 2 {
+			continue
+		}
+		n := len(r.pts)
+		for k := 0; k < 2; k++ {
+			id, p, q := r.from, r.pts[0], r.pts[1]
+			if k == 1 {
+				id, p, q = r.to, r.pts[n-1], r.pts[n-2]
+			}
+			b := boxOf[id]
+			key, port := fmt.Sprintf("%s x%v", id, p.X > b.X+b.W/2), p.Y
+			if p.X == q.X {
+				key, port = fmt.Sprintf("%s y%v", id, p.Y > b.Y+b.H/2), p.X
+			}
+			sides[key] = append(sides[key], end{port, r.next[k], r.from + "->" + r.to})
+		}
+	}
+	for key, ends := range sides {
+		for i, a := range ends {
+			for _, b := range ends[i+1:] {
+				if (a.port-b.port)*(a.next-b.next) < -0.25 {
+					out = append(out, fmt.Sprintf("%s: the ports of %s and %s are out of the order of where they go", key, a.name, b.name))
+				}
 			}
 		}
 	}
@@ -103,8 +198,42 @@ func connectorProblems(g *Drawing) []string {
 				out = append(out, fmt.Sprintf("the label of %s->%s lies on the line of %s->%s", r.from, r.to, o.from, o.to))
 			}
 		}
+		// Rule 2: the mask stands maskGap clear of its own line.
+		for i := 0; i+1 < len(r.pts); i++ {
+			a, b := r.pts[i], r.pts[i+1]
+			dx := hi(0, hi(lo(a.X, b.X)-(x+w), x-hi(a.X, b.X)))
+			dy := hi(0, hi(lo(a.Y, b.Y)-(y+h), y-hi(a.Y, b.Y)))
+			if gap := math.Hypot(dx, dy); gap < maskGap-0.5 {
+				out = append(out, fmt.Sprintf("the label of %s->%s is %.1f from its own line, less than %v", r.from, r.to, gap, maskGap))
+			}
+		}
+	}
+	// A cardinality text lies on no line.
+	if d.Kind == Entity {
+		for _, t := range g.Texts {
+			if t.Type != ArrowLabel || cardinalityText(cardOf(t.S)) == "" {
+				continue
+			}
+			w := tracked(approx, t.S, t.Size, t.Type, t.Track)
+			for _, s := range segs {
+				if inside(t.X, t.Y-t.Size*0.8, t.X+w, t.Y+t.Size*0.25, s) {
+					o := g.routes[s.route]
+					out = append(out, fmt.Sprintf("the cardinality %q at %.0f,%.0f lies on the line of %s->%s", t.S, t.X, t.Y, o.from, o.to))
+				}
+			}
+		}
 	}
 	return out
+}
+
+// cardOf is the Mermaid cardinality a cardinality text stands for.
+func cardOf(text string) string {
+	for _, c := range []string{"||", "|o", "}|", "}o"} {
+		if cardinalityText(c) == text {
+			return c
+		}
+	}
+	return ""
 }
 
 func near(a, b float64) bool { return math.Abs(a-b) < 0.5 }
@@ -143,9 +272,9 @@ const jogCeiling = 83
 // jogs that remain stay at most jogCeiling, each logged.
 func TestTurnsHaveRoom(t *testing.T) {
 	for name, src := range map[string]string{
-		"start dot": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> Submitted: submit\n  Submitted --> Approved: approve\n  Approved --> [*]\n",
+		"start dot":     "stateDiagram-v2\n  [*] --> Draft\n  Draft --> Submitted: submit\n  Submitted --> Approved: approve\n  Approved --> [*]\n",
 		"labels across": "flowchart LR\n  A[Start request] --> B{Valid?}\n  B -->|yes| C[Store record]\n  B -->|no| D[Reject with reason]\n  C --> E[(Database)]\n  C --> F[Notify user]\n",
-		"entities": "erDiagram\n  CUSTOMER ||--o{ LOAN : holds\n  LOAN ||--|{ PAYMENT : receives\n  LOAN }o--|| PRODUCT : of\n  CUSTOMER |o--o| ADDRESS : lives\n",
+		"entities":      "erDiagram\n  CUSTOMER ||--o{ LOAN : holds\n  LOAN ||--|{ PAYMENT : receives\n  LOAN }o--|| PRODUCT : of\n  CUSTOMER |o--o| ADDRESS : lives\n",
 	} {
 		d, err := Parse(src)
 		if err != nil {
@@ -190,7 +319,7 @@ func TestConnectorRules(t *testing.T) {
 		graphs++
 		for _, dir := range []string{"TD", "LR"} {
 			g := d.graph(approx, dir, Fit{Width: 640, Height: 933})
-			for _, problem := range connectorProblems(g) {
+			for _, problem := range connectorProblems(d, g, dir) {
 				t.Errorf("%s (%s): %s", p, dir, problem)
 			}
 		}
@@ -205,13 +334,17 @@ func TestConnectorRules(t *testing.T) {
 // and the round and pointed shapes.
 func TestConnectorRulesUnderPressure(t *testing.T) {
 	for name, src := range map[string]string{
-		"crossings": "flowchart TD\n  a --> d\n  a --> e\n  b --> c\n  b --> e\n  c --> d\n  a --> f\n  b --> f\n  c --> f\n  d --> f\n  e --> f\n",
-		"back":      "flowchart TD\n  a --> b\n  b --> c\n  c --> d\n  d -->|\"again\"| a\n  c -.-> a\n",
-		"labels":    "flowchart LR\n  a -->|\"first label\"| b\n  a -->|\"second\"| c\n  b -->|\"long label of a step\"| d\n  c --> d\n  a --> d\n",
-		"loops":     "stateDiagram-v2\n  [*] --> open\n  open --> open : retry\n  open --> closed : close\n  closed --> [*]\n",
-		"shapes":    "flowchart TD\n  a{\"choose\"} --> b((\"one\"))\n  a --> c[(\"two\")]\n  a --> d{{\"three\"}}\n  b --> e[/\"four\"/]\n  c --> e\n  d --> e\n  e --> f>\"five\"]\n",
-		"zones":     "flowchart LR\n  subgraph one [\"One\"]\n    a\n    b\n  end\n  subgraph two [\"Two\"]\n    c\n  end\n  a --> b\n  b --> c\n  a --> c\n  c --> d\n",
-		"entities":  "erDiagram\n  A ||--o{ B : has\n  A ||--|| C : owns\n  B }o--|| C : refers\n  B |o..o| D : may\n",
+		"crossings":        "flowchart TD\n  a --> d\n  a --> e\n  b --> c\n  b --> e\n  c --> d\n  a --> f\n  b --> f\n  c --> f\n  d --> f\n  e --> f\n",
+		"back":             "flowchart TD\n  a --> b\n  b --> c\n  c --> d\n  d -->|\"again\"| a\n  c -.-> a\n",
+		"labels":           "flowchart LR\n  a -->|\"first label\"| b\n  a -->|\"second\"| c\n  b -->|\"long label of a step\"| d\n  c --> d\n  a --> d\n",
+		"loops":            "stateDiagram-v2\n  [*] --> open\n  open --> open : retry\n  open --> closed : close\n  closed --> [*]\n",
+		"long loop":        "stateDiagram-v2\n  [*] --> open\n  open --> open : retry the request after a pause\n  open --> closed : close\n  pending --> closed : expire\n  closed --> [*]\n",
+		"long loop beside": "stateDiagram-v2\n  [*] --> a\n  [*] --> b\n  a --> a : keep waiting for the next event\n  a --> c\n  b --> c\n",
+		"round ports":      "flowchart TD\n  a{\"choose\"} --> b\n  a --> c\n  a --> d\n  a --> e\n  f((\"hub\")) --> b\n  f --> c\n  f --> d\n  f --> e\n",
+		"many relations":   "erDiagram\n  A ||--o{ B : has\n  A ||--o{ C : has\n  A ||--o{ D : has\n  A ||--o{ E : has\n  A ||--o{ F : has\n  A ||--o{ G : has\n  A ||--o{ H : has\n",
+		"shapes":           "flowchart TD\n  a{\"choose\"} --> b((\"one\"))\n  a --> c[(\"two\")]\n  a --> d{{\"three\"}}\n  b --> e[/\"four\"/]\n  c --> e\n  d --> e\n  e --> f>\"five\"]\n",
+		"zones":            "flowchart LR\n  subgraph one [\"One\"]\n    a\n    b\n  end\n  subgraph two [\"Two\"]\n    c\n  end\n  a --> b\n  b --> c\n  a --> c\n  c --> d\n",
+		"entities":         "erDiagram\n  A ||--o{ B : has\n  A ||--|| C : owns\n  B }o--|| C : refers\n  B |o..o| D : may\n",
 	} {
 		d, err := Parse(src)
 		if err != nil {
@@ -219,7 +352,7 @@ func TestConnectorRulesUnderPressure(t *testing.T) {
 		}
 		for _, dir := range []string{"TD", "LR"} {
 			g := d.graph(approx, dir, Fit{})
-			for _, problem := range connectorProblems(g) {
+			for _, problem := range connectorProblems(d, g, dir) {
 				t.Errorf("%s (%s): %s", name, dir, problem)
 			}
 		}
@@ -318,7 +451,8 @@ func TestLinkArrows(t *testing.T) {
 	}
 }
 
-// The legend names the arrow kinds when a drawing uses more than one.
+// The legend names each arrow kind a drawing uses (point 6); a drawing of
+// backend nodes and plain arrows alone has no legend.
 func TestLegendNamesArrowKinds(t *testing.T) {
 	d, _ := Parse("flowchart LR\n  a --> b\n  b -.-> c\n")
 	g := d.Draw(approx, Fit{})
@@ -328,6 +462,17 @@ func TestLegendNamesArrowKinds(t *testing.T) {
 	d, _ = Parse("flowchart LR\n  a --> b\n  b --> c\n")
 	if g := d.Draw(approx, Fit{}); len(g.Legend) != 0 {
 		t.Errorf("one arrow kind and backend nodes drew a legend: %q", g.Legend)
+	}
+	// Every arrow reaches an external node: the one kind, link, has its
+	// sample, so the legend says what the coloured arrow means.
+	d, _ = Parse("flowchart LR\n  a --> x\n  b --> x\n  classDef external fill:#fff\n  class x external\n")
+	if g := d.Draw(approx, Fit{}); !strings.HasSuffix(strings.Join(g.Legend, " "), "link") || strings.Contains(strings.Join(g.Legend, " "), "arrow") {
+		t.Errorf("legend %q, want the external node and the link sample only", g.Legend)
+	}
+	// External nodes and plain arrows: the plain arrow has its sample too.
+	d, _ = Parse("flowchart LR\n  x --> a\n  a --> b\n  classDef external fill:#fff\n  class x external\n")
+	if g := d.Draw(approx, Fit{}); strings.Join(g.Legend, " ") != "backend external arrow" {
+		t.Errorf("legend %q, want backend, external and arrow", g.Legend)
 	}
 }
 

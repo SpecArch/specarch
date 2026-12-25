@@ -49,8 +49,10 @@ private let releaseURLPattern = try! NSRegularExpression(pattern: #"^(https://ra
 /// a file read as 1.0 after the move, since an earlier schema refuses the
 /// new keys. Of a file the parser reads only in part, the entries it read
 /// are edited; validate's problem at the parser's position is the step
-/// left to the author.
-func upgradeChanges(_ path: String, _ data: [UInt8], _ kind: UpgradeKind, _ program: String, _ specCurrent: Bool) -> [UpgradeChange] {
+/// left to the author. rel is the file's path relative to its
+/// specification's folder, which says where a root file's or a fragment's
+/// elements are.
+func upgradeChanges(_ path: String, _ rel: String, _ data: [UInt8], _ kind: UpgradeKind, _ program: String, _ specCurrent: Bool) -> [UpgradeChange] {
     var out: [UpgradeChange] = []
     let doc = parseYAML(yamlText(Data(data)))
     let root = doc.root.flatMap { $0.kind == .mapping ? $0 : nil }
@@ -69,6 +71,9 @@ func upgradeChanges(_ path: String, _ data: [UInt8], _ kind: UpgradeKind, _ prog
             if let c = keyChange(path, data, r.value, rowPoliciesOldKey, rowPoliciesKey) { out.append(c) }
         }
         if let c = keyChange(path, data, root.child("handover"), sourceDeliveryOldKey, sourceDeliveryKey) { out.append(c) }
+        for o in oldTicks(rel, root) where o.why.isEmpty {
+            if let c = keyChange(path, data, o.node, oldVerifiedKey, verifiedKey) { out.append(c) }
+        }
     }
     return out.enumerated().sorted { ($0.element.offset, $0.offset) < ($1.element.offset, $1.offset) }.map(\.element)
 }
@@ -128,6 +133,16 @@ func upgradeLeft(_ data: [UInt8], _ kind: UpgradeKind) -> UpgradeStep? {
     return UpgradeStep(line: n.line, column: n.column, pointer: at, message: "the version line \(f.key) is \"\(n.value)\", which specarch upgrade does not move: it moves \(moved) to \(currentMetaModel) and leaves 1.0.x as it is; give the version the file is written in" + again)
 }
 
+/// The steps the move leaves at the x-verified of a root file's or a
+/// fragment's elements: one that is not a tick, and one beside a verified
+/// (ADR-262).
+func upgradeLeftTicks(_ rel: String, _ data: [UInt8], _ kind: UpgradeKind, _ specCurrent: Bool) -> [UpgradeStep] {
+    guard specCurrent, kind == .root || kind == .fragment, let root = parseYAML(yamlText(Data(data))).root else { return [] }
+    return oldTicks(rel, root).filter { !$0.why.isEmpty }.map {
+        UpgradeStep(line: $0.key.line, column: $0.key.column, pointer: $0.pointer, message: $0.why)
+    }
+}
+
 /// The change of the first line's editor hint to the 1.0 schema of its
 /// kind: a release URL of SpecArch's repository moves to the program's tag,
 /// and a relative path keeps its folder.
@@ -151,7 +166,7 @@ private func upgradeHint(_ path: String, _ data: [UInt8], _ program: String) -> 
 /// Rewrites a scalar value to value, keeping its quoting.
 private func scalarChange(_ path: String, _ data: [UInt8], _ n: YNode, _ value: String) -> UpgradeChange? {
     guard let at = offsetOf(data, n.line, n.column) else { return nil }
-    let old = scalarToken(data[at...])
+    let old = scalarToken(data, at)
     guard let first = old.first else { return nil }
     var next = value
     if first == "\"" || first == "'" { next = String(first) + value + String(first) }
@@ -163,7 +178,7 @@ private func scalarChange(_ path: String, _ data: [UInt8], _ n: YNode, _ value: 
 /// validate.
 private func keyChange(_ path: String, _ data: [UInt8], _ obj: YNode?, _ old: String, _ key: String) -> UpgradeChange? {
     guard let obj, let k = obj.key(old), obj.child(key) == nil, let at = offsetOf(data, k.line, k.column) else { return nil }
-    let text = scalarToken(data[at...])
+    let text = scalarToken(data, at)
     guard text == old || text == "\"" + old + "\"" || text == "'" + old + "'" else {
         return nil // not the key as written: one the reader added
     }
@@ -174,7 +189,7 @@ private func keyChange(_ path: String, _ data: [UInt8], _ obj: YNode?, _ old: St
 
 /// The byte offset of a line and a column counted in characters, both from
 /// 1.
-private func offsetOf(_ data: [UInt8], _ line: Int, _ column: Int) -> Int? {
+func offsetOf(_ data: [UInt8], _ line: Int, _ column: Int) -> Int? {
     var at = 0
     var l = 1
     while l < line {
@@ -200,54 +215,44 @@ private func utf8Width(_ b: UInt8) -> Int {
     }
 }
 
-/// The scalar that starts the text: a double-quoted one with its escapes, a
-/// single-quoted one with its doubled quotes, or a plain one up to the
-/// space, comment, colon or flow indicator that ends it.
-private func scalarToken(_ text: ArraySlice<UInt8>) -> String {
-    let t = Array(text)
-    guard let first = t.first else { return "" }
-    func string(_ n: Int) -> String { String(decoding: t[0..<n], as: UTF8.self) }
-    if first == UInt8(ascii: "\"") {
-        var i = 1
-        while i < t.count {
-            switch t[i] {
-            case UInt8(ascii: "\\"): i += 1
-            case UInt8(ascii: "\""): return string(i + 1)
-            case UInt8(ascii: "\n"): return ""
-            default: break
+/// Where the scalar that starts at an offset stands: a double-quoted one
+/// with its escapes, a single-quoted one with its doubled quotes, or a
+/// plain one up to the space, comment, colon or flow indicator that ends
+/// it. Empty for a quoted one that does not end on its line.
+func tokenRange(_ bytes: [UInt8], _ at: Int) -> Range<Int> {
+    let n = bytes.count, newline = UInt8(ascii: "\n")
+    let spaces: [UInt8] = [UInt8(ascii: " "), UInt8(ascii: "\t"), UInt8(ascii: "\r"), newline]
+    guard at < n else { return at..<at }
+    let quote = bytes[at], double = quote == UInt8(ascii: "\"")
+    if double || quote == UInt8(ascii: "'") {
+        var i = at + 1
+        while i < n {
+            if double && bytes[i] == UInt8(ascii: "\\") || !double && bytes[i] == quote && i + 1 < n && bytes[i + 1] == quote {
+                i += 2
+                continue
             }
+            if bytes[i] == quote { return at..<(i + 1) }
+            if bytes[i] == newline { break }
             i += 1
         }
-        return ""
+        return at..<at
     }
-    if first == UInt8(ascii: "'") {
-        var i = 1
-        while i < t.count {
-            if t[i] == UInt8(ascii: "'") {
-                if i + 1 < t.count && t[i + 1] == UInt8(ascii: "'") {
-                    i += 2
-                    continue
-                }
-                return string(i + 1)
-            }
-            if t[i] == UInt8(ascii: "\n") { return "" }
-            i += 1
-        }
-        return ""
-    }
-    var end = t.count
-    for (i, b) in t.enumerated() {
-        let next: UInt8? = i + 1 < t.count ? t[i + 1] : nil
-        if b == UInt8(ascii: "\n") || b == UInt8(ascii: "\r") || b == UInt8(ascii: ",") || b == UInt8(ascii: "}") || b == UInt8(ascii: "]")
-            || b == UInt8(ascii: " ") && next == UInt8(ascii: "#")
-            || b == UInt8(ascii: ":") && (next == nil || next == UInt8(ascii: " ") || next == UInt8(ascii: "\n")) {
-            end = i
-            break
+    var end = at
+    scan: while end < n {
+        let next: UInt8? = end + 1 < n ? bytes[end + 1] : nil
+        switch bytes[end] {
+        case newline, UInt8(ascii: "\r"), UInt8(ascii: ","), UInt8(ascii: "}"), UInt8(ascii: "]"): break scan
+        case UInt8(ascii: " ") where next == UInt8(ascii: "#"): break scan
+        case UInt8(ascii: ":") where next.map(spaces.contains) ?? true: break scan
+        default: end += 1
         }
     }
-    var s = string(end)
-    while s.hasSuffix(" ") || s.hasSuffix("\t") { s.removeLast() }
-    return s
+    while end > at, bytes[end - 1] == UInt8(ascii: " ") || bytes[end - 1] == UInt8(ascii: "\t") { end -= 1 }
+    return at..<end
+}
+
+private func scalarToken(_ data: [UInt8], _ at: Int) -> String {
+    String(decoding: data[tokenRange(data, at)], as: UTF8.self)
 }
 
 /// Makes the changes of one file to its text.
@@ -345,7 +350,13 @@ func runUpgrade(_ args: [String], _ stdout: TextSink, _ stderr: TextSink) -> Int
             stderr.write("specarch upgrade: cannot read \(f.path): \(plainIOError(error))\n")
             return 2
         }
-        let cs = upgradeChanges(f.path, d, f.kind, programVersion, f.current)
+        let rel = relSlash(f.dir, f.path)
+        let cs = upgradeChanges(f.path, rel, d, f.kind, programVersion, f.current)
+        for st in upgradeLeftTicks(rel, d, f.kind, f.current) {
+            var l = [Diagnostic(file: f.path, line: st.line, column: st.column, severity: .error, path: st.pointer, rule: .schema, message: st.message)]
+            Placer(dir: f.dir).place(&l)
+            left += l
+        }
         if let st = upgradeLeft(d, f.kind) {
             var l = [Diagnostic(file: f.path, line: st.line, column: st.column, severity: .error, path: st.pointer, rule: .metaModelVersion, message: st.message)]
             Placer(dir: f.dir).place(&l)

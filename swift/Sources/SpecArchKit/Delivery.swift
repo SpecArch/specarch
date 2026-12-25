@@ -214,7 +214,7 @@ func lockedFiles(_ specDir: String, _ stages: [String]) throws -> [LockedFile] {
                 try visit(r)
             } else if e.name.hasSuffix(".yaml") {
                 do {
-                    out.append(LockedFile(path: r, digest: try fileDigest(joinPath(specDir, r))))
+                    out.append(LockedFile(path: r, digest: try fileDigest(specDir, r)))
                 } catch {
                     throw LockReadError(path: r, text: plainIOError(error))
                 }
@@ -250,15 +250,17 @@ private func isDirectory(_ p: String) throws -> Bool {
     return (st.st_mode & S_IFMT) == S_IFDIR
 }
 
-/// sha256: and the SHA-256 of a file without its problem marks, as the
-/// approval digest takes each file. It throws the read error, which
-/// plainIOError turns into Go's text.
-func fileDigest(_ p: String) throws -> String {
+/// sha256: and the SHA-256 of a specification's file without its problem
+/// marks and its ticks, as the approval digest takes each file. rel is its
+/// path relative to the specification's folder. It throws the read error,
+/// which plainIOError turns into Go's text.
+func fileDigest(_ specDir: String, _ rel: String) throws -> String {
+    let p = joinPath(specDir, rel)
     if try isDirectory(p) {
         throw NSError(domain: NSPOSIXErrorDomain, code: Int(EISDIR), userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: Int(EISDIR))])
     }
     let data = try Data(contentsOf: URL(fileURLWithPath: p))
-    return "sha256:" + sha256Hex(stripMarks(data))
+    return "sha256:" + sha256Hex(stripTicks(cleanPath(rel), stripMarks(data)))
 }
 
 /// Whether an error from fileDigest or isDirectory says the path does not
@@ -568,7 +570,7 @@ extension RecordChecks {
                 let why = cover(p)
                 if why.isEmpty { continue }
                 do {
-                    let got = try fileDigest(joinPath(specDir, p))
+                    let got = try fileDigest(specDir, p)
                     if got != str(item.child("digest")) {
                         r.c.warn(pathNode, ptr, .scopeLock, "\(p) is locked by \(id) (\(g.name), \(dateText(date))) and changed after the sign-off, \(why); undo the change, or raise a change request and name the file in its lockedFiles")
                     }

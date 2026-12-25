@@ -18,8 +18,8 @@ usage:
 A specification is a folder holding specarch.yaml. A folder given here is
 searched for specifications, for *.specarch-implementation.yaml files
 outside one, and for estates (specarch-estate.yaml), which bring the
-specifications of the modules they list. This build has no gaps, document, decide, approve, generate, extract,
-merge, diff, derive or idioms verbs; the Go build of specarch has them.
+specifications of the modules they list. This build has no gaps, document, decide, verify, approve, generate,
+extract, merge, diff, derive or idioms verbs; the Go build of specarch has them.
 
 """
 
@@ -65,7 +65,7 @@ public func run(_ args: [String], stdout: TextSink, stderr: TextSink) -> Int32 {
         stdout.write("implementation files, records, idioms and estates: \(MetaModelFormat.implementation.reading)\n")
         stdout.write("vocabularies: \(MetaModelFormat.vocabulary.reading)\n")
         return 0
-    case "document", "generate", "gaps", "decide", "approve", "extract", "merge", "diff", "derive", "idioms", "check":
+    case "document", "generate", "gaps", "decide", "verify", "approve", "extract", "merge", "diff", "derive", "idioms", "check":
         stderr.write("specarch \(command): this build has no \(command) verb; the Go build of specarch has it\n")
         return 2
     case "help", "-h", "--help":

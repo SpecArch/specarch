@@ -29,7 +29,7 @@ import Testing
         #expect(e.text == "permission denied")
     }
     do {
-        _ = try fileDigest(file)
+        _ = try fileDigest(specDir, "requirements/loans.yaml")
         Issue.record("fileDigest read a file under a folder that cannot be searched")
     } catch {
         // Not "no such file or directory", so the scope lock does not say removed.

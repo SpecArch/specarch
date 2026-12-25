@@ -496,7 +496,7 @@ private func jsonValue(_ n: YNode, path: String, duplicates: [(key: String, firs
                 let d = duplicates[j]
                 problems.append(Problem(line: d.again, path: path + "/" + escapeToken(d.key), rule: "duplicate_key",
                                         message: "key \(quote(d.key)) is already defined on line \(d.first)"))
-                n.pairs[i].key = YNode(kind: .scalar, value: d.key, tag: "!!str", style: k.style, line: k.line)
+                n.pairs[i].key = YNode(kind: .scalar, value: d.key, tag: "!!str", style: k.style, line: k.line, column: k.column)
                 restoreKeys(v, duplicates)
                 continue
             }
@@ -519,7 +519,7 @@ private func jsonValue(_ n: YNode, path: String, duplicates: [(key: String, firs
 private func restoreKeys(_ n: YNode, _ duplicates: [(key: String, first: Int, again: Int)]) {
     for (i, (k, v)) in n.pairs.enumerated() {
         if k.value.hasPrefix(duplicateMarker), let j = Int(k.value.dropFirst(duplicateMarker.count)), j < duplicates.count {
-            n.pairs[i].key = YNode(kind: .scalar, value: duplicates[j].key, tag: "!!str", style: k.style, line: k.line)
+            n.pairs[i].key = YNode(kind: .scalar, value: duplicates[j].key, tag: "!!str", style: k.style, line: k.line, column: k.column)
         }
         restoreKeys(v, duplicates)
     }

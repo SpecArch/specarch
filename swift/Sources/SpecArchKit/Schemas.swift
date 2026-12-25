@@ -442,6 +442,9 @@ let designSchemaJSON = #"""
             "AA",
             "AAA"
           ]
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -476,6 +479,9 @@ let designSchemaJSON = #"""
           "items": {
             "$ref": "#/$defs/colorPair"
           }
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1036,6 +1042,9 @@ let designSchemaJSON = #"""
           "description": "SpecArch keyword. The delivery mode of the project. scrum: simplified scrum, for a product the team owns; its process record is the cycle. waterfall: simplified waterfall, for a client project; its process records are the gate sign-offs, and a change to a locked file goes through a change request. The key has no default: left out, or another value, the validator warns delivery_mode_missing at /info and reads the specification the same way; a value with a wrong type gets the same warning, never an error. See docs/delivery-modes.md (ADR-259).",
           "type": "string",
           "minLength": 1
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1160,6 +1169,9 @@ let designSchemaJSON = #"""
         },
         "description": {
           "$ref": "#/$defs/markdown"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1264,6 +1276,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1297,11 +1312,71 @@ let designSchemaJSON = #"""
           "description": "The key of a source declared under 'sources' in specarch.yaml where the list was confirmed, such as an interview or a kickoff meeting; checked by the rule source. Left out when the confirmation was taken where no declared source records it.",
           "type": "string",
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
         "by",
         "date"
+      ],
+      "propertyNames": {
+        "not": {
+          "$ref": "#/$defs/stackSpecificKey"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "verified": {
+      "description": "SpecArch keyword. Who read this element and found it right, and when: one tick, or a list with one tick per role. specarch verify writes it and --undo removes it. An element with no tick is not verified yet, and that is no problem. A tick is not content: an approval's digest leaves it out.",
+      "if": {
+        "type": "array"
+      },
+      "then": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/tick"
+        },
+        "minItems": 1
+      },
+      "else": {
+        "$ref": "#/$defs/tick"
+      }
+    },
+    "tick": {
+      "description": "One role's statement that a person read the element and found it right.",
+      "type": "object",
+      "properties": {
+        "by": {
+          "description": "The role that verified, a stakeholder by key. A role that is not one of 'stakeholders' is a warning (the rule verified_by).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "description": "The name of the person who verified.",
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "description": "The date and time of the verification, with its time zone.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "text": {
+          "description": "What the person read: the first 12 hexadecimal digits of the SHA-256 of the element without verified and x-verified, in the canonical JSON of RFC 8785, from the model specarch model prints. The rule verified_changed warns when the element is no longer that text.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "by",
+        "name",
+        "at",
+        "text"
       ],
       "propertyNames": {
         "not": {
@@ -1351,6 +1426,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1438,6 +1516,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1490,6 +1571,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1558,6 +1642,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1626,6 +1713,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1767,6 +1857,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1813,6 +1906,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1850,6 +1946,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1896,6 +1995,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -1956,6 +2058,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -2571,6 +2676,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -2868,6 +2976,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -2974,6 +3085,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -3027,6 +3141,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -3075,6 +3192,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "anyOf": [
@@ -3175,6 +3295,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -3501,6 +3624,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -3567,6 +3693,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -3794,6 +3923,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -3941,6 +4073,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -4258,6 +4393,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -4559,6 +4697,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -4680,6 +4821,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -4820,6 +4964,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -6127,6 +6274,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -6483,6 +6633,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -6600,6 +6753,9 @@ let designSchemaJSON = #"""
         },
         "cites": {
           "$ref": "#/$defs/citations"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -6749,6 +6905,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7123,6 +7282,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7341,6 +7503,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7399,6 +7564,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7489,6 +7657,9 @@ let designSchemaJSON = #"""
         },
         "decidedIn": {
           "$ref": "#/$defs/decidedIn"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7555,6 +7726,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7604,6 +7778,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7664,6 +7841,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7722,6 +7902,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -7795,6 +7978,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8009,6 +8195,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8077,6 +8266,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8155,6 +8347,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8302,6 +8497,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8501,6 +8699,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8616,6 +8817,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8653,7 +8857,71 @@ let designSchemaJSON = #"""
             "$ref": "#/$defs/memberName"
           },
           "additionalProperties": {
-            "$ref": "#/$defs/menuItem"
+            "$ref": "#/$defs/nestedMenuItem"
+          },
+          "minProperties": 1
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        },
+        "cites": {
+          "$ref": "#/$defs/citations"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "decidedIn": {
+          "$ref": "#/$defs/decidedIn"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "page"
+          ]
+        },
+        {
+          "required": [
+            "items"
+          ]
+        }
+      ],
+      "propertyNames": {
+        "not": {
+          "$ref": "#/$defs/stackSpecificKey"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "nestedMenuItem": {
+      "description": "SpecArch keyword. One entry inside a menu's group: a leaf that opens a page, or a group of entries. The menu's own verified covers it.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "description": "The page the entry opens; it is shown to who may open the page.",
+          "type": "string",
+          "minLength": 1
+        },
+        "items": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/memberName"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/nestedMenuItem"
           },
           "minProperties": 1
         },
@@ -8741,6 +9009,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8796,6 +9067,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8892,6 +9166,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -8945,6 +9222,9 @@ let designSchemaJSON = #"""
         },
         "decidedIn": {
           "$ref": "#/$defs/decidedIn"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -9062,6 +9342,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -9109,6 +9392,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [
@@ -9332,6 +9618,9 @@ let designSchemaJSON = #"""
         },
         "audience": {
           "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
         }
       },
       "required": [

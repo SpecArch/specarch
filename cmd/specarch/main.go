@@ -64,6 +64,10 @@ const usage = `usage:
   specarch log signoff --gate <gate> --by <role> --date <date> [--note <text>] [--dry-run] <folder>
                                             record the sign-off of a waterfall gate with the digest of each file
                                             it locks, so that the scope lock finds a later change
+  specarch verify --by <stakeholder> --name <person> [--at <instant>] [--element <pointer>]... [--dry-run] <folder>...
+                                            record in each element, or in each one named, who verified it and when
+  specarch verify --undo [--by <stakeholder>] [--name <person>] [--element <pointer>]... [--dry-run] <folder>...
+                                            take that record out again
   specarch approve --by <stakeholder> [--session <session>] [--date <date>] [--dry-run] <folder>...
                                             record that the documents were read and the specification is approved
   specarch generate <target> [--out <folder>] [--check | --dry-run] [--unapproved] [--as-is] [--estate <file>] [--environment <environment>] <folder>...
@@ -160,6 +164,7 @@ var commands = map[string]func(args []string, stdout, stderr io.Writer) int{
 	"gaps":         runGaps,
 	"decide":       runDecide,
 	"log":          runLog,
+	"verify":       runVerify,
 	"approve":      runApprove,
 	"document":     runDocument,
 	"generate":     runGenerate,

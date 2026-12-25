@@ -1,0 +1,5 @@
+arguments: [verify, --undo, --by, system-analyst, project]
+exitStatus: 0
+standardOutput: ""
+standardError: |
+  specarch verify: project: 11 elements no longer verified as asked, 1 with no such tick

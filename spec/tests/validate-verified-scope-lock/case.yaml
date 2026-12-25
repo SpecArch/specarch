@@ -1,0 +1,7 @@
+arguments: [validate, project]
+exitStatus: 0
+standardOutput: |
+  project/requirements/requirements/members.yaml:3:89: warning: /requirements/CASE-2/verified/text: verified_changed: the element changed after Alex Example verified it as owner on 2026-12-25T23:50:00+07:00: its digest is now af6e58ae6368, not 5f557cb9d951; read it again and run specarch verify --by owner --element '#/requirements/CASE-2', or undo the change [verified_changed@requirements/requirements/members.yaml#/requirements/CASE-2/verified/text]
+  records/gate-signoffs/GS-1.yaml:14:13: warning: /locked/files/1/path: scope_lock: requirements/requirements/members.yaml is locked by GS-1 (specification-and-scope, 2026-11-02) and changed after the sign-off, with no approved change request that names it in lockedFiles; undo the change, or raise a change request and name the file in its lockedFiles [scope_lock@../records/gate-signoffs/GS-1.yaml#/locked/files/1/path]
+standardError: |
+  specarch: 1 input checked: 0 errors, 2 warnings

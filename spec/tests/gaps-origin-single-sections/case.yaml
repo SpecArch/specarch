@@ -7,6 +7,8 @@ standardOutput: |+
 
   Elements by origin: 2 stated, 2 inferred, 0 decided, 1 without origin.
 
+  Elements by reading: 0 verified, 0 changed after they were verified, 10 not verified.
+
   ## 1. Outputs
 
   What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.

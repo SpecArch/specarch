@@ -21,6 +21,9 @@ type Withheld struct {
 	Sections  []string        // the sections that lost an element, in document order
 	Counts    map[string]int  // by section
 	ids       map[string]bool // the requirements and needs left out, by ID
+	// whole is the specification with what was left out. The digest a tick
+	// holds is of the whole element (ADR-262).
+	whole *yaml.Node
 }
 
 // Covers reports whether a pointer is at or under an element left out.
@@ -63,7 +66,7 @@ func (w *Withheld) Total() int {
 // an element left out. The nodes that stay are the specification's own,
 // so their pointers do not change.
 func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
-	w := &Withheld{Counts: map[string]int{}, ids: map[string]bool{}}
+	w := &Withheld{Counts: map[string]int{}, ids: map[string]bool{}, whole: root}
 	ids := w.ids
 	var find func(n *yaml.Node, path []string)
 	find = func(n *yaml.Node, path []string) {

@@ -16,6 +16,7 @@ import (
 	"github.com/SpecArch/specarch/internal/pdf"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
+	"github.com/SpecArch/specarch/internal/verified"
 )
 
 // SiteParts are what the html target shows that other generators make,
@@ -129,7 +130,10 @@ type site struct {
 	traced     *traced
 }
 
+// newSite starts the page. It shows no tick (ADR-262): the questions
+// document lists them, and a tick must not make the page out of date.
 func newSite(root *yaml.Node, relRoot string, impls []Implementation, state *State) *site {
+	root = verified.Without(root)
 	d := newDoc("html", root, relRoot, impls, state)
 	header := strings.TrimSpace(d.String())
 	d.Reset()

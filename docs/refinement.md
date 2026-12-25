@@ -420,8 +420,11 @@ version does not change while a specification is being written, and an
 approval must be void the moment a file changes. It is the SHA-256 of every
 `.yaml` file under the folder of the specification, in byte order of their
 paths relative to that folder. Each goes in as its path, a zero byte, its
-bytes and a zero byte. Any edit to any of those files, a comment included,
-voids the approval, and the approver reads and approves again.
+bytes and a zero byte. Two things of a file are left out: its problem marks,
+and the ticks of its elements (`verified`, ADR-262). They say what a run
+found and who read an element, not what was approved. Any other edit to any
+of those files, a comment included, voids the approval. The approver then
+reads and approves again.
 
 In the words of 29148, the approved specification is a baseline (clause 3, a
 formally approved version of a configuration item). Requirements validation

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: verify
+level: system
+scenario: red
+covers: [usage error, exit 2]
+given: "no --by"
+when: "verify is run with --name and a folder"
+then: "it says that --by is needed, prints how to use it, and exits 2"
+verifies: [SA-157]

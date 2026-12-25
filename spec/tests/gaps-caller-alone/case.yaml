@@ -7,6 +7,8 @@ standardOutput: |+
 
   **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
+  Elements by reading: 0 verified, 0 changed after they were verified, 16 not verified.
+
   ## 1. References to other specifications
 
   5 references name elements of other specifications and are not resolved in this run: the specification named is not given with this one, or the element is blocked there by a must question. Give the other specification in the same run to check them; until then they are gaps, not errors.

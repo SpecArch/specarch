@@ -106,7 +106,7 @@ func TestLockedFilesNamesAFolderThatCannotBeSearched(t *testing.T) {
 	if !errors.As(err, &le) || le.Path != "requirements" || le.Text != "permission denied" {
 		t.Errorf("LockedFiles gives %v; want a LockReadError of requirements with the text permission denied", err)
 	}
-	if _, err := FileDigest(file); err == nil || errors.Is(err, fs.ErrNotExist) {
+	if _, err := FileDigest(specDir, "requirements/loans.yaml"); err == nil || errors.Is(err, fs.ErrNotExist) {
 		t.Errorf("FileDigest gives %v; want an error that is not fs.ErrNotExist, so the scope lock does not say removed", err)
 	}
 }

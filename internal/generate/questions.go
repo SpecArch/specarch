@@ -361,6 +361,8 @@ func Questions(root *yaml.Node, relRoot string, impls []Implementation, state *S
 		stated, inferred, decided, none := originCounts(root)
 		d.para(fmt.Sprintf(tr("Elements by origin: %d stated, %d inferred, %d decided, %d without origin."), stated, inferred, decided, none))
 	}
+	reading := readingOf(root, d.withheld)
+	d.para(reading.count())
 	d.errorsSection()
 
 	opened := openedBy(root)
@@ -477,6 +479,7 @@ func Questions(root *yaml.Node, relRoot string, impls []Implementation, state *S
 	}
 
 	d.coverage(root, impls)
+	d.reading(reading)
 
 	d.section(tr("Outputs"))
 	d.para(tr("What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval."))

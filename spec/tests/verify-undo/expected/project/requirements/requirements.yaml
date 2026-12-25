@@ -1,0 +1,20 @@
+problem:
+  # Who said so is in the notes.
+  statement: Desk staff look for items by hand.
+
+stakeholders:
+  owner: { description: The product owner. }
+  system-analyst:
+    description: The person who reads each element.
+
+stakeholdersComplete: { by: owner, date: "2026-11-01" }
+requirements:
+  # The first one.
+  CASE-1:
+    verified: { by: owner, name: "Sam Sample", at: "2026-12-24T09:00:00+07:00", text: "dd545e62b493" }
+    statement: The desk shall list the items.   # short
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - The list shows each item.

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+covers: [exit 1]
+given: "ticks without a name, with a time that has no zone, with a short digest, with a field that is no field of a tick, an empty list, and a tick in a relation"
+when: "validate is run"
+then: "it reports schema at each of them and exits 1, in the Go build and the Swift build alike"
+verifies: [SA-157]

@@ -399,7 +399,8 @@ byte that a fragment cannot hold is percent-encoded, so
 `/paths/~1loans~1{loanId}` is `/paths/~1loans~1%7BloanId%7D`. A reader
 links to it with `#` and the id. A reader names the element by its
 pointer, shown beside its name. An element shows its Origin, Insight
-and Notes. A value that names an element links to it.
+and Notes. The page shows no tick of an element (ADR-262). A value that
+names an element links to it.
 
 The sections of the page hold these parts:
 

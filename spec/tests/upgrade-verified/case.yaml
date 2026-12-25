@@ -1,0 +1,17 @@
+arguments: [upgrade, project]
+exitStatus: 0
+standardOutput: |
+  project/design/design.yaml:3:5: x-verified -> verified
+  project/design/design.yaml:11:17: x-verified -> verified
+  project/design/design.yaml:13:12: x-verified -> verified
+  project/design/design.yaml:17:7: x-verified -> verified
+  project/requirements/requirements.yaml:3:3: x-verified -> verified
+  project/requirements/requirements.yaml:7:12: x-verified -> verified
+  project/requirements/requirements.yaml:9:5: x-verified -> verified
+  project/requirements/requirements.yaml:12:25: x-verified -> verified
+  project/requirements/requirements.yaml:16:5: x-verified -> verified
+  project/specarch.yaml:3:9: x-verified -> verified
+  project/tests/items-list-denied/test.yaml:1:1: x-verified -> verified
+  project/tests/items-list-succeeds/test.yaml:1:1: x-verified -> verified
+standardError: |
+  specarch upgrade: 12 changes made in 5 files, 0 steps left to the author

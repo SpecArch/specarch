@@ -78,7 +78,7 @@ requirements:
     priority: must
     status: accepted
     acceptance:
-      - generate on a specification with an approval record whose digest matches writes its files. After one byte of one file changes, it refuses. It then runs with --unapproved.
+      - generate on a specification with an approval record whose digest matches writes its files. After one byte of one file changes, outside a problem mark and a tick, it refuses. It then runs with --unapproved.
       - approve refuses while a configured document differs from what the specification generates, and writes records/approvals/<version>.yaml once the documents are current.
     verification: test
     needs: [NEED-8]
@@ -347,3 +347,18 @@ requirements:
     verification: test
     needs: [NEED-8]
     why: A person asked to approve an option by its ID alone cannot decide from the question. What each option leads to is written once, beside the question. So people review it with the specification, and everyone who asks tells it the same way (ADR-255).
+  SA-157:
+    statement: An element of a specification shall say who verified it and when, under the keyword verified. A tick gives the role, the name of the person, the date and time, and a digest of the element that the person read. specarch verify shall write and remove ticks and change nothing else in a file. specarch validate shall warn when an element changed after it was verified, and when the role is not a stakeholder. specarch gaps and the questions document shall show how many elements are verified, changed and not verified. A tick shall not void an approval.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - verify and then verify --undo leave every file of every example byte for byte the same.
+      - An approved specification stays approved after verify writes a tick on each element. A changed text voids the approval, and validate reports verified_changed at the element.
+      - A tick of a role that is not a stakeholder gets the warning verified_by. An element with no tick gets no problem line.
+      - gaps and the questions document count the elements verified, changed and not verified. When a tick exists, they list the elements by state, with the role, the name and the time of each tick.
+      - upgrade renames x-verified to verified at each element and keeps its fields. An x-verified that is not a tick is a step left to the author.
+      - Both validator builds print the same lines.
+    verification: test
+    needs: [NEED-8]
+    why: An analyst reads a specification one element at a time. The specification must show how far the reading is, who did it, and what changed after it (ADR-262).

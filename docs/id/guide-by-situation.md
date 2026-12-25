@@ -571,8 +571,19 @@ itu.
     specarch document brd --out docs spec
     specarch document requirements --format pdf,docx --out docs spec
     specarch document books --out docs/books spec
+    specarch verify --by librarian --name "Alex Example" --element "#/decisions/ADR-004" spec
+    specarch gaps spec
     specarch approve --dry-run --by librarian --session SES-1 spec
     specarch approve --by librarian --session SES-1 spec
+
+Orang yang membaca spesifikasi elemen demi elemen mencatat setiap elemen
+dengan `verify`. Perintah ini menulis satu baris ke dalam elemen, yaitu
+tick: role, nama, waktu dan digest dari teks yang dibaca. `gaps` menghitung
+elemen yang sudah diverifikasi, yang berubah sesudahnya, dan yang belum
+diverifikasi, lalu mendaftarnya. `validate` memberi peringatan
+`verified_changed` pada elemen yang berubah sesudah tick-nya.
+`verify --undo` menghapus tick. `approve` tidak meminta tick, dan tick tidak
+membatalkan penyetujuan.
 
 Catatan penyetujuan, `records/approvals/<versi>.yaml`, menyimpan digest
 setiap berkas, sehingga perubahan apa pun sesudahnya membatalkannya, dan
@@ -602,14 +613,15 @@ Sesudah disetujui, buku-buku itu memakai tanggal penyetujuan.
     specarch approve: version 0.1.0 of library/spec can be approved by librarian; nothing written (--dry-run)
 
 **Yang perlu diperhatikan.** Hanya kata orang itu sendiri yang menjalankan
-`approve`: agen bertanya dan berhenti. Penyetujuan adalah atas persis apa
+`approve` atau `verify`: agen bertanya dan berhenti. Penyetujuan adalah atas persis apa
 yang dibaca, seutuhnya. Sebagian spesifikasi tidak bisa disetujui. `diff`
 (`approve-again`) menekan biaya menyetujui lagi. Folder dengan perubahan
 yang belum di-commit mendapat penyetujuan tanpa commit, dengan satu baris di
 standard error yang menyebut alasannya.
 
 **Lebih dalam.** `docs/refinement.md` (Approval, The gate on code
-generation), `specarch help gaps`, `specarch help approve`.
+generation), `docs/conventions.md` (Verified elements), `specarch help gaps`,
+`specarch help verify`, `specarch help approve`.
 
 <!-- situation: building -->
 ## Membangun sistem dari spesifikasi

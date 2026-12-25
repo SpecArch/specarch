@@ -1,0 +1,8 @@
+requirements:
+  CASE-1:
+    verified: { by: owner, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "93fad44e15ba" }
+    statement: A member shall borrow at most five books at once.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [A sixth loan is refused., The page shows the fine of a late loan.]

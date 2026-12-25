@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: upgrade
+level: system
+scenario: golden
+given: "a 1.0.0 specification whose elements hold x-verified, in block and in flow form, one of them out of date, and a property with the name verified"
+when: "upgrade is run"
+then: "it renames x-verified to verified at each element, changes no field of it and not the property, and exits 0"
+verifies: [SA-157]

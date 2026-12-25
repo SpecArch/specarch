@@ -22,7 +22,9 @@ line's editor hint, `# yaml-language-server: $schema=`, to the 1.0
 schema of its kind. That is a release URL of SpecArch's repository at
 the program's release tag, or a relative path at the same folder. It
 renames at the key each key that 1.0.0 renamed: a role's `rows` to
-`rowPolicies` and the handover's `source` to `sourceDelivery`. The
+`rowPolicies` and the handover's `source` to `sourceDelivery`. It
+renames an element's `x-verified` to `verified` when it is a tick, and
+changes no field of it (ADR-262). The
 hint and the renamed keys move only in a file read as 1.0 after the
 move. A stage file or a test takes its root file's version line. Such
 a file is one the move rewrites, or one already on 1.0. It can also be
@@ -38,7 +40,9 @@ step is every error the specification would have on 1.0.0 that it does
 not have on its own version. Examples are a field, property or input
 named `caller` in a 0.1 or 0.2 file. A test a 0.1 file lacks, which
 specarch derive writes, is one too. Another is a role or a handover
-that gives both spellings of a renamed key. Another is a version line
+that gives both spellings of a renamed key. Another is an element's
+`x-verified` that is not a tick, or that is beside a `verified`, as
+`schema` at the key. Another is a version line
 the move leaves off 1.0.0, as `meta_model_version` at the line. That
 is one missing, or one that is not a string, such as an unquoted 0.3
 the parser reads as a number. It is also a string that is neither an
@@ -55,8 +59,9 @@ the changes and prints the same lines. A tree already on 1.0.0 with no
 deprecated key prints nothing and exits 0, so a second run changes
 nothing. Each module of an estate is upgraded as its own
 specification. A module on 0.3 references one on 1.0.0 as it
-references one on 0.3. Writing a file changes the specification, so an
-approval of it no longer holds.
+references one on 0.3. A new version line, hint or key changes the
+specification, so an approval of it no longer holds. The rename of
+`x-verified` alone keeps the approval.
 
 ## Arguments
 
@@ -86,5 +91,5 @@ A usage message on a usage error, the reason on an unreadable path or a file tha
 ## Exit status
 
 - 0: every change the move names was made, or with --dry-run can be made, and no step is left to the author.
-- 1: a step is left to the author. Then: Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again.
+- 1: a step is left to the author. Then: Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write an x-verified as a tick with by, name, at and text or take it out, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again.
 - 2: usage error, a path that could not be read or written, or a version --to names that this program does not write. Then: Read the reason on standard error; correct the command line or the path it names, and run it again.

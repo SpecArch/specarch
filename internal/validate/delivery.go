@@ -18,6 +18,7 @@ import (
 	"github.com/SpecArch/specarch/internal/metamodel"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
+	"github.com/SpecArch/specarch/internal/verified"
 )
 
 // The delivery modes (ADR-259, ADR-260): simplified scrum for a product
@@ -337,7 +338,7 @@ func LockedFiles(specDir string, stages []string) ([]LockedFile, error) {
 			if !strings.HasSuffix(de.Name(), ".yaml") {
 				return nil
 			}
-			dg, err := FileDigest(p)
+			dg, err := FileDigest(specDir, relOf(p))
 			if err != nil {
 				return &LockReadError{Path: relOf(p), Text: spec.PlainIOError(err)}
 			}
@@ -352,14 +353,15 @@ func LockedFiles(specDir string, stages []string) ([]LockedFile, error) {
 	return out, nil
 }
 
-// FileDigest is sha256: and the SHA-256 of a file without its problem
-// marks, as the approval digest takes each file.
-func FileDigest(p string) (string, error) {
-	data, err := os.ReadFile(p)
+// FileDigest is sha256: and the SHA-256 of a specification's file without
+// its problem marks and its ticks, as the approval digest takes each file.
+// rel is its path relative to the specification's folder, with slashes.
+func FileDigest(specDir, rel string) (string, error) {
+	data, err := os.ReadFile(filepath.Join(specDir, filepath.FromSlash(rel)))
 	if err != nil {
 		return "", err
 	}
-	sum := sha256.Sum256(source.StripMarks(data))
+	sum := sha256.Sum256(verified.Strip(filepath.ToSlash(filepath.Clean(rel)), source.StripMarks(data)))
 	return "sha256:" + hex.EncodeToString(sum[:]), nil
 }
 
@@ -678,7 +680,7 @@ func (rc *recordChecks) checkScopeLock(recs []*record) {
 			if why == "" {
 				continue
 			}
-			got, err := FileDigest(filepath.Join(rc.specDir, filepath.FromSlash(p)))
+			got, err := FileDigest(rc.specDir, p)
 			switch {
 			case errors.Is(err, fs.ErrNotExist):
 				r.c.warn(pathNode, ptr, RuleScopeLock, "%s is locked by %s (%s, %s) and is removed, %s; restore the file, or raise a change request", p, id, g.Name, dateText(date), why)

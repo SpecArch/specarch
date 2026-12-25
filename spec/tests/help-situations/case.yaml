@@ -71,8 +71,10 @@ standardOutput: |
     generate.
 
   [approving] Approving the specification
-    Questions answered, documents read. Run specarch document, then the
-    person runs specarch approve --by <role> --session <ID>. A role never
+    Questions answered, documents read. Run specarch document. A person who
+    reads element by element runs specarch verify --by <role> --name
+    <person>, and specarch gaps shows how far the reading is. Then the
+    person who decides runs specarch approve --by <role> --session <ID>. A role never
     heard is refused, the session names where it read the documents, and
     the record holds the digest and commit. Topic: gaps.
 

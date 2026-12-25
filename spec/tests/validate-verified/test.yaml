@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a specification with a good tick in most elements, none in two, a requirement whose text changed after both of its ticks, a tick of a role that is no stakeholder, a changed test, and a comment and a key order that changed after a tick"
+when: "validate is run"
+then: "it warns verified_changed at each tick of the changed elements and verified_by at the unknown role, says nothing of the elements with no tick or with another layout, and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-157]

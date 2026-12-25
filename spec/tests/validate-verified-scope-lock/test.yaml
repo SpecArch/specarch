@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a waterfall project with the sign-off of a gate that locks the requirements stage, a tick in each element of the locked files that was written after the sign-off, and one locked file whose text changed too"
+when: "validate is run"
+then: "it warns scope_lock at the file whose text changed and at no file that has only ticks, and exits 0, in the Go build and the Swift build alike"
+verifies: [SA-157]

@@ -14,8 +14,11 @@ text `document questions` writes, from its title. It gives the counts
 by priority. It gives the decisions each stakeholder must take and the
 material each must provide; a material question counts only as the
 second. It gives the elements by origin when the specification tracks
-it. When the specification has errors, it gives them, one problem line
-each. Then come the decision questions of what could be read. They go
+it. It gives how many elements are verified, changed after they were
+verified, and not verified (ADR-262). When the specification has a
+tick, tables list the elements of each state, with the role, the
+person and the time of each tick. When the specification has errors,
+it gives them, one problem line each. Then come the decision questions of what could be read. They go
 in groups by stage in life-cycle order, and within a stage by priority
 then ID. Then come the material questions in a group of their own,
 Material to provide, in the same order (ADR-120). Each question gives

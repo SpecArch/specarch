@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-262:
+    title: Each element says who verified it and when, under the keyword verified inside the element; a tick is on one line, an approval's digest leaves it out, and a changed text makes it out of date
+    status: accepted
+    date: "2026-12-26"
+    context: |
+      A system analyst reads a specification element by element. SpecArch
+      had no place to write that a person read one element and found it
+      right. `specarch approve` approves the whole specification at once.
+      The `verification` of a requirement says how the product is tested.
+      `signoff` accepts the installed system. A design page wrote the tick
+      as an extension, `x-verified`, with a role, a name, a time and a
+      digest of the element. The extension had one more problem. The digest
+      of an approval read every byte of every file, so a tick after an
+      approval voided it, though no content changed.
+      The owner asked on 2026-12-25 for the keyword, "including the name of
+      who verified and when". On the same day the owner decided that
+      `specarch approve` does not ask for ticks.
+    decision: |
+      1. The keyword `verified` holds one tick, or a list with one tick per
+         role. A tick has four fields, all required. `by` is a stakeholder,
+         by key. `name` is the person. `at` is the date and time with its
+         time zone. `text` is the digest of what the person read.
+      2. An element is each entry of a section of named entries, each
+         section that is one object, `info`, and each operation of a path.
+         The `sources`, `menus` and `questions` are sections of named
+         entries. A relation, a constraint, a message and a nested menu
+         entry are not elements. Their element's tick covers them. An
+         implementation file has no ticks.
+      3. `text` is the first 12 hexadecimal digits of a SHA-256. The digest
+         covers the element as `specarch model` prints it, in the canonical
+         form of RFC 8785 (ADR-138), without `verified` and `x-verified`.
+         So a comment, the order of keys or a quoting style does not change
+         it. The element is the merged one. A role holds the row policies
+         that `tenant` adds, so a change of `tenant` changes those roles.
+      4. `specarch verify` writes and removes ticks by position in the
+         text. The tick is the element's first key, on one line. Nothing
+         else in the file changes. Before it writes, it reads its result
+         again. It writes only when the result without the ticks has the
+         same bytes and the same content as the file without the ticks.
+      5. The digest of an approval, and the digest of each file that a gate
+         locks, leave out `verified` and `x-verified` at an element's own
+         level. A property or a field with the name `verified` is content
+         and stays in the digest. A file that the parser cannot read whole
+         goes into the digest as it is.
+      6. `specarch validate` warns when `text` is not the digest of the
+         element now (`verified_changed`). It warns when `by` is not a
+         stakeholder (`verified_by`). An element with no tick is no
+         problem. `specarch diff` does not compare ticks.
+      7. `specarch gaps` and the questions document count the elements
+         verified, changed and not verified. When the specification has a
+         tick, they list the elements with who and when. In a document for
+         everyone, an internal element is not counted and not named. No
+         other document shows a tick, the html page included. The html page
+         gives the line of each problem in its file. A tick above a problem
+         moves that line, as a comment does.
+      8. `specarch upgrade` renames `x-verified` to `verified` at an
+         element. It does not calculate a digest again. An `x-verified`
+         that is not a tick, or one beside a `verified`, is a step left to
+         the author.
+    why: |
+      A tick inside the element is where the reader sees it, and it moves
+      with the element. The digest of the content makes a tick honest: it
+      says which text the person read, so a later change shows. SpecArch
+      names roles and not persons in the other records of a specification.
+      The owner asked for the name here, since a tick is the statement of
+      one person about one text.
+      The approval leaves the ticks out for the same reason that it leaves
+      the problem marks out (ADR-066). The tick says who read the content.
+      It is not the content.
+      RFC 8785 exists so that two programs write one value with the same
+      bytes. A page, the Go build and the Swift build can then calculate
+      the same digest.
+    alternatives:
+      - option: Keep the ticks in one record beside the specification, as an approval is
+        why: |
+          The element would not show its tick. A renamed or moved element
+          would lose it. The record keeps the element's file unchanged for
+          each tick, and that is the cost of the decision taken.
+      - option: Make a tick a condition of approve, as a setting
+        why: |
+          The owner decided on 2026-12-25 to leave it out. gaps shows the
+          approver how many elements are verified. The setting can come
+          later, and nothing here prevents it.
+      - option: Take the digest of the element's text in the file
+        why: |
+          A comment or a new line break would then make a tick out of date.
+          The person read the meaning, not the layout.
+      - option: Calculate the digest again when upgrade renames x-verified
+        why: |
+          upgrade would then state that the person read the text of today.
+          Only the person can state that.
+      - option: Report an element with no tick
+        why: |
+          A specification is never complete, and a new one has no tick. A
+          warning at each element would hide the other problems.
+    consequences: |
+      A specification has one more line for each tick, and a pull request
+      shows it. An approval that was made with `x-verified` in the files
+      needs one new approval, since its digest held those lines. A program
+      that writes `x-verified` with another JSON form than RFC 8785 gets
+      `verified_changed` after the upgrade, and the person verifies again.
+      SpecArch gives no meaning to an `x-` key in 1.x. `x-verified` is the
+      one exception, and `specarch validate` still reads nothing in it.
+      A tick on `info` is out of date at each new version. A file on a
+      meta-model before 1.0.0 has no `verified`, and `specarch verify`
+      names `specarch upgrade`.
+    weighs: [QG-2, QG-3]
+    satisfies: [SA-157]
+    restsOn: [ADR-066, ADR-138, ADR-224]

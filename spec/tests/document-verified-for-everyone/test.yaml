@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with a tick in each element, an internal relation inside an entity, an internal requirement, and one element whose text changed after its tick"
+when: "document questions is run with --audience external"
+then: "it counts and lists the entity as verified, since its state is of the whole element, does not count or name the internal requirement, and exits 0"
+verifies: [SA-157]

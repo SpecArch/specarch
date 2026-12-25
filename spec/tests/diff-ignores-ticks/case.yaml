@@ -1,0 +1,6 @@
+arguments: [diff, old/spec, new/spec]
+exitStatus: 0
+standardOutput: |
+  patch changed #/requirements/CASE-1
+standardError: |
+  specarch diff: 1 element changed, 0 errors, 0 warnings

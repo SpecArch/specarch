@@ -33,8 +33,8 @@ who approved, the date and the session given with `--session`. It
 holds the documents that were current and the digest of the
 specification's files. The digest is the SHA-256 of every `.yaml` file
 under its folder, in byte order of their relative paths. Each file
-goes in as its path, a zero byte, its bytes without its problem marks,
-and a zero byte. The record also holds the commit the folder is at,
+goes in as its path, a zero byte, its bytes without its problem marks
+and without its ticks, and a zero byte. The record also holds the commit the folder is at,
 when the folder is inside a git repository and every file under it is
 committed. So `diff` between that commit and the working tree later
 shows the approver only what changed (ADR-224). A folder with changes
@@ -43,7 +43,8 @@ Without `--session` it warns on standard error that the approval names
 no session, and still writes the record. A later change to any of
 those files voids the approval, and `generate` says so. A problem
 mark, a line that starts with `# specarch-problem:` (ADR-066), is not
-a change.
+a change. A tick, the `verified` or `x-verified` of an element, is not
+a change either (ADR-262).
 
 ## Arguments
 

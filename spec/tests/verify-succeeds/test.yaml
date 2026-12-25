@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: verify
+level: system
+scenario: golden
+given: "a specification with comments, elements on one line, a test in its own file, a property with the name verified, and a requirement that owner verified"
+when: "verify is run with --by, --name and --at"
+then: "it writes one tick into each element as its first key, makes a list of the two ticks of the requirement, changes nothing else, and exits 0"
+verifies: [SA-157]

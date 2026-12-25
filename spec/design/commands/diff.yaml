@@ -7,7 +7,8 @@ commands:
       has them. A specification with errors is compared as far as it can be
       read, and the command then exits 1 (ADR-065). Then it lists every
       element added, changed or removed between them, one line each in
-      pointer order. A line is `<impact> <added|changed|removed> <pointer>`.
+      pointer order. It does not compare ticks, the `verified` or
+      `x-verified` of an element (ADR-262). A line is `<impact> <added|changed|removed> <pointer>`.
       For a changed element of the public interface, the change that decided
       the impact follows. The impact follows Semantic Versioning. An element
       inside the system is patch whatever happens to it. On the public

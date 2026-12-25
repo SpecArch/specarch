@@ -186,7 +186,9 @@ situation.
   recommend 2: it is what members have lived with, and it changes no code.
   Which do you choose?"
 - Approving a specification: `specarch approve --by <stakeholder>` records a
-  person's approval, so only that person's word runs it.
+  person's approval, so only that person's word runs it. The same holds for
+  `specarch verify --by <stakeholder> --name <person>`, which records that
+  the person read an element and found it right.
 - Generating a draft with --unapproved for anything that will be used, and
   overwriting a file built by hand.
 - Any error the agent cannot settle from the specification and its sources,
@@ -549,6 +551,12 @@ Error codes of --json:
   exit 1: at least one input has an error.
   exit 2: usage error, a path could not be read, or a folder holds no
   specification, no implementation file and no estate.
+- `specarch verify [--by <by>] [--name <name>] [--at <at>] [--element <element>]... [--undo] [--dry-run] <paths>...`
+  Record in each element who verified it and when, or remove that record.
+  exit 0: every element named has the tick, or with --undo no longer has it.
+  exit 1: an element was not written, --element names no element of the
+  specification, or the specification is on a meta-model before 1.0.0.
+  exit 2: usage error, or a file that could not be read or written.
 - `specarch version`
   Print the program version and the meta-model versions it reads.
   exit 0: printed.

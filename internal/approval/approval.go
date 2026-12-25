@@ -21,6 +21,7 @@ import (
 	"github.com/SpecArch/specarch/internal/disk"
 	"github.com/SpecArch/specarch/internal/metamodel"
 	"github.com/SpecArch/specarch/internal/source"
+	"github.com/SpecArch/specarch/internal/verified"
 )
 
 // Record is one approval.
@@ -78,7 +79,8 @@ func Name(version string) string {
 // folder, taken in byte order of their paths relative to that folder, each
 // as its path, a zero byte, its bytes and a zero byte. A file's problem
 // marks are left out: they say what a run found, not what was approved, so
-// writing or removing them never voids an approval.
+// writing or removing them never voids an approval. So are the ticks of its
+// elements, which say who read what was approved (ADR-262).
 func Digest(specDir string) (string, error) {
 	var paths []string
 	err := filepath.WalkDir(specDir, func(p string, d fs.DirEntry, err error) error {
@@ -119,7 +121,7 @@ func Digest(specDir string) (string, error) {
 		}
 		h.Write([]byte(k))
 		h.Write([]byte{0})
-		h.Write(source.StripMarks(data))
+		h.Write(verified.Strip(k, source.StripMarks(data)))
 		h.Write([]byte{0})
 	}
 	return "sha256:" + hex.EncodeToString(h.Sum(nil)), nil

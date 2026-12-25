@@ -125,7 +125,18 @@ func runUpgrade(args []string, stdout, stderr io.Writer) int {
 			fmt.Fprintf(stderr, "specarch upgrade: cannot read %s: %s\n", f.path, spec.PlainIOError(err))
 			return 2
 		}
-		cs := upgrade.Changes(filepath.ToSlash(f.path), d, f.kind, version, f.current)
+		rel, err := filepath.Rel(f.dir, f.path)
+		if err != nil {
+			fmt.Fprintf(stderr, "specarch upgrade: cannot read %s: %v\n", f.path, err)
+			return 2
+		}
+		rel = filepath.ToSlash(rel)
+		cs := upgrade.Changes(filepath.ToSlash(f.path), rel, d, f.kind, version, f.current)
+		for _, st := range upgrade.LeftTicks(rel, d, f.kind, f.current) {
+			l := []validate.Diagnostic{{File: f.path, Line: st.Line, Column: st.Column, Severity: validate.Error, Path: st.Pointer, Rule: validate.RuleSchema, Message: st.Message}}
+			(&validate.Placer{Dir: f.dir}).Place(l)
+			left = append(left, l...)
+		}
 		if st, ok := upgrade.Left(d, f.kind); ok {
 			l := []validate.Diagnostic{{File: f.path, Line: st.Line, Column: st.Column, Severity: validate.Error, Path: st.Pointer, Rule: validate.RuleMetaModelVersion, Message: st.Message}}
 			(&validate.Placer{Dir: f.dir}).Place(l)

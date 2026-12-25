@@ -8,7 +8,8 @@ specarch upgrade.
   specarch upgrade <folder>             make the changes
 
 It rewrites only the version lines, editor hints and renamed keys, in
-place. It keeps comments, order and quoting byte for byte. What it
+place. It renames an element's x-verified to verified and keeps what it
+says. It keeps comments, order and quoting byte for byte. What it
 cannot do mechanically it lists as a step left to the author, one
 problem line each, and exits 1. A second run changes nothing.
 

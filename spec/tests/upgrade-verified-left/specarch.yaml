@@ -1,0 +1,11 @@
+specarch: "1.0.0"
+info: { x-verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8" }, title: Case, version: 1.0.0 }
+stakeholders:
+  owner:
+    x-verified: yes, by Sam
+    description: The product owner.
+  analyst:
+    x-verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8" }
+    verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8" }
+    description: The analyst.
+stakeholdersComplete: { by: owner, date: "2026-11-01" }

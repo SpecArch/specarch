@@ -1,0 +1,8 @@
+arguments: [upgrade, --dry-run, .]
+exitStatus: 1
+standardOutput: |
+  specarch.yaml:2:9: x-verified -> verified
+  specarch.yaml:5:5: error: /stakeholders/owner/x-verified: schema: x-verified is not a tick, so specarch upgrade does not rename it to verified; write it with by, a stakeholder, name, the person, at, a date and time with its time zone, and text, 12 hexadecimal digits, or take it out [schema@specarch.yaml#/stakeholders/owner/x-verified]
+  specarch.yaml:8:5: error: /stakeholders/analyst/x-verified: schema: the element has verified too, so specarch upgrade does not rename x-verified; keep one of them [schema@specarch.yaml#/stakeholders/analyst/x-verified]
+standardError: |
+  specarch upgrade: 1 change to make in 1 file, 2 steps left to the author

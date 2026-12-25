@@ -11,12 +11,12 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"unicode/utf8"
 
 	"go.yaml.in/yaml/v3"
 
 	"github.com/SpecArch/specarch/internal/metamodel"
 	"github.com/SpecArch/specarch/internal/source"
+	"github.com/SpecArch/specarch/internal/verified"
 )
 
 // Kind is what a file of a specification holds, which says which version
@@ -80,8 +80,10 @@ var releaseURL = regexp.MustCompile(`^(https://raw\.githubusercontent\.com/SpecA
 // move only in a file read as 1.0 after the move, since an earlier schema
 // refuses the new keys. Of a file the parser reads only in part, the
 // entries it read are edited; validate's problem at the parser's position
-// is the step left to the author.
-func Changes(path string, data []byte, kind Kind, program string, specCurrent bool) []Change {
+// is the step left to the author. rel is the file's path relative to its
+// specification's folder, with slashes, which says where a root file's or
+// a fragment's elements are.
+func Changes(path, rel string, data []byte, kind Kind, program string, specCurrent bool) []Change {
 	var out []Change
 	doc := source.Parse(data)
 	var root *yaml.Node
@@ -114,6 +116,14 @@ func Changes(path string, data []byte, kind Kind, program string, specCurrent bo
 		}
 		if c, ok := keyChange(path, data, source.Child(root, "handover"), metamodel.SourceDeliveryOldKey, metamodel.SourceDeliveryKey); ok {
 			out = append(out, c)
+		}
+		for _, o := range verified.OldOnes(rel, root) {
+			if o.Why != "" {
+				continue
+			}
+			if c, ok := keyChange(path, data, o.Node, verified.OldKey, verified.Key); ok {
+				out = append(out, c)
+			}
 		}
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].offset < out[j].offset })
@@ -189,6 +199,23 @@ func Left(data []byte, kind Kind) (Step, bool) {
 	return Step{Line: n.Line, Column: n.Column, Pointer: at, Message: "the version line " + f.Key + " is " + strconv.Quote(n.Value) + ", which specarch upgrade does not move: it moves " + moved + " to " + metamodel.Current + " and leaves 1.0.x as it is; give the version the file is written in" + again}, true
 }
 
+// LeftTicks are the steps the move leaves at the x-verified of a root
+// file's or a fragment's elements: one that is not a tick, and one beside
+// a verified (ADR-262).
+func LeftTicks(rel string, data []byte, kind Kind, specCurrent bool) []Step {
+	doc := source.Parse(data)
+	if !specCurrent || kind != Root && kind != Fragment || doc.Root == nil {
+		return nil
+	}
+	var out []Step
+	for _, o := range verified.OldOnes(rel, doc.Root) {
+		if o.Why != "" {
+			out = append(out, Step{Line: o.Key.Line, Column: o.Key.Column, Pointer: o.Pointer, Message: o.Why})
+		}
+	}
+	return out
+}
+
 // hint is the change of the first line's editor hint to the 1.0 schema of
 // its kind: a release URL of SpecArch's repository moves to the program's
 // tag, and a relative path keeps its folder.
@@ -217,11 +244,11 @@ func hint(path string, data []byte, program string) (Change, bool) {
 
 // scalarChange rewrites a scalar value to value, keeping its quoting.
 func scalarChange(path string, data []byte, n *yaml.Node, value string) (Change, bool) {
-	at, ok := offsetOf(data, n.Line, n.Column)
+	at, ok := source.OffsetOf(data, n.Line, n.Column)
 	if !ok {
 		return Change{}, false
 	}
-	old := token(data[at:])
+	old := source.TokenAt(data[at:])
 	if old == "" {
 		return Change{}, false
 	}
@@ -243,11 +270,11 @@ func keyChange(path string, data []byte, obj *yaml.Node, old, key string) (Chang
 	if k == nil || source.Child(obj, key) != nil {
 		return Change{}, false
 	}
-	at, ok := offsetOf(data, k.Line, k.Column)
+	at, ok := source.OffsetOf(data, k.Line, k.Column)
 	if !ok {
 		return Change{}, false
 	}
-	text := token(data[at:])
+	text := source.TokenAt(data[at:])
 	if text != old && text != `"`+old+`"` && text != "'"+old+"'" {
 		return Change{}, false // not the key as written: one the reader added
 	}
@@ -256,72 +283,6 @@ func keyChange(path string, data []byte, obj *yaml.Node, old, key string) (Chang
 		next = text[:1] + key + text[:1]
 	}
 	return Change{File: path, Line: k.Line, Column: k.Column, Old: text, New: next, offset: at}, true
-}
-
-// offsetOf is the byte offset of a line and a column counted in
-// characters, both from 1.
-func offsetOf(data []byte, line, column int) (int, bool) {
-	at := 0
-	for l := 1; l < line; l++ {
-		i := bytes.IndexByte(data[at:], '\n')
-		if i < 0 {
-			return 0, false
-		}
-		at += i + 1
-	}
-	for c := 1; c < column; c++ {
-		if at >= len(data) || data[at] == '\n' {
-			return 0, false
-		}
-		_, size := utf8.DecodeRune(data[at:])
-		at += size
-	}
-	return at, at < len(data)
-}
-
-// token is the scalar that starts the text: a double-quoted one with its
-// escapes, a single-quoted one with its doubled quotes, or a plain one up
-// to the space, comment, colon or flow indicator that ends it.
-func token(text []byte) string {
-	if len(text) == 0 {
-		return ""
-	}
-	switch text[0] {
-	case '"':
-		for i := 1; i < len(text); i++ {
-			switch text[i] {
-			case '\\':
-				i++
-			case '"':
-				return string(text[:i+1])
-			case '\n':
-				return ""
-			}
-		}
-		return ""
-	case '\'':
-		for i := 1; i < len(text); i++ {
-			if text[i] == '\'' {
-				if i+1 < len(text) && text[i+1] == '\'' {
-					i++
-					continue
-				}
-				return string(text[:i+1])
-			}
-			if text[i] == '\n' {
-				return ""
-			}
-		}
-		return ""
-	}
-	end := len(text)
-	for i, b := range text {
-		if b == '\n' || b == '\r' || b == ',' || b == '}' || b == ']' || b == ' ' && i+1 < len(text) && text[i+1] == '#' || b == ':' && (i+1 == len(text) || text[i+1] == ' ' || text[i+1] == '\n') {
-			end = i
-			break
-		}
-	}
-	return strings.TrimRight(string(text[:end]), " \t")
 }
 
 // Apply makes the changes of one file to its text. The changes are the

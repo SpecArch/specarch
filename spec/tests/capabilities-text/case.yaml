@@ -124,6 +124,10 @@ standardOutput: |
         format, or list what moving them changes.
     specarch validate <paths>...
         Check specifications and implementation files.
+    specarch verify [--by <by>] [--name <name>] [--at <at>]
+      [--element <element>]... [--undo] [--dry-run] <paths>...
+        Record in each element who verified it and when, or remove that
+        record.
     specarch version
         Print the program version and the meta-model versions it reads.
 

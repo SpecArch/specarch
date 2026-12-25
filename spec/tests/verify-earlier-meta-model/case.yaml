@@ -1,0 +1,5 @@
+arguments: [verify, --by, owner, --name, Alex Example, --at, "2026-12-25T23:50:00+07:00", project]
+exitStatus: 1
+standardOutput: ""
+standardError: |
+  specarch verify: project/specarch.yaml is on meta-model 0.3, which has no verified; run specarch upgrade project, and verify again

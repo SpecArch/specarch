@@ -133,6 +133,7 @@ var commandFiles = map[string][]string{
 	"model.go":       {"model"},
 	"plan.go":        {"plan"},
 	"upgrade.go":     {"upgrade"},
+	"verify.go":      {"verify"},
 	"try.go":         {"try"},
 	"problems.go":    {"document"},
 	"site.go":        {"document"},

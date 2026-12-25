@@ -197,10 +197,10 @@ locked:
 ```
 
 - `signoff.by` is a stakeholder role: the owner, or the client's named
-  person as a role. The tool never holds a person's name.
+  person as a role. A sign-off holds no person's name.
 - `locked.files` holds one digest for each file. The digest is the
-  SHA-256 of the file without its problem marks, as the approval digest
-  is. The path is relative to the specification's folder.
+  SHA-256 of the file without its problem marks and its ticks, as the
+  approval digest is. The path is relative to the specification's folder.
 
 The rule `gate_signoff` gives a warning at a sign-off when:
 

@@ -80,6 +80,8 @@ const (
 	RuleNeed                    Rule = "need"
 	RuleStakeholder             Rule = "stakeholder"
 	RuleStakeholdersUnconfirmed Rule = "stakeholders_unconfirmed"
+	RuleVerifiedChanged         Rule = "verified_changed"
+	RuleVerifiedBy              Rule = "verified_by"
 	RuleSource                  Rule = "source"
 	RuleSourceClause            Rule = "source_clause"
 	RuleEnvironment             Rule = "environment"
@@ -287,6 +289,8 @@ var Rules = []Rule{
 	RuleNeed,
 	RuleStakeholder,
 	RuleStakeholdersUnconfirmed,
+	RuleVerifiedChanged,
+	RuleVerifiedBy,
 	RuleSource,
 	RuleSourceClause,
 	RuleEnvironment,

@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+commands:
+  verify:
+    summary: Record in each element who verified it and when, or remove that record
+    description: |
+      Writes a tick, the keyword `verified`, into each element of the
+      specifications given, or into each element that `--element` names. A
+      tick is one line: the role (`--by`), the person (`--name`), the date
+      and time (`--at`), and the digest of the element (ADR-262). It is the
+      element's first key. Nothing else in the file changes, comments and
+      order included.
+
+      An element has one tick per role. With the tick of a second role,
+      `verified` becomes a list. A role that verifies an element again
+      replaces its own tick. A tick with the same role, the same name and
+      the digest of the element now stays as it is, with its time. So a
+      second run changes nothing.
+
+      `--undo` removes ticks. Without `--by` it removes the ticks of every
+      role. With `--by` it removes that role's ticks, and with `--name`
+      only those of that person. It removes no `x-verified`. When a file
+      had no tick before, verify and then `--undo` leave it byte for byte
+      as it was.
+
+      It verifies a specification with errors too, since a person can read
+      one element while another is wrong. It writes a tick of a role that
+      is not a stakeholder and warns on standard error, as validate then
+      does. It does not write into an element that it cannot change by one
+      line. That is an element in a file that the parser cannot read whole.
+      It is also an element written as an alias, or one with an anchor that
+      another place reads. An element with an `x-verified` is one too, since
+      `specarch upgrade` moves that first. It names each such element and
+      writes the others.
+      A specification on a meta-model before 1.0.0 has no `verified`, so
+      verify refuses it and names `specarch upgrade`.
+    permission: public
+    arguments:
+      - name: paths
+        description: Folders holding specifications, searched as validate searches them.
+        required: true
+        repeatable: true
+        schema: { type: string }
+    options:
+      by:
+        description: The role that verified, a stakeholder by key. Required without --undo.
+        schema: { type: string, pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$" }
+      name:
+        description: The name of the person who verified. Required without --undo.
+        schema: { type: string, minLength: 1 }
+      at:
+        description: The date and time of the verification with its time zone, as 2026-12-25T23:50:00+07:00. Now when not given.
+        schema: { type: string, format: date-time }
+      element:
+        description: "An element by its #/ pointer, such as #/decisions/ADR-7 or #/info; repeatable. Every element when not given."
+        schema: { type: array, items: { type: string, pattern: "^#/" } }
+      undo:
+        description: Remove ticks and write none.
+        schema: { type: boolean, default: false }
+      dry-run:
+        description: Write nothing; print each file it would write, as would write <path>.
+        schema: { type: boolean, default: false }
+    reads:
+      - { path: "{paths}", description: The specifications. }
+    writes:
+      - { path: "the root file, the stage files and the test files of each specification", description: "The ticks of the elements, in place; nothing with --dry-run, and no other file." }
+    standardOutput: "With --dry-run, each file it would write, one line each."
+    standardError: A usage message on a usage error, each element it did not write and why, a warning when the role is not a stakeholder, and the count of elements per specification.
+    exitCodes:
+      "0": every element named has the tick, or with --undo no longer has it
+      "1": "an element was not written, --element names no element of the specification, or the specification is on a meta-model before 1.0.0"
+      "2": usage error, or a file that could not be read or written
+    remedies:
+      "1": "Correct the element or the pointer that standard error names, or run specarch upgrade, and run it again. The elements already written stay as they are."
+      "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
+    satisfies: [SA-157]
+    why: |
+      A person who reads a specification needs one step to say "I read this
+      one, and it is right". The command calculates the digest, so nobody
+      writes one by hand. It edits the text at a position, since a file
+      that a program writes anew loses its comments and its layout. Then a
+      reviewer sees one new line for each tick and nothing else.

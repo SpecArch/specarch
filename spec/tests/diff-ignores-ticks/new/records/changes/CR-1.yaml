@@ -1,0 +1,15 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-1
+title: Count the items
+raisedBy: owner
+raised: "2026-12-24"
+phase: production
+cause: changed
+type: additive
+urgency: normal
+reason: Staff count the items by hand.
+affects: { changes: ["#/requirements/CASE-1"] }
+impact: patch
+decision: { by: owner, date: "2026-12-24", outcome: approved, why: The desk needs the count. }
+status: approved

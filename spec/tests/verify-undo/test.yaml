@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: verify
+level: system
+scenario: golden
+given: "a specification with a tick of system-analyst in each element, a second tick of owner in one requirement, and an x-verified in one entity"
+when: "verify is run with --undo and --by system-analyst"
+then: "it removes the ticks of system-analyst, leaves the tick of owner and the x-verified, and exits 0"
+verifies: [SA-157]

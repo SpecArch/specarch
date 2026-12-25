@@ -1,0 +1,25 @@
+specarch: "1.0.0"
+info: { verified: [], title: Case, version: 1.0.0 }
+stakeholders:
+  owner:
+    verified: { by: owner, at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8" }
+    description: The product owner.
+  analyst:
+    verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00", text: "4c6b29bc4db8" }
+    description: The analyst.
+  reviewer:
+    verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00+07:00", text: "4c6b" }
+    description: The reviewer.
+  tester:
+    verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8", note: seen }
+    description: The tester.
+stakeholdersComplete: { by: owner, date: "2026-11-01" }
+entities:
+  Item:
+    type: object
+    properties:
+      id: { type: string, maxLength: 36 }
+    required: [id]
+    primaryKey: [id]
+    relations:
+      box: { target: Item, kind: many-to-one, via: id, verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8" } }

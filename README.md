@@ -96,6 +96,11 @@ twelfth month:
 - **Complexity that needs a reason.** The `technology_unjustified` warning
   marks a framework an implementation file brings in that no element of the
   design needs, no idiom approves and no decision justifies.
+- **Reading, element by element.** `specarch verify --by <role> --name
+  <person>` records in each element who read it and found it right, and
+  when. `specarch validate` warns when the element changes after that, and
+  `specarch gaps` counts the elements verified, changed and not verified. A
+  tick never voids an approval.
 - **Sign-off by role.** `specarch approve --by <role>` records an approval
   only from a known stakeholder that the records show was heard. It needs no
   errors, no open `must` or `should` question and current documents.
@@ -499,6 +504,7 @@ repository's history.
 | `decision why` | prints the chain of decisions a decision rests on, earliest first | `specarch decision why ADR-004 examples/library-lending/spec` |
 | `decision rests` | prints the decisions that rest on a decision, nearest first | `specarch decision rests ADR-001 examples/library-lending/spec` |
 | `log` | records what a stakeholder said, as a communication record; an option not given comes back as the question to ask | `specarch log --dry-run --direction in --from member --to librarian --at 2026-10-09T10:15:00Z --channel call --type request --words "May I keep the book a week longer?" --form summary --recorded-by librarian examples/library-lending/spec` |
+| `verify` | records in each element, or in each one `--element` names, who verified it and when; `--undo` takes the record out | `specarch verify --dry-run --by librarian --name "Alex Example" --element "#/decisions/ADR-004" examples/library-lending/spec` |
 | `approve` | records that the documents were read and the specification is approved, in the session `--session` names | `specarch approve --by library-board --session SES-1 examples/library-lending/spec` |
 
 **Produce from the specification**
@@ -749,7 +755,8 @@ severity, rule, message and id. The next run takes out every such line and
 writes the marks of what it finds. So a fixed problem loses its mark and
 nothing else in the file changes. `extract` and `merge` mark the trees they
 write in the same way, and `derive` the drafts it writes. A mark is not part
-of what is approved: writing or removing one never voids an approval.
+of what is approved: writing or removing one never voids an approval. The
+same holds for a tick, which `specarch verify` writes.
 
 ## From an old document to code
 

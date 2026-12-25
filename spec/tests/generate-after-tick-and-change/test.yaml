@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: red
+given: "the specification of generate-after-tick, with the text of one verified element changed"
+when: "generate openapi is run without --unapproved"
+then: "the approval no longer holds, so it writes nothing, says that the specification changed after the approval, and exits 1"
+verifies: [SA-157]

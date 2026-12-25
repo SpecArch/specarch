@@ -1,0 +1,9 @@
+arguments: [verify, --by, reader, --name, Alex Example, --at, "2026-12-25T23:50:00+07:00", --element, "#/entities/Item", --element, "#/requirements/CASE-9", --element, "#/permissions/items.write", --element, "#/problem", project]
+exitStatus: 1
+standardOutput: ""
+standardError: |
+  specarch verify: warning: reader is not a stakeholder of project, so validate warns at each of its ticks (verified_by); add it under stakeholders
+  specarch verify: #/requirements/CASE-9 of project was not written: it is no element of the specification; an element is an entry of a section, a section that is one object, info or an operation
+  specarch verify: #/entities/Item of project was not written: it holds x-verified; run specarch upgrade, which moves it to verified
+  specarch verify: #/permissions/items.write of project was not written: it is written as an alias (*), so a tick would stand at the anchor's element too
+  specarch verify: project: 1 element verified, 0 verified before by the same person and not changed

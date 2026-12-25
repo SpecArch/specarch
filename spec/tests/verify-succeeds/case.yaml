@@ -1,0 +1,5 @@
+arguments: [verify, --by, system-analyst, --name, Alex Example, --at, "2026-12-25T23:50:00+07:00", project]
+exitStatus: 0
+standardOutput: ""
+standardError: |
+  specarch verify: project: 12 elements verified, 0 verified before by the same person and not changed

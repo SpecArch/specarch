@@ -43,6 +43,7 @@ func (c *checker) checkRequirementsStage(d *design) {
 		}
 	}
 	c.checkStakeholdersComplete(d)
+	c.checkVerified(d)
 	c.checkDeliveryMode(d)
 	c.checkIntent(d)
 }

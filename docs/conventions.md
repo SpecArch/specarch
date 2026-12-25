@@ -611,6 +611,45 @@ did not take. Each is an `option` with `why` it was not taken, after MADR's
 considered options. A decision that justifies a binding the design does not
 need names at least one (`technology_unjustified`, ADR-231).
 
+## Verified elements
+
+An element may say who read it and found it right, and when, under the
+keyword `verified` (ADR-262):
+
+    decisions:
+      ADR-7:
+        verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8" }
+        title: ...
+
+This line is a tick. It has four fields, and all of them are required:
+
+- `by`: the role, a stakeholder by key. Another key gets a warning
+  (`verified_by`).
+- `name`: the name of the person.
+- `at`: the date and time, with the time zone.
+- `text`: the digest of what the person read. It is the first 12
+  hexadecimal digits of the SHA-256 of the element in the canonical JSON of
+  RFC 8785, without `verified` and `x-verified`. The element is the one that
+  `specarch model` prints. So a comment, the order of keys or a quoting
+  style does not change the digest.
+
+`verified` is a list when more than one role verified the element, one tick
+per role. An element is `info`, each entry of a section of named entries,
+each section that is one object, and each operation of a path. A relation, a
+constraint, a message and a nested menu entry are not elements: the tick of
+their element covers them. A file under `implementation/` has no ticks.
+
+`specarch verify --by <role> --name <person> <folder>` writes the ticks, of
+every element or of each one that `--element` names by its pointer.
+`--undo` takes them out. Nothing else in a file changes. When an element
+changes after its tick, `specarch validate` warns `verified_changed`: the
+person reads the element and verifies it again. An element with no tick gets
+no warning. `specarch gaps` and the questions document count the elements
+verified, changed and not verified, and list them once there is a tick. A
+tick is not part of what is approved or locked, so it voids no approval and
+no scope lock. `specarch diff` does not compare ticks. `specarch upgrade`
+renames an `x-verified` that holds a tick to `verified`.
+
 ## Change records
 
 Describe a change for review as a list of departures and then one record for
@@ -1029,6 +1068,7 @@ redefined.
 | `glossary`, `assumptions`, `constraints` (top level) | SpecArch, after ISO/IEC/IEEE 29148 | 9.2.3, 9.5.19 and 9.6.16 of the standard; arc42 sections 2 and 12 |
 | `satisfies`, `verifies` | SpecArch, after SysML and 29148 6.5 | the satisfy and verify relations from a design element or a test to a requirement |
 | `why`, `cites`, `source`, `clause`, `says` | SpecArch | the rationale and the citations every element may carry; 29148 (5.2.8) names rationale and source as attributes |
+| `verified`, `by`, `name`, `at`, `text` (of a tick) | SpecArch, with the digest over RFC 8785's canonical JSON | who read the element and found it right, when, and the digest of what the person read; a list with one tick per role (ADR-262) |
 | `primaryKey`, `relations`, `constraints`, `stateField`, `transitions` | SpecArch | data-model concepts JSON Schema has no words for |
 | `where` (of a unique constraint) | SpecArch, after PostgreSQL's partial index and SQL Server's filtered index | the records a unique constraint holds among; ISO SQL leaves indexes out, so no standard names it |
 | `enabledBy` | SpecArch | the boolean setting that switches an operation, command or page on |
@@ -3583,8 +3623,9 @@ validate checks every approval record's `session` the same way. Without
 `--session` approve warns that the approval names no session, and writes the
 record. The digest is the SHA-256 of every `.yaml` file under the
 specification's folder, in byte order of their relative paths. Each file
-counts as its path, a zero byte, its bytes and a zero byte. Any later change
-to one of those files voids the approval. The commit is the one the folder
+counts as its path, a zero byte, its bytes and a zero byte, without its
+problem marks and the ticks of its elements. Any later change to one of
+those files voids the approval; a mark or a tick does not. The commit is the one the folder
 was at. It is written when the folder is in a git repository with every file
 under it committed. So `specarch diff` between that commit and the working
 tree shows the next round's approver only what changed (ADR-224).

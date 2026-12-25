@@ -1,0 +1,22 @@
+problem:
+  # Who said so is in the notes.
+  x-verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "3bfdc53d9998" }
+  statement: Desk staff look for items by hand.
+
+stakeholders:
+  owner: { x-verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "f99ba56de072" }, description: The product owner. }
+  system-analyst:
+    x-verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "78a67c97a5e2" }
+    description: The person who reads each element.
+
+stakeholdersComplete: { x-verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "09fee93c9aa8" }, by: owner, date: "2026-11-01" }
+requirements:
+  # The first one.
+  CASE-1:
+    x-verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "dd545e62b493" }
+    statement: The desk shall list and count the items.   # short
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - The list shows each item.

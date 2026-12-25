@@ -545,11 +545,20 @@ for use may be generated only from a specification that person approved.
     specarch document brd --out docs spec
     specarch document requirements --format pdf,docx --out docs spec
     specarch document books --out docs/books spec
+    specarch verify --by librarian --name "Alex Example" --element "#/decisions/ADR-004" spec
+    specarch gaps spec
     specarch approve --dry-run --by librarian --session SES-1 spec
     specarch approve --by librarian --session SES-1 spec
 
+A person who reads the specification element by element records each one
+with `verify`. It writes one line into the element, a tick: the role, the
+name, the time and a digest of what the person read. `gaps` counts the
+elements verified, changed after that, and not verified, and lists them.
+`validate` warns `verified_changed` at an element that changed after its
+tick. `verify --undo` takes a tick out. `approve` does not ask for ticks.
+
 The approval record, `records/approvals/<version>.yaml`, holds the digest of
-every file, so any later change voids it. It also holds the commit that it
+every file, so any later change voids it. A tick does not. It also holds the commit that it
 was made at when every file is committed. `approve` refuses a specification
 with errors, with an open must or should question, or whose documents differ
 from what it says now. It also refuses a role that was never heard. No
@@ -572,14 +581,15 @@ Once approved, the books carry the approval's date.
     would write library/records/approvals/0.1.0.yaml
     specarch approve: version 0.1.0 of library/spec can be approved by librarian; nothing written (--dry-run)
 
-**What to watch for.** Only the person's own word runs `approve`: an agent
-asks and stops. An approval is of exactly what was read, whole. You cannot
+**What to watch for.** Only the person's own word runs `approve` or
+`verify`: an agent asks and stops. An approval is of exactly what was read, whole. You cannot
 approve a part of a specification. `diff` keeps the cost of approving again
 down (`approve-again`). A folder with changes not committed gets an approval
 without a commit, with a line on standard error saying why.
 
 **Deeper.** `docs/refinement.md` (Approval, The gate on code generation),
-`specarch help gaps`, `specarch help approve`.
+`docs/conventions.md` (Verified elements), `specarch help gaps`,
+`specarch help verify`, `specarch help approve`.
 
 <!-- situation: building -->
 ## Building the system from the specification

@@ -16,6 +16,7 @@ import (
 	"github.com/SpecArch/specarch/internal/semver"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
+	"github.com/SpecArch/specarch/internal/verified"
 )
 
 // Change is one element that differs between the two versions.
@@ -173,7 +174,7 @@ func Compare(oldRoot, newRoot *yaml.Node) []Change {
 		case b == nil:
 			out = append(out, Change{Pointer: p, What: "removed", Impact: pick(isPublic, semver.Major)})
 		default:
-			av, bv := source.ValueOf(a), source.ValueOf(b)
+			av, bv := unticked(a), unticked(b)
 			if reflect.DeepEqual(av, bv) {
 				continue
 			}
@@ -196,6 +197,17 @@ func Compare(oldRoot, newRoot *yaml.Node) []Change {
 		}
 	}
 	return out
+}
+
+// unticked is an element's value without its ticks: who verified it is no
+// change of it (ADR-262).
+func unticked(n *yaml.Node) any {
+	v := source.ValueOf(n)
+	if m, ok := v.(map[string]any); ok {
+		delete(m, verified.Key)
+		delete(m, verified.OldKey)
+	}
+	return v
 }
 
 func pick(isPublic bool, impact int) int {

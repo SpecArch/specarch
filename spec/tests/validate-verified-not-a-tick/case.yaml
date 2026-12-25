@@ -1,0 +1,12 @@
+arguments: [validate, .]
+exitStatus: 1
+standardOutput: |
+  specarch.yaml:2:7: warning: /info: delivery_mode_missing: the specification names no delivery mode, and the tool does not pick one; add info.deliveryMode: scrum for a product the team owns, or waterfall for a client project with gates and change requests [delivery_mode_missing@specarch.yaml#/info]
+  specarch.yaml:2:19: error: /info/verified: schema: this list is empty; give at least one item, or leave the key out where that is allowed [schema@specarch.yaml#/info/verified]
+  specarch.yaml:5:15: error: /stakeholders/owner/verified: schema: name is missing; add it here [schema@specarch.yaml#/stakeholders/owner/verified]
+  specarch.yaml:8:50: error: /stakeholders/analyst/verified/at: schema: 2026-12-25T23:50:00 is not a valid date-time (write it as "YYYY-MM-DDThh:mm:ss+hh:mm", an instant with its offset); correct it [schema@specarch.yaml#/stakeholders/analyst/verified/at]
+  specarch.yaml:11:85: error: /stakeholders/reviewer/verified/text: schema: "4c6b" does not have the right form; it must be the pattern ^[0-9a-f]{12}$ [schema@specarch.yaml#/stakeholders/reviewer/verified/text]
+  specarch.yaml:14:107: error: /stakeholders/tester/verified/note: schema: note is not a key this object can have; remove it or correct its spelling [schema@specarch.yaml#/stakeholders/tester/verified/note]
+  specarch.yaml:25:66: error: /entities/Item/relations/box/verified: schema: verified is not a key this object can have; remove it or correct its spelling [schema@specarch.yaml#/entities/Item/relations/box/verified]
+standardError: |
+  specarch: 1 input checked: 6 errors, 1 warning

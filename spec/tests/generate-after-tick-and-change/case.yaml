@@ -1,0 +1,6 @@
+arguments: [generate, openapi, --out, out, project]
+exitStatus: 1
+standardOutput: ""
+standardError: |
+  specarch generate: project is not approved: the approval of 2026-12-24 by owner no longer matches the files; read the documents and run specarch approve --by <stakeholder> project, or pass --unapproved for a draft
+plugins: [openapi]

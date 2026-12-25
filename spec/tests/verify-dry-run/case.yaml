@@ -1,0 +1,6 @@
+arguments: [verify, --by, system-analyst, --name, Alex Example, --at, "2026-12-25T23:50:00+07:00", --element, "#/paths/~1items/get", --dry-run, project]
+exitStatus: 0
+standardOutput: |
+  would write project/design/design.yaml
+standardError: |
+  specarch verify: project: 1 element verified, 0 verified before by the same person and not changed; nothing written (--dry-run)

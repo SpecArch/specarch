@@ -107,7 +107,11 @@ exist hold them, and 1.0.0 changes no file that it does not have to.
   rules out. What 1.0.0 accepts is the floor of what is valid for the whole
   1.x. Such a bug is fixed as a warning (below).
 - **The extension keys**: a key starting with `x-` is allowed everywhere,
-  as today, and is never given a meaning by SpecArch.
+  as today, and is never given a meaning by SpecArch. There is one
+  exception, `x-verified` at an element (ADR-262): `specarch upgrade`
+  renames it to `verified`, and an approval leaves it out as it leaves out
+  `verified`. `specarch validate` reads nothing in it, so a file that uses
+  the key for something else stays valid.
 - **The problems' identity**: a rule's name (`meta_model_version`,
   `test_case_missing`) is never given a second meaning; a message's
   wording may change, since nothing should parse it.

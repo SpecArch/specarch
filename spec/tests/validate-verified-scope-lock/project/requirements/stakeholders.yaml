@@ -1,0 +1,7 @@
+problem:
+  verified: { by: owner, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "d76dd02af04c" }
+  statement: The client's desk staff track loans on paper, so fines are missed.
+stakeholders:
+  owner: { verified: { by: owner, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "f99ba56de072" }, description: The product owner. }
+  client-sponsor: { verified: { by: owner, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "8d9289c34b62" }, description: The client's named person who signs the gates off. }
+stakeholdersComplete: { verified: { by: owner, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "09fee93c9aa8" }, by: owner, date: "2026-11-01" }

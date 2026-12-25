@@ -1,0 +1,28 @@
+entities:
+  Item:
+    x-verified: { by: owner, name: "Sam Sample", at: "2026-12-24T09:00:00+07:00", text: "000000000000" }
+    type: object
+    properties:
+      id: { type: string, maxLength: 36 }
+      verified: { type: boolean, description: "The desk checked the item, which is no tick." }
+    required: [id, verified]
+    primaryKey: [id]
+permissions:
+  items.read: { verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "12ec65cadc2b" }, description: See items. }
+roles:
+  staff: { verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "c8e4e00735a5" }, description: Desk staff., permissions: [items.read] }
+paths:
+  /items:
+    get:
+      verified: { by: system-analyst, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "1b71f485cc37" }
+      operationId: listItems
+      summary: List items
+      permission: items.read
+      satisfies: [CASE-1]
+      listOf: { entity: Item, pageSize: { default: 20, maximum: 100 } }
+      responses:
+        "200":
+          description: The items.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/entities/Item" } }

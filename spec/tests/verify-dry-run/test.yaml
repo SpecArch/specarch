@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: verify
+level: system
+scenario: golden
+given: "a specification with no tick"
+when: "verify is run with --dry-run and one --element"
+then: "it prints the file that it would write, writes nothing, and exits 0"
+verifies: [SA-157]

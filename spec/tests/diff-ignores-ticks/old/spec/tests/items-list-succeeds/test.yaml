@@ -1,0 +1,7 @@
+operation: listItems
+level: system
+scenario: golden
+given: a caller with items.read
+when: listItems is called
+then: it answers 200
+verifies: [CASE-1]

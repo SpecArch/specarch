@@ -33,4 +33,5 @@ standardOutput: |
   skills/specarch/references/try.md: missing; run specarch skill --out skills without --check
   skills/specarch/references/upgrade.md: missing; run specarch skill --out skills without --check
   skills/specarch/references/validate.md: missing; run specarch skill --out skills without --check
+  skills/specarch/references/verify.md: missing; run specarch skill --out skills without --check
   skills/specarch/references/version.md: missing; run specarch skill --out skills without --check

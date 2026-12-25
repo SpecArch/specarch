@@ -1,0 +1,7 @@
+operation: listItems
+level: system
+scenario: red
+covers: [denied without items.read]
+given: a caller without items.read
+when: listItems is called
+then: it is refused

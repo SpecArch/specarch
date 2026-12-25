@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: diff
+level: system
+scenario: golden
+given: "two versions of a specification whose new one has a tick in each element and one requirement changed, which its release covers"
+when: "diff is run"
+then: "it lists the changed requirement and no other element, and exits 0"
+verifies: [SA-157]

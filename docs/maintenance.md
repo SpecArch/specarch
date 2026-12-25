@@ -278,7 +278,8 @@ system, so any change to it is `patch`.
 
 A public element that is added is `minor` and one that is removed is
 `major`. A public element that changes takes the largest impact of its
-changes, each found by these rules, in this order:
+changes, each found by these rules, in this order. A tick, the `verified`
+or `x-verified` of an element, is no change: it says who read the element.
 
 | Change | Impact |
 |---|---|

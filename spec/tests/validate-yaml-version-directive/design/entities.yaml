@@ -1,0 +1,10 @@
+entities:
+  Loan:
+    description: One copy lent to a member.
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+      plain: { $ref: "#/enums/Plain" }
+      kept: { $ref: "#/enums/Kept" }
+    required: [id, plain]
+    primaryKey: [id]

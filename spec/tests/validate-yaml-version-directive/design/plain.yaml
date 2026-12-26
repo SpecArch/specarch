@@ -1,0 +1,4 @@
+%YAML 1.2
+---
+enums:
+  Plain: { type: string, enum: [a], description: An enum that parses. }

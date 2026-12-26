@@ -1,0 +1,13 @@
+arguments: [validate, .]
+exitStatus: 1
+standardOutput: |
+  design/below.yaml:3:5: error: /enums/Below: schema: this is empty (null), but an object is expected here [schema@design/below.yaml#/enums/Below]
+  design/commented.yaml:2:5: error: /enums/Commented: schema: this is empty (null), but an object is expected here [schema@design/commented.yaml#/enums/Commented]
+  design/quoted.yaml:2:5: error: /enums/Quoted: schema: this is empty (null), but an object is expected here [schema@design/quoted.yaml#/enums/Quoted]
+  design/several.yaml:2:5: error: /enums/First: schema: this is empty (null), but an object is expected here [schema@design/several.yaml#/enums/First]
+  design/several.yaml:3:5: error: /enums/Second: schema: this is empty (null), but an object is expected here [schema@design/several.yaml#/enums/Second]
+  design/several.yaml:4:9: error: /enums/Colon: schema: this is empty (null), but an object is expected here [schema@design/several.yaml#/enums/Colon]
+  design/spaced.yaml:2:5: error: /enums/Spaced: schema: this is empty (null), but an object is expected here [schema@design/spaced.yaml#/enums/Spaced]
+  design/unread.yaml:2:5: error: /enums/Unread: schema: this is empty (null), but an object is expected here [schema@design/unread.yaml#/enums/Unread]
+  design/unread.yaml:3:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is left out until it parses [yaml_syntax@design/unread.yaml#/enums]
+  specarch.yaml:1:1: warning: /stakeholders: stakeholders_unconfirmed: the specification lists no stakeholders, so no role has confirmed that the list is complete; list under stakeholders every role with an interest in the system, then add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]

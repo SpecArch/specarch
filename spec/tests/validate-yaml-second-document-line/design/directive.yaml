@@ -1,0 +1,7 @@
+enums:
+  Third: { type: string, enum: [a], description: An enum that parses. }
+...
+%YAML 1.1
+---
+# a note
+entities: {}

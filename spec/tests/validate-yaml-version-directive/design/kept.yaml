@@ -1,0 +1,11 @@
+# a note
+%YAML  1.2 # the version
+%TAG !e! tag:example.com,2000:
+---
+enums:
+  Kept:
+    type: string
+    enum: [a]
+    description: "The text stays:
+%YAML 1.2
+      and is no directive."

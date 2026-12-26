@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+covers: [exit 1]
+given: "six files of enums, in which a key is written with a ? and has no value: with a comment after it, in quotes at the end of the file, before blank lines and a comment, on the line below its ?, before a line that does not parse, and twice in one enums section before a key that ends with a colon"
+when: "validate is run"
+then: "both builds report each empty value at its own key, and not at the text after the key; they report the empty value of the key with a colon after its colon; and validate exits 1"
+verifies: [SA-51]

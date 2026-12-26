@@ -1,0 +1,4 @@
+enums:
+  First: { type: string, enum: [a], description: An enum that parses. }
+---
+entities: {}

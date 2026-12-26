@@ -3,11 +3,11 @@ package extract
 import (
 	"bytes"
 	"fmt"
+	"io"
 	"os"
 	"reflect"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/ledongthuc/pdf"
 )
@@ -159,15 +159,64 @@ func TestPDFTableOverPages(t *testing.T) {
 	}
 }
 
+// pdfStructVisits counts the entries of a crafted tree that are read,
+// at the file and not in the walk, so that a read the walk does not
+// count is counted here. The library reads an object again from its
+// offset each time a reference to it is resolved, so a read that starts
+// at the offset of an object is one entry visited.
+type pdfStructVisits struct {
+	file    io.ReaderAt
+	cost    map[int64]int // the units of each object, by its offset
+	largest int           // the units of the largest object
+	entries int           // the entries visited
+	units   int           // what they cost, in the units of pdfStructBudget
+	// visited, when given, is called after each entry.
+	visited func()
+}
+
+func (c *pdfStructVisits) ReadAt(p []byte, off int64) (int, error) {
+	if units, ok := c.cost[off]; ok {
+		c.entries++
+		c.units += units
+		if c.visited != nil {
+			c.visited()
+		}
+	}
+	return c.file.ReadAt(p, off)
+}
+
+// past says whether the entries visited cost more than a walk of the
+// given budget may read. Four entries are allowed above the budget: the
+// catalog and the tree's root, read before the walk starts; the entry
+// that uses up the budget; and the K of the element the walk is then in.
+func (c *pdfStructVisits) past(budget int) bool {
+	return c.units > budget+4*c.largest
+}
+
 // pdfStructReader builds a PDF of the given objects, the first the
 // catalog, and opens it.
 func pdfStructReader(t *testing.T, objects []string) *pdf.Reader {
 	t.Helper()
+	r, _ := pdfStructCountedReader(t, objects)
+	return r
+}
+
+// pdfStructCountedReader is pdfStructReader with the count of the
+// entries read from the file after it is opened.
+func pdfStructCountedReader(t *testing.T, objects []string) (*pdf.Reader, *pdfStructVisits) {
+	t.Helper()
+	// The library writes a dictionary with no space inside its brackets,
+	// and the budget counts the size of what it writes.
+	written := strings.NewReplacer("<< ", "<<", " >>", ">>")
+	visits := &pdfStructVisits{cost: map[int64]int{}}
 	var b strings.Builder
 	b.WriteString("%PDF-1.7\n")
 	var offsets []int
 	for i, o := range objects {
 		offsets = append(offsets, b.Len())
+		units := 1 + len(written.Replace(o))/pdfStructUnit
+		visits.cost[int64(b.Len())] = units
+		visits.largest = max(visits.largest, units)
 		fmt.Fprintf(&b, "%d 0 obj\n%s\nendobj\n", i+1, o)
 	}
 	xref := b.Len()
@@ -177,25 +226,62 @@ func pdfStructReader(t *testing.T, objects []string) *pdf.Reader {
 	}
 	fmt.Fprintf(&b, "trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", len(objects)+1, xref)
 	data := []byte(b.String())
-	r, err := pdf.NewReader(bytes.NewReader(data), int64(len(data)))
+	visits.file = bytes.NewReader(data)
+	r, err := pdf.NewReader(visits, int64(len(data)))
 	if err != nil {
 		t.Fatal(err)
 	}
-	return r
+	visits.entries, visits.units = 0, 0
+	return r, visits
 }
 
 // pdfStructOverBudget reads the tables of a crafted tree and wants none,
-// over the budget, within a few seconds.
+// over the budget, with no more entries visited than the budget allows.
+// The count and not the time is checked, so a busy machine gives the
+// same result. A walk that goes past the budget is stopped there: it
+// could run for hours.
 func pdfStructOverBudget(t *testing.T, objects []string) {
 	t.Helper()
-	r := pdfStructReader(t, objects)
-	start := time.Now()
+	r, visits := pdfStructCountedReader(t, objects)
+	visits.visited = func() {
+		if visits.past(pdfStructBudget) {
+			t.Fatalf("the walk visited %d entries of %d units and did not stop; want it to stop at the budget of %d units", visits.entries, visits.units, pdfStructBudget)
+		}
+	}
 	tables, over := pdfStructTables(r)
 	if !over || tables != nil {
 		t.Errorf("got %d tables, over %v; want none, over the budget", len(tables), over)
 	}
-	if d := time.Since(start); d > 10*time.Second {
-		t.Errorf("the walk took %v", d)
+	t.Logf("%d entries visited, %d units", visits.entries, visits.units)
+}
+
+// pdfStructWide is a K that lists one reference 2000 times.
+func pdfStructWide(ref string) string {
+	return "[" + strings.TrimSpace(strings.Repeat(ref+" ", 2000)) + "]"
+}
+
+// TestPDFStructBudgetCount checks the count that the budget tests rest
+// on: of one tree, a walk that keeps to a budget is not past it, and a
+// walk given twice that budget is.
+func TestPDFStructBudgetCount(t *testing.T) {
+	const budget = 10000
+	for _, c := range []struct {
+		given int
+		past  bool
+	}{{budget, false}, {2 * budget, true}} {
+		r, visits := pdfStructCountedReader(t, []string{
+			"<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 3 0 R >>",
+			"<< /Type /Pages /Kids [] /Count 0 >>",
+			"<< /Type /StructTreeRoot /K 4 0 R >>",
+			"<< /S /Div /K " + pdfStructWide("4 0 R") + " >>",
+		})
+		root := r.Trailer().Key("Root").Key("StructTreeRoot")
+		if _, over := pdfStructTablesFrom(root, c.given); !over {
+			t.Errorf("a walk given %d units is not over its budget", c.given)
+		}
+		if got := visits.past(budget); got != c.past {
+			t.Errorf("a walk given %d units visited %d entries of %d units: past a budget of %d is %v, want %v", c.given, visits.entries, visits.units, budget, got, c.past)
+		}
 	}
 }
 
@@ -219,15 +305,12 @@ func TestPDFStructBudget(t *testing.T) {
 // tree is a Div among the document's elements, one a table whose row
 // lists a cell 2000 times and whose cell lists itself 2000 times.
 func TestPDFStructBudgetWide(t *testing.T) {
-	wide := func(ref string) string {
-		return "[" + strings.TrimSpace(strings.Repeat(ref+" ", 2000)) + "]"
-	}
 	t.Run("Div", func(t *testing.T) {
 		pdfStructOverBudget(t, []string{
 			"<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 3 0 R >>",
 			"<< /Type /Pages /Kids [] /Count 0 >>",
 			"<< /Type /StructTreeRoot /K 4 0 R >>",
-			"<< /S /Div /K " + wide("4 0 R") + " >>",
+			"<< /S /Div /K " + pdfStructWide("4 0 R") + " >>",
 		})
 	})
 	t.Run("TableCell", func(t *testing.T) {
@@ -236,8 +319,8 @@ func TestPDFStructBudgetWide(t *testing.T) {
 			"<< /Type /Pages /Kids [] /Count 0 >>",
 			"<< /Type /StructTreeRoot /K 4 0 R >>",
 			"<< /S /Table /K 5 0 R >>",
-			"<< /S /TR /K " + wide("6 0 R") + " >>",
-			"<< /S /TD /K " + wide("6 0 R") + " >>",
+			"<< /S /TR /K " + pdfStructWide("6 0 R") + " >>",
+			"<< /S /TD /K " + pdfStructWide("6 0 R") + " >>",
 		})
 	})
 }

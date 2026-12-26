@@ -1,0 +1,5 @@
+enums:
+  "a: 1
+---
+entities:
+  Loan: 3

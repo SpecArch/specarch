@@ -1,0 +1,64 @@
+specarchImplementation: "1.0.0"
+info: { title: Lockers in Go, version: 1.0.0 }
+implements: { file: specarch.yaml, version: 1.0.0 }
+stack: { language: { name: Go, version: "1.27" } }
+mappings:
+  '#/paths/~1lockers~1count/get':
+    target: api.Count
+    handler:
+      commit: 9f0e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e
+      depth: 3
+      functions:
+        - name: api.Count
+          file: api/handlers.go
+          firstLine: 3
+          lastLine: 8
+          steps: []
+          source: |-
+            // Count answers how many lockers there are.
+            func Count(aepr *Request) error {
+            	aepr.WriteResponseAsJSON(200, nil, 12)
+
+            	return nil
+            }
+    origin: stated
+    cites:
+      - { source: code, clause: 'api/handlers.go:3', says: 'The handler Count, followed into 1 function.' }
+  '#/paths/~1ping/get':
+    target: api.Ping
+    handler:
+      commit: 9f0e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e
+      depth: 3
+      functions:
+        - name: api.Ping
+          file: api/handlers.go
+          firstLine: 10
+          lastLine: 13
+          steps: []
+          source: |-
+            // Ping answers that the service is up.
+            func Ping(aepr *Request) error {
+            	return nil
+            }
+    origin: stated
+    cites:
+      - { source: code, clause: 'api/handlers.go:10', says: 'The handler Ping, followed into 1 function.' }
+  '#/paths/~1lockers~1reset/post':
+    target: api.Reset
+    handler:
+      commit: 9f0e8d7c6b5a4f3e2d1c0b9a8f7e6d5c4b3a2f1e
+      depth: 3
+      functions:
+        - name: api.Reset
+          file: api/handlers.go
+          firstLine: 17
+          lastLine: 20
+          steps: []
+          source: |-
+            // Reset clears the lockers.
+            func Reset(aepr *Request) error {
+            	return nil
+            }
+    origin: stated
+    cites:
+      - { source: code, clause: 'api/handlers.go:17', says: 'The handler Reset, followed into 1 function.' }

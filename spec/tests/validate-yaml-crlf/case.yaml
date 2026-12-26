@@ -1,0 +1,9 @@
+arguments: [validate, .]
+exitStatus: 1
+standardOutput: |
+  design/crlf.yaml:3:5: error: /enums/Two: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is kept by its name only until it parses [yaml_syntax.14e2bf7d@design/crlf.yaml#/enums/Two]
+  design/crlf.yaml:4:5: error: /enums/Two: yaml_syntax: a value starts with a character YAML keeps for itself, such as @, ` or %, or with a tab; quote the value, or put spaces in place of the tab; the other entries of the file are read, and this one is kept by its name only until it parses [yaml_syntax.dbcb9f7a@design/crlf.yaml#/enums/Two]
+  design/crlf.yaml:7:5: error: /enums/Listed: schema: this is an array, but an object is expected here [schema@design/crlf.yaml#/enums/Listed]
+  design/crlf.yaml:8:7: error: /enums/Listed/0: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is kept by its name only until it parses [yaml_syntax@design/crlf.yaml#/enums/Listed/0]
+  design/crlf.yaml:13:10: error: /enums/Partly/enum: yaml_syntax: the [ that starts on this line is not closed; close it with ], and separate its items with commas; the other entries of the file are read, and this one is kept by its name only until it parses [yaml_syntax@design/crlf.yaml#/enums/Partly/enum]
+  specarch.yaml:1:1: warning: /stakeholders: stakeholders_unconfirmed: the specification lists no stakeholders, so no role has confirmed that the list is complete; list under stakeholders every role with an interest in the system, then add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]

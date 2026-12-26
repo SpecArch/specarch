@@ -6,3 +6,5 @@
 spec/tests/validate-yaml-*/design/breaks.yaml -text
 spec/tests/validate-yaml-*/design/crlf.yaml -text
 spec/tests/validate-yaml-*/design/return.yaml -text
+# The line ends of this source file are what its case tests.
+spec/tests/validate-handler-source-crlf/testdata/code/api/handlers.go -text

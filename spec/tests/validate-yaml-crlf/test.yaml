@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+covers: [exit 1]
+given: "a file of enums that does not parse and whose lines end with a carriage return and a line feed: an enum that holds two broken lines and is followed by an empty line, an enum that is a list whose - stands alone on its line and whose item is broken, an enum with an empty line in it and a list that is not closed, and an enum that parses; and an entity that refers to two of the enums"
+when: "validate is run"
+then: "both builds read the file entry by entry, as they read it with a line feed only: they report yaml_syntax at the line and the pointer of each broken entry, report the list beside the syntax error in it, report nothing of the two references, and exit 1"
+verifies: [SA-51]

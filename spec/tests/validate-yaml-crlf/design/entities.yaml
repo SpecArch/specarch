@@ -1,0 +1,9 @@
+entities:
+  Loan:
+    type: object
+    description: A loan that names two enums of the broken file.
+    primaryKey: [id]
+    properties:
+      id: { type: string, format: uuid }
+      whole: { $ref: '#/enums/Whole' }
+      two: { $ref: '#/enums/Two' }

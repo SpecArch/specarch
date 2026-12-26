@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a source file of Go whose lines end with a carriage return and a line feed, and an implementation file whose handler records hold the source of three of its functions with a line feed only: one still at its lines, one whose source has moved down by two lines, and one whose third line has changed"
+when: "validate is run"
+then: "both builds read the lines of the source file as they read them with a line feed only: they say nothing of the function still at its lines, warn handler_source that the moved function's source is now at its new lines, warn that the changed function's lines no longer hold its source and name its third line, and exit 0"
+verifies: [SA-34]

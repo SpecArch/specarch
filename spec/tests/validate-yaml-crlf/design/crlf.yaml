@@ -1,0 +1,14 @@
+enums:
+  Two:
+    "a: 1
+    @b: 2
+
+  Listed:
+    -
+      "c: 1
+  Partly:
+    type: string
+    description: An enum with one line that does not parse.
+
+    enum: [a
+  Whole: { type: string, enum: [a], description: An enum that parses. }

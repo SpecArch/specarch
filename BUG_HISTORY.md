@@ -2157,3 +2157,29 @@ as an entry, and a second document is an error at its marker.
 The changes
 are in `internal/validate/file.go` and `internal/source/readable.go`, and in
 `Checker.swift` and `Readable.swift` of the Swift build.
+
+## BUG-083 — The SVG writer can give a coordinate another value on amd64 than on arm64
+
+- Reported: 2026-12-26, found during the work on BUG-081, against 1.9.0
+- Closed: 2026-12-26, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-083`
+
+`num` in `internal/diagram/svg.go` writes each number of the workflow SVG and
+of the entity SVG of the html page. It rounded a number to two decimals in
+one step, as the PDF writer did before BUG-081. So a coordinate on a tie of
+the second decimal could get one value on an arm64 machine and another on an
+amd64 machine. No committed file showed the difference, because today's
+drawings have no coordinate on such a tie.
+
+Expected: the same bytes on each machine (ADR-261, point 7).
+
+To repeat: calculate `21.9*0.75 + 220.6` with one rounding (`math.FMA`) and
+with two. The exact value is the tie `237.025`. `num` gave `237.03` for the
+first and `237.02` for the second.
+
+Cause: Go calculates `x*y + z` with one rounding on arm64 and with two on
+amd64, so the last bits put a tie on one side or on the other.
+
+Fix: `num` rounds to six decimals first and then to two, and a tie goes away
+from zero. The test is `internal/diagram/num_test.go`, which calculates each
+coordinate in both ways on any machine.

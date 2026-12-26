@@ -67,7 +67,11 @@ decisions:
       7. The html site writes the drawing of internal/diagram as its
          entity SVG. The workflow SVG keeps the shapes of BPMN. It takes
          the colours, the type roles, a tag per step, the rounded turns,
-         the masked labels, the legend and the grid.
+         the masked labels, the legend and the grid. The bytes of an SVG
+         do not depend on the processor. A number has at most two
+         decimals. The SVG writer rounds it to six decimals first and then
+         to two. A tie goes away from zero. The pdf has the same rule
+         (ADR-248, point 9).
       8. NOTICE names diagram-design (MIT), and its licence is kept in
          third_party/diagram-design.
     why: |
@@ -87,6 +91,10 @@ decisions:
       A budget finding tells the author that a picture is too large. A
       split would change what the document shows, so the tool does not
       split.
+      The last bits of a coordinate differ between an arm64 and an amd64
+      processor, for the reason that ADR-248 gives. The first rounding of a
+      number removes the difference, so --check gives the same answer for
+      an SVG on both.
     alternatives:
       - option: Keep the colours and the shapes of today
         why: |
@@ -135,4 +143,4 @@ decisions:
       extract-workflows cases read the moved BPMN files.
     weighs: [QG-2, QG-3]
     satisfies: [SA-149]
-    restsOn: [ADR-250, ADR-134, ADR-136]
+    restsOn: [ADR-248, ADR-250, ADR-134, ADR-136]

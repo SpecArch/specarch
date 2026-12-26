@@ -24263,7 +24263,7 @@ of the same gate replaces the old lock.
 
 Status: accepted, 2026-12-20.
 
-Rests on: [ADR-250](#adr-250-a-pdf-draws-every-mermaid-diagram-its-markdown-carries-laid-out-by-specarchs-own-renderer-of-the-mermaid-the-documents-write-as-a-tagged-figure-with-a-description-the-markdown-keeps-the-mermaid-source-the-html-draws-the-entity-diagram-and-the-workflows-and-a-docx-prints-the-source), [ADR-134](#adr-134-a-dependency-says-what-it-is-with-kind-and-how-it-is-reached-with-protocol-after-asyncapi-a-channel-names-the-dependencies-that-carry-it-under-carriedby-and-the-technical-specification-draws-the-context-diagram-from-them), [ADR-136](#adr-136-a-server-of-a-deployment-has-a-name-a-kind-what-of-the-implementation-it-runs-or-the-dependency-it-is-in-that-environment-and-the-deployment-guide-and-technical-specification-draw-the-deployment-diagram-from-them).
+Rests on: [ADR-248](#adr-248-specarch-document-brd-writes-the-business-requirements-document-in-markdown-and-specarch-document-pdf-writes-four-pdf-books---brd-requirements-technical-and-qa---rendered-by-specarchs-own-pdf-writer-from-the-markdown-the-document-targets-write-with-front-matter-from-the-specification-and-its-records-a-table-of-contents-bookmarks-linked-ids-the-marks-of-every-problem-and-gap-with-one-list-of-them-tagged-structure-on-a4-and-the-same-bytes-for-the-same-input), [ADR-250](#adr-250-a-pdf-draws-every-mermaid-diagram-its-markdown-carries-laid-out-by-specarchs-own-renderer-of-the-mermaid-the-documents-write-as-a-tagged-figure-with-a-description-the-markdown-keeps-the-mermaid-source-the-html-draws-the-entity-diagram-and-the-workflows-and-a-docx-prints-the-source), [ADR-134](#adr-134-a-dependency-says-what-it-is-with-kind-and-how-it-is-reached-with-protocol-after-asyncapi-a-channel-names-the-dependencies-that-carry-it-under-carriedby-and-the-technical-specification-draws-the-context-diagram-from-them), [ADR-136](#adr-136-a-server-of-a-deployment-has-a-name-a-kind-what-of-the-implementation-it-runs-or-the-dependency-it-is-in-that-environment-and-the-deployment-guide-and-technical-specification-draw-the-deployment-diagram-from-them).
 
 Quality goals weighed, highest rank first: QG-2 (rank 2, interaction-capability), QG-3 (rank 3, maintainability).
 
@@ -24340,7 +24340,11 @@ Decision: 1. One table of eleven role colours, in a light and a dark skin, in
 7. The html site writes the drawing of internal/diagram as its
    entity SVG. The workflow SVG keeps the shapes of BPMN. It takes
    the colours, the type roles, a tag per step, the rounded turns,
-   the masked labels, the legend and the grid.
+   the masked labels, the legend and the grid. The bytes of an SVG
+   do not depend on the processor. A number has at most two
+   decimals. The SVG writer rounds it to six decimals first and then
+   to two. A tie goes away from zero. The pdf has the same rule
+   (ADR-248, point 9).
 8. NOTICE names diagram-design (MIT), and its licence is kept in
    third_party/diagram-design.
 
@@ -24356,7 +24360,7 @@ internal/diagram takes the new files. The goldens of the workflow
 SVG, of its BPMN DI and of the site's entity SVG move. The
 extract-workflows cases read the moved BPMN files.
 
-**Insight:** One style makes the diagrams of every document read the same way. The style guide is open, and its rules are exact. Its colours keep a contrast contract in both skins. Its connector rules keep each edge traceable. Its budget keeps a picture small enough to read. The pdf draws only from the Markdown (ADR-250). So the kind must be in the Mermaid text. A class is Mermaid's own way to name a style. A viewer that knows no kind still draws the shapes. The Go fonts stay for the sans and the mono roles. They are already embedded, and the body text of each book uses them. Go Mono has the width per character that the guide's budget uses. A text of the specification is an id or a name. Upper case would change it, so a copied id would not match the code. The compiler principle forbids a dropped text, so the text is not cut. A budget finding tells the author that a picture is too large. A split would change what the document shows, so the tool does not split.
+**Insight:** One style makes the diagrams of every document read the same way. The style guide is open, and its rules are exact. Its colours keep a contrast contract in both skins. Its connector rules keep each edge traceable. Its budget keeps a picture small enough to read. The pdf draws only from the Markdown (ADR-250). So the kind must be in the Mermaid text. A class is Mermaid's own way to name a style. A viewer that knows no kind still draws the shapes. The Go fonts stay for the sans and the mono roles. They are already embedded, and the body text of each book uses them. Go Mono has the width per character that the guide's budget uses. A text of the specification is an id or a name. Upper case would change it, so a copied id would not match the code. The compiler principle forbids a dropped text, so the text is not cut. A budget finding tells the author that a picture is too large. A split would change what the document shows, so the tool does not split. The last bits of a coordinate differ between an arm64 and an amd64 processor, for the reason that ADR-248 gives. The first rounding of a number removes the difference, so --check gives the same answer for an SVG on both.
 
 ### ADR-262: Each element says who verified it and when, under the keyword verified inside the element; a tick is on one line, an approval's digest leaves it out, and a changed text makes it out of date
 

@@ -175,9 +175,14 @@ func (g *Drawing) SVG(m Measure) string {
 
 var svgEscaper = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;")
 
-// num is a number with at most two decimals.
+// num is a number with at most two decimals, a tie away from zero (ADR-261,
+// point 7). The last bits of a coordinate depend on the processor: Go fuses
+// x*y + z into one rounding on arm64 and not on amd64, and a tie such as
+// 237.025 then falls to either side. So num first rounds to the sixth
+// decimal, which removes that noise, and rounds the result to the second,
+// as the pdf writer does.
 func num(v float64) string {
-	v = math.Round(v*100) / 100
+	v = math.Round(math.Round(v*1e6)/1e4) / 100
 	if v == 0 {
 		v = 0 // no minus zero
 	}

@@ -1,0 +1,5 @@
+enums:
+  Ahead: { type: string, enum: [a], description: An enum that parses. }
+---
+enums:
+  "a: 1

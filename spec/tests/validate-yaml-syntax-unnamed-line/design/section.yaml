@@ -10,5 +10,7 @@ entities:
       id: { type: string, format: uuid }
       kind: { $ref: "#/enums/Kind" }
       whole: { $ref: "#/enums/Whole" }
+      kept: { $ref: "#/enums/Kept" }
+      ahead: { $ref: "#/enums/Ahead" }
     required: [id, kind, whole]
     primaryKey: [id]

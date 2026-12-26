@@ -13,6 +13,7 @@ standardOutput: |
   design/enums.yaml:12:5: error: /enums/Partly: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is left out until it parses [yaml_syntax@design/enums.yaml#/enums/Partly]
   design/followed.yaml:2:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with [yaml_syntax@design/followed.yaml#/enums]
   design/followed.yaml:3:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/followed.yaml#/]
+  design/later.yaml:3:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/later.yaml#/]
   design/marked.yaml:3:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with [yaml_syntax@design/marked.yaml#/enums]
   design/more.yaml:3:5: error: /enums/Kind: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is kept by its name only until it parses [yaml_syntax@design/more.yaml#/enums/Kind]
   design/section.yaml:2:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is left out until it parses [yaml_syntax@design/section.yaml#/enums]
@@ -22,4 +23,5 @@ standardOutput: |
   design/started.yaml:3:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with [yaml_syntax@design/started.yaml#/enums]
   design/stopped.yaml:2:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with [yaml_syntax.3cd4a313@design/stopped.yaml#/enums]
   design/stopped.yaml:3:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with [yaml_syntax.3cd4a313-2@design/stopped.yaml#/enums]
+  design/void.yaml:3:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/void.yaml#/]
   specarch.yaml:1:1: warning: /stakeholders: stakeholders_unconfirmed: the specification lists no stakeholders, so no role has confirmed that the list is complete; list under stakeholders every role with an interest in the system, then add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]

@@ -79,6 +79,11 @@ decisions:
         refuse each other version, and a directive given twice.
       - The empty value of a key written with a ? is at its key, in both
         builds. The empty value of a key without a ? stays after its colon.
+      - An empty value with an anchor is at the anchor, in both builds, also
+        when its key has a ?. Each alias of a value is at the place of that
+        value.
+      - Both builds count the lines for these rules by each line break of
+        YAML 1.1, as the two parsers do.
       - An unclosed [ or { on the first line of a file is reported at line
         1. yaml.v3 names no line for it, and 1 was added to the line 1 that
         stands for none.
@@ -109,7 +114,9 @@ decisions:
 
       An error at an empty value tells the author to write the value. The
       place for that is the key. The text after the key belongs to another
-      entry, or is the end of the file.
+      entry, or is the end of the file. An anchor is text that the author
+      wrote for the value, and both parsers give its place. More than one key
+      can use the value through an alias, so no one key is its place.
     consequences: |
       The cases `validate-yaml-syntax-classes`, `validate-yaml-not-utf8`,
       `validate-yaml-tag-in-flow`, `validate-yaml-question-in-flow`,

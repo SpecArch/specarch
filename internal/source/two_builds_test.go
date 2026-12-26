@@ -11,6 +11,7 @@ func TestOlderVersion(t *testing.T) {
 	}{
 		{"first line", "%YAML 1.2\n---\na: 1\n", refused, "%YAML 1.1\n---\na: 1\n"},
 		{"after a comment", "# %YAML 1.2\n%YAML 1.2\n---\na: 1\n", "yaml: line 1: found incompatible YAML document", "# %YAML 1.2\n%YAML 1.1\n---\na: 1\n"},
+		{"after other line breaks", "# a\r# b\u0085# c\r\n%YAML 1.2\r---\ra: 1\r", "yaml: line 3: found incompatible YAML document", "# a\r# b\u0085# c\r\n%YAML 1.1\r---\ra: 1\r"},
 		{"another version", "%YAML 1.3\n---\na: 1\n", refused, ""},
 		{"another major version", "%YAML 2.2\n---\na: 1\n", refused, ""},
 		{"another error", "%YAML 1.2\n---\na: [\n", "yaml: line 3: did not find expected node content", ""},
@@ -59,9 +60,35 @@ func TestSecondDocument(t *testing.T) {
 		{"content on the marker's line", "a: 1\n--- b\n", 2},
 		{"not a marker", "a: 1\n---b: 2\n", 0},
 		{"other line breaks", "a: 1\r\nb: 2\rc: 3\u0085---\nd: 4\n", 4},
+		{"the line breaks of Unicode", "a: 1\u2028b: 2\u2029---\nd: 4\n", 3},
+		{"a byte order mark before a comment", "\ufeff# note\n---\na: 1\n---\nb: 2\n", 4},
 	} {
 		if got := secondDocument(c.text); got != c.want {
 			t.Errorf("%s: line %d, want %d", c.name, got, c.want)
+		}
+	}
+}
+
+// An empty value with an anchor is at the anchor, and so is each alias of it,
+// whichever of their keys has a ? (BUG-084).
+func TestEmptyValueOfAlias(t *testing.T) {
+	for _, c := range []struct {
+		name, text   string
+		line, column int
+	}{
+		{"the alias has a question", "k:\n  a: &e\n  ? b\n  : *e\n", 2, 6},
+		{"the anchor has a question", "k:\n  ? a\n  : &e\n  b: *e\n", 3, 5},
+	} {
+		d := Parse([]byte(c.text))
+		if len(d.Problems) != 0 || d.Root == nil {
+			t.Errorf("%s: %+v", c.name, d.Problems)
+			continue
+		}
+		for _, key := range []string{"a", "b"} {
+			v, whole := Resolve(d.Root, []string{"k", key})
+			if !whole || v.Line != c.line || v.Column != c.column {
+				t.Errorf("%s: the value of %s is at %d:%d, want %d:%d", c.name, key, v.Line, v.Column, c.line, c.column)
+			}
 		}
 	}
 }
@@ -77,6 +104,8 @@ func TestEmptyValuePlace(t *testing.T) {
 		{"the key on the next line", "k:\n  ?\n\n    a\n  ? b\n", 4, 5},
 		{"a colon", "k:\n  a:\n  b: 1\n", 2, 5},
 		{"a key that ends with a question mark", "k:\n  a?:\n", 2, 6},
+		{"after other line breaks", "k:\r  ? a # note\r", 2, 5},
+		{"an anchor", "k:\n  ? a\n  : &e\n", 3, 5},
 	} {
 		d := Parse([]byte(c.text))
 		if len(d.Problems) != 0 || d.Root == nil {

@@ -9637,9 +9637,9 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 
 Scenario: red; level: system; covers exit 1; verifies SA-51.
 
-- Given: six files of enums, in which a key is written with a ? and has no value: with a comment after it, in quotes at the end of the file, before blank lines and a comment, on the line below its ?, before a line that does not parse, and twice in one enums section before a key that ends with a colon
+- Given: nine files of enums, in which a key is written with a ? and has no value: with a comment after it, in quotes at the end of the file, before blank lines and a comment, on the line below its ?, before a line that does not parse, twice in one enums section before a key that ends with a colon, in a file whose lines end with a carriage return only, as an alias of an empty value, and with an anchor that a later key uses
 - When: validate is run
-- Then: both builds report each empty value at its own key, and not at the text after the key; they report the empty value of the key with a colon after its colon; and validate exits 1
+- Then: both builds report each empty value at its own key, and not at the text after the key; they report the empty value of the key with a colon after its colon; they report an empty value with an anchor, and each alias of it, at the anchor; and validate exits 1
 
 #### validate-yaml-flow-key-first
 
@@ -9677,7 +9677,7 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 
 Scenario: red; level: system; covers exit 1; verifies SA-51.
 
-- Given: five files that parse and hold a second document: with content on the line after its ---, with only a comment after its ---, with a % directive before its ---, with no --- after the line ... that ends the first document, and after an empty first document
+- Given: seven files that parse and hold a second document: with content on the line after its ---, with only a comment after its ---, with a % directive before its ---, with no --- after the line ... that ends the first document, after an empty first document, in a file whose lines end with a carriage return and a line feed, and in a file that starts with a byte order mark and holds each other line break of YAML 1.1
 - When: validate is run
 - Then: both builds report the second document at its ---, or at its first line of content when it has no ---, and validate exits 1
 
@@ -9725,7 +9725,7 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 
 Scenario: red; level: system; covers exit 1; verifies SA-51.
 
-- Given: a root file and a file of enums that start with %YAML 1.2, a file whose %YAML 1.2 has a comment and whose description holds the same text, a file with %YAML 1.2 and a quote that is not closed, a file with %YAML 1.3, and a file with %YAML 1.2 twice
+- Given: a root file and a file of enums that start with %YAML 1.2, a file whose %YAML 1.2 has a comment and whose description holds the same text, a file with %YAML 1.2 and a quote that is not closed, a file with %YAML 1.3, a file with %YAML 1.2 twice, and a file with %YAML 1.2 on its second line whose lines end with a carriage return only
 - When: validate is run
 - Then: both builds read the files that start with %YAML 1.2 and find the enums in them; they report the open quote at its own line; they report a % directive that YAML does not read for version 1.3 and for the directive given twice; and validate exits 1
 

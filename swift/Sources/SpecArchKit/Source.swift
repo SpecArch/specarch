@@ -14,6 +14,8 @@ public final class YNode {
     public fileprivate(set) var line: Int
     /// From 1, in Unicode characters.
     public fileprivate(set) var column: Int
+    /// Whether it is a scalar with an anchor, or an alias of one.
+    fileprivate var anchored = false
     public var pairs: [(key: YNode, value: YNode)] = []
     public var items: [YNode] = []
 
@@ -103,11 +105,15 @@ func parseWhole(_ text: String) -> (Doc, Bool) {
     var duplicates: [(key: String, first: Int, again: Int)] = []
     var shifts: [Int: Shift] = [:]
     var nodes: [Node] = []
+    // A node holds its anchor weakly and the parser owns it, so the parser
+    // is kept until the nodes are converted.
+    var parser: Parser?
     for _ in 0..<100 {
         do {
-            let parser = try Parser(yaml: source, resolver: untaggedResolver)
+            let reading = try Parser(yaml: source, resolver: untaggedResolver)
+            parser = reading
             nodes = []
-            while let node = try parser.nextRoot() {
+            while let node = try reading.nextRoot() {
                 nodes.append(node)
                 if nodes.count > 1 { break }
             }
@@ -136,7 +142,7 @@ func parseWhole(_ text: String) -> (Doc, Bool) {
         doc.problems.append(Problem(line: line == 0 ? nodes[1].mark?.line ?? 1 : line, path: "/", rule: "yaml_syntax", message: secondNote))
         return (doc, false)
     }
-    let root = convert(first, shifts)
+    let root = withExtendedLifetime(parser) { convert(first, shifts) }
     if let p = flowProblem(text, root) {
         doc.problems.append(p)
         return (doc, true)
@@ -151,13 +157,15 @@ func parseWhole(_ text: String) -> (Doc, Bool) {
 
 /// Puts the empty value of a key written with ? at its key. The parser puts
 /// it at whatever follows the key, which can be the next entry or the end of
-/// the file, and the two builds' parsers name different places.
+/// the file, and the two builds' parsers name different places. A value with
+/// an anchor stays at the anchor, which both parsers name, and so does each
+/// alias of it, which Yams gives as a copy (ADR-177).
 private func placeEmpty(_ text: String, _ root: YNode) {
     var lines: [String]?
     func walk(_ n: YNode) {
         for (k, v) in n.pairs {
-            if v.kind == .scalar && v.value.isEmpty && v.style == .plain {
-                let read = lines ?? text.components(separatedBy: "\n")
+            if v.kind == .scalar && v.value.isEmpty && v.style == .plain && !v.anchored {
+                let read = lines ?? splitLines(text)
                 lines = read
                 if questionBefore(read, k.line, k.column) { (v.line, v.column) = (k.line, k.column) }
             }
@@ -295,7 +303,9 @@ private func convert(_ n: Node, _ shifts: [Int: Shift]) -> YNode {
         default: style = .plain
         }
         let tag = resolveTag(s.string, explicit: s.tag.description, style: style)
-        return YNode(kind: .scalar, value: s.string, tag: tag, style: style, line: line, column: column)
+        let node = YNode(kind: .scalar, value: s.string, tag: tag, style: style, line: line, column: column)
+        node.anchored = s.anchor != nil
+        return node
     case .mapping(let m):
         let node = YNode(kind: .mapping, line: line, column: column)
         for (k, v) in m { node.pairs.append((convert(k, shifts), convert(v, shifts))) }

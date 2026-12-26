@@ -83,12 +83,12 @@ func olderVersion(data []byte, detail string) (older []byte, ok bool) {
 	}
 	at, _ := strconv.Atoi(m[1])
 	start := 0
-	for ; at > 0; at-- {
-		n := bytes.IndexByte(data[start:], '\n')
-		if n < 0 {
+	if at > 0 {
+		breaks := lineBreak.FindAllIndex(data, at)
+		if len(breaks) < at {
 			return nil, false
 		}
-		start += n + 1
+		start = breaks[at-1][1]
 	}
 	directive := version12.FindIndex(data[start:])
 	if directive == nil {
@@ -139,14 +139,16 @@ func parseOnce(data []byte) (*Doc, bool) {
 // placeEmpty puts the empty value of a key written with ? at its key. The
 // parser puts it at whatever follows the key, which can be the next entry
 // or the end of the file, and the two builds' parsers name different places.
+// A value with an anchor stays at the anchor, which both parsers name, and so
+// does each alias of it (ADR-177).
 func placeEmpty(text string, n *yaml.Node) {
 	var lines []string
 	var walk func(n *yaml.Node)
 	walk = func(n *yaml.Node) {
 		for i, c := range n.Content {
-			if n.Kind == yaml.MappingNode && i%2 == 1 && c.Kind == yaml.ScalarNode && c.Value == "" && c.Style&^yaml.TaggedStyle == 0 {
+			if n.Kind == yaml.MappingNode && i%2 == 1 && c.Kind == yaml.ScalarNode && c.Value == "" && c.Anchor == "" && c.Style&^yaml.TaggedStyle == 0 {
 				if lines == nil {
-					lines = strings.Split(text, "\n")
+					lines = splitLines(text)
 				}
 				if k := n.Content[i-1]; questionBefore(lines, k.Line, k.Column) {
 					c.Line, c.Column = k.Line, k.Column

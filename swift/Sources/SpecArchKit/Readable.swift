@@ -62,23 +62,9 @@ private func nextDocument(_ lines: [String], _ end: Int) -> (line: Int, content:
 
 /// The line of the second document of a text that parses, read from the
 /// text, since the two builds' parsers name different lines of it; 0 when
-/// the text has none. Its lines are counted as both parsers count them, by
-/// every line break of YAML 1.1.
+/// the text has none.
 func secondDocument(_ text: String) -> Int {
-    var lines = [String.UnicodeScalarView()]
-    var last: Unicode.Scalar?
-    for (i, c) in text.unicodeScalars.enumerated() where !(i == 0 && c == "\u{FEFF}") {
-        switch c {
-        case "\n" where last == "\r": break
-        case "\n", "\r", "\u{85}", "\u{2028}", "\u{2029}": lines.append(String.UnicodeScalarView())
-        default: lines[lines.count - 1].append(c)
-        }
-        last = c
-    }
-    return secondDocument(lines.map { String($0) })
-}
-
-private func secondDocument(_ lines: [String]) -> Int {
+    let lines = splitLines(text)
     var i = 0
     while i < lines.count && !isMarker(lines[i]) {
         let t = lines[i].trimmingCharacters(in: .whitespacesAndNewlines)
@@ -89,6 +75,22 @@ private func secondDocument(_ lines: [String]) -> Int {
     i += 1
     while i < lines.count && !isMarker(lines[i]) { i += 1 }
     return nextDocument(lines, i).line
+}
+
+/// A text's lines as both parsers count them, by every line break of YAML
+/// 1.1, without a byte order mark at its start.
+func splitLines(_ text: String) -> [String] {
+    var lines = [String.UnicodeScalarView()]
+    var last: Unicode.Scalar?
+    for (i, c) in text.unicodeScalars.enumerated() where !(i == 0 && c == "\u{FEFF}") {
+        switch c {
+        case "\n" where last == "\r": break
+        case "\n", "\r", "\u{85}", "\u{2028}", "\u{2029}": lines.append(String.UnicodeScalarView())
+        default: lines[lines.count - 1].append(c)
+        }
+        last = c
+    }
+    return lines.map { String($0) }
 }
 
 private final class Reader {

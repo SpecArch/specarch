@@ -1,6 +1,7 @@
 package source
 
 import (
+	"regexp"
 	"strconv"
 	"strings"
 )
@@ -163,10 +164,9 @@ func nextDocument(lines []string, end int) (line int, content bool) {
 
 // secondDocument is the line of the second document of a text that parses,
 // read from the text, since the two builds' parsers name different lines of
-// it; 0 when the text has none. Its lines are counted as both parsers count
-// them, by every line break of YAML 1.1.
+// it; 0 when the text has none.
 func secondDocument(text string) int {
-	lines := strings.Split(lineBreaks.Replace(strings.TrimPrefix(text, "\ufeff")), "\n")
+	lines := splitLines(text)
 	i := 0
 	for i < len(lines) && !isMarker(lines[i]) {
 		if t := strings.TrimSpace(lines[i]); t != "" && !strings.HasPrefix(t, "#") && !strings.HasPrefix(t, "%") {
@@ -181,7 +181,14 @@ func secondDocument(text string) int {
 	return line
 }
 
-var lineBreaks = strings.NewReplacer("\r\n", "\n", "\r", "\n", "\u0085", "\n", "\u2028", "\n", "\u2029", "\n")
+// lineBreak is a line break of YAML 1.1, by which both parsers count lines.
+var lineBreak = regexp.MustCompile(`\r\n|[\n\r\x{85}\x{2028}\x{2029}]`)
+
+// splitLines is a text's lines as both parsers count them, without a byte
+// order mark at its start.
+func splitLines(text string) []string {
+	return lineBreak.Split(strings.TrimPrefix(text, "\ufeff"), -1)
+}
 
 // isMarker tells whether a line starts or ends a document: --- or ... at its
 // start, alone or before a space.

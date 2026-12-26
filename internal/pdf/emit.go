@@ -5,6 +5,7 @@ import (
 	"compress/zlib"
 	"crypto/sha256"
 	"fmt"
+	"math"
 	"sort"
 	"strconv"
 	"strings"
@@ -544,8 +545,14 @@ func (e *emitter) outline() {
 	e.obj(outlinesObj, "<< /Type /Outlines /First %d 0 R /Last %d 0 R /Count %d >>", root.children[0].obj, root.children[len(root.children)-1].obj, len(root.children))
 }
 
-// num writes a number with at most two decimals.
+// num writes a number with at most two decimals, a tie away from zero
+// (ADR-248, point 9). The last bits of a coordinate depend on the
+// processor: Go fuses x*y + z into one rounding on arm64 and not on amd64,
+// and a tie such as 190.325 then falls to either side. So num first rounds
+// to the sixth decimal, far above that noise and far below what a page
+// shows, and rounds the result to the second.
 func num(f float64) string {
+	f = math.Round(math.Round(f*1e6)/1e4) / 100
 	s := strconv.FormatFloat(f, 'f', 2, 64)
 	s = strings.TrimRight(strings.TrimRight(s, "0"), ".")
 	if s == "-0" || s == "" {

@@ -2089,3 +2089,28 @@ new commit. The cases test the router, which is read from the dependency's
 name, never its version. Dependabot closes the alerts by itself once `main`
 holds the new versions. Alert 124 is for `minimatch` and stays open under
 BUG-072.
+
+## BUG-081 — A PDF has other bytes on an amd64 machine than on an arm64 machine
+
+- Reported: 2026-12-26 from the failing check job of CI, against 1.9.0
+- Closed: 2026-12-26, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-081`
+
+`specarch document techspec --format pdf` wrote `190.33` for a coordinate on
+an arm64 Mac and `190.32` on an amd64 Linux machine. The text was the same.
+So the check job of CI failed on `main` from 2026-12-20 at the case
+`document-diagrams-drawn-in-pdf`, and `--check` called a committed PDF not
+current on the other machine.
+
+Expected: the same bytes on each machine (ADR-248, point 9).
+
+To repeat: build `specarch` with `GOARCH=arm64` and with `GOARCH=amd64`, and
+compare the `techspec.pdf` of `examples/library-lending` from the two.
+
+Cause: Go calculates `x*y + z` with one rounding on arm64 and with two on
+amd64. `546.64 + 139.9*0.75` is a tie of the second decimal, and its last
+bits put it on one side or on the other.
+
+Fix: `num` in `internal/pdf/emit.go` rounds to six decimals first and then to
+two, and a tie goes away from zero. The tests in `internal/pdf/num_test.go`
+calculate the coordinate in both ways on any machine.

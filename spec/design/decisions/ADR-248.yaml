@@ -120,7 +120,10 @@ decisions:
          no creation or modification date. The file identifier is a hash of
          the content. The standard library's flate compresses the streams,
          and its output is the same for one Go release. A Go release that
-         changes it changes the bytes once, and --check reports that.
+         changes it changes the bytes once, and --check reports that. The
+         bytes do not depend on the processor. A coordinate has at most two
+         decimals. The writer rounds it to six decimals first and then to
+         two, and a tie goes away from zero.
       10. There is one layout, the one above. There is no theme or
           template option.
     why: |
@@ -154,7 +157,13 @@ decisions:
       That keeps a role named member from turning every "member" into a
       link. A theme is a matter of taste that no specification states. Every
       option on the layout is one more way for two runs to differ. One A4
-      layout prints everywhere that the books are filed.
+      layout prints everywhere that the books are filed. Go permits a
+      processor to calculate a product and a sum with one rounding, for
+      speed and precision. An arm64 processor does this and an amd64
+      processor does not, so the last bits of a coordinate differ. The
+      difference is less than a millionth of a point, but it moves a
+      coordinate such as 190.325 to 190.33 or to 190.32. The first rounding
+      removes the difference. No reader sees a millionth of a point.
     alternatives:
       - option: A doc command of its own, specarch doc brd|requirements|technical|qa --out <file.pdf> and doc all --out <dir>
         why: |
@@ -193,6 +202,12 @@ decisions:
           Mermaid's layout lives in its JavaScript renderer; a second
           renderer in Go would draw differently from every other reader of
           the techspec. The source is the diagram's text and stays legible.
+      - option: Prevent the single rounding at each calculation, with an explicit conversion of each product
+        why: |
+          About 170 lines of the layout have such a calculation, and the
+          next change can add one with no warning. The functions of the
+          standard library that the layout calls are not the same on each
+          processor either.
     consequences: |
       brd joins the documents that an approval is of, and the outputs table
       of the open questions document. pdf joins them too. So a must question

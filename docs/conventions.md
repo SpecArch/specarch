@@ -1307,10 +1307,11 @@ would then name what it may not show.
 everyone. It leaves out the internal elements, with the links,
 implementation mappings, open questions and problems that concern only them.
 At a risk, it leaves out each name of an internal element. This includes the
-stakeholder who accepts the risk. The chapter Risks and `risks.md` name no
-reader whose role is internal. The summary counts what it left out in each
-section. Without the flag, a document holds everything and marks each
-internal element.
+stakeholder who accepts the risk. It names no reader whose role is internal
+and does not give the role. It also leaves out each problem at the tick of such
+a reader. The list of the elements by reading says "an internal reader" there.
+The summary counts what it left out in each section. Without the flag, a
+document holds everything and marks each internal element.
 
 `specarch document --language id --out <folder>` writes a document in
 Indonesian, the technical terms practitioners say in English kept

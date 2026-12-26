@@ -2343,3 +2343,31 @@ lines and kept the carriage return, which it did not read as a space.
 Fix: each of these places takes its lines from the function of BUG-087
 (ADR-080). The Go build does the same for the column of a problem and for a
 flow collection.
+
+## BUG-090 — A document for everyone names a reader whose role is an internal stakeholder
+
+- Reported: 2026-12-26, found during the work on the section `risks`, against 1.8.0
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-090`
+
+`specarch document questions --audience external` lists who read each element.
+The list gives the person and the role of each reader, also when the role is a
+stakeholder with `audience: internal`. The warning `verified_changed` gives
+the same two names, in each document that shows the problems of the element.
+At a risk, only the list does it.
+
+Expected: a document for everyone names no internal stakeholder and no person
+who read an element as one (ADR-119, ADR-262).
+
+To repeat: run the cases `document-questions-internal-reader` and
+`document-requirements-internal-reader`.
+
+Cause: ADR-262 left out an internal element and did not think of an internal
+role at the tick of another element. The filter of the problems knew only the
+ticks of the risks (ADR-263).
+
+Fix: the filter knows the ticks of every element. In the list, the tick of an
+internal stakeholder is a row of "an internal reader", with no name and no
+role. The Swift build has no `document` command, so nothing changes there. The
+case `validate-verified-internal-reader` holds the warning of `validate` in
+both builds.

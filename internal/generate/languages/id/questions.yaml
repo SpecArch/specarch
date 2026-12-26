@@ -21,6 +21,7 @@ translations:
   "Elements by reading": "Elemen menurut pembacaan"
   "Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.": "Siapa yang membaca setiap elemen dan menyatakannya benar, dan kapan, seperti yang dicatat specarch verify di dalam elemen. Elemen yang berubah setelah diverifikasi perlu dibaca dan diverifikasi lagi."
   "| Element | Verified by | Role | On | Text read |": "| Elemen | Diverifikasi oleh | Peran | Pada | Teks yang dibaca |"
+  "an internal reader": "pembaca internal"
   "as it is now": "sama dengan sekarang"
   "before the change": "sebelum berubah"
   "Changed after they were verified": "Berubah setelah diverifikasi"

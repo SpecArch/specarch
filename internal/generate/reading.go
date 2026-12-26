@@ -99,7 +99,8 @@ func (r reading) count() string {
 }
 
 // reading lists the elements by state: the ones to read again first, then
-// the ones not read, then the ones read.
+// the ones not read, then the ones read. In a document for everyone, the
+// row of a tick whose role is internal gives no name and no role.
 func (d *doc) reading(r reading) {
 	if len(r.changed)+len(r.verified)+len(r.left) == 0 {
 		return
@@ -119,7 +120,11 @@ func (d *doc) reading(r reading) {
 				if t.Changed {
 					text = tr("before the change")
 				}
-				d.line("| `%s` | %s | %s | %s | %s |", cell("#"+e.pointer), cell(t.Name), t.By, t.At, text)
+				name, role := cell(t.Name), t.By
+				if d.withheld.CoversReader(t) {
+					name, role = tr("an internal reader"), ""
+				}
+				d.line("| `%s` | %s | %s | %s | %s |", cell("#"+e.pointer), name, role, t.At, text)
 			}
 		}
 		d.blank()

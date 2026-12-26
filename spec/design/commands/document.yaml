@@ -535,7 +535,9 @@ commands:
         satisfies entries that name an internal requirement;
       - the open questions whose every pointer is at or under an internal
         element;
-      - the errors, warnings and references at an internal element.
+      - the errors, warnings and references at an internal element;
+      - the name and the role of each reader whose role is internal, and
+        the problems at the tick of that reader (ADR-262).
 
       At a risk, it leaves out each name of an internal element (ADR-263).
       It also leaves out the internal stakeholder who accepts the risk. The

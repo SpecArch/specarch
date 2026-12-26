@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1215 design tests, 631 golden and 584 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1219 design tests, 635 golden and 584 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1215 design tests, 631 golden and 584 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1211 |
+| system | 1215 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1550,6 +1550,30 @@ Scenario: golden; level: system; verifies SA-142.
 - Given: a specification with work-package records, one holding a requirement marked audience internal, and an accepted requirement of a planned release that no package holds
 - When: document progress --audience external is run
 - Then: the Work packages section names no internal requirement in any package's row and no assignee, leaves the internal requirement out of the unplanned line, and exits 0
+
+#### document-questions-each-reader
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks
+- When: document questions is run without --audience
+- Then: the list of who read each element gives the name and the role of each reader, the internal stakeholder too, and it exits 0
+
+#### document-questions-internal-reader
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks
+- When: document questions is run with --audience external
+- Then: the list of who read each element keeps one row for each tick. At a tick of the internal stakeholder, the row says an internal reader and gives no name and no role. The counts and the state of each element are of all the ticks, and it exits 0
+
+#### document-requirements-internal-reader
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks
+- When: document requirements is run with --audience external
+- Then: it marks verified_changed at the tick of the other reader only. It names no internal stakeholder and no person who read an element as one, and exits 0
 
 #### document-requirements-risks
 
@@ -9449,6 +9473,14 @@ Scenario: golden; level: system; verifies SA-157.
 - When: validate is run
 - Then: it warns verified_changed at each tick of the changed elements and verified_by at the unknown role, says nothing of the elements with no tick or with another layout, and exits 0, in the Go build and the Swift build alike
 
+#### validate-verified-internal-reader
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks
+- When: validate is run
+- Then: it warns verified_changed at each tick of a changed element. It names the reader and the role, the internal stakeholder too, since its lines are for the people who correct the specification. It exits 0, in the Go build and the Swift build alike
+
 #### validate-verified-not-a-tick
 
 Scenario: red; level: system; covers exit 1; verifies SA-157.
@@ -9839,7 +9871,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-743 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+744 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10501,6 +10533,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-157 | acceptance 4 | golden | SA-157 names no harm |
 | requirement SA-157 | acceptance 5 | golden | SA-157 names no harm |
 | requirement SA-157 | acceptance 6 | golden | SA-157 names no harm |
+| requirement SA-157 | acceptance 7 | golden | SA-157 names no harm |
 | requirement SA-158 | acceptance 1 | golden | SA-158 names no harm |
 | requirement SA-158 | acceptance 2 | golden | SA-158 names no harm |
 | requirement SA-158 | acceptance 3 | golden | SA-158 names no harm |

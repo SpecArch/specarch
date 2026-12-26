@@ -52,10 +52,13 @@ decisions:
          verified, changed and not verified. They list the elements of each
          state, a verified or changed one with who and when. When a file or
          an entry could not be read, the count says that it leaves those
-         elements out. In a document for everyone, an internal element is not counted and not named. No
-         other document shows a tick, the html page included. The html page
-         gives the line of each problem in its file. A tick above a problem
-         moves that line, as a comment does.
+         elements out. In a document for everyone, an internal element is not
+         counted and not named. A tick whose role is an internal
+         stakeholder stays in the list as a tick of an internal reader,
+         with no name and no role. A problem at such a tick is left out of
+         each document for everyone. No other document shows a tick, the
+         html page included. The html page gives the line of each problem in
+         its file. A tick above a problem moves that line, as a comment does.
       8. `specarch upgrade` renames `x-verified` to `verified` at an
          element. It does not calculate a digest again. An `x-verified`
          that is not a tick, or one beside a `verified`, is a step left to
@@ -70,6 +73,10 @@ decisions:
       The approval leaves the ticks out for the same reason that it leaves
       the problem marks out (ADR-066). The tick says who read the content.
       It is not the content.
+      A document for everyone leaves an internal stakeholder out (ADR-119).
+      The name of the person who read as that role would show who it is.
+      The row stays, because the counts and the state of the element are of
+      all its ticks.
       RFC 8785 exists so that two programs write one value with the same
       bytes. A page, the Go build and the Swift build can then calculate
       the same digest.

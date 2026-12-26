@@ -6,7 +6,6 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/validate"
 	"github.com/SpecArch/specarch/internal/verified"
 )
@@ -86,7 +85,7 @@ func (d *doc) riskTickLine(id string, risk *yaml.Node) string {
 	state, ticks := d.riskTick(id, risk)
 	var by []string
 	for _, t := range ticks {
-		if state == verified.Changed && !t.Changed || d.withheld.Covers(source.Pointer("stakeholders", t.By)) {
+		if state == verified.Changed && !t.Changed || d.withheld.CoversReader(t) {
 			continue
 		}
 		by = append(by, fmt.Sprintf(tr("%s (%s) on %s"), t.Name, t.By, t.At))

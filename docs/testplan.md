@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1219 design tests, 635 golden and 584 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1222 design tests, 636 golden and 586 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1219 design tests, 635 golden and 584 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1215 |
+| system | 1218 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -5991,6 +5991,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-95.
 - When: upgrade is run with --dry-run
 - Then: it lists the rename of member's rows, leaves staff's rows to the author as the meta_model_deprecated error, and exits 1
 
+#### upgrade-byte-order-mark
+
+Scenario: golden; level: system; verifies SA-95.
+
+- Given: a 0.3 root file and a file of roles that start with a UTF-8 byte order mark, with the version and a renamed key on the first line
+- When: upgrade is run
+- Then: both builds change the version and the key, give their columns without a count for the mark, keep the mark and every other byte, and exit 0
+
 #### upgrade-dry-run
 
 Scenario: golden; level: system; verifies SA-95.
@@ -9673,6 +9681,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - When: validate is run
 - Then: both builds report yaml_syntax at the entry instead of stopping, and exit 1
 
+#### validate-yaml-byte-order-mark
+
+Scenario: red; level: system; covers exit 1; verifies SA-51.
+
+- Given: nine files that start with a UTF-8 byte order mark: a root file, a file with %YAML 1.1 and one with %YAML 1.2, a file that starts with ---, a file that refers to the enums of the others, and four files with an error: a value of the wrong type on the first line, an empty value of a key with a ? on the first line, a quote that is not closed after a %YAML line, and a ? inside a value of a [ ] on the first line
+- When: validate is run
+- Then: both builds read each file as the same file without the mark: they find the enums, keep the entries beside the broken one, and give each error its line and column without a count for the mark; and validate exits 1
+
 #### validate-yaml-crlf
 
 Scenario: red; level: system; covers exit 1; verifies SA-51.
@@ -9688,6 +9704,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - Given: a file of enums whose lines end with a carriage return and a line feed: an enum written in { } whose first key follows a ? that is alone on its line, and an enum that gives one key two times
 - When: validate is run
 - Then: both builds read the file as they read it with a line feed only: they report nothing of the enum written in { }, report duplicate_key at the line and the column of the second of the two keys and name the line of the first, and exit 1
+
+#### validate-yaml-directive-without-start
+
+Scenario: red; level: system; covers exit 1; verifies SA-51.
+
+- Given: seven files with a %YAML or %TAG directive and no --- after it: before a mapping, before a list, before a value that YAML refuses, with a comment and an empty line between, and in a file whose lines end with a carriage return only; and a file with %YAML 1.3 and no ---
+- When: validate is run
+- Then: both builds say for the seven files that the directive is not followed by ---, at the line before the first text after it; they say for version 1.3 that YAML does not read the directive; and validate exits 1
 
 #### validate-yaml-empty-value-of-question-key
 

@@ -155,6 +155,33 @@ func syntaxProblemAt(_ text: String, _ line: Int, _ given: Bool, _ problem: Stri
     return (line, syntaxSentence[cls]!)
 }
 
+/// The error of the first % directive of a text that has no --- after it, or
+/// nil when there is none. libyaml reads one token at a time and stops at the
+/// text after the directive. yaml.v3 reads ahead, and can stop at an error in
+/// that text first. So the text is read up to there only, and both builds
+/// report the directive (ADR-177). A line of a quoted value can start with a
+/// % too; the text up to there has another error.
+func directiveProblem(_ text: String) -> Problem? {
+    let lines = splitLines(text)
+    var directive = false
+    for (i, l) in lines.enumerated() {
+        let t = l.trimmingCharacters(in: .whitespacesAndNewlines)
+        if l.hasPrefix("%") {
+            directive = true
+        } else if !t.isEmpty && !t.hasPrefix("#") {
+            if directive && !(isMarker(l) && l.utf8.first == UInt8(ascii: "-")) {
+                let (doc, syntax) = parseOnce(lines[..<i].joined(separator: "\n") + "\n")
+                if syntax, let p = doc.problems.first,
+                   p.message == syntaxSentence["no_document_start"] || p.message == syntaxSentence["directive"] {
+                    return p
+                }
+            }
+            directive = false
+        }
+    }
+    return nil
+}
+
 /// The line and the column (counted in characters from 1) of the innermost
 /// [ or { still open where a line with none of its own starts, or the line
 /// itself and -1: one parser names the line where the collection starts,
@@ -378,6 +405,13 @@ private func isSpace(_ c: Unicode.Scalar) -> Bool { c == " " || c == "\t" }
 /// The character a byte that is not UTF-8 is read as: one libyaml refuses,
 /// as yaml.v3 refuses the byte, so that both builds report the file.
 let notUTF8: Unicode.Scalar = "\u{FFFE}"
+
+/// A file's text without a byte order mark at its start. An editor can write
+/// one. It says how the file is encoded and is no part of the text (ADR-177).
+func trimBOM(_ text: String) -> String {
+    guard text.unicodeScalars.first == "\u{FEFF}" else { return text }
+    return String(text.unicodeScalars.drop { $0 == "\u{FEFF}" })
+}
 
 /// The text of a YAML file, every byte that is not UTF-8 read as notUTF8.
 public func yamlText(_ data: Data) -> String {

@@ -36,8 +36,10 @@ var yamlLine = regexp.MustCompile(`^yaml: line (\d+): (.*)$`)
 
 // Parse reads one YAML document. A file that does not parse keeps what can
 // be read of it (see readable); when nothing can, the syntax error is
-// returned as a Problem, with Root left nil.
+// returned as a Problem, with Root left nil. A byte order mark at its start
+// is not part of the text, so no line or column counts it.
 func Parse(data []byte) *Doc {
+	data = TrimBOM(data)
 	d, syntax := parseWhole(data)
 	if !syntax {
 		return d
@@ -49,8 +51,21 @@ func Parse(data []byte) *Doc {
 }
 
 // parseWhole reads one YAML document as it is, and tells whether it failed
-// on a syntax error.
+// on a syntax error. A directive with no --- after it is the error, whatever
+// the parser stopped at.
 func parseWhole(data []byte) (*Doc, bool) {
+	d, syntax := parseVersion(data)
+	if syntax {
+		if p := directiveProblem(string(data)); p != nil {
+			d.Problems[0] = *p
+		}
+	}
+	return d, syntax
+}
+
+// parseVersion reads one YAML document with its %YAML 1.2 directive read as
+// 1.1, and tells whether it failed on a syntax error.
+func parseVersion(data []byte) (*Doc, bool) {
 	for {
 		d, syntax := parseOnce(data)
 		if !syntax {
@@ -69,7 +84,7 @@ func parseWhole(data []byte) (*Doc, bool) {
 var otherVersion = regexp.MustCompile(`^yaml: (?:line (\d+): )?found incompatible YAML document$`)
 
 // version12 is a %YAML 1.2 directive up to its last digit.
-var version12 = regexp.MustCompile(`^(?:\x{FEFF})?%YAML[ \t]+0*1\.0*2`)
+var version12 = regexp.MustCompile(`^%YAML[ \t]+0*1\.0*2`)
 
 // olderVersion is the text with the %YAML 1.2 directive that yaml.v3 refused
 // written as 1.1, at the same width; ok is false when the error is another

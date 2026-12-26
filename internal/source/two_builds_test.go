@@ -65,7 +65,6 @@ func TestSecondDocument(t *testing.T) {
 		{"not a marker", "a: 1\n---b: 2\n", 0},
 		{"other line breaks", "a: 1\r\nb: 2\rc: 3\u0085---\nd: 4\n", 4},
 		{"the line breaks of Unicode", "a: 1\u2028b: 2\u2029---\nd: 4\n", 3},
-		{"a byte order mark before a comment", "\ufeff# note\n---\na: 1\n---\nb: 2\n", 4},
 	} {
 		if got := secondDocument(c.text); got != c.want {
 			t.Errorf("%s: line %d, want %d", c.name, got, c.want)

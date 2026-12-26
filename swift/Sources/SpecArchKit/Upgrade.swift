@@ -202,9 +202,11 @@ func keyChange(_ path: String, _ data: [UInt8], _ obj: YNode?, _ old: String, _ 
 }
 
 /// The byte offset of a line and a column counted in characters, both from
-/// 1.
+/// 1, as parseYAML gives them: a byte order mark at the start of data is
+/// passed over and not counted.
 func offsetOf(_ data: [UInt8], _ line: Int, _ column: Int) -> Int? {
     var at = 0
+    while data[at...].starts(with: [0xEF, 0xBB, 0xBF]) { at += 3 }
     var l = 1
     while l < line {
         guard let i = data[at...].firstIndex(of: UInt8(ascii: "\n")) else { return nil }

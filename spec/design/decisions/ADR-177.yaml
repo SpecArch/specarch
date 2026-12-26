@@ -28,6 +28,13 @@ decisions:
       - The Swift build decoded a file that is not UTF-8 with replacement
         characters, so it reported nothing (BUG-056).
       - yaml.v3 refuses the directive %YAML 1.2, and libyaml takes it.
+      - An editor can write a byte order mark (EF BB BF) at the start of a
+        file. yaml.v3 passes over it. Yams gives libyaml the mark as a
+        character of the text. libyaml then counts it as a column, and does
+        not find a directive or a second key after it.
+      - A % directive needs a line --- after it. libyaml reads one token at
+        a time and stops at the text after the directive. yaml.v3 reads
+        ahead, and can stop at an error in that text first.
 
       The two parsers also give an empty value different places. After a key
       written with a ? and no colon, the value is at the next text for both.
@@ -77,6 +84,15 @@ decisions:
         1.1 and parses the file again. It changes only the line that the
         parser names, so the same text inside a value stays. Both builds
         refuse each other version, and a directive given twice.
+      - Both builds take a byte order mark at the start of a file off
+        before they read the file. No line and no column counts it. A file
+        with the mark has the same result as the file without it. `upgrade`
+        keeps the mark in a file that it changes.
+      - A % directive with no --- after it is the error of the file, in
+        both builds. When a file does not parse, the validator reads the
+        text up to the first content after each directive. That text can
+        give the error of a missing --- or of the directive itself. Then
+        that error is reported, and not the one that the parser stopped at.
       - The empty value of a key written with a ? is at its key, in both
         builds. The empty value of a key without a ? stays after its colon.
       - An empty value with an anchor is at the anchor, in both builds, also
@@ -112,6 +128,16 @@ decisions:
       1.2 here. Both parsers read each file by one set of rules, whatever its
       directive says. A file without a directive has the same meaning.
 
+      A byte order mark tells how a text is encoded. To YAML the encoding
+      is a detail of presentation, and conveys no content (YAML 1.2.2, 5.2). An author does not see the
+      mark, so an error about it or a column that counts it cannot be
+      understood.
+
+      YAML requires the --- so that a reader can tell the directives from
+      the document. Without it, each later error in the file follows from
+      that one. The author must correct the missing --- first, so it is the
+      error to report.
+
       An error at an empty value tells the author to write the value. The
       place for that is the key. The text after the key belongs to another
       entry, or is the end of the file. An anchor is text that the author
@@ -123,10 +149,12 @@ decisions:
       `validate-yaml-flow-key-first`,
       `validate-yaml-quoted-bracket-in-flow`,
       `validate-yaml-empty-value-of-question-key`,
-      `validate-yaml-second-document-line` and
-      `validate-yaml-version-directive` print the same bytes from both builds. A new parser message with
-      no class is reported with the general sentence until the table
-      names it. A tag running into a flow indicator, or a ? inside a
+      `validate-yaml-second-document-line`,
+      `validate-yaml-version-directive`, `validate-yaml-byte-order-mark`,
+      `validate-yaml-directive-without-start` and
+      `upgrade-byte-order-mark` give the same bytes from both builds. A new
+      parser message with no class is reported with the general sentence
+      until the table names it. A tag running into a flow indicator, or a ? inside a
       value of a [ ] or { }, that one parser used to read is now an
       error in both; the fix is a space or quotes.
     satisfies: [SA-51]

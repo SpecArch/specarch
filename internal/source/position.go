@@ -6,10 +6,18 @@ import (
 	"unicode/utf8"
 )
 
+// TrimBOM is a file's text without a UTF-8 byte order mark at its start. An
+// editor can write one. It says how the file is encoded and is no part of
+// the text (ADR-177).
+func TrimBOM(data []byte) []byte {
+	return bytes.TrimLeft(data, "\ufeff")
+}
+
 // OffsetOf is the byte offset in data of a line and a column counted in
-// characters, both from 1, as the parser gives them.
+// characters, both from 1, as Parse gives them: a byte order mark at the
+// start of data is passed over and not counted.
 func OffsetOf(data []byte, line, column int) (int, bool) {
-	at := 0
+	at := len(data) - len(TrimBOM(data))
 	for l := 1; l < line; l++ {
 		i := bytes.IndexByte(data[at:], '\n')
 		if i < 0 {

@@ -169,6 +169,37 @@ func syntaxProblemAt(text string, line int, given bool, problem string) (int, st
 	return line, syntaxSentence[class]
 }
 
+// directiveProblem is the error of the first % directive of a text that has
+// no --- after it, or nil when there is none. libyaml reads one token at a
+// time and stops at the text after the directive. yaml.v3 reads ahead, and
+// can stop at an error in that text first. So the text is read up to there
+// only, and both builds report the directive (ADR-177). A line of a quoted
+// value can start with a % too; the text up to there has another error.
+func directiveProblem(text string) *Problem {
+	lines := splitLines(text)
+	directive := false
+	for i, l := range lines {
+		t := strings.TrimSpace(l)
+		switch {
+		case strings.HasPrefix(l, "%"):
+			directive = true
+		case t == "" || strings.HasPrefix(t, "#"):
+		case directive && !(isMarker(l) && l[0] == '-'):
+			d, syntax := parseVersion([]byte(strings.Join(lines[:i], "\n") + "\n"))
+			if syntax {
+				p := d.Problems[0]
+				if m := p.Message; m == syntaxSentence["no_document_start"] || m == syntaxSentence["directive"] {
+					return &p
+				}
+			}
+			directive = false
+		default:
+			directive = false
+		}
+	}
+	return nil
+}
+
 // enclosing is the line and the column (counted in characters from 1) of
 // the innermost [ or { still open where a line with none of its own
 // starts, or the line itself and -1: one parser names the line where the

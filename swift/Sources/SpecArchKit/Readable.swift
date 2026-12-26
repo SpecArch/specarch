@@ -34,7 +34,7 @@ private func trimLeftSpaces(_ s: String) -> String {
 
 /// Whether a line starts or ends a document: --- or ... at its start, alone
 /// or before a space.
-private func isMarker(_ line: String) -> Bool {
+func isMarker(_ line: String) -> Bool {
     let b = Array(line.utf8.prefix(4))
     guard b.starts(with: "---".utf8) || b.starts(with: "...".utf8) else { return false }
     return b.count == 3 || " \t\r".utf8.contains(b[3])
@@ -78,11 +78,11 @@ func secondDocument(_ text: String) -> Int {
 }
 
 /// A text's lines as both parsers count them, by every line break of YAML
-/// 1.1, without a byte order mark at its start.
+/// 1.1.
 func splitLines(_ text: String) -> [String] {
     var lines = [String.UnicodeScalarView()]
     var last: Unicode.Scalar?
-    for (i, c) in text.unicodeScalars.enumerated() where !(i == 0 && c == "\u{FEFF}") {
+    for c in text.unicodeScalars {
         switch c {
         case "\n" where last == "\r": break
         case "\n", "\r", "\u{85}", "\u{2028}", "\u{2029}": lines.append(String.UnicodeScalarView())

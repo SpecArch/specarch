@@ -85,8 +85,10 @@ private let duplicateMarker = "specarch-repeated-key-marker-"
 
 /// Parse reads one YAML document. A file that does not parse keeps what can
 /// be read of it (see readable); when nothing can, the syntax error is
-/// returned as a Problem, with the root left nil.
+/// returned as a Problem, with the root left nil. A byte order mark at its
+/// start is not part of the text, so no line or column counts it.
 public func parseYAML(_ text: String) -> Doc {
+    let text = trimBOM(text)
     let (doc, syntax) = parseWhole(text)
     if syntax, let read = readable(text) {
         return read
@@ -95,8 +97,17 @@ public func parseYAML(_ text: String) -> Doc {
 }
 
 /// Reads one YAML document as it is, and tells whether it failed on a
-/// syntax error.
+/// syntax error. A directive with no --- after it is the error, whatever the
+/// parser stopped at.
 func parseWhole(_ text: String) -> (Doc, Bool) {
+    var (doc, syntax) = parseOnce(text)
+    if syntax, let p = directiveProblem(text) { doc.problems[0] = p }
+    return (doc, syntax)
+}
+
+/// Reads one YAML document with the parser, and tells whether it failed on a
+/// syntax error.
+func parseOnce(_ text: String) -> (Doc, Bool) {
     var doc = Doc()
     var source = text
     // Yams refuses a mapping with a repeated key outright. To report each

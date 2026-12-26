@@ -195,10 +195,9 @@ func secondDocument(text string) int {
 // lineBreak is a line break of YAML 1.1, by which both parsers count lines.
 var lineBreak = regexp.MustCompile(`\r\n|[\n\r\x{85}\x{2028}\x{2029}]`)
 
-// splitLines is a text's lines as both parsers count them, without a byte
-// order mark at its start.
+// splitLines is a text's lines as both parsers count them.
 func splitLines(text string) []string {
-	return lineBreak.Split(strings.TrimPrefix(text, "\ufeff"), -1)
+	return lineBreak.Split(text, -1)
 }
 
 // isMarker tells whether a line starts or ends a document: --- or ... at its

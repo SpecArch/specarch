@@ -2396,3 +2396,57 @@ Fix: the test counts the entries that are read at the file, and their cost in
 the units of the budget. It measures no time. The count is a lower bound of
 what the walk spends, and the comment of the test says so. The reader of the
 PDF did not change.
+
+## BUG-092 — A file that starts with a byte order mark is refused by the Swift build
+
+- Reported: 2026-12-27, found during the work on BUG-084, against 1.9.0 at 322e30b78
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-092`
+
+An editor can write a byte order mark (EF BB BF) at the start of a file. The
+two builds read such a file in two ways:
+
+- For the mark and then `enums: {A: 1}`, the Go build gave the place 1:12 and
+  the Swift build 1:13.
+- For the mark, `%YAML 1.1` and `---`, the Go build read the file and ended
+  with exit 0. The Swift build ended with exit 1 and two `yaml_syntax` errors.
+  `%YAML 1.2` gave the same.
+- For the mark and more than one top-level key, the Swift build refused each
+  key after the first.
+- `upgrade` of the Go build wrote `specarch:1.0.0`, with the space and the
+  quotes lost, in a marked file with its version on line 1.
+
+Expected: a file with the mark has the same result as the file without it, in
+both builds.
+
+To repeat: run the cases `validate-yaml-byte-order-mark` and
+`upgrade-byte-order-mark`.
+
+Cause: yaml.v3 passes over the mark and does not count it. Yams gives the mark
+to libyaml as a character of the text. The code that finds a byte from a line
+and a column did not pass over the mark.
+
+Fix: both builds take the mark off before they read the text, and pass over it
+when they find a place in the file (ADR-177). `upgrade` keeps the mark.
+
+## BUG-093 — The two builds report another error for a % directive with no --- after it
+
+- Reported: 2026-12-27, found during the work on BUG-084, against 1.9.0 at 322e30b78
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-093`
+
+For a file with a line `%YAML 1.1` and no line `---` after it, both builds
+ended with exit 1. The Go build said `a colon stands where a key cannot start`.
+The Swift build said `a % directive is not followed by ---; write --- on the
+line after the directives`.
+
+Expected: both builds report the missing `---`.
+
+To repeat: run the case `validate-yaml-directive-without-start`.
+
+Cause: libyaml reads one token at a time and stops at the text after the
+directive. yaml.v3 reads ahead, and stopped at an error in that text first.
+
+Fix: when a file does not parse, both builds read the text up to the first
+content after each directive. If the `---` is missing there, that is the error
+they report (ADR-177).

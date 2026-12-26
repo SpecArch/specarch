@@ -1,7 +1,9 @@
 arguments: [validate, .]
 exitStatus: 1
 standardOutput: |
+  design/breaks.yaml:5:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/breaks.yaml#/]
   design/content.yaml:3:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/content.yaml#/]
+  design/crlf.yaml:3:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/crlf.yaml#/]
   design/directive.yaml:5:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/directive.yaml#/]
   design/empty.yaml:3:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/empty.yaml#/]
   design/first.yaml:2:1: error: /: yaml_syntax: a file holds one YAML document; found a second [yaml_syntax@design/first.yaml#/]

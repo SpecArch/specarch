@@ -1,0 +1,5 @@
+enums:
+  Fifth: { type: string, enum: [a], description: An enum that parses. }
+---
+# a note
+entities: {}

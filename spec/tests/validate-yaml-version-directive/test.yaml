@@ -3,7 +3,7 @@ command: validate
 level: system
 scenario: red
 covers: [exit 1]
-given: "a root file and a file of enums that start with %YAML 1.2, a file whose %YAML 1.2 has a comment and whose description holds the same text, a file with %YAML 1.2 and a quote that is not closed, a file with %YAML 1.3, and a file with %YAML 1.2 twice"
+given: "a root file and a file of enums that start with %YAML 1.2, a file whose %YAML 1.2 has a comment and whose description holds the same text, a file with %YAML 1.2 and a quote that is not closed, a file with %YAML 1.3, a file with %YAML 1.2 twice, and a file with %YAML 1.2 on its second line whose lines end with a carriage return only"
 when: "validate is run"
 then: "both builds read the files that start with %YAML 1.2 and find the enums in them; they report the open quote at its own line; they report a % directive that YAML does not read for version 1.3 and for the directive given twice; and validate exits 1"
 verifies: [SA-51]

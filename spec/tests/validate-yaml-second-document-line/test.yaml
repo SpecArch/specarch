@@ -3,7 +3,7 @@ command: validate
 level: system
 scenario: red
 covers: [exit 1]
-given: "five files that parse and hold a second document: with content on the line after its ---, with only a comment after its ---, with a % directive before its ---, with no --- after the line ... that ends the first document, and after an empty first document"
+given: "seven files that parse and hold a second document: with content on the line after its ---, with only a comment after its ---, with a % directive before its ---, with no --- after the line ... that ends the first document, after an empty first document, in a file whose lines end with a carriage return and a line feed, and in a file that starts with a byte order mark and holds each other line break of YAML 1.1"
 when: "validate is run"
 then: "both builds report the second document at its ---, or at its first line of content when it has no ---, and validate exits 1"
 verifies: [SA-51]

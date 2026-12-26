@@ -1,0 +1,4 @@
+enums:
+  Anchor: &empty
+  ? Alias
+  : *empty

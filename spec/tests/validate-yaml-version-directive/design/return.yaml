@@ -1,0 +1,1 @@
+# a note%YAML 1.2---enums:  Return: { type: string, enum: [a], description: An enum that parses. }

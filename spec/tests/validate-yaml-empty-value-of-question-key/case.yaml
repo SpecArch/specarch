@@ -1,9 +1,14 @@
 arguments: [validate, .]
 exitStatus: 1
 standardOutput: |
+  design/alias.yaml:2:11: error: /enums/Alias: schema: this is empty (null), but an object is expected here [schema@design/alias.yaml#/enums/Alias]
+  design/alias.yaml:2:11: error: /enums/Anchor: schema: this is empty (null), but an object is expected here [schema@design/alias.yaml#/enums/Anchor]
+  design/anchored.yaml:3:5: error: /enums/Again: schema: this is empty (null), but an object is expected here [schema@design/anchored.yaml#/enums/Again]
+  design/anchored.yaml:3:5: error: /enums/Anchored: schema: this is empty (null), but an object is expected here [schema@design/anchored.yaml#/enums/Anchored]
   design/below.yaml:3:5: error: /enums/Below: schema: this is empty (null), but an object is expected here [schema@design/below.yaml#/enums/Below]
   design/commented.yaml:2:5: error: /enums/Commented: schema: this is empty (null), but an object is expected here [schema@design/commented.yaml#/enums/Commented]
   design/quoted.yaml:2:5: error: /enums/Quoted: schema: this is empty (null), but an object is expected here [schema@design/quoted.yaml#/enums/Quoted]
+  design/return.yaml:2:5: error: /enums/Return: schema: this is empty (null), but an object is expected here [schema@design/return.yaml#/enums/Return]
   design/several.yaml:2:5: error: /enums/First: schema: this is empty (null), but an object is expected here [schema@design/several.yaml#/enums/First]
   design/several.yaml:3:5: error: /enums/Second: schema: this is empty (null), but an object is expected here [schema@design/several.yaml#/enums/Second]
   design/several.yaml:4:9: error: /enums/Colon: schema: this is empty (null), but an object is expected here [schema@design/several.yaml#/enums/Colon]

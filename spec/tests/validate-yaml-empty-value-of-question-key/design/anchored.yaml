@@ -1,0 +1,4 @@
+enums:
+  ? Anchored
+  : &empty
+  Again: *empty

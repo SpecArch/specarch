@@ -2,3 +2,7 @@
 *.csv -text
 *.tsv -text
 *.tab -text
+# These cases test the line breaks of YAML, so their line ends stay as they are.
+spec/tests/validate-yaml-*/design/breaks.yaml -text
+spec/tests/validate-yaml-*/design/crlf.yaml -text
+spec/tests/validate-yaml-*/design/return.yaml -text

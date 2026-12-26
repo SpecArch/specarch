@@ -2081,7 +2081,7 @@ let designSchemaJSON = #"""
           "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
         },
         "from": {
-          "description": "The decisions, assumptions, constraints and requirements the risk comes from, by ID. One that does not exist is warned of (risk_reference), and so is a superseded decision or a rejected requirement (risk_from).",
+          "description": "The decisions, assumptions, constraints and requirements the risk comes from, by ID. One that does not exist is warned of (risk_reference), and so is a superseded or deprecated decision, or a rejected or retired requirement (risk_from).",
           "type": "array",
           "items": {
             "$ref": "#/$defs/idKey"

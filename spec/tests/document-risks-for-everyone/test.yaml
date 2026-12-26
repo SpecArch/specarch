@@ -2,7 +2,7 @@
 command: document
 level: system
 scenario: golden
-given: "a specification with an internal risk, and a ticked risk whose mitigation names an internal requirement and which comes from an internal assumption"
+given: "a specification with an internal risk and an internal stakeholder. A risk for everyone names an internal requirement and an internal assumption and comes from a rejected internal requirement, and a clerk and the internal stakeholder ticked it. The internal stakeholder accepts another risk and is its only reader, and is the only reader of a third risk that changed after the tick"
 when: "document risks is run with --audience external"
-then: "it leaves out the internal risk and does not name the internal requirement or assumption, shows the ticked risk without !, since its tick is of the whole risk, and exits 0"
+then: "it leaves out the internal risk. It names no internal requirement, assumption or stakeholder, and no person who read a risk for the internal stakeholder, in no problem either. It shows ! only at the risk that changed, since each tick is of the whole risk, and exits 0"
 verifies: [SA-158]

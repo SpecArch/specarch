@@ -4,7 +4,7 @@
 
 Version 1.0.0 of the specification: 3 risks (1 open, 1 reduced, 1 accepted). Read this document at each release and at a fixed interval, and do what each risk plans.
 
-**Audience:** everyone; 3 internal elements are left out (1 in requirements, 1 in assumptions, 1 in risks), with the problems and open questions that concern only them.
+**Audience:** everyone; 5 internal elements are left out (1 in stakeholders, 2 in requirements, 1 in assumptions, 1 in risks), with the problems and open questions that concern only them.
 
 The mark ! stands at a risk that nobody has read and promised to act on, and at one that changed after that. The tick that specarch verify writes takes the mark away.
 
@@ -12,7 +12,7 @@ The mark ! stands at a risk that nobody has read and promised to act on, and at 
 |---|---|---|---|---|
 | RISK-1 | reduced | medium | low | A member does not get the reminder. |
 | ! RISK-2 | open |   | high | The printer stops. |
-| ! RISK-3 | accepted |   |   | The clerk types the wrong member number. |
+| RISK-3 | accepted |   |   | The clerk types the wrong member number. |
 
 ## RISK-1: A member does not get the reminder
 
@@ -43,9 +43,9 @@ Decisions that name it: ADR-002.
 
 ## RISK-2: The printer stops
 
-**!** Nobody has read this risk and promised to do what it plans. Read it, and promise with specarch verify.
+**!** The risk changed after it was read. Read it again, and promise with specarch verify to do what it plans.
 
-What can happen: The clerk cannot print a receipt.
+What can happen: The clerk cannot print a receipt for a member.
 
 Status: open; impact: high.
 
@@ -61,11 +61,11 @@ When it happens:
 
 ## RISK-3: The clerk types the wrong member number
 
-**!** Nobody has read this risk and promised to do what it plans. Read it, and promise with specarch verify.
+Read, with the promise to do what it plans.
 
 What can happen: The loan stands at another member.
 
-Status: accepted; accepted by clerk.
+Status: accepted.
 
 Nothing is done against it yet.
 

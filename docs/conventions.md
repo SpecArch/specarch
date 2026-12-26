@@ -707,7 +707,7 @@ too:
 | `risk_unmitigated` | an open risk has no mitigation |
 | `risk_accepted_by` | an accepted risk names nobody in `acceptedBy` |
 | `risk_reference` | a mitigation, an entry of `watch` or of `from`, or a decision's `risks` names an element that does not exist |
-| `risk_from` | `from` names a superseded decision or a rejected requirement |
+| `risk_from` | `from` names a superseded or deprecated decision, or a rejected or retired requirement |
 | `risk_happened` | a risk that happened names no defect and no change request |
 
 An `acceptedBy` that is no stakeholder is an error (`stakeholder`). So is a
@@ -1306,8 +1306,11 @@ would then name what it may not show.
 `specarch document --audience external --out <folder>` writes a document for
 everyone. It leaves out the internal elements, with the links,
 implementation mappings, open questions and problems that concern only them.
-Its summary counts what it left out in each section. Without the flag, a
-document holds everything and marks each internal element.
+At a risk, it leaves out each name of an internal element. This includes the
+stakeholder who accepts the risk. The chapter Risks and `risks.md` name no
+reader whose role is internal. The summary counts what it left out in each
+section. Without the flag, a document holds everything and marks each
+internal element.
 
 `specarch document --language id --out <folder>` writes a document in
 Indonesian, the technical terms practitioners say in English kept

@@ -540,6 +540,12 @@ leaves out these parts:
   element;
 - the errors, warnings and references at an internal element.
 
+At a risk, it leaves out each name of an internal element (ADR-263).
+It also leaves out the internal stakeholder who accepts the risk. The
+chapter Risks and the risks target name no reader whose role is
+internal. A problem at such a name is left out too. At a decision, it
+leaves out the name of an internal risk.
+
 The summary says how many elements it left out in each section. It
 needs `--out`, since the folder that the implementation files name
 holds the documents with every element. It writes no region of

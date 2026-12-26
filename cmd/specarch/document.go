@@ -595,7 +595,7 @@ func forEveryone(root *yaml.Node, st *generate.State, given validate.Given) *yam
 	st.Withheld = w
 	var marks []generate.Mark
 	for _, m := range st.Marks {
-		if !w.Covers(m.Pointer) {
+		if !w.CoversProblem(m.Pointer) {
 			marks = append(marks, m)
 		}
 	}
@@ -615,7 +615,7 @@ func forEveryone(root *yaml.Node, st *generate.State, given validate.Given) *yam
 	if st.Site != nil {
 		var listed []generate.Listed
 		for _, p := range st.Site.Problems {
-			if !w.Covers(p.Pointer) {
+			if !w.CoversProblem(p.Pointer) {
 				listed = append(listed, p)
 			}
 		}

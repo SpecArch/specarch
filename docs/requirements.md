@@ -2401,11 +2401,12 @@ Kind: functional; priority: must; status: accepted; verified by test; refines NE
 Acceptance criteria:
 
 - A specification with an open, a reduced and an accepted risk, each complete, validates with no problem line about a risk.
-- validate warns at a risk with no scenario, an open risk with no mitigation and an accepted risk that names nobody. It warns at a name that does not exist, and at a from entry that is superseded or rejected.
+- validate warns at a risk with no scenario, an open risk with no mitigation and an accepted risk that names nobody. It warns at a name that does not exist, and at a from entry that is superseded, deprecated, rejected or retired.
 - The requirements document, the technical specification and risks.md show each risk with its fields. A specification with no risk has no such chapter.
 - A risk with no tick shows !. After verify writes a tick, the ! is gone. After the text of the risk changes, the ! is there again. An approval stays valid after a tick.
 - gaps lists each open risk, and each risk with no tick or a changed text.
 - With info.refusesOpenHighRisks, approve refuses an open risk of high impact and names it. Without it, approve goes on.
+- A document for everyone leaves out each internal risk. Its chapter Risks and its risks.md name no internal element, no internal stakeholder who accepts a risk and no reader whose role is internal.
 - upgrade changes x-risks to risks and leaves every other line the same. A block that it cannot change whole is a step left to the author.
 - Both validator builds print the same lines.
 

@@ -427,6 +427,6 @@ enums:
       risk_unmitigated: "as a warning, at a risk with the status open that has no mitigation (ADR-263)"
       risk_accepted_by: "as a warning, at a risk with the status accepted that names no stakeholder in acceptedBy; an acceptedBy that is no stakeholder is reported under stakeholder (ADR-263)"
       risk_reference: "as a warning, at a name in a mitigation, in watch or in from of a risk, or in the risks of a decision, that the specification does not have; a requirement of a declared requirement set is accepted (ADR-263)"
-      risk_from: "as a warning, at an entry of a risk's from that names a superseded decision or a rejected requirement, so the risk comes from what no longer holds (ADR-263)"
+      risk_from: "as a warning, at an entry of a risk's from that names a superseded or deprecated decision, or a rejected or retired requirement, so the risk comes from what no longer holds (ADR-263)"
       risk_happened: "as a warning, at a risk with the status happened that names no defect and no change; a name that is no record is reported under record_ref (ADR-263)"
     satisfies: [SA-2, SA-3, SA-4, SA-5, SA-6, SA-9, SA-10, SA-11, SA-12, SA-13, SA-17, SA-18, SA-23, SA-24, SA-27, SA-29, SA-41, SA-42, SA-47, SA-48, SA-49, SA-50, SA-62, SA-63, SA-67, SA-68, SA-69, SA-73, SA-77, SA-82, SA-83, SA-84, SA-88, SA-91, SA-93, SA-109, SA-114, SA-126, SA-129, SA-140, SA-141, SA-146, SA-150, SA-151, SA-152, SA-153, SA-154, SA-155, SA-156, SA-158]

@@ -111,6 +111,7 @@ func (c *checker) checkRisk(d *design, key, risk *yaml.Node, prefixes map[string
 		}
 		at := source.Pointer("risks", id, "from", fmt.Sprint(i))
 		section, from := riskSource(d.root, n.Value)
+		status := source.Str(source.Child(from, "status"))
 		switch {
 		case from == nil && inRequirementSet(n.Value, prefixes):
 		case from == nil:
@@ -122,16 +123,19 @@ func (c *checker) checkRisk(d *design, key, risk *yaml.Node, prefixes map[string
 			}
 			c.warn(n, at, RuleRiskReference,
 				"%s is not a decision, an assumption, a constraint or a requirement of the specification%s", n.Value, suggest(n.Value, known))
-		case section == "decisions" && source.Str(source.Child(from, "status")) == "superseded":
+		case section == "decisions" && status == "superseded":
 			by := source.Str(source.Child(from, "supersededBy"))
 			if by == "" {
 				by = "a later decision"
 			}
 			c.warn(n, at, RuleRiskFrom,
 				"%s is superseded by %s, so risk %s comes from what no longer holds; read the risk again, then name what it comes from now, or take %s out of from", n.Value, by, id, n.Value)
-		case section == "requirements" && source.Str(source.Child(from, "status")) == "rejected":
+		case section == "decisions" && status == "deprecated":
 			c.warn(n, at, RuleRiskFrom,
-				"requirement %s is rejected, so risk %s comes from what no longer holds; read the risk again, then name what it comes from now, or take %s out of from", n.Value, id, n.Value)
+				"%s is deprecated, so risk %s comes from what no longer holds; read the risk again, then name what it comes from now, or take %s out of from", n.Value, id, n.Value)
+		case section == "requirements" && (status == "rejected" || status == "retired"):
+			c.warn(n, at, RuleRiskFrom,
+				"requirement %s is %s, so risk %s comes from what no longer holds; read the risk again, then name what it comes from now, or take %s out of from", n.Value, status, id, n.Value)
 		}
 	}
 }

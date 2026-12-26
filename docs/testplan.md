@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1208 design tests, 629 golden and 579 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1209 design tests, 630 golden and 579 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1208 design tests, 629 golden and 579 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1204 |
+| system | 1205 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -56,6 +56,14 @@ Scenario: golden; level: system; verifies SA-20.
 - Given: a specification with change requests, releases and a defect in the records beside it, a stakeholder owner, a session SES-1 that lists owner present, and changes, releases and html documents that specarch document has just written
 - When: approve is run with --by owner, --session SES-1 and a date
 - Then: it finds every document current, as document wrote it from the records, the problem marks and the site's parts, writes records/approvals/1.0.0.yaml naming the three documents, and exits 0
+
+#### approve-goes-on-with-open-high-risk
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a specification with an open risk of high impact, that does not set info.refusesOpenHighRisks, with a current requirements document and a stakeholder clerk heard at the kickoff interview
+- When: approve is run with --by clerk and a date
+- Then: it says nothing of the risk, writes the approval record and exits 0
 
 #### approve-refuses-open-high-risk
 
@@ -1579,9 +1587,9 @@ Scenario: golden; level: system; verifies SA-158.
 
 Scenario: golden; level: system; verifies SA-158.
 
-- Given: a specification with an internal risk, and a ticked risk whose mitigation names an internal requirement and which comes from an internal assumption
+- Given: a specification with an internal risk and an internal stakeholder. A risk for everyone names an internal requirement and an internal assumption and comes from a rejected internal requirement, and a clerk and the internal stakeholder ticked it. The internal stakeholder accepts another risk and is its only reader, and is the only reader of a third risk that changed after the tick
 - When: document risks is run with --audience external
-- Then: it leaves out the internal risk and does not name the internal requirement or assumption, shows the ticked risk without !, since its tick is of the whole risk, and exits 0
+- Then: it leaves out the internal risk. It names no internal requirement, assumption or stakeholder, and no person who read a risk for the internal stakeholder, in no problem either. It shows ! only at the risk that changed, since each tick is of the whole risk, and exits 0
 
 #### document-risks-none
 
@@ -8365,9 +8373,9 @@ Scenario: red; level: system; verifies SA-158.
 
 Scenario: red; level: system; verifies SA-158.
 
-- Given: a risk that comes from a superseded decision, a rejected requirement and a decision that holds
+- Given: a risk that comes from a superseded and a deprecated decision, a rejected and a retired requirement, and a decision and a requirement that hold
 - When: validate is run
-- Then: it warns risk_from at the first two, says nothing of the third, and exits 0
+- Then: it warns risk_from at the first four, says nothing of the last two, and exits 0
 
 #### validate-risk-happened
 
@@ -9783,7 +9791,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-742 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+743 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10453,6 +10461,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-158 | acceptance 6 | golden | SA-158 names no harm |
 | requirement SA-158 | acceptance 7 | golden | SA-158 names no harm |
 | requirement SA-158 | acceptance 8 | golden | SA-158 names no harm |
+| requirement SA-158 | acceptance 9 | golden | SA-158 names no harm |
 | requirement SA-1 | acceptance 1 | golden | SA-1 names no harm |
 | requirement SA-1 | acceptance 2 | golden | SA-1 names no harm |
 | requirement SA-2 | acceptance 1 | golden | SA-2 names no harm |

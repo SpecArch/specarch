@@ -23,6 +23,14 @@ requirements:
     acceptance: [The printer prints each loan of the member.]
     verification: inspection
     needs: [NEED-1]
+  CASE-3:
+    statement: The clerk shall stamp the card of a member.
+    kind: functional
+    priority: could
+    status: retired
+    acceptance: [The card shows the stamp of each loan.]
+    verification: inspection
+    needs: [NEED-1]
 assumptions:
   ASSUME-1: { statement: A member gives a mail address that works. }
 constraints:
@@ -33,7 +41,7 @@ risks:
     effect: The clerk cannot print a receipt.
     scenario: [The clerk writes the receipt by hand.]
     status: closed
-    from: [ADR-001, CASE-2, ADR-002]
+    from: [ADR-001, CASE-2, ADR-003, CASE-3, ADR-002, CASE-1]
 decisions:
   ADR-001:
     title: Send reminders by mail
@@ -54,3 +62,11 @@ decisions:
     decidedBy: clerk
     restsOn: [ADR-001]
     satisfies: [CASE-1]
+  ADR-003:
+    title: Print each receipt on card
+    status: deprecated
+    date: "2026-12-01"
+    context: A paper receipt gets lost.
+    decision: The desk prints each receipt on card.
+    consequences: The printer needs card.
+    decidedBy: clerk

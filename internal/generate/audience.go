@@ -2,6 +2,7 @@ package generate
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
@@ -9,6 +10,7 @@ import (
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 	"github.com/SpecArch/specarch/internal/validate"
+	"github.com/SpecArch/specarch/internal/verified"
 )
 
 // Withheld is what a document for everyone leaves out (ADR-119): the
@@ -22,6 +24,10 @@ type Withheld struct {
 	Sections  []string        // the sections that lost an element, in document order
 	Counts    map[string]int  // by section
 	ids       map[string]bool // the requirements and needs left out, by ID
+	// riskNames are the pointers of the names left out at a risk or at a
+	// decision's risks, and of the ticks of a risk whose role is internal
+	// (ADR-263). A problem at one would name what is left out.
+	riskNames []string
 	// whole is the specification with what was left out. The digest a tick
 	// holds is of the whole element (ADR-262).
 	whole *yaml.Node
@@ -38,6 +44,17 @@ func (w *Withheld) Covers(ptr string) bool {
 		}
 	}
 	return false
+}
+
+// CoversProblem reports whether a problem at a pointer is left out: one at
+// or under an element left out, or at a name left out at a risk.
+func (w *Withheld) CoversProblem(ptr string) bool {
+	if w == nil {
+		return false
+	}
+	return w.Covers(ptr) || slices.ContainsFunc(w.riskNames, func(p string) bool {
+		return ptr == p || strings.HasPrefix(ptr, p+"/")
+	})
 }
 
 // CoversRef reports whether a reference, a requirement or need ID or a
@@ -62,6 +79,8 @@ func (w *Withheld) coversRiskLink(at []string, name string) bool {
 		return w.Covers(source.Pointer("risks", name))
 	case len(at) == 3 && at[0] == "risks" && at[2] == "from":
 		return w.Covers(validate.RiskSource(w.whole, name))
+	case len(at) == 3 && at[0] == "risks" && at[2] == "acceptedBy":
+		return w.Covers(source.Pointer("stakeholders", name))
 	case len(at) == 5 && at[0] == "risks" && (at[2] == "mitigations" || at[2] == "watch"):
 		for _, l := range validate.MitigationLinks() {
 			if l.Key == at[4] {
@@ -121,6 +140,19 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 	if w.Total() == 0 {
 		return root, w
 	}
+	for _, r := range pairs(root, "risks") {
+		ticks, _ := verified.Ticks(source.Child(r.Value, verified.Key))
+		for _, t := range ticks {
+			if !w.Covers(source.Pointer("stakeholders", t.By)) {
+				continue
+			}
+			at := []string{"risks", r.Key.Value, verified.Key}
+			if t.Index >= 0 {
+				at = append(at, fmt.Sprint(t.Index))
+			}
+			w.riskNames = append(w.riskNames, source.Pointer(at...))
+		}
+	}
 	var keep func(n *yaml.Node, path []string) *yaml.Node
 	keep = func(n *yaml.Node, path []string) *yaml.Node {
 		d := source.Deref(n)
@@ -134,7 +166,11 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 			for _, p := range source.Pairs(d) {
 				at := append(append([]string{}, path...), p.Key.Value)
 				ptr := source.Pointer(at...)
-				if contains(w.Pointers, ptr) || w.coversRiskLink(at, source.Str(p.Value)) {
+				if contains(w.Pointers, ptr) {
+					continue
+				}
+				if w.coversRiskLink(at, source.Str(p.Value)) {
+					w.riskNames = append(w.riskNames, ptr)
 					continue
 				}
 				if len(at) == 2 && at[0] == spec.QuestionsSection && w.blocksOnlyWithheld(p.Value) {
@@ -156,6 +192,7 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 					continue
 				}
 				if w.coversRiskLink(path, source.Str(item)) {
+					w.riskNames = append(w.riskNames, source.Pointer(append(append([]string{}, path...), fmt.Sprint(i))...))
 					continue
 				}
 				out.Content = append(out.Content, keep(item, append(append([]string{}, path...), fmt.Sprint(i))))

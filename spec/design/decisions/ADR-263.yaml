@@ -37,9 +37,10 @@ decisions:
          risk has no scenario (`risk_scenario`). An open risk has no
          mitigation (`risk_unmitigated`). An accepted risk names nobody
          (`risk_accepted_by`). A name in a risk or in a decision's `risks`
-         is not there (`risk_reference`). `from` names a superseded decision
-         or a rejected requirement (`risk_from`). A risk that happened names
-         no record (`risk_happened`).
+         is not there (`risk_reference`). `from` names a superseded or
+         deprecated decision, or a rejected or retired requirement
+         (`risk_from`). A risk that happened names no record
+         (`risk_happened`).
       6. The tick of a risk is the keyword `verified` (ADR-262). At a risk
          it says that the person read the risk and promises to do what it
          plans. `specarch gaps` and the documents show `!` at a risk with no
@@ -60,6 +61,13 @@ decisions:
          block only when it can keep all of it. Otherwise the block is a
          step left to the author. A tick in the block keeps its digest, so
          it is out of date after the upgrade.
+      10. A document for everyone (ADR-119) leaves out an internal risk. It
+         leaves out each name of an internal element at a risk, and the name
+         of an internal risk at a decision. An `acceptedBy` that names an
+         internal stakeholder is left out too. The chapter Risks and the
+         `risks` document do not give the role and the name of a reader whose
+         role is internal. A problem at a name left out is left out with it.
+         The mark `!` stays as the whole risk gives it.
     why: |
       A risk can exist before a design does, so the requirements stage holds
       it. One section makes one list, and one list can be read at each
@@ -67,6 +75,9 @@ decisions:
       element that does it, so a plan that lost its element shows.
       The rules warn because a risk with a gap is still a risk that people
       must read. An error would push people to leave the risk out.
+      A document for everyone would otherwise name a person or a role that
+      the specification keeps internal. The risk itself stays, because its
+      own `audience` says who may read it.
       The tick of ADR-262 says who read which text. The owner wants the same
       statement for a risk, with a promise. One keyword is enough for both.
     alternatives:

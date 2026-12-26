@@ -103,9 +103,12 @@ extension Checker {
                 if by.isEmpty { by = "a later decision" }
                 warn(n, at, .riskFrom,
                      "\(name) is superseded by \(by), so risk \(id) comes from what no longer holds; read the risk again, then name what it comes from now, or take \(name) out of from")
-            } else if from.section == "requirements" && status == "rejected" {
+            } else if from.section == "decisions" && status == "deprecated" {
                 warn(n, at, .riskFrom,
-                     "requirement \(name) is rejected, so risk \(id) comes from what no longer holds; read the risk again, then name what it comes from now, or take \(name) out of from")
+                     "\(name) is deprecated, so risk \(id) comes from what no longer holds; read the risk again, then name what it comes from now, or take \(name) out of from")
+            } else if from.section == "requirements" && (status == "rejected" || status == "retired") {
+                warn(n, at, .riskFrom,
+                     "requirement \(name) is \(status), so risk \(id) comes from what no longer holds; read the risk again, then name what it comes from now, or take \(name) out of from")
             }
         }
     }

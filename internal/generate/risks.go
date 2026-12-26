@@ -6,6 +6,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
+	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/validate"
 	"github.com/SpecArch/specarch/internal/verified"
 )
@@ -79,20 +80,25 @@ func (d *doc) riskName(id string, risk *yaml.Node) string {
 }
 
 // riskTickLine says who read a risk and promised to do what it plans, or
-// what is missing.
+// what is missing. A document for everyone names no reader whose role is
+// internal.
 func (d *doc) riskTickLine(id string, risk *yaml.Node) string {
 	state, ticks := d.riskTick(id, risk)
 	var by []string
 	for _, t := range ticks {
-		if state == verified.Changed && !t.Changed {
+		if state == verified.Changed && !t.Changed || d.withheld.Covers(source.Pointer("stakeholders", t.By)) {
 			continue
 		}
 		by = append(by, fmt.Sprintf(tr("%s (%s) on %s"), t.Name, t.By, t.At))
 	}
-	switch state {
-	case verified.Verified:
+	switch {
+	case state == verified.Verified && len(by) == 0:
+		return tr("Read, with the promise to do what it plans.")
+	case state == verified.Verified:
 		return tr("Read, with the promise to do what it plans, by ") + joinAnd(by) + "."
-	case verified.Changed:
+	case state == verified.Changed && len(by) == 0:
+		return tr("**!** The risk changed after it was read. Read it again, and promise with specarch verify to do what it plans.")
+	case state == verified.Changed:
 		return tr("**!** The risk changed after it was read by ") + joinAnd(by) + tr(". Read it again, and promise with specarch verify to do what it plans.")
 	}
 	return tr("**!** Nobody has read this risk and promised to do what it plans. Read it, and promise with specarch verify.")

@@ -1,0 +1,7 @@
+specarchRecord: "1.0.0"
+kind: approval
+version: 1.0.0
+approvedBy: clerk
+date: "2026-11-04"
+documents: [requirements]
+digest: sha256:118d41bf522c1f5eaf13f1825254adef3cca9f577fd9bd5d511de6f4aebb2987

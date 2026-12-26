@@ -356,7 +356,7 @@ requirements:
       - verify and then verify --undo leave every file of every example byte for byte the same.
       - An approved specification stays approved after verify writes a tick on each element. A changed text voids the approval, and validate reports verified_changed at the element.
       - A tick of a role that is not a stakeholder gets the warning verified_by. An element with no tick gets no problem line.
-      - gaps and the questions document count the elements verified, changed and not verified, and list the elements by state, with the role, the name and the time of each tick.
+      - gaps and the questions document count the elements verified, changed and not verified. They list the elements by state, with the role, the name and the time of each tick.
       - upgrade renames x-verified to verified at each element and keeps its fields. An x-verified that is not a tick is a step left to the author.
       - Both validator builds print the same lines.
     verification: test

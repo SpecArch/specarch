@@ -524,9 +524,11 @@ Error codes of --json:
 - `specarch verify [--by <by>] [--name <name>] [--at <at>] [--element <element>]... [--undo] [--dry-run] <paths>...`
   Record in each element who verified it and when, or remove that record.
   exit 0: every element named has the tick, or with --undo no longer has it.
-  exit 1: an element was not written, --element names no element of the
+  exit 1: an element was not written, a file or an entry of the
+  specification could not be read, --element names no element of the
   specification, or the specification is on a meta-model before 1.0.0.
-  exit 2: usage error, or a file that could not be read or written.
+  exit 2: usage error, a path that could not be read, or a file that could
+  not be written.
 - `specarch version`
   Print the program version and the meta-model versions it reads.
   exit 0: printed.

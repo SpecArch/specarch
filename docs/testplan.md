@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1185 design tests, 618 golden and 567 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1188 design tests, 618 golden and 570 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1185 design tests, 618 golden and 567 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1181 |
+| system | 1184 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -3444,6 +3444,14 @@ Scenario: golden; level: system; verifies SA-65.
 - Given: a specification whose references name another specification, given alone
 - When: gaps is run
 - Then: it lists each reference with where it stands, the specification and version it names and that the specification is not given, reports no error, and exits 0
+
+#### gaps-unreadable-entry
+
+Scenario: red; level: system; covers exit 1; verifies SA-157.
+
+- Given: a specification with no tick, and with a decision that does not parse
+- When: gaps is run
+- Then: it counts the elements that could be read and says that the counts leave out what could not be, lists the elements not verified, gives the error, and exits 1
 
 #### gaps-usage-error
 
@@ -9570,6 +9578,22 @@ Scenario: golden; level: system; verifies SA-157.
 - Given: a specification with a tick of system-analyst in each element, a second tick of owner in one requirement, and an x-verified in one entity
 - When: verify is run with --undo and --by system-analyst
 - Then: it removes the ticks of system-analyst, leaves the tick of owner and the x-verified, and exits 0
+
+#### verify-unreadable-entry
+
+Scenario: red; level: system; covers exit 1; verifies SA-157.
+
+- Given: a design file in which the text of one decision does not parse, and a requirements file that parses, with one requirement that is empty
+- When: verify is run on that decision, on a decision that is not there, on an entity of the same file, on the empty requirement and on the problem
+- Then: it says that the parser cannot read the decision, with the file and the line, and that the other decision is no element; it names the file at the entity, says that the requirement is empty, writes the tick of the problem, and exits 1
+
+#### verify-unreadable-file
+
+Scenario: red; level: system; covers exit 1; verifies SA-157.
+
+- Given: a design file with a decision that does not parse, and one with a second YAML document
+- When: verify is run on every element
+- Then: it names the decision and the file that were not read, each with its line, and each element of the first file; it writes the ticks of the other files, and exits 1
 
 #### verify-usage-error
 

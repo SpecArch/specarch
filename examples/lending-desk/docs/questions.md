@@ -193,7 +193,30 @@ What each source's sections produced: the elements that cite a clause, or the cl
 |---|---|---|
 | gateways.api | The gateway's forwards by audience | #/decisions/ADR-001 |
 
-## 6. Outputs
+## 6. Elements by reading
+
+Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.
+
+### Not verified
+
+| Section | Elements | Names |
+|---|---|---|
+| info | 1 | info |
+| sources | 3 | desk-manual, desk-code, estate-gateway |
+| stakeholders | 4 | desk-staff, member, catalogue-team, desk-manager |
+| requirements | 7 | LEND-1, LEND-2, LEND-3, LEND-4, LEND-5, LEND-6, LEND-7 |
+| entities | 3 | Member, Book, Loan |
+| schemas | 1 | Address |
+| permissions | 3 | members.write, loans.write, loans.read |
+| roles | 1 | desk-staff |
+| tokens | 1 | deskAccess |
+| paths | 5 | POST /members, POST /loans, POST /loans/{loanId}/return, POST /loans/{loanId}/renew, GET /members/{cardNumber}/loans |
+| dependencies | 1 | catalogue |
+| tests | 29 | lend-book-card-number-not-matching-its-pattern, lend-book-denied-with-expired-desk-access, lend-book-denied-without-loans-write, lend-book-missing-barcode, lend-book-missing-card-number, lend-book-not-found-barcode, lend-book-not-found-card-number, lend-book-succeeds, list-member-loans-card-number-not-matching-its-pattern, list-member-loans-denied-with-expired-desk-access, list-member-loans-denied-without-loans-read, list-member-loans-not-found-card-number, list-member-loans-succeeds, register-member-card-number-not-matching-its-pattern, register-member-denied-with-expired-desk-access, register-member-denied-without-members-write, register-member-missing-address-city, register-member-missing-address-street, register-member-missing-card-number, register-member-missing-full-name, register-member-succeeds, renew-loan-denied-with-expired-desk-access, renew-loan-denied-without-loans-write, renew-loan-not-found-loan-id, renew-loan-succeeds, return-book-denied-with-expired-desk-access, return-book-denied-without-loans-write, return-book-not-found-loan-id, return-book-succeeds |
+| decisions | 1 | ADR-001 |
+| questions | 8 | Q-1, Q-2, Q-3, Q-8, Q-4, Q-6, Q-7, Q-5 |
+
+## 7. Outputs
 
 What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.
 

@@ -6,7 +6,61 @@ Version 0.1.0 of the specification has no open question: nothing it says waits o
 
 Elements by reading: 0 verified, 0 changed after they were verified, 348 not verified.
 
-## 1. Outputs
+## 1. Elements by reading
+
+Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.
+
+### Not verified
+
+| Section | Elements | Names |
+|---|---|---|
+| info | 1 | info |
+| sources | 4 | desk-interview, lending-policy, data-protection-rules, iso-29148 |
+| stakeholders | 4 | librarian, member, library-board, library-it |
+| stakeholdersComplete | 1 | stakeholdersComplete |
+| needs | 4 | NEED-1, NEED-2, NEED-3, NEED-4 |
+| requirements | 8 | LIB-1, LIB-2, LIB-3, LIB-4, LIB-5, LIB-6, LIB-7, LIB-8 |
+| glossary | 4 | copy, tier, loan period, late fee |
+| assumptions | 2 | ASSUME-1, ASSUME-2 |
+| constraints | 2 | CON-1, CON-2 |
+| enums | 3 | LoanStatus, MemberStatus, MembershipTier |
+| entities | 4 | Book, FeeWaiverRequest, Loan, Member |
+| views | 1 | MemberWithLoans |
+| schemas | 2 | PostalAddress, PhoneNumber |
+| permissions | 11 | members.read, members.write, catalogue.read, loans.read, loans.create, loans.return, loans.writeoff, fees.request, fees.approve, public, signedIn |
+| roles | 6 | librarian, head-librarian, member, scheduler, desk-supervisor, auditor |
+| caller | 1 | caller |
+| clients | 1 | fee-ledger-batch |
+| separationOfDuties | 1 | lend-and-write-off |
+| session | 1 | session |
+| paths | 20 | GET /books, POST /sessions, GET /sessions/current, GET /profile, POST /sessions/second-factor, POST /password-resets, GET /members, POST /members, GET /members/{memberId}, POST /members/{memberId}/loans, POST /members/{memberId}/deactivate, GET /loans, POST /loans, POST /loans/{loanId}/return, POST /loans/{loanId}/lost, POST /loans/{loanId}/fee-waivers, GET /fee-waivers, POST /fee-waivers/{waiverId}/waive, POST /fee-waivers/{waiverId}/approve, POST /fee-waivers/{waiverId}/refuse |
+| channels | 3 | fee.waivers, loan.lifecycle, loan.overdue |
+| dependencies | 2 | eventBus, feeLedger |
+| jobs | 1 | markOverdue |
+| workflows | 1 | fee-waiver |
+| errors | 13 | email-taken, member-not-found, lending-refused, loan-closed, fee-ledger-unavailable, sign-in-refused, second-factor-refused, reset-code-refused, request-invalid, not-signed-in, not-allowed, loan-not-found, fee-waiver-not-found |
+| pages | 12 | fee-waiver-form, fee-waivers-inbox, loan-form, loans-list, member-form, member-loans, member-view, members-list, profile, reset-password, second-factor, sign-in |
+| menus | 3 | members, loans, account |
+| flows | 1 | lend-a-copy |
+| scenarios | 2 | SC-2, SC-1 |
+| accessibility | 1 | accessibility |
+| theme | 1 | theme |
+| algorithms | 2 | lateFee, mayLend |
+| tests | 199 | approve-fee-waiver, approve-fee-waiver-denied, approve-fee-waiver-unknown-waiver, book-available-above-owned, book-available-at-most-owned, book-isbn-once, book-isbn-twice, browse-catalogue, browse-catalogue-query-too-long, confirm-second-factor-bad-code, confirm-second-factor-refused, confirm-second-factor-succeeds, create-loan-denied-with-expired-session, create-loan-expired-member-id, create-loan-idempotency-key-not-a-valid-uuid, create-loan-idempotency-key-reused-for-another-request, create-loan-not-yet-valid-member-id, create-loan-rate-exceeded, create-loan-refused-for-a-service-s-own-token, create-loan-repeated-with-the-same-idempotency-key, create-loan-request-larger-than-1024-bytes, create-member-denied-with-expired-session, deactivate-member, deactivate-member-bad-input, deactivate-member-denied, deactivate-member-denied-with-expired-session, deactivate-member-not-found, fee-waiver, fee-waiver-approval-without-permission, fee-waiver-deadline-passes, fee-waiver-form-denied-with-expired-session, fee-waiver-form-denied-without-fees-request, fee-waiver-form-not-found-loan-id, fee-waiver-form-sent-for-approval, fee-waiver-form-succeeds, fee-waiver-large-fee, fee-waiver-refused, fee-waiver-requester-approves-own-request, fee-waiver-small-fee, fee-waiver-waive-fails, fee-waivers-inbox-denied-with-expired-session, fee-waivers-inbox-denied-without-fees-approve, fee-waivers-inbox-refuse, fee-waivers-inbox-succeeds, fees-block-lending, get-member-denied-with-expired-session, get-profile-denied-when-not-signed-in, get-profile-denied-with-expired-session, get-profile-succeeds, get-session-expired, get-session-signed-in, lend-a-copy, lend-a-copy-at-the-desk, lend-a-copy-limit-reached, lend-bad-dates, lend-bad-ids, lend-copies, lend-copies-bad-loans, lend-copies-bad-member-id, lend-copies-denied, lend-copies-denied-with-expired-session, lend-copies-idempotency-key-not-a-valid-uuid, lend-copies-idempotency-key-reused-for-another-request, lend-copies-limit-reached, lend-copies-refused-for-a-service-s-own-token, lend-copies-repeated-with-the-same-idempotency-key, lend-copies-unknown-member, lend-denied, lend-event-not-delivered, lend-limit-reached, lend-missing-field, lend-unknown-member-or-book, lending-limit-accepted, list-fee-waivers-denied-with-expired-session, list-fee-waivers-denied-without-fees-approve, list-fee-waivers-succeeds, list-loans, list-loans-bad-filter, list-loans-denied, list-loans-denied-with-expired-session, list-loans-shows-only-the-rows-of-member, list-members, list-members-bad-tier, list-members-denied, list-members-denied-with-expired-session, loan-becomes-overdue, loan-due-after-lent, loan-due-on-lent-day, loan-form-denied, loan-form-denied-with-expired-session, loan-form-due-before-lent, loan-form-picks-nothing, loan-form-shown, loan-lent-after-recorded, loan-lent-and-returned, loan-lent-before-recorded, loan-overdue-only-from-open, loan-returned-after-loaned, loan-returned-before-loaned, loan-returned-on-time, loan-returned-only-when-out, loans-list-denied, loans-list-denied-with-expired-session, loans-list-shown, mark-overdue-runs-twice, mark-overdue-succeeds, member-card-number-once, member-card-number-twice, member-email-once, member-email-twice, member-form-denied, member-form-denied-with-expired-session, member-form-shown, member-loans-bad-member-id, member-loans-denied, member-loans-denied-with-expired-session, member-loans-not-found, member-loans-refused, member-loans-shown, member-loans-six-rows, member-view-deactivate, member-view-denied, member-view-denied-with-expired-session, member-view-not-found, member-view-shown, members-list-deactivate, members-list-denied, members-list-denied-with-expired-session, members-list-shown, open-loan-lost, open-loan-lost-after-return, overdue-loan-lost, overdue-loan-lost-twice, overdue-loan-returned, overdue-loan-returned-twice, profile-denied-when-not-signed-in, profile-denied-with-expired-session, profile-succeeds, refuse-fee-waiver, refuse-fee-waiver-bad-input, refuse-fee-waiver-denied, register-member, register-member-bad-values, register-member-card-number-clash, register-member-denied, register-member-email-taken, register-member-missing-field, register-member-missing-part, register-member-name-length, report-lost, report-lost-already-closed, report-lost-concurrent-write, report-lost-denied, report-lost-denied-with-expired-session, report-lost-dependency-fails-fee-ledger, report-lost-dependency-rate-exceeded-fee-ledger, report-lost-dependency-times-out-fee-ledger, report-lost-event-not-delivered, report-lost-unknown-loan, request-fee-waiver, request-fee-waiver-bad-input, request-fee-waiver-denied, request-fee-waiver-denied-with-expired-session, request-fee-waiver-unknown-loan, reset-password-missing-field, reset-password-page, reset-password-page-mismatch, reset-password-page-refused, reset-password-refused, reset-password-succeeds, return-already-closed, return-denied, return-event-not-delivered, return-late, return-loan-concurrent-write, return-loan-denied-with-expired-session, return-loan-dependency-answers-unmapped-fee-ledger-post-charge, return-loan-dependency-fails-fee-ledger, return-loan-dependency-rate-exceeded-fee-ledger, return-loan-dependency-retries-exhausted-fee-ledger-post-charge, return-loan-dependency-times-out-fee-ledger, return-unknown-loan, second-factor-page, second-factor-page-refused, show-member, show-member-bad-id, show-member-denied, show-member-not-found, sign-in-asks-second-factor, sign-in-bad-email, sign-in-missing-field, sign-in-page, sign-in-page-refused, sign-in-page-second-factor, sign-in-succeeds, waive-fee, waive-fee-denied, waive-fee-denied-with-expired-session, waive-fee-unknown-waiver |
+| decisions | 5 | ADR-001, ADR-002, ADR-003, ADR-004, ADR-005 |
+| environments | 3 | development, staging, production |
+| configuration | 4 | dailyRate, databaseUrl, feeLedgerToken, notificationChannelUrl |
+| release | 1 | release |
+| rollback | 1 | rollback |
+| migrations | 1 | add-membership-tier |
+| handover | 1 | handover |
+| checks | 5 | service-answers, lend-and-return, member-sees-own-loans, catalogue-under-load, migrated-members |
+| signoff | 1 | signoff |
+| monitors | 2 | catalogue-latency, overdue-notices-sent |
+| backup | 1 | backup |
+| restore | 1 | restore |
+
+## 2. Outputs
 
 What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.
 

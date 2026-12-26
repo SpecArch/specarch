@@ -33,7 +33,11 @@ line. That is an element in a file that the parser cannot read whole.
 It is also an element written as an alias, or one with an anchor that
 another place reads. An element with an `x-verified` is one too, since
 `specarch upgrade` moves that first. It names each such element and
-writes the others.
+writes the others. For what the parser cannot read, it gives the file
+and the line to correct. The same reason is given when `--element`
+names an entry that is there but that the parser cannot read. An entry
+that is empty is named as empty. So the author corrects the file, and
+not the pointer.
 A specification on a meta-model before 1.0.0 has no `verified`, so
 verify refuses it and names `specarch upgrade`.
 
@@ -69,5 +73,5 @@ A usage message on a usage error, each element it did not write and why, a warni
 ## Exit status
 
 - 0: every element named has the tick, or with --undo no longer has it.
-- 1: an element was not written, --element names no element of the specification, or the specification is on a meta-model before 1.0.0. Then: Correct the element or the pointer that standard error names, or run specarch upgrade, and run it again. The elements already written stay as they are.
-- 2: usage error, or a file that could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.
+- 1: an element was not written, a file or an entry of the specification could not be read, --element names no element of the specification, or the specification is on a meta-model before 1.0.0. Then: Correct the element or the pointer that standard error names, or run specarch upgrade, and run it again. The elements already written stay as they are.
+- 2: usage error, a path that could not be read, or a file that could not be written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.

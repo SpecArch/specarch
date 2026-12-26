@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1169 design tests, 608 golden and 561 red, about 34 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1185 design tests, 618 golden and 567 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1169 design tests, 608 golden and 561 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1165 |
+| system | 1181 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -764,6 +764,14 @@ Scenario: golden; level: system; verifies SA-25.
 - Given: a new version that drops an enum value, requires a field it did not, and adds an optional query parameter, released as 2.0.0 by a major change naming them
 - When: diff is run
 - Then: the enum and the entity are major with the reason, the operation minor, the major step passes, and it exits 0
+
+#### diff-ignores-ticks
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: two versions of a specification whose new one has a tick in each element and one requirement changed, which its release covers
+- When: diff is run
+- Then: it lists the changed requirement and no other element, and exits 0
 
 #### diff-invalid-spec
 
@@ -1902,6 +1910,14 @@ Scenario: red; level: system; covers usage error, exit 2.
 - Given: no target
 - When: document is run without arguments
 - Then: it prints how to use it and exits 2
+
+#### document-verified-for-everyone
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with a tick in each element, an internal relation inside an entity, an internal requirement, and one element whose text changed after its tick
+- When: document questions is run with --audience external
+- Then: it counts and lists the entity as verified, since its state is of the whole element, does not count or name the internal requirement, and exits 0
 
 #### document-writes-changes
 
@@ -3437,7 +3453,31 @@ Scenario: red; level: system; covers usage error, exit 2.
 - When: gaps is run without arguments
 - Then: it prints how to use it and exits 2
 
+#### gaps-verified
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: the specification of validate-verified
+- When: gaps is run
+- Then: it counts the elements verified, changed and not verified, lists each with the role, the person and the time of its ticks, the changed ones first, and exits 0
+
 ### Command generate
+
+#### generate-after-tick
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: an approved specification, and a tick in each element that was written after the approval
+- When: generate openapi is run without --unapproved
+- Then: the approval still holds, so it writes the OpenAPI document without a draft label and with no tick in it, and exits 0
+
+#### generate-after-tick-and-change
+
+Scenario: red; level: system; verifies SA-157.
+
+- Given: the specification of generate-after-tick, with the text of one verified element changed
+- When: generate openapi is run without --unapproved
+- Then: the approval no longer holds, so it writes nothing, says that the specification changed after the approval, and exits 1
 
 #### generate-bpmn
 
@@ -5934,6 +5974,22 @@ Scenario: red; level: system; covers usage error; verifies SA-95.
 - Given: no path
 - When: upgrade is run with no argument
 - Then: it prints how to use it and exits with the usage status
+
+#### upgrade-verified
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a 1.0.0 specification whose elements hold x-verified, in block and in flow form, one of them out of date, and a property with the name verified
+- When: upgrade is run
+- Then: it renames x-verified to verified at each element, changes no field of it and not the property, and exits 0
+
+#### upgrade-verified-left
+
+Scenario: red; level: system; covers exit 1; verifies SA-157.
+
+- Given: a 1.0.0 file with one good x-verified, one that is not a tick, and one beside a verified
+- When: upgrade is run with --dry-run
+- Then: it lists the rename of the good one, leaves the two others to the author as schema at the key, and exits 1
 
 #### upgrade-writes-changes
 
@@ -9209,6 +9265,30 @@ Scenario: golden; level: system; verifies SA-48.
 - When: validate is run
 - Then: it reports no error, derives the request body's required property through its schema, and exits 0
 
+#### validate-verified
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with a good tick in most elements, none in two, a requirement whose text changed after both of its ticks, a tick of a role that is no stakeholder, a changed test, and a comment and a key order that changed after a tick
+- When: validate is run
+- Then: it warns verified_changed at each tick of the changed elements and verified_by at the unknown role, says nothing of the elements with no tick or with another layout, and exits 0, in the Go build and the Swift build alike
+
+#### validate-verified-not-a-tick
+
+Scenario: red; level: system; covers exit 1; verifies SA-157.
+
+- Given: ticks without a name, with a time that has no zone, with a short digest, with a field that is no field of a tick, an empty list, and a tick in a relation
+- When: validate is run
+- Then: it reports schema at each of them and exits 1, in the Go build and the Swift build alike
+
+#### validate-verified-scope-lock
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a waterfall project with the sign-off of a gate that locks the requirements stage, a tick in each element of the locked files that was written after the sign-off, and one locked file whose text changed too
+- When: validate is run
+- Then: it warns scope_lock at the file whose text changed and at no file that has only ticks, and exits 0, in the Go build and the Swift build alike
+
 #### validate-views
 
 Scenario: red; level: system; covers exit 1; verifies SA-41.
@@ -9449,6 +9529,56 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - When: validate is run
 - Then: both builds report yaml_syntax at the first three enums, at the line where each [ starts, read the tag with a space after it, and exit 1
 
+### Command verify
+
+#### verify-dry-run
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with no tick
+- When: verify is run with --dry-run and one --element
+- Then: it prints the file that it would write, writes nothing, and exits 0
+
+#### verify-earlier-meta-model
+
+Scenario: red; level: system; covers exit 1; verifies SA-157.
+
+- Given: a specification on meta-model 0.3
+- When: verify is run
+- Then: it writes nothing, names specarch upgrade, and exits 1
+
+#### verify-leaves-elements
+
+Scenario: red; level: system; covers exit 1; verifies SA-157.
+
+- Given: an entity with an x-verified, a permission that is an alias, and an --element that names no element
+- When: verify is run on three elements
+- Then: it writes the tick of the one element that it can, names each other one with the reason, and exits 1
+
+#### verify-succeeds
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with comments, elements on one line, a test in its own file, a property with the name verified, and a requirement that owner verified
+- When: verify is run with --by, --name and --at
+- Then: it writes one tick into each element as its first key, makes a list of the two ticks of the requirement, changes nothing else, and exits 0
+
+#### verify-undo
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with a tick of system-analyst in each element, a second tick of owner in one requirement, and an x-verified in one entity
+- When: verify is run with --undo and --by system-analyst
+- Then: it removes the ticks of system-analyst, leaves the tick of owner and the x-verified, and exits 0
+
+#### verify-usage-error
+
+Scenario: red; level: system; covers usage error, exit 2; verifies SA-157.
+
+- Given: no --by
+- When: verify is run with --name and a folder
+- Then: it says that --by is needed, prints how to use it, and exits 2
+
 ### Command version
 
 #### version-prints-versions
@@ -9469,7 +9599,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-728 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+734 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10125,6 +10255,12 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-151 | acceptance 4 | golden | SA-151 names no harm |
 | requirement SA-151 | acceptance 5 | golden | SA-151 names no harm |
 | requirement SA-151 | acceptance 6 | golden | SA-151 names no harm |
+| requirement SA-157 | acceptance 1 | golden | SA-157 names no harm |
+| requirement SA-157 | acceptance 2 | golden | SA-157 names no harm |
+| requirement SA-157 | acceptance 3 | golden | SA-157 names no harm |
+| requirement SA-157 | acceptance 4 | golden | SA-157 names no harm |
+| requirement SA-157 | acceptance 5 | golden | SA-157 names no harm |
+| requirement SA-157 | acceptance 6 | golden | SA-157 names no harm |
 | requirement SA-1 | acceptance 1 | golden | SA-1 names no harm |
 | requirement SA-1 | acceptance 2 | golden | SA-1 names no harm |
 | requirement SA-2 | acceptance 1 | golden | SA-2 names no harm |

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 153 requirements, 5 entities, 32 commands, 7 algorithms, 1169 tests, 244 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 154 requirements, 5 entities, 33 commands, 7 algorithms, 1185 tests, 245 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -79,13 +79,13 @@ The qualities that matter most, in rank order: when two pull apart, the higher r
 | ci-job | The continuous-integration job that checks every change of a project that uses SpecArch. | Every check runs with one command and answers with an exit status |
 | owner | The person who owns SpecArch, decides its design where a question is put to them, and approves its releases. | A design choice put to them is explained in plain words with an example, so it can be settled in one reading; What was decided, by whom and on what date is written in the specification, not in a conversation |
 
-**Problem on specification-author:** warning: unheard: specification-author was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-134, requirement SA-14, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-150, requirement SA-151, requirement SA-152, requirement SA-153, requirement SA-154, requirement SA-155, requirement SA-156, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-21, requirement SA-22, requirement SA-26, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-30, requirement SA-31, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-4, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-6, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91, requirement SA-95 and requirement SA-96 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/specification-author]
+**Problem on specification-author:** warning: unheard: specification-author was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-134, requirement SA-14, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-150, requirement SA-151, requirement SA-152, requirement SA-153, requirement SA-154, requirement SA-155, requirement SA-156, requirement SA-157, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-21, requirement SA-22, requirement SA-26, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-30, requirement SA-31, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-4, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-6, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91, requirement SA-95 and requirement SA-96 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/specification-author]
 
 **Note on specification-author:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.2: Stakeholders are identified at the start, and their needs are the input to every requirement. <https://www.iso.org/standard/72089.html>
 
 **Problem on implementer:** warning: unheard: implementer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-10, requirement SA-146, requirement SA-147, requirement SA-150, requirement SA-152, requirement SA-153, requirement SA-154, requirement SA-155, requirement SA-156, requirement SA-2, requirement SA-21, requirement SA-22, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-31, requirement SA-32, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-37, requirement SA-38, requirement SA-39, requirement SA-4, requirement SA-40, requirement SA-41, requirement SA-42, requirement SA-43, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-49, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-52, requirement SA-53, requirement SA-54, requirement SA-55, requirement SA-56, requirement SA-6, requirement SA-61, requirement SA-62, requirement SA-63, requirement SA-65, requirement SA-66, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-77, requirement SA-78, requirement SA-80, requirement SA-81, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-87, requirement SA-88, requirement SA-89, requirement SA-9, requirement SA-91, requirement SA-92, requirement SA-93, requirement SA-94, requirement SA-95 and requirement SA-98 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/implementer]
 
-**Problem on reviewer:** warning: unheard: reviewer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-12, requirement SA-13, requirement SA-134, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-15, requirement SA-150, requirement SA-151, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-22, requirement SA-23, requirement SA-24, requirement SA-25, requirement SA-26, requirement SA-30, requirement SA-35, requirement SA-36, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-68, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-73, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91 and requirement SA-97 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/reviewer]
+**Problem on reviewer:** warning: unheard: reviewer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-12, requirement SA-13, requirement SA-134, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-15, requirement SA-150, requirement SA-151, requirement SA-157, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-22, requirement SA-23, requirement SA-24, requirement SA-25, requirement SA-26, requirement SA-30, requirement SA-35, requirement SA-36, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-68, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-73, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91 and requirement SA-97 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/reviewer]
 
 **Problem on operator:** warning: unheard: operator was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-12, requirement SA-16, requirement SA-23, requirement SA-24, requirement SA-25, requirement SA-26, requirement SA-35, requirement SA-47, requirement SA-68, requirement SA-73 and requirement SA-90 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/operator]
 
@@ -154,6 +154,7 @@ The interfaces the system offers, as its clients see them.
 | try | Evaluate an algorithm, or the mappings of an operation's calls, on their worked examples and print each step | public | 0: every evaluation is computed and every example evaluated holds; 1: refused. The algorithm, the operation or the example is not the specification's. Or a name is both an algorithm's and an operation's. Or an operation gets --inputs or --file. Or the formula does not check, or try cannot read the table. Or no inputs reach a rule, or an example fails, or try cannot compute or read it. Or the specification has errors; 2: usage error, or a folder or file that could not be read |
 | upgrade | Move a specification and its files to the newest version of each format, or list what moving them changes | public | 0: every change the move names was made, or with --dry-run can be made, and no step is left to the author; 1: a step is left to the author; 2: usage error, a path that could not be read or written, or a version --to names that this program does not write |
 | validate | Check specifications and implementation files | public | 0: every input is valid; 1: at least one input has an error; 2: usage error, a path could not be read, or a folder holds no specification, no implementation file and no estate |
+| verify | Record in each element who verified it and when, or remove that record | public | 0: every element named has the tick, or with --undo no longer has it; 1: an element was not written, --element names no element of the specification, or the specification is on a meta-model before 1.0.0; 2: usage error, or a file that could not be read or written |
 | version | Print the program version and the meta-model versions it reads | public | 0: printed |
 
 ## 5. Building blocks
@@ -414,6 +415,8 @@ Primary key: path.
 | Rule | need | a requirement's or an out-of-scope entry's `needs` names a need that does not exist |
 | Rule | stakeholder | a need's or the problem's `stakeholders`, a question's `decidedBy`, a requirement's `ownedBy`, a mapping's `ownedBy`, an interview source's `participants`, the handover's `to` or the `by` of `stakeholdersComplete` names a stakeholder that does not exist |
 | Rule | stakeholders_unconfirmed | as a warning, at the stakeholders: no role has confirmed that the stakeholder list is complete, since the root holds no `stakeholdersComplete` (`by`, a stakeholder; `date`; `source`, when given, a declared source, checked by `source`); every generated document and the overview carry a banner and `specarch approve` warns until it is set; a must question that blocks the stakeholders holds the warning and the banner, since the gap is then asked about; a specification that lists no stakeholders is told to list them first; a file on a meta-model before 1.0.0, whose schema has no `stakeholdersComplete`, is not warned (ADR-234) |
+| Rule | verified_changed | as a warning, at a tick (`verified`): the element is not the text the person verified, since `text` is not the digest of the element now (ADR-262); an element with no tick is no problem |
+| Rule | verified_by | as a warning, at a tick's `by`: it is not a stakeholder of the specification |
 | Rule | source | a citation, or the `source` of `stakeholdersComplete`, names a source that is not declared under `sources` |
 | Rule | source_clause | a citation of a source that lists its `clauses` names no clause, or one that is neither a listed clause nor a part of one, such as section 3.3.1 under 3.3 or file.go:14 under file.go (a warning) |
 | Rule | environment | a check, an environment's `promotesTo` or an implementation's deployment names an environment that does not exist, or a deployment names none when the specification declares them |
@@ -801,8 +804,8 @@ who approved, the date and the session given with `--session`. It
 holds the documents that were current and the digest of the
 specification's files. The digest is the SHA-256 of every `.yaml` file
 under its folder, in byte order of their relative paths. Each file
-goes in as its path, a zero byte, its bytes without its problem marks,
-and a zero byte. The record also holds the commit the folder is at,
+goes in as its path, a zero byte, its bytes without its problem marks
+and without its ticks, and a zero byte. The record also holds the commit the folder is at,
 when the folder is inside a git repository and every file under it is
 committed. So `diff` between that commit and the working tree later
 shows the approver only what changed (ADR-224). A folder with changes
@@ -811,9 +814,10 @@ Without `--session` it warns on standard error that the approval names
 no session, and still writes the record. A later change to any of
 those files voids the approval, and `generate` says so. A problem
 mark, a line that starts with `# specarch-problem:` (ADR-066), is not
-a change.
+a change. A tick, the `verified` or `x-verified` of an element, is not
+a change either (ADR-262).
 
-**Insight:** Readers review a specification in the form they use, the documents. The approval must be of exactly what was read. A digest of the files says so. A version number cannot, since it does not change while a specification is being written. The marks are left out of the digest because they record what a run of SpecArch found, not what the author wrote. `document problems` also rewrites them on every run. The record names a role, because more people read and copy a specification than a ticket system. A role never heard is refused, and the session is named. An approval by a role nobody talked to is the one most likely to be overturned at acceptance. The session says where and with whom the documents were read (ADR-239).
+**Insight:** Readers review a specification in the form they use, the documents. The approval must be of exactly what was read. A digest of the files says so. A version number cannot, since it does not change while a specification is being written. The marks are left out of the digest because they record what a run of SpecArch found, not what the author wrote. `document problems` also rewrites them on every run. The ticks are left out because they say who read the content, and are not the content. The record names a role, because more people read and copy a specification than a ticket system. A role never heard is refused, and the session is named. An approval by a role nobody talked to is the one most likely to be overturned at acceptance. The session says where and with whom the documents were read (ADR-239).
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
 
@@ -1565,7 +1569,8 @@ Validates both specifications first and prints the errors of one that
 has them. A specification with errors is compared as far as it can be
 read, and the command then exits 1 (ADR-065). Then it lists every
 element added, changed or removed between them, one line each in
-pointer order. A line is `<impact> <added|changed|removed> <pointer>`.
+pointer order. It does not compare ticks, the `verified` or
+`x-verified` of an element (ADR-262). A line is `<impact> <added|changed|removed> <pointer>`.
 For a changed element of the public interface, the change that decided
 the impact follows. The impact follows Semantic Versioning. An element
 inside the system is patch whatever happens to it. On the public
@@ -2026,7 +2031,8 @@ byte that a fragment cannot hold is percent-encoded, so
 `/paths/~1loans~1{loanId}` is `/paths/~1loans~1%7BloanId%7D`. A reader
 links to it with `#` and the id. A reader names the element by its
 pointer, shown beside its name. An element shows its Origin, Insight
-and Notes. A value that names an element links to it.
+and Notes. The page shows no tick of an element (ADR-262). A value that
+names an element links to it.
 
 The sections of the page hold these parts:
 
@@ -4591,8 +4597,11 @@ text `document questions` writes, from its title. It gives the counts
 by priority. It gives the decisions each stakeholder must take and the
 material each must provide; a material question counts only as the
 second. It gives the elements by origin when the specification tracks
-it. When the specification has errors, it gives them, one problem line
-each. Then come the decision questions of what could be read. They go
+it. It gives how many elements are verified, changed after they were
+verified, and not verified (ADR-262). When the specification has a
+tick, tables list the elements of each state, with the role, the
+person and the time of each tick. When the specification has errors,
+it gives them, one problem line each. Then come the decision questions of what could be read. They go
 in groups by stage in life-cycle order, and within a stage by priority
 then ID. Then come the material questions in a group of their own,
 Material to provide, in the same order (ADR-120). Each question gives
@@ -6523,7 +6532,9 @@ line's editor hint, `# yaml-language-server: $schema=`, to the 1.0
 schema of its kind. That is a release URL of SpecArch's repository at
 the program's release tag, or a relative path at the same folder. It
 renames at the key each key that 1.0.0 renamed: a role's `rows` to
-`rowPolicies` and the handover's `source` to `sourceDelivery`. The
+`rowPolicies` and the handover's `source` to `sourceDelivery`. It
+renames an element's `x-verified` to `verified` when it is a tick, and
+changes no field of it (ADR-262). The
 hint and the renamed keys move only in a file read as 1.0 after the
 move. A stage file or a test takes its root file's version line. Such
 a file is one the move rewrites, or one already on 1.0. It can also be
@@ -6539,7 +6550,9 @@ step is every error the specification would have on 1.0.0 that it does
 not have on its own version. Examples are a field, property or input
 named `caller` in a 0.1 or 0.2 file. A test a 0.1 file lacks, which
 specarch derive writes, is one too. Another is a role or a handover
-that gives both spellings of a renamed key. Another is a version line
+that gives both spellings of a renamed key. Another is an element's
+`x-verified` that is not a tick, or that is beside a `verified`, as
+`schema` at the key. Another is a version line
 the move leaves off 1.0.0, as `meta_model_version` at the line. That
 is one missing, or one that is not a string, such as an unquoted 0.3
 the parser reads as a number. It is also a string that is neither an
@@ -6556,8 +6569,9 @@ the changes and prints the same lines. A tree already on 1.0.0 with no
 deprecated key prints nothing and exits 0, so a second run changes
 nothing. Each module of an estate is upgraded as its own
 specification. A module on 0.3 references one on 1.0.0 as it
-references one on 0.3. Writing a file changes the specification, so an
-approval of it no longer holds.
+references one on 0.3. A new version line, hint or key changes the
+specification, so an approval of it no longer holds. The rename of
+`x-verified` alone keeps the approval.
 
 **Insight:** A specification that exists keeps validating on its own version, and one command moves it. So no author rewrites a version line, a hint or a renamed key by hand. The dry run shows every edit before any is made.
 
@@ -6652,6 +6666,73 @@ sequenceDiagram
   P->>F: read the specification named in each standalone implementation file's `implements`
   P->>F: read each estate's modules, at their location
   P->>P: exitStatus
+  P-->>U: exit status 0, 1, 2
+```
+
+### Command verify
+
+Writes a tick, the keyword `verified`, into each element of the
+specifications given, or into each element that `--element` names. A
+tick is one line: the role (`--by`), the person (`--name`), the date
+and time (`--at`), and the digest of the element (ADR-262). It is the
+element's first key. Nothing else in the file changes, comments and
+order included.
+
+An element has one tick per role. With the tick of a second role,
+`verified` becomes a list. A role that verifies an element again
+replaces its own tick. A tick with the same role, the same name and
+the digest of the element now stays as it is, with its time. So a
+second run changes nothing.
+
+`--undo` removes ticks. Without `--by` it removes the ticks of every
+role. With `--by` it removes that role's ticks, and with `--name`
+only those of that person. It removes no `x-verified`. When a file
+had no tick before, verify and then `--undo` leave it byte for byte
+as it was.
+
+It verifies a specification with errors too, since a person can read
+one element while another is wrong. It writes a tick of a role that
+is not a stakeholder and warns on standard error, as validate then
+does. It does not write into an element that it cannot change by one
+line. That is an element in a file that the parser cannot read whole.
+It is also an element written as an alias, or one with an anchor that
+another place reads. An element with an `x-verified` is one too, since
+`specarch upgrade` moves that first. It names each such element and
+writes the others.
+A specification on a meta-model before 1.0.0 has no `verified`, so
+verify refuses it and names `specarch upgrade`.
+
+**Insight:** A person who reads a specification needs one step to say "I read this one, and it is right". The command calculates the digest, so nobody writes one by hand. It edits the text at a position, since a file that a program writes anew loses its comments and its layout. Then a reviewer sees one new line for each tick and nothing else.
+
+| Argument or option | Type | Required | Description |
+|---|---|---|---|
+| `<paths>` | string, one or more | yes | Folders holding specifications, searched as validate searches them. |
+| `--by` | string |   | The role that verified, a stakeholder by key. Required without --undo. |
+| `--name` | string |   | The name of the person who verified. Required without --undo. |
+| `--at` | timestamp |   | The date and time of the verification with its time zone, as 2026-12-25T23:50:00+07:00. Now when not given. |
+| `--element` | list of string |   | An element by its #/ pointer, such as #/decisions/ADR-7 or #/info; repeatable. Every element when not given. |
+| `--undo` | bool |   | Remove ticks and write none. |
+| `--dry-run` | bool |   | Write nothing; print each file it would write, as would write <path>. |
+
+Reads `{paths}`: The specifications.
+
+Writes `the root file, the stage files and the test files of each specification`: The ticks of the elements, in place; nothing with --dry-run, and no other file.
+
+Standard output: With --dry-run, each file it would write, one line each.
+
+Standard error: A usage message on a usage error, each element it did not write and why, a warning when the role is not a stakeholder, and the count of elements per specification.
+
+```mermaid
+sequenceDiagram
+  participant U as User
+  participant P as SpecArch toolchain
+  participant F as Files
+  %% class U person
+  %% class P focal
+  %% class F fileStore
+  U->>P: verify <paths>
+  P->>F: read {paths}
+  P->>F: write the root file, the stage files and the test files of each specification
   P-->>U: exit status 0, 1, 2
 ```
 
@@ -24184,6 +24265,91 @@ extract-workflows cases read the moved BPMN files.
 
 **Insight:** One style makes the diagrams of every document read the same way. The style guide is open, and its rules are exact. Its colours keep a contrast contract in both skins. Its connector rules keep each edge traceable. Its budget keeps a picture small enough to read. The pdf draws only from the Markdown (ADR-250). So the kind must be in the Mermaid text. A class is Mermaid's own way to name a style. A viewer that knows no kind still draws the shapes. The Go fonts stay for the sans and the mono roles. They are already embedded, and the body text of each book uses them. Go Mono has the width per character that the guide's budget uses. A text of the specification is an id or a name. Upper case would change it, so a copied id would not match the code. The compiler principle forbids a dropped text, so the text is not cut. A budget finding tells the author that a picture is too large. A split would change what the document shows, so the tool does not split.
 
+### ADR-262: Each element says who verified it and when, under the keyword verified inside the element; a tick is on one line, an approval's digest leaves it out, and a changed text makes it out of date
+
+Status: accepted, 2026-12-26.
+
+Rests on: [ADR-066](#adr-066-problem-marks-go-into-every-fragment-of-a-specification-when-document-problems-runs-and-generated-code-may-be-written-as-a-marked-draft-beside-the-approval-gate), [ADR-138](#adr-138-specarch-model-prints-the-merged-document-with-every-nodes-file-line-and-column-the-resolved-references-and-the-layout-problems-as-one-json-document-in-rfc-8785s-canonical-form-in-both-builds), [ADR-224](#adr-224-does-approval-stay-whole-with-the-cost-of-approving-again-kept-down-by-diff-against-the-approval-or-may-part-of-a-specification-be-approved).
+
+Quality goals weighed, highest rank first: QG-2 (rank 2, interaction-capability), QG-3 (rank 3, maintainability).
+
+Alternatives not taken: Keep the ticks in one record beside the specification, as an approval is: The element would not show its tick. A renamed or moved element
+would lose it. The record keeps the element's file unchanged for
+each tick, and that is the cost of the decision taken. Make a tick a condition of approve, as a setting: The owner decided on 2026-12-25 to leave it out. gaps shows the
+approver how many elements are verified. The setting can come
+later, and nothing here prevents it. Take the digest of the element's text in the file: A comment or a new line break would then make a tick out of date.
+The person read the meaning, not the layout. Calculate the digest again when upgrade renames x-verified: upgrade would then state that the person read the text of today.
+Only the person can state that. Report an element with no tick: A specification is never complete, and a new one has no tick. A
+warning at each element would hide the other problems.
+
+Context: A system analyst reads a specification element by element. SpecArch
+had no place to write that a person read one element and found it
+right. `specarch approve` approves the whole specification at once.
+The `verification` of a requirement says how the product is tested.
+`signoff` accepts the installed system. A design page wrote the tick
+as an extension, `x-verified`, with a role, a name, a time and a
+digest of the element. The extension had one more problem. The digest
+of an approval read every byte of every file, so a tick after an
+approval voided it, though no content changed.
+The owner asked on 2026-12-25 for the keyword, "including the name of
+who verified and when". On the same day the owner decided that
+`specarch approve` does not ask for ticks.
+
+Decision: 1. The keyword `verified` holds one tick, or a list with one tick per
+   role. A tick has four fields, all required. `by` is a stakeholder,
+   by key. `name` is the person. `at` is the date and time with its
+   time zone. `text` is the digest of what the person read.
+2. An element is each entry of a section of named entries, each
+   section that is one object, `info`, and each operation of a path.
+   The `sources`, `menus` and `questions` are sections of named
+   entries. A relation, a constraint, a message and a nested menu
+   entry are not elements. Their element's tick covers them. An
+   implementation file has no ticks.
+3. `text` is the first 12 hexadecimal digits of a SHA-256. The digest
+   covers the element as `specarch model` prints it, in the canonical
+   form of RFC 8785 (ADR-138), without `verified` and `x-verified`.
+   So a comment, the order of keys or a quoting style does not change
+   it. The element is the merged one. A role holds the row policies
+   that `tenant` adds, so a change of `tenant` changes those roles.
+4. `specarch verify` writes and removes ticks by position in the
+   text. The tick is the element's first key, on one line. Nothing
+   else in the file changes. Before it writes, it reads its result
+   again. It writes only when the result without the ticks has the
+   same bytes and the same content as the file without the ticks.
+5. The digest of an approval, and the digest of each file that a gate
+   locks, leave out `verified` and `x-verified` at an element's own
+   level. A property or a field with the name `verified` is content
+   and stays in the digest. A file that the parser cannot read whole
+   goes into the digest as it is.
+6. `specarch validate` warns when `text` is not the digest of the
+   element now (`verified_changed`). It warns when `by` is not a
+   stakeholder (`verified_by`). An element with no tick is no
+   problem. `specarch diff` does not compare ticks.
+7. `specarch gaps` and the questions document count the elements
+   verified, changed and not verified. When the specification has a
+   tick, they list the elements with who and when. In a document for
+   everyone, an internal element is not counted and not named. No
+   other document shows a tick, the html page included. The html page
+   gives the line of each problem in its file. A tick above a problem
+   moves that line, as a comment does.
+8. `specarch upgrade` renames `x-verified` to `verified` at an
+   element. It does not calculate a digest again. An `x-verified`
+   that is not a tick, or one beside a `verified`, is a step left to
+   the author.
+
+Consequences: A specification has one more line for each tick, and a pull request
+shows it. An approval that was made with `x-verified` in the files
+needs one new approval, since its digest held those lines. A program
+that writes `x-verified` with another JSON form than RFC 8785 gets
+`verified_changed` after the upgrade, and the person verifies again.
+SpecArch gives no meaning to an `x-` key in 1.x. `x-verified` is the
+one exception, and `specarch validate` still reads nothing in it.
+A tick on `info` is out of date at each new version. A file on a
+meta-model before 1.0.0 has no `verified`, and `specarch verify`
+names `specarch upgrade`.
+
+**Insight:** A tick inside the element is where the reader sees it, and it moves with the element. The digest of the content makes a tick honest: it says which text the person read, so a later change shows. SpecArch names roles and not persons in the other records of a specification. The owner asked for the name here, since a tick is the statement of one person about one text. The approval leaves the ticks out for the same reason that it leaves the problem marks out (ADR-066). The tick says who read the content. It is not the content. RFC 8785 exists so that two programs write one value with the same bytes. A page, the Go build and the Swift build can then calculate the same digest.
+
 ## 10. Quality requirements
 
 The design tests: what must hold on every implementation. Golden scenarios succeed; red scenarios are refused.
@@ -24277,6 +24443,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | diagnostic-line-from-one | Diagnostic constraint diagnostic_line_positive | system | golden | a problem on the first line of a file | the diagnostic is made | its line is 1 |
 | diagnostic-line-zero | Diagnostic constraint diagnostic_line_positive | system | red | a problem found before any line was read | a diagnostic with line 0 is made | it is refused; a problem about the whole file is reported on line 1 |
 | diff-classifies-changes | command diff | system | golden | a new version that drops an enum value, requires a field it did not, and adds an optional query parameter, released as 2.0.0 by a major change naming them | diff is run | the enum and the entity are major with the reason, the operation minor, the major step passes, and it exits 0 |
+| diff-ignores-ticks | command diff | system | golden | two versions of a specification whose new one has a tick in each element and one requirement changed, which its release covers | diff is run | it lists the changed requirement and no other element, and exits 0 |
 | diff-invalid-spec | command diff | system | red | a new version whose operation names a permission that is not declared | diff is run | it prints the error, compares what could be read, and exits 1 |
 | diff-lists-changes | command diff | system | golden | a new version that adds an operation and an optional field, rewords a requirement and an entity's description, and a planned release 1.1.0 whose change names each | diff is run on the old and the new folder | it lists the three elements as minor with the field that decided, minor and patch, finds the minor step enough and every element named, and exits 0 |
 | diff-lists-transition | command diff | system | golden | an old version whose workflow refund is the clerk's process, and a new version 1.1.0 whose refund is the to-be and keeps the old process under asIs, with a planned release whose change names the workflow | diff is run on the old and the new folder | it lists the workflow as a patch change, then one transition line per part the move from the as-is to the to-be reaches: the workflow's messages, the steps, the approvers and performers, and the operations; finds the release covers it, and exits 0 |
@@ -24419,6 +24586,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | document-two-implementations | command document | system | golden | a specification with two implementation files, one of which names techspec's output folder | document techspec is run on it | chapter 7 has one part for each implementation, the header names both, and it exits 0 |
 | document-unknown-target | command document | system | red | a target name that does not exist | document is run with target no-such-target | it names the targets there are and exits 2 |
 | document-usage-error | command document | system | red | no target | document is run without arguments | it prints how to use it and exits 2 |
+| document-verified-for-everyone | command document | system | golden | a specification with a tick in each element, an internal relation inside an entity, an internal requirement, and one element whose text changed after its tick | document questions is run with --audience external | it counts and lists the entity as verified, since its state is of the whole element, does not count or name the internal requirement, and exits 0 |
 | document-writes-changes | command document | system | golden | a specification with an approved and a released change request and a confirmed defect in the records beside it | document changes is run | it writes changes.md with the open change first, each item's affects and decision, the defect with what it violates, and exits 0 |
 | document-writes-changes-reach | command document | system | golden | an approved and an analysed change request from the acceptance test, each with the build it is against, where it was seen, what was observed and expected and its cause, the second with the question its analysis raised; a defect from acceptance; a test verifying the requirement one names, an operation whose answer reads the entity, an implementation file whose sql target reads entities and whose go-dxlib target reads paths | document changes is run | it writes changes.md with each remark's build, place, observed and expected, its cause and questions, and under each open change what it reaches: the elements, the test, the operation, the sql target, the documents and the approval it would void, and exits 0 |
 | document-writes-commissioning | command document | system | golden | checks in two environments, one with a why and a citation, and a sign-off with one criterion and one signer | document commissioning is run | it writes commissioning.md with the staging checks before the production ones, a Result column for every step, the sign-off sheet, and exits 0 |
@@ -24610,6 +24778,9 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | gaps-references-fulfilled-by | command gaps | system | golden | two requirements another stakeholder owns, each fulfilled by a requirement of a specification that is not given | gaps is run on the specification alone | it lists both fulfilledBy references as not resolved, waiting on the specification they name, and exits 0 |
 | gaps-references-unresolved | command gaps | system | golden | a specification whose references name another specification, given alone | gaps is run | it lists each reference with where it stands, the specification and version it names and that the specification is not given, reports no error, and exits 0 |
 | gaps-usage-error | command gaps | system | red | no folder | gaps is run without arguments | it prints how to use it and exits 2 |
+| gaps-verified | command gaps | system | golden | the specification of validate-verified | gaps is run | it counts the elements verified, changed and not verified, lists each with the role, the person and the time of its ticks, the changed ones first, and exits 0 |
+| generate-after-tick | command generate | system | golden | an approved specification, and a tick in each element that was written after the approval | generate openapi is run without --unapproved | the approval still holds, so it writes the OpenAPI document without a draft label and with no tick in it, and exits 0 |
+| generate-after-tick-and-change | command generate | system | red | the specification of generate-after-tick, with the text of one verified element changed | generate openapi is run without --unapproved | the approval no longer holds, so it writes nothing, says that the specification changed after the approval, and exits 1 |
 | generate-bpmn | command generate | system | golden | a specification with no approval record, a workflow of two approvals, the first escalating to the second after a day, and an operation step, warnings at the workflow and its operations, and a could question on the second approval's deadline; specarch-gen-bpmn built from this repository on PATH | generate bpmn is run with --unapproved | it writes waiver.bpmn, BPMN 2.0 with its diagram and a lane set of three lanes, the system's holding the start, the gateways, the operation and the ends and one per approving role holding its approval and timer, and waiver.svg, with the same lanes and every element in a group whose id is the BPMN element's, data-step naming the step and data-role the lane's role, both labelled as a draft, with each warning marked before the element it concerns and the question before the deadline's timer, and exits 0 |
 | generate-bpmn-approved | command generate | system | golden | an approved specification with a write-off workflow, an approval then an operation step, a reinstatement workflow whose one step is an approval, and a workflow of one operation step whose description holds & and angle brackets; specarch-gen-bpmn built from this repository on PATH | generate bpmn is run | it writes one BPMN file and one SVG per workflow, with no draft label, each marking only its own workflow's warnings, the last approval's gateway ending the request approved or, by its default flow, refused, the operation-only workflow with no refused end and its description escaped, and exits 0 |
 | generate-bpmn-as-is | command generate | system | golden | a specification with no approval record whose workflow keeps its as-is, with an open question blocking a step of each; specarch-gen-bpmn built from this repository on PATH | generate bpmn is run with --unapproved and --as-is | it writes refund.bpmn and refund.svg of the as-is in the workflow's place, with the clerk's check and approval, the payment and the notice, and nothing of the to-be's decision or hold; the open question that blocks the as-is step notify is marked at notify, and the one that blocks the to-be step hold is marked nowhere in the files; and exits 0 |
@@ -24918,6 +25089,8 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | upgrade-unknown-version-line | command upgrade | system | red | the 0.3 tree of upgrade-dry-run with its root version line '0.4', a version this program does not read, so validate reads the file as 1.0.0 | upgrade is run with --dry-run | it makes every other change, the hints and the renamed keys included, leaves the version line as it is, lists it as a step left to the author, and exits 1 |
 | upgrade-unreadable-file | command upgrade | system | red | a 0.3 tree one of whose stage files the parser cannot read | upgrade is run | it moves the root file's version line, lists the file at the parser's position as a step, edits nothing in it, and exits 1 |
 | upgrade-usage-error | command upgrade | system | red | no path | upgrade is run with no argument | it prints how to use it and exits with the usage status |
+| upgrade-verified | command upgrade | system | golden | a 1.0.0 specification whose elements hold x-verified, in block and in flow form, one of them out of date, and a property with the name verified | upgrade is run | it renames x-verified to verified at each element, changes no field of it and not the property, and exits 0 |
+| upgrade-verified-left | command upgrade | system | red | a 1.0.0 file with one good x-verified, one that is not a tick, and one beside a verified | upgrade is run with --dry-run | it lists the rename of the good one, leaves the two others to the author as schema at the key, and exits 1 |
 | upgrade-writes-changes | command upgrade | system | golden | the tree of upgrade-dry-run | upgrade is run | it writes the ten changes and nothing else, keeping the comments, the order and each value's and key's quoting byte for byte, and exits 0 |
 | validate-0-3-caller-property | command validate | system | red | a check constraint reading a field's property with a dot, a check constraint naming caller.memberId, a rows rule naming the caller's property in the wrong case, and one naming a property the caller does not declare | validate is run | it reports caller_property for each of the four, naming the one place a dot may appear, the rows rule as the one place the caller is named, the property's right case and the properties the caller has, and exits 1 |
 | validate-0-3-callers | command validate | system | red | an operation whose callers is empty, one listing people twice, a client none of whose roles grants its permission, a service with no roles and a name that is no client, and a route closed with nobody that lists callers | validate is run | it reports callers for the empty list, the client without a granting role, the service without roles, the unknown name with the nearest client, the repeated people, and the closed route, and exits 1 |
@@ -25327,6 +25500,9 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | validate-value-object-part-cases-covered | command validate | system | golden | an operation whose body holds an address with a location inside it and a list of phones, and a test covering every required part a value can lack at any depth | validate is run | it reports nothing and exits 0 |
 | validate-value-objects | command validate | system | red | an entity that relates to a schema, and holds one in a field, which is allowed; a schema named like the entity, a schema whose required list names a property it lacks, and a reference to a schema the specification lacks | validate is run | it reports value_object twice, field and ref_type once each, and nothing for the field, and exits 1 |
 | validate-value-objects-valid | command validate | system | golden | a schema that refers to an enum, one that is a request body, and one that is a response carrying an entity and a list of the first, which is also a message's payload | validate is run | it reports no error, derives the request body's required property through its schema, and exits 0 |
+| validate-verified | command validate | system | golden | a specification with a good tick in most elements, none in two, a requirement whose text changed after both of its ticks, a tick of a role that is no stakeholder, a changed test, and a comment and a key order that changed after a tick | validate is run | it warns verified_changed at each tick of the changed elements and verified_by at the unknown role, says nothing of the elements with no tick or with another layout, and exits 0, in the Go build and the Swift build alike |
+| validate-verified-not-a-tick | command validate | system | red | ticks without a name, with a time that has no zone, with a short digest, with a field that is no field of a tick, an empty list, and a tick in a relation | validate is run | it reports schema at each of them and exits 1, in the Go build and the Swift build alike |
+| validate-verified-scope-lock | command validate | system | golden | a waterfall project with the sign-off of a gate that locks the requirements stage, a tick in each element of the locked files that was written after the sign-off, and one locked file whose text changed too | validate is run | it warns scope_lock at the file whose text changed and at no file that has only ticks, and exits 0, in the Go build and the Swift build alike |
 | validate-views | command validate | system | red | views with a path to a field that does not exist, a path over a one-to-many relation, a property that repeats a field of its entity, a count of a many-to-one relation, a view of an entity that does not exist, a view named like an entity counting a relation it lacks, rows of a many-to-one relation and of a relation the entity lacks, a list over a view with rows, a list filtering by a field the view lacks, a request body naming a view, and a reference to a view that does not exist | validate is run | it reports view nine times, list_of twice, view for the request body and ref_type once each, and exits 1 |
 | validate-views-valid | command validate | system | golden | a view of a loan with its member's name and, through the member, its branch's name, a view of a member with a count of its loans and its loans as rows, and a list over the first view whose whitelists name both the view's fields and its entity's, answering the view's rows | validate is run | it reports no error, and exits 0 |
 | validate-wire-names | command validate | system | red | a specification whose wire names are snake_case, with two entity fields, two fields of a nested object, two fields of an array's items, a view's added field and its entity's, two fields of a message payload, two of a path parameter's schema and two of a request body each mapping to one wire name, acronyms and runs of capitals among them | validate is run | it reports wire_name seven times, at the second name of each pair, and exits 1 |
@@ -25357,6 +25533,12 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | validate-yaml-syntax-classes | command validate | system | red | an entities file whose enums hold a tag that runs into the ] after it, a tag that runs into the ] after a value, a [ never closed, a nested [ never closed, a second key in a [ ], a quoted value never closed, an unknown escape, an alias with no anchor, a value that starts with @, a key indented under a value, and one enum that parses | validate is run | it reports each yaml_syntax error at its own entry in words both builds print alike, the class of the error and what to do, reads the enum that parses, and exits 1 |
 | validate-yaml-syntax-entries | command validate | system | red | an entities file whose entity has a property with a flow mapping never closed and a constraint with a flow sequence never closed, followed by a second entity, and another file whose entity relates to both | validate is run | it reports yaml_syntax once at the property and once at the constraint, each at its own line and pointer, reads the rest of the file, reports nothing of the relations, and exits 1 |
 | validate-yaml-tag-in-flow | command validate | system | red | an entities file whose enums hold a tag followed by a comma, a tag after an anchor followed by a comma, a tag on the second line of a [ ] followed by its ], and a tag with a space after it | validate is run | both builds report yaml_syntax at the first three enums, at the line where each [ starts, read the tag with a space after it, and exit 1 |
+| verify-dry-run | command verify | system | golden | a specification with no tick | verify is run with --dry-run and one --element | it prints the file that it would write, writes nothing, and exits 0 |
+| verify-earlier-meta-model | command verify | system | red | a specification on meta-model 0.3 | verify is run | it writes nothing, names specarch upgrade, and exits 1 |
+| verify-leaves-elements | command verify | system | red | an entity with an x-verified, a permission that is an alias, and an --element that names no element | verify is run on three elements | it writes the tick of the one element that it can, names each other one with the reason, and exits 1 |
+| verify-succeeds | command verify | system | golden | a specification with comments, elements on one line, a test in its own file, a property with the name verified, and a requirement that owner verified | verify is run with --by, --name and --at | it writes one tick into each element as its first key, makes a list of the two ticks of the requirement, changes nothing else, and exits 0 |
+| verify-undo | command verify | system | golden | a specification with a tick of system-analyst in each element, a second tick of owner in one requirement, and an x-verified in one entity | verify is run with --undo and --by system-analyst | it removes the ticks of system-analyst, leaves the tick of owner and the x-verified, and exits 0 |
+| verify-usage-error | command verify | system | red | no --by | verify is run with --name and a folder | it says that --by is needed, prints how to use it, and exits 2 |
 | version-prints-versions | command version | system | golden | the program | version is run | it prints the program version and the meta-model versions it reads, and exits 0 |
 | version-usage-error | command version | system | red | the program | version is run with an argument | it prints how to use it and exits 2 |
 
@@ -25510,7 +25692,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | SA-19 | specarch gaps shall list the open questions by stage, with what each blocks and who decides. It shall say for every document and code target whether it is ready, a draft or waiting. The same text shall be the document target questions. Every other document shall mark the open questions about its elements. | functional | must | accepted | test | A specification with two must questions in two stages prints them under their stages, lists the missing keys of a blocked element, and exits 1. A specification without open questions prints that it has none and exits 0. A requirements document whose requirement a question blocks starts with a Draft notice and shows the question under the requirement. | NEED-8, NEED-3 |
 | SA-107 | specarch gaps --next shall print, for each specification given, the one open question to put to a person next. It ranks the questions by what an answer unblocks. It prints who decides, what the question blocks, the outputs it holds up and why it is asked. It prints the question's options, each with its consequences, and the decide command that records the answer. With --json it gives the same as data, with a recommendation for the agent to fill. specarch help asking shall describe how to put questions to a person one at a time, with a recommended answer. It sets no fixed number of questions. | functional | should | accepted | test | Of open questions of every priority, gaps --next prints a must question before a should, and a should before a could. Among questions of one priority, it takes first the one that holds up more outputs. Then it takes the one that blocks more entries, then the earlier stage, then the lower ID. It exits as gaps does. A specification with no open question prints that it has none and exits 0. With --json the object holds next, with one entry for each specification. The entry has its question as fields, the outputs it holds up, the decide command as arguments and a recommendation of null. gaps given an option other than --next is a usage error, exit 2. | NEED-8 |
 | SA-108 | specarch init shall write the smallest specification that validates into a folder that holds none. specarch help start shall show the path from it to a first entity and operation that validates. A specification shall be able to name the lean profile under info.profile. On it, a test that specarch derive would write and nobody has is a warning, not an error. Every other rule stays as on full, a permission on every operation and command included. One warning at the key says so. | functional | should | accepted | test | specarch init on a new folder writes specarch.yaml with the meta-model version and the info that the format requires. validate passes it with no error and no warning. init exits 0. specarch init on a folder that already holds specarch.yaml writes nothing, names the file and exits 2. With --profile lean the file names the lean profile, and validate prints the one profile warning. On the lean profile, a missing golden or derived test is a warning. validate exits 0 when nothing else is wrong. The same specification on full, or with no profile, reports them as errors and exits 1. On the lean profile an operation without a permission is still an error. The example of specarch help start validates with no error. | NEED-7, NEED-10 |
-| SA-20 | specarch generate shall refuse to run a target while a must or should question blocks a section that it reads. It shall also refuse without a record that a stakeholder read the current documents and approved the specification's files as they are. --unapproved lifts this second refusal. specarch approve shall write that record only when the documents on disk are current. | functional | must | accepted | test | generate on a specification with an approval record whose digest matches writes its files. After one byte of one file changes, it refuses. It then runs with --unapproved. approve refuses while a configured document differs from what the specification generates, and writes records/approvals/<version>.yaml once the documents are current. | NEED-8 |
+| SA-20 | specarch generate shall refuse to run a target while a must or should question blocks a section that it reads. It shall also refuse without a record that a stakeholder read the current documents and approved the specification's files as they are. --unapproved lifts this second refusal. specarch approve shall write that record only when the documents on disk are current. | functional | must | accepted | test | generate on a specification with an approval record whose digest matches writes its files. After one byte of one file changes, outside a problem mark and a tick, it refuses. It then runs with --unapproved. approve refuses while a configured document differs from what the specification generates, and writes records/approvals/<version>.yaml once the documents are current. | NEED-8 |
 | SA-30 | Take a specification built from existing documents and existing code. It shall cite each element to the document section, or the code file and line, that it came from. This includes the mappings of an implementation file. specarch gaps shall show, for every source that lists its outline, which elements each section or file produced. It shall also show which sections or files produced nothing. | functional | must | accepted | test | A mapping stated without a citation is reported as origin_citation, and one inferred without a reason as origin_reason, in both builds. Take a specification whose manual and code list their clauses. gaps prints, for each source, the elements under each clause and the count of clauses that produced nothing. It also prints every citation that names a clause outside the outline. | NEED-8 |
 | SA-44 | specarch extract shall read one surface of an existing system into a specification tree. In the tree, every element carries its origin and cites where it was read. extract shall name the commit it read and refuse a source that no commit names. It shall give byte-identical output for the same sources at the same commit. | functional | must | accepted | test | extract database on a committed catalogue dump writes a tree that validate accepts with no errors, and a second run writes the same bytes. A column type the meta-model cannot hold is printed as a line naming it, and is a could question in the tree citing its table. extract database reads a partition as the table that it is a partition of. It writes one entity for the table and none for a partition. It writes one could question at the entity that lists the partitions with their bounds. It writes one more for each constraint, index or column setting that a partition has of its own, citing the partition's entry. Each of these is refused with status 1. A dump older than the last change to the path it was made from. A path with changes not committed. A shallow clone. extract outline on a folder writes a source listing its files as clauses, and gaps on that tree lists each of them as producing nothing. extract router on a committed route table writes one operation for each method and path pair. Each has its path parameters and the permission it checks, and validate accepts them with no errors. A route that checks no permission is a must question. extract openapi reads a document in dxlib's dialect. It writes the one privilege that an operation's x-dxlib-privileges names as its permission, and declares it. It maps a name in dxlib_module's capitals with the rule of ADR-076, and declares that permission inferred. It asks a must question for an operation that names none, more than one, or public. It also asks one for two names that give one permission, and for a name that the rule cannot map. extract go reads a committed Go module on dxlib. It writes each endpoint that NewEndPoint registers with literal values as an operation. The operation cites the file and line of its registration and of its handler. It has the parameters that the handler reads and the problems it answers. It goes in a code source with reading parsed. extract go asks a must question for a registration in a loop, behind a condition, or computed. It also asks one for a parameter read that the endpoint does not declare. extract go on a committed Go module on dxlib and dxlib_module also writes more elements. Each table that NewModelDBTable declares with literal names becomes the entity that extract database writes for it. It writes the roles that the seeds grant, with the permissions mapped with the rule of ADR-076. It writes under configuration each setting that the module reads or a dxlib configuration file holds. It asks a must question for each gate on a setting that it finds in an endpoint's middleware. The question uses the words that extract permissions uses. extract permissions maps a privilege in dxlib_module's capitals with the rule of ADR-076, and declares the permission inferred. It asks a must question on a grant of EVERYTHING and on a name that the rule cannot map. It also asks one on two names that give one permission. extract workflows on a committed BPMN 2.0 file writes one workflow for each process, with its approvals, deadlines and operation steps. validate accepts them with no errors. For each element outside the sequential subset, it prints a line with the file's line. It writes that element as a could question that cites the line. It asks for the operations that the file names with a must question that names them. | NEED-8 |
 | SA-45 | specarch merge shall merge the partial specification trees that the readers write into one specification. It keeps the citations of every tree. It turns every disagreement between the trees into a must question that cites both. It gives byte-identical output for the same trees in the same order. | functional | must | accepted | test | Take the database and router trees of one repository, read at different commits. They merge into one specification with one code source at the newer commit. validate accepts it with no errors, and gaps reads it. A second run writes the same bytes. Two trees can give the same key of the same element different values. They merge into the element without that key and a must question that cites both. Two trees can grant one role different permissions, with neither declaring a permission that the other grants the role. They merge into the role with every grant of both and both trees' citations, and no question on the grants. One tree can grant a permission that another declares and does not grant the role. That permission is left out, with a must question that names it. One tree can give a request body as a reference to a named schema, and another as a shape written in place. When the shapes agree in all that both say, the body merges into the reference. When a key that both give differs, it merges into the element without the schema, with a must question that names the difference. When only the properties listed differ, it merges into the reference with a should question. The merged specification validates with no error in either order. One tree can give a schema and another an entity under one name. They merge into both entries and a must question that blocks the schema and cites both. The question asks whether they are one element or two. The merged specification validates with no error. Take an element that only the code has, merged with a documents tree that speaks of its section. It is written inferred, and its why starts with "Undocumented, from code.". It has a question. The question is must for an operation, a permission, a role, a personal or credential field, or a source given outside. It is should otherwise. A tree validate reports an error in, and a source two trees declare differently, are each refused with status 1. A question can name the operation that a workflow's trigger refers to. When another tree declares that operation, the question is left out as joined, and the trigger is written. A name that no tree declares keeps its question. A printed tree and a parsed tree of one repository merge into operations with both trees' citations. The parsed tree asks whether the running system registers an operation. Where the printed tree has the operation, this question is left out. An operation that only the parsed tree declares is a must question that cites its line. An operation that only the printed tree has is a could question. The same rows compare entities with a catalogue tree and roles with a permission table tree. A role that both give grants what the permission table grants. A grant that only a seed makes is a must question. A grant that only the table holds is a could question. A gate on one check that both trees ask about is asked once, with both citations. | NEED-8 |
@@ -25528,6 +25710,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | SA-129 | A specification shall say whether its stakeholder list is confirmed complete. It says this through the root key stakeholdersComplete. A stakeholder sets the key with the date. When a declared source records it, the key also names the source of the confirmation. Until the key is set, specarch validate shall warn at the stakeholders. Every generated document and the overview shall carry a banner. specarch approve shall warn and go on. The writing order stays free. So the rest of the specification is read and written before the list is confirmed. | functional | must | proposed | test | validate on a specification with stakeholders and no stakeholdersComplete warns stakeholders_unconfirmed at /stakeholders and exits 0. When a declared stakeholder sets stakeholdersComplete, validate prints nothing. A stakeholdersComplete whose by is not a stakeholder is the error stakeholder at /stakeholdersComplete/by. A source that is not declared is the error source at /stakeholdersComplete/source. Every document that specarch document writes, and the overview of the HTML site, carries the Stakeholders unconfirmed banner while the key is not set. None carries it once the key is set. approve on such a specification writes the approval record, prints the warning on standard error and exits 0. A must question that blocks the stakeholders holds the warning and the banner alike. A specification that lists no stakeholders is told to list them first. A file on a meta-model before 1.0.0 is not warned, since its schema has no stakeholdersComplete. | NEED-1, NEED-8 |
 | SA-133 | specarch approve shall refuse a role that no record shows was ever heard. The refusal names the rule unheard, and how to record the session in which the role read the documents. approve shall take --session to name the session, test session or communication record in which the role read them. It writes that record's name into the approval record. When no session is named, it shall warn and go on. specarch validate shall check that the record an approval names exists and lists the approving role. | functional | must | proposed | test | Take a stakeholder that no communication, session, test session, interview or decision names. approve for it is refused with exit 1. The reason names the rule unheard, the records that would show the role was heard, and --session. Run approve with --session naming a session whose present lists the approving role. It writes session into the approval record. validate on that record prints nothing about it. approve with --session naming a record that does not exist is refused as record_ref. A record whose present does not list the role is refused as approval_session. So is a communication neither from nor to the role. validate reports the same rules at the record's session. approve by a heard role without --session prints a warning on standard error, writes the approval record and exits 0. | NEED-1, NEED-8 |
 | SA-151 | A question shall carry what follows from each of its options, keyed by the option's text. specarch validate shall warn of an option of a must or should decision question that says nothing of what it leads to. It shall report an entry that names no option as an error. specarch gaps --next shall print why the question is asked. For each option it prints its consequences, or what to explain when none is written. The agent guide, AGENTS.md, the skill and specarch help asking shall state the rule for an agent. Before it asks, the agent explains what the question is about, every option and its consequences, and its recommendation. It never asks by an option's ID alone. | functional | should | accepted | test | A question's consequences, keyed by its options' text, validate with no problem. An entry that names no option of the question is an error under question_consequences at the entry. So is an entry given on a question with no options. An option of a must or should decision question with no entry gets a warning under question_consequences at the option. A could question, a material question and a question with no options get none. gaps --next prints a line Why it is asked, and a Consequences line under every option. The line holds the written text, or what to explain. With --json the question holds consequences beside options. specarch merge writes consequences for every question it asks with options. The Ask the owner list of the agent guide, AGENTS.md and the skill gives the rule with a bad and a good example. specarch help asking gives the same. Both validator builds print the same lines. | NEED-8 |
+| SA-157 | An element of a specification shall say who verified it and when, under the keyword verified. A tick gives the role, the name of the person, the date and time, and a digest of the element that the person read. specarch verify shall write and remove ticks and change nothing else in a file. specarch validate shall warn when an element changed after it was verified, and when the role is not a stakeholder. specarch gaps and the questions document shall show how many elements are verified, changed and not verified. A tick shall not void an approval. | functional | must | accepted | test | verify and then verify --undo leave every file of every example byte for byte the same. An approved specification stays approved after verify writes a tick on each element. A changed text voids the approval, and validate reports verified_changed at the element. A tick of a role that is not a stakeholder gets the warning verified_by. An element with no tick gets no problem line. gaps and the questions document count the elements verified, changed and not verified. When a tick exists, they list the elements by state, with the role, the name and the time of each tick. upgrade renames x-verified to verified at each element and keeps its fields. An x-verified that is not a tick is a step left to the author. Both validator builds print the same lines. | NEED-8 |
 | SA-1 | specarch validate shall check every specification and implementation file given against the JSON Schema of its kind and meta-model version. | functional | must | accepted | test | A file that breaks the schema is reported with rule schema, its file, line and YAML path. A file that passes the schema and every other rule produces no output and status 0. | NEED-1 |
 | SA-2 | Every reference inside a specification shall resolve to an object of the right kind in the same specification, wherever its file is in the tree. | functional | must | accepted | test | A misspelt reference is reported with its own rule, and the report names the file and line of the reference. This holds for a relation target, enum, operation, page, algorithm, decision, requirement, need, stakeholder, source or environment. A name defined in two files of the specification is reported with both files. Take an enabledBy of an operation, command or page. It is reported as setting when it is not a setting of configuration, or names one that is not boolean. A valid one derives the case disabled by <setting>: the element refused with the setting off. | NEED-1, NEED-4 |
 | SA-3 | Every check constraint, condition of a unique constraint and formula shall parse and type-check in the fixed expression language. | functional | must | accepted | test | An expression outside the subset is refused with a message naming the construct. An expression that mixes types without a written conversion is refused with the conversion to write. A unique constraint's where is an expression over the entity's fields that gives true or false, like a check. A where on a check constraint is refused. | NEED-1 |
@@ -25866,6 +26049,8 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 
 **Insight on SA-151:** A person asked to approve an option by its ID alone cannot decide from the question. What each option leads to is written once, beside the question. So people review it with the specification, and everyone who asks tells it the same way (ADR-255).
 
+**Insight on SA-157:** An analyst reads a specification one element at a time. The specification must show how far the reading is, who did it, and what changed after it (ADR-262).
+
 **Insight on SA-1:** The schema is the one definition of a file's shape; checking it first means every later rule can assume the shape.
 
 **Note on SA-6:** From The go command, Go documentation, 1.26: The Go tools print one problem per line as file:line, which editors and CI already parse. <https://go.dev/doc/>
@@ -26063,6 +26248,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-154 | enums DeliveryMode; enums Rule; decisions ADR-259 | tests log-signoff-warns-no-mode; tests log-signoff-warns-unknown-mode; tests validate-delivery-mode-bleed; tests validate-delivery-mode-bleed-scrum; tests validate-delivery-mode-missing |
 | SA-155 | enums Rule; decisions ADR-259 | tests validate-delivery-cycle-shapes; tests validate-delivery-scrum-cycle |
 | SA-156 | enums DeliveryMode; enums Rule; commands log signoff; decisions ADR-259; decisions ADR-260 | tests log-signoff-asks-missing; tests log-signoff-refuses-by; tests log-signoff-refuses-date; tests log-signoff-refuses-gate; tests log-signoff-stage-not-folder; tests log-signoff-usage-error; tests log-signoff-warns-no-mode; tests log-signoff-warns-scrum; tests log-signoff-warns-unknown-mode; tests log-signoff-writes-record; tests validate-delivery-scope-lock-errors; tests validate-delivery-scope-lock-stage-not-folder; tests validate-delivery-signoff-shapes; tests validate-delivery-waterfall-scope-lock |
+| SA-157 | commands verify; decisions ADR-262 | tests diff-ignores-ticks; tests document-verified-for-everyone; tests gaps-verified; tests generate-after-tick; tests generate-after-tick-and-change; tests upgrade-verified; tests upgrade-verified-left; tests validate-verified; tests validate-verified-not-a-tick; tests validate-verified-scope-lock; tests verify-dry-run; tests verify-earlier-meta-model; tests verify-leaves-elements; tests verify-succeeds; tests verify-undo; tests verify-usage-error |
 
 ## Sources
 

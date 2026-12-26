@@ -10,6 +10,8 @@ Decisions to take: desk-manager 7. Material to provide: desk-manager 1.
 
 Elements by origin: 21 stated, 34 inferred, 1 decided, 0 without origin.
 
+Elements by reading: 0 verified, 0 changed after they were verified, 68 not verified.
+
 ## 1. Requirements
 
 ### Q-1 (must, decision)

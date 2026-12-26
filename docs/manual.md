@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: user manual
 
-Version 1.9.0 of the specification: 0 tasks, 0 pages and 32 commands. For the people who use the system: who may open which page, how to reach it, the tasks done across pages step by step, what each page asks for and answers, and what each command takes, does and answers.
+Version 1.9.0 of the specification: 0 tasks, 0 pages and 33 commands. For the people who use the system: who may open which page, how to reach it, the tasks done across pages step by step, what each page asks for and answers, and what each command takes, does and answers.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ language, library or build tool in it; how one stack implements it is in
 
 The specification has no role a person holds; the roles under roles, with the permissions the pages need, say who may open each page.
 
-Anyone who has the program runs these commands: approve, capabilities, check, compare, decide, decision rests, decision why, derive, diff, document, extract, facts, gaps, generate, guide, help, idioms, idioms diff, init, log, log signoff, log test-run, mcp, merge, model, plan, run, skill, try, upgrade, validate, version.
+Anyone who has the program runs these commands: approve, capabilities, check, compare, decide, decision rests, decision why, derive, diff, document, extract, facts, gaps, generate, guide, help, idioms, idioms diff, init, log, log signoff, log test-run, mcp, merge, model, plan, run, skill, try, upgrade, validate, verify, version.
 
 ## 2. Finding your way
 
@@ -64,8 +64,8 @@ who approved, the date and the session given with `--session`. It
 holds the documents that were current and the digest of the
 specification's files. The digest is the SHA-256 of every `.yaml` file
 under its folder, in byte order of their relative paths. Each file
-goes in as its path, a zero byte, its bytes without its problem marks,
-and a zero byte. The record also holds the commit the folder is at,
+goes in as its path, a zero byte, its bytes without its problem marks
+and without its ticks, and a zero byte. The record also holds the commit the folder is at,
 when the folder is inside a git repository and every file under it is
 committed. So `diff` between that commit and the working tree later
 shows the approver only what changed (ADR-224). A folder with changes
@@ -74,9 +74,10 @@ Without `--session` it warns on standard error that the approval names
 no session, and still writes the record. A later change to any of
 those files voids the approval, and `generate` says so. A problem
 mark, a line that starts with `# specarch-problem:` (ADR-066), is not
-a change.
+a change. A tick, the `verified` or `x-verified` of an element, is not
+a change either (ADR-262).
 
-**Insight:** Readers review a specification in the form they use, the documents. The approval must be of exactly what was read. A digest of the files says so. A version number cannot, since it does not change while a specification is being written. The marks are left out of the digest because they record what a run of SpecArch found, not what the author wrote. `document problems` also rewrites them on every run. The record names a role, because more people read and copy a specification than a ticket system. A role never heard is refused, and the session is named. An approval by a role nobody talked to is the one most likely to be overturned at acceptance. The session says where and with whom the documents were read (ADR-239).
+**Insight:** Readers review a specification in the form they use, the documents. The approval must be of exactly what was read. A digest of the files says so. A version number cannot, since it does not change while a specification is being written. The marks are left out of the digest because they record what a run of SpecArch found, not what the author wrote. `document problems` also rewrites them on every run. The ticks are left out because they say who read the content, and are not the content. The record names a role, because more people read and copy a specification than a ticket system. A role never heard is refused, and the session is named. An approval by a role nobody talked to is the one most likely to be overturned at acceptance. The session says where and with whom the documents were read (ADR-239).
 
 **Note:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 6.3.3.6: Requirements validation is subject to approval by the project authority and the key stakeholders. <https://www.iso.org/standard/72089.html>
 
@@ -876,7 +877,8 @@ Validates both specifications first and prints the errors of one that
 has them. A specification with errors is compared as far as it can be
 read, and the command then exits 1 (ADR-065). Then it lists every
 element added, changed or removed between them, one line each in
-pointer order. A line is `<impact> <added|changed|removed> <pointer>`.
+pointer order. It does not compare ticks, the `verified` or
+`x-verified` of an element (ADR-262). A line is `<impact> <added|changed|removed> <pointer>`.
 For a changed element of the public interface, the change that decided
 the impact follows. The impact follows Semantic Versioning. An element
 inside the system is patch whatever happens to it. On the public
@@ -1342,7 +1344,8 @@ byte that a fragment cannot hold is percent-encoded, so
 `/paths/~1loans~1{loanId}` is `/paths/~1loans~1%7BloanId%7D`. A reader
 links to it with `#` and the id. A reader names the element by its
 pointer, shown beside its name. An element shows its Origin, Insight
-and Notes. A value that names an element links to it.
+and Notes. The page shows no tick of an element (ADR-262). A value that
+names an element links to it.
 
 The sections of the page hold these parts:
 
@@ -3927,8 +3930,11 @@ text `document questions` writes, from its title. It gives the counts
 by priority. It gives the decisions each stakeholder must take and the
 material each must provide; a material question counts only as the
 second. It gives the elements by origin when the specification tracks
-it. When the specification has errors, it gives them, one problem line
-each. Then come the decision questions of what could be read. They go
+it. It gives how many elements are verified, changed after they were
+verified, and not verified (ADR-262). When the specification has a
+tick, tables list the elements of each state, with the role, the
+person and the time of each tick. When the specification has errors,
+it gives them, one problem line each. Then come the decision questions of what could be read. They go
 in groups by stage in life-cycle order, and within a stage by priority
 then ID. Then come the material questions in a group of their own,
 Material to provide, in the same order (ADR-120). Each question gives
@@ -5956,7 +5962,9 @@ line's editor hint, `# yaml-language-server: $schema=`, to the 1.0
 schema of its kind. That is a release URL of SpecArch's repository at
 the program's release tag, or a relative path at the same folder. It
 renames at the key each key that 1.0.0 renamed: a role's `rows` to
-`rowPolicies` and the handover's `source` to `sourceDelivery`. The
+`rowPolicies` and the handover's `source` to `sourceDelivery`. It
+renames an element's `x-verified` to `verified` when it is a tick, and
+changes no field of it (ADR-262). The
 hint and the renamed keys move only in a file read as 1.0 after the
 move. A stage file or a test takes its root file's version line. Such
 a file is one the move rewrites, or one already on 1.0. It can also be
@@ -5972,7 +5980,9 @@ step is every error the specification would have on 1.0.0 that it does
 not have on its own version. Examples are a field, property or input
 named `caller` in a 0.1 or 0.2 file. A test a 0.1 file lacks, which
 specarch derive writes, is one too. Another is a role or a handover
-that gives both spellings of a renamed key. Another is a version line
+that gives both spellings of a renamed key. Another is an element's
+`x-verified` that is not a tick, or that is beside a `verified`, as
+`schema` at the key. Another is a version line
 the move leaves off 1.0.0, as `meta_model_version` at the line. That
 is one missing, or one that is not a string, such as an unquoted 0.3
 the parser reads as a number. It is also a string that is neither an
@@ -5989,8 +5999,9 @@ the changes and prints the same lines. A tree already on 1.0.0 with no
 deprecated key prints nothing and exits 0, so a second run changes
 nothing. Each module of an estate is upgraded as its own
 specification. A module on 0.3 references one on 1.0.0 as it
-references one on 0.3. Writing a file changes the specification, so an
-approval of it no longer holds.
+references one on 0.3. A new version line, hint or key changes the
+specification, so an approval of it no longer holds. The rename of
+`x-verified` alone keeps the approval.
 
 **Insight:** A specification that exists keeps validating on its own version, and one command moves it. So no author rewrites a version line, a hint or a renamed key by hand. The dry run shows every edit before any is made.
 
@@ -6024,7 +6035,7 @@ On standard error: A usage message on a usage error, the reason on an unreadable
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | every change the move names was made, or with --dry-run can be made, and no step is left to the author |   |
-| 1 | a step is left to the author | Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again. |
+| 1 | a step is left to the author | Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write an x-verified as a tick with by, name, at and text or take it out, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again. |
 | 2 | usage error, a path that could not be read or written, or a version --to names that this program does not write | Read the reason on standard error; correct the command line or the path it names, and run it again. |
 
 ### specarch validate
@@ -6096,6 +6107,80 @@ On standard error: A usage message on a usage error, the reason on an unreadable
 | 0 | every input is valid |   |
 | 1 | at least one input has an error | Settle each error it prints at the file, line and path given, then run it again. |
 | 2 | usage error, a path could not be read, or a folder holds no specification, no implementation file and no estate | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
+
+### specarch verify
+
+Record in each element who verified it and when, or remove that record.
+
+Writes a tick, the keyword `verified`, into each element of the
+specifications given, or into each element that `--element` names. A
+tick is one line: the role (`--by`), the person (`--name`), the date
+and time (`--at`), and the digest of the element (ADR-262). It is the
+element's first key. Nothing else in the file changes, comments and
+order included.
+
+An element has one tick per role. With the tick of a second role,
+`verified` becomes a list. A role that verifies an element again
+replaces its own tick. A tick with the same role, the same name and
+the digest of the element now stays as it is, with its time. So a
+second run changes nothing.
+
+`--undo` removes ticks. Without `--by` it removes the ticks of every
+role. With `--by` it removes that role's ticks, and with `--name`
+only those of that person. It removes no `x-verified`. When a file
+had no tick before, verify and then `--undo` leave it byte for byte
+as it was.
+
+It verifies a specification with errors too, since a person can read
+one element while another is wrong. It writes a tick of a role that
+is not a stakeholder and warns on standard error, as validate then
+does. It does not write into an element that it cannot change by one
+line. That is an element in a file that the parser cannot read whole.
+It is also an element written as an alias, or one with an anchor that
+another place reads. An element with an `x-verified` is one too, since
+`specarch upgrade` moves that first. It names each such element and
+writes the others.
+A specification on a meta-model before 1.0.0 has no `verified`, so
+verify refuses it and names `specarch upgrade`.
+
+**Insight:** A person who reads a specification needs one step to say "I read this one, and it is right". The command calculates the digest, so nobody writes one by hand. It edits the text at a position, since a file that a program writes anew loses its comments and its layout. Then a reviewer sees one new line for each tick and nothing else.
+
+```
+specarch verify <paths>... [--by <by>] [--name <name>] [--at <at>] [--element <element>] [--undo] [--dry-run]
+```
+
+Anyone who has the program runs it.
+
+| Argument | What to give | Required |
+|---|---|---|
+| `<paths>` | Folders holding specifications, searched as validate searches them. One or more. | yes |
+
+| Option | What it does | Required |
+|---|---|---|
+| `--by <by>` | The role that verified, a stakeholder by key. Required without --undo. |  |
+| `--name <name>` | The name of the person who verified. Required without --undo. |  |
+| `--at <at>` | The date and time of the verification with its time zone, as 2026-12-25T23:50:00+07:00. Now when not given. |  |
+| `--element <element>` | An element by its #/ pointer, such as #/decisions/ADR-7 or #/info; repeatable. Every element when not given. |  |
+| `--undo` | Remove ticks and write none. |  |
+| `--dry-run` | Write nothing; print each file it would write, as would write <path>. |  |
+
+It reads:
+
+- `{paths}`: The specifications.
+
+It writes:
+
+- `the root file, the stage files and the test files of each specification`: The ticks of the elements, in place; nothing with --dry-run, and no other file.
+
+On standard output: With --dry-run, each file it would write, one line each.
+
+On standard error: A usage message on a usage error, each element it did not write and why, a warning when the role is not a stakeholder, and the count of elements per specification.
+
+| Exit status | It means | What to do |
+|---|---|---|
+| 0 | every element named has the tick, or with --undo no longer has it |   |
+| 1 | an element was not written, --element names no element of the specification, or the specification is on a meta-model before 1.0.0 | Correct the element or the pointer that standard error names, or run specarch upgrade, and run it again. The elements already written stay as they are. |
+| 2 | usage error, or a file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch version
 

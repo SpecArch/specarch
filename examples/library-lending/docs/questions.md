@@ -4,6 +4,8 @@
 
 Version 0.1.0 of the specification has no open question: nothing it says waits on a decision or on material from a stakeholder.
 
+Elements by reading: 0 verified, 0 changed after they were verified, 348 not verified.
+
 ## 1. Outputs
 
 What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.

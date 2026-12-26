@@ -6,6 +6,8 @@ Version 1.9.0 of the specification has no open question: nothing it says waits o
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
+Elements by reading: 0 verified, 0 changed after they were verified, 1783 not verified.
+
 ## 1. Outputs
 
 What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.

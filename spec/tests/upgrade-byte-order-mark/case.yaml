@@ -1,0 +1,5 @@
+arguments: [upgrade, project]
+exitStatus: 0
+standardOutput: |
+  project/design/roles.yaml:1:67: rows -> rowPolicies
+  project/specarch.yaml:1:11: "0.3" -> "1.0.0"

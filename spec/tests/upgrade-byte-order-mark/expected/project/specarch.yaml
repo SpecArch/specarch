@@ -1,0 +1,3 @@
+﻿specarch: "1.0.0" # the version
+info: { title: Case, version: 1.0.0 }
+stages: [design]

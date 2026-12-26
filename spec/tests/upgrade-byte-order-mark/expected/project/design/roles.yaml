@@ -1,0 +1,1 @@
+﻿roles: { member: { description: "A member, or anyone who lends.", rowPolicies: { Loan: "true" } } }

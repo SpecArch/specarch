@@ -111,3 +111,82 @@ import Testing
         #expect(textLines(text) == want)
     }
 }
+
+/// A file that starts with a byte order mark reads as the same file without
+/// it, at the same lines and columns, also when it does not parse. The Go
+/// build's TestByteOrderMark has the same texts.
+@Test func byteOrderMark() {
+    func places(_ n: YNode?) -> String {
+        guard let n else { return "nil" }
+        let below = n.pairs.map { places($0.key) + "=" + places($0.value) } + n.items.map { places($0) }
+        return "\(n.line):\(n.column) \(n.value) \(below)"
+    }
+    for (name, text) in [
+        ("nothing else", ""),
+        ("a value on the first line", "k: {a: 1}\n"),
+        ("two keys", "k: 1\nl: 2\n"),
+        ("a version directive", "%YAML 1.1\n---\nk: 1\n"),
+        ("a later version directive", "%YAML 1.2\n---\nk: 1\n"),
+        ("a version that is not read", "%YAML 1.3\n---\nk: 1\n"),
+        ("a directive with no document start", "%YAML 1.1\nk: 1\n"),
+        ("a document start", "---\nk: 1\n"),
+        ("a document end", "...\nk:\n  a: [\n  b: 1\n"),
+        ("a comment and a second document", "# note\n---\na: 1\n---\nb: 2\n"),
+        ("a question on the first line", "? k\n"),
+        ("a ? inside a value", "k: [a?b]\n"),
+        ("a repeated key", "k: 1\nk: 2\n"),
+        ("a broken entry after a directive", "%YAML 1.2\n---\nk:\n  \"a: 1\n  b: 2\n"),
+        ("a broken first line", "k: \"a\nl:\n  b: 2\n"),
+        ("other line breaks", "%YAML 1.2\r---\rk:\r  a: 1\r"),
+    ] {
+        let want = parseYAML(text)
+        for marks in ["\u{FEFF}", "\u{FEFF}\u{FEFF}"] {
+            let got = parseYAML(marks + text)
+            #expect(got.problems.map { "\($0)" } == want.problems.map { "\($0)" }, "\(name)")
+            #expect(got.held == want.held, "\(name)")
+            #expect("\(got.value)" == "\(want.value)", "\(name)")
+            #expect(places(got.root) == places(want.root), "\(name)")
+        }
+    }
+}
+
+/// The offset of a column does not count a byte order mark. The Go build's
+/// TestOffsetOfByteOrderMark has the same texts.
+@Test func offsetOfByteOrderMark() {
+    for text in ["k: \"é\" # note\nl: 2\n", "\n k: 1"] {
+        for line in 1...3 {
+            for column in 1...10 {
+                let want = offsetOf(Array(text.utf8), line, column).map { $0 + 3 }
+                #expect(offsetOf(Array(("\u{FEFF}" + text).utf8), line, column) == want, "\(text) at \(line):\(column)")
+            }
+        }
+    }
+}
+
+/// A directive with no --- after it is the error, whatever the parser stops
+/// at after it. The line is the one before the first text after it. The Go
+/// build's TestDirectiveWithoutDocumentStart has the same texts.
+@Test func directiveWithoutDocumentStart() {
+    let missing = "no_document_start", version = "directive"
+    for (name, text, line, cls) in [
+        ("a key", "%YAML 1.1\nk: 1\n", 1, missing),
+        ("version 1.2", "%YAML 1.2\nk: 1\n", 1, missing),
+        ("a tag handle", "%TAG !e! tag:e,1:\nk: 1\n", 1, missing),
+        ("nothing", "%YAML 1.1\n", 1, missing),
+        ("a list", "%YAML 1.1\n- a\n", 1, missing),
+        ("a question", "%YAML 1.1\n? a\n", 1, missing),
+        ("a quote that is not closed", "%YAML 1.1\n\"a\n", 1, missing),
+        ("a character YAML keeps", "%YAML 1.1\n[@a]\n", 1, missing),
+        ("an error further on", "%YAML 1.1\n# note\n\na: b: c\n", 3, missing),
+        ("text like a marker", "%YAML 1.1\n---k: 1\n", 1, missing),
+        ("after a comment, with other line breaks", "# note\r%YAML 1.1\u{85}k: 1\r", 2, missing),
+        ("after a document start", "---\n%YAML 1.1\nk: 1\n", 2, missing),
+        ("a version that is not read", "%YAML 1.3\nk: 1\n", 1, version),
+        ("a directive given twice", "%YAML 1.1\n%YAML 1.1\nk: 1\n", 1, version),
+        ("a document start after it", "%YAML 1.1\n--- # note\na: b: c\n", 3, "colon_out_of_place"),
+    ] {
+        let (doc, syntax) = parseWhole(text)
+        #expect(syntax, "\(name)")
+        #expect(doc.problems.first?.line == line && doc.problems.first?.message == syntaxSentence[cls], "\(name): \(doc.problems)")
+    }
+}

@@ -1,0 +1,12 @@
+﻿entities:
+  Loan:
+    description: One copy lent to a member.
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+      older: { $ref: "#/enums/Older" }
+      newer: { $ref: "#/enums/Newer" }
+      marker: { $ref: "#/enums/Marker" }
+      kept: { $ref: "#/enums/Kept" }
+    required: [id, older]
+    primaryKey: [id]

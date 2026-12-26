@@ -1,0 +1,12 @@
+arguments: [validate, .]
+exitStatus: 1
+standardOutput: |
+  design/comment.yaml:3:1: error: /: yaml_syntax: a % directive is not followed by ---; write --- on the line after the directives [yaml_syntax@design/comment.yaml#/]
+  design/handle.yaml:1:1: error: /: yaml_syntax: a % directive is not followed by ---; write --- on the line after the directives [yaml_syntax@design/handle.yaml#/]
+  design/list.yaml:1:1: error: /: yaml_syntax: a % directive is not followed by ---; write --- on the line after the directives [yaml_syntax@design/list.yaml#/]
+  design/newer.yaml:1:1: error: /: yaml_syntax: a % directive is not followed by ---; write --- on the line after the directives [yaml_syntax@design/newer.yaml#/]
+  design/older.yaml:1:1: error: /: yaml_syntax: a % directive is not followed by ---; write --- on the line after the directives [yaml_syntax@design/older.yaml#/]
+  design/reserved.yaml:1:1: error: /: yaml_syntax: a % directive is not followed by ---; write --- on the line after the directives [yaml_syntax@design/reserved.yaml#/]
+  design/return.yaml:2:1: error: /: yaml_syntax: a % directive is not followed by ---; write --- on the line after the directives [yaml_syntax@design/return.yaml#/]
+  design/version.yaml:1:1: error: /: yaml_syntax: a % directive is not one YAML reads (%YAML 1.1 or 1.2, %TAG with a handle and a prefix, each once); correct it or take it out [yaml_syntax@design/version.yaml#/]
+  specarch.yaml:1:1: warning: /stakeholders: stakeholders_unconfirmed: the specification lists no stakeholders, so no role has confirmed that the list is complete; list under stakeholders every role with an interest in the system, then add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@specarch.yaml#/stakeholders]

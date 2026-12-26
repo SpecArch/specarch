@@ -1,0 +1,5 @@
+﻿%YAML 1.2
+---
+enums:
+  "Lost: 1
+  Kept: { type: string, enum: [a], description: An enum that parses. }

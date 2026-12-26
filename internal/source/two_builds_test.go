@@ -193,3 +193,86 @@ func TestLines(t *testing.T) {
 		}
 	}
 }
+
+// A file that starts with a byte order mark reads as the same file without
+// it, at the same lines and columns, also when it does not parse (BUG-092).
+func TestByteOrderMark(t *testing.T) {
+	const mark = "\ufeff"
+	for _, c := range []struct{ name, text string }{
+		{"nothing else", ""},
+		{"a value on the first line", "k: {a: 1}\n"},
+		{"two keys", "k: 1\nl: 2\n"},
+		{"a version directive", "%YAML 1.1\n---\nk: 1\n"},
+		{"a later version directive", "%YAML 1.2\n---\nk: 1\n"},
+		{"a version that is not read", "%YAML 1.3\n---\nk: 1\n"},
+		{"a directive with no document start", "%YAML 1.1\nk: 1\n"},
+		{"a document start", "---\nk: 1\n"},
+		{"a document end", "...\nk:\n  a: [\n  b: 1\n"},
+		{"a comment and a second document", "# note\n---\na: 1\n---\nb: 2\n"},
+		{"a question on the first line", "? k\n"},
+		{"a ? inside a value", "k: [a?b]\n"},
+		{"a repeated key", "k: 1\nk: 2\n"},
+		{"a broken entry after a directive", "%YAML 1.2\n---\nk:\n  \"a: 1\n  b: 2\n"},
+		{"a broken first line", "k: \"a\nl:\n  b: 2\n"},
+		{"other line breaks", "%YAML 1.2\r---\rk:\r  a: 1\r"},
+	} {
+		want := Parse([]byte(c.text))
+		for _, marks := range []string{mark, mark + mark} {
+			got := Parse([]byte(marks + c.text))
+			if !reflect.DeepEqual(got, want) {
+				t.Errorf("%s, %d marks: %+v, want %+v", c.name, len(marks)/len(mark), got, want)
+			}
+		}
+	}
+}
+
+// The offset of a column does not count a byte order mark (BUG-092).
+func TestOffsetOfByteOrderMark(t *testing.T) {
+	for _, text := range []string{"k: \"é\" # note\nl: 2\n", "\n k: 1"} {
+		for line := 1; line <= 3; line++ {
+			for column := 1; column <= 10; column++ {
+				want, wantOK := OffsetOf([]byte(text), line, column)
+				got, ok := OffsetOf([]byte("\ufeff"+text), line, column)
+				if ok != wantOK || ok && got != want+3 {
+					t.Errorf("%q at %d:%d: %d, %v; want %d, %v", text, line, column, got, ok, want+3, wantOK)
+				}
+			}
+		}
+	}
+}
+
+// A directive with no --- after it is the error, whatever the parser stops
+// at after it. The line is the one before the first text after it (BUG-093).
+func TestDirectiveWithoutDocumentStart(t *testing.T) {
+	const missing, version = "no_document_start", "directive"
+	for _, c := range []struct {
+		name, text string
+		line       int
+		class      string
+	}{
+		{"a key", "%YAML 1.1\nk: 1\n", 1, missing},
+		{"version 1.2", "%YAML 1.2\nk: 1\n", 1, missing},
+		{"a tag handle", "%TAG !e! tag:e,1:\nk: 1\n", 1, missing},
+		{"nothing", "%YAML 1.1\n", 1, missing},
+		{"a list", "%YAML 1.1\n- a\n", 1, missing},
+		{"a question", "%YAML 1.1\n? a\n", 1, missing},
+		{"a quote that is not closed", "%YAML 1.1\n\"a\n", 1, missing},
+		{"a character YAML keeps", "%YAML 1.1\n[@a]\n", 1, missing},
+		{"an error further on", "%YAML 1.1\n# note\n\na: b: c\n", 3, missing},
+		{"text like a marker", "%YAML 1.1\n---k: 1\n", 1, missing},
+		{"after a comment, with other line breaks", "# note\r%YAML 1.1\u0085k: 1\r", 2, missing},
+		{"after a document start", "---\n%YAML 1.1\nk: 1\n", 2, missing},
+		{"a version that is not read", "%YAML 1.3\nk: 1\n", 1, version},
+		{"a directive given twice", "%YAML 1.1\n%YAML 1.1\nk: 1\n", 1, version},
+		{"a document start after it", "%YAML 1.1\n--- # note\na: b: c\n", 3, "colon_out_of_place"},
+	} {
+		d, syntax := parseWhole([]byte(c.text))
+		if !syntax {
+			t.Errorf("%s: no syntax error", c.name)
+			continue
+		}
+		if p := d.Problems[0]; p.Line != c.line || p.Message != syntaxSentence[c.class] {
+			t.Errorf("%s: line %d, %s; want line %d, %s", c.name, p.Line, p.Message, c.line, c.class)
+		}
+	}
+}

@@ -1,0 +1,6 @@
+enums:
+  Kept: { type: string, enum: [a], description: An enum that parses. }
+entities:
+  "a: 1
+---
+views: {}

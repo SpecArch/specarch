@@ -1,0 +1,46 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 1.0.0, deliveryMode: scrum }
+problem: { statement: Members cannot tell which loans they hold. }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+  auditor: { audience: internal, description: Checks the desk for the board. }
+stakeholdersComplete: { by: clerk, date: "2026-12-27" }
+needs:
+  NEED-1:
+    verified: { by: auditor, name: "Sam Sample", at: "2026-12-27T09:00:00+07:00", text: "5fdbd38bfcef" }
+    statement: Staff want to see the loans.
+    stakeholders: [clerk]
+    status: accepted
+requirements:
+  CASE-1:
+    verified: [{ by: clerk, name: "Alex Example", at: "2026-12-27T09:00:00+07:00", text: "625cf2caccd4" }, { by: auditor, name: "Sam Sample", at: "2026-12-27T10:00:00+07:00", text: "625cf2caccd4" }]
+    statement: The clerk shall see the loans of a member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans shows each loan of the member.]
+    verification: inspection
+    needs: [NEED-1]
+  CASE-2:
+    verified: [{ by: clerk, name: "Alex Example", at: "2026-12-27T09:00:00+07:00", text: "b0475dfc56ba" }, { by: auditor, name: "Sam Sample", at: "2026-12-26T10:00:00+07:00", text: "0a1b2c3d4e5f" }]
+    statement: The clerk shall print the loans of a member.
+    kind: functional
+    priority: could
+    status: accepted
+    acceptance: [The printer prints each loan of the member.]
+    verification: inspection
+    needs: [NEED-1]
+  CASE-3:
+    verified: [{ by: clerk, name: "Alex Example", at: "2026-12-26T09:00:00+07:00", text: "0a1b2c3d4e5f" }, { by: auditor, name: "Sam Sample", at: "2026-12-26T10:00:00+07:00", text: "0a1b2c3d4e5f" }]
+    statement: The clerk shall end a loan.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans does not show a loan that ended.]
+    verification: inspection
+    needs: [NEED-1]
+constraints:
+  CON-1:
+    verified: { by: auditor, name: "Sam Sample", at: "2026-12-26T10:00:00+07:00", text: "0a1b2c3d4e5f" }
+    statement: The library has one printer.
+    kind: technical

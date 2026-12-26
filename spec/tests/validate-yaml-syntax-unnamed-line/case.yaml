@@ -1,6 +1,8 @@
 arguments: [validate, .]
 exitStatus: 1
 standardOutput: |
+  design/alone.yaml:2:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is left out until it parses [yaml_syntax.a7068238@design/alone.yaml#/enums]
+  design/alone.yaml:3:3: error: /enums: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is left out until it parses [yaml_syntax.a7068238-2@design/alone.yaml#/enums]
   design/enums.yaml:3:5: error: /enums/Two: yaml_syntax: a quoted value is not closed; close it with the quote it opens with; the other entries of the file are read, and this one is kept by its name only until it parses [yaml_syntax.14e2bf7d@design/enums.yaml#/enums/Two]
   design/enums.yaml:4:5: error: /enums/Two: yaml_syntax: a value starts with a character YAML keeps for itself, such as @, ` or %, or with a tab; quote the value, or put spaces in place of the tab; the other entries of the file are read, and this one is kept by its name only until it parses [yaml_syntax.dbcb9f7a@design/enums.yaml#/enums/Two]
   design/enums.yaml:6:5: error: /enums/Listed: schema: this is an array, but an object is expected here [schema@design/enums.yaml#/enums/Listed]

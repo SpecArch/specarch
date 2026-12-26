@@ -3,7 +3,7 @@ command: validate
 level: system
 scenario: red
 covers: [exit 1]
-given: "a file whose only enum holds one line, a key whose quote is not closed; a file with an enum that holds two such lines, an enum that is a list with such a line, an enum that parses but for such a line, and an enum that parses; and a file whose enums section holds only such a line, and whose entity refers to two of the enums and has an unknown key with a broken entry in it"
+given: "a file whose only enum holds one line, a key whose quote is not closed; a file with an enum that holds two such lines, an enum that is a list with such a line, an enum that parses but for such a line, and an enum that parses; and a file whose enums section holds only such a line, and whose entity refers to two of the enums and has an unknown key with a broken entry in it; and a file whose only section holds two such lines"
 when: "validate is run"
-then: "both builds report yaml_syntax at the line of each entry that does not parse, report no enum and no section as empty, report the list and the unknown key beside the syntax error in them, report nothing of the two references, and exit 1"
+then: "both builds report yaml_syntax at the line of each entry that does not parse, report no enum and no section as empty, report the list and the unknown key beside the syntax error in them, report nothing of the two references, report each of the two lines of the only section at its own line, and exit 1"
 verifies: [SA-51]

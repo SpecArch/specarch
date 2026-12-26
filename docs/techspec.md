@@ -18346,9 +18346,9 @@ Decision: - A parser's message picks a class, and the problem line says the
   parser names, so the same text inside a value stays. Both builds
   refuse each other version, and a directive given twice.
 - Both builds take a byte order mark at the start of a file off
-  before they read the file. No line and no column counts it. A file
-  with the mark has the same result as the file without it. `upgrade`
-  keeps the mark in a file that it changes.
+  before they read the file. No line and no column counts it.
+  `validate` gives a file with the mark the same result as the file
+  without it. `upgrade` keeps the mark in a file that it changes.
 - A % directive with no --- after it is the error of the file, in
   both builds. When a file does not parse, the validator reads the
   text up to the first content after each directive. That text can

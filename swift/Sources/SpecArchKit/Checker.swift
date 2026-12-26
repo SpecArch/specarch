@@ -142,7 +142,8 @@ func heldIn(_ file: String, _ doc: Doc) -> [SpecHeld] {
 /// Drops a diagnostic that only repeats a schema error: one at the same
 /// path, or inside a key the schema refused. A missing key is reported at
 /// the object that lacks it, so it says nothing wrong about what the object
-/// does hold; it makes no echo of the other errors there.
+/// does hold; it makes no echo of the other errors there. A syntax error is
+/// never an echo: it is the reason for the schema error.
 func withoutEchoes(_ ds: [Diagnostic]) -> [Diagnostic] {
     var schemaAt = Set<String>()
     var refused: [String] = []
@@ -155,7 +156,7 @@ func withoutEchoes(_ ds: [Diagnostic]) -> [Diagnostic] {
         }
     }
     return ds.filter { d in
-        guard d.rule != .schema, d.severity == .error else { return true }
+        guard d.rule != .schema, d.rule != .yamlSyntax, d.severity == .error else { return true }
         if schemaAt.contains(d.path) { return false }
         return !refused.contains { (d.path + "/").hasPrefix($0) }
     }

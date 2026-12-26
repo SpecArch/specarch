@@ -39,6 +39,17 @@ decisions:
       it. It is also not reported as missing in its own file. A layout
       problem is still reported, since it says what was not read.
 
+      The name of a broken line cannot always be told. An example is a key
+      whose quote is not closed. The error is then at that line, and at the
+      pointer of the entry that holds the line. When nothing in that entry
+      could be read, the entry is held. A key at the top of the file is left
+      out instead. So neither is reported as empty. When a part of the entry
+      was read, that part is kept and checked.
+
+      A yaml_syntax error is always reported. A schema error at the same
+      entry hides the other errors there, since they repeat it. It does not
+      hide a yaml_syntax error, since that error can be its cause.
+
       Sometimes no entry can be told apart from the error, as when the
       file's only key is the one whose line is broken. Then the file is read
       as nothing, as before, with one error at its first broken line.
@@ -73,7 +84,9 @@ decisions:
       What reads inside a held entry from elsewhere is still reported, since
       the check cannot tell it from a real gap. An example is a test that
       covers a case of a held constraint. A line indented with a tab is
-      reported at the file, and its key may be reported missing. A broken
+      reported at the file, and its key may be reported missing. When
+      an entry was read in part, the key of a line whose name cannot be told
+      may be reported missing too. A broken
       flow collection that runs across lines with less indentation than its
       key is held or left out whole.
     satisfies: [SA-51]

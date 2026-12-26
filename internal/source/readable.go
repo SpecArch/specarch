@@ -17,7 +17,11 @@ import (
 // key, so whatever refers to it still finds it; a top-level key is left out
 // instead, since nothing refers to a section by name. Each entry that does
 // not parse is a syntax error at its own line and pointer, and nothing else
-// is reported at it, inside it, or of it as missing (Doc.Held).
+// is reported at it, inside it, or of it as missing (Doc.Held). A line whose
+// name cannot be told, such as a key whose quote is not closed, is a syntax
+// error at its own line and at the pointer of the entry that holds it. When
+// nothing in that entry could be read, it is held or left out itself, since
+// it reads as empty and is not.
 
 const (
 	tabNote     = "this line is indented with a tab, and YAML indents with spaces only; indent it with spaces"
@@ -153,8 +157,21 @@ func (r *reader) block(ctx map[int]string, lo, hi int, ptr string, depth int) ma
 				inner[k] = v
 			}
 			sub := r.block(inner, s+1, e, at, depth+1)
+			nothing := len(sub) == 0
 			sub[s] = cut
 			if len(r.problems) > problems && r.parses(ctx, out, sub) == nil {
+				if nothing {
+					// It holds lines and none could be read: it is not empty.
+					r.held = append(r.held, at)
+					if depth == 0 {
+						continue
+					}
+					for i := range r.problems[problems:] {
+						if p := &r.problems[problems+i]; p.Path == at {
+							p.Message = strings.TrimSuffix(p.Message, droppedNote) + heldNote
+						}
+					}
+				}
 				for i, l := range sub {
 					out[i] = l
 				}

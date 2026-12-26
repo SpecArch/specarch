@@ -12,7 +12,11 @@ import Foundation
 // key, so whatever refers to it still finds it; a top-level key is left out
 // instead, since nothing refers to a section by name. Each entry that does
 // not parse is a syntax error at its own line and pointer, and nothing else
-// is reported at it, inside it, or of it as missing (Doc.held).
+// is reported at it, inside it, or of it as missing (Doc.held). A line whose
+// name cannot be told, such as a key whose quote is not closed, is a syntax
+// error at its own line and at the pointer of the entry that holds it. When
+// nothing in that entry could be read, it is held or left out itself, since
+// it reads as empty and is not.
 
 private let tabNote = "this line is indented with a tab, and YAML indents with spaces only; indent it with spaces"
 private let heldNote = "; the other entries of the file are read, and this one is kept by its name only until it parses"
@@ -93,8 +97,18 @@ private final class Reader {
                     var inner = ctx
                     inner[s] = entry.cut
                     var sub = block(inner, s + 1, e, at, depth + 1)
+                    let nothing = sub.isEmpty
                     sub[s] = entry.cut
                     if problems.count > problemCount && parses(ctx, out, sub) == nil {
+                        if nothing {
+                            // It holds lines and none could be read: it is not empty.
+                            held.append(at)
+                            if depth == 0 { continue }
+                            for i in problemCount..<problems.count where problems[i].path == at && problems[i].message.hasSuffix(droppedNote) {
+                                let p = problems[i]
+                                problems[i] = Problem(line: p.line, path: p.path, rule: p.rule, message: String(p.message.dropLast(droppedNote.count)) + heldNote, detail: p.detail)
+                            }
+                        }
                         out.merge(sub) { $1 }
                         continue
                     }

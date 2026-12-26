@@ -203,7 +203,8 @@ func heldIn(file string, doc *source.Doc) []spec.Held {
 // withoutEchoes drops a diagnostic that only repeats a schema error: one at
 // the same path, or inside a key the schema refused. A missing key is
 // reported at the object that lacks it, so it says nothing wrong about what
-// the object does hold; it makes no echo of the other errors there.
+// the object does hold; it makes no echo of the other errors there. A
+// syntax error is never an echo: it is the reason for the schema error.
 func withoutEchoes(ds []Diagnostic) []Diagnostic {
 	schemaAt := map[string]bool{}
 	var refused []string
@@ -219,7 +220,7 @@ func withoutEchoes(ds []Diagnostic) []Diagnostic {
 	}
 	out := ds[:0]
 	for _, d := range ds {
-		if d.Rule != RuleSchema && d.Severity == Error {
+		if d.Rule != RuleSchema && d.Rule != RuleYAMLSyntax && d.Severity == Error {
 			if schemaAt[d.Path] {
 				continue
 			}

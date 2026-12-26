@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 154 requirements, 5 entities, 33 commands, 7 algorithms, 1188 tests, 245 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 154 requirements, 5 entities, 33 commands, 7 algorithms, 1189 tests, 245 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -11298,6 +11298,17 @@ parses. Nothing else is reported at a held or left-out entry or inside
 it. It is also not reported as missing in its own file. A layout
 problem is still reported, since it says what was not read.
 
+The name of a broken line cannot always be told. An example is a key
+whose quote is not closed. The error is then at that line, and at the
+pointer of the entry that holds the line. When nothing in that entry
+could be read, the entry is held. A key at the top of the file is left
+out instead. So neither is reported as empty. When a part of the entry
+was read, that part is kept and checked.
+
+A yaml_syntax error is always reported. A schema error at the same
+entry hides the other errors there, since they repeat it. It does not
+hide a yaml_syntax error, since that error can be its cause.
+
 Sometimes no entry can be told apart from the error, as when the
 file's only key is the one whose line is broken. Then the file is read
 as nothing, as before, with one error at its first broken line.
@@ -11312,7 +11323,9 @@ the broken constraint are two.
 What reads inside a held entry from elsewhere is still reported, since
 the check cannot tell it from a real gap. An example is a test that
 covers a case of a held constraint. A line indented with a tab is
-reported at the file, and its key may be reported missing. A broken
+reported at the file, and its key may be reported missing. When
+an entry was read in part, the key of a line whose name cannot be told
+may be reported missing too. A broken
 flow collection that runs across lines with less indentation than its
 key is held or left out whole.
 
@@ -25550,6 +25563,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | validate-yaml-syntax | command validate | system | red | a root file whose info is a flow mapping that is never closed | validate is run | it reports yaml_syntax with the line at info, leaves info out without reporting it missing, and exits 1 |
 | validate-yaml-syntax-classes | command validate | system | red | an entities file whose enums hold a tag that runs into the ] after it, a tag that runs into the ] after a value, a [ never closed, a nested [ never closed, a second key in a [ ], a quoted value never closed, an unknown escape, an alias with no anchor, a value that starts with @, a key indented under a value, and one enum that parses | validate is run | it reports each yaml_syntax error at its own entry in words both builds print alike, the class of the error and what to do, reads the enum that parses, and exits 1 |
 | validate-yaml-syntax-entries | command validate | system | red | an entities file whose entity has a property with a flow mapping never closed and a constraint with a flow sequence never closed, followed by a second entity, and another file whose entity relates to both | validate is run | it reports yaml_syntax once at the property and once at the constraint, each at its own line and pointer, reads the rest of the file, reports nothing of the relations, and exits 1 |
+| validate-yaml-syntax-unnamed-line | command validate | system | red | a file whose only enum holds one line, a key whose quote is not closed; a file with an enum that holds two such lines, an enum that is a list with such a line, an enum that parses but for such a line, and an enum that parses; and a file whose enums section holds only such a line, and whose entity refers to two of the enums and has an unknown key with a broken entry in it | validate is run | both builds report yaml_syntax at the line of each entry that does not parse, report no enum and no section as empty, report the list and the unknown key beside the syntax error in them, report nothing of the two references, and exit 1 |
 | validate-yaml-tag-in-flow | command validate | system | red | an entities file whose enums hold a tag followed by a comma, a tag after an anchor followed by a comma, a tag on the second line of a [ ] followed by its ], and a tag with a space after it | validate is run | both builds report yaml_syntax at the first three enums, at the line where each [ starts, read the tag with a space after it, and exit 1 |
 | verify-dry-run | command verify | system | golden | a specification with no tick | verify is run with --dry-run and one --element | it prints the file that it would write, writes nothing, and exits 0 |
 | verify-earlier-meta-model | command verify | system | red | a specification on meta-model 0.3 | verify is run | it writes nothing, names specarch upgrade, and exits 1 |
@@ -26165,7 +26179,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-48 | enums Rule; decisions ADR-060; decisions ADR-063 | tests extract-openapi-writes-schema; tests generate-sql-value-object; tests validate-question-covers-namespace; tests validate-value-objects; tests validate-value-objects-valid |
 | SA-49 | enums Rule; decisions ADR-062 | tests extract-openapi-snake-case; tests generate-openapi-wire-names; tests generate-ui-swiftui-wire-names; tests generate-ui-typescript-wire-names; tests generate-ui-wire-names; tests validate-wire-names |
 | SA-50 | enums Rule; decisions ADR-063; decisions ADR-077; decisions ADR-078 | tests extract-database-json-column; tests generate-go-dxlib-estate-reference-json; tests generate-go-dxlib-value-objects; tests generate-sql-estate-reference-json; tests generate-sql-identifier-length; tests generate-sql-value-object-fields; tests generate-tests-value-objects; tests merge-value-object-columns; tests merge-value-object-differs; tests merge-value-object-unnamed; tests validate-value-object-estate-columns; tests validate-value-object-estate-columns-alone; tests validate-value-object-estate-json; tests validate-value-object-estate-json-wrong; tests validate-value-object-fields; tests validate-value-object-fields-valid; tests validate-value-object-part-cases; tests validate-value-object-part-cases-covered |
-| SA-51 | enums DocumentTarget; enums ProblemSeverity; entities Problem; entities ProblemNote; commands document; decisions ADR-065; decisions ADR-066; decisions ADR-080; decisions ADR-086; decisions ADR-177; decisions ADR-178 | tests document-check-invalid; tests document-deployment-marks-implementation-problem; tests document-errors-elsewhere; tests document-problem-without-element; tests document-problems-check-marks; tests document-problems-implementation-broken; tests document-problems-lists; tests document-problems-marks-current; tests document-problems-marks-fragments; tests document-problems-none; tests document-techspec-marks-implementation-problem; tests validate-integer-forms; tests validate-reads-marks; tests validate-yaml-anchor-at-line-start-in-flow; tests validate-yaml-flow-key-first; tests validate-yaml-not-utf8; tests validate-yaml-question-in-flow; tests validate-yaml-quoted-bracket-in-flow; tests validate-yaml-syntax-classes; tests validate-yaml-syntax-entries; tests validate-yaml-tag-in-flow |
+| SA-51 | enums DocumentTarget; enums ProblemSeverity; entities Problem; entities ProblemNote; commands document; decisions ADR-065; decisions ADR-066; decisions ADR-080; decisions ADR-086; decisions ADR-177; decisions ADR-178 | tests document-check-invalid; tests document-deployment-marks-implementation-problem; tests document-errors-elsewhere; tests document-problem-without-element; tests document-problems-check-marks; tests document-problems-implementation-broken; tests document-problems-lists; tests document-problems-marks-current; tests document-problems-marks-fragments; tests document-problems-none; tests document-techspec-marks-implementation-problem; tests validate-integer-forms; tests validate-reads-marks; tests validate-yaml-anchor-at-line-start-in-flow; tests validate-yaml-flow-key-first; tests validate-yaml-not-utf8; tests validate-yaml-question-in-flow; tests validate-yaml-quoted-bracket-in-flow; tests validate-yaml-syntax-classes; tests validate-yaml-syntax-entries; tests validate-yaml-syntax-unnamed-line; tests validate-yaml-tag-in-flow |
 | SA-52 | decisions ADR-067; decisions ADR-115 | tests generate-ui-typescript; tests generate-ui-typescript-refused |
 | SA-53 | decisions ADR-068; decisions ADR-082 | tests generate-ui-typescript; tests generate-ui-typescript-refused; tests generate-ui-typescript-wire-names |
 | SA-54 | decisions ADR-069; decisions ADR-079 | tests generate-ui-typescript; tests generate-ui-typescript-refused; tests generate-ui-typescript-value-objects; tests generate-ui-typescript-value-objects-refused |

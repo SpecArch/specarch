@@ -2118,3 +2118,38 @@ that fills a page exactly to the next page. So the page breaks in
 millionth of a point. The tests are `internal/pdf/num_test.go`, which
 calculates the coordinate in both ways on any machine, and
 `internal/pdf/fit_test.go`.
+
+## BUG-082 — validate loses the syntax error of an entry that is broken one level deeper
+
+- Reported: 2026-12-26, found during the work on `specarch verify`, against 1.9.0
+- Closed: 2026-12-26, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-082`
+
+A line that starts no entry with a name, such as a key whose quote is not
+closed, stands alone under its key:
+
+    enums:
+      Kind:
+        "a: 1
+
+`specarch validate` prints `more.yaml:2:8: error: /enums/Kind: schema: this
+is empty (null), but an object is expected here`. It prints no `yaml_syntax`
+line for line 3. So the author reads that the entry is empty, although it is
+there and does not parse. The Go build and the Swift build do the same.
+
+Expected: one `yaml_syntax` error at line 3, and no report that `Kind` is
+empty (ADR-080).
+
+To repeat: run the case `validate-yaml-syntax-unnamed-line`.
+
+Cause: the name of such a line cannot be told, so its error was at the
+pointer of the key above it. That key then had no value, and the schema check
+called it empty at the same pointer. `withoutEchoes` drops an error at the
+pointer of a schema error, so the syntax error was lost.
+
+Fix: `withoutEchoes` keeps each `yaml_syntax` error, also at an entry of the
+wrong type and inside a key the schema does not have. An entry in which
+nothing could be read is held. A section in which nothing could be read is
+left out, so it does not hide the same section of another file. The changes
+are in `internal/validate/file.go` and `internal/source/readable.go`, and in
+`Checker.swift` and `Readable.swift` of the Swift build.

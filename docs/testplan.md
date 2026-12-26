@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1188 design tests, 618 golden and 570 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1189 design tests, 618 golden and 571 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1188 design tests, 618 golden and 570 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1184 |
+| system | 1185 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -9528,6 +9528,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - Given: an entities file whose entity has a property with a flow mapping never closed and a constraint with a flow sequence never closed, followed by a second entity, and another file whose entity relates to both
 - When: validate is run
 - Then: it reports yaml_syntax once at the property and once at the constraint, each at its own line and pointer, reads the rest of the file, reports nothing of the relations, and exits 1
+
+#### validate-yaml-syntax-unnamed-line
+
+Scenario: red; level: system; covers exit 1; verifies SA-51.
+
+- Given: a file whose only enum holds one line, a key whose quote is not closed; a file with an enum that holds two such lines, an enum that is a list with such a line, an enum that parses but for such a line, and an enum that parses; and a file whose enums section holds only such a line, and whose entity refers to two of the enums and has an unknown key with a broken entry in it
+- When: validate is run
+- Then: both builds report yaml_syntax at the line of each entry that does not parse, report no enum and no section as empty, report the list and the unknown key beside the syntax error in them, report nothing of the two references, and exit 1
 
 #### validate-yaml-tag-in-flow
 

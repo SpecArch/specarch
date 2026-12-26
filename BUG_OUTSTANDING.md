@@ -33,24 +33,3 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 (`eslint-plugin-react/lib/rules/no-danger.js:83`). On 2026-11-04, the owner
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
-
-## BUG-082 — validate loses the syntax error of an entry that is broken one level deeper
-
-- Reported: 2026-12-26, found during the work on `specarch verify`, against 1.9.0
-
-A line that starts no entry with a name, such as a key whose quote is not
-closed, stands alone under its key:
-
-    enums:
-      Kind:
-        "a: 1
-
-`specarch validate` prints `more.yaml:2:8: error: /enums/Kind: schema: this
-is empty (null), but an object is expected here`. It prints no `yaml_syntax`
-line for line 3. So the author reads that the entry is empty, although it is
-there and does not parse. The Go build and the Swift build do the same.
-
-Expected: one `yaml_syntax` error at line 3, and no report that `Kind` is
-empty (ADR-080).
-
-To repeat: run the case `validate-yaml-syntax-unnamed-line`.

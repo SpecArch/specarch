@@ -27,6 +27,12 @@ decisions:
         as part of the value.
       - The Swift build decoded a file that is not UTF-8 with replacement
         characters, so it reported nothing (BUG-056).
+      - yaml.v3 refuses the directive %YAML 1.2, and libyaml takes it.
+
+      The two parsers also give an empty value different places. After a key
+      written with a ? and no colon, the value is at the next text for both.
+      They do not agree on where that text starts when a comment, a blank
+      line or the end of the file follows.
 
       Both builds must print the same bytes for a broken file as for a valid
       one (ADR-138). The problems file is written from the same lines.
@@ -66,6 +72,13 @@ decisions:
         refuses that as yaml.v3 refuses the byte. So both report it with one
         class at the entry that holds it. The Swift detail says that the
         file holds bytes that are not UTF-8.
+      - Both builds read a file with the directive %YAML 1.2. When yaml.v3
+        refuses that directive, the Go build reads the directive as %YAML
+        1.1 and parses the file again. It changes only the line that the
+        parser names, so the same text inside a value stays. Both builds
+        refuse each other version, and a directive given twice.
+      - The empty value of a key written with a ? is at its key, in both
+        builds. The empty value of a key without a ? stays after its colon.
       - An unclosed [ or { on the first line of a file is reported at line
         1. yaml.v3 names no line for it, and 1 was added to the line 1 that
         stands for none.
@@ -88,11 +101,23 @@ decisions:
       neither. No choice between them is safe for a reader that may meet
       either parser. So both builds refuse the text, and name the fix: a
       space after the tag, or quotes around the value.
+
+      A parser refuses a version that it does not know, since a later
+      version can give the same text another meaning. That does not apply to
+      1.2 here. Both parsers read each file by one set of rules, whatever its
+      directive says. A file without a directive has the same meaning.
+
+      An error at an empty value tells the author to write the value. The
+      place for that is the key. The text after the key belongs to another
+      entry, or is the end of the file.
     consequences: |
       The cases `validate-yaml-syntax-classes`, `validate-yaml-not-utf8`,
       `validate-yaml-tag-in-flow`, `validate-yaml-question-in-flow`,
-      `validate-yaml-flow-key-first` and
-      `validate-yaml-quoted-bracket-in-flow` print the same bytes from both builds. A new parser message with
+      `validate-yaml-flow-key-first`,
+      `validate-yaml-quoted-bracket-in-flow`,
+      `validate-yaml-empty-value-of-question-key`,
+      `validate-yaml-second-document-line` and
+      `validate-yaml-version-directive` print the same bytes from both builds. A new parser message with
       no class is reported with the general sentence until the table
       names it. A tag running into a flow indicator, or a ? inside a
       value of a [ ] or { }, that one parser used to read is now an

@@ -2182,3 +2182,76 @@ amd64, so the last bits put a tie on one side or on the other.
 Fix: `num` rounds to six decimals first and then to two, and a tie goes away
 from zero. The test is `internal/diagram/num_test.go`, which calculates each
 coordinate in both ways on any machine.
+
+## BUG-084 — The Go build and the Swift build give an empty value after `? a` another place
+
+- Reported: 2026-12-26, found during the work on BUG-082, against 1.9.0
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-084`
+
+A key can be written with a `?` and no colon after it:
+
+    enums:
+      ? Kind # a note
+
+`specarch validate` reports that `/enums/Kind` is empty. The Go build gives
+line 2, column 18, the end of the comment. The Swift build gives line 3,
+column 1, after the end of the file. Neither is the place of the key.
+
+Expected: both builds give the place of the key, line 2, column 5.
+
+To repeat: run the case `validate-yaml-empty-value-of-question-key`.
+
+Cause: after a key written with a `?` and no colon, the value is at the next
+text for both parsers. They do not agree on where that text starts.
+
+Fix: both builds put the empty value of such a key at the key. The empty value
+of a key with a colon stays after its colon (ADR-177). The changes are in
+`internal/source/source.go` and in `Source.swift` of the Swift build.
+
+## BUG-085 — The Go build and the Swift build give another line for a second YAML document
+
+- Reported: 2026-12-26, found during the work on BUG-082, against 1.9.0
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-085`
+
+A file that parses can hold a second document after a line `---`. For "a file
+holds one YAML document; found a second", the Go build gives the line of the
+`---`. The Swift build gives the first line of content after it. With a
+`%YAML` directive before the `---`, the Go build gives the line of the
+directive.
+
+Expected: both builds give the line of the `---`, or the first line of
+content when there is no `---` (ADR-080).
+
+To repeat: run the case `validate-yaml-second-document-line`.
+
+Cause: each build took the line from its parser, and the two parsers name
+different lines for the start of a document.
+
+Fix: both builds read the line from the text with one rule, which already
+applied to a file that does not parse (ADR-080). The changes are in
+`internal/source/readable.go` and `source.go`, and in `Readable.swift` and
+`Source.swift` of the Swift build.
+
+## BUG-086 — The Go build refuses a file that starts with `%YAML 1.2`
+
+- Reported: 2026-12-26, found during the work on BUG-082, against 1.9.0
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-086`
+
+The Go build reports "a % directive is not one YAML reads (%YAML 1.1 or 1.2,
+...)" for a file that starts with `%YAML 1.2`, although 1.2 is in that list.
+The Swift build reads the file.
+
+Expected: both builds read the file.
+
+To repeat: run the case `validate-yaml-version-directive`.
+
+Cause: `yaml.v3` refuses each `%YAML` version other than 1.1. The Swift
+build's parser takes 1.2.
+
+Fix: when `yaml.v3` refuses a `%YAML 1.2` directive, the Go build reads that
+directive as 1.1 and parses the file again (ADR-177). The file and the same
+text inside a value stay as they are. The change is in
+`internal/source/source.go`.

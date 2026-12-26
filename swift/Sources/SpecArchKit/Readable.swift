@@ -40,6 +40,57 @@ private func isMarker(_ line: String) -> Bool {
     return b.count == 3 || " \t\r".utf8.contains(b[3])
 }
 
+/// The line of the document after the one that ends at line end, counted from
+/// 0: its --- line, or its first line of content when it has none, 0 when
+/// there is neither; and whether it holds anything. A % directive before the
+/// --- is not its line.
+private func nextDocument(_ lines: [String], _ end: Int) -> (line: Int, content: Bool) {
+    var line = 0
+    for i in min(end, lines.count)..<lines.count {
+        var l = lines[i]
+        if isMarker(l) {
+            if line == 0 && l.utf8.first == UInt8(ascii: "-") { line = i + 1 }
+            l = String(decoding: l.utf8.dropFirst(3), as: UTF8.self)
+        } else if l.hasPrefix("%") {
+            continue
+        }
+        let t = l.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !t.isEmpty && !t.hasPrefix("#") { return (line == 0 ? i + 1 : line, true) }
+    }
+    return (line, false)
+}
+
+/// The line of the second document of a text that parses, read from the
+/// text, since the two builds' parsers name different lines of it; 0 when
+/// the text has none. Its lines are counted as both parsers count them, by
+/// every line break of YAML 1.1.
+func secondDocument(_ text: String) -> Int {
+    var lines = [String.UnicodeScalarView()]
+    var last: Unicode.Scalar?
+    for (i, c) in text.unicodeScalars.enumerated() where !(i == 0 && c == "\u{FEFF}") {
+        switch c {
+        case "\n" where last == "\r": break
+        case "\n", "\r", "\u{85}", "\u{2028}", "\u{2029}": lines.append(String.UnicodeScalarView())
+        default: lines[lines.count - 1].append(c)
+        }
+        last = c
+    }
+    return secondDocument(lines.map { String($0) })
+}
+
+private func secondDocument(_ lines: [String]) -> Int {
+    var i = 0
+    while i < lines.count && !isMarker(lines[i]) {
+        let t = lines[i].trimmingCharacters(in: .whitespacesAndNewlines)
+        if !t.isEmpty && !t.hasPrefix("#") && !t.hasPrefix("%") { break }
+        i += 1
+    }
+    // The marker that starts the first document does not end it.
+    i += 1
+    while i < lines.count && !isMarker(lines[i]) { i += 1 }
+    return nextDocument(lines, i).line
+}
+
 private final class Reader {
     var lines: [String]
     var held: [String] = []
@@ -77,18 +128,8 @@ private final class Reader {
         var end = lo
         while end < lines.count && !isMarker(lines[end]) { end += 1 }
         if end >= lines.count { return (lines.count, 0) }
-        var second = 0
-        for i in end..<lines.count {
-            var l = lines[i]
-            if isMarker(l) {
-                if second == 0 && l.utf8.first == UInt8(ascii: "-") { second = i + 1 }
-                l = String(decoding: l.utf8.dropFirst(3), as: UTF8.self)
-            } else if l.hasPrefix("%") {
-                continue
-            }
-            let t = l.trimmingCharacters(in: .whitespacesAndNewlines)
-            if !t.isEmpty && !t.hasPrefix("#") { return (end, second == 0 ? i + 1 : second) }
-        }
+        let next = nextDocument(lines, end)
+        if next.content { return (end, next.line) }
         var first: [Int: String] = [:]
         for i in lo..<end { first[i] = lines[i] }
         if parses(ctx, first) == nil { return (lines.count, 0) }

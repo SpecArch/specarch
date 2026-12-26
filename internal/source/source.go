@@ -51,6 +51,57 @@ func Parse(data []byte) *Doc {
 // parseWhole reads one YAML document as it is, and tells whether it failed
 // on a syntax error.
 func parseWhole(data []byte) (*Doc, bool) {
+	for {
+		d, syntax := parseOnce(data)
+		if !syntax {
+			return d, false
+		}
+		older, ok := olderVersion(data, d.Problems[0].Detail)
+		if !ok {
+			return d, true
+		}
+		data = older
+	}
+}
+
+// otherVersion is yaml.v3's error at a %YAML directive of a version other
+// than 1.1. It counts the line from 0 and names none for the first.
+var otherVersion = regexp.MustCompile(`^yaml: (?:line (\d+): )?found incompatible YAML document$`)
+
+// version12 is a %YAML 1.2 directive up to its last digit.
+var version12 = regexp.MustCompile(`^(?:\x{FEFF})?%YAML[ \t]+0*1\.0*2`)
+
+// olderVersion is the text with the %YAML 1.2 directive that yaml.v3 refused
+// written as 1.1, at the same width; ok is false when the error is another
+// one. yaml.v3 reads YAML 1.2 but refuses its number, and the Swift build's
+// parser takes it (ADR-177). Only the line the parser names is changed, so
+// the same text inside a value stays.
+func olderVersion(data []byte, detail string) (older []byte, ok bool) {
+	m := otherVersion.FindStringSubmatch(detail)
+	if m == nil {
+		return nil, false
+	}
+	at, _ := strconv.Atoi(m[1])
+	start := 0
+	for ; at > 0; at-- {
+		n := bytes.IndexByte(data[start:], '\n')
+		if n < 0 {
+			return nil, false
+		}
+		start += n + 1
+	}
+	directive := version12.FindIndex(data[start:])
+	if directive == nil {
+		return nil, false
+	}
+	older = bytes.Clone(data)
+	older[start+directive[1]-1] = '1'
+	return older, true
+}
+
+// parseOnce reads one YAML document with the parser, and tells whether it
+// failed on a syntax error.
+func parseOnce(data []byte) (*Doc, bool) {
 	d := &Doc{}
 	dec := yaml.NewDecoder(bytes.NewReader(data))
 	var file yaml.Node
@@ -64,7 +115,11 @@ func parseWhole(data []byte) (*Doc, bool) {
 	}
 	var extra yaml.Node
 	if err := dec.Decode(&extra); err == nil {
-		d.Problems = append(d.Problems, Problem{Line: extra.Line, Path: "/", Rule: "yaml_syntax", Message: secondNote})
+		line := secondDocument(string(data))
+		if line == 0 {
+			line = extra.Line
+		}
+		d.Problems = append(d.Problems, Problem{Line: line, Path: "/", Rule: "yaml_syntax", Message: secondNote})
 		return d, false
 	} else if !errors.Is(err, io.EOF) {
 		d.Problems = append(d.Problems, syntaxProblem(data, err))
@@ -75,9 +130,60 @@ func parseWhole(data []byte) (*Doc, bool) {
 		d.Problems = append(d.Problems, *p)
 		return d, true
 	}
+	placeEmpty(string(data), root)
 	d.Root = root
 	d.Value = d.convert(root, "")
 	return d, false
+}
+
+// placeEmpty puts the empty value of a key written with ? at its key. The
+// parser puts it at whatever follows the key, which can be the next entry
+// or the end of the file, and the two builds' parsers name different places.
+func placeEmpty(text string, n *yaml.Node) {
+	var lines []string
+	var walk func(n *yaml.Node)
+	walk = func(n *yaml.Node) {
+		for i, c := range n.Content {
+			if n.Kind == yaml.MappingNode && i%2 == 1 && c.Kind == yaml.ScalarNode && c.Value == "" && c.Style&^yaml.TaggedStyle == 0 {
+				if lines == nil {
+					lines = strings.Split(text, "\n")
+				}
+				if k := n.Content[i-1]; questionBefore(lines, k.Line, k.Column) {
+					c.Line, c.Column = k.Line, k.Column
+				}
+			}
+			walk(c)
+		}
+	}
+	walk(n)
+}
+
+// questionBefore tells whether the key at a line and a column is written
+// with a ? before it, on its line or on a line above it with only blank
+// lines and comments between.
+func questionBefore(lines []string, line, column int) bool {
+	if line < 1 || line > len(lines) {
+		return false
+	}
+	r := []rune(lines[line-1])
+	before := strings.TrimSpace(string(r[:min(max(column-1, 0), len(r))]))
+	if before != "" {
+		return before == "?" || strings.HasSuffix(before, " ?") || strings.HasSuffix(before, "\t?")
+	}
+	for l := line - 1; l >= 1; l-- {
+		r := []rune(lines[l-1])
+		if c := commentAt(r); c >= 0 {
+			r = r[:c]
+		}
+		above := strings.TrimRight(string(r), " \t\r")
+		if above == "" {
+			continue
+		}
+		// The ? stands left of its key and after nothing but indicators, so
+		// a value that ends with a ? is not one.
+		return strings.HasSuffix(above, "?") && strings.Trim(above, " -?:") == "" && len(above) < column
+	}
+	return false
 }
 
 // ValueOf converts a node tree into plain JSON values, reporting nothing:

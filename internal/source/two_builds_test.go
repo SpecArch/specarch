@@ -1,0 +1,91 @@
+package source
+
+import "testing"
+
+// The parser refuses %YAML 1.2, so its line is read as 1.1. The text of the
+// file and the same words inside a value stay (BUG-086).
+func TestOlderVersion(t *testing.T) {
+	const refused = "yaml: found incompatible YAML document"
+	for _, c := range []struct {
+		name, text, detail, want string
+	}{
+		{"first line", "%YAML 1.2\n---\na: 1\n", refused, "%YAML 1.1\n---\na: 1\n"},
+		{"after a comment", "# %YAML 1.2\n%YAML 1.2\n---\na: 1\n", "yaml: line 1: found incompatible YAML document", "# %YAML 1.2\n%YAML 1.1\n---\na: 1\n"},
+		{"another version", "%YAML 1.3\n---\na: 1\n", refused, ""},
+		{"another major version", "%YAML 2.2\n---\na: 1\n", refused, ""},
+		{"another error", "%YAML 1.2\n---\na: [\n", "yaml: line 3: did not find expected node content", ""},
+		{"a line past the end", "%YAML 1.2\n", "yaml: line 9: found incompatible YAML document", ""},
+	} {
+		data := []byte(c.text)
+		got, ok := olderVersion(data, c.detail)
+		if ok != (c.want != "") || string(got) != c.want {
+			t.Errorf("%s: got %q, %v; want %q", c.name, got, ok, c.want)
+		}
+		if string(data) != c.text {
+			t.Errorf("%s: the text of the file was changed to %q", c.name, data)
+		}
+	}
+}
+
+func TestVersionDirectiveIsRead(t *testing.T) {
+	d := Parse([]byte("%YAML 1.2\n---\na: \"%YAML 1.2\"\nb: |\n  %YAML 1.2\n"))
+	if len(d.Problems) != 0 {
+		t.Fatalf("problems: %+v", d.Problems)
+	}
+	v, _ := d.Value.(map[string]any)
+	if v["a"] != "%YAML 1.2" || v["b"] != "%YAML 1.2\n" {
+		t.Errorf("the values were changed: %#v", v)
+	}
+	if d := Parse([]byte("%YAML 1.3\n---\na: 1\n")); len(d.Problems) == 0 {
+		t.Error("%YAML 1.3 was read")
+	}
+}
+
+// The line of a second document is its --- line, or its first line of
+// content when it has none (BUG-085).
+func TestSecondDocument(t *testing.T) {
+	for _, c := range []struct {
+		name, text string
+		want       int
+	}{
+		{"one document", "a: 1\n", 0},
+		{"one document with markers", "---\na: 1\n...\n", 0},
+		{"the marker", "a: 1\n---\n\n# note\nb: 2\n", 2},
+		{"after a first marker", "---\na: 1\n---\nb: 2\n", 3},
+		{"after a comment and a directive", "# note\n%YAML 1.1\n---\na: 1\n---\nb: 2\n", 5},
+		{"a directive before the marker", "a: 1\n...\n%YAML 1.1\n---\nb: 2\n", 4},
+		{"no marker", "a: 1\n...\n\nb: 2\n", 4},
+		{"nothing after the marker", "a: 1\n---\n", 2},
+		{"content on the marker's line", "a: 1\n--- b\n", 2},
+		{"not a marker", "a: 1\n---b: 2\n", 0},
+		{"other line breaks", "a: 1\r\nb: 2\rc: 3\u0085---\nd: 4\n", 4},
+	} {
+		if got := secondDocument(c.text); got != c.want {
+			t.Errorf("%s: line %d, want %d", c.name, got, c.want)
+		}
+	}
+}
+
+// The empty value of a key written with ? is at its key, and that of a key
+// with a colon stays after the colon (BUG-084).
+func TestEmptyValuePlace(t *testing.T) {
+	for _, c := range []struct {
+		name, text   string
+		line, column int
+	}{
+		{"a question", "k:\n  ? a # note\n", 2, 5},
+		{"the key on the next line", "k:\n  ?\n\n    a\n  ? b\n", 4, 5},
+		{"a colon", "k:\n  a:\n  b: 1\n", 2, 5},
+		{"a key that ends with a question mark", "k:\n  a?:\n", 2, 6},
+	} {
+		d := Parse([]byte(c.text))
+		if len(d.Problems) != 0 || d.Root == nil {
+			t.Errorf("%s: %+v", c.name, d.Problems)
+			continue
+		}
+		v := d.Root.Content[1].Content[1]
+		if v.Line != c.line || v.Column != c.column {
+			t.Errorf("%s: the empty value is at %d:%d, want %d:%d", c.name, v.Line, v.Column, c.line, c.column)
+		}
+	}
+}

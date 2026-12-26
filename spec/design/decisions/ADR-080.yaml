@@ -68,6 +68,13 @@ decisions:
       content. A marker with nothing after it adds no error. A line ... before
       the first document is an error at its own line.
 
+      A file that parses can hold a second document too. The error is at the
+      same line: its --- line, or its first line of content when it has no
+      --- line. A % directive before the --- is not that line. Here a ---
+      with nothing after it is also an error, since YAML reads an empty
+      document there. Both builds read the line from the text, since their
+      parsers name different lines.
+
       An implementation file is read the same way. So its targets name their
       output folders, and document problems writes the problems file without
       --out.

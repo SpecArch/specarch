@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1209 design tests, 630 golden and 579 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1212 design tests, 630 golden and 582 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1209 design tests, 630 golden and 579 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1205 |
+| system | 1208 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -9633,6 +9633,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - When: validate is run
 - Then: both builds report yaml_syntax at the entry instead of stopping, and exit 1
 
+#### validate-yaml-empty-value-of-question-key
+
+Scenario: red; level: system; covers exit 1; verifies SA-51.
+
+- Given: six files of enums, in which a key is written with a ? and has no value: with a comment after it, in quotes at the end of the file, before blank lines and a comment, on the line below its ?, before a line that does not parse, and twice in one enums section before a key that ends with a colon
+- When: validate is run
+- Then: both builds report each empty value at its own key, and not at the text after the key; they report the empty value of the key with a colon after its colon; and validate exits 1
+
 #### validate-yaml-flow-key-first
 
 Scenario: red; level: system; covers exit 1; verifies SA-51.
@@ -9664,6 +9672,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - Given: an entities file whose enums are each a [ ] written over several lines with a tag followed by its ] or a comma on the last line, after a quoted ] on an earlier line, after a quoted [ and {, and after a ] in a comment and in a block scalar
 - When: validate is run
 - Then: both builds report yaml_syntax at each enum, at the line where its [ starts, and exit 1
+
+#### validate-yaml-second-document-line
+
+Scenario: red; level: system; covers exit 1; verifies SA-51.
+
+- Given: five files that parse and hold a second document: with content on the line after its ---, with only a comment after its ---, with a % directive before its ---, with no --- after the line ... that ends the first document, and after an empty first document
+- When: validate is run
+- Then: both builds report the second document at its ---, or at its first line of content when it has no ---, and validate exits 1
 
 #### validate-yaml-syntax
 
@@ -9704,6 +9720,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - Given: an entities file whose enums hold a tag followed by a comma, a tag after an anchor followed by a comma, a tag on the second line of a [ ] followed by its ], and a tag with a space after it
 - When: validate is run
 - Then: both builds report yaml_syntax at the first three enums, at the line where each [ starts, read the tag with a space after it, and exit 1
+
+#### validate-yaml-version-directive
+
+Scenario: red; level: system; covers exit 1; verifies SA-51.
+
+- Given: a root file and a file of enums that start with %YAML 1.2, a file whose %YAML 1.2 has a comment and whose description holds the same text, a file with %YAML 1.2 and a quote that is not closed, a file with %YAML 1.3, and a file with %YAML 1.2 twice
+- When: validate is run
+- Then: both builds read the files that start with %YAML 1.2 and find the enums in them; they report the open quote at its own line; they report a % directive that YAML does not read for version 1.3 and for the directive given twice; and validate exits 1
 
 ### Command verify
 

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 155 requirements, 5 entities, 33 commands, 7 algorithms, 1209 tests, 246 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 155 requirements, 5 entities, 33 commands, 7 algorithms, 1212 tests, 246 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -11380,6 +11380,13 @@ and nothing in it is reported. When it has no --- line, the error is at its firs
 content. A marker with nothing after it adds no error. A line ... before
 the first document is an error at its own line.
 
+A file that parses can hold a second document too. The error is at the
+same line: its --- line, or its first line of content when it has no
+--- line. A % directive before the --- is not that line. Here a ---
+with nothing after it is also an error, since YAML reads an empty
+document there. Both builds read the line from the text, since their
+parsers name different lines.
+
 An implementation file is read the same way. So its targets name their
 output folders, and document problems writes the problems file without
 --out.
@@ -18273,6 +18280,12 @@ Some texts one parser reads and the other refuses:
   as part of the value.
 - The Swift build decoded a file that is not UTF-8 with replacement
   characters, so it reported nothing (BUG-056).
+- yaml.v3 refuses the directive %YAML 1.2, and libyaml takes it.
+
+The two parsers also give an empty value different places. After a key
+written with a ? and no colon, the value is at the next text for both.
+They do not agree on where that text starts when a comment, a blank
+line or the end of the file follows.
 
 Both builds must print the same bytes for a broken file as for a valid
 one (ADR-138). The problems file is written from the same lines.
@@ -18312,20 +18325,30 @@ Decision: - A parser's message picks a class, and the problem line says the
   refuses that as yaml.v3 refuses the byte. So both report it with one
   class at the entry that holds it. The Swift detail says that the
   file holds bytes that are not UTF-8.
+- Both builds read a file with the directive %YAML 1.2. When yaml.v3
+  refuses that directive, the Go build reads the directive as %YAML
+  1.1 and parses the file again. It changes only the line that the
+  parser names, so the same text inside a value stays. Both builds
+  refuse each other version, and a directive given twice.
+- The empty value of a key written with a ? is at its key, in both
+  builds. The empty value of a key without a ? stays after its colon.
 - An unclosed [ or { on the first line of a file is reported at line
   1. yaml.v3 names no line for it, and 1 was added to the line 1 that
   stands for none.
 
 Consequences: The cases `validate-yaml-syntax-classes`, `validate-yaml-not-utf8`,
 `validate-yaml-tag-in-flow`, `validate-yaml-question-in-flow`,
-`validate-yaml-flow-key-first` and
-`validate-yaml-quoted-bracket-in-flow` print the same bytes from both builds. A new parser message with
+`validate-yaml-flow-key-first`,
+`validate-yaml-quoted-bracket-in-flow`,
+`validate-yaml-empty-value-of-question-key`,
+`validate-yaml-second-document-line` and
+`validate-yaml-version-directive` print the same bytes from both builds. A new parser message with
 no class is reported with the general sentence until the table
 names it. A tag running into a flow indicator, or a ? inside a
 value of a [ ] or { }, that one parser used to read is now an
 error in both; the fix is a space or quotes.
 
-**Insight:** The two parsers' messages are their own, and the wording of one changes with its version. A problem line that passes them through differs between the builds whenever they read a text differently. An owner cannot tell from it what to do. A sentence that the validator owns is the same in both builds, and says how to fix the text. The parser's message stays visible, on standard error, because the real reason is never hidden. Standard error is where it can differ. The conformance suite and the landing check compare standard output and the files written, which must be the same bytes. A text that two parsers read in two ways is ambiguous, and ambiguity is an error (`docs/principles.md`). YAML 1.2 keeps flow indicators out of a tag, and lets a ? stand inside a plain value. yaml.v3 does neither. No choice between them is safe for a reader that may meet either parser. So both builds refuse the text, and name the fix: a space after the tag, or quotes around the value.
+**Insight:** The two parsers' messages are their own, and the wording of one changes with its version. A problem line that passes them through differs between the builds whenever they read a text differently. An owner cannot tell from it what to do. A sentence that the validator owns is the same in both builds, and says how to fix the text. The parser's message stays visible, on standard error, because the real reason is never hidden. Standard error is where it can differ. The conformance suite and the landing check compare standard output and the files written, which must be the same bytes. A text that two parsers read in two ways is ambiguous, and ambiguity is an error (`docs/principles.md`). YAML 1.2 keeps flow indicators out of a tag, and lets a ? stand inside a plain value. yaml.v3 does neither. No choice between them is safe for a reader that may meet either parser. So both builds refuse the text, and name the fix: a space after the tag, or quotes around the value. A parser refuses a version that it does not know, since a later version can give the same text another meaning. That does not apply to 1.2 here. Both parsers read each file by one set of rules, whatever its directive says. A file without a directive has the same meaning. An error at an empty value tells the author to write the value. The place for that is the key. The text after the key belongs to another entry, or is the end of the file.
 
 ### ADR-178: Every check and document reads an integer of a design as the schema check does, and says it in decimal
 
@@ -25737,15 +25760,18 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | validate-writing-standard-places | command validate | system | red | a specification with long texts under an enum's valueDescriptions named action and check, in a worked example's input named description and in a field default's description, a flow step's long action label, quoted text that holds full stops and a passive, and long actions in a migration's rollback and a monitor's response | validate is run | it warns at the rollback's and the response's actions only; the valueDescriptions, the example's input, the field's default, the flow step's label and the quoted text get no writing_standard line, and the incomplete flow is still read |
 | validate-writing-standard-two-languages | command validate | system | red | a specification with info.writingStandard [ste, bits], with an English acceptance line that has a passive with by and an idiom, and an Indonesian one that has a passive with oleh | validate is run | it warns at the English text with the findings of ste and at the Indonesian text with the findings of bits; the texts that break no rule of their own standard get no warning, and it exits 0 |
 | validate-yaml-anchor-at-line-start-in-flow | command validate | system | red | a design file whose [ ] holds an anchored value, then a tag at the start of the next line and a plain value at the start of the line after, with the ] never written | validate is run | both builds report yaml_syntax at the entry instead of stopping, and exit 1 |
+| validate-yaml-empty-value-of-question-key | command validate | system | red | six files of enums, in which a key is written with a ? and has no value: with a comment after it, in quotes at the end of the file, before blank lines and a comment, on the line below its ?, before a line that does not parse, and twice in one enums section before a key that ends with a colon | validate is run | both builds report each empty value at its own key, and not at the text after the key; they report the empty value of the key with a colon after its colon; and validate exits 1 |
 | validate-yaml-flow-key-first | command validate | system | red | an entities file whose first key is written as a [ ], followed by an enum whose [ ] holds a tag followed by a comma and an enum whose tag has a space after it | validate is run | both builds report the [ ] key as a layout error and yaml_syntax at the first enum, read the tag with a space after it, and exit 1 |
 | validate-yaml-not-utf8 | command validate | system | red | an entities file whose first enum has a description with a byte that is not UTF-8, and a second enum that parses | validate is run | both builds report yaml_syntax at the description, say the file holds bytes that are not UTF-8, read the second enum, and exit 1 |
 | validate-yaml-question-in-flow | command validate | system | red | an entities file whose enums hold a ? inside a key of a { }, a ? inside a value of a [ ], a ? at the start of a value with no space after it, and a ? inside a quoted value | validate is run | both builds report yaml_syntax at the first three enums, read the quoted value, and exit 1 |
 | validate-yaml-quoted-bracket-in-flow | command validate | system | red | an entities file whose enums are each a [ ] written over several lines with a tag followed by its ] or a comma on the last line, after a quoted ] on an earlier line, after a quoted [ and {, and after a ] in a comment and in a block scalar | validate is run | both builds report yaml_syntax at each enum, at the line where its [ starts, and exit 1 |
+| validate-yaml-second-document-line | command validate | system | red | five files that parse and hold a second document: with content on the line after its ---, with only a comment after its ---, with a % directive before its ---, with no --- after the line ... that ends the first document, and after an empty first document | validate is run | both builds report the second document at its ---, or at its first line of content when it has no ---, and validate exits 1 |
 | validate-yaml-syntax | command validate | system | red | a root file whose info is a flow mapping that is never closed | validate is run | it reports yaml_syntax with the line at info, leaves info out without reporting it missing, and exits 1 |
 | validate-yaml-syntax-classes | command validate | system | red | an entities file whose enums hold a tag that runs into the ] after it, a tag that runs into the ] after a value, a [ never closed, a nested [ never closed, a second key in a [ ], a quoted value never closed, an unknown escape, an alias with no anchor, a value that starts with @, a key indented under a value, and one enum that parses | validate is run | it reports each yaml_syntax error at its own entry in words both builds print alike, the class of the error and what to do, reads the enum that parses, and exits 1 |
 | validate-yaml-syntax-entries | command validate | system | red | an entities file whose entity has a property with a flow mapping never closed and a constraint with a flow sequence never closed, followed by a second entity, and another file whose entity relates to both | validate is run | it reports yaml_syntax once at the property and once at the constraint, each at its own line and pointer, reads the rest of the file, reports nothing of the relations, and exits 1 |
 | validate-yaml-syntax-unnamed-line | command validate | system | red | a file whose only enum holds one line, a key whose quote is not closed; a file with an enum that holds two such lines, an enum that is a list with such a line, an enum that parses but for such a line, and an enum that parses; and a file whose enums section holds only such a line, and whose entity refers to four of the enums, two of them in a file with a second document and has an unknown key with a broken entry in it; a file whose only section holds two such lines; a file that starts with --- and whose only section holds one such line; a file with a section that parses, a section that holds only such a line, and a second document; and three files whose only section holds only such lines, one that ends with ---, one that ends with ..., and one with a second document; and a file that starts with ... and ends with ---, with such a section between them; and two files with such a section in the second document only, one after a document that parses, and one after an empty document that --- starts and ... ends | validate is run | both builds report yaml_syntax at the line of each entry that does not parse, report no enum and no section as empty, report the list and the unknown key beside the syntax error in them, report nothing of the four references, report each of the two lines of the only section at its own line, report nothing else of a file that starts or ends with a marker, report the ... at the start of a file at its line, report each second document at its marker and nothing in it, say that the other entries are read only of a file that has one, and exit 1 |
 | validate-yaml-tag-in-flow | command validate | system | red | an entities file whose enums hold a tag followed by a comma, a tag after an anchor followed by a comma, a tag on the second line of a [ ] followed by its ], and a tag with a space after it | validate is run | both builds report yaml_syntax at the first three enums, at the line where each [ starts, read the tag with a space after it, and exit 1 |
+| validate-yaml-version-directive | command validate | system | red | a root file and a file of enums that start with %YAML 1.2, a file whose %YAML 1.2 has a comment and whose description holds the same text, a file with %YAML 1.2 and a quote that is not closed, a file with %YAML 1.3, and a file with %YAML 1.2 twice | validate is run | both builds read the files that start with %YAML 1.2 and find the enums in them; they report the open quote at its own line; they report a % directive that YAML does not read for version 1.3 and for the directive given twice; and validate exits 1 |
 | verify-dry-run | command verify | system | golden | a specification with no tick | verify is run with --dry-run and one --element | it prints the file that it would write, writes nothing, and exits 0 |
 | verify-earlier-meta-model | command verify | system | red | a specification on meta-model 0.3 | verify is run | it writes nothing, names specarch upgrade, and exits 1 |
 | verify-leaves-elements | command verify | system | red | an entity with an x-verified, a permission that is an alias, and an --element that names no element | verify is run on three elements | it writes the tick of the one element that it can, names each other one with the reason, and exits 1 |
@@ -26363,7 +26389,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-48 | enums Rule; decisions ADR-060; decisions ADR-063 | tests extract-openapi-writes-schema; tests generate-sql-value-object; tests validate-question-covers-namespace; tests validate-value-objects; tests validate-value-objects-valid |
 | SA-49 | enums Rule; decisions ADR-062 | tests extract-openapi-snake-case; tests generate-openapi-wire-names; tests generate-ui-swiftui-wire-names; tests generate-ui-typescript-wire-names; tests generate-ui-wire-names; tests validate-wire-names |
 | SA-50 | enums Rule; decisions ADR-063; decisions ADR-077; decisions ADR-078 | tests extract-database-json-column; tests generate-go-dxlib-estate-reference-json; tests generate-go-dxlib-value-objects; tests generate-sql-estate-reference-json; tests generate-sql-identifier-length; tests generate-sql-value-object-fields; tests generate-tests-value-objects; tests merge-value-object-columns; tests merge-value-object-differs; tests merge-value-object-unnamed; tests validate-value-object-estate-columns; tests validate-value-object-estate-columns-alone; tests validate-value-object-estate-json; tests validate-value-object-estate-json-wrong; tests validate-value-object-fields; tests validate-value-object-fields-valid; tests validate-value-object-part-cases; tests validate-value-object-part-cases-covered |
-| SA-51 | enums DocumentTarget; enums ProblemSeverity; entities Problem; entities ProblemNote; commands document; decisions ADR-065; decisions ADR-066; decisions ADR-080; decisions ADR-086; decisions ADR-177; decisions ADR-178 | tests document-check-invalid; tests document-deployment-marks-implementation-problem; tests document-errors-elsewhere; tests document-problem-without-element; tests document-problems-check-marks; tests document-problems-implementation-broken; tests document-problems-lists; tests document-problems-marks-current; tests document-problems-marks-fragments; tests document-problems-none; tests document-techspec-marks-implementation-problem; tests validate-integer-forms; tests validate-reads-marks; tests validate-yaml-anchor-at-line-start-in-flow; tests validate-yaml-flow-key-first; tests validate-yaml-not-utf8; tests validate-yaml-question-in-flow; tests validate-yaml-quoted-bracket-in-flow; tests validate-yaml-syntax-classes; tests validate-yaml-syntax-entries; tests validate-yaml-syntax-unnamed-line; tests validate-yaml-tag-in-flow |
+| SA-51 | enums DocumentTarget; enums ProblemSeverity; entities Problem; entities ProblemNote; commands document; decisions ADR-065; decisions ADR-066; decisions ADR-080; decisions ADR-086; decisions ADR-177; decisions ADR-178 | tests document-check-invalid; tests document-deployment-marks-implementation-problem; tests document-errors-elsewhere; tests document-problem-without-element; tests document-problems-check-marks; tests document-problems-implementation-broken; tests document-problems-lists; tests document-problems-marks-current; tests document-problems-marks-fragments; tests document-problems-none; tests document-techspec-marks-implementation-problem; tests validate-integer-forms; tests validate-reads-marks; tests validate-yaml-anchor-at-line-start-in-flow; tests validate-yaml-empty-value-of-question-key; tests validate-yaml-flow-key-first; tests validate-yaml-not-utf8; tests validate-yaml-question-in-flow; tests validate-yaml-quoted-bracket-in-flow; tests validate-yaml-second-document-line; tests validate-yaml-syntax-classes; tests validate-yaml-syntax-entries; tests validate-yaml-syntax-unnamed-line; tests validate-yaml-tag-in-flow; tests validate-yaml-version-directive |
 | SA-52 | decisions ADR-067; decisions ADR-115 | tests generate-ui-typescript; tests generate-ui-typescript-refused |
 | SA-53 | decisions ADR-068; decisions ADR-082 | tests generate-ui-typescript; tests generate-ui-typescript-refused; tests generate-ui-typescript-wire-names |
 | SA-54 | decisions ADR-069; decisions ADR-079 | tests generate-ui-typescript; tests generate-ui-typescript-refused; tests generate-ui-typescript-value-objects; tests generate-ui-typescript-value-objects-refused |

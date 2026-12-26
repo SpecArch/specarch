@@ -451,7 +451,8 @@ instead.
    which nothing could be read has one error at each line that was not read.
    A line `---` or `...` ends the document and is not an entry. Only the
    first document of such a file is read. A second document with content is
-   one error at its `---`, and nothing in it is reported.
+   one error at its `---`, and nothing in it is reported. A second document
+   in a file that parses is an error at the same line, also when it is empty.
    So one broken entry
    stops causing errors in every file that refers to it. An implementation
    file with a broken entry still names its output folders. The message is

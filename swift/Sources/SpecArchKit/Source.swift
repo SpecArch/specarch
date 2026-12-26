@@ -11,9 +11,9 @@ public final class YNode {
     /// The resolved tag of a scalar: !!str, !!int, !!float, !!bool, !!null or !!timestamp.
     public let tag: String
     public let style: Style
-    public let line: Int
+    public fileprivate(set) var line: Int
     /// From 1, in Unicode characters.
-    public let column: Int
+    public fileprivate(set) var column: Int
     public var pairs: [(key: YNode, value: YNode)] = []
     public var items: [YNode] = []
 
@@ -132,7 +132,8 @@ func parseWhole(_ text: String) -> (Doc, Bool) {
         return (doc, false)
     }
     if nodes.count > 1 {
-        doc.problems.append(Problem(line: nodes[1].mark?.line ?? 1, path: "/", rule: "yaml_syntax", message: secondNote))
+        let line = secondDocument(text)
+        doc.problems.append(Problem(line: line == 0 ? nodes[1].mark?.line ?? 1 : line, path: "/", rule: "yaml_syntax", message: secondNote))
         return (doc, false)
     }
     let root = convert(first, shifts)
@@ -140,11 +141,52 @@ func parseWhole(_ text: String) -> (Doc, Bool) {
         doc.problems.append(p)
         return (doc, true)
     }
+    placeEmpty(text, root)
     doc.root = root
     var problems: [Problem] = []
     doc.value = jsonValue(root, path: "", duplicates: duplicates, problems: &problems)
     doc.problems.append(contentsOf: problems)
     return (doc, false)
+}
+
+/// Puts the empty value of a key written with ? at its key. The parser puts
+/// it at whatever follows the key, which can be the next entry or the end of
+/// the file, and the two builds' parsers name different places.
+private func placeEmpty(_ text: String, _ root: YNode) {
+    var lines: [String]?
+    func walk(_ n: YNode) {
+        for (k, v) in n.pairs {
+            if v.kind == .scalar && v.value.isEmpty && v.style == .plain {
+                let read = lines ?? text.components(separatedBy: "\n")
+                lines = read
+                if questionBefore(read, k.line, k.column) { (v.line, v.column) = (k.line, k.column) }
+            }
+            walk(k)
+            walk(v)
+        }
+        for item in n.items { walk(item) }
+    }
+    walk(root)
+}
+
+/// Whether the key at a line and a column is written with a ? before it, on
+/// its line or on a line above it with only blank lines and comments between.
+private func questionBefore(_ lines: [String], _ line: Int, _ column: Int) -> Bool {
+    guard line >= 1 && line <= lines.count else { return false }
+    let before = String(String.UnicodeScalarView(lines[line - 1].unicodeScalars.prefix(max(column - 1, 0))))
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+    if !before.isEmpty { return before == "?" || before.hasSuffix(" ?") || before.hasSuffix("\t?") }
+    for l in stride(from: line - 1, to: 0, by: -1) {
+        var r = Array(lines[l - 1].unicodeScalars)
+        let c = commentAt(r)
+        if c >= 0 { r = Array(r[..<c]) }
+        while let last = r.last, last == " " || last == "\t" || last == "\r" { r.removeLast() }
+        guard let last = r.last else { continue }
+        // The ? stands left of its key and after nothing but indicators, so
+        // a value that ends with a ? is not one.
+        return last == "?" && r.allSatisfy { " -?:".unicodeScalars.contains($0) } && r.count < column
+    }
+    return false
 }
 
 /// A parser's error in the validator's words, with the parser's own

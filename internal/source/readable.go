@@ -123,22 +123,8 @@ func (r *reader) firstDocument(ctx map[int]string, lo int) (end, second int) {
 	if end >= len(r.lines) {
 		return len(r.lines), 0
 	}
-	for i := end; i < len(r.lines); i++ {
-		l := r.lines[i]
-		if isMarker(l) {
-			if second == 0 && l[0] == '-' {
-				second = i + 1
-			}
-			l = l[3:]
-		} else if strings.HasPrefix(l, "%") {
-			continue
-		}
-		if t := strings.TrimSpace(l); t != "" && !strings.HasPrefix(t, "#") {
-			if second == 0 {
-				second = i + 1
-			}
-			return end, second
-		}
+	if line, content := nextDocument(r.lines, end); content {
+		return end, line
 	}
 	first := map[int]string{}
 	for i := lo; i < end; i++ {
@@ -149,6 +135,53 @@ func (r *reader) firstDocument(ctx map[int]string, lo int) (end, second int) {
 	}
 	return end, 0
 }
+
+// nextDocument tells the line of the document after the one that ends at
+// line end, counted from 0: its --- line, or its first line of content when
+// it has none, 0 when there is neither. content tells whether it holds
+// anything. A % directive before the --- is not its line.
+func nextDocument(lines []string, end int) (line int, content bool) {
+	for i := end; i < len(lines); i++ {
+		l := lines[i]
+		if isMarker(l) {
+			if line == 0 && l[0] == '-' {
+				line = i + 1
+			}
+			l = l[3:]
+		} else if strings.HasPrefix(l, "%") {
+			continue
+		}
+		if t := strings.TrimSpace(l); t != "" && !strings.HasPrefix(t, "#") {
+			if line == 0 {
+				line = i + 1
+			}
+			return line, true
+		}
+	}
+	return line, false
+}
+
+// secondDocument is the line of the second document of a text that parses,
+// read from the text, since the two builds' parsers name different lines of
+// it; 0 when the text has none. Its lines are counted as both parsers count
+// them, by every line break of YAML 1.1.
+func secondDocument(text string) int {
+	lines := strings.Split(lineBreaks.Replace(strings.TrimPrefix(text, "\ufeff")), "\n")
+	i := 0
+	for i < len(lines) && !isMarker(lines[i]) {
+		if t := strings.TrimSpace(lines[i]); t != "" && !strings.HasPrefix(t, "#") && !strings.HasPrefix(t, "%") {
+			break
+		}
+		i++
+	}
+	// The marker that starts the first document does not end it.
+	for i++; i < len(lines) && !isMarker(lines[i]); i++ {
+	}
+	line, _ := nextDocument(lines, i)
+	return line
+}
+
+var lineBreaks = strings.NewReplacer("\r\n", "\n", "\r", "\n", "\u0085", "\n", "\u2028", "\n", "\u2029", "\n")
 
 // isMarker tells whether a line starts or ends a document: --- or ... at its
 // start, alone or before a space.

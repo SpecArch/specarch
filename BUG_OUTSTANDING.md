@@ -33,34 +33,3 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 (`eslint-plugin-react/lib/rules/no-danger.js:83`). On 2026-11-04, the owner
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
-
-## BUG-087 — A source file with CR LF line ends always differs from its handler record
-
-- Reported: 2026-12-26, found in a review of the Swift build, against 1.9.0
-
-A handler record holds the source of a function. `specarch validate` compares
-it with the lines of the source file and warns `handler_source` when they
-differ (ADR-144). When the lines of the source file end with a carriage return
-and a line feed, as a checkout on Windows can write them, each record differs,
-also when no code changed. A source that has only moved is reported as
-changed. For a changed source, the warning names the first line of the
-function and not the line that differs.
-
-Expected: the same warnings as for the same file with a line feed only.
-
-To repeat: run the case `validate-handler-source-crlf`. Both builds fail it.
-
-## BUG-088 — A file with CR LF line ends that does not parse is not read entry by entry
-
-- Reported: 2026-12-27, found during the work on BUG-087, against 1.9.0
-
-A file that does not parse is read entry by entry, so one broken line costs
-one entry (ADR-080). When the lines of the file end with a carriage return and
-a line feed, `specarch validate` reports one error for the whole file. It
-reads none of the entries, so each reference to one of them is an error too.
-The two builds can also name another line and another error. For the file of
-the case, the Go build names line 8 and the Swift build names line 2.
-
-Expected: the same errors as for the same file with a line feed only.
-
-To repeat: run the case `validate-yaml-crlf`. Both builds fail it.

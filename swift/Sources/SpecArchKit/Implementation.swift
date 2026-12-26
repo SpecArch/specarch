@@ -214,7 +214,7 @@ extension Checker {
     /// The lines of a text, each without its trailing spaces and tabs, as a
     /// handler record holds them.
     func trimmedLines(_ text: String) -> [String] {
-        text.split(separator: "\n", omittingEmptySubsequences: false).map { line in
+        textLines(text).map { line in
             var l = Substring(line)
             while let last = l.last, last == " " || last == "\t" { l.removeLast() }
             return String(l)

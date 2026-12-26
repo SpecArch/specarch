@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 
 @testable import SpecArchKit
@@ -45,5 +46,42 @@ import Testing
             let value = doc.root?.child("k")?.child(key)
             #expect(value?.line == line && value?.column == column, "\(name): \(key)")
         }
+    }
+}
+
+/// A file with CR LF line ends that does not parse gives the same errors, and
+/// keeps the same entries, as the file with a line feed only. The Go build's
+/// TestReadableOfCRLF has the same texts.
+@Test func readableOfCRLF() {
+    for (name, text) in [
+        ("a key with entries below it", "k:\n  a:\n    \"b: 1\n  c: 2\n"),
+        ("an empty line before a broken entry", "k:\n  a: 1\n\n  b: [1\n  c: 2\n"),
+        ("a list item alone on its line", "k:\n  -\n    \"a: 1\n  - b: 2\n"),
+        ("only broken lines", "k:\n  \"a: 1\n  \"b: 2\n"),
+        ("a line indented with a tab", "k:\n  a: 1\n\tb: 2\n  c: 3\n"),
+        ("a second document", "k:\n  \"a: 1\nl: 2\n---\nb: 2\n"),
+        ("a marker before the first document", "...\nk:\n  a: [1\n  b: 2\n"),
+        ("no line end after the last line", "k:\n  a: 1\n  b: [1"),
+    ] {
+        let want = parseYAML(text)
+        #expect(!want.problems.isEmpty, "\(name)")
+        let got = parseYAML(text.replacingOccurrences(of: "\n", with: "\r\n"))
+        #expect(got.problems.map { "\($0)" } == want.problems.map { "\($0)" }, "\(name)")
+        #expect(got.held == want.held, "\(name)")
+        #expect("\(got.value)" == "\(want.value)", "\(name)")
+    }
+}
+
+/// A text's lines are split at each line feed, without the carriage return
+/// before it. The Go build's TestLines has the same texts.
+@Test func linesOfText() {
+    for (text, want) in [
+        ("", [""]),
+        ("a\nb\n", ["a", "b", ""]),
+        ("a\r\n\r\nb\r\n", ["a", "", "b", ""]),
+        ("a\r\nb\nc\r", ["a", "b", "c"]),
+        ("a\rb\r\r\nc", ["a\rb\r", "c"]),
+    ] {
+        #expect(textLines(text) == want)
     }
 }

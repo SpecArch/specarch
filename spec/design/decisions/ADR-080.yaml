@@ -19,7 +19,10 @@ decisions:
       When a file does not parse, SpecArch reads every file entry by entry,
       by its indentation. It parses an entry together with the keys above it
       and the entries kept before it. It reads every other line as a
-      comment, so each value keeps its line and column.
+      comment, so each value keeps its line and column. A line ends with a
+      line feed, or with a carriage return and a line feed. Neither is a part
+      of the line. So a file with CR LF line ends has the same entries and the
+      same errors as the file with a line feed only.
 
       An entry that parses is kept. Take an entry that does not parse. When
       it is a key whose value is on the lines below, it is read entry by
@@ -94,6 +97,10 @@ decisions:
       No value in YAML can hold a line that starts with --- or ... and then
       ends or has a space (YAML 1.2.2, 9.1.2). So such a line always ends the
       document, also when a quote before it is not closed.
+
+      A carriage return and a line feed are one line break in YAML (YAML
+      1.2.2, 5.4). A carriage return that stays on the line would hide the
+      colon at the end of a key. An empty line would look like an entry.
 
       Indentation is how a block of YAML says where an entry ends. So it is
       the one boundary that both builds can find without a parser of their

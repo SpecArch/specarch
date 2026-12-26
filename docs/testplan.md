@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1212 design tests, 630 golden and 582 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1214 design tests, 631 golden and 583 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1212 design tests, 630 golden and 582 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1208 |
+| system | 1210 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -7169,6 +7169,14 @@ Scenario: golden; level: system; verifies SA-34.
 - When: validate is run
 - Then: it accepts the certainty, says nothing of the function still at its lines nor of the literal, whose indented line it compares without the indentation, warns handler_source that the moved function's source is now at its new lines, that the changed function's lines no longer hold its source naming the first line that differs, that the missing file is not under the folder, and that the source cited names no folder, each saying to run extract go with --implementation-out again, counts them as warnings and exits 0
 
+#### validate-handler-source-crlf
+
+Scenario: golden; level: system; verifies SA-34.
+
+- Given: a source file of Go whose lines end with a carriage return and a line feed, and an implementation file whose handler records hold the source of three of its functions with a line feed only: one still at its lines, one whose source has moved down by two lines, and one whose third line has changed
+- When: validate is run
+- Then: both builds read the lines of the source file as they read them with a line feed only: they say nothing of the function still at its lines, warn handler_source that the moved function's source is now at its new lines, warn that the changed function's lines no longer hold its source and name its third line, and exit 0
+
 #### validate-handover-build-missing
 
 Scenario: red; level: system; covers exit 1; verifies SA-73.
@@ -9632,6 +9640,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - Given: a design file whose [ ] holds an anchored value, then a tag at the start of the next line and a plain value at the start of the line after, with the ] never written
 - When: validate is run
 - Then: both builds report yaml_syntax at the entry instead of stopping, and exit 1
+
+#### validate-yaml-crlf
+
+Scenario: red; level: system; covers exit 1; verifies SA-51.
+
+- Given: a file of enums that does not parse and whose lines end with a carriage return and a line feed: an enum that holds two broken lines and is followed by an empty line, an enum that is a list whose - stands alone on its line and whose item is broken, an enum with an empty line in it and a list that is not closed, and an enum that parses; and an entity that refers to two of the enums
+- When: validate is run
+- Then: both builds read the file entry by entry, as they read it with a line feed only: they report yaml_syntax at the line and the pointer of each broken entry, report the list beside the syntax error in it, report nothing of the two references, and exit 1
 
 #### validate-yaml-empty-value-of-question-key
 

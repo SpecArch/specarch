@@ -48,7 +48,7 @@ type reader struct {
 // readable reads what can be read of a file that does not parse; nil when
 // no entry can be told apart from the error.
 func readable(data []byte) *Doc {
-	r := &reader{lines: strings.Split(string(data), "\n")}
+	r := &reader{lines: Lines(string(data))}
 	ctx := map[int]string{}
 	lo, started := 0, false
 	// A directive or a document start before the first key is kept as it is.
@@ -110,6 +110,17 @@ func readable(data []byte) *Doc {
 	d.Problems = append(r.problems, d.Problems...)
 	d.Held = r.held
 	return d
+}
+
+// Lines is a text's lines, split at each line feed and without a carriage
+// return at their end, so a file with CR LF line ends has the lines it has
+// with a line feed only.
+func Lines(text string) []string {
+	lines := strings.Split(text, "\n")
+	for i := range lines {
+		lines[i] = strings.TrimSuffix(lines[i], "\r")
+	}
+	return lines
 }
 
 // firstDocument tells where the first document ends, and the line of the

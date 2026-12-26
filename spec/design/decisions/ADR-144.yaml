@@ -41,7 +41,9 @@ decisions:
       and tabs dropped. The first line's indentation is dropped from every
       line. A function literal written inside a function begins indented,
       and a YAML block cannot begin with a tab. The validator drops the same
-      before it compares.
+      before it compares. It also drops the carriage return at the end of a
+      line. So a source file with CR LF line ends has the lines that it has
+      with a line feed only.
 
       A step is one kind of thing that the code does, in plain words (text),
       with the lines that it is on. The kinds are these:
@@ -215,6 +217,11 @@ decisions:
       Go build alone, and git is in neither. So the check compares lines.
       Trailing spaces and tabs are dropped, because YAML cannot write a line
       that ends in them in a readable block. Formatted Go has none.
+
+      A carriage return at the end of a line is a part of the line end and
+      not of the code. Git can write a source file with CR LF line ends when
+      it checks the file out on Windows. The code is then the same, so the
+      record still matches it.
 
       The faults are questions, not a new kind of problem, because the owner
       asked that the existing mechanism be extended. A question is the one

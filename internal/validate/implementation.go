@@ -222,7 +222,7 @@ func shortCommit(c string) string {
 // trimmedLines splits text into lines, each without its trailing spaces
 // and tabs, as a handler record holds them.
 func trimmedLines(text string) []string {
-	lines := strings.Split(text, "\n")
+	lines := source.Lines(text)
 	for i, l := range lines {
 		lines[i] = strings.TrimRight(l, " \t")
 	}

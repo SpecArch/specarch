@@ -1,6 +1,10 @@
 package source
 
-import "testing"
+import (
+	"reflect"
+	"strings"
+	"testing"
+)
 
 // The parser refuses %YAML 1.2, so its line is read as 1.1. The text of the
 // file and the same words inside a value stay (BUG-086).
@@ -115,6 +119,54 @@ func TestEmptyValuePlace(t *testing.T) {
 		v := d.Root.Content[1].Content[1]
 		if v.Line != c.line || v.Column != c.column {
 			t.Errorf("%s: the empty value is at %d:%d, want %d:%d", c.name, v.Line, v.Column, c.line, c.column)
+		}
+	}
+}
+
+// A file with CR LF line ends that does not parse gives the same errors, and
+// keeps the same entries, as the file with a line feed only (BUG-088).
+func TestReadableOfCRLF(t *testing.T) {
+	for _, c := range []struct{ name, text string }{
+		{"a key with entries below it", "k:\n  a:\n    \"b: 1\n  c: 2\n"},
+		{"an empty line before a broken entry", "k:\n  a: 1\n\n  b: [1\n  c: 2\n"},
+		{"a list item alone on its line", "k:\n  -\n    \"a: 1\n  - b: 2\n"},
+		{"only broken lines", "k:\n  \"a: 1\n  \"b: 2\n"},
+		{"a line indented with a tab", "k:\n  a: 1\n\tb: 2\n  c: 3\n"},
+		{"a second document", "k:\n  \"a: 1\nl: 2\n---\nb: 2\n"},
+		{"a marker before the first document", "...\nk:\n  a: [1\n  b: 2\n"},
+		{"no line end after the last line", "k:\n  a: 1\n  b: [1"},
+	} {
+		want := Parse([]byte(c.text))
+		if len(want.Problems) == 0 {
+			t.Errorf("%s: the text parses", c.name)
+		}
+		got := Parse([]byte(strings.ReplaceAll(c.text, "\n", "\r\n")))
+		if !reflect.DeepEqual(got.Problems, want.Problems) {
+			t.Errorf("%s: problems %+v, want %+v", c.name, got.Problems, want.Problems)
+		}
+		if !reflect.DeepEqual(got.Held, want.Held) {
+			t.Errorf("%s: held %v, want %v", c.name, got.Held, want.Held)
+		}
+		if !reflect.DeepEqual(got.Value, want.Value) {
+			t.Errorf("%s: read %v, want %v", c.name, got.Value, want.Value)
+		}
+	}
+}
+
+// Lines splits at each line feed and drops the carriage return before it.
+func TestLines(t *testing.T) {
+	for _, c := range []struct {
+		text string
+		want []string
+	}{
+		{"", []string{""}},
+		{"a\nb\n", []string{"a", "b", ""}},
+		{"a\r\n\r\nb\r\n", []string{"a", "", "b", ""}},
+		{"a\r\nb\nc\r", []string{"a", "b", "c"}},
+		{"a\rb\r\r\nc", []string{"a\rb\r", "c"}},
+	} {
+		if got := Lines(c.text); !reflect.DeepEqual(got, c.want) {
+			t.Errorf("Lines(%q) = %q, want %q", c.text, got, c.want)
 		}
 	}
 }

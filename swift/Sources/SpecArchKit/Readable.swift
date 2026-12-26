@@ -93,6 +93,16 @@ func splitLines(_ text: String) -> [String] {
     return lines.map { String($0) }
 }
 
+/// A text's lines, split at each line feed and without a carriage return at
+/// their end, so a file with CR LF line ends has the lines it has with a line
+/// feed only. It reads bytes, since a carriage return and a line feed are one
+/// Character, which is not equal to a line feed.
+func textLines(_ text: String) -> [String] {
+    text.utf8.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false).map { line in
+        String(decoding: line.last == UInt8(ascii: "\r") ? line.dropLast() : line, as: UTF8.self)
+    }
+}
+
 private final class Reader {
     var lines: [String]
     var held: [String] = []
@@ -220,7 +230,7 @@ private final class Reader {
 /// Reads what can be read of a file that does not parse; nil when no entry
 /// can be told apart from the error.
 func readable(_ text: String) -> Doc? {
-    let r = Reader(text.components(separatedBy: "\n"))
+    let r = Reader(textLines(text))
     var ctx: [Int: String] = [:]
     var lo = 0, started = false
     // A directive or a document start before the first key is kept as it is.

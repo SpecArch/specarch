@@ -24,9 +24,9 @@ import (
 // it reads as empty and is not.
 //
 // A file holds one document. A line --- or ... after its first line ends it,
-// since no value of YAML can hold such a line at the start of a line. When
-// the first document is the one that does not parse, it alone is read, and a
-// document with content after it is an error at its marker.
+// since no value of YAML can hold such a line at the start of a line. Of a
+// file that does not parse only the first document is read, and a document
+// with content after it is an error at its marker.
 
 const (
 	tabNote     = "this line is indented with a tab, and YAML indents with spaces only; indent it with spaces"
@@ -49,7 +49,7 @@ type reader struct {
 func readable(data []byte) *Doc {
 	r := &reader{lines: strings.Split(string(data), "\n")}
 	ctx := map[int]string{}
-	lo := 0
+	lo, started := 0, false
 	// A directive or a document start before the first key is kept as it is.
 	for lo < len(r.lines) {
 		t := strings.TrimLeft(r.lines[lo], " ")
@@ -65,6 +65,12 @@ func readable(data []byte) *Doc {
 		if t != "" && !strings.HasPrefix(t, "#") && !strings.HasPrefix(t, "%") && !strings.HasPrefix(t, "---") {
 			break
 		}
+		if isMarker(r.lines[lo]) {
+			if started {
+				break
+			}
+			started = true
+		}
 		if t != "" && !strings.HasPrefix(t, "#") {
 			ctx[lo] = r.lines[lo]
 		}
@@ -79,14 +85,14 @@ func readable(data []byte) *Doc {
 		}
 	}
 	out := r.block(ctx, lo, hi, "", 0)
-	if len(r.problems) == 0 {
-		return nil
-	}
 	if second > 0 {
 		r.problems = append(r.problems, Problem{Line: second, Path: "/", Rule: "yaml_syntax", Message: secondNote})
 	}
+	if len(r.problems) == 0 {
+		return nil
+	}
 	if len(out) == 0 {
-		if !r.unread && second == 0 {
+		if !r.unread && hi == len(r.lines) {
 			return nil
 		}
 		// Nothing of the file is left, and each line not read is known. The
@@ -105,23 +111,16 @@ func readable(data []byte) *Doc {
 	return d
 }
 
-// firstDocument tells where the first document ends, when a marker ends it
-// and it does not parse on its own, and the line of the document with content
-// after it, 0 when there is none. Otherwise the error is not in the first
-// document, and the whole file is read.
+// firstDocument tells where the first document ends, and the line of the
+// document with content after it, 0 when there is none. When no marker ends
+// the first document, or it parses and nothing with content follows it, the
+// whole file is read.
 func (r *reader) firstDocument(ctx map[int]string, lo int) (end, second int) {
-	end = lo + 1
+	end = lo
 	for end < len(r.lines) && !isMarker(r.lines[end]) {
 		end++
 	}
 	if end >= len(r.lines) {
-		return len(r.lines), 0
-	}
-	first := map[int]string{}
-	for i := lo; i < end; i++ {
-		first[i] = r.lines[i]
-	}
-	if r.parses(ctx, first) == nil {
 		return len(r.lines), 0
 	}
 	for i := end; i < len(r.lines); i++ {
@@ -140,6 +139,13 @@ func (r *reader) firstDocument(ctx map[int]string, lo int) (end, second int) {
 			}
 			return end, second
 		}
+	}
+	first := map[int]string{}
+	for i := lo; i < end; i++ {
+		first[i] = r.lines[i]
+	}
+	if r.parses(ctx, first) == nil {
+		return len(r.lines), 0
 	}
 	return end, 0
 }

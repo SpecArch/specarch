@@ -61,10 +61,10 @@ decisions:
       read, no message says that its other entries are read.
 
       A file holds one document. A line --- or ... after the first entry ends
-      that document. It is not an entry. When the first document is the one
-      that does not parse, only that document is read. A later document that
-      has content is a yaml_syntax error at its --- line, and nothing in it is
-      reported. When it has no --- line, the error is at its first line of
+      that document. It is not an entry. When the file does not parse, only
+      its first document is read, whichever document is the broken one. A
+      later document that has content is a yaml_syntax error at its --- line,
+      and nothing in it is reported. When it has no --- line, the error is at its first line of
       content. A marker with nothing after it adds no error. A line ... before
       the first document is an error at its own line.
 

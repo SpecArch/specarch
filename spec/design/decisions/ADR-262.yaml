@@ -103,6 +103,9 @@ decisions:
       `verified_changed` after the upgrade, and the person verifies again.
       SpecArch gives no meaning to an `x-` key in 1.x. `x-verified` is the
       one exception, and `specarch validate` still reads nothing in it.
+      A tick puts nothing into generated code. A warning at a tick is
+      marked there, as each problem is, so `generate --check` finds the
+      difference until the tick is correct.
       A tick on `info` is out of date at each new version. A file on a
       meta-model before 1.0.0 has no `verified`, and `specarch verify`
       names `specarch upgrade`.

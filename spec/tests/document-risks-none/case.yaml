@@ -1,0 +1,5 @@
+arguments: [document, risks, --out, docs, project]
+exitStatus: 0
+standardOutput: ""
+standardError: |+
+  specarch document: 1 file written, 0 files already current

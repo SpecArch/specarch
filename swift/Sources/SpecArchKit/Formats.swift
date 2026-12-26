@@ -2,7 +2,7 @@
 // implementation file's targets name (ADR-249).
 
 /// The document targets of the design, in the order they are listed.
-let documentTargets = ["intent", "techspec", "requirements", "testplan", "traceability", "deployment", "commissioning", "handover", "questions", "problems", "comparison", "changes", "releases", "communications", "timeline", "testruns", "progress", "html", "manual", "operations", "brd", "books"]
+let documentTargets = ["intent", "techspec", "requirements", "testplan", "traceability", "deployment", "commissioning", "handover", "questions", "problems", "comparison", "changes", "releases", "communications", "timeline", "testruns", "progress", "html", "manual", "operations", "brd", "risks", "books"]
 
 /// The formats of a document.
 let documentFormats = ["md", "docx", "pdf"]

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: approve
+level: system
+scenario: red
+covers: [exit 1]
+given: "a specification whose info.refusesOpenHighRisks is true, with two open risks, one of high impact"
+when: "approve is run"
+then: "it names the open risk of high impact and what to do, writes nothing and exits 1"
+verifies: [SA-158]

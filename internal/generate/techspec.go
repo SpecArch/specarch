@@ -56,6 +56,7 @@ func Techspec(root *yaml.Node, relRoot string, impls []Implementation, state *St
 	crossCutting(d, root, state)
 	decisions(d, tr("9. Architecture decisions"), root)
 	qualityTests(d, root)
+	risks(d, root)
 	glossary(d, root)
 	requirements(d, root, impls)
 	d.sourcesIndex(tr("Sources"))
@@ -1283,6 +1284,9 @@ func decisions(d *doc, title string, root *yaml.Node) {
 			}
 			d.para(tr("Rests on: ") + strings.Join(ids, ", ") + ".")
 		}
+		if ids := strs(dec, "risks"); len(ids) > 0 {
+			d.para(tr("Risks: ") + strings.Join(ids, ", ") + ".")
+		}
 		if w := weighsLine(root, dec); w != "" {
 			d.para(w)
 		}
@@ -1346,6 +1350,16 @@ func testSubject(t *yaml.Node) string {
 		return e + tr(" state machine")
 	}
 	return ""
+}
+
+// risks is chapter 11.
+func risks(d *doc, root *yaml.Node) {
+	if len(pairs(root, "risks")) == 0 {
+		return
+	}
+	d.heading(2, tr("11. Risks"))
+	d.para(tr("What can go wrong with the project or the design, what is done against each risk, how it is watched, and the steps to take when it happens."))
+	d.risks(root, 3)
 }
 
 // glossary is chapter 12.

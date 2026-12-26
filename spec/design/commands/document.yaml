@@ -437,6 +437,18 @@ commands:
         It has no design or test links;
       - the constraints, the assumptions and the glossary.
 
+      The risks target writes `risks.md`: the risks alone, for the regular
+      reading (ADR-263). It gives how many risks there are by status, and a
+      table of all of them. Then it gives each risk in full. That is its
+      effect, what is done against it, how it is watched, the steps to take
+      when it happens, and what it comes from. It names the decisions that
+      name the risk. The mark `!` stands at a risk that nobody has read and
+      promised to act on. It also stands at a risk that changed after its
+      tick. A tick that `verify` writes takes the mark away. The
+      requirements document and chapter 11 of the technical specification
+      hold the same table and the same risks. A specification with no risk
+      has neither chapter, and its `risks.md` says so.
+
       It can write every Markdown document in three formats (ADR-249). The
       choice comes from --format, or else from the formats that its entry
       under targets lists, or else md. md writes `<target>.md`. docx and pdf
@@ -618,7 +630,7 @@ commands:
       "1": "Settle the errors and the markers it prints; with --check, run it once without --check to write the current output, then run it again."
       "2": "Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again."
     algorithm: checkStatus
-    satisfies: [SA-7, SA-8, SA-134, SA-15, SA-16, SA-19, SA-22, SA-26, SA-51, SA-60, SA-66, SA-67, SA-68, SA-73, SA-86, SA-111, SA-117, SA-132, SA-57, SA-125, SA-130, SA-137, SA-142, SA-147, SA-148, SA-149, SA-150]
+    satisfies: [SA-7, SA-8, SA-134, SA-15, SA-16, SA-19, SA-22, SA-26, SA-51, SA-60, SA-66, SA-67, SA-68, SA-73, SA-86, SA-111, SA-117, SA-132, SA-57, SA-125, SA-130, SA-137, SA-142, SA-147, SA-148, SA-149, SA-150, SA-158]
     why: More people read the documents than the YAML. So the documents come first among the targets, and they are made from the specification, not kept beside it.
     cites:
       - source: arc42

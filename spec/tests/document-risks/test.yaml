@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario"
+when: "document risks is run"
+then: "it writes risks.md with the number of risks by status, one table and each risk in full, with ! at the three risks that have no tick or changed after it and none at the ticked one, and exits 0"
+verifies: [SA-158]

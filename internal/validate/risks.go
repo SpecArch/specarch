@@ -10,20 +10,26 @@ import (
 	"github.com/SpecArch/specarch/internal/source"
 )
 
-// riskLink is a key of a mitigation or of an entry of watch that names an
+// RiskLink is a key of a mitigation or of an entry of watch that names an
 // element, with the section that holds it and what the element is called.
-type riskLink struct{ key, section, what string }
+type RiskLink struct{ Key, Section, what string }
 
 var (
-	mitigationLinks = []riskLink{
+	mitigationLinks = []RiskLink{
 		{"decision", "decisions", "a decision"},
 		{"requirement", "requirements", "a requirement"},
 		{"test", "tests", "a test"},
 		{"monitor", "monitors", "a monitor"},
 		{"job", "jobs", "a job"},
 	}
-	watchLinks = []riskLink{{"job", "jobs", "a job"}, {"monitor", "monitors", "a monitor"}}
+	watchLinks = []RiskLink{{"job", "jobs", "a job"}, {"monitor", "monitors", "a monitor"}}
 )
+
+// MitigationLinks are the keys of a mitigation that name an element.
+func MitigationLinks() []RiskLink { return mitigationLinks }
+
+// WatchLinks are the keys of an entry of watch that name an element.
+func WatchLinks() []RiskLink { return watchLinks }
 
 // riskSources are the sections a risk can come from, in the order a name
 // is looked up.
@@ -84,16 +90,16 @@ func (c *checker) checkRisk(d *design, key, risk *yaml.Node, prefixes map[string
 	}
 	for _, list := range []struct {
 		key   string
-		links []riskLink
+		links []RiskLink
 	}{{"mitigations", mitigationLinks}, {"watch", watchLinks}} {
 		for i, entry := range source.Items(source.Child(risk, list.key)) {
 			for _, l := range list.links {
-				n := source.Child(entry, l.key)
-				if n == nil || n.Value == "" || l.key == "requirement" && inRequirementSet(n.Value, prefixes) {
+				n := source.Child(entry, l.Key)
+				if n == nil || n.Value == "" || l.Key == "requirement" && inRequirementSet(n.Value, prefixes) {
 					continue
 				}
-				if known := topMap(d.root, l.section); known[n.Value] == nil {
-					c.warn(n, source.Pointer("risks", id, list.key, fmt.Sprint(i), l.key), RuleRiskReference,
+				if known := topMap(d.root, l.Section); known[n.Value] == nil {
+					c.warn(n, source.Pointer("risks", id, list.key, fmt.Sprint(i), l.Key), RuleRiskReference,
 						"%s is not %s of the specification%s", n.Value, l.what, suggest(n.Value, known))
 				}
 			}
@@ -168,4 +174,19 @@ func (rc *recordChecks) checkRiskRecords(root *checker) {
 			}
 		}
 	}
+}
+
+// OpenHighRisks are the open risks of high impact that keep approve from
+// going on: none unless info.refusesOpenHighRisks is true (ADR-263).
+func OpenHighRisks(root *yaml.Node) []string {
+	if source.Str(source.Child(source.Child(root, "info"), "refusesOpenHighRisks")) != "true" {
+		return nil
+	}
+	var out []string
+	for _, p := range source.Pairs(source.Child(root, "risks")) {
+		if source.Str(source.Child(p.Value, "status")) == "open" && source.Str(source.Child(p.Value, "impact")) == "high" {
+			out = append(out, p.Key.Value)
+		}
+	}
+	return out
 }

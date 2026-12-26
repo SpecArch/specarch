@@ -58,7 +58,7 @@ var siteGroups = []struct {
 	title string
 	keys  []string
 }{
-	{"Requirements", []string{"stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints", "sources"}},
+	{"Requirements", []string{"stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints", "risks", "sources"}},
 	{"Data", []string{"enums", "entities", "views", "schemas"}},
 	{"Roles and permissions", []string{"permissions", "roles", "separationOfDuties", "session", "middlewares"}},
 	{"Operations", []string{"paths", "commands", "channels", "dependencies", "jobs", "processes", "errors"}},
@@ -96,6 +96,8 @@ var linkTo = map[string][]string{
 	"page": {"pages"}, "navigate": {"pages"}, "pages": {"pages"},
 	"source": {"operations", "sources"}, "operation": {"operations"}, "trigger": {"operations"}, "operations": {"operations"}, "submit": {"operations"},
 	"decidedIn": {"decisions"}, "restsOn": {"decisions"}, "supersededBy": {"decisions"}, "algorithm": {"algorithms"}, "workflow": {"workflows"}, "job": {"jobs"}, "process": {"processes"}, "to": {"stakeholders"},
+	"risks": {"risks"}, "from": {"decisions", "assumptions", "constraints", "requirements"}, "acceptedBy": {"stakeholders"},
+	"decision": {"decisions"}, "requirement": {"requirements"}, "monitor": {"monitors"}, "test": {"tests"},
 	"environment": {"environments"}, "environments": {"environments"}, "problem": {"errors"},
 }
 

@@ -15,7 +15,7 @@ import (
 // they are listed; BuiltDocuments says which this program has.
 var (
 	DocumentTargets = spec.DocumentTargets
-	BuiltDocuments  = map[string]bool{"intent": true, "techspec": true, "requirements": true, "testplan": true, "traceability": true, "deployment": true, "commissioning": true, "handover": true, "questions": true, "problems": true, "comparison": true, "changes": true, "releases": true, "communications": true, "timeline": true, "testruns": true, "progress": true, "html": true, "manual": true, "operations": true, "brd": true, "books": true}
+	BuiltDocuments  = map[string]bool{"intent": true, "techspec": true, "requirements": true, "testplan": true, "traceability": true, "deployment": true, "commissioning": true, "handover": true, "questions": true, "problems": true, "comparison": true, "changes": true, "releases": true, "communications": true, "timeline": true, "testruns": true, "progress": true, "html": true, "manual": true, "operations": true, "brd": true, "risks": true, "books": true}
 )
 
 // documentReads says which sections each document reads, so that a
@@ -24,7 +24,7 @@ var (
 var documentReads = map[string][]string{
 	"intent":        {"problem", "goals", "outOfScope", "qualityGoals", "needs", "requirements"},
 	"techspec":      {"*"},
-	"requirements":  {"stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints", "scenarios"},
+	"requirements":  {"stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints", "scenarios", "risks"},
 	"testplan":      {"tests", "requirements"},
 	"traceability":  {"needs", "requirements", "tests", "scenarios", "checks", "monitors", "enums", "entities", "views", "permissions", "roles", "separationOfDuties", "session", "middlewares", "handshakes", "paths", "commands", "channels", "dependencies", "jobs", "processes", "workflows", "errors", "pages", "menus", "algorithms", "decisions"},
 	"deployment":    {"environments", "configuration", "release", "rollback", "migrations", "handover", "monitors", "backup", "restore"},
@@ -34,6 +34,7 @@ var documentReads = map[string][]string{
 	"manual":        {"flows", "menus", "pages", "roles", "permissions", "errors", "commands"},
 	"operations":    {"environments", "monitors", "jobs", "processes", "channels", "dependencies", "paths", "configuration", "backup", "restore", "rollback"},
 	"brd":           {"problem", "goals", "outOfScope", "qualityGoals", "stakeholders", "stakeholdersComplete", "needs", "requirements", "constraints", "assumptions", "glossary"},
+	"risks":         {"risks"},
 	"books":         {"*"},
 }
 
@@ -465,6 +466,8 @@ func Questions(root *yaml.Node, relRoot string, impls []Implementation, state *S
 			write(q)
 		}
 	}
+
+	d.riskGaps(root)
 
 	if state != nil && len(state.References) > 0 {
 		d.section(tr("References to other specifications"))

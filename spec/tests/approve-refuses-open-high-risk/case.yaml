@@ -1,0 +1,5 @@
+arguments: [approve, --by, clerk, project]
+exitStatus: 1
+standardOutput: ""
+standardError: |+
+  specarch approve: project has 1 open risk of high impact (RISK-2), and its info.refusesOpenHighRisks is true, so nothing was approved; do what the risk plans and set its status to reduced, or set it to accepted with the stakeholder who takes it in acceptedBy

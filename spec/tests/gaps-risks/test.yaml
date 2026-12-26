@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: gaps
+level: system
+scenario: golden
+given: "a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario"
+when: "gaps is run"
+then: "it lists the open risks and the risks without a tick that holds, with what is missing at each, leaves out the accepted risk with a tick, and exits 0"
+verifies: [SA-158]

@@ -1,0 +1,90 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 1.0.0, deliveryMode: scrum }
+problem: { statement: Members cannot tell which loans they hold. }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+stakeholdersComplete: { by: clerk, date: "2026-12-26" }
+needs:
+  NEED-1: { statement: Staff want to see the loans., stakeholders: [clerk], status: accepted }
+requirements:
+  CASE-1:
+    statement: The clerk shall see the loans of a member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans shows each loan of the member.]
+    verification: inspection
+    needs: [NEED-1]
+  CASE-2:
+    statement: The clerk shall print the loans of a member.
+    kind: functional
+    priority: could
+    status: rejected
+    acceptance: [The printer prints each loan of the member.]
+    verification: inspection
+    needs: [NEED-1]
+assumptions:
+  ASSUME-1: { statement: A member gives a mail address that works. }
+constraints:
+  CON-1: { statement: The library has one printer., kind: technical }
+risks:
+  RISK-1:
+    verified: { by: clerk, name: "Alex Example", at: "2026-12-26T09:00:00+07:00", text: "a11f1f2fd653" }
+    statement: A member does not get the reminder.
+    effect: The member brings the book back late.
+    mitigations:
+      - statement: The page shows the reminder too.
+        decision: ADR-002
+      - statement: The clerk sees each late loan in the list.
+        requirement: CASE-1
+      - statement: A test sends one reminder each day.
+    watch:
+      - statement: The clerk counts the late loans each month.
+    scenario:
+      - The clerk phones the member.
+      - The clerk corrects the mail address.
+    status: reduced
+    from: [ADR-002, ASSUME-1]
+    likelihood: medium
+    impact: medium
+  RISK-2:
+    statement: The printer stops.
+    effect: The clerk cannot print a receipt.
+    mitigations: [{ statement: The library buys a second printer. }]
+    scenario: [The clerk writes the receipt by hand.]
+    status: open
+    impact: high
+  RISK-3:
+    verified: { by: clerk, name: "Alex Example", at: "2026-12-26T09:00:00+07:00", text: "a6eba9af55b8" }
+    statement: The clerk types the wrong member number.
+    effect: The loan stands at another member.
+    scenario: [The clerk moves the loan to the right member.]
+    status: accepted
+    acceptedBy: clerk
+    from: [CON-1]
+    why: The desk is busy, and a second check of each number costs more time than a correction.
+  RISK-4:
+    statement: The library moves to another building.
+    effect: The address in each reminder is wrong.
+    status: open
+decisions:
+  ADR-001:
+    title: Send reminders by mail
+    status: superseded
+    supersededBy: ADR-002
+    date: "2026-12-01"
+    context: Members forget to bring books back.
+    decision: The system sends a mail one day before the due date.
+    consequences: A member with a wrong address gets no mail.
+    decidedBy: clerk
+  ADR-002:
+    title: Send reminders by mail and show them on the page
+    status: accepted
+    date: "2026-12-02"
+    context: Some members do not read mail.
+    decision: The page shows the reminder too.
+    consequences: The page has one more part.
+    decidedBy: clerk
+    restsOn: [ADR-001]
+    satisfies: [CASE-1]
+    risks: [RISK-1]

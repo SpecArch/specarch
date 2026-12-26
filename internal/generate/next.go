@@ -202,6 +202,9 @@ func outputReads(root *yaml.Node, impls []Implementation) []output {
 		if t == "handover" && get(root, "handover") == nil {
 			continue // a specification with no handover has no handover document (ADR-129)
 		}
+		if t == "risks" && len(pairs(root, "risks")) == 0 {
+			continue // a specification with no risk has nothing to read there (ADR-263)
+		}
 		out = append(out, output{name: t + " document", reads: documentReads[t], document: true})
 	}
 	codeTargets := map[string][]string{}

@@ -24,6 +24,8 @@ func Document(target string, root *yaml.Node, relRoot string, impls []Implementa
 		write = func() string { return Intent(root, relRoot, impls, state) }
 	case "brd":
 		write = func() string { return BRD(root, relRoot, impls, state) }
+	case "risks":
+		write = func() string { return Risks(root, relRoot, impls, state) }
 	case "techspec":
 		write = func() string { return Techspec(root, relRoot, impls, state) }
 	case "requirements":
@@ -205,6 +207,11 @@ func Requirements(root *yaml.Node, relRoot string, impls []Implementation, state
 		}
 		d.blank()
 		d.explainRows(rowsOf(as))
+	}
+	if len(pairs(root, "risks")) > 0 {
+		d.section(tr("Risks"))
+		d.para(tr("What can go wrong with the project or the design, what is done against each risk, how it is watched, and the steps to take when it happens."))
+		d.risks(root, 3)
 	}
 	if terms := pairs(root, "glossary"); len(terms) > 0 {
 		d.section(tr("Glossary"))

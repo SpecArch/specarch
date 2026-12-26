@@ -98,6 +98,10 @@ func approve(l loaded, by, session, date string, w *disk.Writer, stdout, stderr 
 		fmt.Fprintf(stderr, "specarch approve: %s has %s that %s things up; answer them first, as specarch gaps lists them\n", l.spec.Dir, plural(must+should, "open question"), verb)
 		return 1
 	}
+	if ids := validate.OpenHighRisks(root); len(ids) > 0 {
+		fmt.Fprintf(stderr, "specarch approve: %s has %s of high impact (%s), and its info.refusesOpenHighRisks is true, so nothing was approved; do what the risk plans and set its status to reduced, or set it to accepted with the stakeholder who takes it in acceptedBy\n", l.spec.Dir, plural(len(ids), "open risk"), strings.Join(ids, ", "))
+		return 1
+	}
 	if source.Child(source.Child(root, "stakeholders"), by) == nil {
 		fmt.Fprintf(stderr, "specarch approve: %s is not a stakeholder of %s; approve as one of its stakeholders, by key\n", by, l.spec.Dir)
 		return 1

@@ -8,6 +8,7 @@ import (
 
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
+	"github.com/SpecArch/specarch/internal/validate"
 )
 
 // Withheld is what a document for everyone leaves out (ADR-119): the
@@ -49,6 +50,26 @@ func (w *Withheld) CoversRef(ref string) bool {
 		return w.Covers(strings.TrimPrefix(ref, "#"))
 	}
 	return w.ids[ref]
+}
+
+// coversRiskLink reports whether a name in a risk, or in the risks of a
+// decision, is of an element left out (ADR-263). at is the pointer of the
+// key, or of the list, that holds the name.
+func (w *Withheld) coversRiskLink(at []string, name string) bool {
+	switch {
+	case name == "":
+	case len(at) == 3 && at[0] == "decisions" && at[2] == "risks":
+		return w.Covers(source.Pointer("risks", name))
+	case len(at) == 3 && at[0] == "risks" && at[2] == "from":
+		return w.Covers(validate.RiskSource(w.whole, name))
+	case len(at) == 5 && at[0] == "risks" && (at[2] == "mitigations" || at[2] == "watch"):
+		for _, l := range validate.MitigationLinks() {
+			if l.Key == at[4] {
+				return w.Covers(source.Pointer(l.Section, name))
+			}
+		}
+	}
+	return false
 }
 
 // Total is the number of elements left out.
@@ -113,7 +134,7 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 			for _, p := range source.Pairs(d) {
 				at := append(append([]string{}, path...), p.Key.Value)
 				ptr := source.Pointer(at...)
-				if contains(w.Pointers, ptr) {
+				if contains(w.Pointers, ptr) || w.coversRiskLink(at, source.Str(p.Value)) {
 					continue
 				}
 				if len(at) == 2 && at[0] == spec.QuestionsSection && w.blocksOnlyWithheld(p.Value) {
@@ -132,6 +153,9 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 			out.Content = nil
 			for i, item := range d.Content {
 				if (last == "satisfies" || last == "verifies" || last == "needs") && ids[source.Str(item)] {
+					continue
+				}
+				if w.coversRiskLink(path, source.Str(item)) {
 					continue
 				}
 				out.Content = append(out.Content, keep(item, append(append([]string{}, path...), fmt.Sprint(i))))

@@ -2,7 +2,7 @@ package spec
 
 // DocumentTargets are the document targets of the design, in the order
 // they are listed (DocumentTarget).
-var DocumentTargets = []string{"intent", "techspec", "requirements", "testplan", "traceability", "deployment", "commissioning", "handover", "questions", "problems", "comparison", "changes", "releases", "communications", "timeline", "testruns", "progress", "html", "manual", "operations", "brd", "books"}
+var DocumentTargets = []string{"intent", "techspec", "requirements", "testplan", "traceability", "deployment", "commissioning", "handover", "questions", "problems", "comparison", "changes", "releases", "communications", "timeline", "testruns", "progress", "html", "manual", "operations", "brd", "risks", "books"}
 
 // DocumentFormats are the formats of a document (DocumentFormat, ADR-249).
 var DocumentFormats = []string{"md", "docx", "pdf"}

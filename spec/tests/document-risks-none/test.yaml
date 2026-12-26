@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with no risk"
+when: "document risks is run"
+then: "it writes risks.md, which says that no risk is written and names the key to write them under, and exits 0"
+verifies: [SA-158]

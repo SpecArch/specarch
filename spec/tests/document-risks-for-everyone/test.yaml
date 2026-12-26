@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal risk, and a ticked risk whose mitigation names an internal requirement and which comes from an internal assumption"
+when: "document risks is run with --audience external"
+then: "it leaves out the internal risk and does not name the internal requirement or assumption, shows the ticked risk without !, since its tick is of the whole risk, and exits 0"
+verifies: [SA-158]

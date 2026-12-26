@@ -2331,8 +2331,9 @@ an error in a file with CR LF line ends, and the file is correct.
 Expected: the same problems at the same places as for the same file with a
 line feed only.
 
-To repeat: run the case `validate-yaml-crlf` with the Swift build on Linux,
-and the unit tests `TestFlowOfCRLF` (Go) and `flowOfCRLF` (Swift).
+To repeat: run the case `validate-yaml-crlf-parses`, the case
+`validate-yaml-crlf` with the Swift build on Linux, and the unit tests
+`TestFlowOfCRLF` (Go) and `flowOfCRLF` (Swift).
 
 Cause: `components(separatedBy:)` of Swift splits CR LF text at the line feed
 on macOS. On Linux it does not, because a carriage return and a line feed are

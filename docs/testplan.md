@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1214 design tests, 631 golden and 583 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1215 design tests, 631 golden and 584 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1214 design tests, 631 golden and 583 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1210 |
+| system | 1211 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -9648,6 +9648,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 - Given: a file of enums that does not parse and whose lines end with a carriage return and a line feed: an enum that holds two broken lines and is followed by an empty line, an enum that is a list whose - stands alone on its line and whose item is broken, an enum with an empty line in it and a list that is not closed, and an enum that parses; and an entity that refers to two of the enums
 - When: validate is run
 - Then: both builds read the file entry by entry, as they read it with a line feed only: they report yaml_syntax at the line and the pointer of each broken entry, report the list beside the syntax error in it, report nothing of the two references, and exit 1
+
+#### validate-yaml-crlf-parses
+
+Scenario: red; level: system; covers exit 1; verifies SA-51.
+
+- Given: a file of enums whose lines end with a carriage return and a line feed: an enum written in { } whose first key follows a ? that is alone on its line, and an enum that gives one key two times
+- When: validate is run
+- Then: both builds read the file as they read it with a line feed only: they report nothing of the enum written in { }, report duplicate_key at the line and the column of the second of the two keys and name the line of the first, and exit 1
 
 #### validate-yaml-empty-value-of-question-key
 

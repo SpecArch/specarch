@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+covers: [exit 1]
+given: "a file of enums whose lines end with a carriage return and a line feed: an enum written in { } whose first key follows a ? that is alone on its line, and an enum that gives one key two times"
+when: "validate is run"
+then: "both builds read the file as they read it with a line feed only: they report nothing of the enum written in { }, report duplicate_key at the line and the column of the second of the two keys and name the line of the first, and exit 1"
+verifies: [SA-51]

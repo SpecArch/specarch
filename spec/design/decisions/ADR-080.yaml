@@ -23,7 +23,7 @@ decisions:
       line feed, or with a carriage return and a line feed. Neither is a part
       of the line. So a file with CR LF line ends has the same entries and the
       same errors as the file with a line feed only. This is also the rule for
-      a file that parses, in each place where SpecArch reads its lines.
+      a file that parses, in each place where validate reads its lines.
 
       An entry that parses is kept. Take an entry that does not parse. When
       it is a key whose value is on the lines below, it is read entry by

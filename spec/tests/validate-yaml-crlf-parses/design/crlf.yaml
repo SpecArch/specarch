@@ -1,0 +1,13 @@
+enums:
+  Asked: {
+    ?
+      type
+    : string,
+    enum: [a, b],
+    description: An enum whose first key is below its question mark.
+  }
+  Repeated:
+    type: string
+    enum: [a]
+    description: An enum that gives one key two times.
+    enum: [b]

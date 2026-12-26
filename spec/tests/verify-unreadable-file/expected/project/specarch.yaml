@@ -1,0 +1,4 @@
+specarch: "1.0.0"
+# The case itself.
+info: { verified: { by: owner, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "f390eba85892" }, title: Case, version: 1.0.0 } # in one line
+stages: [requirements, design, tests]

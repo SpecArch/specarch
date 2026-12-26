@@ -8,7 +8,7 @@ Version 1.0.0 of the specification has no open question: nothing it says waits o
 
 Elements by reading: 11 verified, 1 changed after they were verified, 0 not verified.
 
-## 1. Verified elements
+## 1. Elements by reading
 
 Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.
 

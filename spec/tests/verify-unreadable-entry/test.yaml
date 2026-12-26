@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: verify
+level: system
+scenario: red
+covers: [exit 1]
+given: "a design file in which the text of one decision does not parse, and a requirements file that parses, with one requirement that is empty"
+when: "verify is run on that decision, on a decision that is not there, on an entity of the same file, on the empty requirement and on the problem"
+then: "it says that the parser cannot read the decision, with the file and the line, and that the other decision is no element; it names the file at the entity, says that the requirement is empty, writes the tick of the problem, and exits 1"
+verifies: [SA-157]

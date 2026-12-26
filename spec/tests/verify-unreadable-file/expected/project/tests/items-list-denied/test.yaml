@@ -1,0 +1,8 @@
+verified: { by: owner, name: "Alex Example", at: "2026-12-25T23:50:00+07:00", text: "2114026f7ce0" }
+operation: listItems
+level: system
+scenario: red
+covers: [denied without items.read]
+given: a caller without items.read
+when: listItems is called
+then: it is refused

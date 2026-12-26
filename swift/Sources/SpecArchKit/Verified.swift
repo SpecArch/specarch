@@ -182,7 +182,7 @@ extension Checker {
                 }
                 if t.text != now {
                     warn(t.node.child("text"), pointer(at + ["text"]), .verifiedChanged,
-                         "the element changed after \(t.name) verified it as \(t.by) on \(t.at): its digest is now \(now), not \(t.text); read it again and run specarch verify --by \(t.by) --element '#\(pointer(e.tokens))', or undo the change")
+                         "the element changed after \(t.name) verified it as \(t.by) on \(t.at): its digest is now \(now), not \(t.text); read it again and run `specarch verify --by \(t.by) --name <person> --element '#\(pointer(e.tokens))' <folder>`, or undo the change")
                 }
             }
         }

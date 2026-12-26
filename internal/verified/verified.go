@@ -72,6 +72,27 @@ func Elements(root *yaml.Node) []Element {
 	return out
 }
 
+// IsPlace reports whether a pointer leads where an element stands, whether
+// or not the specification has one there.
+func IsPlace(pointer string) bool {
+	tokens := strings.Split(strings.TrimPrefix(pointer, "/"), "/")
+	section := source.UnescapeToken(tokens[0])
+	switch {
+	case section == "info" || spec.IsOneObject(section):
+		return len(tokens) == 1
+	case section == "paths":
+		return len(tokens) == 3 && slices.Contains(methods, tokens[2])
+	}
+	return len(tokens) == 2 && (section == "sources" || section == spec.QuestionsSection || spec.Sections[section] != "")
+}
+
+// Unread reports whether a problem of a specification says that content of
+// a file was not read: its text does not parse, or the file cannot be
+// opened. What such a problem hides is not known.
+func Unread(rule, message string) bool {
+	return rule == "yaml_syntax" || rule == "layout" && strings.HasPrefix(message, "cannot read ")
+}
+
 // each calls fn with every key of a mapping, once, and its value as
 // written.
 func each(n *yaml.Node, fn func(key, value *yaml.Node)) {

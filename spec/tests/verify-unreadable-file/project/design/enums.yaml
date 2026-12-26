@@ -1,0 +1,4 @@
+enums:
+  Kind: { type: string, values: [book] }
+---
+enums: {}

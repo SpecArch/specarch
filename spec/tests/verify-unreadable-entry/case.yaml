@@ -1,0 +1,9 @@
+arguments: [verify, --by, owner, --name, Alex Example, --at, "2026-12-25T23:50:00+07:00", --element, "#/decisions/ADR-9", --element, "#/decisions/ADR-10", --element, "#/entities/Item", --element, "#/requirements/CASE-2", --element, "#/problem", project]
+exitStatus: 1
+standardOutput: ""
+standardError: |
+  specarch verify: #/decisions/ADR-9 of project was not written: the parser cannot read it; correct project/design/design.yaml:28
+  specarch verify: #/decisions/ADR-10 of project was not written: it is no element of the specification; an element is an entry of a section, a section that is one object, info or an operation
+  specarch verify: #/requirements/CASE-2 of project was not written: it is empty or no mapping, so it holds nothing to verify; correct project/requirements/requirements.yaml:20 as validate says
+  specarch verify: #/entities/Item of project was not written: the parser cannot read the file whole; correct project/design/design.yaml
+  specarch verify: project: 1 element verified, 0 verified before by the same person and not changed

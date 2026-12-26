@@ -9,7 +9,26 @@ standardOutput: |+
 
   Elements by reading: 0 verified, 0 changed after they were verified, 10 not verified.
 
-  ## 1. Outputs
+  ## 1. Elements by reading
+
+  Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.
+
+  ### Not verified
+
+  | Section | Elements | Names |
+  |---|---|---|
+  | info | 1 | info |
+  | sources | 1 | desk-notes |
+  | stakeholdersComplete | 1 | stakeholdersComplete |
+  | accessibility | 1 | accessibility |
+  | theme | 1 | theme |
+  | stakeholders | 1 | owner |
+  | permissions | 1 | public |
+  | roles | 1 | visitor |
+  | caller | 1 | caller |
+  | session | 1 | session |
+
+  ## 2. Outputs
 
   What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.
 

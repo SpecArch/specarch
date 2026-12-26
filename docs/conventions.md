@@ -645,7 +645,8 @@ every element or of each one that `--element` names by its pointer.
 changes after its tick, `specarch validate` warns `verified_changed`: the
 person reads the element and verifies it again. An element with no tick gets
 no warning. `specarch gaps` and the questions document count the elements
-verified, changed and not verified, and list them once there is a tick. A
+verified, changed and not verified, and list them. When a part of the
+specification could not be read, the count says that it leaves it out. A
 tick is not part of what is approved or locked, so it voids no approval and
 no scope lock. `specarch diff` does not compare ticks. `specarch upgrade`
 renames an `x-verified` that holds a tick to `verified`.

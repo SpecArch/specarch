@@ -12,9 +12,10 @@ commands:
       material each must provide; a material question counts only as the
       second. It gives the elements by origin when the specification tracks
       it. It gives how many elements are verified, changed after they were
-      verified, and not verified (ADR-262). When the specification has a
-      tick, tables list the elements of each state, with the role, the
-      person and the time of each tick. When the specification has errors,
+      verified, and not verified (ADR-262). Tables list the elements of each
+      state, with the role, the person and the time of each tick. An
+      element that could not be read is in no count, and the line says so.
+      When the specification has errors,
       it gives them, one problem line each. Then come the decision questions of what could be read. They go
       in groups by stage in life-cycle order, and within a stage by priority
       then ID. Then come the material questions in a group of their own,

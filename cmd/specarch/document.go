@@ -17,6 +17,7 @@ import (
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 	"github.com/SpecArch/specarch/internal/validate"
+	"github.com/SpecArch/specarch/internal/verified"
 )
 
 // documentTargets are the document targets of the design; builtDocuments
@@ -93,6 +94,11 @@ func (l loaded) state() *generate.State {
 	for _, d := range l.covered {
 		if d.Rule == validate.RuleSchema && strings.HasSuffix(d.Message, " is missing; add it here") {
 			st.Missing[d.Path] = append(st.Missing[d.Path], strings.TrimSuffix(d.Message, " is missing; add it here"))
+		}
+	}
+	for _, p := range l.spec.Problems {
+		if verified.Unread(p.Rule, p.Message) {
+			st.Unread = append(st.Unread, p.Path)
 		}
 	}
 	version := source.Str(source.Child(source.Child(l.spec.Root, "info"), "version"))

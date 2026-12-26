@@ -29,7 +29,7 @@ func (c *checker) checkVerified(d *design) {
 			}
 			if t.Changed {
 				c.warn(source.Child(t.Node, "text"), source.Pointer(append(at, "text")...), RuleVerifiedChanged,
-					"the element changed after %s verified it as %s on %s: its digest is now %s, not %s; read it again and run specarch verify --by %s --element '#%s', or undo the change", t.Name, t.By, t.At, t.Now, t.Text, t.By, e.Pointer())
+					"the element changed after %s verified it as %s on %s: its digest is now %s, not %s; read it again and run `specarch verify --by %s --name <person> --element '#%s' <folder>`, or undo the change", t.Name, t.By, t.At, t.Now, t.Text, t.By, e.Pointer())
 			}
 		}
 	}

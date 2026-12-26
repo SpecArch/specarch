@@ -31,7 +31,8 @@ func Strip(rel string, data []byte) []byte {
 	return out
 }
 
-var errUnreadable = errors.New("the parser cannot read the file whole")
+// ErrUnreadable is why nothing is written into a file with a syntax error.
+var ErrUnreadable = errors.New("the parser cannot read the file whole")
 
 // whole reports whether the parser read all of a file. A key given twice
 // and an unquoted date are the author's errors in a file that is read.
@@ -47,7 +48,7 @@ func whole(doc *source.Doc) bool {
 func without(rel string, data []byte, only map[string]bool, keys ...string) ([]byte, any, error) {
 	doc := source.Parse(data)
 	if !whole(doc) {
-		return nil, nil, errUnreadable
+		return nil, nil, ErrUnreadable
 	}
 	var cuts [][2]int
 	done := map[*yaml.Node]bool{}
@@ -242,7 +243,7 @@ func Write(rel string, data []byte, set map[string][]Tick) (out []byte, refused 
 	doc := source.Parse(data)
 	if !whole(doc) {
 		for p := range set {
-			refused[p] = errUnreadable.Error()
+			refused[p] = ErrUnreadable.Error()
 		}
 		return data, refused
 	}

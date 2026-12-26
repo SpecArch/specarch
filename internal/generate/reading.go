@@ -2,6 +2,7 @@ package generate
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
@@ -19,6 +20,9 @@ type reading struct {
 	// specification's order.
 	left     []readSection
 	leftover int
+	// unread says that a part of the specification that could hold elements
+	// was not read, so no count holds them.
+	unread bool
 }
 
 type readElement struct {
@@ -33,8 +37,8 @@ type readSection struct {
 
 // readingOf reads the ticks of a specification. In a document for everyone
 // the state is of the whole element, and an element left out is not
-// counted and not named.
-func readingOf(root *yaml.Node, w *Withheld) reading {
+// counted and not named. The state says what could not be read.
+func readingOf(root *yaml.Node, w *Withheld, state *State) reading {
 	if w.Total() > 0 {
 		root = w.whole
 	}
@@ -43,7 +47,14 @@ func readingOf(root *yaml.Node, w *Withheld) reading {
 		return r
 	}
 	at := map[string]int{}
-	for _, e := range verified.Elements(root) {
+	elements := verified.Elements(root)
+	if state != nil {
+		// An entry inside an element is not one of its own.
+		r.unread = slices.ContainsFunc(state.Unread, func(ptr string) bool {
+			return !slices.ContainsFunc(elements, func(e verified.Element) bool { return strings.HasPrefix(ptr, e.Pointer()+"/") })
+		})
+	}
+	for _, e := range elements {
 		if w.Covers(e.Pointer()) {
 			continue
 		}
@@ -80,17 +91,20 @@ func (r reading) count() string {
 	if r.none {
 		return ""
 	}
-	return fmt.Sprintf(tr("Elements by reading: %d verified, %d changed after they were verified, %d not verified."), len(r.verified), len(r.changed), r.leftover)
+	text := fmt.Sprintf(tr("Elements by reading: %d verified, %d changed after they were verified, %d not verified."), len(r.verified), len(r.changed), r.leftover)
+	if r.unread {
+		text += tr(" The counts leave out the elements that could not be read; the errors below say where.")
+	}
+	return text
 }
 
-// reading lists the elements by state, once the specification has a tick:
-// the ones to read again first, then the ones not read, then the ones
-// read.
+// reading lists the elements by state: the ones to read again first, then
+// the ones not read, then the ones read.
 func (d *doc) reading(r reading) {
-	if len(r.changed)+len(r.verified) == 0 {
+	if len(r.changed)+len(r.verified)+len(r.left) == 0 {
 		return
 	}
-	d.section(tr("Verified elements"))
+	d.section(tr("Elements by reading"))
 	d.para(tr("Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again."))
 	table := func(title string, elements []readElement) {
 		if len(elements) == 0 {

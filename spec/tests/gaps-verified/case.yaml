@@ -7,7 +7,7 @@ standardOutput: |+
 
   Elements by reading: 8 verified, 2 changed after they were verified, 2 not verified.
 
-  ## 1. Verified elements
+  ## 1. Elements by reading
 
   Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.
 

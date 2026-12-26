@@ -1,0 +1,28 @@
+entities:
+  Item:
+    type: object
+    properties:
+      id: { type: string, maxLength: 36 }
+      verified: { type: boolean, description: "The desk checked the item, which is no tick." }
+    required: [id, verified]
+    primaryKey: [id]
+permissions:
+  items.read: { description: See items. }
+roles:
+  staff: { description: Desk staff., permissions: [items.read] }
+paths:
+  /items:
+    get:
+      operationId: listItems
+      summary: List items
+      permission: items.read
+      satisfies: [CASE-1]
+      listOf: { entity: Item, pageSize: { default: 20, maximum: 100 } }
+      responses:
+        "200":
+          description: The items.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/entities/Item" } }
+decisions:
+  ADR-9: [

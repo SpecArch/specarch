@@ -55,8 +55,11 @@ func IsDocumentTarget(t string) bool {
 // State is what the questions document needs beyond the specification:
 // the keys the open questions cover, and where the approval stands.
 type State struct {
-	Missing  map[string][]string // element pointer -> the keys missing there, as the validator found them
-	Approval string              // one sentence: approved on, not approved because
+	Missing map[string][]string // element pointer -> the keys missing there, as the validator found them
+	// Unread are the pointers of what the parser could not read, "/" for a
+	// whole file.
+	Unread   []string
+	Approval string // one sentence: approved on, not approved because
 	Approved bool
 	// ApprovedOn is the date of the approval of this version, when it is
 	// approved; a book's front matter is dated with it (ADR-248).
@@ -361,7 +364,7 @@ func Questions(root *yaml.Node, relRoot string, impls []Implementation, state *S
 		stated, inferred, decided, none := originCounts(root)
 		d.para(fmt.Sprintf(tr("Elements by origin: %d stated, %d inferred, %d decided, %d without origin."), stated, inferred, decided, none))
 	}
-	reading := readingOf(root, d.withheld)
+	reading := readingOf(root, d.withheld, state)
 	d.para(reading.count())
 	d.errorsSection()
 

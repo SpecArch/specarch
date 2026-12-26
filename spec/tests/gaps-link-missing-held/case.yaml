@@ -20,7 +20,25 @@ standardOutput: |+
   - Decided by: operator
   - Blocks: #/environments/production
 
-  ## 2. Outputs
+  ## 2. Elements by reading
+
+  Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.
+
+  ### Not verified
+
+  | Section | Elements | Names |
+  |---|---|---|
+  | info | 1 | info |
+  | stakeholders | 1 | operator |
+  | permissions | 1 | loans.write |
+  | roles | 1 | clerk |
+  | paths | 1 | POST /loans |
+  | dependencies | 1 | ledger |
+  | tests | 4 | open-loan-succeeds, open-loan-denied, open-loan-ledger-fails, open-loan-ledger-times-out |
+  | environments | 2 | staging, production |
+  | questions | 1 | Q-1 |
+
+  ## 3. Outputs
 
   What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.
 

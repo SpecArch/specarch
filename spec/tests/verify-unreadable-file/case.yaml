@@ -1,0 +1,11 @@
+arguments: [verify, --by, owner, --name, Alex Example, --at, "2026-12-25T23:50:00+07:00", project]
+exitStatus: 1
+standardOutput: ""
+standardError: |
+  specarch verify: #/decisions/ADR-9 of project was not written: the parser cannot read it; correct project/design/design.yaml:28
+  specarch verify: project/design/enums.yaml:3 was not read, and no element in it was written: a file holds one YAML document; found a second
+  specarch verify: #/entities/Item of project was not written: the parser cannot read the file whole; correct project/design/design.yaml
+  specarch verify: #/paths/~1items/get of project was not written: the parser cannot read the file whole; correct project/design/design.yaml
+  specarch verify: #/permissions/items.read of project was not written: the parser cannot read the file whole; correct project/design/design.yaml
+  specarch verify: #/roles/staff of project was not written: the parser cannot read the file whole; correct project/design/design.yaml
+  specarch verify: project: 8 elements verified, 0 verified before by the same person and not changed

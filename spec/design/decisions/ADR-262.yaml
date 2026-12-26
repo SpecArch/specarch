@@ -49,9 +49,10 @@ decisions:
          stakeholder (`verified_by`). An element with no tick is no
          problem. `specarch diff` does not compare ticks.
       7. `specarch gaps` and the questions document count the elements
-         verified, changed and not verified. When the specification has a
-         tick, they list the elements with who and when. In a document for
-         everyone, an internal element is not counted and not named. No
+         verified, changed and not verified. They list the elements of each
+         state, a verified or changed one with who and when. When a file or
+         an entry could not be read, the count says that it leaves those
+         elements out. In a document for everyone, an internal element is not counted and not named. No
          other document shows a tick, the html page included. The html page
          gives the line of each problem in its file. A tick above a problem
          moves that line, as a comment does.

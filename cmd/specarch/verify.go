@@ -136,6 +136,12 @@ func verify(s *spec.Spec, o verifyOptions, w *disk.Writer, stderr io.Writer) int
 		fmt.Fprintf(stderr, "specarch verify: %s is on meta-model %s, which has no %s; run specarch upgrade %s, and verify again\n", s.RootFile, v, verified.Key, s.Dir)
 		return 1
 	}
+	if s.Root == nil {
+		for _, p := range s.Problems {
+			fmt.Fprintf(stderr, "specarch verify: %s:%d: %s: %s\n", p.File, p.Line, p.Rule, p.Message)
+		}
+		return 1
+	}
 	if !o.undo && source.Child(source.Child(s.Root, "stakeholders"), o.by) == nil {
 		fmt.Fprintf(stderr, "specarch verify: warning: %s is not a stakeholder of %s, so validate warns at each of its ticks (verified_by); add it under stakeholders\n", o.by, s.Dir)
 	}
@@ -144,21 +150,20 @@ func verify(s *spec.Spec, o verifyOptions, w *disk.Writer, stderr io.Writer) int
 	for _, e := range elements {
 		known[e.Pointer()] = true
 	}
-	for _, p := range s.Problems {
-		if s.Root == nil {
-			fmt.Fprintf(stderr, "specarch verify: %s:%d: %s: %s\n", p.File, p.Line, p.Rule, p.Message)
-			status = 1
-		}
-	}
 	for _, p := range o.elements {
 		if !known[p] {
-			refuse(p, "it is no element of the specification; an element is an entry of a section, a section that is one object, info or an operation")
+			refuse(p, whyNoElement(s, p))
 		}
 	}
 	if len(o.elements) == 0 {
-		for _, h := range s.Held {
-			if !known[h.Path] {
-				refuse(h.Path, "the parser cannot read it; correct "+h.File)
+		for _, p := range s.Problems {
+			switch {
+			case !verified.Unread(p.Rule, p.Message):
+			case p.Path == "/":
+				fmt.Fprintf(stderr, "specarch verify: %s:%d was not read, and no element in it was written: %s\n", p.File, p.Line, p.Message)
+				status = 1
+			default:
+				refuse(p.Path, unreadAt(p))
 			}
 		}
 	}
@@ -217,7 +222,11 @@ func verify(s *spec.Spec, o verifyOptions, w *disk.Writer, stderr io.Writer) int
 		}
 		sort.Strings(left)
 		for _, p := range left {
-			refuse(p, refused[p])
+			why := refused[p]
+			if why == verified.ErrUnreadable.Error() {
+				why += "; correct " + f
+			}
+			refuse(p, why)
 		}
 		if len(refused) == len(files[f]) {
 			continue
@@ -238,6 +247,47 @@ func verify(s *spec.Spec, o verifyOptions, w *disk.Writer, stderr io.Writer) int
 	}
 	fmt.Fprintf(stderr, "specarch verify: %s: %s %s, %d %s%s\n", s.Dir, plural(written, "element"), did, kept, same, note)
 	return status
+}
+
+// whyNoElement says why a pointer names no element: the parser could not
+// read the entry, the section it is in or a part of it (ADR-080), a file
+// that may hold it was not read, the entry holds no mapping, or the
+// specification has none there.
+func whyNoElement(s *spec.Spec, pointer string) string {
+	why := "it is no element of the specification; an element is an entry of a section, a section that is one object, info or an operation"
+	if !verified.IsPlace(pointer) {
+		return why
+	}
+	var files []string
+	for _, p := range s.Problems {
+		switch {
+		case !verified.Unread(p.Rule, p.Message):
+		case p.Path == pointer:
+			return unreadAt(p)
+		case strings.HasPrefix(pointer, p.Path+"/"):
+			return fmt.Sprintf("the parser cannot read #%s, which may hold it; correct %s:%d", p.Path, p.File, p.Line)
+		case strings.HasPrefix(p.Path, pointer+"/"):
+			return fmt.Sprintf("the parser cannot read #%s, a part of it; correct %s:%d", p.Path, p.File, p.Line)
+		case p.Path == "/":
+			files = append(files, fmt.Sprintf("%s:%d", p.File, p.Line))
+		}
+	}
+	if len(files) > 0 {
+		return "it is no element of what could be read, and a file that may hold it was not read; correct " + strings.Join(files, ", ")
+	}
+	n := s.Root
+	for _, t := range strings.Split(pointer[1:], "/") {
+		n = source.Child(n, source.UnescapeToken(t))
+	}
+	if n != nil {
+		return fmt.Sprintf("it is empty or no mapping, so it holds nothing to verify; correct %s:%d as validate says", s.Files[n], n.Line)
+	}
+	return why
+}
+
+// unreadAt says that the parser cannot read an entry, and where.
+func unreadAt(p spec.Problem) string {
+	return fmt.Sprintf("the parser cannot read it; correct %s:%d", p.File, p.Line)
 }
 
 // nextTicks are the ticks an element has after verify, or nil when they

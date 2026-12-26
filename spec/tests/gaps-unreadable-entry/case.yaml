@@ -1,0 +1,58 @@
+arguments: [gaps, project]
+exitStatus: 1
+standardOutput: |+
+  # Case: open questions
+
+  Version 1.0.0 of the specification has no open question: nothing it says waits on a decision or on material from a stakeholder.
+
+  Elements by reading: 0 verified, 0 changed after they were verified, 12 not verified. The counts leave out the elements that could not be read; the errors below say where.
+
+  ## 1. Errors
+
+  The specification has 1 error, so it is invalid: the questions below are those of what could be read, and nothing is ready until the errors are fixed. Each line gives the file, line and column, the pointer, the rule and how to fix it.
+
+  ```text
+  project/design/design.yaml:28:9: error: /decisions/ADR-9: yaml_syntax: a value is missing where one must stand, such as after a , or a [; write the value, or take out the , or [ before the gap; the other entries of the file are read, and this one is kept by its name only until it parses [yaml_syntax@design/design.yaml#/decisions/ADR-9]
+  ```
+
+  ## 2. Elements by reading
+
+  Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.
+
+  ### Not verified
+
+  | Section | Elements | Names |
+  |---|---|---|
+  | info | 1 | info |
+  | problem | 1 | problem |
+  | stakeholders | 2 | owner, system-analyst |
+  | stakeholdersComplete | 1 | stakeholdersComplete |
+  | requirements | 1 | CASE-1 |
+  | entities | 1 | Item |
+  | permissions | 1 | items.read |
+  | roles | 1 | staff |
+  | paths | 1 | GET /items |
+  | tests | 2 | items-list-denied, items-list-succeeds |
+
+  ## 3. Outputs
+
+  What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.
+
+  | Output | State | Waits on |
+  |---|---|---|
+  | intent document | ready | |
+  | techspec document | draft | 1 error |
+  | requirements document | ready | |
+  | testplan document | ready | |
+  | traceability document | draft | 1 error |
+  | deployment document | ready | |
+  | commissioning document | ready | |
+  | html document | draft | 1 error |
+  | manual document | ready | |
+  | operations document | ready | |
+  | brd document | ready | |
+  | books document | draft | 1 error |
+  | code generation | waits | 1 error; not approved: there is no records/approvals/1.0.0.yaml beside the specification |
+
+standardError: |
+  project/design/design.yaml:28:9: yaml parser (go.yaml.in/yaml/v3): yaml: line 28: did not find expected node content

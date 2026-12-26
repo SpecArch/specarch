@@ -1,0 +1,14 @@
+enums:
+  "Lost: 1
+entities:
+  Loan:
+    description: One copy lent to a member.
+    type: object
+    colour:
+      shade: {
+    properties:
+      id: { type: string, format: uuid }
+      kind: { $ref: "#/enums/Kind" }
+      whole: { $ref: "#/enums/Whole" }
+    required: [id, kind, whole]
+    primaryKey: [id]

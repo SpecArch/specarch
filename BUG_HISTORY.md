@@ -2310,3 +2310,35 @@ an entry.
 Fix: the reader takes its lines from the function of BUG-087 (ADR-080). Unit
 tests in both builds read eight texts with each kind of line end and compare
 the errors, the entries kept and the values.
+
+## BUG-089 — Some places still read a file with CR LF line ends in another way, most on Linux only
+
+- Reported: 2026-12-27, found on Linux by the case of BUG-088, against 1.9.0
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-089`
+
+The Swift build reads the lines of a file in five more places: for the column
+of a problem, for a flow collection (two places), for a repeated key and for
+the sentences of a text. On Linux, each of them reads a file with CR LF line
+ends as one line. So a problem is at column 1 and not at its own column. For
+the file of the case `validate-yaml-crlf`, the errors of lines 3, 4 and 8 are
+at column 1.
+
+In both builds and on each system, the carriage return stays on the line in
+the reader of a flow collection. So a key's `?` that is alone on its line is
+an error in a file with CR LF line ends, and the file is correct.
+
+Expected: the same problems at the same places as for the same file with a
+line feed only.
+
+To repeat: run the case `validate-yaml-crlf` with the Swift build on Linux,
+and the unit tests `TestFlowOfCRLF` (Go) and `flowOfCRLF` (Swift).
+
+Cause: `components(separatedBy:)` of Swift splits CR LF text at the line feed
+on macOS. On Linux it does not, because a carriage return and a line feed are
+one `Character`. The reader of a flow collection in the Go build split the
+lines and kept the carriage return, which it did not read as a space.
+
+Fix: each of these places takes its lines from the function of BUG-087
+(ADR-080). The Go build does the same for the column of a problem and for a
+flow collection.

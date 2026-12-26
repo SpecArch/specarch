@@ -160,7 +160,7 @@ func syntaxProblemAt(text string, line int, given bool, problem string) (int, st
 	}
 	switch class {
 	case "unclosed_flow_mapping", "unclosed_flow_sequence", "no_space_after":
-		lines := strings.Split(text, "\n")
+		lines := Lines(text)
 		l, col := enclosing(lines, line)
 		if c, at := flowClass(lines, l, col); c != "" {
 			class, line = c, at
@@ -290,7 +290,7 @@ func flowProblem(text string, n *yaml.Node) *Problem {
 	walk = func(n *yaml.Node) *Problem {
 		if n.Kind == yaml.MappingNode || n.Kind == yaml.SequenceNode {
 			if lines == nil {
-				lines = strings.Split(text, "\n")
+				lines = Lines(text)
 			}
 			// A block mapping starts where its first key does, so a key
 			// written as [ ] or { } is found here too; the values after it

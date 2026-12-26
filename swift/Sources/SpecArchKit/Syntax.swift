@@ -145,7 +145,7 @@ func syntaxProblemAt(_ text: String, _ line: Int, _ given: Bool, _ problem: Stri
     }
     switch cls {
     case "unclosed_flow_mapping", "unclosed_flow_sequence", "no_space_after":
-        let lines = text.components(separatedBy: "\n")
+        let lines = textLines(text)
         let (l, col) = enclosing(lines, line)
         let (c, at) = flowClass(lines, l, col)
         if !c.isEmpty { (cls, line) = (c, at) }
@@ -244,7 +244,7 @@ func flowProblem(_ text: String, _ root: YNode) -> Problem? {
     var lines: [String]?
     func walk(_ n: YNode) -> Problem? {
         if n.kind != .scalar {
-            if lines == nil { lines = text.components(separatedBy: "\n") }
+            if lines == nil { lines = textLines(text) }
             // A block mapping starts where its first key does, so a key
             // written as [ ] or { } is found here too; the values after it
             // are read by walking on.

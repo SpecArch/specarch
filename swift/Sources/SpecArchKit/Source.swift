@@ -247,7 +247,7 @@ private func syntaxProblem(_ text: String, _ error: YamlError) -> Problem {
 /// repeat cannot be found, such as in a flow mapping.
 private func renameDuplicates(in text: String, keys: [String], line: Int, column: Int,
                               found: inout [(key: String, first: Int, again: Int)], shifts: inout [Int: Shift]) -> String? {
-    var lines = text.components(separatedBy: "\n")
+    var lines = textLines(text)
     let indent = column - 1
     var firstLine: [String: Int] = [:]
     var changed = false

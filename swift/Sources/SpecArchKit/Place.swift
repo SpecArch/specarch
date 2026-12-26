@@ -87,7 +87,7 @@ final class Placer {
         if texts[file] == nil {
             var lines: [String] = []
             if let data = try? readFile(file) {
-                lines = String(decoding: data, as: UTF8.self).components(separatedBy: "\n")
+                lines = textLines(String(decoding: data, as: UTF8.self))
             }
             texts[file] = lines
         }

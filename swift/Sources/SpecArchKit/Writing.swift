@@ -298,7 +298,7 @@ func sentences(_ text: String, abbreviations: Set<String> = sentenceAbbreviation
         }
     }
     var fenced = false
-    for line in text.components(separatedBy: "\n") {
+    for line in textLines(text) {
         let t = trimSpace(line)
         if t.hasPrefix("```") || t.hasPrefix("~~~") {
             fenced.toggle()

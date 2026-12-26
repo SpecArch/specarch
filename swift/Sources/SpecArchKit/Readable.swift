@@ -96,7 +96,8 @@ func splitLines(_ text: String) -> [String] {
 /// A text's lines, split at each line feed and without a carriage return at
 /// their end, so a file with CR LF line ends has the lines it has with a line
 /// feed only. It reads bytes, since a carriage return and a line feed are one
-/// Character, which is not equal to a line feed.
+/// Character, which is not equal to a line feed: split(separator:) does not
+/// split there, and components(separatedBy:) does so on macOS only.
 func textLines(_ text: String) -> [String] {
     text.utf8.split(separator: UInt8(ascii: "\n"), omittingEmptySubsequences: false).map { line in
         String(decoding: line.last == UInt8(ascii: "\r") ? line.dropLast() : line, as: UTF8.self)

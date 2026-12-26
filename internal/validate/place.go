@@ -106,7 +106,7 @@ func (p *Placer) line(file string, line int) string {
 	lines, seen := p.texts[file]
 	if !seen {
 		if data, err := os.ReadFile(file); err == nil {
-			lines = strings.Split(string(data), "\n")
+			lines = source.Lines(string(data))
 		}
 		p.texts[file] = lines
 	}

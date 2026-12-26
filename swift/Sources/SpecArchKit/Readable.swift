@@ -17,13 +17,27 @@ import Foundation
 // error at its own line and at the pointer of the entry that holds it. When
 // nothing in that entry could be read, it is held or left out itself, since
 // it reads as empty and is not.
+//
+// A file holds one document. A line --- or ... after its first line ends it,
+// since no value of YAML can hold such a line at the start of a line. When
+// the first document is the one that does not parse, it alone is read, and a
+// document with content after it is an error at its marker.
 
 private let tabNote = "this line is indented with a tab, and YAML indents with spaces only; indent it with spaces"
 private let heldNote = "; the other entries of the file are read, and this one is kept by its name only until it parses"
 private let droppedNote = "; the other entries of the file are read, and this one is left out until it parses"
+let secondNote = "a file holds one YAML document; found a second"
 
 private func trimLeftSpaces(_ s: String) -> String {
     String(s.drop { $0 == " " })
+}
+
+/// Whether a line starts or ends a document: --- or ... at its start, alone
+/// or before a space.
+private func isMarker(_ line: String) -> Bool {
+    let b = Array(line.utf8.prefix(4))
+    guard b.starts(with: "---".utf8) || b.starts(with: "...".utf8) else { return false }
+    return b.count == 3 || " \t\r".utf8.contains(b[3])
 }
 
 private final class Reader {
@@ -53,6 +67,32 @@ private final class Reader {
     func parses(_ parts: [Int: String]...) -> Problem? {
         let (doc, syntax) = parseWhole(masked(parts))
         return syntax ? doc.problems[0] : nil
+    }
+
+    /// Where the first document ends, when a marker ends it and it does not
+    /// parse on its own, and the line of the document with content after it, 0
+    /// when there is none. Otherwise the error is not in the first document,
+    /// and the whole file is read.
+    func firstDocument(_ ctx: [Int: String], _ lo: Int) -> (end: Int, second: Int) {
+        var end = lo + 1
+        while end < lines.count && !isMarker(lines[end]) { end += 1 }
+        if end >= lines.count { return (lines.count, 0) }
+        var first: [Int: String] = [:]
+        for i in lo..<end { first[i] = lines[i] }
+        if parses(ctx, first) == nil { return (lines.count, 0) }
+        var second = 0
+        for i in end..<lines.count {
+            var l = lines[i]
+            if isMarker(l) {
+                if second == 0 && l.utf8.first == UInt8(ascii: "-") { second = i + 1 }
+                l = String(decoding: l.utf8.dropFirst(3), as: UTF8.self)
+            } else if l.hasPrefix("%") {
+                continue
+            }
+            let t = l.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !t.isEmpty && !t.hasPrefix("#") { return (end, second == 0 ? i + 1 : second) }
+        }
+        return (end, 0)
     }
 
     /// Reads the entries between lines lo and hi, under the keys of ctx,
@@ -143,23 +183,37 @@ func readable(_ text: String) -> Doc? {
     // A directive or a document start before the first key is kept as it is.
     while lo < r.lines.count {
         let t = trimLeftSpaces(r.lines[lo])
+        if isMarker(r.lines[lo]) && t.hasPrefix("..."), let p = r.parses(ctx, [lo: r.lines[lo]]) {
+            // A document end before any document is an error of its own.
+            r.problems.append(Problem(line: lo + 1, path: "/", rule: p.rule, message: p.message + droppedNote, detail: p.detail))
+            r.lines[lo] = "#"
+            lo += 1
+            continue
+        }
         if !t.isEmpty && !t.hasPrefix("#") && !t.hasPrefix("%") && !t.hasPrefix("---") { break }
         if !t.isEmpty && !t.hasPrefix("#") { ctx[lo] = r.lines[lo] }
         lo += 1
     }
+    let (hi, second) = r.firstDocument(ctx, lo)
     // A line indented with a tab is read by no YAML parser; it is left out.
-    for (i, l) in r.lines.enumerated() where l.hasPrefix("\t") && !l.trimmingCharacters(in: .whitespaces).isEmpty {
+    for (i, l) in r.lines.enumerated() where i < hi && l.hasPrefix("\t") && !l.trimmingCharacters(in: .whitespaces).isEmpty {
         r.problems.append(Problem(line: i + 1, path: "/", rule: "yaml_syntax", message: tabNote + droppedNote))
         r.lines[i] = "#"
     }
-    let out = r.block(ctx, lo, r.lines.count, "", 0)
+    let out = r.block(ctx, lo, hi, "", 0)
     if r.problems.isEmpty { return nil }
+    if second > 0 {
+        r.problems.append(Problem(line: second, path: "/", rule: "yaml_syntax", message: secondNote))
+    }
     if out.isEmpty {
-        if !r.unread { return nil }
+        if !r.unread && second == 0 { return nil }
         // Nothing of the file is left, and each line not read is known. The
         // error of the file read whole can name another line.
         var doc = Doc()
-        doc.problems = r.problems
+        doc.problems = r.problems.map { p in
+            guard p.message.hasSuffix(droppedNote) else { return p }
+            return Problem(line: p.line, path: p.path, rule: p.rule, message: String(p.message.dropLast(droppedNote.count)), detail: p.detail)
+        }
         doc.held = r.held
         return doc
     }

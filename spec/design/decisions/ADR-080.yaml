@@ -57,7 +57,16 @@ decisions:
       A file can also hold only sections in which nothing could be read. It
       is then read as nothing too, with an error at each line that was not
       read. One error of the whole file could name another line, since a quote
-      that is not closed ends at the next quote.
+      that is not closed ends at the next quote. When nothing of a file is
+      read, no message says that its other entries are read.
+
+      A file holds one document. A line --- or ... after the first entry ends
+      that document. It is not an entry. When the first document is the one
+      that does not parse, only that document is read. A later document that
+      has content is a yaml_syntax error at its --- line, and nothing in it is
+      reported. When it has no --- line, the error is at its first line of
+      content. A marker with nothing after it adds no error. A line ... before
+      the first document is an error at its own line.
 
       An implementation file is read the same way. So its targets name their
       output folders, and document problems writes the problems file without
@@ -74,6 +83,10 @@ decisions:
       - every other line is read as a comment, and not rewritten;
       - a broken entry is read as no value at all;
       - every entry not read is an error at its line.
+
+      No value in YAML can hold a line that starts with --- or ... and then
+      ends or has a space (YAML 1.2.2, 9.1.2). So such a line always ends the
+      document, also when a quote before it is not closed.
 
       Indentation is how a block of YAML says where an entry ends. So it is
       the one boundary that both builds can find without a parser of their

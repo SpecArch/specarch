@@ -2152,6 +2152,8 @@ wrong type and inside a key the schema does not have. An entry in which
 nothing could be read is held. A section in which nothing could be read is
 left out, so it does not hide the same section of another file. When no
 section of the file is left, each line that was not read keeps its own error.
+A line `---` or `...` after the broken entry ends the document and is not read
+as an entry, and a second document is an error at its marker.
 The changes
 are in `internal/validate/file.go` and `internal/source/readable.go`, and in
 `Checker.swift` and `Readable.swift` of the Swift build.

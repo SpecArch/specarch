@@ -22,11 +22,17 @@ import (
 // error at its own line and at the pointer of the entry that holds it. When
 // nothing in that entry could be read, it is held or left out itself, since
 // it reads as empty and is not.
+//
+// A file holds one document. A line --- or ... after its first line ends it,
+// since no value of YAML can hold such a line at the start of a line. When
+// the first document is the one that does not parse, it alone is read, and a
+// document with content after it is an error at its marker.
 
 const (
 	tabNote     = "this line is indented with a tab, and YAML indents with spaces only; indent it with spaces"
 	heldNote    = "; the other entries of the file are read, and this one is kept by its name only until it parses"
 	droppedNote = "; the other entries of the file are read, and this one is left out until it parses"
+	secondNote  = "a file holds one YAML document; found a second"
 )
 
 type reader struct {
@@ -47,6 +53,15 @@ func readable(data []byte) *Doc {
 	// A directive or a document start before the first key is kept as it is.
 	for lo < len(r.lines) {
 		t := strings.TrimLeft(r.lines[lo], " ")
+		if isMarker(r.lines[lo]) && strings.HasPrefix(t, "...") {
+			// A document end before any document is an error of its own.
+			if p := r.parses(ctx, map[int]string{lo: r.lines[lo]}); p != nil {
+				r.problems = append(r.problems, Problem{Line: lo + 1, Path: "/", Rule: p.Rule, Message: p.Message + droppedNote, Detail: p.Detail})
+				r.lines[lo] = "#"
+				lo++
+				continue
+			}
+		}
 		if t != "" && !strings.HasPrefix(t, "#") && !strings.HasPrefix(t, "%") && !strings.HasPrefix(t, "---") {
 			break
 		}
@@ -55,23 +70,30 @@ func readable(data []byte) *Doc {
 		}
 		lo++
 	}
+	hi, second := r.firstDocument(ctx, lo)
 	// A line indented with a tab is read by no YAML parser; it is left out.
-	for i, l := range r.lines {
+	for i, l := range r.lines[:hi] {
 		if strings.HasPrefix(l, "\t") && strings.TrimSpace(l) != "" {
 			r.problems = append(r.problems, Problem{Line: i + 1, Path: "/", Rule: "yaml_syntax", Message: tabNote + droppedNote})
 			r.lines[i] = "#"
 		}
 	}
-	out := r.block(ctx, lo, len(r.lines), "", 0)
+	out := r.block(ctx, lo, hi, "", 0)
 	if len(r.problems) == 0 {
 		return nil
 	}
+	if second > 0 {
+		r.problems = append(r.problems, Problem{Line: second, Path: "/", Rule: "yaml_syntax", Message: secondNote})
+	}
 	if len(out) == 0 {
-		if !r.unread {
+		if !r.unread && second == 0 {
 			return nil
 		}
 		// Nothing of the file is left, and each line not read is known. The
 		// error of the file read whole can name another line.
+		for i := range r.problems {
+			r.problems[i].Message = strings.TrimSuffix(r.problems[i].Message, droppedNote)
+		}
 		return &Doc{Problems: r.problems, Held: r.held}
 	}
 	d, _ := parseWhole([]byte(r.masked(ctx, out)))
@@ -81,6 +103,52 @@ func readable(data []byte) *Doc {
 	d.Problems = append(r.problems, d.Problems...)
 	d.Held = r.held
 	return d
+}
+
+// firstDocument tells where the first document ends, when a marker ends it
+// and it does not parse on its own, and the line of the document with content
+// after it, 0 when there is none. Otherwise the error is not in the first
+// document, and the whole file is read.
+func (r *reader) firstDocument(ctx map[int]string, lo int) (end, second int) {
+	end = lo + 1
+	for end < len(r.lines) && !isMarker(r.lines[end]) {
+		end++
+	}
+	if end >= len(r.lines) {
+		return len(r.lines), 0
+	}
+	first := map[int]string{}
+	for i := lo; i < end; i++ {
+		first[i] = r.lines[i]
+	}
+	if r.parses(ctx, first) == nil {
+		return len(r.lines), 0
+	}
+	for i := end; i < len(r.lines); i++ {
+		l := r.lines[i]
+		if isMarker(l) {
+			if second == 0 && l[0] == '-' {
+				second = i + 1
+			}
+			l = l[3:]
+		} else if strings.HasPrefix(l, "%") {
+			continue
+		}
+		if t := strings.TrimSpace(l); t != "" && !strings.HasPrefix(t, "#") {
+			if second == 0 {
+				second = i + 1
+			}
+			return end, second
+		}
+	}
+	return end, 0
+}
+
+// isMarker tells whether a line starts or ends a document: --- or ... at its
+// start, alone or before a space.
+func isMarker(line string) bool {
+	return (strings.HasPrefix(line, "---") || strings.HasPrefix(line, "...")) &&
+		(len(line) == 3 || strings.ContainsAny(line[3:4], " \t\r"))
 }
 
 // masked is the file with the lines of every given map as they are given

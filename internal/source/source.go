@@ -64,7 +64,7 @@ func parseWhole(data []byte) (*Doc, bool) {
 	}
 	var extra yaml.Node
 	if err := dec.Decode(&extra); err == nil {
-		d.Problems = append(d.Problems, Problem{Line: extra.Line, Path: "/", Rule: "yaml_syntax", Message: "a file holds one YAML document; found a second"})
+		d.Problems = append(d.Problems, Problem{Line: extra.Line, Path: "/", Rule: "yaml_syntax", Message: secondNote})
 		return d, false
 	} else if !errors.Is(err, io.EOF) {
 		d.Problems = append(d.Problems, syntaxProblem(data, err))

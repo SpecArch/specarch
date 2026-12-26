@@ -449,6 +449,9 @@ instead.
    cannot be told is reported at the entry that holds it. That entry is held
    too when nothing in it could be read. A file that holds only sections in
    which nothing could be read has one error at each line that was not read.
+   A line `---` or `...` ends the document and is not an entry. When the
+   first document is the broken one, a second document with content is one
+   error at its `---`, and nothing in it is reported.
    So one broken entry
    stops causing errors in every file that refers to it. An implementation
    file with a broken entry still names its output folders. The message is

@@ -132,7 +132,7 @@ func parseWhole(_ text: String) -> (Doc, Bool) {
         return (doc, false)
     }
     if nodes.count > 1 {
-        doc.problems.append(Problem(line: nodes[1].mark?.line ?? 1, path: "/", rule: "yaml_syntax", message: "a file holds one YAML document; found a second"))
+        doc.problems.append(Problem(line: nodes[1].mark?.line ?? 1, path: "/", rule: "yaml_syntax", message: secondNote))
         return (doc, false)
     }
     let root = convert(first, shifts)

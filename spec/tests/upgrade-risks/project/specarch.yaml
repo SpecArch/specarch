@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../../../../schema/specarch-design-0.3.schema.json
+specarch: "0.3"
+info: { title: Library desk, version: 1.0.0 }
+stakeholders:
+  owner: { description: The product owner. }
+stakeholdersComplete: { by: owner, date: "2026-11-01" }
+
+# The owner reads this list at each release.
+x-risks:
+  RISK-1:
+    risk: "A file of others holds bad code"
+    can-happen: "The bad code reads the loans of a member."
+    # The desk owns these two.
+    against-it: "The desk keeps its own copy of each file, with a checksum."
+    watch: The clerk compares the checksums, one time each month. # after the backup
+    if-it-happens: "1. Stop the release that holds the file. 2. Put the file back from git. 3. Correct, and read again."
+    state: reduced
+    decisions: [ADR-001]
+    x-verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8" }
+  RISK-2: { risk: The printer stops, can-happen: 'The clerk cannot print a receipt.', against-it: The library buys a second printer, if-it-happens: Write the receipt by hand., state: open, x-room: desk }
+  RISK-3:
+    risk: >
+      The library moves
+      to another building.
+    can-happen: The address in each reminder is wrong.
+    against-it: |
+      The page shows the "new" address.
+    if-it-happens: |
+      1. Correct the page.
+      2. Tell the members.
+    state: closed
+    # Read again when the lease ends.
+
+decisions:
+  ADR-001:
+    title: Keep a copy of each file
+    status: accepted
+    date: "2026-11-01"
+    context: The page uses files of others.
+    decision: The desk keeps a copy.
+    why: A copy does not change by itself.
+    consequences: Each new version is copied by hand.

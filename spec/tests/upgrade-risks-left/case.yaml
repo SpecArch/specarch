@@ -1,0 +1,16 @@
+arguments: [upgrade, .]
+exitStatus: 1
+standardOutput: |+
+  specarch.yaml:16:1: error: /x-risks: schema: question Q-1 blocks a risk by its place under x-risks, so specarch upgrade does not change x-risks to risks; take that place out of the question's blocks, and name the risk under risks after the upgrade [schema@specarch.yaml#/x-risks]
+  specarch.yaml:16:1: error: /x-risks: schema: the specification has risks too, so specarch upgrade does not change x-risks to risks; move each risk of x-risks there and take x-risks out [schema@specarch.yaml#/x-risks]
+  specarch.yaml:17:3: error: /x-risks/R-1: schema: R-1 is not the ID of a risk, so specarch upgrade does not change x-risks to risks; write it as RISK- and a number, such as RISK-1 [schema@specarch.yaml#/x-risks/R-1]
+  specarch.yaml:18:3: error: /x-risks/RISK-1: schema: RISK-1 does not hold the keys of a risk, so specarch upgrade does not change x-risks to risks; write it with risk, can-happen and state [schema@specarch.yaml#/x-risks/RISK-1]
+  specarch.yaml:19:3: error: /x-risks/RISK-2: schema: RISK-2 has no can-happen, so specarch upgrade does not change x-risks to risks; add it [schema@specarch.yaml#/x-risks/RISK-2]
+  specarch.yaml:21:5: error: /x-risks/RISK-2/severity: schema: severity is not a key of a risk under x-risks, so specarch upgrade does not change x-risks to risks; use risk, can-happen, against-it, watch, if-it-happens, state, decisions or x-verified [schema@specarch.yaml#/x-risks/RISK-2/severity]
+  specarch.yaml:22:12: error: /x-risks/RISK-2/state: schema: state of RISK-2 is done, so specarch upgrade does not change x-risks to risks; write open, reduced, accepted, closed or happened [schema@specarch.yaml#/x-risks/RISK-2/state]
+  specarch.yaml:23:16: error: /x-risks/RISK-2/decisions: schema: decisions of RISK-2 is not a list of IDs, each given once, so specarch upgrade does not change x-risks to risks; write it as a list such as [ADR-001] [schema@specarch.yaml#/x-risks/RISK-2/decisions]
+  specarch.yaml:24:5: error: /x-risks/RISK-2/against-it: schema: against-it of RISK-2 is not one text, so specarch upgrade does not change x-risks to risks; write it as one text [schema@specarch.yaml#/x-risks/RISK-2/against-it]
+  specarch.yaml:25:5: error: /x-risks/RISK-2/x-verified: schema: x-verified of RISK-2 is not a tick, so specarch upgrade does not change x-risks to risks; write it with by, name, at and text, or take it out [schema@specarch.yaml#/x-risks/RISK-2/x-verified]
+  specarch.yaml:26:3: error: /x-risks/RISK-3: schema: the text of RISK-3 cannot be changed without losing a part of it, so specarch upgrade does not change x-risks to risks; write each of its texts on one line, with no comment inside [schema@specarch.yaml#/x-risks/RISK-3]
+standardError: |+
+  specarch upgrade: 0 changes made in 0 files, 11 steps left to the author

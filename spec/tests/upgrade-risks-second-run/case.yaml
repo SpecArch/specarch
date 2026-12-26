@@ -1,0 +1,5 @@
+arguments: [upgrade, project]
+exitStatus: 0
+standardOutput: ""
+standardError: |+
+  specarch upgrade: 0 changes made in 0 files, 0 steps left to the author

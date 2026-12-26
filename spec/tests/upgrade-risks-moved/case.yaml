@@ -1,0 +1,30 @@
+arguments: [upgrade, project]
+exitStatus: 0
+standardOutput: |+
+  project/specarch.yaml:7:1: x-risks -> risks in project/requirements/risks/risks.yaml
+  project/specarch.yaml:9:5: risk -> statement
+  project/specarch.yaml:10:5: can-happen -> effect
+  project/specarch.yaml:12:5: against-it -> mitigations
+  project/specarch.yaml:12:17: "The desk keeps its own copy of each file, with a checksum." -> [{ statement: "The desk keeps its own copy of each file, with a checksum." }]
+  project/specarch.yaml:13:12: The clerk compares the checksums, one time each month. -> [{ statement: "The clerk compares the checksums, one time each month." }]
+  project/specarch.yaml:14:5: if-it-happens -> scenario
+  project/specarch.yaml:14:20: "1. Stop the release that holds the file. 2. Put the file back from git. 3. Correct, and read again." -> ["Stop the release that holds the file.", "Put the file back from git.", "Correct, and read again."]
+  project/specarch.yaml:15:5: state -> status
+  project/specarch.yaml:16:5: decisions -> from
+  project/specarch.yaml:17:5: x-verified -> verified
+  project/specarch.yaml:18:13: risk -> statement
+  project/specarch.yaml:18:38: can-happen -> effect
+  project/specarch.yaml:18:87: against-it -> mitigations
+  project/specarch.yaml:18:99: The library buys a second printer -> [{ statement: "The library buys a second printer" }]
+  project/specarch.yaml:18:134: if-it-happens -> scenario
+  project/specarch.yaml:18:149: Write the receipt by hand. -> ["Write the receipt by hand."]
+  project/specarch.yaml:18:177: state -> status
+  project/specarch.yaml:20:5: risk -> statement
+  project/specarch.yaml:23:5: can-happen -> effect
+  project/specarch.yaml:24:5: against-it -> mitigations
+  project/specarch.yaml:24:17: |\n      The page shows the "new" address. -> [{ statement: "The page shows the \"new\" address." }]
+  project/specarch.yaml:26:5: if-it-happens -> scenario
+  project/specarch.yaml:26:20: |\n      1. Correct the page.\n      2. Tell the members. -> ["Correct the page.", "Tell the members."]
+  project/specarch.yaml:29:5: state -> status
+standardError: |+
+  specarch upgrade: 25 changes made in 2 files, 0 steps left to the author

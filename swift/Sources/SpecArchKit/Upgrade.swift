@@ -1,8 +1,8 @@
 import Foundation
 
 // specarch upgrade (docs/meta-model-1.0.0.md): what moving one file to the
-// newest version of its format changes, its version line, its editor hint
-// and the keys 1.0.0 renamed, each an edit of the text at the line and
+// newest version of its format changes, its version line, its editor hint,
+// the keys 1.0.0 renamed and the risks (UpgradeRisks.swift), each an edit of the text at the line and
 // column the parser gives. internal/upgrade and cmd/specarch/upgrade.go in
 // the Go build.
 
@@ -32,11 +32,20 @@ struct UpgradeChange {
     let old: String
     let new: String
     let offset: Int // in bytes, from the file's start
+    var into = "" // the file the text moves to, when it leaves this one
 
-    var description: String { "\(file):\(line):\(column): \(old) -> \(new)" }
+    /// The change as upgrade prints it, on one line.
+    var description: String {
+        let one = old.replacingOccurrences(of: "\r\n", with: "\\n").replacingOccurrences(of: "\n", with: "\\n")
+        return "\(file):\(line):\(column): \(one) -> \(new)" + (into.isEmpty ? "" : " in " + into)
+    }
+
+    func moved(by n: Int) -> UpgradeChange {
+        UpgradeChange(file: file, line: line, column: column, old: old, new: new, offset: offset + n, into: into)
+    }
 }
 
-private let hintPrefix = "# yaml-language-server: $schema="
+let hintPrefix = "# yaml-language-server: $schema="
 private let schemaFilePattern = try! NSRegularExpression(pattern: #"(specarch-(?:design|fragment-[a-z]+|implementation|record|idiom|estate))-(0\.[0-9]+)(\.schema\.json)$"#)
 private let releaseURLPattern = try! NSRegularExpression(pattern: #"^(https://raw\.githubusercontent\.com/SpecArch/specarch/)([^/]+)(/schema/)"#)
 
@@ -75,7 +84,12 @@ func upgradeChanges(_ path: String, _ rel: String, _ data: [UInt8], _ kind: Upgr
             if let c = keyChange(path, data, o.node, oldVerifiedKey, verifiedKey) { out.append(c) }
         }
     }
-    return out.enumerated().sorted { ($0.element.offset, $0.offset) < ($1.element.offset, $1.offset) }.map(\.element)
+    return inOrder(out)
+}
+
+/// The changes of one file in the order they appear in it.
+private func inOrder(_ changes: [UpgradeChange]) -> [UpgradeChange] {
+    changes.enumerated().sorted { ($0.element.offset, $0.offset) < ($1.element.offset, $1.offset) }.map(\.element)
 }
 
 /// Whether the version line n moves to 1.0.0: a string on an earlier
@@ -176,7 +190,7 @@ private func scalarChange(_ path: String, _ data: [UInt8], _ n: YNode, _ value: 
 /// Renames the key old of the mapping obj to key, keeping its quoting,
 /// unless obj gives both: that is a step left to the author, reported by
 /// validate.
-private func keyChange(_ path: String, _ data: [UInt8], _ obj: YNode?, _ old: String, _ key: String) -> UpgradeChange? {
+func keyChange(_ path: String, _ data: [UInt8], _ obj: YNode?, _ old: String, _ key: String) -> UpgradeChange? {
     guard let obj, let k = obj.key(old), obj.child(key) == nil, let at = offsetOf(data, k.line, k.column) else { return nil }
     let text = scalarToken(data, at)
     guard text == old || text == "\"" + old + "\"" || text == "'" + old + "'" else {
@@ -344,6 +358,8 @@ func runUpgrade(_ args: [String], _ stdout: TextSink, _ stderr: TextSink) -> Int
     var left: [Diagnostic] = []
     var byFile: [String: [UpgradeChange]] = [:]
     var data: [String: [UInt8]] = [:]
+    var moves: [String: RiskMove] = [:]
+    var targets: [String: String] = [:] // the files the risks move to, by root file
     for f in files {
         let d: [UInt8]
         do { d = Array(try readFile(f.path)) } catch {
@@ -351,8 +367,19 @@ func runUpgrade(_ args: [String], _ stdout: TextSink, _ stderr: TextSink) -> Int
             return 2
         }
         let rel = relSlash(f.dir, f.path)
-        let cs = upgradeChanges(f.path, rel, d, f.kind, programVersion, f.current)
-        for st in upgradeLeftTicks(rel, d, f.kind, f.current) {
+        var cs = upgradeChanges(f.path, rel, d, f.kind, programVersion, f.current)
+        var leftHere = upgradeLeftTicks(rel, d, f.kind, f.current)
+        if let s = f.spec, f.current {
+            let place = riskPlace(s)
+            let (move, steps) = upgradeRisks(f.path, d, place)
+            leftHere += steps
+            if let move {
+                cs = inOrder(cs + move.changes)
+                moves[f.path] = move
+                if !place.target.isEmpty { targets[f.path] = place.target }
+            }
+        }
+        for st in leftHere {
             var l = [Diagnostic(file: f.path, line: st.line, column: st.column, severity: .error, path: st.pointer, rule: .schema, message: st.message)]
             Placer(dir: f.dir).place(&l)
             left += l
@@ -379,8 +406,20 @@ func runUpgrade(_ args: [String], _ stdout: TextSink, _ stderr: TextSink) -> Int
     if !dryRun {
         for f in files {
             guard let cs = byFile[f.path], let d = data[f.path] else { continue }
+            var text = applyUpgrade(d, cs)
+            if let target = targets[f.path], let move = moves[f.path] {
+                let (root, risks) = move.split(d, cs)
+                text = root
+                do {
+                    try FileManager.default.createDirectory(atPath: dirPath(target), withIntermediateDirectories: true)
+                    try Data(risks).write(to: URL(fileURLWithPath: target))
+                } catch {
+                    stderr.write("specarch upgrade: cannot write \(target): \(plainIOError(error))\n")
+                    return 2
+                }
+            }
             do {
-                try Data(applyUpgrade(d, cs)).write(to: URL(fileURLWithPath: f.path))
+                try Data(text).write(to: URL(fileURLWithPath: f.path))
             } catch {
                 stderr.write("specarch upgrade: cannot write \(f.path): \(plainIOError(error))\n")
                 return 2
@@ -388,7 +427,7 @@ func runUpgrade(_ args: [String], _ stdout: TextSink, _ stderr: TextSink) -> Int
         }
     }
     let verb = dryRun ? "to make" : "made"
-    stderr.write("specarch upgrade: \(count(changes.count, "change")) \(verb) in \(count(byFile.count, "file")), \(count(steps.count, "step")) left to the author\n")
+    stderr.write("specarch upgrade: \(count(changes.count, "change")) \(verb) in \(count(byFile.count + targets.count, "file")), \(count(steps.count, "step")) left to the author\n")
     if steps.contains(where: { $0.rule == .testCaseMissing || $0.rule == .testGoldenMissing }) {
         stderr.write("specarch upgrade: the tests the steps name are missing; specarch derive writes them\n")
     }
@@ -404,6 +443,24 @@ private struct UpgradeFile {
     let kind: UpgradeKind
     let current: Bool
     let dir: String
+    /// For a root file, its specification.
+    var spec: Spec?
+}
+
+/// Where the x-risks of a specification go: into the root file as risks, or
+/// into a file of the requirements stage when the root file lists it, since
+/// its sections then have no place in the root file.
+private func riskPlace(_ s: Spec) -> RiskPlace {
+    var place = RiskPlace()
+    place.hasRisks = s.root?.child("risks") != nil
+    for q in pairs(s.root?.child(questionsSection)) where items(q.value.child("blocks")).contains(where: { ($0.value + "/").hasPrefix("#/\(oldRisksKey)/") }) {
+        place.questions.append(q.key.value)
+    }
+    if s.listed("requirements") {
+        place.target = joinPath(joinPath(joinPath(s.dir, "requirements"), "risks"), "risks.yaml")
+        place.targetExists = (try? FileManager.default.attributesOfItem(atPath: place.target)) != nil
+    }
+    return place
 }
 
 /// Every file a specification is read from, with its kind: the root file,
@@ -417,9 +474,10 @@ private func specFiles(_ s: Spec) -> [UpgradeFile] {
     var paths = Set(s.files.values)
     for h in s.held { paths.insert(h.file) }
     for p in paths {
-        out.append(UpgradeFile(path: p, kind: cleanPath(p) == cleanPath(s.rootPath) ? .root : .fragment, current: current, dir: s.dir))
+        let isRoot = cleanPath(p) == cleanPath(s.rootPath)
+        out.append(UpgradeFile(path: p, kind: isRoot ? .root : .fragment, current: current, dir: s.dir, spec: isRoot ? s : nil))
     }
-    if !paths.contains(s.rootPath) { out.append(UpgradeFile(path: s.rootPath, kind: .root, current: current, dir: s.dir)) }
+    if !paths.contains(s.rootPath) { out.append(UpgradeFile(path: s.rootPath, kind: .root, current: current, dir: s.dir, spec: s)) }
     for impl in s.implementations { out += implementationFiles(impl.path, s.dir) }
     for r in s.records { out.append(UpgradeFile(path: r.path, kind: .record, current: true, dir: s.dir)) }
     return out

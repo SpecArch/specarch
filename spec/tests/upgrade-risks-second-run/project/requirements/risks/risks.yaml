@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../../../schema/specarch-fragment-requirements-1.0.schema.json
+risks:
+  RISK-1:
+    statement: "A file of others holds bad code"
+    effect: "The bad code reads the loans of a member."
+    # The desk owns these two.
+    mitigations: [{ statement: "The desk keeps its own copy of each file, with a checksum." }]
+    watch: [{ statement: "The clerk compares the checksums, one time each month." }] # after the backup
+    scenario: ["Stop the release that holds the file.", "Put the file back from git.", "Correct, and read again."]
+    status: reduced
+    from: [ADR-001]
+    verified: { by: owner, name: Sam Sample, at: "2026-12-25T23:50:00+07:00", text: "4c6b29bc4db8" }
+  RISK-2: { statement: The printer stops, effect: 'The clerk cannot print a receipt.', mitigations: [{ statement: "The library buys a second printer" }], scenario: ["Write the receipt by hand."], status: open, x-room: desk }
+  RISK-3:
+    statement: >
+      The library moves
+      to another building.
+    effect: The address in each reminder is wrong.
+    mitigations: [{ statement: "The page shows the \"new\" address." }]
+    scenario: ["Correct the page.", "Tell the members."]
+    status: closed
+    # Read again when the lease ends.

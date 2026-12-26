@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: upgrade
+level: system
+scenario: golden
+given: "a root file that lists the stage requirements and holds x-risks"
+when: "upgrade is run with --dry-run"
+then: "it prints the same changes, with the file the risks move to, writes nothing, and exits 0"
+verifies: [SA-158]

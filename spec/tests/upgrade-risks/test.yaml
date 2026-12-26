@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: upgrade
+level: system
+scenario: golden
+given: "a 0.3 root file with no stages whose x-risks holds three risks, in block and in flow form, with comments, a tick and texts of more than one line"
+when: "upgrade is run"
+then: "it moves the version line, writes risks in the place of x-risks with each key and text in its new form, keeps each comment, the tick and every other line, and exits 0"
+verifies: [SA-158]

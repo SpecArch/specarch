@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: upgrade
+level: system
+scenario: golden
+given: "a root file that lists the stage requirements and holds x-risks"
+when: "upgrade is run"
+then: "it moves the risks to requirements/risks/risks.yaml in their new form, with the editor hint of that file and the comments inside the block, leaves every other line of the root file, and exits 0"
+verifies: [SA-158]

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: upgrade
+level: system
+scenario: red
+covers: [exit 1]
+given: "a file with risks and x-risks, a question that blocks a risk under x-risks, and an x-risks with a wrong ID, a text in the place of a risk, a missing, an unknown and a wrong key, and a comment inside a text"
+when: "upgrade is run"
+then: "it changes nothing, names each step left to the author at its place, and exits 1"
+verifies: [SA-158]

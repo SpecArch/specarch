@@ -34,9 +34,9 @@ func Strip(rel string, data []byte) []byte {
 // ErrUnreadable is why nothing is written into a file with a syntax error.
 var ErrUnreadable = errors.New("the parser cannot read the file whole")
 
-// whole reports whether the parser read all of a file. A key given twice
+// Whole reports whether the parser read all of a file. A key given twice
 // and an unquoted date are the author's errors in a file that is read.
-func whole(doc *source.Doc) bool {
+func Whole(doc *source.Doc) bool {
 	return doc.Root != nil && !slices.ContainsFunc(doc.Problems, func(p source.Problem) bool {
 		return p.Rule != "duplicate_key" && p.Rule != "unquoted_date"
 	})
@@ -47,7 +47,7 @@ func whole(doc *source.Doc) bool {
 // It is an error when the text left does not hold exactly the rest.
 func without(rel string, data []byte, only map[string]bool, keys ...string) ([]byte, any, error) {
 	doc := source.Parse(data)
-	if !whole(doc) {
+	if !Whole(doc) {
 		return nil, nil, ErrUnreadable
 	}
 	var cuts [][2]int
@@ -83,7 +83,7 @@ func without(rel string, data []byte, only map[string]bool, keys ...string) ([]b
 	}
 	out = append(out, data[at:]...)
 	left := source.Parse(out)
-	if !whole(left) || !reflect.DeepEqual(left.Value, want) {
+	if !Whole(left) || !reflect.DeepEqual(left.Value, want) {
 		return nil, nil, errors.New("the text without the tick does not hold what the element holds")
 	}
 	return out, want, nil
@@ -131,7 +131,7 @@ func cutsOf(data []byte, n *yaml.Node, keys []string) ([][2]int, error) {
 			if len(bytes.Trim(data[line:start], " ")) > 0 {
 				return nil, errors.New("its key is not alone at the start of a line")
 			}
-			out = append(out, [2]int{line, blockEnd(data, start, start-line)})
+			out = append(out, [2]int{line, BlockEnd(data, start, start-line)})
 			continue
 		}
 		j := i
@@ -175,11 +175,11 @@ func keyAt(data []byte, k *yaml.Node) (int, bool) {
 	return at, text == k.Value || len(text) > 1 && (text[0] == '"' || text[0] == '\'')
 }
 
-// blockEnd is the end of the entry of a block mapping whose key starts at
+// BlockEnd is the end of the entry of a block mapping whose key starts at
 // an indentation: after its last line with content that is deeper, or a
 // list item at the same depth. Blank lines and comments after that belong
 // to what follows.
-func blockEnd(data []byte, start, indent int) int {
+func BlockEnd(data []byte, start, indent int) int {
 	lineEnd := func(at int) int {
 		if i := bytes.IndexByte(data[at:], '\n'); i >= 0 {
 			return at + i + 1
@@ -241,7 +241,7 @@ func flowEnd(data []byte, at int) int {
 func Write(rel string, data []byte, set map[string][]Tick) (out []byte, refused map[string]string) {
 	refused = map[string]string{}
 	doc := source.Parse(data)
-	if !whole(doc) {
+	if !Whole(doc) {
 		for p := range set {
 			refused[p] = ErrUnreadable.Error()
 		}

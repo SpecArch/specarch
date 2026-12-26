@@ -1,6 +1,6 @@
 // Package upgrade finds what moving one file to the newest version of its
 // format changes (docs/meta-model-1.0.0.md, specarch upgrade): its version
-// line, its editor hint and the keys 1.0.0 renamed. Each change is an edit
+// line, its editor hint, the keys 1.0.0 renamed and the risks (Risks). Each change is an edit
 // of the text at the line and column the parser gives, so the rest of the
 // file stays byte for byte as it was.
 package upgrade
@@ -54,12 +54,17 @@ type Change struct {
 	File         string
 	Line, Column int
 	Old, New     string
-	offset       int // in bytes, from the file's start
+	Into         string // the file the text moves to, when it leaves this one
+	offset       int    // in bytes, from the file's start
 }
 
-// String is the change as upgrade prints it.
+// String is the change as upgrade prints it, on one line.
 func (c Change) String() string {
-	return c.File + ":" + strconv.Itoa(c.Line) + ":" + strconv.Itoa(c.Column) + ": " + c.Old + " -> " + c.New
+	s := c.File + ":" + strconv.Itoa(c.Line) + ":" + strconv.Itoa(c.Column) + ": " + strings.NewReplacer("\r", "", "\n", `\n`).Replace(c.Old) + " -> " + c.New
+	if c.Into != "" {
+		s += " in " + c.Into
+	}
+	return s
 }
 
 const hintPrefix = "# yaml-language-server: $schema="
@@ -126,8 +131,13 @@ func Changes(path, rel string, data []byte, kind Kind, program string, specCurre
 			}
 		}
 	}
-	sort.SliceStable(out, func(i, j int) bool { return out[i].offset < out[j].offset })
+	Sort(out)
 	return out
+}
+
+// Sort puts the changes of one file in the order they appear in it.
+func Sort(changes []Change) {
+	sort.SliceStable(changes, func(i, j int) bool { return changes[i].offset < changes[j].offset })
 }
 
 // Moves reports whether the version line n moves to 1.0.0: a string on an
@@ -286,7 +296,7 @@ func keyChange(path string, data []byte, obj *yaml.Node, old, key string) (Chang
 }
 
 // Apply makes the changes of one file to its text. The changes are the
-// ones Changes gave for that text.
+// ones Changes and Risks gave for that text.
 func Apply(data []byte, changes []Change) []byte {
 	sorted := append([]Change(nil), changes...)
 	sort.Slice(sorted, func(i, j int) bool { return sorted[i].offset > sorted[j].offset })

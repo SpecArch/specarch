@@ -88,6 +88,12 @@ func ticksOf(_ element: YNode, _ key: String = verifiedKey) -> [Tick] {
     return tick(v, nil).map { [$0] } ?? []
 }
 
+/// Whether the value of a key is one tick or a list of nothing but ticks.
+func isTicks(_ element: YNode, _ key: String) -> Bool {
+    guard let v = element.child(key) else { return false }
+    return ticksOf(element, key).count == (v.kind == .sequence ? max(v.items.count, 1) : 1)
+}
+
 private func tick(_ n: YNode, _ index: Int?) -> Tick? {
     guard n.kind == .mapping else { return nil }
     for (k, v) in n.pairs {
@@ -135,11 +141,11 @@ func oldTicks(_ rel: String, _ root: YNode) -> [OldTick] {
     var seen: Set<[Int]> = []
     for e in elementsInFile(rel, root) where seen.insert([e.node.line, e.node.column]).inserted {
         // A second x-verified of one element is duplicate_key's.
-        if let k = e.node.key(oldVerifiedKey), let v = e.node.child(oldVerifiedKey) {
+        if let k = e.node.key(oldVerifiedKey) {
             var why = ""
             if e.node.child(verifiedKey) != nil {
                 why = "the element has \(verifiedKey) too, so specarch upgrade does not rename \(oldVerifiedKey); keep one of them"
-            } else if ticksOf(e.node, oldVerifiedKey).count != (v.kind == .sequence ? max(v.items.count, 1) : 1) {
+            } else if !isTicks(e.node, oldVerifiedKey) {
                 why = "\(oldVerifiedKey) is not a tick, so specarch upgrade does not rename it to \(verifiedKey); write it with by, a stakeholder, name, the person, at, a date and time with its time zone, and text, 12 hexadecimal digits, or take it out"
             }
             out.append(OldTick(key: k, node: e.node, pointer: pointer(e.tokens + [oldVerifiedKey]), why: why))
@@ -231,12 +237,12 @@ func stripTicks(_ rel: String, _ data: Data) -> Data {
 
 /// Whether the parser read all of a file. A key given twice and an unquoted
 /// date are the author's errors in a file that is read.
-private func isWhole(_ doc: Doc) -> Bool {
+func isWhole(_ doc: Doc) -> Bool {
     doc.root != nil && doc.problems.allSatisfy { $0.rule == Rule.duplicateKey.rawValue || $0.rule == Rule.unquotedDate.rawValue }
 }
 
 /// A YAML file's bytes, read at the places the parser gives.
-private struct YAMLBytes {
+struct YAMLBytes {
     let bytes: [UInt8]
     init(_ bytes: [UInt8]) { self.bytes = bytes }
 
@@ -311,7 +317,7 @@ private struct YAMLBytes {
     /// indentation: after its last line with content that is deeper, or a
     /// list item at the same depth. Blank lines and comments after that
     /// belong to what follows.
-    private func blockEnd(_ start: Int, _ indent: Int) -> Int {
+    func blockEnd(_ start: Int, _ indent: Int) -> Int {
         func lineEnd(_ at: Int) -> Int { bytes[at...].firstIndex(of: Self.newline).map { $0 + 1 } ?? bytes.count }
         func isBlank(_ b: UInt8) -> Bool { b == Self.space || (0x09...0x0D).contains(b) }
         var end = lineEnd(start), at = end

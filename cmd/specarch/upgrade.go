@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -25,11 +26,13 @@ type upgradeFile struct {
 	current bool
 	// dir is the folder the ids of its problems name it from.
 	dir string
+	// spec is, for a root file, its specification.
+	spec *spec.Spec
 }
 
 // runUpgrade moves each specification given, and every file it is read
-// from, to 1.0.0: the version lines, the editor hints and the renamed keys,
-// edited in place. With --dry-run it writes nothing. A step it cannot take
+// from, to 1.0.0: the version lines, the editor hints, the renamed keys
+// and the risks, edited in place. With --dry-run it writes nothing. A step it cannot take
 // is printed as a problem line, and exits 1.
 func runUpgrade(args []string, stdout, stderr io.Writer) int {
 	dryRun := false
@@ -101,7 +104,7 @@ func runUpgrade(args []string, stdout, stderr io.Writer) int {
 		}
 	}
 	for _, e := range estates {
-		add(upgradeFile{e, upgrade.Estate, true, filepath.Dir(e)})
+		add(upgradeFile{path: e, kind: upgrade.Estate, current: true, dir: filepath.Dir(e)})
 	}
 	for _, i := range impls {
 		for _, f := range implementationFiles(i, filepath.Dir(i)) {
@@ -119,6 +122,8 @@ func runUpgrade(args []string, stdout, stderr io.Writer) int {
 	var left []validate.Diagnostic
 	byFile := map[string][]upgrade.Change{}
 	data := map[string][]byte{}
+	moves := map[string]*upgrade.RiskMove{}
+	targets := map[string]string{} // the files the risks move to, by root file
 	for _, f := range files {
 		d, err := os.ReadFile(f.path)
 		if err != nil {
@@ -132,7 +137,18 @@ func runUpgrade(args []string, stdout, stderr io.Writer) int {
 		}
 		rel = filepath.ToSlash(rel)
 		cs := upgrade.Changes(filepath.ToSlash(f.path), rel, d, f.kind, version, f.current)
-		for _, st := range upgrade.LeftTicks(rel, d, f.kind, f.current) {
+		leftHere := upgrade.LeftTicks(rel, d, f.kind, f.current)
+		if f.spec != nil && f.current {
+			place, target := riskPlace(f.spec)
+			move, steps := upgrade.Risks(filepath.ToSlash(f.path), d, place)
+			leftHere = append(leftHere, steps...)
+			if move != nil {
+				cs = append(cs, move.Changes...)
+				upgrade.Sort(cs)
+				moves[f.path], targets[f.path] = move, target
+			}
+		}
+		for _, st := range leftHere {
 			l := []validate.Diagnostic{{File: f.path, Line: st.Line, Column: st.Column, Severity: validate.Error, Path: st.Pointer, Rule: validate.RuleSchema, Message: st.Message}}
 			(&validate.Placer{Dir: f.dir}).Place(l)
 			left = append(left, l...)
@@ -164,11 +180,26 @@ func runUpgrade(args []string, stdout, stderr io.Writer) int {
 			if len(cs) == 0 {
 				continue
 			}
+			text := data[f.path]
+			if target := targets[f.path]; target != "" {
+				var risks []byte
+				text, risks = moves[f.path].Split(text, cs)
+				err := os.MkdirAll(filepath.Dir(target), 0o755)
+				if err == nil {
+					err = os.WriteFile(target, risks, 0o644)
+				}
+				if err != nil {
+					fmt.Fprintf(stderr, "specarch upgrade: cannot write %s: %s\n", target, spec.PlainIOError(err))
+					return 2
+				}
+			} else {
+				text = upgrade.Apply(text, cs)
+			}
 			mode := os.FileMode(0o644)
 			if info, err := os.Stat(f.path); err == nil {
 				mode = info.Mode().Perm()
 			}
-			if err := os.WriteFile(f.path, upgrade.Apply(data[f.path], cs), mode); err != nil {
+			if err := os.WriteFile(f.path, text, mode); err != nil {
 				fmt.Fprintf(stderr, "specarch upgrade: cannot write %s: %s\n", f.path, spec.PlainIOError(err))
 				return 2
 			}
@@ -178,7 +209,13 @@ func runUpgrade(args []string, stdout, stderr io.Writer) int {
 	if dryRun {
 		verb = "to make"
 	}
-	fmt.Fprintf(stderr, "specarch upgrade: %s %s in %s, %s left to the author\n", plural(len(changes), "change"), verb, plural(len(byFile), "file"), plural(len(steps), "step"))
+	written := len(byFile)
+	for _, t := range targets {
+		if t != "" {
+			written++
+		}
+	}
+	fmt.Fprintf(stderr, "specarch upgrade: %s %s in %s, %s left to the author\n", plural(len(changes), "change"), verb, plural(written, "file"), plural(len(steps), "step"))
 	for _, d := range steps {
 		if d.Rule == validate.RuleTestCaseMissing || d.Rule == validate.RuleTestGoldenMissing {
 			fmt.Fprintln(stderr, "specarch upgrade: the tests the steps name are missing; specarch derive writes them")
@@ -212,27 +249,54 @@ func specFiles(s *spec.Spec) []upgradeFile {
 		if filepath.Clean(p) == filepath.Clean(s.RootFile) {
 			kind = upgrade.Root
 		}
-		out = append(out, upgradeFile{p, kind, current, s.Dir})
+		f := upgradeFile{path: p, kind: kind, current: current, dir: s.Dir}
+		if kind == upgrade.Root {
+			f.spec = s
+		}
+		out = append(out, f)
 	}
 	if !paths[s.RootFile] {
-		out = append(out, upgradeFile{s.RootFile, upgrade.Root, current, s.Dir})
+		out = append(out, upgradeFile{path: s.RootFile, kind: upgrade.Root, current: current, dir: s.Dir, spec: s})
 	}
 	for _, impl := range s.Implementations {
 		out = append(out, implementationFiles(impl.Path, s.Dir)...)
 	}
 	for _, r := range s.Records {
-		out = append(out, upgradeFile{r.Path, upgrade.Record, true, s.Dir})
+		out = append(out, upgradeFile{path: r.Path, kind: upgrade.Record, current: true, dir: s.Dir})
 	}
 	return out
+}
+
+// riskPlace is where the x-risks of a specification go: into the root file
+// as risks, or into a file of the requirements stage when the root file
+// lists it, since its sections then have no place in the root file. target
+// is that file.
+func riskPlace(s *spec.Spec) (place upgrade.RiskPlace, target string) {
+	place.HasRisks = source.Child(s.Root, "risks") != nil
+	for _, p := range source.Pairs(source.Child(s.Root, spec.QuestionsSection)) {
+		for _, b := range source.Items(source.Child(p.Value, "blocks")) {
+			if strings.HasPrefix(b.Value+"/", "#/"+upgrade.OldRisks+"/") {
+				place.Questions = append(place.Questions, p.Key.Value)
+				break
+			}
+		}
+	}
+	if slices.Contains(s.Stages, "requirements") {
+		target = filepath.Join(s.Dir, "requirements", "risks", "risks.yaml")
+		place.Target = filepath.ToSlash(target)
+		_, err := os.Lstat(target)
+		place.TargetExists = err == nil
+	}
+	return place, target
 }
 
 // implementationFiles is an implementation file and the idioms in the
 // idioms/ folder beside it, whose problems' ids name them from dir.
 func implementationFiles(path, dir string) []upgradeFile {
-	out := []upgradeFile{{path, upgrade.Implementation, true, dir}}
+	out := []upgradeFile{{path: path, kind: upgrade.Implementation, current: true, dir: dir}}
 	idioms, _ := filepath.Glob(filepath.Join(filepath.Dir(path), "idioms", "*"+validate.IdiomSuffix))
 	for _, i := range idioms {
-		out = append(out, upgradeFile{i, upgrade.Idiom, true, dir})
+		out = append(out, upgradeFile{path: i, kind: upgrade.Idiom, current: true, dir: dir})
 	}
 	return out
 }

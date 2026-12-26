@@ -1,0 +1,32 @@
+arguments: [upgrade, project]
+exitStatus: 0
+standardOutput: |+
+  project/specarch.yaml:1:33: ../../../../schema/specarch-design-0.3.schema.json -> ../../../../schema/specarch-design-1.0.schema.json
+  project/specarch.yaml:2:11: "0.3" -> "1.0.0"
+  project/specarch.yaml:9:1: x-risks -> risks
+  project/specarch.yaml:11:5: risk -> statement
+  project/specarch.yaml:12:5: can-happen -> effect
+  project/specarch.yaml:14:5: against-it -> mitigations
+  project/specarch.yaml:14:17: "The desk keeps its own copy of each file, with a checksum." -> [{ statement: "The desk keeps its own copy of each file, with a checksum." }]
+  project/specarch.yaml:15:12: The clerk compares the checksums, one time each month. -> [{ statement: "The clerk compares the checksums, one time each month." }]
+  project/specarch.yaml:16:5: if-it-happens -> scenario
+  project/specarch.yaml:16:20: "1. Stop the release that holds the file. 2. Put the file back from git. 3. Correct, and read again." -> ["Stop the release that holds the file.", "Put the file back from git.", "Correct, and read again."]
+  project/specarch.yaml:17:5: state -> status
+  project/specarch.yaml:18:5: decisions -> from
+  project/specarch.yaml:19:5: x-verified -> verified
+  project/specarch.yaml:20:13: risk -> statement
+  project/specarch.yaml:20:38: can-happen -> effect
+  project/specarch.yaml:20:87: against-it -> mitigations
+  project/specarch.yaml:20:99: The library buys a second printer -> [{ statement: "The library buys a second printer" }]
+  project/specarch.yaml:20:134: if-it-happens -> scenario
+  project/specarch.yaml:20:149: Write the receipt by hand. -> ["Write the receipt by hand."]
+  project/specarch.yaml:20:177: state -> status
+  project/specarch.yaml:22:5: risk -> statement
+  project/specarch.yaml:25:5: can-happen -> effect
+  project/specarch.yaml:26:5: against-it -> mitigations
+  project/specarch.yaml:26:17: |\n      The page shows the "new" address. -> [{ statement: "The page shows the \"new\" address." }]
+  project/specarch.yaml:28:5: if-it-happens -> scenario
+  project/specarch.yaml:28:20: |\n      1. Correct the page.\n      2. Tell the members. -> ["Correct the page.", "Tell the members."]
+  project/specarch.yaml:31:5: state -> status
+standardError: |+
+  specarch upgrade: 27 changes made in 1 file, 0 steps left to the author

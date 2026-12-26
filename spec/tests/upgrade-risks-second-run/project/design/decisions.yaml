@@ -1,0 +1,9 @@
+decisions:
+  ADR-001:
+    title: Keep a copy of each file
+    status: accepted
+    date: "2026-11-01"
+    context: The page uses files of others.
+    decision: The desk keeps a copy.
+    why: A copy does not change by itself.
+    consequences: Each new version is copied by hand.

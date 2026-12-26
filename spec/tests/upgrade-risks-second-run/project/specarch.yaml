@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../../../../schema/specarch-design-1.0.schema.json
+specarch: "1.0.0"
+info: { title: Library desk, version: 1.0.0 }
+stages: [requirements, design]
+
+# The owner reads this list at each release.

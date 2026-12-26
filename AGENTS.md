@@ -87,7 +87,14 @@ situation.
    scenario names. The requirements and techspec documents show the
    scenarios by topic with a sequence diagram. A test names the scenarios it
    proves under proves.
-6. Write the text of a specification in Simplified Technical English, the
+6. Write each thing that can go wrong as a risk under risks, keyed RISK-n.
+   Give its statement, effect and status, what is done against it under
+   mitigations, how it is watched, and the steps to take when it happens
+   under scenario. validate warns of a risk with a gap. `specarch document
+   risks` writes the list that people read at each release. The mark !
+   stands at a risk that no person has read and promised to act on. Only
+   that person's word runs `specarch verify`, which takes the mark away.
+7. Write the text of a specification in Simplified Technical English, the
    default writing standard. Use up to 20 words in a sentence of an
    instruction and 25 in a description. An instruction is a step's action or
    check. Put one idea in each sentence. Use the active voice, the simple
@@ -103,38 +110,38 @@ situation.
    `[ste, bits]` checks each text by the standard of its language.
    `info.writingStandard: none` turns the check off. "The writing standard"
    in docs/conventions.md has the rules.
-7. A sprint follows one flow of phases, and each hands the next what it
+8. A sprint follows one flow of phases, and each hands the next what it
    reads. The phases are the business requirements (intent, stakeholders,
    needs), the requirements and the technical specification (design and
    decisions). Then come the code (implementation files and generate), the
    tests and the deployment (deployment, commissioning, operation). A change
    request from acceptance starts the next sprint at the phase it concerns.
    docs/sdlc.md names each phase's files and commands.
-8. Run `specarch gaps <folder>` for the open questions and what each holds
+9. Run `specarch gaps <folder>` for the open questions and what each holds
    up. Then ask: `specarch gaps --next <folder>` gives the one question to
    put next. Put it to the stakeholder it names with two to five options.
    Explain each with its consequences and recommend one. Record the answer
    with `specarch decide`, and run `gaps --next` again. `specarch help
    asking` is the procedure.
-9. Record what a stakeholder said in a meeting, chat, email or call with
-   `specarch log <folder>`. Give who, when, how, what and the words as
-   options. It writes the communication record beside the specification. It
-   prints a line per missing option, saying what to ask the analyst. It
-   guesses nothing. For an answer it prints the `specarch decide --record`
-   line. `specarch help asking` has the procedure.
-10. Write what people read with `specarch document <target> --out <folder>
+10. Record what a stakeholder said in a meeting, chat, email or call with
+    `specarch log <folder>`. Give who, when, how, what and the words as
+    options. It writes the communication record beside the specification. It
+    prints a line per missing option, saying what to ask the analyst. It
+    guesses nothing. For an answer it prints the `specarch decide --record`
+    line. `specarch help asking` has the procedure.
+11. Write what people read with `specarch document <target> --out <folder>
     <folder>`. The targets are techspec, requirements, problems, questions,
     manual and others. Once the owner has read them, they record the
     approval with `specarch approve`.
-11. Write code with `specarch generate <target> <folder>`. It refuses an
+12. Write code with `specarch generate <target> <folder>`. It refuses an
     unapproved specification unless `--unapproved` makes the output a draft.
     `--dry-run` lists what it would write. `--check` fails when the files on
     disk differ, so run it before each commit and in CI.
-12. For an existing system, run `specarch extract <source>` once per surface
+13. For an existing system, run `specarch extract <source>` once per surface
     (documents, database, router, code). Then `specarch merge` the trees,
     and validate and gaps. `specarch check` compares the specification with
     the code's own tables later.
-13. When a release moves the formats, `specarch upgrade --dry-run <folder>`
+14. When a release moves the formats, `specarch upgrade --dry-run <folder>`
     lists the changes and the steps left to the author. `specarch upgrade
     <folder>` makes them.
 
@@ -259,7 +266,8 @@ Error codes of --json:
   exit 0: the approval was recorded. A warning goes to standard error when
   no role has confirmed that the stakeholder list is complete
   (stakeholdersComplete). Another goes there when no session is named.
-  exit 1: refused. The specification has errors or open questions, or the
+  exit 1: refused. The specification has errors or open questions, or an
+  open risk of high impact that info.refusesOpenHighRisks refuses, or the
   stakeholder is unknown or was never heard. Or the session is not a record
   that lists the stakeholder. Or no document is configured, or a document is
   not current.

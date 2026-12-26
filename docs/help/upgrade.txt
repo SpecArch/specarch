@@ -8,10 +8,12 @@ specarch upgrade.
   specarch upgrade <folder>             make the changes
 
 It rewrites only the version lines, editor hints and renamed keys, in
-place. It renames an element's x-verified to verified and keeps what it
-says. It keeps comments, order and quoting byte for byte. What it
-cannot do mechanically it lists as a step left to the author, one
-problem line each, and exits 1. A second run changes nothing.
+place. It renames an element's x-verified to verified and keeps what
+it says. It changes x-risks to risks, in a file of its own when the
+specification lists the stage requirements. It keeps comments, order
+and quoting byte for byte. What it cannot do mechanically it lists as
+a step left to the author, one problem line each, and exits 1. A
+second run changes nothing.
 
 Writing a file changes the specification, so an approval of it no longer
 holds: approve again after reading the documents.

@@ -12,7 +12,7 @@ file `specarch.yaml`, and one folder per life-cycle stage it keeps.
     spec/
       specarch.yaml                  the root: specarch, info, stages, sources
       specarch.md                    the hand-written explanation, with generated regions
-      requirements/                  problem, goals, outOfScope, qualityGoals, stakeholders, stakeholdersComplete, needs, requirements, glossary, assumptions, constraints
+      requirements/                  problem, goals, outOfScope, qualityGoals, stakeholders, stakeholdersComplete, needs, requirements, glossary, assumptions, constraints, risks
       design/                        enums, entities, permissions, roles, paths, commands, channels, pages, algorithms, decisions
       implementation/<stack>/        <name>.<stack>.specarch-implementation.yaml, and its .md when it needs one
       tests/<name>/                  test.yaml, and the scenario's own input and expected-output files
@@ -651,6 +651,80 @@ tick is not part of what is approved or locked, so it voids no approval and
 no scope lock. `specarch diff` does not compare ticks. `specarch upgrade`
 renames an `x-verified` that holds a tick to `verified`.
 
+## Risks
+
+A risk is what can go wrong with the project or with the design. The section
+`risks` of the requirements stage holds each one, keyed `RISK-` and a number
+(ADR-263):
+
+    risks:
+      RISK-2:
+        statement: A late fee is wrong by a cent.
+        effect: A member pays too much, and the library loses the trust of its members.
+        mitigations:
+          - statement: The system carries each amount as a decimal string and never as a float.
+            decision: ADR-002
+        watch:
+          - statement: The library board compares ten fees with the policy sheet each year.
+        scenario:
+          - The librarian waives the difference and tells the member.
+          - The library's IT staff find each other loan with a wrong fee.
+        status: reduced
+        from: [LIB-5]
+        likelihood: low
+        impact: high
+
+- `statement` says what can go wrong, and `effect` says what can happen
+  then. Both are required, and so is `status`.
+- `mitigations` lists what is done against the risk. An entry can name the
+  `decision`, `requirement`, `test`, `monitor` or `job` that does it.
+- `watch` lists how the risk is watched and how often. An entry can name a
+  `job` or a `monitor`.
+- `scenario` lists the steps to take when the risk happens, in order. It is
+  not a scenario of the section `scenarios`.
+- `from` lists the decisions, assumptions, constraints and requirements that
+  the risk comes from.
+- `acceptedBy` names the stakeholder who accepts the risk.
+- `likelihood` and `impact` are `low`, `medium` or `high`.
+
+| Status | Meaning |
+|---|---|
+| `open` | nothing works against the risk yet |
+| `reduced` | the mitigations work, and the risk is smaller |
+| `accepted` | a stakeholder takes the risk as it is |
+| `closed` | the risk can no longer happen |
+| `happened` | the risk became real; `defects` or `changes` names the record |
+
+A decision names its risks under `risks: [RISK-2]`, so its consequences do
+not repeat them. An implementation file holds no risks.
+
+Each gap of a risk is a warning, because people must read a risk with a gap
+too:
+
+| Rule | Warns when |
+|---|---|
+| `risk_scenario` | a risk has no scenario |
+| `risk_unmitigated` | an open risk has no mitigation |
+| `risk_accepted_by` | an accepted risk names nobody in `acceptedBy` |
+| `risk_reference` | a mitigation, an entry of `watch` or of `from`, or a decision's `risks` names an element that does not exist |
+| `risk_from` | `from` names a superseded decision or a rejected requirement |
+| `risk_happened` | a risk that happened names no defect and no change request |
+
+An `acceptedBy` that is no stakeholder is an error (`stakeholder`). So is a
+defect or a change request that is no record (`record_ref`).
+
+The tick of a risk, `verified`, says that a person read the risk and
+promises to do what it plans. `specarch gaps`, the chapter Risks of the
+requirements document and of the technical specification, and the document
+target `risks` show `!` at a risk with no tick. They show it too at a risk
+that changed after its tick. `specarch verify --element '#/risks/RISK-2'`
+writes the tick, and the tick takes the `!` away. The documents then need
+to be written again.
+
+`info.refusesOpenHighRisks: true` makes `specarch approve` refuse a
+specification with an open risk of high impact. The default is false.
+`specarch upgrade` changes the extension `x-risks` to `risks`.
+
 ## Change records
 
 Describe a change for review as a list of departures and then one record for
@@ -919,7 +993,7 @@ does not care; a reader does. In a tree, each section is in its stage's
 folder and only the first four are in the root file.
 
 1. `specarch`, `info`, `stages`, `sources`
-2. `problem`, `goals`, `outOfScope`, `qualityGoals`, `stakeholders`, `stakeholdersComplete`, `needs`, `requirements`, `glossary`, `assumptions`, `constraints`
+2. `problem`, `goals`, `outOfScope`, `qualityGoals`, `stakeholders`, `stakeholdersComplete`, `needs`, `requirements`, `glossary`, `assumptions`, `constraints`, `risks`
 3. `enums`
 4. `entities`
 5. `permissions`, `roles`, `session`
@@ -967,6 +1041,7 @@ quotes.
 | command argument, option | kebab-case | `paths`, `out` |
 | decision | `ADR-` and three or more digits | `ADR-001` |
 | requirement, need, assumption, constraint | an upper-case prefix, a dash and an ID | `LIB-5`, `NEED-1`, `ASSUME-1`, `CON-1` |
+| risk | `RISK-` and a number | `RISK-1` |
 | glossary term | as written | `late fee` |
 
 The schema enforces these patterns. Targets rely on them to derive names in
@@ -1066,6 +1141,7 @@ redefined.
 | `stakeholders`, `needs`, `requirements`, `statement`, `priority`, `status`, `acceptance`, `verification` | SpecArch, after ISO/IEC/IEEE 29148 | the requirements stage: the standard's stakeholders (5.2.2), needs (6.3), requirements (6.4) and attributes (5.2.8); priority after MoSCoW; verification methods after MIL-STD-961E |
 | `stakeholdersComplete`, `by`, `date`, `source` (of the confirmation) | SpecArch, after ISO/IEC/IEEE 29148 5.2.2 | the role that confirmed the stakeholder list is complete, when, and the declared source it rests on, when there is one; until it is set, `stakeholders_unconfirmed` warns, every document carries a banner and approve warns (ADR-234) |
 | `problem`, `goals`, `outOfScope`, `qualityGoals`, `measure`, `baseline`, `target`, `by`, `measuredBy`, `until`, `rank`, `quality`; `goals` on a need, `weighs` on a decision | SpecArch, after ISO/IEC/IEEE 29148 9.3, arc42 section 1, Planguage and ISO/IEC 25010:2023 | the intent of the specification (ADR-242, ADR-244): the problem, the goals with how they are measured, what is out of scope on purpose and the quality goals in rank order; see The intent |
+| `risks`, `effect`, `mitigations`, `watch`, `scenario` (of a risk), `acceptedBy`, `from` (of a risk), `likelihood`, `impact`, `info.refusesOpenHighRisks` | SpecArch, after arc42 section 11 | what can go wrong, what is done against it, how it is watched and the steps to take when it happens (ADR-263); see Risks |
 | `glossary`, `assumptions`, `constraints` (top level) | SpecArch, after ISO/IEC/IEEE 29148 | 9.2.3, 9.5.19 and 9.6.16 of the standard; arc42 sections 2 and 12 |
 | `satisfies`, `verifies` | SpecArch, after SysML and 29148 6.5 | the satisfy and verify relations from a design element or a test to a requirement |
 | `why`, `cites`, `source`, `clause`, `says` | SpecArch | the rationale and the citations every element may carry; 29148 (5.2.8) names rationale and source as attributes |

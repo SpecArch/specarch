@@ -563,7 +563,8 @@ was made at when every file is committed. `approve` refuses a specification
 with errors, with an open must or should question, or whose documents differ
 from what it says now. It also refuses a role that was never heard. No
 communication, session, interview or decision names such a role (the rule
-`unheard`). `--session` names the session, test session or communication
+`unheard`). It refuses an open risk of high impact when
+`info.refusesOpenHighRisks` is true. `--session` names the session, test session or communication
 record in which the role read the documents, and it must list the role.
 Without it `approve` warns and goes on. `document problems` writes
 `problems.txt` and `problems.sarif`, every error, warning and open question
@@ -1102,6 +1103,7 @@ They want to know how to roll it back and who signed it off.
 
     specarch diff spec-0.1.0 spec
     specarch document releases --out docs spec
+    specarch document risks --out docs spec
     specarch document deployment --out docs spec
     specarch document commissioning --out docs spec
     specarch document handover --out docs spec
@@ -1128,6 +1130,12 @@ hours that a change request records in `effort` (`estimatedHours`,
 `spentHours`), and names the ones that record none as missing. It also shows
 a burn-up of the elements approved and generated per release. It estimates
 nothing.
+
+`document risks` writes the risks alone. Read them at each release and each
+month, and do what each one plans. The mark `!` stands at a risk that nobody
+has read and promised to act on, and at a risk that changed after that.
+`verify --element '#/risks/RISK-1'` records the promise and takes the mark
+away.
 
 **A worked example.** The library's release notes:
 
@@ -1181,7 +1189,7 @@ and the record (`specarchRecord`). They are also the idiom
     specarch skill --out .agents/skills
 
 `upgrade` rewrites only the version lines, the editor hints and the keys
-that the new version renamed, in place. It keeps comments, order and
+that the new version renamed, in place. It changes `x-risks` to `risks`. It keeps comments, order and
 quoting. It lists what it cannot do mechanically as a step left to the
 author, and exits 1. A second run changes nothing.
 

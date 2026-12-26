@@ -592,7 +592,8 @@ menolak spesifikasi dengan kesalahan, atau dengan pertanyaan must atau
 should yang terbuka. Ia juga menolak spesifikasi yang dokumennya berbeda
 dari apa yang dikatakannya sekarang. Ia juga menolak role yang belum pernah
 didengar: belum ada communication, session, interview atau decision yang
-menyebutnya (rule `unheard`). `--session` menyebut record session, test
+menyebutnya (rule `unheard`). Bila `info.refusesOpenHighRisks` bernilai
+true, ia juga menolak risiko open yang impact-nya high. `--session` menyebut record session, test
 session atau communication tempat role itu membaca dokumennya. Record itu
 harus mencantumkan role tersebut. Tanpa `--session`, `approve` memberi
 peringatan lalu tetap jalan. `document problems` menulis `problems.txt` dan
@@ -1155,6 +1156,7 @@ memasangnya, cara mengembalikannya dan siapa yang menandatanganinya.
 
     specarch diff spec-0.1.0 spec
     specarch document releases --out docs spec
+    specarch document risks --out docs spec
     specarch document deployment --out docs spec
     specarch document commissioning --out docs spec
     specarch document handover --out docs spec
@@ -1181,6 +1183,12 @@ sudah dikonfirmasi lengkap. Ia menghitung jam yang dicatat sebuah change
 request di `effort` (`estimatedHours`, `spentHours`), dan yang belum
 mencatat disebut sebagai missing. Ia juga menghitung burn-up elemen yang
 approved dan generated per rilis. Tidak ada angka yang ditebak.
+
+`document risks` menulis daftar risiko saja. Baca daftar ini di setiap rilis
+dan setiap bulan, lalu jalankan rencana di setiap risiko. Tanda `!` ada di
+risiko yang belum dibaca dan belum dijanjikan untuk ditangani, dan di risiko
+yang berubah sesudah itu. `verify --element '#/risks/RISK-1'` mencatat janji
+itu dan menghapus tandanya.
 
 **Contoh.** Catatan rilis perpustakaan:
 
@@ -1233,7 +1241,8 @@ catatan (`specarchRecord`), idiom (`specarchIdiom`), estate
     specarch skill --out .agents/skills
 
 `upgrade` hanya menulis ulang baris versi, petunjuk editor dan kunci yang
-namanya diganti versi baru. Ia menulisnya di tempat, dan mempertahankan
+namanya diganti versi baru. Ia juga mengubah `x-risks` menjadi `risks`. Ia
+menulisnya di tempat, dan mempertahankan
 komentar, urutan dan tanda kutip. Apa yang tidak bisa dikerjakannya secara
 mekanis didaftarnya sebagai langkah untuk penulis, lalu ia keluar dengan
 status 1. Jalannya yang kedua tidak mengubah apa pun.

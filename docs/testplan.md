@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1189 design tests, 618 golden and 571 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1208 design tests, 629 golden and 579 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1189 design tests, 618 golden and 571 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1185 |
+| system | 1204 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -56,6 +56,14 @@ Scenario: golden; level: system; verifies SA-20.
 - Given: a specification with change requests, releases and a defect in the records beside it, a stakeholder owner, a session SES-1 that lists owner present, and changes, releases and html documents that specarch document has just written
 - When: approve is run with --by owner, --session SES-1 and a date
 - Then: it finds every document current, as document wrote it from the records, the problem marks and the site's parts, writes records/approvals/1.0.0.yaml naming the three documents, and exits 0
+
+#### approve-refuses-open-high-risk
+
+Scenario: red; level: system; covers exit 1; verifies SA-158.
+
+- Given: a specification whose info.refusesOpenHighRisks is true, with two open risks, one of high impact
+- When: approve is run
+- Then: it names the open risk of high impact and what to do, writes nothing and exits 1
 
 #### approve-refuses-open-question
 
@@ -1535,6 +1543,14 @@ Scenario: golden; level: system; verifies SA-142.
 - When: document progress --audience external is run
 - Then: the Work packages section names no internal requirement in any package's row and no assignee, leaves the internal requirement out of the unplanned line, and exits 0
 
+#### document-requirements-risks
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario
+- When: document requirements is run
+- Then: it writes the section Risks after the assumptions, with the table and each risk, and exits 0
+
 #### document-requirements-scenario-problems
 
 Scenario: red; level: system; verifies SA-150.
@@ -1550,6 +1566,30 @@ Scenario: golden; level: system; verifies SA-150.
 - Given: a specification with a scenario of two steps, one a branch, its steps naming an operation, requirements, an entity and tests, and two tests that prove it
 - When: document requirements is run
 - Then: the requirements specification has a Scenarios section grouped by topic, the scenario with its stakeholder, its steps as a table, a sequence diagram drawn from them and the tests that prove it, and exits 0
+
+#### document-risks
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario
+- When: document risks is run
+- Then: it writes risks.md with the number of risks by status, one table and each risk in full, with ! at the three risks that have no tick or changed after it and none at the ticked one, and exits 0
+
+#### document-risks-for-everyone
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a specification with an internal risk, and a ticked risk whose mitigation names an internal requirement and which comes from an internal assumption
+- When: document risks is run with --audience external
+- Then: it leaves out the internal risk and does not name the internal requirement or assumption, shows the ticked risk without !, since its tick is of the whole risk, and exits 0
+
+#### document-risks-none
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a specification with no risk
+- When: document risks is run
+- Then: it writes risks.md, which says that no risk is written and names the key to write them under, and exits 0
 
 #### document-sequence-diagram
 
@@ -1742,6 +1782,14 @@ Scenario: golden; level: system; verifies SA-7, SA-8.
 - Given: a specification whose operations declare parameters on the path and on the operation, one of the operation's replacing the path's of the same name, a request body with a nested list of objects and references to a schema and an enum, responses with a body declared in place, a referenced body, a list body and problem documents, a GET with nothing to take, a POST with no request body that an open question blocks, a POST with a request body and no parameters that an open question blocks, a GET on a path whose parameters one question blocks while another blocks the operation itself, and a GET with everything declared on a path an open question blocks whole
 - When: document techspec is run
 - Then: each operation's runtime view lists its parameters with where each goes, its type, whether it is required, its limits and its description, the operation's own replacing the path's; its request body's fields, a nested field by its path and a field of each list item after [], with a reference to a schema or an entity linked to its heading and one to an enum linked to the enums table; and each response with its status, meaning and body, a body declared in place listed field by field below; an operation that takes nothing says so, one with no request body or no parameters that an open question blocks, on the key or under it, on the operation or on its path, names the question and writes it there in full with who decides it, one with a request body and no parameters says it takes no parameters, and a question that blocks a fully declared operation's path is written in full after its responses, and it exits 0
+
+#### document-techspec-risks
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario
+- When: document techspec is run
+- Then: it writes chapter 11, Risks, and names the risk at the decision that names it, and exits 0
 
 #### document-techspec-role-names
 
@@ -3444,6 +3492,14 @@ Scenario: golden; level: system; verifies SA-65.
 - Given: a specification whose references name another specification, given alone
 - When: gaps is run
 - Then: it lists each reference with where it stands, the specification and version it names and that the specification is not given, reports no error, and exits 0
+
+#### gaps-risks
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario
+- When: gaps is run
+- Then: it lists the open risks and the risks without a tick that holds, with what is missing at each, leaves out the accepted risk with a tick, and exits 0
 
 #### gaps-unreadable-entry
 
@@ -5943,6 +5999,46 @@ Scenario: red; level: system; covers exit 1; verifies SA-95.
 - When: upgrade is run with --dry-run
 - Then: it moves the implementation file and the record, which are on quoted versions, leaves the root file's hint, the fragments' hints and the renamed keys as they are, since the specification stays on 0.3, whose schema refuses rowPolicies and sourceDelivery, lists both number lines as steps left to the author, and exits 1
 
+#### upgrade-risks
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a 0.3 root file with no stages whose x-risks holds three risks, in block and in flow form, with comments, a tick and texts of more than one line
+- When: upgrade is run
+- Then: it moves the version line, writes risks in the place of x-risks with each key and text in its new form, keeps each comment, the tick and every other line, and exits 0
+
+#### upgrade-risks-dry-run
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a root file that lists the stage requirements and holds x-risks
+- When: upgrade is run with --dry-run
+- Then: it prints the same changes, with the file the risks move to, writes nothing, and exits 0
+
+#### upgrade-risks-left
+
+Scenario: red; level: system; covers exit 1; verifies SA-158.
+
+- Given: a file with risks and x-risks, a question that blocks a risk under x-risks, and an x-risks with a wrong ID, a text in the place of a risk, a missing, an unknown and a wrong key, and a comment inside a text
+- When: upgrade is run
+- Then: it changes nothing, names each step left to the author at its place, and exits 1
+
+#### upgrade-risks-moved
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a root file that lists the stage requirements and holds x-risks
+- When: upgrade is run
+- Then: it moves the risks to requirements/risks/risks.yaml in their new form, with the editor hint of that file and the comments inside the block, leaves every other line of the root file, and exits 0
+
+#### upgrade-risks-second-run
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: the tree upgrade-risks-moved wrote
+- When: upgrade is run again
+- Then: it prints nothing, changes no file, and exits 0
+
 #### upgrade-second-run
 
 Scenario: golden; level: system; verifies SA-95.
@@ -8257,6 +8353,62 @@ Scenario: golden; level: system; verifies SA-12.
 - When: validate is run
 - Then: it prints only the unheard warning at the clerk, since no record shows the clerk was heard, and exits 0
 
+#### validate-risk-accepted-by
+
+Scenario: red; level: system; verifies SA-158.
+
+- Given: an accepted risk that names nobody, and one whose acceptedBy is no stakeholder
+- When: validate is run
+- Then: it warns risk_accepted_by at the first, reports the second as the error stakeholder at acceptedBy, and exits 1
+
+#### validate-risk-from
+
+Scenario: red; level: system; verifies SA-158.
+
+- Given: a risk that comes from a superseded decision, a rejected requirement and a decision that holds
+- When: validate is run
+- Then: it warns risk_from at the first two, says nothing of the third, and exits 0
+
+#### validate-risk-happened
+
+Scenario: red; level: system; verifies SA-158.
+
+- Given: a risk that happened and names no record, one that names a defect of a declared defect set, and one that names a defect and a change that are no records
+- When: validate is run
+- Then: it warns risk_happened at the first, says nothing of the second, reports the two names of the third as record_ref, and exits 1
+
+#### validate-risk-reference
+
+Scenario: red; level: system; verifies SA-158.
+
+- Given: a risk whose mitigations, watch and from each name an element that does not exist, two requirements of a declared requirement set, and a decision that names a risk that does not exist
+- When: validate is run
+- Then: it warns risk_reference at each name that does not exist, says nothing of the two requirements of the declared set, and exits 0
+
+#### validate-risk-scenario
+
+Scenario: red; level: system; verifies SA-158.
+
+- Given: a risk with no scenario and one with an empty scenario
+- When: validate is run
+- Then: it warns risk_scenario at each risk and exits 0
+
+#### validate-risk-unmitigated
+
+Scenario: red; level: system; verifies SA-158.
+
+- Given: an open risk with no mitigation, one with an empty list, and a reduced risk with no mitigation
+- When: validate is run
+- Then: it warns risk_unmitigated at the two open risks, says nothing of the reduced one, and exits 0
+
+#### validate-risks
+
+Scenario: golden; level: system; verifies SA-158.
+
+- Given: a specification with an open, a reduced, an accepted and a closed risk, each complete, and a decision that names one of them
+- When: validate is run
+- Then: it reports nothing about a risk and exits 0
+
 #### validate-role-names
 
 Scenario: red; level: system; covers exit 1; verifies SA-62.
@@ -9631,7 +9783,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-734 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+742 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10293,6 +10445,14 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-157 | acceptance 4 | golden | SA-157 names no harm |
 | requirement SA-157 | acceptance 5 | golden | SA-157 names no harm |
 | requirement SA-157 | acceptance 6 | golden | SA-157 names no harm |
+| requirement SA-158 | acceptance 1 | golden | SA-158 names no harm |
+| requirement SA-158 | acceptance 2 | golden | SA-158 names no harm |
+| requirement SA-158 | acceptance 3 | golden | SA-158 names no harm |
+| requirement SA-158 | acceptance 4 | golden | SA-158 names no harm |
+| requirement SA-158 | acceptance 5 | golden | SA-158 names no harm |
+| requirement SA-158 | acceptance 6 | golden | SA-158 names no harm |
+| requirement SA-158 | acceptance 7 | golden | SA-158 names no harm |
+| requirement SA-158 | acceptance 8 | golden | SA-158 names no harm |
 | requirement SA-1 | acceptance 1 | golden | SA-1 names no harm |
 | requirement SA-1 | acceptance 2 | golden | SA-1 names no harm |
 | requirement SA-2 | acceptance 1 | golden | SA-2 names no harm |

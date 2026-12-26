@@ -44,8 +44,11 @@ element read:
       --element "#/entities/Note" spec/
 
 gaps then counts the elements verified, changed after they were
-verified, and not verified. It lists them with who and when. Without
---element, verify records every element. --undo takes the record out.
+verified, and not verified. It lists them with who and when. It lists
+the open risks too, and marks with ! each risk that has no such record
+or changed after it. The record at a risk is the promise to do what
+the risk plans. Without --element, verify records every element.
+--undo takes the record out.
 
 When the documents are written and read, the stakeholder who read them
 approves:

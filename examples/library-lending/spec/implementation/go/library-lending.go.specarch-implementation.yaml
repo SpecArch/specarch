@@ -99,6 +99,9 @@ targets:
     output: ../../../docs
     formats: [md, docx, pdf]
     description: The business requirements document the library board signs, as Markdown for the repository, Word for the board's review and PDF to file, kept current by CI.
+  risks:
+    output: ../../../docs
+    description: The risks of the desk, one list that the library board and the IT staff read at each release and each month, kept current by CI.
   questions:
     output: ../../../docs
   problems:

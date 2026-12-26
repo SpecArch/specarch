@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=../../../../../schema/specarch-fragment-requirements-1.0.schema.json
+risks:
+  RISK-1:
+    statement: The event bus stops for a whole night, and no overdue notice goes out.
+    effect: Members do not hear that a loan is overdue, and their late fees grow.
+    mitigations:
+      - statement: The library's IT staff plan a second broker with the team that runs the first one.
+    watch:
+      - statement: The library's IT staff read this monitor each morning, before the desk opens.
+        monitor: overdue-notices-sent
+    scenario:
+      - The librarian opens the list of loans that the nightly job could not mark.
+      - The librarian tries each loan again when the event bus answers.
+      - The librarian phones each member whose notice is more than one day late.
+    status: open
+    from: [LIB-4]
+    likelihood: low
+    impact: medium
+  RISK-2:
+    statement: A late fee is wrong by a cent.
+    effect: A member pays too much, and the library loses the trust of its members.
+    mitigations:
+      - statement: The system carries each amount as a decimal string and never as a float.
+        decision: ADR-002
+      - statement: The system computes the fee one time, at the return, and stores it on the loan.
+        decision: ADR-003
+      - statement: A test returns a loan late and checks the fee.
+        test: return-late
+    watch:
+      - statement: The library board compares ten fees with the policy sheet each year.
+    scenario:
+      - The librarian waives the difference and tells the member.
+      - The library's IT staff find each other loan with a wrong fee.
+      - The library's IT staff add a test with the amount that was wrong.
+    status: reduced
+    from: [LIB-5, ASSUME-2]
+    likelihood: low
+    impact: high
+  RISK-3:
+    statement: The system counts the copies of a book and does not know which copy a member holds.
+    effect: The desk cannot prove who damaged a copy.
+    scenario:
+      - The librarian asks the last two borrowers of the book.
+      - The library pays for the copy when nobody confirms the damage.
+    status: accepted
+    acceptedBy: library-board
+    from: [ASSUME-1]
+    likelihood: medium
+    impact: low
+    why: The library has one branch and few damaged copies. A label on each copy costs more than the copies it saves.

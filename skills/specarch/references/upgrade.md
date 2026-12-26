@@ -32,7 +32,22 @@ one this program does not read, whose file it reads as 1.0.0. A file
 left on an earlier version keeps them, since the earlier schema
 refuses the new keys. It edits the text at the line and column the
 parser gives. So comments, order, quoting and blank lines stay byte
-for byte as they were, and it never writes a file anew.
+for byte as they were.
+
+It changes `x-risks` in the root file to `risks` (ADR-263). `risk`
+becomes `statement`, `can-happen` becomes `effect`, and `state` becomes
+`status`. `decisions` becomes `from`. `against-it` becomes
+`mitigations`, and `watch` becomes a list. Each of the two gets one
+entry, and the entry holds the text as its `statement`.
+`if-it-happens` becomes `scenario`. A text that counts its steps from
+"1. " becomes one entry for each step. Another text becomes one entry.
+`x-verified` becomes `verified` and keeps its digest, so validate says
+that the risk changed after the tick. Other `x-` keys stay.
+The risks stay in the root file when `stages` does not list
+`requirements`. When `stages` lists it, the block moves to the new file
+`requirements/risks/risks.yaml`, with the comments inside the block. A
+comment above the block stays in the root file. This is the only file
+that it makes. It changes all of the block or nothing of it.
 
 What it cannot do mechanically it does not do. It lists each as a step
 left to the author, one problem line each in validate's form. One such
@@ -42,7 +57,11 @@ named `caller` in a 0.1 or 0.2 file. A test a 0.1 file lacks, which
 specarch derive writes, is one too. Another is a role or a handover
 that gives both spellings of a renamed key. Another is an element's
 `x-verified` that is not a tick, or that is beside a `verified`, as
-`schema` at the key. Another is a version line
+`schema` at the key. Another is an `x-risks` that it cannot change
+whole, as `schema` at each cause. The causes are a key it does not
+know, a missing or a wrong value, and a comment inside a text. They are
+also a `risks` or a target file that is there already, and a question
+that blocks a risk under `x-risks`. Another is a version line
 the move leaves off 1.0.0, as `meta_model_version` at the line. That
 is one missing, or one that is not a string, such as an unquoted 0.3
 the parser reads as a number. It is also a string that is neither an
@@ -78,11 +97,12 @@ specification, so an approval of it no longer holds. The rename of
 
 ## Writes
 
-- `every file of each specification read, the implementation files, idioms and records beside it, and an estate named`: The version lines, the editor hints and the renamed keys, edited in place; nothing with --dry-run, and no other file.
+- `every file of each specification read, the implementation files, idioms and records beside it, and an estate named`: The version lines, the editor hints, the renamed keys and the risks, edited in place; nothing with --dry-run.
+- `requirements/risks/risks.yaml of a specification whose stages list requirements`: The risks that x-risks held in the root file. It is written only when it is not there; nothing with --dry-run.
 
 ## Standard output
 
-Each change, `<file>:<line>:<column>: <old> -> <new>`, then each step left to the author as a problem line, in file and line order.
+Each change, `<file>:<line>:<column>: <old> -> <new>`, with ` in <file>` when the text moves to another file, then each step left to the author as a problem line, in file and line order.
 
 ## Standard error
 
@@ -91,5 +111,5 @@ A usage message on a usage error, the reason on an unreadable path or a file tha
 ## Exit status
 
 - 0: every change the move names was made, or with --dry-run can be made, and no step is left to the author.
-- 1: a step is left to the author. Then: Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write an x-verified as a tick with by, name, at and text or take it out, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again.
+- 1: a step is left to the author. Then: Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write an x-verified as a tick with by, name, at and text or take it out, correct the x-risks at each cause named, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again.
 - 2: usage error, a path that could not be read or written, or a version --to names that this program does not write. Then: Read the reason on standard error; correct the command line or the path it names, and run it again.

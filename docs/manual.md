@@ -39,7 +39,9 @@ Record that the documents were read and the specification is approved.
 
 Validates its input first and approves nothing with errors. Then it
 refuses in these cases, so that what was read is what is approved. It
-refuses while a must or should question is open. It refuses when
+refuses while a must or should question is open. It refuses while an
+open risk has a high impact, when `info.refusesOpenHighRisks` is true
+(ADR-263). It refuses when
 `--by` is not a stakeholder of the specification. It refuses when
 `--by` was never heard, whether or not anything relies on it (the rule
 unheard; ADR-239). Never heard means that no communication record
@@ -117,7 +119,7 @@ On standard error: A usage message on a usage error, the reason a refusal, one l
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | the approval was recorded. A warning goes to standard error when no role has confirmed that the stakeholder list is complete (stakeholdersComplete). Another goes there when no session is named |   |
-| 1 | refused. The specification has errors or open questions, or the stakeholder is unknown or was never heard. Or the session is not a record that lists the stakeholder. Or no document is configured, or a document is not current | Run specarch gaps and specarch validate on the same paths and settle what they print; for a role never heard, record the session in which it read the documents under records/sessions/ with the role under present, or what it said with specarch log; run specarch document for each document not current, then approve again with --session naming that record. |
+| 1 | refused. The specification has errors or open questions, or an open risk of high impact that info.refusesOpenHighRisks refuses, or the stakeholder is unknown or was never heard. Or the session is not a record that lists the stakeholder. Or no document is configured, or a document is not current | Run specarch gaps and specarch validate on the same paths and settle what they print; for an open risk of high impact, do what it plans and set its status, or name who accepts it; for a role never heard, record the session in which it read the documents under records/sessions/ with the role under present, or what it said with specarch log; run specarch document for each document not current, then approve again with --session naming that record. |
 | 2 | usage error, or a file that could not be read or written | Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again. |
 
 ### specarch capabilities
@@ -1384,6 +1386,18 @@ the order of the business requirements specification of ISO/IEC/IEEE
   status, the needs it refines, and the goals that those needs serve.
   It has no design or test links;
 - the constraints, the assumptions and the glossary.
+
+The risks target writes `risks.md`: the risks alone, for the regular
+reading (ADR-263). It gives how many risks there are by status, and a
+table of all of them. Then it gives each risk in full. That is its
+effect, what is done against it, how it is watched, the steps to take
+when it happens, and what it comes from. It names the decisions that
+name the risk. The mark `!` stands at a risk that nobody has read and
+promised to act on. It also stands at a risk that changed after its
+tick. A tick that `verify` writes takes the mark away. The
+requirements document and chapter 11 of the technical specification
+hold the same table and the same risks. A specification with no risk
+has neither chapter, and its `risks.md` says so.
 
 It can write every Markdown document in three formats (ADR-249). The
 choice comes from --format, or else from the formats that its entry
@@ -3947,6 +3961,12 @@ decision that opened it when one did. With that decision come the
 questions that decision answered, and so on back along the chain. Last
 come its Insight and Notes.
 
+Then come the open risks and the risks that need a tick (ADR-263).
+Each has its status, its impact and what is missing. The mark `!`
+stands at a risk that nobody has read and promised to act on, and at
+a risk that changed after its tick. A risk changes neither the state
+of an output nor the exit status.
+
 Then come the references into other specifications that are not
 resolved. Each gives where it stands, and the specification and
 version it names. Each gives what it waits on: the specification not
@@ -5973,7 +5993,22 @@ one this program does not read, whose file it reads as 1.0.0. A file
 left on an earlier version keeps them, since the earlier schema
 refuses the new keys. It edits the text at the line and column the
 parser gives. So comments, order, quoting and blank lines stay byte
-for byte as they were, and it never writes a file anew.
+for byte as they were.
+
+It changes `x-risks` in the root file to `risks` (ADR-263). `risk`
+becomes `statement`, `can-happen` becomes `effect`, and `state` becomes
+`status`. `decisions` becomes `from`. `against-it` becomes
+`mitigations`, and `watch` becomes a list. Each of the two gets one
+entry, and the entry holds the text as its `statement`.
+`if-it-happens` becomes `scenario`. A text that counts its steps from
+"1. " becomes one entry for each step. Another text becomes one entry.
+`x-verified` becomes `verified` and keeps its digest, so validate says
+that the risk changed after the tick. Other `x-` keys stay.
+The risks stay in the root file when `stages` does not list
+`requirements`. When `stages` lists it, the block moves to the new file
+`requirements/risks/risks.yaml`, with the comments inside the block. A
+comment above the block stays in the root file. This is the only file
+that it makes. It changes all of the block or nothing of it.
 
 What it cannot do mechanically it does not do. It lists each as a step
 left to the author, one problem line each in validate's form. One such
@@ -5983,7 +6018,11 @@ named `caller` in a 0.1 or 0.2 file. A test a 0.1 file lacks, which
 specarch derive writes, is one too. Another is a role or a handover
 that gives both spellings of a renamed key. Another is an element's
 `x-verified` that is not a tick, or that is beside a `verified`, as
-`schema` at the key. Another is a version line
+`schema` at the key. Another is an `x-risks` that it cannot change
+whole, as `schema` at each cause. The causes are a key it does not
+know, a missing or a wrong value, and a comment inside a text. They are
+also a `risks` or a target file that is there already, and a question
+that blocks a risk under `x-risks`. Another is a version line
 the move leaves off 1.0.0, as `meta_model_version` at the line. That
 is one missing, or one that is not a string, such as an unquoted 0.3
 the parser reads as a number. It is also a string that is neither an
@@ -6027,16 +6066,17 @@ It reads:
 
 It writes:
 
-- `every file of each specification read, the implementation files, idioms and records beside it, and an estate named`: The version lines, the editor hints and the renamed keys, edited in place; nothing with --dry-run, and no other file.
+- `every file of each specification read, the implementation files, idioms and records beside it, and an estate named`: The version lines, the editor hints, the renamed keys and the risks, edited in place; nothing with --dry-run.
+- `requirements/risks/risks.yaml of a specification whose stages list requirements`: The risks that x-risks held in the root file. It is written only when it is not there; nothing with --dry-run.
 
-On standard output: Each change, `<file>:<line>:<column>: <old> -> <new>`, then each step left to the author as a problem line, in file and line order.
+On standard output: Each change, `<file>:<line>:<column>: <old> -> <new>`, with ` in <file>` when the text moves to another file, then each step left to the author as a problem line, in file and line order.
 
 On standard error: A usage message on a usage error, the reason on an unreadable path or a file that cannot be written, and the count of changes and steps.
 
 | Exit status | It means | What to do |
 |---|---|---|
 | 0 | every change the move names was made, or with --dry-run can be made, and no step is left to the author |   |
-| 1 | a step is left to the author | Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write an x-verified as a tick with by, name, at and text or take it out, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again. |
+| 1 | a step is left to the author | Settle each step it prints: rename what is named caller, run specarch derive for the missing tests, keep one spelling of a renamed key, write an x-verified as a tick with by, name, at and text or take it out, correct the x-risks at each cause named, write the version line as the quoted version the file is written in, or correct the file the parser cannot read; then run it again. |
 | 2 | usage error, a path that could not be read or written, or a version --to names that this program does not write | Read the reason on standard error; correct the command line or the path it names, and run it again. |
 
 ### specarch validate

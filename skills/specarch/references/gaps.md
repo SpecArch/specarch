@@ -31,6 +31,12 @@ decision that opened it when one did. With that decision come the
 questions that decision answered, and so on back along the chain. Last
 come its Insight and Notes.
 
+Then come the open risks and the risks that need a tick (ADR-263).
+Each has its status, its impact and what is missing. The mark `!`
+stands at a risk that nobody has read and promised to act on, and at
+a risk that changed after its tick. A risk changes neither the state
+of an output nor the exit status.
+
 Then come the references into other specifications that are not
 resolved. Each gives where it stands, and the specification and
 version it names. Each gives what it waits on: the specification not

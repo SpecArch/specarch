@@ -8,7 +8,9 @@ Record that the documents were read and the specification is approved.
 
 Validates its input first and approves nothing with errors. Then it
 refuses in these cases, so that what was read is what is approved. It
-refuses while a must or should question is open. It refuses when
+refuses while a must or should question is open. It refuses while an
+open risk has a high impact, when `info.refusesOpenHighRisks` is true
+(ADR-263). It refuses when
 `--by` is not a stakeholder of the specification. It refuses when
 `--by` was never heard, whether or not anything relies on it (the rule
 unheard; ADR-239). Never heard means that no communication record
@@ -78,5 +80,5 @@ A usage message on a usage error, the reason a refusal, one line when the folder
 ## Exit status
 
 - 0: the approval was recorded. A warning goes to standard error when no role has confirmed that the stakeholder list is complete (stakeholdersComplete). Another goes there when no session is named.
-- 1: refused. The specification has errors or open questions, or the stakeholder is unknown or was never heard. Or the session is not a record that lists the stakeholder. Or no document is configured, or a document is not current. Then: Run specarch gaps and specarch validate on the same paths and settle what they print; for a role never heard, record the session in which it read the documents under records/sessions/ with the role under present, or what it said with specarch log; run specarch document for each document not current, then approve again with --session naming that record.
+- 1: refused. The specification has errors or open questions, or an open risk of high impact that info.refusesOpenHighRisks refuses, or the stakeholder is unknown or was never heard. Or the session is not a record that lists the stakeholder. Or no document is configured, or a document is not current. Then: Run specarch gaps and specarch validate on the same paths and settle what they print; for an open risk of high impact, do what it plans and set its status, or name who accepts it; for a role never heard, record the session in which it read the documents under records/sessions/ with the role under present, or what it said with specarch log; run specarch document for each document not current, then approve again with --session naming that record.
 - 2: usage error, or a file that could not be read or written. Then: Read the usage message or the reason on standard error, correct the command line or the path it names, and run it again.

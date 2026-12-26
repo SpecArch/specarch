@@ -6,7 +6,8 @@ cites. Each stage is a folder of its name beside the root file, in
 life-cycle order:
 
   requirements/          stakeholders, stakeholdersComplete, needs,
-                         requirements, glossary, assumptions, constraints.
+                         requirements, glossary, assumptions, constraints,
+                         risks.
   design/                enums, entities, permissions, roles, endpoints,
                          routes, commands, channels, jobs, processes,
                          workflows, pages, scenarios, algorithms,

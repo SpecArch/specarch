@@ -440,6 +440,18 @@ the order of the business requirements specification of ISO/IEC/IEEE
   It has no design or test links;
 - the constraints, the assumptions and the glossary.
 
+The risks target writes `risks.md`: the risks alone, for the regular
+reading (ADR-263). It gives how many risks there are by status, and a
+table of all of them. Then it gives each risk in full. That is its
+effect, what is done against it, how it is watched, the steps to take
+when it happens, and what it comes from. It names the decisions that
+name the risk. The mark `!` stands at a risk that nobody has read and
+promised to act on. It also stands at a risk that changed after its
+tick. A tick that `verify` writes takes the mark away. The
+requirements document and chapter 11 of the technical specification
+hold the same table and the same risks. A specification with no risk
+has neither chapter, and its `risks.md` says so.
+
 It can write every Markdown document in three formats (ADR-249). The
 choice comes from --format, or else from the formats that its entry
 under targets lists, or else md. md writes `<target>.md`. docx and pdf
@@ -562,7 +574,7 @@ verifies it.
 
 ## Arguments
 
-- `<target>` (required; one of `intent`, `techspec`, `requirements`, `testplan`, `traceability`, `deployment`, `commissioning`, `handover`, `questions`, `problems`, `comparison`, `changes`, `releases`, `communications`, `timeline`, `testruns`, `progress`, `html`, `manual`, `operations`, `brd`, `books`): The document to write, one of DocumentTarget's values.
+- `<target>` (required; one of `intent`, `techspec`, `requirements`, `testplan`, `traceability`, `deployment`, `commissioning`, `handover`, `questions`, `problems`, `comparison`, `changes`, `releases`, `communications`, `timeline`, `testruns`, `progress`, `html`, `manual`, `operations`, `brd`, `risks`, `books`): The document to write, one of DocumentTarget's values.
 - `<paths>` (required; one or more): Folders holding specifications, searched as validate searches them.
 
 ## Options

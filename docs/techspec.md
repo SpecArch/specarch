@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 154 requirements, 5 entities, 33 commands, 7 algorithms, 1189 tests, 245 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 155 requirements, 5 entities, 33 commands, 7 algorithms, 1208 tests, 246 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -79,13 +79,13 @@ The qualities that matter most, in rank order: when two pull apart, the higher r
 | ci-job | The continuous-integration job that checks every change of a project that uses SpecArch. | Every check runs with one command and answers with an exit status |
 | owner | The person who owns SpecArch, decides its design where a question is put to them, and approves its releases. | A design choice put to them is explained in plain words with an example, so it can be settled in one reading; What was decided, by whom and on what date is written in the specification, not in a conversation |
 
-**Problem on specification-author:** warning: unheard: specification-author was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-134, requirement SA-14, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-150, requirement SA-151, requirement SA-152, requirement SA-153, requirement SA-154, requirement SA-155, requirement SA-156, requirement SA-157, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-21, requirement SA-22, requirement SA-26, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-30, requirement SA-31, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-4, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-6, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91, requirement SA-95 and requirement SA-96 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/specification-author]
+**Problem on specification-author:** warning: unheard: specification-author was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-134, requirement SA-14, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-150, requirement SA-151, requirement SA-152, requirement SA-153, requirement SA-154, requirement SA-155, requirement SA-156, requirement SA-157, requirement SA-158, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-21, requirement SA-22, requirement SA-26, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-30, requirement SA-31, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-4, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-6, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91, requirement SA-95 and requirement SA-96 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/specification-author]
 
 **Note on specification-author:** From ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering, 2018, clause 5.2.2: Stakeholders are identified at the start, and their needs are the input to every requirement. <https://www.iso.org/standard/72089.html>
 
 **Problem on implementer:** warning: unheard: implementer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-1, requirement SA-10, requirement SA-146, requirement SA-147, requirement SA-150, requirement SA-152, requirement SA-153, requirement SA-154, requirement SA-155, requirement SA-156, requirement SA-2, requirement SA-21, requirement SA-22, requirement SA-27, requirement SA-28, requirement SA-29, requirement SA-3, requirement SA-31, requirement SA-32, requirement SA-33, requirement SA-34, requirement SA-35, requirement SA-36, requirement SA-37, requirement SA-38, requirement SA-39, requirement SA-4, requirement SA-40, requirement SA-41, requirement SA-42, requirement SA-43, requirement SA-46, requirement SA-47, requirement SA-48, requirement SA-49, requirement SA-5, requirement SA-50, requirement SA-51, requirement SA-52, requirement SA-53, requirement SA-54, requirement SA-55, requirement SA-56, requirement SA-6, requirement SA-61, requirement SA-62, requirement SA-63, requirement SA-65, requirement SA-66, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-77, requirement SA-78, requirement SA-80, requirement SA-81, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-87, requirement SA-88, requirement SA-89, requirement SA-9, requirement SA-91, requirement SA-92, requirement SA-93, requirement SA-94, requirement SA-95 and requirement SA-98 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/implementer]
 
-**Problem on reviewer:** warning: unheard: reviewer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-12, requirement SA-13, requirement SA-134, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-15, requirement SA-150, requirement SA-151, requirement SA-157, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-22, requirement SA-23, requirement SA-24, requirement SA-25, requirement SA-26, requirement SA-30, requirement SA-35, requirement SA-36, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-68, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-73, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91 and requirement SA-97 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/reviewer]
+**Problem on reviewer:** warning: unheard: reviewer was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-107, requirement SA-108, requirement SA-11, requirement SA-12, requirement SA-13, requirement SA-134, requirement SA-146, requirement SA-147, requirement SA-148, requirement SA-149, requirement SA-15, requirement SA-150, requirement SA-151, requirement SA-157, requirement SA-158, requirement SA-16, requirement SA-17, requirement SA-18, requirement SA-19, requirement SA-2, requirement SA-20, requirement SA-22, requirement SA-23, requirement SA-24, requirement SA-25, requirement SA-26, requirement SA-30, requirement SA-35, requirement SA-36, requirement SA-44, requirement SA-45, requirement SA-46, requirement SA-47, requirement SA-51, requirement SA-57, requirement SA-58, requirement SA-59, requirement SA-60, requirement SA-64, requirement SA-67, requirement SA-68, requirement SA-69, requirement SA-7, requirement SA-70, requirement SA-71, requirement SA-72, requirement SA-73, requirement SA-74, requirement SA-77, requirement SA-79, requirement SA-8, requirement SA-82, requirement SA-83, requirement SA-84, requirement SA-85, requirement SA-86, requirement SA-88, requirement SA-90, requirement SA-91 and requirement SA-97 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/reviewer]
 
 **Problem on operator:** warning: unheard: operator was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement SA-12, requirement SA-16, requirement SA-23, requirement SA-24, requirement SA-25, requirement SA-26, requirement SA-35, requirement SA-47, requirement SA-68, requirement SA-73 and requirement SA-90 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@requirements/stakeholders/stakeholders.yaml#/stakeholders/operator]
 
@@ -123,7 +123,7 @@ The interfaces the system offers, as its clients see them.
 
 | Command | Summary | Permission | Exit statuses |
 |---|---|---|---|
-| approve | Record that the documents were read and the specification is approved | public | 0: the approval was recorded. A warning goes to standard error when no role has confirmed that the stakeholder list is complete (stakeholdersComplete). Another goes there when no session is named; 1: refused. The specification has errors or open questions, or the stakeholder is unknown or was never heard. Or the session is not a record that lists the stakeholder. Or no document is configured, or a document is not current; 2: usage error, or a file that could not be read or written |
+| approve | Record that the documents were read and the specification is approved | public | 0: the approval was recorded. A warning goes to standard error when no role has confirmed that the stakeholder list is complete (stakeholdersComplete). Another goes there when no session is named; 1: refused. The specification has errors or open questions, or an open risk of high impact that info.refusesOpenHighRisks refuses, or the stakeholder is unknown or was never heard. Or the session is not a record that lists the stakeholder. Or no document is configured, or a document is not current; 2: usage error, or a file that could not be read or written |
 | capabilities | List what this program and the plug-ins on PATH can do; with --json as a tool listing a program reads | public | 0: printed; 2: usage error |
 | check | Compare a specification with the dumps of the running code, for a CI gate | public | 0: every difference is a report or one that the allowlist names. Every line of the allowlist names a difference and was there at --since; 1: a difference that the allowlist does not name. Or a line of the allowlist names none, repeats one or was added since --since. Or validate reports an error in the specification; 2: usage error. Or check could not read a dump, the specification or the allowlist. Or a dump has no format that check reads, or its reader refuses it. Or a catalogue dump has no implementation file to compare it through. Or that file has tables that check cannot write for PostgreSQL. Or git does not know a revision |
 | compare | Compare alternative implementation files of one specification in one table, from their test results, scan findings and measurements | public | 0: the table is written or printed, its gaps marked in their cells and listed; 1: nothing written. An implementation file, an option's name or a test-run record is not the specification's, or an input file is refused. Or compare wrote the table while the specification has errors; 2: usage error, or a folder or file that could not be read or written |
@@ -340,6 +340,7 @@ Primary key: path.
 | DocumentTarget | manual | user manual, for the people who use the system: the roles a person holds and the pages each opens, the menus, each flow as numbered steps, and each page with how it is reached, who opens it, its fields or columns, its actions, and for each problem it names the message, the condition and the remedy, and each command with its usage line, who runs it, its arguments, options, files and output, and each exit status with its meaning and remedy (ADR-160, ADR-165) |
 | DocumentTarget | operations | operations guide, for the people who run the live system: the environments and the hosts each implementation deploys there, a daily checklist of the monitors, jobs and dependencies, each monitor with how it is watched and the response when its objective is missed, the jobs, the channels with their carriers, publishers and consumers, the dependencies with what uses them, the endpoints with their permissions, the settings, and the backup, restore and rollback steps (ADR-160) |
 | DocumentTarget | brd | brd.md, the business requirements document in the order of the business requirements specification of ISO/IEC/IEEE 29148: the purpose, the intent parts the specification states, the stakeholders, the needs, each requirement at business level with the needs it refines and the goals they serve, the constraints, the assumptions and the glossary (ADR-248) |
+| DocumentTarget | risks | risks.md, the risks alone, to read at each release and at a fixed interval: how many there are by status, a table of all of them, then each one with its effect, what is done against it, how it is watched, the steps to take when it happens and what it comes from; the mark ! stands at a risk that nobody has read and promised to act on, or that changed after that (ADR-263) |
 | DocumentTarget | books | business-requirements, requirements-specification, technical-specification and test-document, four A4 books written as pdf (tagged) or docx, made from the brd, requirements and traceability, techspec, deployment and operations, and testplan and traceability documents, each with front matter, a table of contents, bookmarks, linked ids and every problem and gap marked at its entry and listed (ADR-248, ADR-249) |
 | GeneratorTarget | openapi | OpenAPI 3.1 document |
 | GeneratorTarget | sql | forward SQL migrations, new files only |
@@ -554,6 +555,12 @@ Primary key: path.
 | Rule | scope_lock | as a warning, at the latest sign-off of each gate: a locked file whose digest changed, a locked file removed, or a file added to a locked stage after the sign-off, with no approved change request that names it in lockedFiles, is decided on or after the sign-off and whose waitsFor gate is signed off, where no request covers a file of a sign-off with no date that can be read; a locked path outside the specification's folder; a locked file or stage folder that cannot be read, with the error text (ADR-260) |
 | Rule | change_request_check | as a warning, at a key of a change request that the delivery modes add: a risk, scheduleImpactDays, waitsFor or lockedFiles that breaks the schema, such as a text where a number stands; in a waterfall specification also an effort or a decision that breaks the schema, and an approved change request with no decision; the key is kept and is not an error (ADR-259) |
 | Rule | diagram_budget | as a warning, from document and problems only: a drawing of a document that has more than 9 nodes or 12 arrows, more than 5 lifelines in a sequence, more than 8 entities, or more than 3 zones, 6 nodes or 8 paths in a deployment or network diagram. The finding is at the element the drawing shows. The drawing is still drawn in full. The validator makes no such finding (docs/diagram-style.md, point 6) |
+| Rule | risk_scenario | as a warning, at a risk with no scenario, the steps to take when the risk happens (ADR-263) |
+| Rule | risk_unmitigated | as a warning, at a risk with the status open that has no mitigation (ADR-263) |
+| Rule | risk_accepted_by | as a warning, at a risk with the status accepted that names no stakeholder in acceptedBy; an acceptedBy that is no stakeholder is reported under stakeholder (ADR-263) |
+| Rule | risk_reference | as a warning, at a name in a mitigation, in watch or in from of a risk, or in the risks of a decision, that the specification does not have; a requirement of a declared requirement set is accepted (ADR-263) |
+| Rule | risk_from | as a warning, at an entry of a risk's from that names a superseded decision or a rejected requirement, so the risk comes from what no longer holds (ADR-263) |
+| Rule | risk_happened | as a warning, at a risk with the status happened that names no defect and no change; a name that is no record is reported under record_ref (ADR-263) |
 | Severity | error | the file is invalid |
 | Severity | warning | printed, but the file stays valid; missing test scenarios, change-log phrases, traceability gaps and elements without origin |
 
@@ -779,7 +786,9 @@ flowchart LR
 
 Validates its input first and approves nothing with errors. Then it
 refuses in these cases, so that what was read is what is approved. It
-refuses while a must or should question is open. It refuses when
+refuses while a must or should question is open. It refuses while an
+open risk has a high impact, when `info.refusesOpenHighRisks` is true
+(ADR-263). It refuses when
 `--by` is not a stakeholder of the specification. It refuses when
 `--by` was never heard, whether or not anything relies on it (the rule
 unheard; ADR-239). Never heard means that no communication record
@@ -2071,6 +2080,18 @@ the order of the business requirements specification of ISO/IEC/IEEE
   status, the needs it refines, and the goals that those needs serve.
   It has no design or test links;
 - the constraints, the assumptions and the glossary.
+
+The risks target writes `risks.md`: the risks alone, for the regular
+reading (ADR-263). It gives how many risks there are by status, and a
+table of all of them. Then it gives each risk in full. That is its
+effect, what is done against it, how it is watched, the steps to take
+when it happens, and what it comes from. It names the decisions that
+name the risk. The mark `!` stands at a risk that nobody has read and
+promised to act on. It also stands at a risk that changed after its
+tick. A tick that `verify` writes takes the mark away. The
+requirements document and chapter 11 of the technical specification
+hold the same table and the same risks. A specification with no risk
+has neither chapter, and its `risks.md` says so.
 
 It can write every Markdown document in three formats (ADR-249). The
 choice comes from --format, or else from the formats that its entry
@@ -4614,6 +4635,12 @@ decision that opened it when one did. With that decision come the
 questions that decision answered, and so on back along the chain. Last
 come its Insight and Notes.
 
+Then come the open risks and the risks that need a tick (ADR-263).
+Each has its status, its impact and what is missing. The mark `!`
+stands at a risk that nobody has read and promised to act on, and at
+a risk that changed after its tick. A risk changes neither the state
+of an output nor the exit status.
+
 Then come the references into other specifications that are not
 resolved. Each gives where it stands, and the specification and
 version it names. Each gives what it waits on: the specification not
@@ -6543,7 +6570,22 @@ one this program does not read, whose file it reads as 1.0.0. A file
 left on an earlier version keeps them, since the earlier schema
 refuses the new keys. It edits the text at the line and column the
 parser gives. So comments, order, quoting and blank lines stay byte
-for byte as they were, and it never writes a file anew.
+for byte as they were.
+
+It changes `x-risks` in the root file to `risks` (ADR-263). `risk`
+becomes `statement`, `can-happen` becomes `effect`, and `state` becomes
+`status`. `decisions` becomes `from`. `against-it` becomes
+`mitigations`, and `watch` becomes a list. Each of the two gets one
+entry, and the entry holds the text as its `statement`.
+`if-it-happens` becomes `scenario`. A text that counts its steps from
+"1. " becomes one entry for each step. Another text becomes one entry.
+`x-verified` becomes `verified` and keeps its digest, so validate says
+that the risk changed after the tick. Other `x-` keys stay.
+The risks stay in the root file when `stages` does not list
+`requirements`. When `stages` lists it, the block moves to the new file
+`requirements/risks/risks.yaml`, with the comments inside the block. A
+comment above the block stays in the root file. This is the only file
+that it makes. It changes all of the block or nothing of it.
 
 What it cannot do mechanically it does not do. It lists each as a step
 left to the author, one problem line each in validate's form. One such
@@ -6553,7 +6595,11 @@ named `caller` in a 0.1 or 0.2 file. A test a 0.1 file lacks, which
 specarch derive writes, is one too. Another is a role or a handover
 that gives both spellings of a renamed key. Another is an element's
 `x-verified` that is not a tick, or that is beside a `verified`, as
-`schema` at the key. Another is a version line
+`schema` at the key. Another is an `x-risks` that it cannot change
+whole, as `schema` at each cause. The causes are a key it does not
+know, a missing or a wrong value, and a comment inside a text. They are
+also a `risks` or a target file that is there already, and a question
+that blocks a risk under `x-risks`. Another is a version line
 the move leaves off 1.0.0, as `meta_model_version` at the line. That
 is one missing, or one that is not a string, such as an unquoted 0.3
 the parser reads as a number. It is also a string that is neither an
@@ -6584,9 +6630,9 @@ specification, so an approval of it no longer holds. The rename of
 
 Reads `{paths}`: The specifications, their implementation files, idioms and records, and the estates named.
 
-Writes `every file of each specification read, the implementation files, idioms and records beside it, and an estate named`: The version lines, the editor hints and the renamed keys, edited in place; nothing with --dry-run, and no other file.
+Writes `every file of each specification read, the implementation files, idioms and records beside it, and an estate named`: The version lines, the editor hints, the renamed keys and the risks, edited in place; nothing with --dry-run; `requirements/risks/risks.yaml of a specification whose stages list requirements`: The risks that x-risks held in the root file. It is written only when it is not there; nothing with --dry-run.
 
-Standard output: Each change, `<file>:<line>:<column>: <old> -> <new>`, then each step left to the author as a problem line, in file and line order.
+Standard output: Each change, `<file>:<line>:<column>: <old> -> <new>`, with ` in <file>` when the text moves to another file, then each step left to the author as a problem line, in file and line order.
 
 Standard error: A usage message on a usage error, the reason on an unreadable path or a file that cannot be written, and the count of changes and steps.
 
@@ -6601,6 +6647,7 @@ sequenceDiagram
   U->>P: upgrade <paths>
   P->>F: read {paths}
   P->>F: write every file of each specification read, the implementation files, idioms and records beside it, and an estate named
+  P->>F: write requirements/risks/risks.yaml of a specification whose stages list requirements
   P-->>U: exit status 0, 1, 2
 ```
 
@@ -24394,6 +24441,88 @@ names `specarch upgrade`.
 
 **Insight:** A tick inside the element is where the reader sees it, and it moves with the element. The digest of the content makes a tick honest: it says which text the person read, so a later change shows. SpecArch names roles and not persons in the other records of a specification. The owner asked for the name here, since a tick is the statement of one person about one text. The approval leaves the ticks out for the same reason that it leaves the problem marks out (ADR-066). The tick says who read the content. It is not the content. RFC 8785 exists so that two programs write one value with the same bytes. A page, the Go build and the Swift build can then calculate the same digest.
 
+### ADR-263: A specification holds its risks in one section, risks, each with its effect, its mitigations, how it is watched, its scenario and its status, and a tick on a risk is the promise to do what it plans
+
+Status: accepted, 2026-12-26.
+
+Rests on: [ADR-251](#adr-251-a-scenario-is-a-design-element-under-scenarios-that-tells-one-case-as-ordered-steps-across-the-operations-requirements-entity-changes-and-tests-the-design-defines-its-branches-steps-under-a-condition-in-words-checked-by-validate-warned-of-where-a-must-requirement-is-in-no-scenario-and-shown-by-topic-with-a-sequence-diagram-in-the-requirements-and-technical-specification-documents-and-traced-both-ways-in-the-traceability-matrix-it-is-an-optional-key-of-the-10-schemas), [ADR-262](#adr-262-each-element-says-who-verified-it-and-when-under-the-keyword-verified-inside-the-element-a-tick-is-on-one-line-an-approvals-digest-leaves-it-out-and-a-changed-text-makes-it-out-of-date).
+
+Quality goals weighed, highest rank first: QG-2 (rank 2, interaction-capability), QG-3 (rank 3, maintainability).
+
+Alternatives not taken: Hold the risks in the design stage, beside the decisions: A risk of the project would then wait for a design. The cost of
+the choice taken is that `from` points from requirements to
+design. Keep a risk that happened as a record, as a defect is: The defect or change record already tells what happened. A second
+record would tell it twice. The cost is one more status. Let approve always refuse an open risk of high impact: A project can decide to go on with such a risk. The setting lets
+each project choose. Add a keyword of its own for the promise, beside verified: A risk would then carry two ticks with the same role, name, time
+and digest. A reader could not tell which one counts. Warn in validate at a risk with no tick: A new specification has no tick (ADR-262). The `!` in the gaps and
+in the documents reminds the reader without a problem line.
+
+Context: A project knows its risks while it decides. SpecArch had no place for
+them. A risk was one line in the consequences of a decision, so nobody
+read it again. An assumption says what the project expects. It does
+not say what happens when it is wrong. The harm of a requirement names
+a kind of harm and no risk. A design page wrote the risks as an
+extension, `x-risks`.
+The owner asked for them on 2026-12-26: "in separate section, so not
+buried". The owner gave the reason too: "we can always readed to
+remind our self to mitigate the risk". Each risk must have a
+"mitigation scenario". A tick must say that a person read the risk
+and will mitigate it. "If ticked it dont show ! any more."
+
+Decision: 1. The section `risks` holds the risks, keyed `RISK-n`. It belongs to
+   the requirements stage. A risk has `statement`, `effect` and
+   `status`. It can have `mitigations`, `watch`, `scenario`,
+   `acceptedBy`, `from`, `likelihood` and `impact`.
+2. A mitigation has a `statement`. It can name the `decision`,
+   `requirement`, `test`, `monitor` or `job` that does it. An entry of
+   `watch` has a `statement` too, and can name a `job` or a
+   `monitor`. `scenario` lists the steps to take when the risk
+   happens. `from` lists the decisions, assumptions, constraints and
+   requirements that the risk comes from.
+3. The status is `open`, `reduced`, `accepted`, `closed` or
+   `happened`. A risk that happened names the defect or the change
+   record under `defects` or `changes`. It stays a risk and does not
+   become a record.
+4. A decision of the specification names its risks under `risks`. An
+   implementation file holds no risks, and its decisions name none.
+5. `specarch validate` warns, and gives no error, at these points. A
+   risk has no scenario (`risk_scenario`). An open risk has no
+   mitigation (`risk_unmitigated`). An accepted risk names nobody
+   (`risk_accepted_by`). A name in a risk or in a decision's `risks`
+   is not there (`risk_reference`). `from` names a superseded decision
+   or a rejected requirement (`risk_from`). A risk that happened names
+   no record (`risk_happened`).
+6. The tick of a risk is the keyword `verified` (ADR-262). At a risk
+   it says that the person read the risk and promises to do what it
+   plans. `specarch gaps` and the documents show `!` at a risk with no
+   tick, and at a risk that changed after its tick. A tick removes the
+   `!`. This is an exception to point 7 of ADR-262, which keeps ticks
+   out of the other documents. The html page still shows no tick and
+   no `!`.
+7. The requirements document and the technical specification have a
+   chapter Risks. The document target `risks` writes the risks alone,
+   for the regular reading. `specarch gaps` lists the open risks and
+   the risks that need a tick. A specification with no risk gets none
+   of these chapters, and its `risks` document says that no risk is
+   written.
+8. `info.refusesOpenHighRisks` makes `specarch approve` refuse a
+   specification with an open risk of high impact. The default is
+   false.
+9. `specarch upgrade` changes `x-risks` to `risks`. It changes the
+   block only when it can keep all of it. Otherwise the block is a
+   step left to the author. A tick in the block keeps its digest, so
+   it is out of date after the upgrade.
+
+Consequences: A tick on a risk changes the documents that show the `!`. So
+`document --check` and `specarch approve` ask for new documents after
+a tick. The digest of an approval still leaves the tick out, so an
+approval that exists stays valid.
+The two builds read the section and give the same warnings. The
+documents come from the Go build only. A file on a meta-model before
+1.0.0 has no `risks`.
+
+**Insight:** A risk can exist before a design does, so the requirements stage holds it. One section makes one list, and one list can be read at each release and each month. A name in a mitigation ties the plan to the element that does it, so a plan that lost its element shows. The rules warn because a risk with a gap is still a risk that people must read. An error would push people to leave the risk out. The tick of ADR-262 says who read which text. The owner wants the same statement for a risk, with a promise. One keyword is enough for both.
+
 ## 10. Quality requirements
 
 The design tests: what must hold on every implementation. Golden scenarios succeed; red scenarios are refused.
@@ -24401,6 +24530,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | Test | Subject | Level | Scenario | Given | When | Then |
 |---|---|---|---|---|---|---|
 | approve-after-document-records-and-site | command approve | system | golden | a specification with change requests, releases and a defect in the records beside it, a stakeholder owner, a session SES-1 that lists owner present, and changes, releases and html documents that specarch document has just written | approve is run with --by owner, --session SES-1 and a date | it finds every document current, as document wrote it from the records, the problem marks and the site's parts, writes records/approvals/1.0.0.yaml naming the three documents, and exits 0 |
+| approve-refuses-open-high-risk | command approve | system | red | a specification whose info.refusesOpenHighRisks is true, with two open risks, one of high impact | approve is run | it names the open risk of high impact and what to do, writes nothing and exits 1 |
 | approve-refuses-open-question | command approve | system | red | a specification with an open should question | approve is run | it refuses, writes nothing and exits 1 |
 | approve-refuses-session-absent | command approve | system | red | a specification with a current requirements document, stakeholders clerk and manager, and a session SES-1 to which both were invited and only the manager came | approve is run with --by clerk and --session SES-1 | it refuses on standard error as approval_session, naming who SES-1 lists present, writes nothing, and exits 1 |
 | approve-refuses-session-missing | command approve | system | red | a specification with a current requirements document, a stakeholder clerk and a session SES-1 that lists it present | approve is run with --by clerk and --session SES-9, which is no record | it refuses on standard error as record_ref, naming the three folders the ID was looked for in, writes nothing, and exits 1 |
@@ -24583,8 +24713,12 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | document-progress-uncounted-entries | command document | system | red | a specification whose stakeholdersComplete names auditor, who is not a stakeholder, whose open question Q-3 has the priority "Could" and no decidedBy, and a change request in the one release that names under affects a requirement of the specification, an ID it does not hold, an entity, the whole entities section, a question, an extension key under entities and an entity it does not hold | document progress is run | it prints the schema errors, writes progress.md whose stakeholder list gives the confirmation as written with the stakeholder error marked under it, where Q-3 is counted under Other priority on a row for no role named, named below the table with its priority as written, the rows add up to the total, and the burn-up counts the requirement and the entity and names the five other references with why they are not counted, and exits 1 |
 | document-progress-work-packages | command document | system | golden | a specification with four work-package records, done, ready and after the withdrawn one, done with a test not passed, and withdrawn, and an accepted requirement of a planned release that no package holds | document progress is run | it writes a Work packages section with one row per package giving its release, status, assignee, after, requirements, effort and the rules the validator warns it of, not the withdrawn package it comes after, names the requirement no package holds as unplanned with its release, and exits 0 |
 | document-progress-work-packages-for-everyone | command document | system | golden | a specification with work-package records, one holding a requirement marked audience internal, and an accepted requirement of a planned release that no package holds | document progress --audience external is run | the Work packages section names no internal requirement in any package's row and no assignee, leaves the internal requirement out of the unplanned line, and exits 0 |
+| document-requirements-risks | command document | system | golden | a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario | document requirements is run | it writes the section Risks after the assumptions, with the table and each risk, and exits 0 |
 | document-requirements-scenario-problems | command document | system | red | a specification whose scenarios name what does not exist, have a step naming nothing and two with no step | document requirements is run | it writes the Scenarios section with every scenario, each problem marked under the scenario it stands in, a step's problem under its scenario, and exits 1 |
 | document-requirements-scenarios | command document | system | golden | a specification with a scenario of two steps, one a branch, its steps naming an operation, requirements, an entity and tests, and two tests that prove it | document requirements is run | the requirements specification has a Scenarios section grouped by topic, the scenario with its stakeholder, its steps as a table, a sequence diagram drawn from them and the tests that prove it, and exits 0 |
+| document-risks | command document | system | golden | a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario | document risks is run | it writes risks.md with the number of risks by status, one table and each risk in full, with ! at the three risks that have no tick or changed after it and none at the ticked one, and exits 0 |
+| document-risks-for-everyone | command document | system | golden | a specification with an internal risk, and a ticked risk whose mitigation names an internal requirement and which comes from an internal assumption | document risks is run with --audience external | it leaves out the internal risk and does not name the internal requirement or assumption, shows the ticked risk without !, since its tick is of the whole risk, and exits 0 |
+| document-risks-none | command document | system | golden | a specification with no risk | document risks is run | it writes risks.md, which says that no risk is written and names the key to write them under, and exits 0 |
 | document-sequence-diagram | command document | system | golden | a hand-written document with a sequenceDiagram payOrder marker | document techspec is run | the region holds the call, the event on order.events and the 200 answer, and it exits 0 |
 | document-stakeholders-banner | command document | system | red | a specification with stakeholders and no stakeholdersComplete, and a configured requirements document | document requirements is run | the document carries the Stakeholders unconfirmed banner under its title and the warning marked as a problem, and the run exits 0 |
 | document-stakeholders-complete | command document | system | golden | a specification whose stakeholdersComplete is set by a declared stakeholder, and a configured requirements document | document requirements is run | the document carries no Stakeholders unconfirmed banner and no problem, and the run prints nothing and exits 0 |
@@ -24609,6 +24743,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | document-techspec-open-workflow | command document | system | golden | the tree extract workflows wrote for a BPMN file, whose workflow's trigger, subject, approval permission and step operation are held open by must questions, two of them naming an operation | document techspec is run | the workflow's text and flowchart write each open key as what it is, the question that holds it and the name it gives, and it exits 0 |
 | document-techspec-processes | command document | system | golden | a specification with a process that runs always with settings, signals, exit statuses, a restart limit, health and a monitor, a scheduled process started at its job's time and never restarted, and one with its own every | document techspec is run | the runtime view writes a paragraph per process: how it runs, as no role, its jobs, settings, signals, exit statuses, when it is started again and never, its health and monitors, and exits 0 |
 | document-techspec-requests | command document | system | golden | a specification whose operations declare parameters on the path and on the operation, one of the operation's replacing the path's of the same name, a request body with a nested list of objects and references to a schema and an enum, responses with a body declared in place, a referenced body, a list body and problem documents, a GET with nothing to take, a POST with no request body that an open question blocks, a POST with a request body and no parameters that an open question blocks, a GET on a path whose parameters one question blocks while another blocks the operation itself, and a GET with everything declared on a path an open question blocks whole | document techspec is run | each operation's runtime view lists its parameters with where each goes, its type, whether it is required, its limits and its description, the operation's own replacing the path's; its request body's fields, a nested field by its path and a field of each list item after [], with a reference to a schema or an entity linked to its heading and one to an enum linked to the enums table; and each response with its status, meaning and body, a body declared in place listed field by field below; an operation that takes nothing says so, one with no request body or no parameters that an open question blocks, on the key or under it, on the operation or on its path, names the question and writes it there in full with who decides it, one with a request body and no parameters says it takes no parameters, and a question that blocks a fully declared operation's path is written in full after its responses, and it exits 0 |
+| document-techspec-risks | command document | system | golden | a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario | document techspec is run | it writes chapter 11, Risks, and names the risk at the decision that names it, and exits 0 |
 | document-techspec-role-names | command document | system | golden | a specification whose roles go on the wire in upper snake case, with two roles | document techspec is run | the Permissions section says how a role goes on the wire and lists each role with its wire name, and it exits 0 |
 | document-techspec-routes | command document | system | golden | a specification with an application route with a content security policy, a files route readers may load and a health route | document techspec is run | the runtime view writes a Fixed routes table with each route's path, kind, permission and caching, and the application route's policy as its header reads, and exits 0 |
 | document-techspec-scenarios | command document | system | golden | a specification with a scenario of two steps, one a branch, its steps naming an operation, requirements, an entity and tests, and two tests that prove it | document techspec is run | the technical specification's runtime view ends with the scenarios grouped by topic, each with its steps and sequence diagram, and exits 0 |
@@ -24821,6 +24956,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | gaps-references-blocked | command gaps | system | golden | a specification whose field is typed by another specification's schema, given with that specification, where a must question blocks the schema | gaps is run on both | it lists the reference as waiting on that question, the other references resolved, and exits 1 for the open must question |
 | gaps-references-fulfilled-by | command gaps | system | golden | two requirements another stakeholder owns, each fulfilled by a requirement of a specification that is not given | gaps is run on the specification alone | it lists both fulfilledBy references as not resolved, waiting on the specification they name, and exits 0 |
 | gaps-references-unresolved | command gaps | system | golden | a specification whose references name another specification, given alone | gaps is run | it lists each reference with where it stands, the specification and version it names and that the specification is not given, reports no error, and exits 0 |
+| gaps-risks | command gaps | system | golden | a specification with four risks: one reduced that changed after its tick, one open with a mitigation, one accepted with a tick, and one open with nothing against it and no scenario | gaps is run | it lists the open risks and the risks without a tick that holds, with what is missing at each, leaves out the accepted risk with a tick, and exits 0 |
 | gaps-unreadable-entry | command gaps | system | red | a specification with no tick, and with a decision that does not parse | gaps is run | it counts the elements that could be read and says that the counts leave out what could not be, lists the elements not verified, gives the error, and exits 1 |
 | gaps-usage-error | command gaps | system | red | no folder | gaps is run without arguments | it prints how to use it and exits 2 |
 | gaps-verified | command gaps | system | golden | the specification of validate-verified | gaps is run | it counts the elements verified, changed and not verified, lists each with the role, the person and the time of its ticks, the changed ones first, and exits 0 |
@@ -25129,6 +25265,11 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | upgrade-implementation-alone | command upgrade | system | golden | a folder holding an implementation file outside any specification, on 0.1, with an idiom on 0.1 beside it | upgrade is run on the folder | it moves the implementation file's hint and version line and the idiom's version line to 1.0.0, and exits 0 |
 | upgrade-missing-version-line | command upgrade | system | red | the 0.3 tree of upgrade-dry-run with no version line in its root file, so validate reads the file as 1.0.0 | upgrade is run with --dry-run | it makes every other change, the hints and the renamed keys included, adds no version line, lists the missing line as a step left to the author, and exits 1 |
 | upgrade-number-version-line | command upgrade | system | red | the 0.3 tree of upgrade-dry-run with its root version line and its idiom's written as numbers, unquoted, which validate reads as 0.3 and 0.1 and the schema refuses | upgrade is run with --dry-run | it moves the implementation file and the record, which are on quoted versions, leaves the root file's hint, the fragments' hints and the renamed keys as they are, since the specification stays on 0.3, whose schema refuses rowPolicies and sourceDelivery, lists both number lines as steps left to the author, and exits 1 |
+| upgrade-risks | command upgrade | system | golden | a 0.3 root file with no stages whose x-risks holds three risks, in block and in flow form, with comments, a tick and texts of more than one line | upgrade is run | it moves the version line, writes risks in the place of x-risks with each key and text in its new form, keeps each comment, the tick and every other line, and exits 0 |
+| upgrade-risks-dry-run | command upgrade | system | golden | a root file that lists the stage requirements and holds x-risks | upgrade is run with --dry-run | it prints the same changes, with the file the risks move to, writes nothing, and exits 0 |
+| upgrade-risks-left | command upgrade | system | red | a file with risks and x-risks, a question that blocks a risk under x-risks, and an x-risks with a wrong ID, a text in the place of a risk, a missing, an unknown and a wrong key, and a comment inside a text | upgrade is run | it changes nothing, names each step left to the author at its place, and exits 1 |
+| upgrade-risks-moved | command upgrade | system | golden | a root file that lists the stage requirements and holds x-risks | upgrade is run | it moves the risks to requirements/risks/risks.yaml in their new form, with the editor hint of that file and the comments inside the block, leaves every other line of the root file, and exits 0 |
+| upgrade-risks-second-run | command upgrade | system | golden | the tree upgrade-risks-moved wrote | upgrade is run again | it prints nothing, changes no file, and exits 0 |
 | upgrade-second-run | command upgrade | system | golden | the tree upgrade-writes-changes wrote | upgrade is run again | it prints nothing, changes no file, and exits 0 |
 | upgrade-to-older | command upgrade | system | red | a 0.2 file | upgrade is run with --to 0.3 | it says it writes only 1.0.0, changes nothing, and exits 2 |
 | upgrade-unknown-version-line | command upgrade | system | red | the 0.3 tree of upgrade-dry-run with its root version line '0.4', a version this program does not read, so validate reads the file as 1.0.0 | upgrade is run with --dry-run | it makes every other change, the hints and the renamed keys included, leaves the version line as it is, lists it as a step left to the author, and exits 1 |
@@ -25418,6 +25559,13 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | validate-requirement-release | command validate | system | red | requirements meant for a released release, a planned one, a withdrawn one, a version with no release record, and a version that is not major.minor.patch | validate is run | it reports record_ref for the withdrawn release and the missing one, schema for the malformed version, accepts the released and the planned one, and exits 1 |
 | validate-requirement-set | command validate | system | golden | a source of kind requirement-set with prefix JIRA, and an entity that satisfies JIRA-12 | validate is run | the link resolves to the set, it prints nothing and exits 0 |
 | validate-requirements-only | command validate | system | golden | a specification with stakeholders, a need and a requirement that refines it, and no other stage | validate is run | it prints only the unheard warning at the clerk, since no record shows the clerk was heard, and exits 0 |
+| validate-risk-accepted-by | command validate | system | red | an accepted risk that names nobody, and one whose acceptedBy is no stakeholder | validate is run | it warns risk_accepted_by at the first, reports the second as the error stakeholder at acceptedBy, and exits 1 |
+| validate-risk-from | command validate | system | red | a risk that comes from a superseded decision, a rejected requirement and a decision that holds | validate is run | it warns risk_from at the first two, says nothing of the third, and exits 0 |
+| validate-risk-happened | command validate | system | red | a risk that happened and names no record, one that names a defect of a declared defect set, and one that names a defect and a change that are no records | validate is run | it warns risk_happened at the first, says nothing of the second, reports the two names of the third as record_ref, and exits 1 |
+| validate-risk-reference | command validate | system | red | a risk whose mitigations, watch and from each name an element that does not exist, two requirements of a declared requirement set, and a decision that names a risk that does not exist | validate is run | it warns risk_reference at each name that does not exist, says nothing of the two requirements of the declared set, and exits 0 |
+| validate-risk-scenario | command validate | system | red | a risk with no scenario and one with an empty scenario | validate is run | it warns risk_scenario at each risk and exits 0 |
+| validate-risk-unmitigated | command validate | system | red | an open risk with no mitigation, one with an empty list, and a reduced risk with no mitigation | validate is run | it warns risk_unmitigated at the two open risks, says nothing of the reduced one, and exits 0 |
+| validate-risks | command validate | system | golden | a specification with an open, a reduced, an accepted and a closed risk, each complete, and a decision that names one of them | validate is run | it reports nothing about a risk and exits 0 |
 | validate-role-names | command validate | system | red | a specification whose roles go on the wire in upper snake case, with a role desk_staff, whose name is not kebab-case, written before desk-staff, both going on the wire as DESK_STAFF, and a third role whose wire name no other takes | validate is run | it reports the name that is not kebab-case as schema and the second role taking DESK_STAFF as wire_name, naming both roles and the wire name, and exits 1 |
 | validate-routes-refused | command validate | system | red | routes with a parameter in a path, an application and a health path of the wrong shape, files at the root, two routes on one path and a route on an operation's path, a policy on a files route, an unknown directive, a nonce value written, a keyword without quotes, nonce where none is read and beside 'unsafe-inline', a stored document with a nonce, caching keys that contradict store, a page outside every application route, a test expecting a status the route never answers, a file named on a health route's test, a files route's test naming another key and a file with a leading slash, a policy governing no script and an application route whose policy a must question asks for | validate is run | it reports each under route, permission_undeclared or test_data, warns on the policy that governs no script, holds the asked policy, and exits 1 |
 | validate-routes-valid | command validate | system | golden | a specification with an application route whose policy names nonce and is never stored, a public files route stored for a year and immutable, a files route readers may load, a health route, a content page under the application route, and the tests each route implies, the files routes' tests naming their file under the prefix | validate is run | it reports nothing and exits 0 |
@@ -25759,6 +25907,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | SA-133 | specarch approve shall refuse a role that no record shows was ever heard. The refusal names the rule unheard, and how to record the session in which the role read the documents. approve shall take --session to name the session, test session or communication record in which the role read them. It writes that record's name into the approval record. When no session is named, it shall warn and go on. specarch validate shall check that the record an approval names exists and lists the approving role. | functional | must | proposed | test | Take a stakeholder that no communication, session, test session, interview or decision names. approve for it is refused with exit 1. The reason names the rule unheard, the records that would show the role was heard, and --session. Run approve with --session naming a session whose present lists the approving role. It writes session into the approval record. validate on that record prints nothing about it. approve with --session naming a record that does not exist is refused as record_ref. A record whose present does not list the role is refused as approval_session. So is a communication neither from nor to the role. validate reports the same rules at the record's session. approve by a heard role without --session prints a warning on standard error, writes the approval record and exits 0. | NEED-1, NEED-8 |
 | SA-151 | A question shall carry what follows from each of its options, keyed by the option's text. specarch validate shall warn of an option of a must or should decision question that says nothing of what it leads to. It shall report an entry that names no option as an error. specarch gaps --next shall print why the question is asked. For each option it prints its consequences, or what to explain when none is written. The agent guide, AGENTS.md, the skill and specarch help asking shall state the rule for an agent. Before it asks, the agent explains what the question is about, every option and its consequences, and its recommendation. It never asks by an option's ID alone. | functional | should | accepted | test | A question's consequences, keyed by its options' text, validate with no problem. An entry that names no option of the question is an error under question_consequences at the entry. So is an entry given on a question with no options. An option of a must or should decision question with no entry gets a warning under question_consequences at the option. A could question, a material question and a question with no options get none. gaps --next prints a line Why it is asked, and a Consequences line under every option. The line holds the written text, or what to explain. With --json the question holds consequences beside options. specarch merge writes consequences for every question it asks with options. The Ask the owner list of the agent guide, AGENTS.md and the skill gives the rule with a bad and a good example. specarch help asking gives the same. Both validator builds print the same lines. | NEED-8 |
 | SA-157 | An element of a specification shall say who verified it and when, under the keyword verified. A tick gives the role, the name of the person, the date and time, and a digest of the element that the person read. specarch verify shall write and remove ticks and change nothing else in a file. specarch validate shall warn when an element changed after it was verified, and when the role is not a stakeholder. specarch gaps and the questions document shall show how many elements are verified, changed and not verified. A tick shall not void an approval. | functional | must | accepted | test | verify and then verify --undo leave every file of every example byte for byte the same. An approved specification stays approved after verify writes a tick on each element. A changed text voids the approval, and validate reports verified_changed at the element. A tick of a role that is not a stakeholder gets the warning verified_by. An element with no tick gets no problem line. gaps and the questions document count the elements verified, changed and not verified. They list the elements by state, with the role, the name and the time of each tick. upgrade renames x-verified to verified at each element and keeps its fields. An x-verified that is not a tick is a step left to the author. Both validator builds print the same lines. | NEED-8 |
+| SA-158 | A specification shall hold its risks in one section, risks. A risk gives its effect, its mitigations, how the project watches it, the scenario for when it happens, and its status. specarch validate shall warn at a risk with a gap. specarch document shall write the risks as a chapter and as a document of their own. specarch gaps shall list the open risks. The outputs shall mark a risk with ! until a person ticks it. specarch upgrade shall change x-risks to risks. | functional | must | accepted | test | A specification with an open, a reduced and an accepted risk, each complete, validates with no problem line about a risk. validate warns at a risk with no scenario, an open risk with no mitigation and an accepted risk that names nobody. It warns at a name that does not exist, and at a from entry that is superseded or rejected. The requirements document, the technical specification and risks.md show each risk with its fields. A specification with no risk has no such chapter. A risk with no tick shows !. After verify writes a tick, the ! is gone. After the text of the risk changes, the ! is there again. An approval stays valid after a tick. gaps lists each open risk, and each risk with no tick or a changed text. With info.refusesOpenHighRisks, approve refuses an open risk of high impact and names it. Without it, approve goes on. upgrade changes x-risks to risks and leaves every other line the same. A block that it cannot change whole is a step left to the author. Both validator builds print the same lines. | NEED-8 |
 | SA-1 | specarch validate shall check every specification and implementation file given against the JSON Schema of its kind and meta-model version. | functional | must | accepted | test | A file that breaks the schema is reported with rule schema, its file, line and YAML path. A file that passes the schema and every other rule produces no output and status 0. | NEED-1 |
 | SA-2 | Every reference inside a specification shall resolve to an object of the right kind in the same specification, wherever its file is in the tree. | functional | must | accepted | test | A misspelt reference is reported with its own rule, and the report names the file and line of the reference. This holds for a relation target, enum, operation, page, algorithm, decision, requirement, need, stakeholder, source or environment. A name defined in two files of the specification is reported with both files. Take an enabledBy of an operation, command or page. It is reported as setting when it is not a setting of configuration, or names one that is not boolean. A valid one derives the case disabled by <setting>: the element refused with the setting off. | NEED-1, NEED-4 |
 | SA-3 | Every check constraint, condition of a unique constraint and formula shall parse and type-check in the fixed expression language. | functional | must | accepted | test | An expression outside the subset is refused with a message naming the construct. An expression that mixes types without a written conversion is refused with the conversion to write. A unique constraint's where is an expression over the entity's fields that gives true or false, like a check. A where on a check constraint is refused. | NEED-1 |
@@ -26099,6 +26248,8 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 
 **Insight on SA-157:** An analyst reads a specification one element at a time. The specification must show how far the reading is, who did it, and what changed after it (ADR-262).
 
+**Insight on SA-158:** A risk in the consequences of a decision is not read again. A list of its own reminds the project, at each release, to do what it planned (ADR-263).
+
 **Insight on SA-1:** The schema is the one definition of a file's shape; checking it first means every later rule can assume the shape.
 
 **Note on SA-6:** From The go command, Go documentation, 1.26: The Go tools print one problem per line as file:line, which editors and CI already parse. <https://go.dev/doc/>
@@ -26297,6 +26448,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-155 | enums Rule; decisions ADR-259 | tests validate-delivery-cycle-shapes; tests validate-delivery-scrum-cycle |
 | SA-156 | enums DeliveryMode; enums Rule; commands log signoff; decisions ADR-259; decisions ADR-260 | tests log-signoff-asks-missing; tests log-signoff-refuses-by; tests log-signoff-refuses-date; tests log-signoff-refuses-gate; tests log-signoff-stage-not-folder; tests log-signoff-usage-error; tests log-signoff-warns-no-mode; tests log-signoff-warns-scrum; tests log-signoff-warns-unknown-mode; tests log-signoff-writes-record; tests validate-delivery-scope-lock-errors; tests validate-delivery-scope-lock-stage-not-folder; tests validate-delivery-signoff-shapes; tests validate-delivery-waterfall-scope-lock |
 | SA-157 | commands verify; decisions ADR-262 | tests diff-ignores-ticks; tests document-verified-for-everyone; tests gaps-unreadable-entry; tests gaps-verified; tests generate-after-tick; tests generate-after-tick-and-change; tests upgrade-verified; tests upgrade-verified-left; tests validate-verified; tests validate-verified-not-a-tick; tests validate-verified-scope-lock; tests verify-dry-run; tests verify-earlier-meta-model; tests verify-leaves-elements; tests verify-succeeds; tests verify-undo; tests verify-unreadable-entry; tests verify-unreadable-file; tests verify-usage-error |
+| SA-158 | enums DocumentTarget; enums Rule; commands approve; commands document; commands gaps; decisions ADR-263 | tests approve-refuses-open-high-risk; tests document-requirements-risks; tests document-risks; tests document-risks-for-everyone; tests document-risks-none; tests document-techspec-risks; tests gaps-risks; tests upgrade-risks; tests upgrade-risks-dry-run; tests upgrade-risks-left; tests upgrade-risks-moved; tests upgrade-risks-second-run; tests validate-risk-accepted-by; tests validate-risk-from; tests validate-risk-happened; tests validate-risk-reference; tests validate-risk-scenario; tests validate-risk-unmitigated; tests validate-risks |
 
 ## Sources
 

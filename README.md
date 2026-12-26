@@ -271,7 +271,7 @@ stage is a folder of its name beside the root, in life-cycle order:
 
 | Folder | Holds |
 |---|---|
-| `requirements/` | stakeholders, the confirmation that their list is complete, needs, requirements with acceptance criteria, glossary, assumptions, constraints |
+| `requirements/` | stakeholders, the confirmation that their list is complete, needs, requirements with acceptance criteria, glossary, assumptions, constraints, risks |
 | `design/` | enums, entities, permissions, roles, session, endpoints, fixed routes, commands, channels, dependencies, jobs, processes, workflows, problem types, pages, menus, algorithms, decisions |
 | `implementation/<stack>/` | one implementation file per stack: how that stack builds the design |
 | `tests/<name>/` | one folder per test: `test.yaml` with given, when and then, beside the scenario's own input and expected-output files |
@@ -532,6 +532,7 @@ The document targets, each written into the folder the implementation file names
 | `deployment` | `deployment.md`: the deployment guide |
 | `commissioning` | `commissioning.md`: the commissioning procedure and the sign-off sheet |
 | `handover` | `handover.md`: what a customer who builds and runs an environment from the source receives |
+| `risks` | `risks.md`: the risks alone, each with its effect, what is done against it, how it is watched and the steps to take when it happens |
 | `questions` | `questions.md`: the open questions and what they hold up |
 | `problems` | `problems.txt` and `problems.sarif`: every error, warning and open question, and a mark at each entry in the YAML |
 | `comparison` | `comparison.md`: the old documents against the refined specification: kept, clarified, added or corrected, and dropped |

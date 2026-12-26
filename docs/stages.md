@@ -9,7 +9,7 @@ project starts with requirements alone and adds a stage when it reaches it.
 ## Requirements
 
 Sections: `stakeholders`, `needs`, `requirements`, `glossary`,
-`assumptions`, `constraints`. Standard: ISO/IEC/IEEE 29148:2018.
+`assumptions`, `constraints`, `risks`. Standard: ISO/IEC/IEEE 29148:2018.
 
 - A stakeholder is a role, never a person: who they are and what they need
   from the system or fear about it (29148, 5.2.2).
@@ -38,6 +38,9 @@ Sections: `stakeholders`, `needs`, `requirements`, `glossary`,
   and would change the design if it turned out false. Constraints (29148,
   9.6.16; arc42 section 2) are the limits on the solution: technical,
   organisational or legal.
+- Risks (arc42 section 11) are what can go wrong. Each gives its effect,
+  what is done against it, how it is watched, and the steps to take when it
+  happens (`docs/conventions.md`, Risks).
 
 Requirement IDs follow the usual form, an upper-case prefix and a number,
 because that is how every tracker and every reviewer refers to them. A

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: traceability matrix
 
-Version 1.9.0 of the specification: 10 needs, 154 requirements, and 1 gap. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.
+Version 1.9.0 of the specification: 10 needs, 155 requirements, and 1 gap. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -21,7 +21,7 @@ Version 1.9.0 of the specification: 10 needs, 154 requirements, and 1 gap. Each 
 | NEED-5 | accepted | SA-35, SA-47, SA-68, SA-103, SA-130, SA-26, SA-16, SA-90, SA-12, SA-23, SA-24, SA-25, SA-73, SA-101, SA-117, SA-132, SA-125, SA-118, SA-140, SA-141, SA-142, SA-143, SA-144, SA-145 |
 | NEED-6 | accepted | SA-146, SA-147, SA-15, SA-135, SA-137, SA-13, SA-117, SA-127, SA-97, SA-126 |
 | NEED-7 | accepted | SA-14, SA-96, SA-119, SA-112, SA-108, SA-74, SA-95 |
-| NEED-8 | accepted | SA-131, SA-69, SA-70, SA-46, SA-59, SA-71, SA-136, SA-138, SA-139, SA-17, SA-18, SA-19, SA-107, SA-20, SA-30, SA-44, SA-45, SA-64, SA-110, SA-113, SA-72, SA-76, SA-79, SA-85, SA-86, SA-118, SA-129, SA-133, SA-151, SA-157, SA-51 |
+| NEED-8 | accepted | SA-131, SA-69, SA-70, SA-46, SA-59, SA-71, SA-136, SA-138, SA-139, SA-17, SA-18, SA-19, SA-107, SA-20, SA-30, SA-44, SA-45, SA-64, SA-110, SA-113, SA-72, SA-76, SA-79, SA-85, SA-86, SA-118, SA-129, SA-133, SA-151, SA-157, SA-158, SA-51 |
 | NEED-9 | accepted | SA-31, SA-120, SA-29, SA-28, SA-111, SA-27, SA-21, SA-22, SA-128, SA-131, SA-75 |
 | NEED-10 | accepted | SA-128, SA-102, SA-106, SA-58, SA-60, SA-116, SA-121, SA-101, SA-117, SA-132, SA-125, SA-108, SA-57, SA-100, SA-140, SA-141, SA-142, SA-143, SA-144, SA-145 |
 
@@ -183,6 +183,7 @@ Version 1.9.0 of the specification: 10 needs, 154 requirements, and 1 gap. Each 
 | SA-155 | GOAL-2 | NEED-1 | enums Rule; decisions ADR-259 | tests validate-delivery-cycle-shapes; tests validate-delivery-scrum-cycle |
 | SA-156 | GOAL-2 | NEED-1 | enums DeliveryMode; enums Rule; commands log signoff; decisions ADR-259; decisions ADR-260 | tests log-signoff-asks-missing; tests log-signoff-refuses-by; tests log-signoff-refuses-date; tests log-signoff-refuses-gate; tests log-signoff-stage-not-folder; tests log-signoff-usage-error; tests log-signoff-warns-no-mode; tests log-signoff-warns-scrum; tests log-signoff-warns-unknown-mode; tests log-signoff-writes-record; tests validate-delivery-scope-lock-errors; tests validate-delivery-scope-lock-stage-not-folder; tests validate-delivery-signoff-shapes; tests validate-delivery-waterfall-scope-lock |
 | SA-157 | GOAL-4 | NEED-8 | commands verify; decisions ADR-262 | tests diff-ignores-ticks; tests document-verified-for-everyone; tests gaps-unreadable-entry; tests gaps-verified; tests generate-after-tick; tests generate-after-tick-and-change; tests upgrade-verified; tests upgrade-verified-left; tests validate-verified; tests validate-verified-not-a-tick; tests validate-verified-scope-lock; tests verify-dry-run; tests verify-earlier-meta-model; tests verify-leaves-elements; tests verify-succeeds; tests verify-undo; tests verify-unreadable-entry; tests verify-unreadable-file; tests verify-usage-error |
+| SA-158 | GOAL-4 | NEED-8 | enums DocumentTarget; enums Rule; commands approve; commands document; commands gaps; decisions ADR-263 | tests approve-refuses-open-high-risk; tests document-requirements-risks; tests document-risks; tests document-risks-for-everyone; tests document-risks-none; tests document-techspec-risks; tests gaps-risks; tests upgrade-risks; tests upgrade-risks-dry-run; tests upgrade-risks-left; tests upgrade-risks-moved; tests upgrade-risks-second-run; tests validate-risk-accepted-by; tests validate-risk-from; tests validate-risk-happened; tests validate-risk-reference; tests validate-risk-scenario; tests validate-risk-unmitigated; tests validate-risks |
 
 ## 3. Gaps
 

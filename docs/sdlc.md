@@ -19,7 +19,7 @@ way back from a result to the specification.
 
 | Phase | The specification files that hold it | The records beside it | What people read | What it hands to the next phase |
 |---|---|---|---|---|
-| 1. Business requirements (BRD) | `requirements/intent/` (problem, goals, out of scope, quality goals), `requirements/stakeholders/`, `requirements/needs/`, `requirements/glossary/`, `requirements/constraints/`, `requirements/assumptions/` | `records/communications/`, `records/sessions/` | `specarch document brd`, `specarch document intent` | The goals, the needs of each stakeholder, and who decides |
+| 1. Business requirements (BRD) | `requirements/intent/` (problem, goals, out of scope, quality goals), `requirements/stakeholders/`, `requirements/needs/`, `requirements/glossary/`, `requirements/constraints/`, `requirements/assumptions/`, `requirements/risks/` | `records/communications/`, `records/sessions/` | `specarch document brd`, `specarch document intent` | The goals, the needs of each stakeholder, and who decides |
 | 2. Requirements | `requirements/requirements/`, the open questions of the stage | `records/communications/`, the decision records | `specarch document requirements`, `specarch document questions` | Requirements with acceptance criteria, each one tracing to its needs |
 | 3. Technical specification | `design/` (entities, commands, pages, scenarios, algorithms and the other sections), `design/decisions/` | `records/approvals/` | `specarch document techspec`, `specarch document traceability` | An approved design, each element naming the requirements it satisfies |
 | 4. Code | `implementation/<stack>/<name>.<stack>.specarch-implementation.yaml` | | The generated code, and the code written by hand | Built code that follows the design, checked with `specarch check` |
@@ -36,6 +36,8 @@ The phase says why the system exists and who it is for. Write the problem,
 the goals with their measures, what is out of scope and the quality goals.
 List the stakeholders and the needs that each one states. Record each
 conversation with `specarch log`, so every need names where it comes from.
+Write each thing that can go wrong as a risk, with the steps to take when it
+happens. Read `specarch document risks` again at each release.
 
 The phase is done for a sprint when the needs that the sprint serves are
 written and their stakeholders are known. The next phase reads the needs.

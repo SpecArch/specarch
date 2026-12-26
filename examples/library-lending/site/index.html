@@ -114,6 +114,7 @@ svg.er a:hover .er-link,svg.er a:focus .er-link{stroke:var(--diagram-accent);str
 <li><a href="#/glossary">Glossary</a> <span class="count">4</span></li>
 <li><a href="#/assumptions">Assumptions</a> <span class="count">2</span></li>
 <li><a href="#/constraints">Constraints</a> <span class="count">2</span></li>
+<li><a href="#/risks">Risks</a> <span class="count">3</span></li>
 <li><a href="#/sources">Sources</a> <span class="count">4</span></li>
 </ol></li>
 <li><a href="#data">Data</a><ol>
@@ -186,6 +187,7 @@ svg.er a:hover .er-link,svg.er a:focus .er-link{stroke:var(--diagram-accent);str
 <tr><td><a href="#/glossary">Glossary</a></td><td>4</td></tr>
 <tr><td><a href="#/assumptions">Assumptions</a></td><td>2</td></tr>
 <tr><td><a href="#/constraints">Constraints</a></td><td>2</td></tr>
+<tr><td><a href="#/risks">Risks</a></td><td>3</td></tr>
 <tr><td><a href="#/sources">Sources</a></td><td>4</td></tr>
 <tr><td><a href="#/enums">Enums</a></td><td>3</td></tr>
 <tr><td><a href="#/entities">Entities</a></td><td>4</td></tr>
@@ -612,6 +614,172 @@ svg.er a:hover .er-link,svg.er a:focus .er-link{stroke:var(--diagram-accent);str
 <dd>Dates are the library&#39;s local calendar dates; timestamps are UTC.</dd>
 <dt>kind</dt>
 <dd>technical</dd>
+</dl>
+</article>
+</section>
+<section class="section" id="/risks">
+<h3>Risks <a class="ptr" href="#/risks">/risks</a></h3>
+<article class="element" data-search id="/risks/RISK-1">
+<h4>RISK-1 <a class="ptr" href="#/risks/RISK-1">/risks/RISK-1</a></h4>
+<dl>
+<dt>statement</dt>
+<dd>The event bus stops for a whole night, and no overdue notice goes out.</dd>
+<dt>effect</dt>
+<dd>Members do not hear that a loan is overdue, and their late fees grow.</dd>
+<dt>mitigations</dt>
+<dd>
+<ol class="items">
+<li id="/risks/RISK-1/mitigations/0">
+<dl>
+<dt>statement</dt>
+<dd>The library&#39;s IT staff plan a second broker with the team that runs the first one.</dd>
+</dl>
+</li>
+</ol>
+</dd>
+<dt>watch</dt>
+<dd>
+<ol class="items">
+<li id="/risks/RISK-1/watch/0">
+<dl>
+<dt>statement</dt>
+<dd>The library&#39;s IT staff read this monitor each morning, before the desk opens.</dd>
+<dt>monitor</dt>
+<dd><a href="#/monitors/overdue-notices-sent">overdue-notices-sent</a></dd>
+</dl>
+</li>
+</ol>
+</dd>
+<dt>scenario</dt>
+<dd>
+<ol class="items">
+<li id="/risks/RISK-1/scenario/0">
+<p>The librarian opens the list of loans that the nightly job could not mark.</p>
+</li>
+<li id="/risks/RISK-1/scenario/1">
+<p>The librarian tries each loan again when the event bus answers.</p>
+</li>
+<li id="/risks/RISK-1/scenario/2">
+<p>The librarian phones each member whose notice is more than one day late.</p>
+</li>
+</ol>
+</dd>
+<dt>status</dt>
+<dd>open</dd>
+<dt>from</dt>
+<dd>
+<p><a href="#/requirements/LIB-4">LIB-4</a></p>
+</dd>
+<dt>likelihood</dt>
+<dd>low</dd>
+<dt>impact</dt>
+<dd>medium</dd>
+</dl>
+</article>
+<article class="element" data-search id="/risks/RISK-2">
+<h4>RISK-2 <a class="ptr" href="#/risks/RISK-2">/risks/RISK-2</a></h4>
+<dl>
+<dt>statement</dt>
+<dd>A late fee is wrong by a cent.</dd>
+<dt>effect</dt>
+<dd>A member pays too much, and the library loses the trust of its members.</dd>
+<dt>mitigations</dt>
+<dd>
+<ol class="items">
+<li id="/risks/RISK-2/mitigations/0">
+<dl>
+<dt>statement</dt>
+<dd>The system carries each amount as a decimal string and never as a float.</dd>
+<dt>decision</dt>
+<dd><a href="#/decisions/ADR-002">ADR-002</a></dd>
+</dl>
+</li>
+<li id="/risks/RISK-2/mitigations/1">
+<dl>
+<dt>statement</dt>
+<dd>The system computes the fee one time, at the return, and stores it on the loan.</dd>
+<dt>decision</dt>
+<dd><a href="#/decisions/ADR-003">ADR-003</a></dd>
+</dl>
+</li>
+<li id="/risks/RISK-2/mitigations/2">
+<dl>
+<dt>statement</dt>
+<dd>A test returns a loan late and checks the fee.</dd>
+<dt>test</dt>
+<dd><a href="#/tests/return-late">return-late</a></dd>
+</dl>
+</li>
+</ol>
+</dd>
+<dt>watch</dt>
+<dd>
+<ol class="items">
+<li id="/risks/RISK-2/watch/0">
+<dl>
+<dt>statement</dt>
+<dd>The library board compares ten fees with the policy sheet each year.</dd>
+</dl>
+</li>
+</ol>
+</dd>
+<dt>scenario</dt>
+<dd>
+<ol class="items">
+<li id="/risks/RISK-2/scenario/0">
+<p>The librarian waives the difference and tells the member.</p>
+</li>
+<li id="/risks/RISK-2/scenario/1">
+<p>The library&#39;s IT staff find each other loan with a wrong fee.</p>
+</li>
+<li id="/risks/RISK-2/scenario/2">
+<p>The library&#39;s IT staff add a test with the amount that was wrong.</p>
+</li>
+</ol>
+</dd>
+<dt>status</dt>
+<dd>reduced</dd>
+<dt>from</dt>
+<dd>
+<p><a href="#/requirements/LIB-5">LIB-5</a>, <a href="#/assumptions/ASSUME-2">ASSUME-2</a></p>
+</dd>
+<dt>likelihood</dt>
+<dd>low</dd>
+<dt>impact</dt>
+<dd>high</dd>
+</dl>
+</article>
+<article class="element" data-search id="/risks/RISK-3">
+<h4>RISK-3 <a class="ptr" href="#/risks/RISK-3">/risks/RISK-3</a></h4>
+<p class="insight"><strong>Insight:</strong> The library has one branch and few damaged copies. A label on each copy costs more than the copies it saves.</p>
+<dl>
+<dt>statement</dt>
+<dd>The system counts the copies of a book and does not know which copy a member holds.</dd>
+<dt>effect</dt>
+<dd>The desk cannot prove who damaged a copy.</dd>
+<dt>scenario</dt>
+<dd>
+<ol class="items">
+<li id="/risks/RISK-3/scenario/0">
+<p>The librarian asks the last two borrowers of the book.</p>
+</li>
+<li id="/risks/RISK-3/scenario/1">
+<p>The library pays for the copy when nobody confirms the damage.</p>
+</li>
+</ol>
+</dd>
+<dt>status</dt>
+<dd>accepted</dd>
+<dt>acceptedBy</dt>
+<dd><a href="#/stakeholders/library-board">library-board</a></dd>
+<dt>from</dt>
+<dd>
+<p><a href="#/assumptions/ASSUME-1">ASSUME-1</a></p>
+</dd>
+<dt>likelihood</dt>
+<dd>medium</dd>
+<dt>impact</dt>
+<dd>low</dd>
 </dl>
 </article>
 </section>
@@ -4169,14 +4337,14 @@ svg.er a:hover .er-link,svg.er a:focus .er-link{stroke:var(--diagram-accent);str
 <article class="element" data-search id="/pages/fee-waiver-form">
 <h4>fee-waiver-form: Ask to waive a late fee <a class="ptr" href="#/pages/fee-waiver-form">/pages/fee-waiver-form</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen fee-waiver-form" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Ask to waive a late fee&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -4331,14 +4499,14 @@ label {
 <article class="element" data-search id="/pages/fee-waivers-inbox">
 <h4>fee-waivers-inbox: Fee waivers to approve <a class="ptr" href="#/pages/fee-waivers-inbox">/pages/fee-waivers-inbox</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen fee-waivers-inbox" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Fee waivers to approve&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -4580,14 +4748,14 @@ label {
 <article class="element" data-search id="/pages/loan-form">
 <h4>loan-form: Lend a copy <a class="ptr" href="#/pages/loan-form">/pages/loan-form</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen loan-form" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Lend a copy&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -4821,14 +4989,14 @@ label {
 <article class="element" data-search id="/pages/loans-list">
 <h4>loans-list: Loans <a class="ptr" href="#/pages/loans-list">/pages/loans-list</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen loans-list" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Loans&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -5111,14 +5279,14 @@ label {
 <article class="element" data-search id="/pages/member-form">
 <h4>member-form: Register member <a class="ptr" href="#/pages/member-form">/pages/member-form</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen member-form" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Register member&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -5349,14 +5517,14 @@ label {
 <article class="element" data-search id="/pages/member-loans">
 <h4>member-loans: Lend copies <a class="ptr" href="#/pages/member-loans">/pages/member-loans</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen member-loans" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Lend copies&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -5594,14 +5762,14 @@ label {
 <article class="element" data-search id="/pages/member-view">
 <h4>member-view: Member <a class="ptr" href="#/pages/member-view">/pages/member-view</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen member-view" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Member&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -5906,14 +6074,14 @@ label {
 <article class="element" data-search id="/pages/members-list">
 <h4>members-list: Members <a class="ptr" href="#/pages/members-list">/pages/members-list</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen members-list" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Members&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -6180,14 +6348,14 @@ label {
 <article class="element" data-search id="/pages/profile">
 <h4>profile: My profile <a class="ptr" href="#/pages/profile">/pages/profile</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen profile" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;My profile&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -6386,14 +6554,14 @@ label {
 <article class="element" data-search id="/pages/reset-password">
 <h4>reset-password: Set a new password <a class="ptr" href="#/pages/reset-password">/pages/reset-password</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen reset-password" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Set a new password&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -6587,14 +6755,14 @@ label {
 <article class="element" data-search id="/pages/second-factor">
 <h4>second-factor: Confirm it is you <a class="ptr" href="#/pages/second-factor">/pages/second-factor</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen second-factor" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Confirm it is you&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -6767,14 +6935,14 @@ label {
 <article class="element" data-search id="/pages/sign-in">
 <h4>sign-in: Sign in <a class="ptr" href="#/pages/sign-in">/pages/sign-in</a></h4>
 <figure class="preview"><iframe sandbox="" loading="lazy" title="The screen sign-in" srcdoc="&lt;!doctype html&gt;
-&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. --&gt;
+&lt;!-- Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. --&gt;
 &lt;html lang=&#34;en&#34;&gt;
 &lt;head&gt;
 &lt;meta charset=&#34;utf-8&#34;&gt;
 &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;
 &lt;title&gt;Sign in&lt;/title&gt;
 &lt;style&gt;
-/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:7260d78acfa1035aacd5ca10bf4a371d149a94a3163d5a4b370abdb9bddf3c6f. Do not edit this file: change the YAML and generate again. */
+/* Generated by specarch-gen-ui from ../spec/specarch.yaml, version 0.1.0; meta-model 1.0.0; digest sha256:31cf31dbfdc13a538e22ccd51a79373841342ea1406b2513a46d5852ab855fe8. Do not edit this file: change the YAML and generate again. */
 /* The theme&#39;s design tokens as custom properties, then the rules every
    screen shares. */
 
@@ -7308,7 +7476,7 @@ label {
 <h3>Workflows <a class="ptr" href="#/workflows">/workflows</a></h3>
 <article class="element" data-search id="/workflows/fee-waiver">
 <h4>fee-waiver <a class="ptr" href="#/workflows/fee-waiver">/workflows/fee-waiver</a></h4>
-<figure class="diagram"><img alt="The workflow fee-waiver as BPMN 2.0" src="data:image/svg+xml;base64,PCEtLSBHZW5lcmF0ZWQgYnkgc3BlY2FyY2gtZ2VuLWJwbW4gZnJvbSAuLi9zcGVjL3NwZWNhcmNoLnlhbWwsIHZlcnNpb24gMC4xLjA7IG1ldGEtbW9kZWwgMS4wLjA7IGRpZ2VzdCBzaGEyNTY6NzI2MGQ3OGFjZmExMDM1YWFjZDVjYTEwYmY0YTM3MWQxNDlhOTRhMzE2M2Q1YTRiMzcwYWJkYjliZGRmM2M2Zi4gRG8gbm90IGVkaXQgdGhpcyBmaWxlOiBjaGFuZ2UgdGhlIFlBTUwgYW5kIGdlbmVyYXRlIGFnYWluLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5ODAgNTkyIiB3aWR0aD0iOTgwIiBoZWlnaHQ9IjU5MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlLWZlZS13YWl2ZXIiPgogIDx0aXRsZSBpZD0idGl0bGUtZmVlLXdhaXZlciI+V29ya2Zsb3cgZmVlLXdhaXZlcjwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmZpbGwtcGFwZXJ7ZmlsbDojZjVmNWY1fQogICAgLmxpbmUtcGFwZXJ7c3Ryb2tlOiNmNWY1ZjV9CiAgICAuZmlsbC1pbmt7ZmlsbDojMmQzMTQyfQogICAgLmxpbmUtaW5re3N0cm9rZTojMmQzMTQyfQogICAgLmZpbGwtbXV0ZWR7ZmlsbDojNGY1ZDc1fQogICAgLmxpbmUtbXV0ZWR7c3Ryb2tlOiM0ZjVkNzV9CiAgICAuZmlsbC1zb2Z0e2ZpbGw6IzVhNjU4MH0KICAgIC5saW5lLXNvZnR7c3Ryb2tlOiM1YTY1ODB9CiAgICAuZmlsbC1hY2NlbnR7ZmlsbDojYmY0NTIwfQogICAgLmxpbmUtYWNjZW50e3N0cm9rZTojYmY0NTIwfQogICAgLmZpbGwtbGlua3tmaWxsOiMyZTVhYTh9CiAgICAubGluZS1saW5re3N0cm9rZTojMmU1YWE4fQogICAgLmZpbGwtY2FyZHtmaWxsOiNmZmZmZmZ9CiAgICAubGluZS1jYXJke3N0cm9rZTojZmZmZmZmfQogICAgLnR5cGUtbm9kZS1uYW1le2ZvbnQtZmFtaWx5OnN5c3RlbS11aSxzYW5zLXNlcmlmO2ZvbnQtd2VpZ2h0OjYwMH0KICAgIC50eXBlLXN1YmxhYmVse2ZvbnQtZmFtaWx5OnVpLW1vbm9zcGFjZSxtb25vc3BhY2U7Zm9udC13ZWlnaHQ6NDAwfQogICAgLnR5cGUtZXllYnJvd3tmb250LWZhbWlseTp1aS1tb25vc3BhY2UsbW9ub3NwYWNlO2ZvbnQtd2VpZ2h0OjUwMH0KICAgIC50eXBlLWFycm93LWxhYmVse2ZvbnQtZmFtaWx5OnVpLW1vbm9zcGFjZSxtb25vc3BhY2U7Zm9udC13ZWlnaHQ6NDAwfQogICAgLnR5cGUtdGl0bGV7Zm9udC1mYW1pbHk6J0luc3RydW1lbnQgU2VyaWYnLHNlcmlmO2ZvbnQtd2VpZ2h0OjQwMH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmZpbGwtcGFwZXJ7ZmlsbDojMmQzMTQyfQogICAgICAubGluZS1wYXBlcntzdHJva2U6IzJkMzE0Mn0KICAgICAgLmZpbGwtaW5re2ZpbGw6I2Y1ZjVmNX0KICAgICAgLmxpbmUtaW5re3N0cm9rZTojZjVmNWY1fQogICAgICAuZmlsbC1tdXRlZHtmaWxsOiNiZmMwYzB9CiAgICAgIC5saW5lLW11dGVke3N0cm9rZTojYmZjMGMwfQogICAgICAuZmlsbC1zb2Z0e2ZpbGw6Izk0OWViMn0KICAgICAgLmxpbmUtc29mdHtzdHJva2U6Izk0OWViMn0KICAgICAgLmZpbGwtYWNjZW50e2ZpbGw6I2YwOGE1OX0KICAgICAgLmxpbmUtYWNjZW50e3N0cm9rZTojZjA4YTU5fQogICAgICAuZmlsbC1saW5re2ZpbGw6IzczOWZkZn0KICAgICAgLmxpbmUtbGlua3tzdHJva2U6IzczOWZkZn0KICAgICAgLmZpbGwtY2FyZHtmaWxsOiMzOTNlNTN9CiAgICAgIC5saW5lLWNhcmR7c3Ryb2tlOiMzOTNlNTN9CiAgICB9CiAgPC9zdHlsZT4KICA8cmVjdCBjbGFzcz0iZmlsbC1wYXBlciIgeD0iMCIgeT0iMCIgd2lkdGg9Ijk4MCIgaGVpZ2h0PSI1OTIiLz4KICA8dGV4dCBjbGFzcz0iZmlsbC1pbmsgdHlwZS10aXRsZSIgeD0iMTIiIHk9IjM2IiBmb250LXNpemU9IjI4Ij5Xb3JrZmxvdyBmZWUtd2FpdmVyPC90ZXh0PgogIDwhLS0gRHJhZnQ6IHRoZSBzcGVjaWZpY2F0aW9uIGlzIG5vdCBhcHByb3ZlZDogdGhlcmUgaXMgbm8gcmVjb3Jkcy9hcHByb3ZhbHMvMC4xLjAueWFtbCBiZXNpZGUgdGhlIHNwZWNpZmljYXRpb247IHRoaXMgZmlsZSBpcyBub3QgdGhlIGFwcHJvdmVkIG91dHB1dC4gLS0+CiAgPHRleHQgY2xhc3M9ImZpbGwtYWNjZW50IHR5cGUtbm9kZS1uYW1lIiB4PSIxMiIgeT0iNjAiIGZvbnQtc2l6ZT0iMTIiPkRyYWZ0OiBub3QgdGhlIGFwcHJvdmVkIG91dHB1dDwvdGV4dD4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDgwKSI+CiAgICA8ZyBpZD0ibGFuZXMiPgogICAgICA8ZyBpZD0ibGFuZSI+CiAgICAgICAgPHJlY3QgY2xhc3M9ImZpbGwtaW5rIGxpbmUtaW5rIiBmaWxsLW9wYWNpdHk9IjAuMDIiIHN0cm9rZS1vcGFjaXR5PSIwLjIiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtZGFzaGFycmF5PSI0IDQiIHg9IjEyIiB5PSIxMiIgd2lkdGg9Ijk1NiIgaGVpZ2h0PSIzMjgiLz4KICAgICAgICA8dGV4dCBjbGFzcz0iZmlsbC1zb2Z0IHR5cGUtZXllYnJvdyIgeD0iMjAiIHk9IjI2IiBmb250LXNpemU9IjciIGxldHRlci1zcGFjaW5nPSIxLjI2Ij5MaWJyYXJ5IExlbmRpbmc8L3RleHQ+CiAgICAgIDwvZz4KICAgICAgPGcgaWQ9ImxhbmUtZGVzay1zdXBlcnZpc29yIiBkYXRhLXJvbGU9ImRlc2stc3VwZXJ2aXNvciI+CiAgICAgICAgPHJlY3QgY2xhc3M9ImZpbGwtaW5rIGxpbmUtaW5rIiBmaWxsLW9wYWNpdHk9IjAuMDIiIHN0cm9rZS1vcGFjaXR5PSIwLjIiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtZGFzaGFycmF5PSI0IDQiIHg9IjEyIiB5PSIzNDAiIHdpZHRoPSI5NTYiIGhlaWdodD0iMTYwIi8+CiAgICAgICAgPHRleHQgY2xhc3M9ImZpbGwtc29mdCB0eXBlLWV5ZWJyb3ciIHg9IjIwIiB5PSIzNTQiIGZvbnQtc2l6ZT0iNyIgbGV0dGVyLXNwYWNpbmc9IjEuMjYiPmRlc2stc3VwZXJ2aXNvcjwvdGV4dD4KICAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9ImZsb3ctMSI+CiAgICAgIDxwYXRoIGNsYXNzPSJsaW5lLW11dGVkIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTk2LDExMkwxNzIsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNMTcyLDExMkwxNjQsMTE1TDE2NCwxMDlaIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy0yIj4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMjIwLDExMkwyOTQsMTEyQzI5OC40MiwxMTIgMzAyLDExNS41OCAzMDIsMTIwTDMwMiwzOTZDMzAyLDQwMC40MiAzMDUuNTgsNDA0IDMxMCw0MDRMMzg0LDQwNCIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1tdXRlZCIgZD0iTTM4NCw0MDRMMzc2LDQwN0wzNzYsNDAxWiIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1wYXBlciIgZD0iTTMxMCwyNTJMMzYyLDI1MkMzNjMuMSwyNTIgMzY0LDI1Mi45IDM2NCwyNTRMMzY0LDI2MkMzNjQsMjYzLjEgMzYzLjEsMjY0IDM2MiwyNjRMMzEwLDI2NEMzMDguOSwyNjQgMzA4LDI2My4xIDMwOCwyNjJMMzA4LDI1NEMzMDgsMjUyLjkgMzA4LjksMjUyIDMxMCwyNTJaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLXNvZnQgdHlwZS1hcnJvdy1sYWJlbCIgeD0iMzM2IiB5PSIyNjEiIGZvbnQtc2l6ZT0iOCIgbGV0dGVyLXNwYWNpbmc9IjAuNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm90aGVyd2lzZTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGlkPSJmbG93LTMiPgogICAgICA8cGF0aCBjbGFzcz0ibGluZS1tdXRlZCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik01MDQsNDA0TDUyOCw0MDRDNTMyLjQyLDQwNCA1MzYsNDAwLjQyIDUzNiwzOTZMNTM2LDEyMEM1MzYsMTE1LjU4IDUzOS41OCwxMTIgNTQ0LDExMkw1NjgsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNNTY4LDExMkw1NjAsMTE1TDU2MCwxMDlaIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy00Ij4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNNjE2LDExMkw2ODAsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNNjgwLDExMkw2NzIsMTE1TDY3MiwxMDlaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLXBhcGVyIiBkPSJNNjI0LDk0TDY3Miw5NEM2NzMuMSw5NCA2NzQsOTQuOSA2NzQsOTZMNjc0LDEwNEM2NzQsMTA1LjEgNjczLjEsMTA2IDY3MiwxMDZMNjI0LDEwNkM2MjIuOSwxMDYgNjIyLDEwNS4xIDYyMiwxMDRMNjIyLDk2QzYyMiw5NC45IDYyMi45LDk0IDYyNCw5NFoiLz4KICAgICAgPHRleHQgY2xhc3M9ImZpbGwtc29mdCB0eXBlLWFycm93LWxhYmVsIiB4PSI2NDgiIHk9IjEwMyIgZm9udC1zaXplPSI4IiBsZXR0ZXItc3BhY2luZz0iMC40OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXBwcm92ZWQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy01Ij4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMTk2LDg4TDE5Niw2OEMxOTYsNjMuNTggMTk5LjU4LDYwIDIwNCw2MEw3MzQsNjBDNzM3LjMxLDYwIDc0MCw2Mi42OSA3NDAsNjZMNzQwLDcyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNNzQwLDcyTDczNyw2NEw3NDMsNjRaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLXBhcGVyIiBkPSJNNDA0LDQyTDUzMiw0MkM1MzMuMSw0MiA1MzQsNDIuOSA1MzQsNDRMNTM0LDUyQzUzNCw1My4xIDUzMy4xLDU0IDUzMiw1NEw0MDQsNTRDNDAyLjksNTQgNDAyLDUzLjEgNDAyLDUyTDQwMiw0NEM0MDIsNDIuOSA0MDIuOSw0MiA0MDQsNDJaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLXNvZnQgdHlwZS1hcnJvdy1sYWJlbCIgeD0iNDY4IiB5PSI1MSIgZm9udC1zaXplPSI4IiBsZXR0ZXItc3BhY2luZz0iMC40OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YW1vdW50ICZsdDs9IGRlY2ltYWwoMiwgMCk8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy02Ij4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNODAwLDExMkw4NjQsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNODY0LDExMkw4NTYsMTE1TDg1NiwxMDlaIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy03Ij4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNNTkyLDEzNkw1OTIsMTk2QzU5MiwyMDAuNDIgNTk1LjU4LDIwNCA2MDAsMjA0TDg2NCwyMDQiLz4KICAgICAgPHBhdGggY2xhc3M9ImZpbGwtbXV0ZWQiIGQ9Ik04NjQsMjA0TDg1NiwyMDdMODU2LDIwMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImZpbGwtcGFwZXIiIGQ9Ik03MTgsMTg2TDc2MiwxODZDNzYzLjEsMTg2IDc2NCwxODYuOSA3NjQsMTg4TDc2NCwxOTZDNzY0LDE5Ny4xIDc2My4xLDE5OCA3NjIsMTk4TDcxOCwxOThDNzE2LjksMTk4IDcxNiwxOTcuMSA3MTYsMTk2TDcxNiwxODhDNzE2LDE4Ni45IDcxNi45LDE4NiA3MTgsMTg2WiIvPgogICAgICA8dGV4dCBjbGFzcz0iZmlsbC1zb2Z0IHR5cGUtYXJyb3ctbGFiZWwiIHg9Ijc0MCIgeT0iMTk1IiBmb250LXNpemU9IjgiIGxldHRlci1zcGFjaW5nPSIwLjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5yZWZ1c2VkPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9ImZsb3ctOCI+CiAgICAgIDxwYXRoIGNsYXNzPSJsaW5lLW11dGVkIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTQ3Miw0NjRMNDcyLDQ4MEM0NzIsNDg0LjQyIDQ3NS41OCw0ODggNDgwLDQ4OEw5MzIsNDg4QzkzNi40Miw0ODggOTQwLDQ4NC40MiA5NDAsNDgwTDk0MCwyMTJDOTQwLDIwNy41OCA5MzYuNDIsMjA0IDkzMiwyMDRMOTA0LDIwNCIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1tdXRlZCIgZD0iTTkwNCwyMDRMOTEyLDIwMUw5MTIsMjA3WiIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1wYXBlciIgZD0iTTY4MCw0NzBMNzMyLDQ3MEM3MzMuMSw0NzAgNzM0LDQ3MC45IDczNCw0NzJMNzM0LDQ4MEM3MzQsNDgxLjEgNzMzLjEsNDgyIDczMiw0ODJMNjgwLDQ4MkM2NzguOSw0ODIgNjc4LDQ4MS4xIDY3OCw0ODBMNjc4LDQ3MkM2NzgsNDcwLjkgNjc4LjksNDcwIDY4MCw0NzBaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLXNvZnQgdHlwZS1hcnJvdy1sYWJlbCIgeD0iNzA2IiB5PSI0NzkiIGZvbnQtc2l6ZT0iOCIgbGV0dGVyLXNwYWNpbmc9IjAuNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFmdGVyIFAzRDwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGlkPSJmbG93LTkiPgogICAgICA8cGF0aCBjbGFzcz0ibGluZS1tdXRlZCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik03MTIsMTcyTDcxMiwyMDBDNzE0LjIxLDIwMCA3MTYsMjAxLjc5IDcxNiwyMDRDNzE2LDIwNi4yMSA3MTQuMjEsMjA4IDcxMiwyMDhMNzEyLDMyMEM3MTIsMzI0LjQyIDcxNS41OCwzMjggNzIwLDMyOEw5MjAsMzI4QzkyNC40MiwzMjggOTI4LDMyNC40MiA5MjgsMzIwTDkyOCwyODhDOTI4LDI4My41OCA5MjQuNDIsMjgwIDkyMCwyODBMOTA0LDI4MCIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1tdXRlZCIgZD0iTTkwNCwyODBMOTEyLDI3N0w5MTIsMjgzWiIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1wYXBlciIgZD0iTTgwNCwzMTBMODM2LDMxMEM4MzcuMSwzMTAgODM4LDMxMC45IDgzOCwzMTJMODM4LDMyMEM4MzgsMzIxLjEgODM3LjEsMzIyIDgzNiwzMjJMODA0LDMyMkM4MDIuOSwzMjIgODAyLDMyMS4xIDgwMiwzMjBMODAyLDMxMkM4MDIsMzEwLjkgODAyLjksMzEwIDgwNCwzMTBaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLXNvZnQgdHlwZS1hcnJvdy1sYWJlbCIgeD0iODIwIiB5PSIzMTkiIGZvbnQtc2l6ZT0iOCIgbGV0dGVyLXNwYWNpbmc9IjAuNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmZhaWxzPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9InN0YXJ0Ij4KICAgICAgPGNpcmNsZSBjbGFzcz0iZmlsbC1jYXJkIGxpbmUtaW5rIiBzdHJva2Utd2lkdGg9IjEiIGN4PSI3NiIgY3k9IjExMiIgcj0iMjAiLz4KICAgICAgPHRleHQgY2xhc3M9ImZpbGwtaW5rIHR5cGUtbm9kZS1uYW1lIiB4PSI3NiIgeT0iMTQ4IiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5yZXF1ZXN0RmVlV2FpdmVyPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9InN0ZXAtcm91dGUiIGRhdGEtc3RlcD0icm91dGUiPgogICAgICA8cG9seWdvbiBjbGFzcz0iZmlsbC1jYXJkIGxpbmUtaW5rIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTk2LDg4IDIyMCwxMTIgMTk2LDEzNiAxNzIsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJsaW5lLWluayIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik0xODgsMTA0IEwyMDQsMTIwIE0yMDQsMTA0IEwxODgsMTIwIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLWluayB0eXBlLW5vZGUtbmFtZSIgeD0iMTcyIiB5PSI4NCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCI+cm91dGU8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0ic3RlcC1hcHByb3ZlIiBkYXRhLXN0ZXA9ImFwcHJvdmUiPgogICAgICA8cmVjdCBjbGFzcz0iZmlsbC1jYXJkIGxpbmUtaW5rIiBzdHJva2Utd2lkdGg9IjEiIHg9IjM4NCIgeT0iMzY0IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiByeD0iNiIvPgogICAgICA8cGF0aCBjbGFzcz0ibGluZS1pbmsiIGZpbGw9Im5vbmUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiIHN0cm9rZS13aWR0aD0iMC44IiBkPSJNMzk0LDM3MEw0NDIsMzcwQzQ0My4xLDM3MCA0NDQsMzcwLjkgNDQ0LDM3Mkw0NDQsMzgwQzQ0NCwzODEuMSA0NDMuMSwzODIgNDQyLDM4MkwzOTQsMzgyQzM5Mi45LDM4MiAzOTIsMzgxLjEgMzkyLDM4MEwzOTIsMzcyQzM5MiwzNzAuOSAzOTIuOSwzNzAgMzk0LDM3MFoiLz4KICAgICAgPHRleHQgY2xhc3M9ImZpbGwtaW5rIHR5cGUtZXllYnJvdyIgeD0iMzk5LjI0IiB5PSIzNzguNSIgZm9udC1zaXplPSI3IiBsZXR0ZXItc3BhY2luZz0iMC41NiI+QVBQUk9WQUw8L3RleHQ+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLWluayB0eXBlLW5vZGUtbmFtZSIgeD0iNDQ0IiB5PSI0MDQiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFwcHJvdmU8L3RleHQ+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLW11dGVkIHR5cGUtc3VibGFiZWwiIHg9IjQ0NCIgeT0iNDE4IiBmb250LXNpemU9IjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRlc2stc3VwZXJ2aXNvcjwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGlkPSJkZWFkbGluZS1hcHByb3ZlIiBkYXRhLXN0ZXA9ImFwcHJvdmUiPgogICAgICA8Y2lyY2xlIGNsYXNzPSJmaWxsLWNhcmQgbGluZS1pbmsiIHN0cm9rZS13aWR0aD0iMSIgY3g9IjQ3MiIgY3k9IjQ0NCIgcj0iMjAiLz4KICAgICAgPGNpcmNsZSBjbGFzcz0ibGluZS1pbmsiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBjeD0iNDcyIiBjeT0iNDQ0IiByPSIxNiIvPgogICAgICA8cG9seWxpbmUgY2xhc3M9ImxpbmUtaW5rIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgcG9pbnRzPSI0NzIsNDM1IDQ3Miw0NDQgNDc5LDQ0NCIvPgogICAgPC9nPgogICAgPGcgaWQ9ImRlY2lzaW9uLWFwcHJvdmUiIGRhdGEtc3RlcD0iYXBwcm92ZSI+CiAgICAgIDxwb2x5Z29uIGNsYXNzPSJmaWxsLWNhcmQgbGluZS1pbmsiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OTIsODggNjE2LDExMiA1OTIsMTM2IDU2OCwxMTIiLz4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtaW5rIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTU4NCwxMDQgTDYwMCwxMjAgTTYwMCwxMDQgTDU4NCwxMjAiLz4KICAgIDwvZz4KICAgIDxnIGlkPSJzdGVwLXdhaXZlIiBkYXRhLXN0ZXA9IndhaXZlIj4KICAgICAgPHJlY3QgY2xhc3M9ImZpbGwtY2FyZCBsaW5lLWluayIgc3Ryb2tlLXdpZHRoPSIxIiB4PSI2ODAiIHk9IjcyIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiByeD0iNiIvPgogICAgICA8cGF0aCBjbGFzcz0ibGluZS1pbmsiIGZpbGw9Im5vbmUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiIHN0cm9rZS13aWR0aD0iMC44IiBkPSJNNjkwLDc4TDc0Miw3OEM3NDMuMSw3OCA3NDQsNzguOSA3NDQsODBMNzQ0LDg4Qzc0NCw4OS4xIDc0My4xLDkwIDc0Miw5MEw2OTAsOTBDNjg4LjksOTAgNjg4LDg5LjEgNjg4LDg4TDY4OCw4MEM2ODgsNzguOSA2ODguOSw3OCA2OTAsNzhaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLWluayB0eXBlLWV5ZWJyb3ciIHg9IjY5NC44NiIgeT0iODYuNSIgZm9udC1zaXplPSI3IiBsZXR0ZXItc3BhY2luZz0iMC41NiI+T1BFUkFUSU9OPC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0iZmlsbC1pbmsgdHlwZS1ub2RlLW5hbWUiIHg9Ijc0MCIgeT0iMTEyIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj53YWl2ZTwvdGV4dD4KICAgICAgPHRleHQgY2xhc3M9ImZpbGwtbXV0ZWQgdHlwZS1zdWJsYWJlbCIgeD0iNzQwIiB5PSIxMjYiIGZvbnQtc2l6ZT0iOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+d2FpdmVGZWU8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmFpbHVyZS13YWl2ZSIgZGF0YS1zdGVwPSJ3YWl2ZSI+CiAgICAgIDxjaXJjbGUgY2xhc3M9ImZpbGwtY2FyZCBsaW5lLWluayIgc3Ryb2tlLXdpZHRoPSIxIiBjeD0iNzEyIiBjeT0iMTUyIiByPSIyMCIvPgogICAgICA8Y2lyY2xlIGNsYXNzPSJsaW5lLWluayIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGN4PSI3MTIiIGN5PSIxNTIiIHI9IjE2Ii8+CiAgICAgIDxwb2x5bGluZSBjbGFzcz0ibGluZS1pbmsiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBwb2ludHM9IjcwNSwxNTkgNzEwLDE0NiA3MTQsMTU0IDcxOSwxNDUiLz4KICAgIDwvZz4KICAgIDxnIGlkPSJlbmQtZG9uZSI+CiAgICAgIDxjaXJjbGUgY2xhc3M9ImZpbGwtY2FyZCBsaW5lLWluayIgc3Ryb2tlLXdpZHRoPSIzIiBjeD0iODg0IiBjeT0iMTEyIiByPSIyMCIvPgogICAgICA8dGV4dCBjbGFzcz0iZmlsbC1pbmsgdHlwZS1ub2RlLW5hbWUiIHg9Ijg4NCIgeT0iMTQ4IiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5kb25lPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9ImVuZC1yZWZ1c2VkIj4KICAgICAgPGNpcmNsZSBjbGFzcz0iZmlsbC1jYXJkIGxpbmUtaW5rIiBzdHJva2Utd2lkdGg9IjMiIGN4PSI4ODQiIGN5PSIyMDQiIHI9IjIwIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLWluayB0eXBlLW5vZGUtbmFtZSIgeD0iODg0IiB5PSIyNDAiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnJlZnVzZWQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iZW5kLWZhaWxlZCI+CiAgICAgIDxjaXJjbGUgY2xhc3M9ImZpbGwtY2FyZCBsaW5lLWluayIgc3Ryb2tlLXdpZHRoPSIzIiBjeD0iODg0IiBjeT0iMjgwIiByPSIyMCIvPgogICAgICA8dGV4dCBjbGFzcz0iZmlsbC1pbmsgdHlwZS1ub2RlLW5hbWUiIHg9Ijg4NCIgeT0iMzE2IiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5mYWlsZWQ8L3RleHQ+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K"><figcaption>As specarch generate bpmn draws it.</figcaption></figure>
+<figure class="diagram"><img alt="The workflow fee-waiver as BPMN 2.0" src="data:image/svg+xml;base64,PCEtLSBHZW5lcmF0ZWQgYnkgc3BlY2FyY2gtZ2VuLWJwbW4gZnJvbSAuLi9zcGVjL3NwZWNhcmNoLnlhbWwsIHZlcnNpb24gMC4xLjA7IG1ldGEtbW9kZWwgMS4wLjA7IGRpZ2VzdCBzaGEyNTY6MzFjZjMxZGJmZGMxM2E1MzhlMjJjY2Q1MWE3OTM3Mzg0MTM0MmVhMTQwNmIyNTEzYTQ2ZDU4NTJhYjg1NWZlOC4gRG8gbm90IGVkaXQgdGhpcyBmaWxlOiBjaGFuZ2UgdGhlIFlBTUwgYW5kIGdlbmVyYXRlIGFnYWluLiAtLT4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5ODAgNTkyIiB3aWR0aD0iOTgwIiBoZWlnaHQ9IjU5MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlLWZlZS13YWl2ZXIiPgogIDx0aXRsZSBpZD0idGl0bGUtZmVlLXdhaXZlciI+V29ya2Zsb3cgZmVlLXdhaXZlcjwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmZpbGwtcGFwZXJ7ZmlsbDojZjVmNWY1fQogICAgLmxpbmUtcGFwZXJ7c3Ryb2tlOiNmNWY1ZjV9CiAgICAuZmlsbC1pbmt7ZmlsbDojMmQzMTQyfQogICAgLmxpbmUtaW5re3N0cm9rZTojMmQzMTQyfQogICAgLmZpbGwtbXV0ZWR7ZmlsbDojNGY1ZDc1fQogICAgLmxpbmUtbXV0ZWR7c3Ryb2tlOiM0ZjVkNzV9CiAgICAuZmlsbC1zb2Z0e2ZpbGw6IzVhNjU4MH0KICAgIC5saW5lLXNvZnR7c3Ryb2tlOiM1YTY1ODB9CiAgICAuZmlsbC1hY2NlbnR7ZmlsbDojYmY0NTIwfQogICAgLmxpbmUtYWNjZW50e3N0cm9rZTojYmY0NTIwfQogICAgLmZpbGwtbGlua3tmaWxsOiMyZTVhYTh9CiAgICAubGluZS1saW5re3N0cm9rZTojMmU1YWE4fQogICAgLmZpbGwtY2FyZHtmaWxsOiNmZmZmZmZ9CiAgICAubGluZS1jYXJke3N0cm9rZTojZmZmZmZmfQogICAgLnR5cGUtbm9kZS1uYW1le2ZvbnQtZmFtaWx5OnN5c3RlbS11aSxzYW5zLXNlcmlmO2ZvbnQtd2VpZ2h0OjYwMH0KICAgIC50eXBlLXN1YmxhYmVse2ZvbnQtZmFtaWx5OnVpLW1vbm9zcGFjZSxtb25vc3BhY2U7Zm9udC13ZWlnaHQ6NDAwfQogICAgLnR5cGUtZXllYnJvd3tmb250LWZhbWlseTp1aS1tb25vc3BhY2UsbW9ub3NwYWNlO2ZvbnQtd2VpZ2h0OjUwMH0KICAgIC50eXBlLWFycm93LWxhYmVse2ZvbnQtZmFtaWx5OnVpLW1vbm9zcGFjZSxtb25vc3BhY2U7Zm9udC13ZWlnaHQ6NDAwfQogICAgLnR5cGUtdGl0bGV7Zm9udC1mYW1pbHk6J0luc3RydW1lbnQgU2VyaWYnLHNlcmlmO2ZvbnQtd2VpZ2h0OjQwMH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmZpbGwtcGFwZXJ7ZmlsbDojMmQzMTQyfQogICAgICAubGluZS1wYXBlcntzdHJva2U6IzJkMzE0Mn0KICAgICAgLmZpbGwtaW5re2ZpbGw6I2Y1ZjVmNX0KICAgICAgLmxpbmUtaW5re3N0cm9rZTojZjVmNWY1fQogICAgICAuZmlsbC1tdXRlZHtmaWxsOiNiZmMwYzB9CiAgICAgIC5saW5lLW11dGVke3N0cm9rZTojYmZjMGMwfQogICAgICAuZmlsbC1zb2Z0e2ZpbGw6Izk0OWViMn0KICAgICAgLmxpbmUtc29mdHtzdHJva2U6Izk0OWViMn0KICAgICAgLmZpbGwtYWNjZW50e2ZpbGw6I2YwOGE1OX0KICAgICAgLmxpbmUtYWNjZW50e3N0cm9rZTojZjA4YTU5fQogICAgICAuZmlsbC1saW5re2ZpbGw6IzczOWZkZn0KICAgICAgLmxpbmUtbGlua3tzdHJva2U6IzczOWZkZn0KICAgICAgLmZpbGwtY2FyZHtmaWxsOiMzOTNlNTN9CiAgICAgIC5saW5lLWNhcmR7c3Ryb2tlOiMzOTNlNTN9CiAgICB9CiAgPC9zdHlsZT4KICA8cmVjdCBjbGFzcz0iZmlsbC1wYXBlciIgeD0iMCIgeT0iMCIgd2lkdGg9Ijk4MCIgaGVpZ2h0PSI1OTIiLz4KICA8dGV4dCBjbGFzcz0iZmlsbC1pbmsgdHlwZS10aXRsZSIgeD0iMTIiIHk9IjM2IiBmb250LXNpemU9IjI4Ij5Xb3JrZmxvdyBmZWUtd2FpdmVyPC90ZXh0PgogIDwhLS0gRHJhZnQ6IHRoZSBzcGVjaWZpY2F0aW9uIGlzIG5vdCBhcHByb3ZlZDogdGhlcmUgaXMgbm8gcmVjb3Jkcy9hcHByb3ZhbHMvMC4xLjAueWFtbCBiZXNpZGUgdGhlIHNwZWNpZmljYXRpb247IHRoaXMgZmlsZSBpcyBub3QgdGhlIGFwcHJvdmVkIG91dHB1dC4gLS0+CiAgPHRleHQgY2xhc3M9ImZpbGwtYWNjZW50IHR5cGUtbm9kZS1uYW1lIiB4PSIxMiIgeT0iNjAiIGZvbnQtc2l6ZT0iMTIiPkRyYWZ0OiBub3QgdGhlIGFwcHJvdmVkIG91dHB1dDwvdGV4dD4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLDgwKSI+CiAgICA8ZyBpZD0ibGFuZXMiPgogICAgICA8ZyBpZD0ibGFuZSI+CiAgICAgICAgPHJlY3QgY2xhc3M9ImZpbGwtaW5rIGxpbmUtaW5rIiBmaWxsLW9wYWNpdHk9IjAuMDIiIHN0cm9rZS1vcGFjaXR5PSIwLjIiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtZGFzaGFycmF5PSI0IDQiIHg9IjEyIiB5PSIxMiIgd2lkdGg9Ijk1NiIgaGVpZ2h0PSIzMjgiLz4KICAgICAgICA8dGV4dCBjbGFzcz0iZmlsbC1zb2Z0IHR5cGUtZXllYnJvdyIgeD0iMjAiIHk9IjI2IiBmb250LXNpemU9IjciIGxldHRlci1zcGFjaW5nPSIxLjI2Ij5MaWJyYXJ5IExlbmRpbmc8L3RleHQ+CiAgICAgIDwvZz4KICAgICAgPGcgaWQ9ImxhbmUtZGVzay1zdXBlcnZpc29yIiBkYXRhLXJvbGU9ImRlc2stc3VwZXJ2aXNvciI+CiAgICAgICAgPHJlY3QgY2xhc3M9ImZpbGwtaW5rIGxpbmUtaW5rIiBmaWxsLW9wYWNpdHk9IjAuMDIiIHN0cm9rZS1vcGFjaXR5PSIwLjIiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtZGFzaGFycmF5PSI0IDQiIHg9IjEyIiB5PSIzNDAiIHdpZHRoPSI5NTYiIGhlaWdodD0iMTYwIi8+CiAgICAgICAgPHRleHQgY2xhc3M9ImZpbGwtc29mdCB0eXBlLWV5ZWJyb3ciIHg9IjIwIiB5PSIzNTQiIGZvbnQtc2l6ZT0iNyIgbGV0dGVyLXNwYWNpbmc9IjEuMjYiPmRlc2stc3VwZXJ2aXNvcjwvdGV4dD4KICAgICAgPC9nPgogICAgPC9nPgogICAgPGcgaWQ9ImZsb3ctMSI+CiAgICAgIDxwYXRoIGNsYXNzPSJsaW5lLW11dGVkIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTk2LDExMkwxNzIsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNMTcyLDExMkwxNjQsMTE1TDE2NCwxMDlaIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy0yIj4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMjIwLDExMkwyOTQsMTEyQzI5OC40MiwxMTIgMzAyLDExNS41OCAzMDIsMTIwTDMwMiwzOTZDMzAyLDQwMC40MiAzMDUuNTgsNDA0IDMxMCw0MDRMMzg0LDQwNCIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1tdXRlZCIgZD0iTTM4NCw0MDRMMzc2LDQwN0wzNzYsNDAxWiIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1wYXBlciIgZD0iTTMxMCwyNTJMMzYyLDI1MkMzNjMuMSwyNTIgMzY0LDI1Mi45IDM2NCwyNTRMMzY0LDI2MkMzNjQsMjYzLjEgMzYzLjEsMjY0IDM2MiwyNjRMMzEwLDI2NEMzMDguOSwyNjQgMzA4LDI2My4xIDMwOCwyNjJMMzA4LDI1NEMzMDgsMjUyLjkgMzA4LjksMjUyIDMxMCwyNTJaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLXNvZnQgdHlwZS1hcnJvdy1sYWJlbCIgeD0iMzM2IiB5PSIyNjEiIGZvbnQtc2l6ZT0iOCIgbGV0dGVyLXNwYWNpbmc9IjAuNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm90aGVyd2lzZTwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGlkPSJmbG93LTMiPgogICAgICA8cGF0aCBjbGFzcz0ibGluZS1tdXRlZCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik01MDQsNDA0TDUyOCw0MDRDNTMyLjQyLDQwNCA1MzYsNDAwLjQyIDUzNiwzOTZMNTM2LDEyMEM1MzYsMTE1LjU4IDUzOS41OCwxMTIgNTQ0LDExMkw1NjgsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNNTY4LDExMkw1NjAsMTE1TDU2MCwxMDlaIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy00Ij4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNNjE2LDExMkw2ODAsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNNjgwLDExMkw2NzIsMTE1TDY3MiwxMDlaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLXBhcGVyIiBkPSJNNjI0LDk0TDY3Miw5NEM2NzMuMSw5NCA2NzQsOTQuOSA2NzQsOTZMNjc0LDEwNEM2NzQsMTA1LjEgNjczLjEsMTA2IDY3MiwxMDZMNjI0LDEwNkM2MjIuOSwxMDYgNjIyLDEwNS4xIDYyMiwxMDRMNjIyLDk2QzYyMiw5NC45IDYyMi45LDk0IDYyNCw5NFoiLz4KICAgICAgPHRleHQgY2xhc3M9ImZpbGwtc29mdCB0eXBlLWFycm93LWxhYmVsIiB4PSI2NDgiIHk9IjEwMyIgZm9udC1zaXplPSI4IiBsZXR0ZXItc3BhY2luZz0iMC40OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YXBwcm92ZWQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy01Ij4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNMTk2LDg4TDE5Niw2OEMxOTYsNjMuNTggMTk5LjU4LDYwIDIwNCw2MEw3MzQsNjBDNzM3LjMxLDYwIDc0MCw2Mi42OSA3NDAsNjZMNzQwLDcyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNNzQwLDcyTDczNyw2NEw3NDMsNjRaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLXBhcGVyIiBkPSJNNDA0LDQyTDUzMiw0MkM1MzMuMSw0MiA1MzQsNDIuOSA1MzQsNDRMNTM0LDUyQzUzNCw1My4xIDUzMy4xLDU0IDUzMiw1NEw0MDQsNTRDNDAyLjksNTQgNDAyLDUzLjEgNDAyLDUyTDQwMiw0NEM0MDIsNDIuOSA0MDIuOSw0MiA0MDQsNDJaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLXNvZnQgdHlwZS1hcnJvdy1sYWJlbCIgeD0iNDY4IiB5PSI1MSIgZm9udC1zaXplPSI4IiBsZXR0ZXItc3BhY2luZz0iMC40OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+YW1vdW50ICZsdDs9IGRlY2ltYWwoMiwgMCk8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy02Ij4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNODAwLDExMkw4NjQsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJmaWxsLW11dGVkIiBkPSJNODY0LDExMkw4NTYsMTE1TDg1NiwxMDlaIi8+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmxvdy03Ij4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtbXV0ZWQiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBkPSJNNTkyLDEzNkw1OTIsMTk2QzU5MiwyMDAuNDIgNTk1LjU4LDIwNCA2MDAsMjA0TDg2NCwyMDQiLz4KICAgICAgPHBhdGggY2xhc3M9ImZpbGwtbXV0ZWQiIGQ9Ik04NjQsMjA0TDg1NiwyMDdMODU2LDIwMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImZpbGwtcGFwZXIiIGQ9Ik03MTgsMTg2TDc2MiwxODZDNzYzLjEsMTg2IDc2NCwxODYuOSA3NjQsMTg4TDc2NCwxOTZDNzY0LDE5Ny4xIDc2My4xLDE5OCA3NjIsMTk4TDcxOCwxOThDNzE2LjksMTk4IDcxNiwxOTcuMSA3MTYsMTk2TDcxNiwxODhDNzE2LDE4Ni45IDcxNi45LDE4NiA3MTgsMTg2WiIvPgogICAgICA8dGV4dCBjbGFzcz0iZmlsbC1zb2Z0IHR5cGUtYXJyb3ctbGFiZWwiIHg9Ijc0MCIgeT0iMTk1IiBmb250LXNpemU9IjgiIGxldHRlci1zcGFjaW5nPSIwLjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5yZWZ1c2VkPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9ImZsb3ctOCI+CiAgICAgIDxwYXRoIGNsYXNzPSJsaW5lLW11dGVkIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTQ3Miw0NjRMNDcyLDQ4MEM0NzIsNDg0LjQyIDQ3NS41OCw0ODggNDgwLDQ4OEw5MzIsNDg4QzkzNi40Miw0ODggOTQwLDQ4NC40MiA5NDAsNDgwTDk0MCwyMTJDOTQwLDIwNy41OCA5MzYuNDIsMjA0IDkzMiwyMDRMOTA0LDIwNCIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1tdXRlZCIgZD0iTTkwNCwyMDRMOTEyLDIwMUw5MTIsMjA3WiIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1wYXBlciIgZD0iTTY4MCw0NzBMNzMyLDQ3MEM3MzMuMSw0NzAgNzM0LDQ3MC45IDczNCw0NzJMNzM0LDQ4MEM3MzQsNDgxLjEgNzMzLjEsNDgyIDczMiw0ODJMNjgwLDQ4MkM2NzguOSw0ODIgNjc4LDQ4MS4xIDY3OCw0ODBMNjc4LDQ3MkM2NzgsNDcwLjkgNjc4LjksNDcwIDY4MCw0NzBaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLXNvZnQgdHlwZS1hcnJvdy1sYWJlbCIgeD0iNzA2IiB5PSI0NzkiIGZvbnQtc2l6ZT0iOCIgbGV0dGVyLXNwYWNpbmc9IjAuNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFmdGVyIFAzRDwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGlkPSJmbG93LTkiPgogICAgICA8cGF0aCBjbGFzcz0ibGluZS1tdXRlZCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik03MTIsMTcyTDcxMiwyMDBDNzE0LjIxLDIwMCA3MTYsMjAxLjc5IDcxNiwyMDRDNzE2LDIwNi4yMSA3MTQuMjEsMjA4IDcxMiwyMDhMNzEyLDMyMEM3MTIsMzI0LjQyIDcxNS41OCwzMjggNzIwLDMyOEw5MjAsMzI4QzkyNC40MiwzMjggOTI4LDMyNC40MiA5MjgsMzIwTDkyOCwyODhDOTI4LDI4My41OCA5MjQuNDIsMjgwIDkyMCwyODBMOTA0LDI4MCIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1tdXRlZCIgZD0iTTkwNCwyODBMOTEyLDI3N0w5MTIsMjgzWiIvPgogICAgICA8cGF0aCBjbGFzcz0iZmlsbC1wYXBlciIgZD0iTTgwNCwzMTBMODM2LDMxMEM4MzcuMSwzMTAgODM4LDMxMC45IDgzOCwzMTJMODM4LDMyMEM4MzgsMzIxLjEgODM3LjEsMzIyIDgzNiwzMjJMODA0LDMyMkM4MDIuOSwzMjIgODAyLDMyMS4xIDgwMiwzMjBMODAyLDMxMkM4MDIsMzEwLjkgODAyLjksMzEwIDgwNCwzMTBaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLXNvZnQgdHlwZS1hcnJvdy1sYWJlbCIgeD0iODIwIiB5PSIzMTkiIGZvbnQtc2l6ZT0iOCIgbGV0dGVyLXNwYWNpbmc9IjAuNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmZhaWxzPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9InN0YXJ0Ij4KICAgICAgPGNpcmNsZSBjbGFzcz0iZmlsbC1jYXJkIGxpbmUtaW5rIiBzdHJva2Utd2lkdGg9IjEiIGN4PSI3NiIgY3k9IjExMiIgcj0iMjAiLz4KICAgICAgPHRleHQgY2xhc3M9ImZpbGwtaW5rIHR5cGUtbm9kZS1uYW1lIiB4PSI3NiIgeT0iMTQ4IiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5yZXF1ZXN0RmVlV2FpdmVyPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9InN0ZXAtcm91dGUiIGRhdGEtc3RlcD0icm91dGUiPgogICAgICA8cG9seWdvbiBjbGFzcz0iZmlsbC1jYXJkIGxpbmUtaW5rIiBzdHJva2Utd2lkdGg9IjEiIHBvaW50cz0iMTk2LDg4IDIyMCwxMTIgMTk2LDEzNiAxNzIsMTEyIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJsaW5lLWluayIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik0xODgsMTA0IEwyMDQsMTIwIE0yMDQsMTA0IEwxODgsMTIwIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLWluayB0eXBlLW5vZGUtbmFtZSIgeD0iMTcyIiB5PSI4NCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9ImVuZCI+cm91dGU8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0ic3RlcC1hcHByb3ZlIiBkYXRhLXN0ZXA9ImFwcHJvdmUiPgogICAgICA8cmVjdCBjbGFzcz0iZmlsbC1jYXJkIGxpbmUtaW5rIiBzdHJva2Utd2lkdGg9IjEiIHg9IjM4NCIgeT0iMzY0IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiByeD0iNiIvPgogICAgICA8cGF0aCBjbGFzcz0ibGluZS1pbmsiIGZpbGw9Im5vbmUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiIHN0cm9rZS13aWR0aD0iMC44IiBkPSJNMzk0LDM3MEw0NDIsMzcwQzQ0My4xLDM3MCA0NDQsMzcwLjkgNDQ0LDM3Mkw0NDQsMzgwQzQ0NCwzODEuMSA0NDMuMSwzODIgNDQyLDM4MkwzOTQsMzgyQzM5Mi45LDM4MiAzOTIsMzgxLjEgMzkyLDM4MEwzOTIsMzcyQzM5MiwzNzAuOSAzOTIuOSwzNzAgMzk0LDM3MFoiLz4KICAgICAgPHRleHQgY2xhc3M9ImZpbGwtaW5rIHR5cGUtZXllYnJvdyIgeD0iMzk5LjI0IiB5PSIzNzguNSIgZm9udC1zaXplPSI3IiBsZXR0ZXItc3BhY2luZz0iMC41NiI+QVBQUk9WQUw8L3RleHQ+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLWluayB0eXBlLW5vZGUtbmFtZSIgeD0iNDQ0IiB5PSI0MDQiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFwcHJvdmU8L3RleHQ+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLW11dGVkIHR5cGUtc3VibGFiZWwiIHg9IjQ0NCIgeT0iNDE4IiBmb250LXNpemU9IjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRlc2stc3VwZXJ2aXNvcjwvdGV4dD4KICAgIDwvZz4KICAgIDxnIGlkPSJkZWFkbGluZS1hcHByb3ZlIiBkYXRhLXN0ZXA9ImFwcHJvdmUiPgogICAgICA8Y2lyY2xlIGNsYXNzPSJmaWxsLWNhcmQgbGluZS1pbmsiIHN0cm9rZS13aWR0aD0iMSIgY3g9IjQ3MiIgY3k9IjQ0NCIgcj0iMjAiLz4KICAgICAgPGNpcmNsZSBjbGFzcz0ibGluZS1pbmsiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBjeD0iNDcyIiBjeT0iNDQ0IiByPSIxNiIvPgogICAgICA8cG9seWxpbmUgY2xhc3M9ImxpbmUtaW5rIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgcG9pbnRzPSI0NzIsNDM1IDQ3Miw0NDQgNDc5LDQ0NCIvPgogICAgPC9nPgogICAgPGcgaWQ9ImRlY2lzaW9uLWFwcHJvdmUiIGRhdGEtc3RlcD0iYXBwcm92ZSI+CiAgICAgIDxwb2x5Z29uIGNsYXNzPSJmaWxsLWNhcmQgbGluZS1pbmsiIHN0cm9rZS13aWR0aD0iMSIgcG9pbnRzPSI1OTIsODggNjE2LDExMiA1OTIsMTM2IDU2OCwxMTIiLz4KICAgICAgPHBhdGggY2xhc3M9ImxpbmUtaW5rIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuMiIgZD0iTTU4NCwxMDQgTDYwMCwxMjAgTTYwMCwxMDQgTDU4NCwxMjAiLz4KICAgIDwvZz4KICAgIDxnIGlkPSJzdGVwLXdhaXZlIiBkYXRhLXN0ZXA9IndhaXZlIj4KICAgICAgPHJlY3QgY2xhc3M9ImZpbGwtY2FyZCBsaW5lLWluayIgc3Ryb2tlLXdpZHRoPSIxIiB4PSI2ODAiIHk9IjcyIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjgwIiByeD0iNiIvPgogICAgICA8cGF0aCBjbGFzcz0ibGluZS1pbmsiIGZpbGw9Im5vbmUiIHN0cm9rZS1vcGFjaXR5PSIwLjQiIHN0cm9rZS13aWR0aD0iMC44IiBkPSJNNjkwLDc4TDc0Miw3OEM3NDMuMSw3OCA3NDQsNzguOSA3NDQsODBMNzQ0LDg4Qzc0NCw4OS4xIDc0My4xLDkwIDc0Miw5MEw2OTAsOTBDNjg4LjksOTAgNjg4LDg5LjEgNjg4LDg4TDY4OCw4MEM2ODgsNzguOSA2ODguOSw3OCA2OTAsNzhaIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLWluayB0eXBlLWV5ZWJyb3ciIHg9IjY5NC44NiIgeT0iODYuNSIgZm9udC1zaXplPSI3IiBsZXR0ZXItc3BhY2luZz0iMC41NiI+T1BFUkFUSU9OPC90ZXh0PgogICAgICA8dGV4dCBjbGFzcz0iZmlsbC1pbmsgdHlwZS1ub2RlLW5hbWUiIHg9Ijc0MCIgeT0iMTEyIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj53YWl2ZTwvdGV4dD4KICAgICAgPHRleHQgY2xhc3M9ImZpbGwtbXV0ZWQgdHlwZS1zdWJsYWJlbCIgeD0iNzQwIiB5PSIxMjYiIGZvbnQtc2l6ZT0iOSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+d2FpdmVGZWU8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iZmFpbHVyZS13YWl2ZSIgZGF0YS1zdGVwPSJ3YWl2ZSI+CiAgICAgIDxjaXJjbGUgY2xhc3M9ImZpbGwtY2FyZCBsaW5lLWluayIgc3Ryb2tlLXdpZHRoPSIxIiBjeD0iNzEyIiBjeT0iMTUyIiByPSIyMCIvPgogICAgICA8Y2lyY2xlIGNsYXNzPSJsaW5lLWluayIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGN4PSI3MTIiIGN5PSIxNTIiIHI9IjE2Ii8+CiAgICAgIDxwb2x5bGluZSBjbGFzcz0ibGluZS1pbmsiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS4yIiBwb2ludHM9IjcwNSwxNTkgNzEwLDE0NiA3MTQsMTU0IDcxOSwxNDUiLz4KICAgIDwvZz4KICAgIDxnIGlkPSJlbmQtZG9uZSI+CiAgICAgIDxjaXJjbGUgY2xhc3M9ImZpbGwtY2FyZCBsaW5lLWluayIgc3Ryb2tlLXdpZHRoPSIzIiBjeD0iODg0IiBjeT0iMTEyIiByPSIyMCIvPgogICAgICA8dGV4dCBjbGFzcz0iZmlsbC1pbmsgdHlwZS1ub2RlLW5hbWUiIHg9Ijg4NCIgeT0iMTQ4IiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5kb25lPC90ZXh0PgogICAgPC9nPgogICAgPGcgaWQ9ImVuZC1yZWZ1c2VkIj4KICAgICAgPGNpcmNsZSBjbGFzcz0iZmlsbC1jYXJkIGxpbmUtaW5rIiBzdHJva2Utd2lkdGg9IjMiIGN4PSI4ODQiIGN5PSIyMDQiIHI9IjIwIi8+CiAgICAgIDx0ZXh0IGNsYXNzPSJmaWxsLWluayB0eXBlLW5vZGUtbmFtZSIgeD0iODg0IiB5PSIyNDAiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnJlZnVzZWQ8L3RleHQ+CiAgICA8L2c+CiAgICA8ZyBpZD0iZW5kLWZhaWxlZCI+CiAgICAgIDxjaXJjbGUgY2xhc3M9ImZpbGwtY2FyZCBsaW5lLWluayIgc3Ryb2tlLXdpZHRoPSIzIiBjeD0iODg0IiBjeT0iMjgwIiByPSIyMCIvPgogICAgICA8dGV4dCBjbGFzcz0iZmlsbC1pbmsgdHlwZS1ub2RlLW5hbWUiIHg9Ijg4NCIgeT0iMzE2IiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5mYWlsZWQ8L3RleHQ+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K"><figcaption>As specarch generate bpmn draws it.</figcaption></figure>
 <p class="insight"><strong>Insight:</strong> Three days, because a supervisor is at the desk every working day. A member who asks about a fee should have an answer within the week. A waiver of 2.00 or less goes straight to waive, since a supervisor&#39;s time costs the library more than the fee. waiveFee is tried three more times before the request ends failed. A librarian asked for it, and a passing database error should not refuse it.</p>
 <dl>
 <dt>description</dt>
@@ -7999,6 +8167,10 @@ label {
 <dt>consequences</dt>
 <dd>
 <p>Clients must parse the string; in return no sum ever drifts by a cent.</p>
+</dd>
+<dt>risks</dt>
+<dd>
+<p><a href="#/risks/RISK-2">RISK-2</a></p>
 </dd>
 </dl>
 </article>

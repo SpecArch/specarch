@@ -19,10 +19,18 @@ import (
 // above it moves.
 var place = regexp.MustCompile(`(?m)^([^:\n]+):\d+:\d+: `)
 
+// riskMarks are the lines and the mark that a document shows for the tick of
+// a risk.
+var riskMarks = regexp.MustCompile(`(?m)^(The mark ! stands at a risk|\*\*!\*\* |Read, with the promise to do what it plans, by ).*\n\n?`)
+
+func withoutRiskMarks(text string) string {
+	return strings.ReplaceAll(riskMarks.ReplaceAllString(text, ""), "| ! RISK-", "| RISK-")
+}
+
 // TestVerifyExamples verifies every element of every example and takes the
 // ticks out again. With the ticks an approval holds, validate prints no new
-// problem, each document but those on the refinement stays current, and the
-// html page moves only the lines of its problems; a
+// problem, each document but those on the refinement and those that show the
+// risks stays current, and the html page moves only the lines of its problems; a
 // changed text voids the approval and the tick; and without the ticks every
 // file is byte for byte what it was (SA-157).
 func TestVerifyExamples(t *testing.T) {
@@ -103,9 +111,47 @@ func TestVerifyExamples(t *testing.T) {
 	if now = unknownReader.ReplaceAllString(now, ""); now != wasProblems {
 		t.Errorf("validate prints other problems with the ticks:\n%s\nwithout them:\n%s", now, wasProblems)
 	}
+	// The documents that show the risks lose the mark ! at each risk, and
+	// show nothing else (ADR-263). They are written again, compared and put
+	// back, so that the check below finds every other document current.
+	for _, target := range []string{"requirements", "techspec", "risks"} {
+		if status, _, stderr := command("document", target, "examples"); status != 0 {
+			t.Errorf("document %s exits %d\n%s", target, status, stderr)
+		}
+	}
+	marked := 0
+	for p, text := range snapshot(t, "examples") {
+		if text == ticked[p] {
+			continue
+		}
+		if filepath.Ext(p) == ".md" {
+			marked++
+			if strings.Contains(text, "| ! RISK-") || strings.Contains(text, "**!**") {
+				t.Errorf("%s shows ! at a risk with a tick", p)
+			}
+			if withoutRiskMarks(text) != withoutRiskMarks(ticked[p]) {
+				t.Errorf("%s shows more than the ticks of its risks", p)
+			}
+		} else if filepath.Ext(p) != ".pdf" {
+			t.Errorf("the ticks change %s", p)
+		}
+		if _, ok := ticked[p]; !ok {
+			t.Errorf("a document is new: %s", p)
+		}
+	}
+	if marked != 3 {
+		t.Errorf("%d documents show the ticks of the risks, not the 3 of library-lending", marked)
+	}
 	for target, now := range documents() {
 		if now != wasDocuments[target] {
 			t.Errorf("document %s --check with the ticks:\n%s\nwithout them:\n%s", target, now, wasDocuments[target])
+		}
+	}
+	for p, text := range ticked {
+		if ext := filepath.Ext(p); ext == ".md" || ext == ".pdf" {
+			if err := os.WriteFile(filepath.Join("examples", p), []byte(text), 0o644); err != nil {
+				t.Fatal(err)
+			}
 		}
 	}
 	// The page gives the line of each problem, which a tick above it moves;

@@ -13,3 +13,4 @@ decisions:
       transports it as a string.
     consequences: |
       Clients must parse the string; in return no sum ever drifts by a cent.
+    risks: [RISK-2]

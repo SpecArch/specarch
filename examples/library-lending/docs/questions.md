@@ -4,9 +4,19 @@
 
 Version 0.1.0 of the specification has no open question: nothing it says waits on a decision or on material from a stakeholder.
 
-Elements by reading: 0 verified, 0 changed after they were verified, 348 not verified.
+Elements by reading: 0 verified, 0 changed after they were verified, 351 not verified.
 
-## 1. Elements by reading
+## 1. Risks
+
+The open risks, and the risks that nobody has read as they are now with the promise to do what they plan; those have the mark !. The tick that specarch verify writes takes the mark away. A risk holds up no output.
+
+| Risk | Status | Impact | What can go wrong | What is missing |
+|---|---|---|---|---|
+| ! RISK-1 | open | medium | The event bus stops for a whole night, and no overdue notice goes out. | open, with a mitigation that does not work yet; nobody read it and promised to do what it plans |
+| ! RISK-2 | reduced | high | A late fee is wrong by a cent. | nobody read it and promised to do what it plans |
+| ! RISK-3 | accepted | low | The system counts the copies of a book and does not know which copy a member holds. | nobody read it and promised to do what it plans |
+
+## 2. Elements by reading
 
 Who read each element and found it right, and when, as specarch verify records it in the element. An element that changed after it was verified is read and verified again.
 
@@ -23,6 +33,7 @@ Who read each element and found it right, and when, as specarch verify records i
 | glossary | 4 | copy, tier, loan period, late fee |
 | assumptions | 2 | ASSUME-1, ASSUME-2 |
 | constraints | 2 | CON-1, CON-2 |
+| risks | 3 | RISK-1, RISK-2, RISK-3 |
 | enums | 3 | LoanStatus, MemberStatus, MembershipTier |
 | entities | 4 | Book, FeeWaiverRequest, Loan, Member |
 | views | 1 | MemberWithLoans |
@@ -60,7 +71,7 @@ Who read each element and found it right, and when, as specarch verify records i
 | backup | 1 | backup |
 | restore | 1 | restore |
 
-## 2. Outputs
+## 3. Outputs
 
 What can be made from the specification now. A document is a draft while a must or should question blocks what it reads, or an error is in it; code generation waits for those questions, for every error to be fixed, and for the approval.
 
@@ -78,6 +89,7 @@ What can be made from the specification now. A document is a draft while a must 
 | manual document | ready | |
 | operations document | ready | |
 | brd document | ready | |
+| risks document | ready | |
 | books document | ready | |
 | code target bpmn | waits | not approved: there is no records/approvals/0.1.0.yaml beside the specification |
 | code target deploy | waits | not approved: there is no records/approvals/0.1.0.yaml beside the specification |

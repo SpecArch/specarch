@@ -257,7 +257,92 @@ Proved by return-late.
 
 **Note on ASSUME-2:** From Lending policy of the library, 2026, clause 4: The board sets the daily rate once a year.
 
-## 8. Glossary
+## 8. Risks
+
+What can go wrong with the project or the design, what is done against each risk, how it is watched, and the steps to take when it happens.
+
+The mark ! stands at a risk that nobody has read and promised to act on, and at one that changed after that. The tick that specarch verify writes takes the mark away.
+
+| Risk | Status | Likelihood | Impact | What can go wrong |
+|---|---|---|---|---|
+| ! RISK-1 | open | low | medium | The event bus stops for a whole night, and no overdue notice goes out. |
+| ! RISK-2 | reduced | low | high | A late fee is wrong by a cent. |
+| ! RISK-3 | accepted | medium | low | The system counts the copies of a book and does not know which copy a member holds. |
+
+### RISK-1: The event bus stops for a whole night, and no overdue notice goes out
+
+**!** Nobody has read this risk and promised to do what it plans. Read it, and promise with specarch verify.
+
+What can happen: Members do not hear that a loan is overdue, and their late fees grow.
+
+Status: open; likelihood: low; impact: medium.
+
+What is done against it:
+
+- The library's IT staff plan a second broker with the team that runs the first one.
+
+How it is watched:
+
+- The library's IT staff read this monitor each morning, before the desk opens (monitor overdue-notices-sent).
+
+When it happens:
+
+1. The librarian opens the list of loans that the nightly job could not mark.
+2. The librarian tries each loan again when the event bus answers.
+3. The librarian phones each member whose notice is more than one day late.
+
+It comes from LIB-4.
+
+### RISK-2: A late fee is wrong by a cent
+
+**!** Nobody has read this risk and promised to do what it plans. Read it, and promise with specarch verify.
+
+What can happen: A member pays too much, and the library loses the trust of its members.
+
+Status: reduced; likelihood: low; impact: high.
+
+What is done against it:
+
+- The system carries each amount as a decimal string and never as a float (decision ADR-002).
+- The system computes the fee one time, at the return, and stores it on the loan (decision ADR-003).
+- A test returns a loan late and checks the fee (test return-late).
+
+How it is watched:
+
+- The library board compares ten fees with the policy sheet each year.
+
+When it happens:
+
+1. The librarian waives the difference and tells the member.
+2. The library's IT staff find each other loan with a wrong fee.
+3. The library's IT staff add a test with the amount that was wrong.
+
+It comes from LIB-5 and ASSUME-2.
+
+Decisions that name it: ADR-002.
+
+### RISK-3: The system counts the copies of a book and does not know which copy a member holds
+
+**!** Nobody has read this risk and promised to do what it plans. Read it, and promise with specarch verify.
+
+What can happen: The desk cannot prove who damaged a copy.
+
+Status: accepted; accepted by library-board; likelihood: medium; impact: low.
+
+Nothing is done against it yet.
+
+Nothing says how it is watched.
+
+When it happens:
+
+1. The librarian asks the last two borrowers of the book.
+2. The library pays for the copy when nobody confirms the damage.
+
+It comes from ASSUME-1.
+
+**Insight:** The library has one branch and few damaged copies. A label on each copy costs more than the copies it saves.
+
+## 9. Glossary
 
 | Term | Meaning |
 |---|---|

@@ -97,7 +97,7 @@ var linkTo = map[string][]string{
 	"source": {"operations", "sources"}, "operation": {"operations"}, "trigger": {"operations"}, "operations": {"operations"}, "submit": {"operations"},
 	"decidedIn": {"decisions"}, "restsOn": {"decisions"}, "supersededBy": {"decisions"}, "algorithm": {"algorithms"}, "workflow": {"workflows"}, "job": {"jobs"}, "process": {"processes"}, "to": {"stakeholders"},
 	"risks": {"risks"}, "from": {"decisions", "assumptions", "constraints", "requirements"}, "acceptedBy": {"stakeholders"},
-	"decision": {"decisions"}, "requirement": {"requirements"}, "monitor": {"monitors"}, "test": {"tests"},
+	"decision": {"decisions"}, "monitor": {"monitors"}, "test": {"tests"},
 	"environment": {"environments"}, "environments": {"environments"}, "problem": {"errors"},
 }
 
@@ -670,9 +670,9 @@ func (s *site) mapping(n *yaml.Node, ptr string) {
 }
 
 // list writes a list of scalars on one line, and any other list item by
-// item, each with its id.
+// item, each with its id. The steps of a risk's scenario stand one by one.
 func (s *site) list(n *yaml.Node, ptr, key string) {
-	scalars := true
+	scalars := key != "scenario"
 	for _, item := range n.Content {
 		if source.Deref(item) == nil || source.Deref(item).Kind != yaml.ScalarNode || len(item.Value) > 120 || strings.Contains(item.Value, "\n") {
 			scalars = false

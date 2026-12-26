@@ -2168,8 +2168,7 @@ are in `internal/validate/file.go` and `internal/source/readable.go`, and in
 of the entity SVG of the html page. It rounded a number to two decimals in
 one step, as the PDF writer did before BUG-081. So a coordinate on a tie of
 the second decimal could get one value on an arm64 machine and another on an
-amd64 machine. No committed file showed the difference, because today's
-drawings have no coordinate on such a tie.
+amd64 machine. No committed file showed the difference.
 
 Expected: the same bytes on each machine (ADR-261, point 7).
 

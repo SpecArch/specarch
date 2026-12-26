@@ -2112,5 +2112,9 @@ amd64. `546.64 + 139.9*0.75` is a tie of the second decimal, and its last
 bits put it on one side or on the other.
 
 Fix: `num` in `internal/pdf/emit.go` rounds to six decimals first and then to
-two, and a tie goes away from zero. The tests in `internal/pdf/num_test.go`
-calculate the coordinate in both ways on any machine.
+two, and a tie goes away from zero. The same difference could move a block
+that fills a page exactly to the next page. So the page breaks in
+`internal/pdf/layout.go` let a block go past the end of the page by a
+millionth of a point. The tests are `internal/pdf/num_test.go`, which
+calculates the coordinate in both ways on any machine, and
+`internal/pdf/fit_test.go`.

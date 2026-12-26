@@ -20,3 +20,14 @@ func TestExactFitStaysOnThePage(t *testing.T) {
 		}
 	}
 }
+
+// A row cut at the end of a page keeps the line that fits exactly.
+func TestExactFitKeepsItsLine(t *testing.T) {
+	const leading, pad, n = 10.4, 3.0, 7
+	for over, want := range map[float64]int{-1e-12: n, 0: n, 1e-12: n, 0.01: n - 1} {
+		b := &book{y: bottom - 2*pad - n*leading + over}
+		if got := b.linesThatFit(leading, pad); got != want {
+			t.Errorf("%d lines fit when the last ends %g past the bottom margin, want %d", got, over, want)
+		}
+	}
+}

@@ -104,9 +104,24 @@ func (b *book) newPage() {
 	b.y = top
 }
 
+// slack is how far past the bottom margin a height still fits, in points.
+// It is far above the last bits of a height, which depend on the processor
+// (see num), and far below what a page shows. So a block that fills the
+// page exactly stays on it on every processor (ADR-248, point 9).
+const slack = 1e-6
+
+// fits says whether h fits between here and the bottom margin.
+func (b *book) fits(h float64) bool { return b.y+h <= bottom+slack }
+
+// linesThatFit is how many lines fit between here and the bottom margin,
+// with pad over and under them.
+func (b *book) linesThatFit(leading, pad float64) int {
+	return int((bottom + slack - b.y - 2*pad) / leading)
+}
+
 // ensure starts a new page when h does not fit on this one.
 func (b *book) ensure(h float64) {
-	if b.y+h > bottom && b.y > top {
+	if !b.fits(h) && b.y > top {
 		b.newPage()
 	}
 }
@@ -690,7 +705,7 @@ func (b *book) table(part string, bl *block, parent *elem, x float64) {
 		for c := 0; c < cols; c++ {
 			n = max(n, len(rowLines[r][c])-from)
 		}
-		n = max(1, min(n, int((bottom-b.y-2*pad)/leading)))
+		n = max(1, min(n, b.linesThatFit(leading, pad)))
 		h := float64(n)*leading + 2*pad
 		if r == 0 {
 			b.rect(x, b.y, sumOf(widths), h, headFill)
@@ -752,7 +767,7 @@ func (b *book) table(part string, bl *block, parent *elem, x float64) {
 		}
 		for from := 0; from < maxLines(rowLines[r]) || from == 0; {
 			fresh := b.y <= top+headerH+0.5
-			if b.y+height(r, from) > bottom && !fresh {
+			if !b.fits(height(r, from)) && !fresh {
 				b.newPage()
 				if r > 0 {
 					drawRow(0, 0, nil)

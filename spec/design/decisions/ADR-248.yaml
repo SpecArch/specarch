@@ -123,7 +123,9 @@ decisions:
          changes it changes the bytes once, and --check reports that. The
          bytes do not depend on the processor. A coordinate has at most two
          decimals. The writer rounds it to six decimals first and then to
-         two, and a tie goes away from zero.
+         two, and a tie goes away from zero. A line or a block that goes past
+         the end of the page by less than a millionth of a point stays on
+         the page.
       10. There is one layout, the one above. There is no theme or
           template option.
     why: |
@@ -162,8 +164,10 @@ decisions:
       speed and precision. An arm64 processor does this and an amd64
       processor does not, so the last bits of a coordinate differ. The
       difference is less than a millionth of a point, but it moves a
-      coordinate such as 190.325 to 190.33 or to 190.32. The first rounding
-      removes the difference. No reader sees a millionth of a point.
+      coordinate such as 190.325 to 190.33 or to 190.32. It can also move a
+      block that fills a page exactly to the next page. The first rounding
+      and the limit at the end of the page remove the difference. No reader
+      sees a millionth of a point.
     alternatives:
       - option: A doc command of its own, specarch doc brd|requirements|technical|qa --out <file.pdf> and doc all --out <dir>
         why: |
@@ -204,8 +208,8 @@ decisions:
           the techspec. The source is the diagram's text and stays legible.
       - option: Prevent the single rounding at each calculation, with an explicit conversion of each product
         why: |
-          About 170 lines of the layout have such a calculation, and the
-          next change can add one with no warning. The functions of the
+          More than 150 lines of the diagrams and the pages have such a
+          calculation, and the next change can add one with no warning. The functions of the
           standard library that the layout calls are not the same on each
           processor either.
     consequences: |

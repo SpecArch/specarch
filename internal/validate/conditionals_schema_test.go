@@ -115,8 +115,9 @@ func TestConditionalsAcceptWhatTheyDid(t *testing.T) {
 		{def: "decision", key: "status", values: []any{"proposed", "accepted", "deprecated", "superseded", "other"}, keys: []string{"supersededBy"},
 			// A citation that names a communication record is a 1.0 form of
 			// cites, so the citations are left out of the comparison too, as are
-			// alternatives, a 1.0 key (ADR-231), and weighs (ADR-244).
-			objects: func(r map[string]any) []map[string]any { return mapsOf(r["decisions"]) }, added: []string{"restsOn", "cites", "alternatives", "weighs"}},
+			// alternatives, a 1.0 key (ADR-231), weighs (ADR-244) and risks
+			// (ADR-263).
+			objects: func(r map[string]any) []map[string]any { return mapsOf(r["decisions"]) }, added: []string{"restsOn", "cites", "alternatives", "weighs", "risks"}},
 	}
 	for _, rule := range rules {
 		after, err := c.Compile(designSchemaID + "#/$defs/" + rule.def)

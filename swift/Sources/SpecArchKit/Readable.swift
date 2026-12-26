@@ -30,6 +30,8 @@ private final class Reader {
     var lines: [String]
     var held: [String] = []
     var problems: [Problem] = []
+    /// Whether a top-level section was left out since no line in it could be read.
+    var unread = false
 
     init(_ lines: [String]) { self.lines = lines }
 
@@ -103,7 +105,10 @@ private final class Reader {
                         if nothing {
                             // It holds lines and none could be read: it is not empty.
                             held.append(at)
-                            if depth == 0 { continue }
+                            if depth == 0 {
+                                unread = true
+                                continue
+                            }
                             for i in problemCount..<problems.count where problems[i].path == at && problems[i].message.hasSuffix(droppedNote) {
                                 let p = problems[i]
                                 problems[i] = Problem(line: p.line, path: p.path, rule: p.rule, message: String(p.message.dropLast(droppedNote.count)) + heldNote, detail: p.detail)
@@ -150,7 +155,12 @@ func readable(_ text: String) -> Doc? {
     let out = r.block(ctx, lo, r.lines.count, "", 0)
     if r.problems.isEmpty { return nil }
     var (doc, _) = parseWhole(r.masked([ctx, out]))
-    guard doc.root != nil else { return nil }
+    if doc.root == nil {
+        if !r.unread { return nil }
+        // Nothing of the file is left, and each line not read is known. The
+        // error of the file read whole can name another line.
+        doc.problems = []
+    }
     doc.problems = r.problems + doc.problems
     doc.held = r.held
     return doc

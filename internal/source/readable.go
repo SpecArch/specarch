@@ -33,6 +33,9 @@ type reader struct {
 	lines    []string
 	held     []string
 	problems []Problem
+	// unread tells that a top-level section was left out since no line in it
+	// could be read.
+	unread bool
 }
 
 // readable reads what can be read of a file that does not parse; nil when
@@ -65,7 +68,12 @@ func readable(data []byte) *Doc {
 	}
 	d, _ := parseWhole([]byte(r.masked(ctx, out)))
 	if d.Root == nil {
-		return nil
+		if !r.unread {
+			return nil
+		}
+		// Nothing of the file is left, and each line not read is known. The
+		// error of the file read whole can name another line.
+		return &Doc{Problems: r.problems, Held: r.held}
 	}
 	d.Problems = append(r.problems, d.Problems...)
 	d.Held = r.held
@@ -164,6 +172,7 @@ func (r *reader) block(ctx map[int]string, lo, hi int, ptr string, depth int) ma
 					// It holds lines and none could be read: it is not empty.
 					r.held = append(r.held, at)
 					if depth == 0 {
+						r.unread = true
 						continue
 					}
 					for i := range r.problems[problems:] {

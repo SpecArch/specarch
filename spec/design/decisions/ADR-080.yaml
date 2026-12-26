@@ -54,6 +54,11 @@ decisions:
       file's only key is the one whose line is broken. Then the file is read
       as nothing, as before, with one error at its first broken line.
 
+      A file can also hold only sections in which nothing could be read. It
+      is then read as nothing too, with an error at each line that was not
+      read. One error of the whole file could name another line, since a quote
+      that is not closed ends at the next quote.
+
       An implementation file is read the same way. So its targets name their
       output folders, and document problems writes the problems file without
       --out.

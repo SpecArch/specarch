@@ -447,7 +447,9 @@ instead.
    key at the top of the file. Each is one yaml_syntax error at its
    line and pointer, with nothing else reported of it. A line whose name
    cannot be told is reported at the entry that holds it. That entry is held
-   too when nothing in it could be read. So one broken entry
+   too when nothing in it could be read. A file that holds only sections in
+   which nothing could be read has one error at each line that was not read.
+   So one broken entry
    stops causing errors in every file that refers to it. An implementation
    file with a broken entry still names its output folders. The message is
    the validator's own sentence for the class of the error. It says what is

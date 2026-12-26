@@ -2150,6 +2150,8 @@ pointer of a schema error, so the syntax error was lost.
 Fix: `withoutEchoes` keeps each `yaml_syntax` error, also at an entry of the
 wrong type and inside a key the schema does not have. An entry in which
 nothing could be read is held. A section in which nothing could be read is
-left out, so it does not hide the same section of another file. The changes
+left out, so it does not hide the same section of another file. When no
+section of the file is left, each line that was not read keeps its own error.
+The changes
 are in `internal/validate/file.go` and `internal/source/readable.go`, and in
 `Checker.swift` and `Readable.swift` of the Swift build.

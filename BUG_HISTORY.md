@@ -2205,8 +2205,8 @@ To repeat: run the case `validate-yaml-empty-value-of-question-key`.
 Cause: after a key written with a `?` and no colon, the value is at the next
 text for both parsers. They do not agree on where that text starts.
 
-Fix: both builds put the empty value of such a key at the key. The empty value
-of a key with a colon stays after its colon (ADR-177). The changes are in
+Fix: both builds put the empty value of a key written with a `?` at the key.
+That of a key without a `?` stays after its colon (ADR-177). The changes are in
 `internal/source/source.go` and in `Source.swift` of the Swift build.
 
 ## BUG-085 — The Go build and the Swift build give another line for a second YAML document

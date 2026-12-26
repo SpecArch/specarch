@@ -72,6 +72,32 @@ import Testing
     }
 }
 
+/// A flow collection and a repeated key read the same with CR LF line ends as
+/// with a line feed only, also in a file that parses. The Go build's
+/// TestFlowOfCRLF has the same texts.
+@Test func flowOfCRLF() {
+    for (name, text, problems) in [
+        ("a key's ? alone on its line", "k: [\n  ?\n    a\n    : 1]\n", 0),
+        ("a ? inside a value", "k: [a,\n  b?c]\n", 1),
+        ("a tag on the line before the collection", "k: !t\n  [a, b?c]\n", 1),
+        ("a collection not closed below a block scalar", "a: |\n  x\n\n  - [\nb: !t\n  {a: 1\n", 1),
+        ("a repeated key", "k:\n  a: 1\n  a: 2\n", 1),
+    ] {
+        let want = parseYAML(text).problems.map { "\($0)" }
+        #expect(want.count == problems, "\(name)")
+        let got = parseYAML(text.replacingOccurrences(of: "\n", with: "\r\n")).problems.map { "\($0)" }
+        #expect(got == want, "\(name)")
+    }
+}
+
+/// The sentences of a text are the same with CR LF line ends as with a line
+/// feed only. A quoted value can hold them, written with escapes.
+@Test func sentencesOfCRLF() {
+    let text = "# Head\n\nOne here. Two here.\n\n- Three\n- Four\n\n```\ncode\n```\n\nFive"
+    #expect(sentences(text).count == 6)
+    #expect(sentences(text.replacingOccurrences(of: "\n", with: "\r\n")) == sentences(text))
+}
+
 /// A text's lines are split at each line feed, without the carriage return
 /// before it. The Go build's TestLines has the same texts.
 @Test func linesOfText() {

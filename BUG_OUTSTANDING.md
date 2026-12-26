@@ -33,3 +33,24 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 (`eslint-plugin-react/lib/rules/no-danger.js:83`). On 2026-11-04, the owner
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
+
+## BUG-089 — Some places still read a file with CR LF line ends in another way, most on Linux only
+
+- Reported: 2026-12-27, found on Linux by the case of BUG-088, against 1.9.0
+
+The Swift build reads the lines of a file in five more places: for the column
+of a problem, for a flow collection (two places), for a repeated key and for
+the sentences of a text. On Linux, each of them reads a file with CR LF line
+ends as one line. So a problem is at column 1 and not at its own column. For
+the file of the case `validate-yaml-crlf`, the errors of lines 3, 4 and 8 are
+at column 1.
+
+In both builds and on each system, the carriage return stays on the line in
+the reader of a flow collection. So a key's `?` that is alone on its line is
+an error in a file with CR LF line ends, and the file is correct.
+
+Expected: the same problems at the same places as for the same file with a
+line feed only.
+
+To repeat: run the case `validate-yaml-crlf` with the Swift build on Linux,
+and the unit tests `TestFlowOfCRLF` (Go) and `flowOfCRLF` (Swift).

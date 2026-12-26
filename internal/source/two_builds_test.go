@@ -153,6 +153,29 @@ func TestReadableOfCRLF(t *testing.T) {
 	}
 }
 
+// A flow collection and a repeated key read the same with CR LF line ends as
+// with a line feed only, also in a file that parses (BUG-089).
+func TestFlowOfCRLF(t *testing.T) {
+	for _, c := range []struct {
+		name, text string
+		problems   int
+	}{
+		{"a key's ? alone on its line", "k: [\n  ?\n    a\n    : 1]\n", 0},
+		{"a ? inside a value", "k: [a,\n  b?c]\n", 1},
+		{"a tag on the line before the collection", "k: !t\n  [a, b?c]\n", 1},
+		{"a collection not closed below a block scalar", "a: |\n  x\n\n  - [\nb: !t\n  {a: 1\n", 1},
+		{"a repeated key", "k:\n  a: 1\n  a: 2\n", 1},
+	} {
+		want := Parse([]byte(c.text)).Problems
+		if len(want) != c.problems {
+			t.Errorf("%s: problems %+v, want %d", c.name, want, c.problems)
+		}
+		if got := Parse([]byte(strings.ReplaceAll(c.text, "\n", "\r\n"))).Problems; !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: problems %+v, want %+v", c.name, got, want)
+		}
+	}
+}
+
 // Lines splits at each line feed and drops the carriage return before it.
 func TestLines(t *testing.T) {
 	for _, c := range []struct {

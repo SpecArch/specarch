@@ -286,9 +286,9 @@ func TestPDFStructBudgetCount(t *testing.T) {
 }
 
 // TestPDFStructBudget walks a crafted tree whose element lists itself
-// twice in K: the walk branches at every level, and only the budget of
-// nodes keeps it from running for hours. The tree gives no table, and
-// says it was over the budget.
+// twice in K: the walk branches at every level, and only the budget
+// keeps it from running for hours. The tree gives no table, and says it
+// was over the budget.
 func TestPDFStructBudget(t *testing.T) {
 	pdfStructOverBudget(t, []string{
 		"<< /Type /Catalog /Pages 2 0 R /StructTreeRoot 3 0 R >>",

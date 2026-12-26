@@ -2371,3 +2371,28 @@ internal stakeholder is a row of "an internal reader", with no name and no
 role. The Swift build has no `document` command, so nothing changes there. The
 case `validate-verified-internal-reader` holds the warning of `validate` in
 both builds.
+
+## BUG-091 — The test of the PDF structure budget fails on a busy machine
+
+- Reported: 2026-12-26, found in a run of the landing checks on a Linux machine, against 1.9.0 at 6c9234794
+- Closed: 2026-12-27, completed
+- Fixed by: 61e111484, and the commit on `main` whose message says `Fixes BUG-091`
+
+`TestPDFStructBudgetWide/Div` failed with `the walk took 15.762420663s`
+(`internal/extract/pdf_structure_test.go:226`), exit 1. Ten other parts of the
+checks ran on the machine at the same time. Alone on the same machine, the
+tests of the package passed in 9.367 seconds.
+
+Expected: the test gives the same result on a busy machine and on an idle one.
+It fails only when the walk goes past its budget.
+
+To repeat: at 6c9234794, run `go test -count=1 ./internal/extract -run TestPDFStructBudgetWide` while other jobs use all the cores. The test fails when one walk takes more than 10 seconds, so the result depends on the machine.
+
+Cause: the test measured the time of the walk and allowed 10 seconds. The time
+depends on the load of the machine. The budget is a count of units of work, and
+the walk kept to it.
+
+Fix: the test counts the entries that are read at the file, and their cost in
+the units of the budget. It measures no time. The count is a lower bound of
+what the walk spends, and the comment of the test says so. The reader of the
+PDF did not change.

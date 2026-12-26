@@ -238,8 +238,18 @@ func pdfStructCountedReader(t *testing.T, objects []string) (*pdf.Reader, *pdfSt
 // pdfStructOverBudget reads the tables of a crafted tree and wants none,
 // over the budget, with no more entries visited than the budget allows.
 // The count and not the time is checked, so a busy machine gives the
-// same result. A walk that goes past the budget is stopped there: it
-// could run for hours.
+// same result. A walk whose count goes past the budget is stopped there:
+// it could run for hours.
+//
+// The count is a lower bound of what the walk spends, not the exact sum.
+// The file sees only the references that are resolved. The walk also
+// spends units on direct values: a K array written in its element, a
+// name, a Pg that is absent. So how small an excess a tree can show
+// depends on the tree. In TestPDFStructBudget the count is less than a
+// quarter of what the walk spends, and only a walk of more than four
+// times the budget is reported. The Div tree of TestPDFStructBudgetWide
+// is the tight one: almost all that its walk spends is in the count, so
+// it shows a small excess.
 func pdfStructOverBudget(t *testing.T, objects []string) {
 	t.Helper()
 	r, visits := pdfStructCountedReader(t, objects)

@@ -66,14 +66,17 @@ func readable(data []byte) *Doc {
 	if len(r.problems) == 0 {
 		return nil
 	}
-	d, _ := parseWhole([]byte(r.masked(ctx, out)))
-	if d.Root == nil {
+	if len(out) == 0 {
 		if !r.unread {
 			return nil
 		}
 		// Nothing of the file is left, and each line not read is known. The
 		// error of the file read whole can name another line.
 		return &Doc{Problems: r.problems, Held: r.held}
+	}
+	d, _ := parseWhole([]byte(r.masked(ctx, out)))
+	if d.Root == nil {
+		return nil
 	}
 	d.Problems = append(r.problems, d.Problems...)
 	d.Held = r.held

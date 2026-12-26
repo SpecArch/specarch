@@ -9533,9 +9533,9 @@ Scenario: red; level: system; covers exit 1; verifies SA-51.
 
 Scenario: red; level: system; covers exit 1; verifies SA-51.
 
-- Given: a file whose only enum holds one line, a key whose quote is not closed; a file with an enum that holds two such lines, an enum that is a list with such a line, an enum that parses but for such a line, and an enum that parses; and a file whose enums section holds only such a line, and whose entity refers to two of the enums and has an unknown key with a broken entry in it; and a file whose only section holds two such lines
+- Given: a file whose only enum holds one line, a key whose quote is not closed; a file with an enum that holds two such lines, an enum that is a list with such a line, an enum that parses but for such a line, and an enum that parses; and a file whose enums section holds only such a line, and whose entity refers to two of the enums and has an unknown key with a broken entry in it; a file whose only section holds two such lines; a file that starts with --- and whose only section holds one such line; and a file with a section that parses, a section that holds only such a line, and a second document
 - When: validate is run
-- Then: both builds report yaml_syntax at the line of each entry that does not parse, report no enum and no section as empty, report the list and the unknown key beside the syntax error in them, report nothing of the two references, report each of the two lines of the only section at its own line, and exit 1
+- Then: both builds report yaml_syntax at the line of each entry that does not parse, report no enum and no section as empty, report the list and the unknown key beside the syntax error in them, report nothing of the two references, report each of the two lines of the only section at its own line, report nothing else of the file that starts with ---, report the marker of the second document, and exit 1
 
 #### validate-yaml-tag-in-flow
 

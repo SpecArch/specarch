@@ -154,13 +154,17 @@ func readable(_ text: String) -> Doc? {
     }
     let out = r.block(ctx, lo, r.lines.count, "", 0)
     if r.problems.isEmpty { return nil }
-    var (doc, _) = parseWhole(r.masked([ctx, out]))
-    if doc.root == nil {
+    if out.isEmpty {
         if !r.unread { return nil }
         // Nothing of the file is left, and each line not read is known. The
         // error of the file read whole can name another line.
-        doc.problems = []
+        var doc = Doc()
+        doc.problems = r.problems
+        doc.held = r.held
+        return doc
     }
+    var (doc, _) = parseWhole(r.masked([ctx, out]))
+    guard doc.root != nil else { return nil }
     doc.problems = r.problems + doc.problems
     doc.held = r.held
     return doc

@@ -219,6 +219,12 @@ const (
 	RuleScopeLock               Rule = "scope_lock"
 	RuleChangeRequestCheck      Rule = "change_request_check"
 	RuleDiagramBudget           Rule = "diagram_budget"
+	RuleRiskScenario            Rule = "risk_scenario"
+	RuleRiskUnmitigated         Rule = "risk_unmitigated"
+	RuleRiskAcceptedBy          Rule = "risk_accepted_by"
+	RuleRiskReference           Rule = "risk_reference"
+	RuleRiskFrom                Rule = "risk_from"
+	RuleRiskHappened            Rule = "risk_happened"
 )
 
 // Rules lists every rule, in the order of the design's Rule enum.
@@ -428,6 +434,12 @@ var Rules = []Rule{
 	RuleScopeLock,
 	RuleChangeRequestCheck,
 	RuleDiagramBudget,
+	RuleRiskScenario,
+	RuleRiskUnmitigated,
+	RuleRiskAcceptedBy,
+	RuleRiskReference,
+	RuleRiskFrom,
+	RuleRiskHappened,
 }
 
 // Severity says whether a diagnostic makes the file invalid.

@@ -208,6 +208,12 @@ public enum Rule: String, CaseIterable, Sendable {
     case scopeLock = "scope_lock"
     case changeRequestCheck = "change_request_check"
     case diagramBudget = "diagram_budget"
+    case riskScenario = "risk_scenario"
+    case riskUnmitigated = "risk_unmitigated"
+    case riskAcceptedBy = "risk_accepted_by"
+    case riskReference = "risk_reference"
+    case riskFrom = "risk_from"
+    case riskHappened = "risk_happened"
 }
 
 /// Whether a diagnostic makes the file invalid.

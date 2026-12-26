@@ -5355,6 +5355,16 @@
           "minItems": 1,
           "uniqueItems": true
         },
+        "risks": {
+          "description": "SpecArch keyword. The risks the decision brings or answers, by ID, so that its consequences need not repeat them; one that is not under risks is warned of (risk_reference, ADR-263).",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^RISK-[0-9]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
         "satisfies": {
           "$ref": "#/$defs/satisfies"
         },

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "an accepted risk that names nobody, and one whose acceptedBy is no stakeholder"
+when: "validate is run"
+then: "it warns risk_accepted_by at the first, reports the second as the error stakeholder at acceptedBy, and exits 1"
+verifies: [SA-158]

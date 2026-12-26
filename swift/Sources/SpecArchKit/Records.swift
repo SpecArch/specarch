@@ -74,6 +74,7 @@ func checkRecords(_ s: Spec, _ d: Design) -> [Diagnostic] {
     let rootChecker = Checker(file: s.rootPath, files: s.files)
     rc.checkReleases(recs, rootChecker)
     rc.checkRequirementReleases(rootChecker)
+    rc.checkRiskRecords(rootChecker)
     rc.checkCitedRecords(rootChecker)
     rc.checkChangeAnswered(rootChecker)
     rc.checkUnheard(rootChecker)
@@ -420,6 +421,10 @@ struct RecordChecks {
     /// Checks that an ID names a record of one of the kinds, or falls in a
     /// declared change-set or defect-set.
     func recordID(_ r: Record, _ n: YNode, _ path: String, _ kinds: [String]) {
+        recordID(r.c, n, path, kinds)
+    }
+
+    func recordID(_ c: Checker, _ n: YNode, _ path: String, _ kinds: [String]) {
         let v = str(n)
         if v.isEmpty { return }
         let prefix = prefixOf(v)
@@ -437,7 +442,7 @@ struct RecordChecks {
         if !sets.isEmpty {
             msg += " and no source of kind \(sets.joined(separator: " or ")) with prefix \(prefix)"
         }
-        r.c.add(n, path, .recordRef, msg)
+        c.add(n, path, .recordRef, msg)
     }
 
     func resolveRef(_ ref: String) -> Resolution {

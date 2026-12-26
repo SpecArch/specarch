@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-263:
+    title: A specification holds its risks in one section, risks, each with its effect, its mitigations, how it is watched, its scenario and its status, and a tick on a risk is the promise to do what it plans
+    status: accepted
+    date: "2026-12-26"
+    context: |
+      A project knows its risks while it decides. SpecArch had no place for
+      them. A risk was one line in the consequences of a decision, so nobody
+      read it again. An assumption says what the project expects. It does
+      not say what happens when it is wrong. The harm of a requirement names
+      a kind of harm and no risk. A design page wrote the risks as an
+      extension, `x-risks`.
+      The owner asked for them on 2026-12-26: "in separate section, so not
+      buried". The owner gave the reason too: "we can always readed to
+      remind our self to mitigate the risk". Each risk must have a
+      "mitigation scenario". A tick must say that a person read the risk
+      and will mitigate it. "If ticked it dont show ! any more."
+    decision: |
+      1. The section `risks` holds the risks, keyed `RISK-n`. It belongs to
+         the requirements stage. A risk has `statement`, `effect` and
+         `status`. It can have `mitigations`, `watch`, `scenario`,
+         `acceptedBy`, `from`, `likelihood` and `impact`.
+      2. A mitigation has a `statement`. It can name the `decision`,
+         `requirement`, `test`, `monitor` or `job` that does it. An entry of
+         `watch` has a `statement` too, and can name a `job` or a
+         `monitor`. `scenario` lists the steps to take when the risk
+         happens. `from` lists the decisions, assumptions, constraints and
+         requirements that the risk comes from.
+      3. The status is `open`, `reduced`, `accepted`, `closed` or
+         `happened`. A risk that happened names the defect or the change
+         record under `defects` or `changes`. It stays a risk and does not
+         become a record.
+      4. A decision of the specification names its risks under `risks`. An
+         implementation file holds no risks, and its decisions name none.
+      5. `specarch validate` warns, and gives no error, at these points. A
+         risk has no scenario (`risk_scenario`). An open risk has no
+         mitigation (`risk_unmitigated`). An accepted risk names nobody
+         (`risk_accepted_by`). A name in a risk or in a decision's `risks`
+         is not there (`risk_reference`). `from` names a superseded decision
+         or a rejected requirement (`risk_from`). A risk that happened names
+         no record (`risk_happened`).
+      6. The tick of a risk is the keyword `verified` (ADR-262). At a risk
+         it says that the person read the risk and promises to do what it
+         plans. `specarch gaps` and the documents show `!` at a risk with no
+         tick, and at a risk that changed after its tick. A tick removes the
+         `!`. This is an exception to point 7 of ADR-262, which keeps ticks
+         out of the other documents.
+      7. The requirements document and the technical specification have a
+         chapter Risks. The document target `risks` writes the risks alone,
+         for the regular reading. `specarch gaps` lists the open risks and
+         the risks that need a tick. A specification with no risk gets none
+         of these chapters.
+      8. `info.refusesOpenHighRisks` makes `specarch approve` refuse a
+         specification with an open risk of high impact. The default is
+         false.
+      9. `specarch upgrade` changes `x-risks` to `risks`. It changes the
+         block only when it can keep all of it. Otherwise the block is a
+         step left to the author. A tick in the block keeps its digest, so
+         it is out of date after the upgrade.
+    why: |
+      A risk can exist before a design does, so the requirements stage holds
+      it. One section makes one list, and one list can be read at each
+      release and each month. A name in a mitigation ties the plan to the
+      element that does it, so a plan that lost its element shows.
+      The rules warn because a risk with a gap is still a risk that people
+      must read. An error would push people to leave the risk out.
+      The tick of ADR-262 says who read which text. The owner wants the same
+      statement for a risk, with a promise. One keyword is enough for both.
+    alternatives:
+      - option: Hold the risks in the design stage, beside the decisions
+        why: |
+          A risk of the project would then wait for a design. The cost of
+          the choice taken is that `from` points from requirements to
+          design.
+      - option: Keep a risk that happened as a record, as a defect is
+        why: |
+          The defect or change record already tells what happened. A second
+          record would tell it twice. The cost is one more status.
+      - option: Let approve always refuse an open risk of high impact
+        why: |
+          A project can decide to go on with such a risk. The setting lets
+          each project choose.
+      - option: Add a keyword of its own for the promise, beside verified
+        why: |
+          A risk would then carry two ticks with the same role, name, time
+          and digest. A reader could not tell which one counts.
+      - option: Warn in validate at a risk with no tick
+        why: |
+          A new specification has no tick (ADR-262). The `!` in the gaps and
+          in the documents reminds the reader without a problem line.
+    consequences: |
+      A tick on a risk changes the documents that show the `!`. So
+      `document --check` and `specarch approve` ask for new documents after
+      a tick. The digest of an approval still leaves the tick out, so an
+      approval that exists stays valid.
+      The two builds read the section and give the same warnings. The
+      documents come from the Go build only. A file on a meta-model before
+      1.0.0 has no `risks`.
+    weighs: [QG-2, QG-3]
+    satisfies: [SA-158]
+    restsOn: [ADR-251, ADR-262]

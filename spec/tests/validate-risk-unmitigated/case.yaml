@@ -1,0 +1,5 @@
+arguments: [validate, .]
+exitStatus: 0
+standardOutput: |
+  specarch.yaml:31:3: warning: /risks/RISK-1: risk_unmitigated: risk RISK-1 is open and has no mitigation, so nothing is planned against it; add mitigations, or set status to accepted and name who accepts it in acceptedBy [risk_unmitigated@specarch.yaml#/risks/RISK-1]
+  specarch.yaml:36:3: warning: /risks/RISK-2: risk_unmitigated: risk RISK-2 is open and has no mitigation, so nothing is planned against it; add mitigations, or set status to accepted and name who accepts it in acceptedBy [risk_unmitigated@specarch.yaml#/risks/RISK-2]

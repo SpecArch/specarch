@@ -72,6 +72,7 @@ func checkRecords(s *spec.Spec, d *design) []Diagnostic {
 	rootChecker := &checker{file: s.RootFile, files: s.Files}
 	rc.checkReleases(recs, rootChecker)
 	rc.checkRequirementReleases(rootChecker)
+	rc.checkRiskRecords(rootChecker)
 	rc.checkCitedRecords(rootChecker)
 	rc.checkChangeAnswered(rootChecker)
 	rc.checkUnheard(rootChecker)

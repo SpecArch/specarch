@@ -1,0 +1,70 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 1.0.0, deliveryMode: scrum }
+sources:
+  tracker: { title: Defects of the library, kind: defect-set, prefix: BUGS }
+problem: { statement: Members cannot tell which loans they hold. }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+stakeholdersComplete: { by: clerk, date: "2026-12-26" }
+needs:
+  NEED-1: { statement: Staff want to see the loans., stakeholders: [clerk], status: accepted }
+requirements:
+  CASE-1:
+    statement: The clerk shall see the loans of a member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans shows each loan of the member.]
+    verification: inspection
+    needs: [NEED-1]
+  CASE-2:
+    statement: The clerk shall print the loans of a member.
+    kind: functional
+    priority: could
+    status: rejected
+    acceptance: [The printer prints each loan of the member.]
+    verification: inspection
+    needs: [NEED-1]
+assumptions:
+  ASSUME-1: { statement: A member gives a mail address that works. }
+constraints:
+  CON-1: { statement: The library has one printer., kind: technical }
+risks:
+  RISK-1:
+    statement: The printer stops.
+    effect: The clerk cannot print a receipt.
+    scenario: [The clerk writes the receipt by hand.]
+    status: happened
+  RISK-2:
+    statement: The printer stops.
+    effect: The clerk cannot print a receipt.
+    scenario: [The clerk writes the receipt by hand.]
+    status: happened
+    defects: [BUGS-3]
+  RISK-3:
+    statement: The printer stops.
+    effect: The clerk cannot print a receipt.
+    scenario: [The clerk writes the receipt by hand.]
+    status: happened
+    defects: [DEF-1]
+    changes: [CR-1]
+decisions:
+  ADR-001:
+    title: Send reminders by mail
+    status: superseded
+    supersededBy: ADR-002
+    date: "2026-12-01"
+    context: Members forget to bring books back.
+    decision: The system sends a mail one day before the due date.
+    consequences: A member with a wrong address gets no mail.
+    decidedBy: clerk
+  ADR-002:
+    title: Send reminders by mail and show them on the page
+    status: accepted
+    date: "2026-12-02"
+    context: Some members do not read mail.
+    decision: The page shows the reminder too.
+    consequences: The page has one more part.
+    decidedBy: clerk
+    restsOn: [ADR-001]
+    satisfies: [CASE-1]

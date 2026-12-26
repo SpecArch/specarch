@@ -98,6 +98,8 @@ const (
 	toMonitor     = "monitor"
 	toTest        = "test"
 	toScenario    = "scenario"
+	toRisk        = "risk"
+	toRiskSource  = "riskSource"
 )
 
 // referencePlaces are where a keyword names an element of the
@@ -193,6 +195,15 @@ var referencePlaces = []struct {
 	{[]string{"scenarios", "*", "steps", "*", "requirements"}, toRequirement},
 	{[]string{"scenarios", "*", "steps", "*", "entity"}, toEntity},
 	{[]string{"scenarios", "*", "steps", "*", "tests"}, toTest},
+	{[]string{"decisions", "*", "risks"}, toRisk},
+	{[]string{"risks", "*", "from"}, toRiskSource},
+	{[]string{"risks", "*", "mitigations", "*", "decision"}, toDecision},
+	{[]string{"risks", "*", "mitigations", "*", "requirement"}, toRequirement},
+	{[]string{"risks", "*", "mitigations", "*", "test"}, toTest},
+	{[]string{"risks", "*", "mitigations", "*", "monitor"}, toMonitor},
+	{[]string{"risks", "*", "mitigations", "*", "job"}, toJob},
+	{[]string{"risks", "*", "watch", "*", "job"}, toJob},
+	{[]string{"risks", "*", "watch", "*", "monitor"}, toMonitor},
 }
 
 // keyPlaces are where a key, not its value, names an element: a role's
@@ -301,6 +312,10 @@ func ModelReferences(root *yaml.Node) []ModelReference {
 			section = "tests"
 		case toScenario:
 			section = "scenarios"
+		case toRisk:
+			section = "risks"
+		case toRiskSource:
+			return RiskSource(root, name)
 		}
 		if name == "" || source.Child(source.Child(root, section), name) == nil {
 			return ""

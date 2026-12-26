@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a risk with no scenario and one with an empty scenario"
+when: "validate is run"
+then: "it warns risk_scenario at each risk and exits 0"
+verifies: [SA-158]

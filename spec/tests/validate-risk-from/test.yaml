@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a risk that comes from a superseded decision, a rejected requirement and a decision that holds"
+when: "validate is run"
+then: "it warns risk_from at the first two, says nothing of the third, and exits 0"
+verifies: [SA-158]

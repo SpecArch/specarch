@@ -136,6 +136,15 @@ private let referencePlaces: [(path: [String], kind: String)] = [
     (["scenarios", "*", "steps", "*", "requirements"], "requirement"),
     (["scenarios", "*", "steps", "*", "entity"], "entity"),
     (["scenarios", "*", "steps", "*", "tests"], "test"),
+    (["decisions", "*", "risks"], "risk"),
+    (["risks", "*", "from"], "riskSource"),
+    (["risks", "*", "mitigations", "*", "decision"], "decision"),
+    (["risks", "*", "mitigations", "*", "requirement"], "requirement"),
+    (["risks", "*", "mitigations", "*", "test"], "test"),
+    (["risks", "*", "mitigations", "*", "monitor"], "monitor"),
+    (["risks", "*", "mitigations", "*", "job"], "job"),
+    (["risks", "*", "watch", "*", "job"], "job"),
+    (["risks", "*", "watch", "*", "monitor"], "monitor"),
 ]
 
 /// Where a key, not its value, names an element: a role's through is keyed
@@ -157,7 +166,7 @@ private let sectionOfKind = [
     "page": "pages", "command": "commands", "client": "clients", "token": "tokens", "handshake": "handshakes",
     "middleware": "middlewares", "job": "jobs", "gateway": "gateways", "workflow": "workflows", "flow": "flows",
     "process": "processes", "route": "routes", "setting": "configuration", "monitor": "monitors",
-    "test": "tests", "scenario": "scenarios",
+    "test": "tests", "scenario": "scenarios", "risk": "risks",
 ]
 
 private func placeMatches(_ pattern: [String], _ path: [String]) -> Bool {
@@ -188,6 +197,9 @@ func modelReferences(_ root: YNode?) -> [ModelReference] {
             if let hash = name.firstIndex(of: "#"), hash != name.startIndex { name = String(name[..<hash]) }
         case "operation":
             return d.operations[name]?.pointer() ?? ""
+        case "riskSource":
+            guard let from = riskSource(root, name) else { return "" }
+            return pointer(from.section, name)
         default:
             break
         }

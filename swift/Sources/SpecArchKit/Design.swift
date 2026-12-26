@@ -441,6 +441,7 @@ extension Checker {
         }
         checkStakeholdersComplete(d)
         checkVerified(d)
+        checkRisks(d)
         checkDeliveryMode(d)
         checkIntent(d)
     }

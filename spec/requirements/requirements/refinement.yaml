@@ -362,3 +362,20 @@ requirements:
     verification: test
     needs: [NEED-8]
     why: An analyst reads a specification one element at a time. The specification must show how far the reading is, who did it, and what changed after it (ADR-262).
+  SA-158:
+    statement: A specification shall hold its risks in one section, risks. A risk gives its effect, its mitigations, how the project watches it, the scenario for when it happens, and its status. specarch validate shall warn at a risk with a gap. specarch document shall write the risks as a chapter and as a document of their own. specarch gaps shall list the open risks. The outputs shall mark a risk with ! until a person ticks it. specarch upgrade shall change x-risks to risks.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - A specification with an open, a reduced and an accepted risk, each complete, validates with no problem line about a risk.
+      - validate warns at a risk with no scenario, an open risk with no mitigation and an accepted risk that names nobody. It warns at a name that does not exist, and at a from entry that is superseded or rejected.
+      - The requirements document, the technical specification and risks.md show each risk with its fields. A specification with no risk has no such chapter.
+      - A risk with no tick shows !. After verify writes a tick, the ! is gone. After the text of the risk changes, the ! is there again. An approval stays valid after a tick.
+      - gaps lists each open risk, and each risk with no tick or a changed text.
+      - With info.refusesOpenHighRisks, approve refuses an open risk of high impact and names it. Without it, approve goes on.
+      - upgrade changes x-risks to risks and leaves every other line the same. A block that it cannot change whole is a step left to the author.
+      - Both validator builds print the same lines.
+    verification: test
+    needs: [NEED-8]
+    why: A risk in the consequences of a decision is not read again. A list of its own reminds the project, at each release, to do what it planned (ADR-263).

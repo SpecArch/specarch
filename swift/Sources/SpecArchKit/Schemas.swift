@@ -151,6 +151,16 @@ let designSchemaJSON = #"""
         "$ref": "#/$defs/projectConstraint"
       }
     },
+    "risks": {
+      "description": "SpecArch keyword. What can go wrong with the project or the design, keyed by ID such as RISK-1: what can happen, what is done against it, how it is watched, the steps to take when it happens, and where it stands (ADR-263). The requirements document, the technical specification and the document target risks show every risk in one place, so that people read them again at each release. validate warns at a risk with a gap.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^RISK-[0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/risk"
+      }
+    },
     "enums": {
       "description": "Named value sets, keyed by PascalCase name.",
       "type": "object",
@@ -1012,6 +1022,10 @@ let designSchemaJSON = #"""
             "warning",
             "error"
           ]
+        },
+        "refusesOpenHighRisks": {
+          "description": "SpecArch keyword. true: specarch approve refuses the specification while a risk with the status open has the impact high, and names each one. false: approve goes on. Left out, false (ADR-263).",
+          "type": "boolean"
         },
         "writingStandard": {
           "description": "SpecArch keyword. The writing standard the text of the specification follows: its statements, descriptions, acceptance criteria, decision text and steps. ste: Simplified Technical English, in the style of ASD-STE100; the validator warns once at each text that breaks a rule it can measure (writing_standard): a sentence of more than 25 words in a description or 20 in a step's action or check, a passive that names its agent with by, and an idiom from a short list. bits: Bahasa Indonesia Teknik Sederhana, for Indonesian text, in standards/bahasa-indonesia-teknik-sederhana; the same word limits, a passive with oleh, the phrases of its lists, more than two yang in a sentence and a long chain of nouns, with the findings in Indonesian (ADR-258). A list of ste and bits, for a specification in two languages: each text is checked by the standard of its language, found by counting the marker words of each; on a tie, the first in the list. The warning never makes the specification invalid. none: no check. Left out, ste. See 'The writing standard' in docs/conventions.md (ADR-256).",
@@ -2003,6 +2017,215 @@ let designSchemaJSON = #"""
       "required": [
         "statement",
         "kind"
+      ],
+      "propertyNames": {
+        "not": {
+          "$ref": "#/$defs/stackSpecificKey"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "risk": {
+      "description": "SpecArch keyword. One risk of the project or of the design (ADR-263).",
+      "type": "object",
+      "properties": {
+        "statement": {
+          "description": "The risk, in one plain sentence: what can go wrong.",
+          "type": "string",
+          "minLength": 1
+        },
+        "effect": {
+          "description": "What can happen when the risk becomes real, in plain words.",
+          "type": "string",
+          "minLength": 1
+        },
+        "mitigations": {
+          "description": "What is done against the risk. An open risk with none is warned of (risk_unmitigated).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/riskMitigation"
+          }
+        },
+        "watch": {
+          "description": "How the risk is watched, and how often.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/riskWatch"
+          }
+        },
+        "scenario": {
+          "description": "The steps to take when the risk happens, in order, each one plain sentence. A risk with none is warned of (risk_scenario).",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "description": "Where the risk stands. open: nothing works against it yet. reduced: the mitigations work, and the risk is smaller. accepted: a stakeholder takes the risk as it is, named in acceptedBy. closed: it can no longer happen. happened: it became real, and defects or changes names the record.",
+          "type": "string",
+          "enum": [
+            "open",
+            "reduced",
+            "accepted",
+            "closed",
+            "happened"
+          ]
+        },
+        "acceptedBy": {
+          "description": "The stakeholder who accepts the risk, by key; a role, never a person. An accepted risk without it is warned of (risk_accepted_by).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "from": {
+          "description": "The decisions, assumptions, constraints and requirements the risk comes from, by ID. One that does not exist is warned of (risk_reference), and so is a superseded decision or a rejected requirement (risk_from).",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idKey"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "likelihood": {
+          "description": "How likely the risk is, as the team judges it.",
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "impact": {
+          "description": "How bad the effect is, as the team judges it. With info.refusesOpenHighRisks, approve refuses an open risk whose impact is high.",
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "defects": {
+          "description": "For a risk that happened: the defect records it became, by ID.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idKey"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "changes": {
+          "description": "For a risk that happened: the change requests it led to, by ID.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idKey"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        },
+        "cites": {
+          "$ref": "#/$defs/citations"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "decidedIn": {
+          "$ref": "#/$defs/decidedIn"
+        },
+        "audience": {
+          "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
+        }
+      },
+      "required": [
+        "statement",
+        "effect",
+        "status"
+      ],
+      "propertyNames": {
+        "not": {
+          "$ref": "#/$defs/stackSpecificKey"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "riskMitigation": {
+      "description": "SpecArch keyword. One thing done against a risk, and the element that does it (ADR-263).",
+      "type": "object",
+      "properties": {
+        "statement": {
+          "description": "What is done, in one plain sentence.",
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "description": "The decision that does it, by ID.",
+          "type": "string",
+          "pattern": "^ADR-[0-9]{3,}$"
+        },
+        "requirement": {
+          "description": "The requirement that does it, by ID.",
+          "$ref": "#/$defs/requirementLink"
+        },
+        "test": {
+          "description": "The design test that shows it, by name.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "monitor": {
+          "description": "The monitor that does it, by name.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "job": {
+          "description": "The job that does it, by name.",
+          "$ref": "#/$defs/memberName"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "propertyNames": {
+        "not": {
+          "$ref": "#/$defs/stackSpecificKey"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "riskWatch": {
+      "description": "SpecArch keyword. One way a risk is watched, and how often (ADR-263).",
+      "type": "object",
+      "properties": {
+        "statement": {
+          "description": "What is watched, and how often, in one plain sentence.",
+          "type": "string",
+          "minLength": 1
+        },
+        "job": {
+          "description": "The job that runs the check, by name.",
+          "$ref": "#/$defs/memberName"
+        },
+        "monitor": {
+          "description": "The monitor that watches it, by name.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "statement"
       ],
       "propertyNames": {
         "not": {
@@ -6612,6 +6835,16 @@ let designSchemaJSON = #"""
           "type": "array",
           "items": {
             "$ref": "#/$defs/idKey"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "risks": {
+          "description": "SpecArch keyword. The risks the decision brings or answers, by ID, so that its consequences need not repeat them; one that is not under risks is warned of (risk_reference, ADR-263).",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^RISK-[0-9]+$"
           },
           "minItems": 1,
           "uniqueItems": true

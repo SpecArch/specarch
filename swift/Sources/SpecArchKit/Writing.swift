@@ -53,6 +53,8 @@ let writingKeys: [String: String] = [
     "decision": "description",
     "consequences": "description",
     "why": "description",
+    "effect": "description",
+    "scenario": "description",
     "action": "instruction",
     "check": "instruction",
 ]

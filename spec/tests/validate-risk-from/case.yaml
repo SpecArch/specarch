@@ -1,0 +1,5 @@
+arguments: [validate, .]
+exitStatus: 0
+standardOutput: |
+  specarch.yaml:36:12: warning: /risks/RISK-1/from/0: risk_from: ADR-001 is superseded by ADR-002, so risk RISK-1 comes from what no longer holds; read the risk again, then name what it comes from now, or take ADR-001 out of from [risk_from@specarch.yaml#/risks/RISK-1/from/0]
+  specarch.yaml:36:21: warning: /risks/RISK-1/from/1: risk_from: requirement CASE-2 is rejected, so risk RISK-1 comes from what no longer holds; read the risk again, then name what it comes from now, or take CASE-2 out of from [risk_from@specarch.yaml#/risks/RISK-1/from/1]

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "an open risk with no mitigation, one with an empty list, and a reduced risk with no mitigation"
+when: "validate is run"
+then: "it warns risk_unmitigated at the two open risks, says nothing of the reduced one, and exits 0"
+verifies: [SA-158]

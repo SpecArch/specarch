@@ -1,0 +1,5 @@
+arguments: [validate, .]
+exitStatus: 1
+standardOutput: |
+  specarch.yaml:31:3: warning: /risks/RISK-1: risk_accepted_by: risk RISK-1 is accepted and does not say who accepts it; add acceptedBy, the stakeholder who takes the risk [risk_accepted_by@specarch.yaml#/risks/RISK-1]
+  specarch.yaml:41:17: error: /risks/RISK-2/acceptedBy: stakeholder: clrk is not a stakeholder of the specification; did you mean clerk? [stakeholder@specarch.yaml#/risks/RISK-2/acceptedBy]

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a risk that happened and names no record, one that names a defect of a declared defect set, and one that names a defect and a change that are no records"
+when: "validate is run"
+then: "it warns risk_happened at the first, says nothing of the second, reports the two names of the third as record_ref, and exits 1"
+verifies: [SA-158]

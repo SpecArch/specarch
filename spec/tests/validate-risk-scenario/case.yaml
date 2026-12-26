@@ -1,0 +1,5 @@
+arguments: [validate, .]
+exitStatus: 0
+standardOutput: |
+  specarch.yaml:31:3: warning: /risks/RISK-1: risk_scenario: risk RISK-1 has no scenario, so nobody knows what to do when it happens; add scenario, the steps to take in order [risk_scenario@specarch.yaml#/risks/RISK-1]
+  specarch.yaml:35:3: warning: /risks/RISK-2: risk_scenario: risk RISK-2 has no scenario, so nobody knows what to do when it happens; add scenario, the steps to take in order [risk_scenario@specarch.yaml#/risks/RISK-2]

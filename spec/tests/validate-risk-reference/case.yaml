@@ -1,0 +1,12 @@
+arguments: [validate, .]
+exitStatus: 0
+standardOutput: |
+  specarch.yaml:38:56: warning: /risks/RISK-1/mitigations/0/decision: risk_reference: ADR-009 is not a decision of the specification; did you mean ADR-001? [risk_reference@specarch.yaml#/risks/RISK-1/mitigations/0/decision]
+  specarch.yaml:39:62: warning: /risks/RISK-1/mitigations/1/requirement: risk_reference: CASE-9 is not a requirement of the specification; did you mean CASE-1? [risk_reference@specarch.yaml#/risks/RISK-1/mitigations/1/requirement]
+  specarch.yaml:41:46: warning: /risks/RISK-1/mitigations/3/test: risk_reference: print-receipt is not a test of the specification; there are none in the specification [risk_reference@specarch.yaml#/risks/RISK-1/mitigations/3/test]
+  specarch.yaml:42:51: warning: /risks/RISK-1/mitigations/4/monitor: risk_reference: printer-up is not a monitor of the specification; there are none in the specification [risk_reference@specarch.yaml#/risks/RISK-1/mitigations/4/monitor]
+  specarch.yaml:43:43: warning: /risks/RISK-1/mitigations/5/job: risk_reference: checkPrinter is not a job of the specification; there are none in the specification [risk_reference@specarch.yaml#/risks/RISK-1/mitigations/5/job]
+  specarch.yaml:45:49: warning: /risks/RISK-1/watch/0/job: risk_reference: checkPrinters is not a job of the specification; there are none in the specification [risk_reference@specarch.yaml#/risks/RISK-1/watch/0/job]
+  specarch.yaml:46:55: warning: /risks/RISK-1/watch/1/monitor: risk_reference: printers-up is not a monitor of the specification; there are none in the specification [risk_reference@specarch.yaml#/risks/RISK-1/watch/1/monitor]
+  specarch.yaml:48:12: warning: /risks/RISK-1/from/0: risk_reference: CON-9 is not a decision, an assumption, a constraint or a requirement of the specification; did you mean CON-1? [risk_reference@specarch.yaml#/risks/RISK-1/from/0]
+  specarch.yaml:69:21: warning: /decisions/ADR-002/risks/1: risk_reference: RISK-7 is not a risk of the specification; did you mean RISK-1? [risk_reference@specarch.yaml#/decisions/ADR-002/risks/1]

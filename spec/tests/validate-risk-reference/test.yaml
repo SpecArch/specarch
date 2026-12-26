@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a risk whose mitigations, watch and from each name an element that does not exist, two requirements of a declared requirement set, and a decision that names a risk that does not exist"
+when: "validate is run"
+then: "it warns risk_reference at each name that does not exist, says nothing of the two requirements of the declared set, and exits 0"
+verifies: [SA-158]

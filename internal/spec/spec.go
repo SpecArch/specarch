@@ -48,7 +48,7 @@ const QuestionsSection = "questions"
 var Sections = map[string]string{
 	"problem": "requirements", "goals": "requirements", "outOfScope": "requirements", "qualityGoals": "requirements",
 	"stakeholders": "requirements", "stakeholdersComplete": "requirements", "needs": "requirements", "requirements": "requirements",
-	"glossary": "requirements", "assumptions": "requirements", "constraints": "requirements",
+	"glossary": "requirements", "assumptions": "requirements", "constraints": "requirements", "risks": "requirements",
 	"enums": "design", "entities": "design", "views": "design", "schemas": "design", "permissions": "design", "roles": "design", "caller": "design", "tenant": "design", "clients": "design", "tokens": "design", "securityEvents": "design", "separationOfDuties": "design", "session": "design", "signIn": "design", "middlewares": "design", "handshakes": "design", "paths": "design", "routes": "design",
 	"commands": "design", "channels": "design", "dependencies": "design", "jobs": "design", "processes": "design", "gateways": "design", "workflows": "design", "errors": "design", "pages": "design", "menus": "design", "flows": "design", "scenarios": "design", "accessibility": "design", "theme": "design", "algorithms": "design", "decisions": "design",
 	"tests":        "tests",
@@ -61,7 +61,7 @@ var Sections = map[string]string{
 // sectionOrder is the order sections appear in the merged document and in
 // docs/conventions.md: life-cycle order, the questions last.
 var sectionOrder = []string{
-	"problem", "goals", "outOfScope", "qualityGoals", "stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints",
+	"problem", "goals", "outOfScope", "qualityGoals", "stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints", "risks",
 	"enums", "entities", "views", "schemas", "permissions", "roles", "caller", "tenant", "clients", "tokens", "securityEvents", "separationOfDuties", "session", "signIn", "middlewares", "handshakes", "paths", "routes", "commands", "channels", "dependencies", "jobs", "processes", "gateways", "workflows", "errors", "pages", "menus", "flows", "scenarios", "accessibility", "theme", "algorithms",
 	"tests", "decisions",
 	"environments", "configuration", "release", "rollback", "migrations", "handover",
@@ -103,7 +103,7 @@ var rootOnly = map[string]bool{"specarch": true, "info": true, "trustDomain": tr
 // keyedElements are the sections whose entries are each an element that
 // may carry audience (ADR-119).
 var keyedElements = map[string]bool{
-	"goals": true, "outOfScope": true, "qualityGoals": true, "stakeholders": true, "needs": true, "requirements": true, "glossary": true, "assumptions": true, "constraints": true,
+	"goals": true, "outOfScope": true, "qualityGoals": true, "stakeholders": true, "needs": true, "requirements": true, "glossary": true, "assumptions": true, "constraints": true, "risks": true,
 	"enums": true, "entities": true, "views": true, "schemas": true, "permissions": true, "roles": true, "clients": true, "tokens": true, "separationOfDuties": true, "middlewares": true, "handshakes": true, "routes": true,
 	"commands": true, "channels": true, "dependencies": true, "jobs": true, "processes": true, "gateways": true, "workflows": true, "errors": true, "pages": true, "flows": true, "scenarios": true,
 	"algorithms": true, "tests": true, "decisions": true,

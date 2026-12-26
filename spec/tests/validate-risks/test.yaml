@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "a specification with an open, a reduced, an accepted and a closed risk, each complete, and a decision that names one of them"
+when: "validate is run"
+then: "it reports nothing about a risk and exits 0"
+verifies: [SA-158]

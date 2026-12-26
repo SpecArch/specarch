@@ -23,7 +23,7 @@ public let questionsSection = "questions"
 public let sections: [String: String] = [
     "problem": "requirements", "goals": "requirements", "outOfScope": "requirements", "qualityGoals": "requirements",
     "stakeholders": "requirements", "stakeholdersComplete": "requirements", "needs": "requirements", "requirements": "requirements",
-    "glossary": "requirements", "assumptions": "requirements", "constraints": "requirements",
+    "glossary": "requirements", "assumptions": "requirements", "constraints": "requirements", "risks": "requirements",
     "enums": "design", "entities": "design", "views": "design", "schemas": "design", "permissions": "design", "roles": "design", "caller": "design", "tenant": "design", "clients": "design", "tokens": "design", "securityEvents": "design", "separationOfDuties": "design", "session": "design", "signIn": "design", "middlewares": "design", "handshakes": "design", "paths": "design",
     "commands": "design", "channels": "design", "dependencies": "design", "jobs": "design", "processes": "design", "routes": "design", "gateways": "design", "workflows": "design", "errors": "design", "pages": "design", "menus": "design", "flows": "design", "scenarios": "design", "accessibility": "design", "theme": "design", "algorithms": "design", "decisions": "design",
     "tests": "tests",
@@ -36,7 +36,7 @@ public let sections: [String: String] = [
 /// The order sections take in the merged document: life-cycle order, the
 /// questions last.
 let sectionOrder = [
-    "problem", "goals", "outOfScope", "qualityGoals", "stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints",
+    "problem", "goals", "outOfScope", "qualityGoals", "stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints", "risks",
     "enums", "entities", "views", "schemas", "permissions", "roles", "caller", "tenant", "clients", "tokens", "securityEvents", "separationOfDuties", "session", "signIn", "middlewares", "handshakes", "paths", "routes", "commands", "channels", "dependencies", "jobs", "processes", "gateways", "workflows", "errors", "pages", "menus", "flows", "scenarios", "accessibility", "theme", "algorithms",
     "tests", "decisions",
     "environments", "configuration", "release", "rollback", "migrations", "handover",

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1223 design tests, 637 golden and 586 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1232 design tests, 646 golden and 586 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1223 design tests, 637 golden and 586 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1219 |
+| system | 1228 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1231,6 +1231,14 @@ Scenario: golden; level: system; verifies SA-60.
 - When: document html is run
 - Then: it writes site/index.html with every one of those integers in decimal, the separation of duties set read with its cardinality of 3, so only reader, clerk and supervisor together reach it, and exits 0
 
+#### document-html-internal-decider
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The internal stakeholder decides one open question and must provide the material of another. Both questions are about a requirement for everyone. A stakeholder for everyone decides a third question
+- When: document html is run with --audience external
+- Then: the page names no internal stakeholder: not at the requirement, not at each question and not in the list of the problems. It says an internal stakeholder there, and exits 0
+
 #### document-html-marks-problems
 
 Scenario: red; level: system; verifies SA-60.
@@ -1511,6 +1519,14 @@ Scenario: golden; level: system; verifies SA-137.
 - When: document progress is run
 - Then: the Goals section counts GOAL-1 as 1 of 2, since the rejected requirement is not counted and only the released release's requirement is met, says none serves it for GOAL-2, and exits 0
 
+#### document-progress-internal-decider
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The internal stakeholder decides one open question and must provide the material of another. Both questions are about a requirement for everyone. A stakeholder for everyone decides a third question
+- When: document progress is run with --audience external
+- Then: the table of the open questions has one row for an internal stakeholder in the place of the role, the rows add up to the total, and it exits 0
+
 #### document-progress-stakeholders-confirmed
 
 Scenario: golden; level: system; verifies SA-132.
@@ -1559,6 +1575,22 @@ Scenario: golden; level: system; verifies SA-157.
 - When: document questions is run without --audience
 - Then: the list of who read each element gives the name and the role of each reader, the internal stakeholder too, and it exits 0
 
+#### document-questions-each-role
+
+Scenario: golden; level: system; verifies SA-67, SA-157.
+
+- Given: a specification with an internal stakeholder. One open question and the ticks of a need and of a requirement give a role that is no stakeholder. It is the internal role with a typing error. The tick of a constraint gives the internal role in the wrong form. The requirement changed after its two ticks
+- When: document questions is run without --audience
+- Then: the document gives each role and each person as written, and each problem at them with the role that was meant, and it exits 1
+
+#### document-questions-internal-decider
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The internal stakeholder decides one open question and must provide the material of another. Both questions are about a requirement for everyone. A stakeholder for everyone decides a third question
+- When: document questions is run with --audience external
+- Then: each question of the internal stakeholder stays and says an internal stakeholder in the place of the role. The decisions to take and the material to provide are counted the same way. The role for everyone is given, and it exits 0
+
 #### document-questions-internal-reader
 
 Scenario: golden; level: system; verifies SA-157.
@@ -1566,6 +1598,30 @@ Scenario: golden; level: system; verifies SA-157.
 - Given: a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks
 - When: document questions is run with --audience external
 - Then: the list of who read each element keeps one row for each tick. At a tick of the internal stakeholder, the row says an internal reader and gives no name and no role. The counts and the state of each element are of all the ticks, and it exits 0
+
+#### document-questions-unknown-role
+
+Scenario: golden; level: system; verifies SA-67, SA-157.
+
+- Given: a specification with an internal stakeholder. One open question and the ticks of a need and of a requirement give a role that is no stakeholder. It is the internal role with a typing error. The tick of a constraint gives the internal role in the wrong form. The requirement changed after its two ticks
+- When: document questions is run with --audience external
+- Then: the document treats the unknown role as internal. The question says an internal stakeholder, and each tick says an internal reader with no name and no role. It leaves out the problems at them. The lines of the run name the role, since they are for the people who correct the specification, and it exits 1
+
+#### document-questions-unknown-role-no-internal
+
+Scenario: golden; level: system; verifies SA-67, SA-157.
+
+- Given: a specification with no internal element. An open question and the tick of a need give a role that is no stakeholder. The question has a tick of its own, and it did not change after it
+- When: document questions is run with --audience external
+- Then: the question says an internal stakeholder, and the tick of the need says an internal reader with no name and no role. The question is verified, since its digest is of the question as written, and it exits 1
+
+#### document-requirements-internal-decider
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The internal stakeholder decides one open question and must provide the material of another. Both questions are about a requirement for everyone. A stakeholder for everyone decides a third question
+- When: document requirements is run with --audience external
+- Then: each open question at the requirement says who decides it, and says an internal stakeholder in the place of the internal role. It exits 0
 
 #### document-requirements-internal-reader
 
@@ -1598,6 +1654,14 @@ Scenario: golden; level: system; verifies SA-150.
 - Given: a specification with a scenario of two steps, one a branch, its steps naming an operation, requirements, an entity and tests, and two tests that prove it
 - When: document requirements is run
 - Then: the requirements specification has a Scenarios section grouped by topic, the scenario with its stakeholder, its steps as a table, a sequence diagram drawn from them and the tests that prove it, and exits 0
+
+#### document-requirements-unknown-role
+
+Scenario: golden; level: system; verifies SA-67, SA-157.
+
+- Given: a specification with an internal stakeholder. One open question and the ticks of a need and of a requirement give a role that is no stakeholder. It is the internal role with a typing error. The tick of a constraint gives the internal role in the wrong form. The requirement changed after its two ticks
+- When: document requirements is run with --audience external
+- Then: the document marks verified_changed at the tick of the known role only. It gives no unknown role, no role that was meant and no person who read an element as one, and it exits 1
 
 #### document-risks
 
@@ -9337,6 +9401,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-3.
 - When: validate is run
 - Then: it reports expression_name, expression_type and schema for each, and exits 1
 
+#### validate-unknown-role
+
+Scenario: golden; level: system; verifies SA-157.
+
+- Given: a specification with an internal stakeholder. One open question and the ticks of a need and of a requirement give a role that is no stakeholder. It is the internal role with a typing error. The tick of a constraint gives the internal role in the wrong form. The requirement changed after its two ticks
+- When: validate is run
+- Then: it reports the role of the question as an error and the role of each tick as a warning, both with the role that was meant. It names the reader too, since its lines are for the people who correct the specification. It exits 1, in the Go build and the Swift build alike
+
 #### validate-unquoted-commit
 
 Scenario: red; level: system; covers exit 1.
@@ -9903,7 +9975,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-744 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+745 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10122,6 +10194,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-67 | acceptance 2 | golden | SA-67 names no harm |
 | requirement SA-67 | acceptance 3 | golden | SA-67 names no harm |
 | requirement SA-67 | acceptance 4 | golden | SA-67 names no harm |
+| requirement SA-67 | acceptance 5 | golden | SA-67 names no harm |
 | requirement SA-68 | acceptance 1 | golden | SA-68 names no harm |
 | requirement SA-68 | acceptance 2 | golden | SA-68 names no harm |
 | requirement SA-68 | acceptance 3 | golden | SA-68 names no harm |

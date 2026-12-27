@@ -30,6 +30,8 @@ func siteParts(l loaded, folder string, stderr io.Writer) *generate.SiteParts {
 		listed := generate.Listed{ID: p.ID, Severity: string(p.Severity), Rule: p.Rule, Message: p.Message, Line: p.String(), Pointer: pointers[p.ID]}
 		if p.Severity == problems.Question {
 			listed.Pointer = p.Path
+			unnamed := p.WithDecider(generate.InternalStakeholder)
+			listed.UnnamedMessage, listed.UnnamedLine = unnamed.Message, unnamed.String()
 		}
 		for _, n := range p.Notes {
 			listed.Notes = append(listed.Notes, n.String())

@@ -24,9 +24,13 @@ type Withheld struct {
 	Sections  []string        // the sections that lost an element, in document order
 	Counts    map[string]int  // by section
 	ids       map[string]bool // the requirements and needs left out, by ID
+	// Deciders are the open questions that stay and whose decidedBy names a
+	// role left out, by the question's pointer (ADR-119).
+	Deciders map[string]bool
 	// names are the pointers of the names left out at a risk or at a
-	// decision's risks (ADR-263), and of each tick whose role is internal
-	// (ADR-262). A problem at one would name what is left out.
+	// decision's risks (ADR-263), of each tick whose role is left out
+	// (ADR-262), and of each decidedBy of Deciders. A problem at one would
+	// name what is left out.
 	names []string
 	// whole is the specification with what was left out. The digest a tick
 	// holds is of the whole element (ADR-262).
@@ -57,11 +61,64 @@ func (w *Withheld) CoversProblem(ptr string) bool {
 	})
 }
 
+// CoversRole reports whether a role is left out: an internal stakeholder,
+// or a role that is no stakeholder of the specification. The second can be
+// an internal one with a typing error, and nothing says that it is not
+// (ADR-119). No role given is not a role left out.
+func (w *Withheld) CoversRole(role string) bool {
+	if w == nil || role == "" {
+		return false
+	}
+	return w.Covers(source.Pointer("stakeholders", role)) || get(get(w.whole, "stakeholders"), role) == nil
+}
+
+// coversRoleAt is CoversRole of the role a key holds. A value that is not
+// one word is no role the specification has, so it is left out too.
+func (w *Withheld) coversRoleAt(n *yaml.Node) bool {
+	n = source.Deref(n)
+	return n != nil && (n.Kind != yaml.ScalarNode || w.CoversRole(n.Value))
+}
+
 // CoversReader reports whether a tick is of a role left out. A document for
 // everyone then gives neither the role nor the person (ADR-262).
 func (w *Withheld) CoversReader(t verified.Tick) bool {
-	return w.Covers(source.Pointer("stakeholders", t.By))
+	return w.CoversRole(t.By)
 }
+
+// coverRoles finds the ticks and the open questions that name a role left
+// out. It reads each entry of verified as written: a role in the wrong form
+// makes the entry no tick, and the schema's error at it gives the word.
+func (w *Withheld) coverRoles() {
+	for _, e := range verified.Elements(w.whole) {
+		at := append(append([]string{}, e.Tokens...), verified.Key)
+		v := source.Deref(source.Child(e.Node, verified.Key))
+		if v == nil {
+			continue
+		}
+		if v.Kind != yaml.SequenceNode {
+			if w.coversRoleAt(source.Child(v, "by")) {
+				w.names = append(w.names, source.Pointer(at...))
+			}
+			continue
+		}
+		for i, item := range v.Content {
+			if w.coversRoleAt(source.Child(source.Deref(item), "by")) {
+				w.names = append(w.names, source.Pointer(append(append([]string{}, at...), fmt.Sprint(i))...))
+			}
+		}
+	}
+	for _, q := range pairs(w.whole, spec.QuestionsSection) {
+		if w.coversRoleAt(source.Child(q.Value, "decidedBy")) {
+			w.Deciders[source.Pointer(spec.QuestionsSection, q.Key.Value)] = true
+			w.names = append(w.names, source.Pointer(spec.QuestionsSection, q.Key.Value, "decidedBy"))
+		}
+	}
+}
+
+// InternalStakeholder is what a document for everyone says in the place of
+// a role left out that decides an open question. The documents translate
+// it; the line of the question in the problems file is always English.
+const InternalStakeholder = "an internal stakeholder"
 
 // CoversRef reports whether a reference, a requirement or need ID or a
 // pointer, names something left out.
@@ -109,10 +166,11 @@ func (w *Withheld) Total() int {
 // every element whose audience is internal left out, with what is inside
 // it; the satisfies, verifies and needs entries that name a requirement or
 // need left out; and the open questions whose every pointer is at or under
-// an element left out. The nodes that stay are the specification's own,
-// so their pointers do not change.
+// an element left out. An open question that stays and is decided by a role
+// left out says an internal stakeholder. The other nodes that stay are the
+// specification's own, so their pointers do not change.
 func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
-	w := &Withheld{Counts: map[string]int{}, ids: map[string]bool{}, whole: root}
+	w := &Withheld{Counts: map[string]int{}, ids: map[string]bool{}, Deciders: map[string]bool{}, whole: root}
 	ids := w.ids
 	var find func(n *yaml.Node, path []string)
 	find = func(n *yaml.Node, path []string) {
@@ -143,21 +201,9 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 		}
 	}
 	find(root, nil)
-	if w.Total() == 0 {
+	w.coverRoles()
+	if w.Total() == 0 && len(w.Deciders) == 0 {
 		return root, w
-	}
-	for _, e := range verified.Elements(root) {
-		ticks, _ := verified.Ticks(source.Child(e.Node, verified.Key))
-		for _, t := range ticks {
-			if !w.CoversReader(t) {
-				continue
-			}
-			at := append(append([]string{}, e.Tokens...), verified.Key)
-			if t.Index >= 0 {
-				at = append(at, fmt.Sprint(t.Index))
-			}
-			w.names = append(w.names, source.Pointer(at...))
-		}
 	}
 	var keep func(n *yaml.Node, path []string) *yaml.Node
 	keep = func(n *yaml.Node, path []string) *yaml.Node {
@@ -181,6 +227,10 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 				}
 				if len(at) == 2 && at[0] == spec.QuestionsSection && w.blocksOnlyWithheld(p.Value) {
 					w.Questions = append(w.Questions, ptr)
+					continue
+				}
+				if p.Key.Value == "decidedBy" && w.Deciders[source.Pointer(path...)] {
+					out.Content = append(out.Content, p.Key, &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!str", Value: tr("an internal stakeholder"), Line: p.Value.Line, Column: p.Value.Column})
 					continue
 				}
 				out.Content = append(out.Content, p.Key, keep(p.Value, at))

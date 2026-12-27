@@ -39,7 +39,7 @@ type readSection struct {
 // the state is of the whole element, and an element left out is not
 // counted and not named. The state says what could not be read.
 func readingOf(root *yaml.Node, w *Withheld, state *State) reading {
-	if w.Total() > 0 {
+	if w != nil {
 		root = w.whole
 	}
 	r := reading{none: metamodel.Design.IsEarlier(str(root, metamodel.Design.Key))}
@@ -100,7 +100,7 @@ func (r reading) count() string {
 
 // reading lists the elements by state: the ones to read again first, then
 // the ones not read, then the ones read. In a document for everyone, the
-// row of a tick whose role is internal gives no name and no role.
+// row of a tick whose role is left out gives no name and no role.
 func (d *doc) reading(r reading) {
 	if len(r.changed)+len(r.verified)+len(r.left) == 0 {
 		return

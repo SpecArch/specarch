@@ -615,9 +615,13 @@ func forEveryone(root *yaml.Node, st *generate.State, given validate.Given) *yam
 	if st.Site != nil {
 		var listed []generate.Listed
 		for _, p := range st.Site.Problems {
-			if !w.CoversProblem(p.Pointer) {
-				listed = append(listed, p)
+			if w.CoversProblem(p.Pointer) {
+				continue
 			}
+			if w.Deciders[p.Pointer] {
+				p.Message, p.Line = p.UnnamedMessage, p.UnnamedLine
+			}
+			listed = append(listed, p)
 		}
 		st.Site.Problems = listed
 	}

@@ -47,7 +47,14 @@ decisions:
         satisfies entries that name an internal requirement;
       - the open questions whose every pointer is at or under an internal
         element;
-      - the errors, warnings and waiting references at one.
+      - the errors, warnings and waiting references at one;
+      - the role in decidedBy of an open question that stays, when the role
+        is an internal stakeholder. The document says an internal
+        stakeholder there.
+
+      A role that is no stakeholder of the specification is treated as
+      internal. This is so in decidedBy of an open question and in a tick.
+      The problems at that role are left out too.
 
       The summary says how many elements it left out in each section. It
       needs --out, writes no region of specarch.md, and is refused for the
@@ -78,6 +85,13 @@ decisions:
       marked at the name, never left unread. A document for everyone leaves
       out only what the specification says is internal, and counts it. So
       the reader knows that the document is not the whole.
+
+      An open question that is about an element for everyone stays, since the
+      reader must know that the element can change. The reader does not need
+      the internal role that decides it. A role that is no stakeholder is
+      possibly an internal one with a typing error. Nothing in the
+      specification says that it is not, and the validator gives the role
+      that it thinks was meant.
 
       --out is required with --audience external, because both documents are
       kept. The folder that the implementation files name is the full one's.

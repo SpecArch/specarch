@@ -57,6 +57,7 @@ type Problem struct {
 	Question, Why                        string
 	Priority, Kind, Certainty, DecidedBy string
 	Options, Blocks                      []string
+	asked                                string // a question's message up to the role that decides it
 	disk                                 string // the file as read, for its marks
 }
 
@@ -282,12 +283,27 @@ func (c *collector) question(q source.Pair, missing map[string][]string) Problem
 	if len(whole) > 0 {
 		fmt.Fprintf(&b, " It blocks %s.", strings.Join(whole, ", "))
 	}
-	if p.DecidedBy != "" {
-		fmt.Fprintf(&b, " Decided by %s.", p.DecidedBy)
-	}
-	fmt.Fprintf(&b, " Answer with a decision record that names %s under answers.", id)
-	p.Message = b.String()
+	p.asked = b.String()
+	p.Message = p.decidedBy(p.DecidedBy)
 	p.Notes = append(p.Notes, c.citeNotes(source.Child(n, "cites"))...)
+	return p
+}
+
+// decidedBy is a question's message with the role that decides it.
+func (p Problem) decidedBy(role string) string {
+	text := p.asked
+	if role != "" {
+		text += " Decided by " + role + "."
+	}
+	return text + fmt.Sprintf(" Answer with a decision record that names %s under answers.", p.ID)
+}
+
+// WithDecider is the problem of an open question with another text in the
+// place of the role that decides it, for a reader who is not to see the
+// role.
+func (p Problem) WithDecider(role string) Problem {
+	p.DecidedBy = role
+	p.Message = p.decidedBy(role)
 	return p
 }
 

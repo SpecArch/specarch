@@ -2476,3 +2476,36 @@ Fix: the reader takes the lines from the function of BUG-087, `Lines` in
 `internal/source/readable.go`, as `validate` does (ADR-144). The Swift build
 has no `extract` and writes no record. It already compares a record with the
 lines of a CR LF file in the same way.
+
+## BUG-095 — A document for everyone names an internal role at an open question and at a misspelled role
+
+- Reported: 2026-12-27, found during the work on BUG-090, against 1.8.0
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-095`
+
+A document written with `--audience external` still named the role of an
+internal stakeholder in two places:
+
+- An open question for everyone, when `decidedBy` is an internal stakeholder.
+  The questions document, each document that shows the question, the progress
+  table and the html page gave the role.
+- A tick or a `decidedBy` whose role is no stakeholder, such as an internal
+  role with a typing error. The document gave the role as written, the name of
+  the person who read the element, and the internal role as "did you mean".
+
+Expected: a document for everyone names no internal stakeholder and no person
+who read an element as one (ADR-119, ADR-262).
+
+To repeat: run the cases `document-questions-internal-decider` and
+`document-questions-unknown-role`.
+
+Cause: the filter left out internal elements and the ticks of an internal role.
+It did not read `decidedBy` of an open question. It did not think of a role that
+the specification does not have.
+
+Fix: one test in the filter says whether a role is left out: an internal
+stakeholder, or no stakeholder of the specification. A tick of such a role is
+a row of "an internal reader". An open question that such a role decides says
+"an internal stakeholder". The problems at the role are left out. The Swift
+build has no `document` command, so nothing changes there. The case
+`validate-unknown-role` holds the lines of `validate` in both builds.

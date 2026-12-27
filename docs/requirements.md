@@ -886,6 +886,7 @@ Acceptance criteria:
 - audience internal is accepted on every element named by a key; left out, an element is for everyone.
 - An element for everyone can name an internal element through a $ref, a relation's target, a page's entity or a requirement's needs. It is refused as audience at that name, the same in both builds. An element inside an internal one is internal with it.
 - document --audience external writes every document except problems without the internal elements. It also leaves out the errors at them, the open questions that block only them, and the links that name them. Its summary says how many elements it left out in each section.
+- A document for everyone gives no internal role that decides an open question, and no such role that is no stakeholder. It says an internal stakeholder there. It leaves out the problems at that role.
 - Every document written without --audience marks each internal element it shows.
 
 **Insight:** A note from inside the team must never reach the customer's documents. A rule that people read does not keep it out. One key on the element and one check of what names it do.
@@ -2387,7 +2388,7 @@ Acceptance criteria:
 - An approved specification stays approved after verify writes a tick on each element. A changed text voids the approval, and validate reports verified_changed at the element.
 - A tick of a role that is not a stakeholder gets the warning verified_by. An element with no tick gets no problem line.
 - gaps and the questions document count the elements verified, changed and not verified. They list the elements by state, with the role, the name and the time of each tick.
-- A document for everyone gives no name and no role of a reader whose role is an internal stakeholder. This is true in the list of the elements by state and in each problem at a tick.
+- A document for everyone gives no name and no role of a reader whose role is an internal stakeholder or is no stakeholder. This is true in the list of the elements by state and in each problem at a tick.
 - upgrade renames x-verified to verified at each element and keeps its fields. An x-verified that is not a tick is a step left to the author.
 - Both validator builds print the same lines.
 

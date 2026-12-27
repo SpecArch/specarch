@@ -47,6 +47,10 @@ type Listed struct {
 	Line    string
 	Notes   []string
 	Pointer string
+	// UnnamedMessage and UnnamedLine are an open question's Message and
+	// Line with InternalStakeholder in the place of the role that decides
+	// it, for a document for everyone.
+	UnnamedMessage, UnnamedLine string
 }
 
 // httpMethods are the keys of a path that are operations.

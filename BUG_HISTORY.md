@@ -2450,3 +2450,29 @@ directive. yaml.v3 reads ahead, and stopped at an error in that text first.
 Fix: when a file does not parse, both builds read the text up to the first
 content after each directive. If the `---` is missing there, that is the error
 they report (ADR-177).
+
+## BUG-094 — A handler record read from a source file with CR LF line ends keeps the carriage returns
+
+- Reported: 2026-12-27, found during the work on BUG-087, against 1.9.0
+- Closed: 2026-12-27, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-094`
+
+`specarch extract go --implementation-out` writes the source of each function
+into its handler record (ADR-144). When the lines of the Go file end with a
+carriage return and a line feed, each line of the source keeps its carriage
+return. YAML cannot hold that in a block of lines. So the source is one long
+quoted line with `\r\n` in it, and a person cannot read it. Spaces and tabs
+at the end of a line stay too.
+
+Expected: the same handler record as for the same file with a line feed only,
+but for the commit.
+
+To repeat: run the case `extract-go-handlers-crlf`.
+
+Cause: the reader split the text of the file at each line feed and dropped
+only spaces and tabs at the end of a line.
+
+Fix: the reader takes the lines from the function of BUG-087, `Lines` in
+`internal/source/readable.go`, as `validate` does (ADR-144). The Swift build
+has no `extract` and writes no record. It already compares a record with the
+lines of a CR LF file in the same way.

@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+
+	"github.com/SpecArch/specarch/internal/source"
 )
 
 // An operation's handler is followed into the code and recorded as its
@@ -345,9 +347,10 @@ func (h *goHandler) dxlibType(f *goFile, e ast.Expr) bool {
 // without its trailing spaces and tabs, since YAML cannot keep them in a
 // readable block, and without the indentation of the first line, which a
 // function literal written inside a function has and a YAML block cannot
-// begin with when it is a tab.
+// begin with when it is a tab. A file with CR LF line ends has the lines it
+// has with a line feed only, as validate reads them.
 func sourceLines(f *goFile, first, last int) string {
-	lines := strings.Split(string(f.src), "\n")
+	lines := source.Lines(string(f.src))
 	if last > len(lines) {
 		last = len(lines)
 	}

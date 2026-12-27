@@ -33,19 +33,3 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 (`eslint-plugin-react/lib/rules/no-danger.js:83`). On 2026-11-04, the owner
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
-
-## BUG-094 — A handler record read from a source file with CR LF line ends keeps the carriage returns
-
-- Reported: 2026-12-27, found during the work on BUG-087, against 1.9.0
-
-`specarch extract go --implementation-out` writes the source of each function
-into its handler record (ADR-144). When the lines of the Go file end with a
-carriage return and a line feed, each line of the source keeps its carriage
-return. YAML cannot hold that in a block of lines. So the source is one long
-quoted line with `\r\n` in it, and a person cannot read it. Spaces and tabs
-at the end of a line stay too.
-
-Expected: the same handler record as for the same file with a line feed only,
-but for the commit.
-
-To repeat: run the case `extract-go-handlers-crlf`.

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1222 design tests, 636 golden and 586 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1223 design tests, 637 golden and 586 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1222 design tests, 636 golden and 586 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1218 |
+| system | 1219 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -2576,6 +2576,14 @@ Scenario: golden; level: system; verifies SA-44, SA-70.
 - Given: the parcel-locker module of extract-go-handlers, and an implementation file holding handler records read at an earlier commit: one whose handler has since gained a call and grown by a line, one unchanged, and one of an operation the module no longer registers; the other operations have no record
 - When: extract go is run on the module with --implementation naming the file and without --implementation-out
 - Then: it writes the tree as extract-go-handlers does and no fragment, compares each handler with the file's record and prints one line counting the unchanged, the changed, the operations not recorded and the records whose operation is gone, then for the changed handler the function, its lines now and before and the step lines added and removed, each step line marked + or -, and one line naming the record whose operation the source does not register, and exits 0
+
+#### extract-go-handlers-crlf
+
+Scenario: golden; level: system; verifies SA-44, SA-70.
+
+- Given: a repository holding a Go module whose source file has lines that end with a carriage return and a line feed; one handler is a method with a comment above it, a statement in a literal of several lines, a line that ends in spaces, a line that ends in a tab and a function literal passed to a sort, and the other handler is a function literal written inside a function, with a comment and a statement of several lines
+- When: extract go is run on the module with --implementation-out naming a new file
+- Then: it writes the same tree and the same handler records as for the source file with a line feed only: the same steps at the same lines, and each function's source as a block of lines with no carriage return and no trailing spaces or tabs, and exits 0
 
 #### extract-go-http-handlers
 

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: extract
+level: system
+scenario: golden
+given: "a repository holding a Go module whose source file has lines that end with a carriage return and a line feed; one handler is a method with a comment above it, a statement in a literal of several lines, a line that ends in spaces, a line that ends in a tab and a function literal passed to a sort, and the other handler is a function literal written inside a function, with a comment and a statement of several lines"
+when: "extract go is run on the module with --implementation-out naming a new file"
+then: "it writes the same tree and the same handler records as for the source file with a line feed only: the same steps at the same lines, and each function's source as a block of lines with no carriage return and no trailing spaces or tabs, and exits 0"
+verifies: [SA-44, SA-70]

@@ -1029,3 +1029,38 @@ func h(w http.ResponseWriter, r *http.Request) {}
 		t.Errorf("the question does not name the append and its line:\n%s", questions)
 	}
 }
+
+// TestGoHandlerRecordOfCRLF reads the same module with a line feed and with
+// a carriage return and a line feed at the end of each line, and expects the
+// same handler records but for the commit (ADR-144).
+func TestGoHandlerRecordOfCRLF(t *testing.T) {
+	const code = "package desk\n\nimport \"net/http\"\n\n" +
+		"// Handler is the desk's routes.\nfunc Handler() http.Handler {\n\tmux := http.NewServeMux()\n" +
+		"\tmux.HandleFunc(\"GET /lockers\", list)\n" +
+		"\tmux.HandleFunc(\"GET /health\", func(w http.ResponseWriter, r *http.Request) {\n\t\tw.WriteHeader(http.StatusOK)\n\t})\n" +
+		"\treturn mux\n}\n\n" +
+		"// list answers the lockers,\n// each on its line.\nfunc list(w http.ResponseWriter, r *http.Request) {\n" +
+		"\t/* The text\n\t   is fixed. */\n\ttext := `one\n\n  two  \n`\n\tif r.URL.Query().Get(\"all\") == \"\" {\n\t\ttext = `none\n`\n\t}\n" +
+		"\tw.Write([]byte(text)) \t\n}"
+	commit := regexp.MustCompile(`commit: [0-9a-f]+`)
+	record := func(code string) string {
+		t.Helper()
+		dir := goModuleRepository(t, map[string]string{"go.mod": "module example.com/desk\n\ngo 1.26\n", "desk.go": code})
+		res, err := Go([]string{dir}, filepath.Join(t.TempDir(), "out"), "code", "", true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		text, err := encode(res.Implementation)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return commit.ReplaceAllString(string(text), "commit: any")
+	}
+	want := record(code)
+	if n := strings.Count(want, "source: |-\n"); n != 2 {
+		t.Fatalf("%d functions have their source as a block of lines, not 2:\n%s", n, want)
+	}
+	if got := record(strings.ReplaceAll(code, "\n", "\r\n")); got != want {
+		t.Errorf("the record of the CR LF source is\n%s\nnot\n%s", got, want)
+	}
+}

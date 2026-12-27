@@ -1,0 +1,150 @@
+# The mappings that specarch extract go read from the Go source under . at
+# commit ac6dd6f631d778bced7dcb91e17cdeca49f7d844. They are each operation's
+# handler and, for each handler followed, its logic step by step and its
+# source, function by function. They go under mappings in an implementation
+# file of the specification. Each cites the source code.
+mappings:
+  '#/paths/~1lockers/get':
+    target: desk.Desk.list
+    handler:
+      commit: ac6dd6f631d778bced7dcb91e17cdeca49f7d844
+      depth: 3
+      functions:
+        - name: desk.Desk.list
+          file: desk/desk.go
+          firstLine: 31
+          lastLine: 51
+          steps:
+            - id: s1
+              kind: database
+              text: runs Query with a statement that is not a literal
+              file: desk/desk.go
+              firstLine: 39
+              lastLine: 39
+            - id: s2
+              kind: branch
+              text: if err != nil
+              file: desk/desk.go
+              firstLine: 40
+              lastLine: 44
+              then:
+                - id: s3
+                  kind: response
+                  text: 'answers 500: no lockers'
+                  file: desk/desk.go
+                  firstLine: 42
+                  lastLine: 42
+                  status: 500
+                - id: s4
+                  kind: return
+                  text: returns
+                  file: desk/desk.go
+                  firstLine: 43
+                  lastLine: 43
+            - id: s5
+              kind: statement
+              text: defers rows.Close()
+              file: desk/desk.go
+              firstLine: 45
+              lastLine: 45
+            - id: s6
+              kind: call
+              text: passes a function literal at desk/desk.go:47 to sort.Slice
+              file: desk/desk.go
+              firstLine: 47
+              lastLine: 49
+              function: a function literal at desk/desk.go:47
+              reached: passed
+            - id: s7
+              kind: response
+              text: writes the status 200
+              file: desk/desk.go
+              firstLine: 50
+              lastLine: 50
+              status: 200
+          source: |-
+            // list answers every locker that is free,
+            // the lowest number first.
+            func (d *Desk) list(w http.ResponseWriter, r *http.Request) {
+            	query := `SELECT id
+            FROM lockers
+            WHERE state = 'free'
+            `
+
+            	rows, err := d.db.Query(query)
+            	if err != nil {
+            		// TODO: say which locker
+            		http.Error(w, "no lockers", http.StatusInternalServerError)
+            		return
+            	}
+            	defer rows.Close()
+            	ids := []int{}
+            	sort.Slice(ids, func(i, j int) bool {
+            		return ids[i] < ids[j]
+            	})
+            	w.WriteHeader(http.StatusOK)
+            }
+        - name: a function literal at desk/desk.go:47
+          file: desk/desk.go
+          firstLine: 47
+          lastLine: 49
+          steps:
+            - id: s8
+              kind: return
+              text: returns ids[i] < ids[j]
+              file: desk/desk.go
+              firstLine: 48
+              lastLine: 48
+          source: |-
+            sort.Slice(ids, func(i, j int) bool {
+            	return ids[i] < ids[j]
+            })
+    origin: stated
+    cites:
+      - {source: code, clause: 'desk/desk.go:31', says: 'The handler of GET /lockers, followed into 2 functions.'}
+  '#/paths/~1lockers~1{id}~1open/post':
+    target: a function literal at desk/desk.go:18
+    handler:
+      commit: ac6dd6f631d778bced7dcb91e17cdeca49f7d844
+      depth: 3
+      functions:
+        - name: a function literal at desk/desk.go:18
+          file: desk/desk.go
+          firstLine: 18
+          lastLine: 27
+          steps:
+            - id: s1
+              kind: input
+              text: reads the path parameter id
+              file: desk/desk.go
+              firstLine: 19
+              lastLine: 19
+              parameter: id
+            - id: s2
+              kind: call
+              text: calls d.db.Exec(`UPDATE lockers SET state = 'open' WHERE id = $1`, id)
+              file: desk/desk.go
+              firstLine: 23
+              lastLine: 25
+              stopped: a method of a value whose type syntax does not give
+            - id: s3
+              kind: response
+              text: writes the status 204
+              file: desk/desk.go
+              firstLine: 26
+              lastLine: 26
+              status: 204
+          source: |-
+            mux.HandleFunc("POST /lockers/{id}/open", func(w http.ResponseWriter, r *http.Request) {
+            	id := r.PathValue("id")
+
+            	/* The locker opens
+            	   when the row says so. */
+            	d.db.Exec(`UPDATE lockers
+            SET state = 'open'
+            WHERE id = $1`, id)
+            	w.WriteHeader(http.StatusNoContent)
+            })
+    origin: stated
+    cites:
+      - {source: code, clause: 'desk/desk.go:18', says: 'The handler of POST /lockers/{id}/open, followed into 1 function.'}

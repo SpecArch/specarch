@@ -1,0 +1,17 @@
+paths:
+  /lockers:
+    get:
+      operationId: list
+      origin: stated
+      cites:
+        - {source: code, clause: 'desk/desk.go:17', says: Registers GET /lockers on a net/http ServeMux; its handler is d.list.}
+        - {source: code, clause: 'desk/desk.go:33', says: The handler of GET /lockers reads no path parameter by name.}
+  /lockers/{id}/open:
+    parameters:
+      - {name: id, in: path, required: true}
+    post:
+      operationId: postLockersByIdOpen
+      origin: stated
+      cites:
+        - {source: code, clause: 'desk/desk.go:18', says: 'Registers POST /lockers/{id}/open on a net/http ServeMux; its handler is a function literal.'}
+        - {source: code, clause: 'desk/desk.go:18', says: 'The handler of POST /lockers/{id}/open reads the path parameter id.'}

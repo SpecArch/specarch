@@ -1,0 +1,40 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 1.0.0, deliveryMode: scrum }
+problem: { statement: Members cannot tell which loans they hold. }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+  auditor: { audience: internal, description: Checks the desk for the board. }
+stakeholdersComplete: { by: clerk, date: "2026-12-27" }
+needs:
+  NEED-1:
+    statement: Staff want to see the loans.
+    stakeholders: [clerk]
+    status: accepted
+requirements:
+  CASE-1:
+    statement: The clerk shall see the loans of a member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans shows each loan of the member.]
+    verification: inspection
+    needs: [NEED-1]
+questions:
+  Q-1:
+    question: How long does the list of loans keep a loan that ended?
+    kind: decision
+    priority: must
+    blocks: ["#/requirements/CASE-1"]
+    decidedBy: auditor
+  Q-2:
+    question: Which report does the board read now?
+    kind: material
+    priority: should
+    blocks: ["#/requirements/CASE-1"]
+    decidedBy: auditor
+  Q-3:
+    question: Does the list show the shelf of each book?
+    kind: decision
+    priority: could
+    blocks: ["#/requirements/CASE-1"]
+    decidedBy: clerk

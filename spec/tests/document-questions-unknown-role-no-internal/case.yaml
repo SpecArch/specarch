@@ -1,0 +1,7 @@
+arguments: [document, questions, --audience, external, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:29:16: error: /questions/Q-1/decidedBy: stakeholder: auditor is not a stakeholder of the specification; use one of clerk [stakeholder@specarch.yaml#/questions/Q-1/decidedBy]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

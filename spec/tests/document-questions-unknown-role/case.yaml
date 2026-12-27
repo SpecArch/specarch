@@ -1,0 +1,8 @@
+arguments: [document, questions, --audience, external, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:34:21: error: /constraints/CON-1/verified/by: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@specarch.yaml#/constraints/CON-1/verified/by]
+  project/specarch.yaml:43:16: error: /questions/Q-1/decidedBy: stakeholder: auditr is not a stakeholder of the specification; did you mean auditor? [stakeholder@specarch.yaml#/questions/Q-1/decidedBy]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

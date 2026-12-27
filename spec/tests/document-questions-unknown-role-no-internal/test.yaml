@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with no internal element. An open question and the tick of a need give a role that is no stakeholder. The question has a tick of its own, and it did not change after it"
+when: "document questions is run with --audience external"
+then: "the question says an internal stakeholder, and the tick of the need says an internal reader with no name and no role. The question is verified, since its digest is of the question as written, and it exits 1"
+verifies: [SA-67, SA-157]

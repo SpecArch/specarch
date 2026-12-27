@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder. One open question and the ticks of a need and of a requirement give a role that is no stakeholder. It is the internal role with a typing error. The tick of a constraint gives the internal role in the wrong form. The requirement changed after its two ticks"
+when: "document requirements is run with --audience external"
+then: "the document marks verified_changed at the tick of the known role only. It gives no unknown role, no role that was meant and no person who read an element as one, and it exits 1"
+verifies: [SA-67, SA-157]

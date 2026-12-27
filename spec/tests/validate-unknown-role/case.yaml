@@ -1,0 +1,12 @@
+arguments: [validate, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:5:10: warning: /stakeholders/clerk: unheard: clerk was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement CASE-1 and requirement CASE-2 rely on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@specarch.yaml#/stakeholders/clerk]
+  project/specarch.yaml:10:21: warning: /needs/NEED-1/verified/by: verified_by: auditr, the role in which Sam Sample verified the element, is not a stakeholder of the specification; did you mean auditor?; correct by, or add the role under stakeholders [verified_by@specarch.yaml#/needs/NEED-1/verified/by]
+  project/specarch.yaml:16:90: warning: /requirements/CASE-1/verified/0/text: verified_changed: the element changed after Alex Example verified it as clerk on 2026-12-26T09:00:00+07:00: its digest is now 625cf2caccd4, not 0a1b2c3d4e5f; read it again and run `specarch verify --by clerk --name <person> --element '#/requirements/CASE-1' <folder>`, or undo the change [verified_changed@specarch.yaml#/requirements/CASE-1/verified/0/text]
+  project/specarch.yaml:16:114: warning: /requirements/CASE-1/verified/1/by: verified_by: auditr, the role in which Sam Sample verified the element, is not a stakeholder of the specification; did you mean auditor?; correct by, or add the role under stakeholders [verified_by@specarch.yaml#/requirements/CASE-1/verified/1/by]
+  project/specarch.yaml:16:181: warning: /requirements/CASE-1/verified/1/text: verified_changed: the element changed after Sam Sample verified it as auditr on 2026-12-26T10:00:00+07:00: its digest is now 625cf2caccd4, not 0a1b2c3d4e5f; read it again and run `specarch verify --by auditr --name <person> --element '#/requirements/CASE-1' <folder>`, or undo the change [verified_changed@specarch.yaml#/requirements/CASE-1/verified/1/text]
+  project/specarch.yaml:34:21: error: /constraints/CON-1/verified/by: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@specarch.yaml#/constraints/CON-1/verified/by]
+  project/specarch.yaml:43:16: error: /questions/Q-1/decidedBy: stakeholder: auditr is not a stakeholder of the specification; did you mean auditor? [stakeholder@specarch.yaml#/questions/Q-1/decidedBy]
+standardError: |
+  specarch: 1 input checked: 2 errors, 5 warnings, 2 open questions

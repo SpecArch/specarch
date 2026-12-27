@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder. The internal stakeholder decides one open question and must provide the material of another. Both questions are about a requirement for everyone. A stakeholder for everyone decides a third question"
+when: "document questions is run with --audience external"
+then: "each question of the internal stakeholder stays and says an internal stakeholder in the place of the role. The decisions to take and the material to provide are counted the same way. The role for everyone is given, and it exits 0"
+verifies: [SA-67]

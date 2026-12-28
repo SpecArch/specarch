@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1277 design tests, 682 golden and 595 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1278 design tests, 683 golden and 595 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1277 design tests, 682 golden and 595 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1273 |
+| system | 1274 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1718,6 +1718,14 @@ Scenario: golden; level: system; verifies SA-157.
 - Given: a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks
 - When: document questions is run with --audience external
 - Then: the list of who read each element keeps one row for each tick. At a tick of the internal stakeholder, the row says an internal reader and gives no name and no role. The counts and the state of each element are of all the ticks, and it exits 0
+
+#### document-questions-internal-role-wrong-form
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification that declares its internal stakeholder with a name in the wrong form, Auditor. Each key of a record that holds a role gives that name, also the gate sign-offs. Two records give auditor, which is no stakeholder. One approval and its session have only roles for everyone. An incident has an impact with no text
+- When: document questions is run with --audience external
+- Then: the document leaves out each problem at a role key of a record that gives Auditor or auditor, also the one that says did you mean Auditor, and the problem at the declared name. It gives the approval_session whose roles are for everyone, and the problem at the impact of the incident. The lines of the run give each error, and it exits 1
 
 #### document-questions-misspelled-role-keys
 

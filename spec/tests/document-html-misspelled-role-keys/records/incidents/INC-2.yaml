@@ -1,0 +1,9 @@
+specarchRecord: "1.0.0"
+kind: incident
+id: INC-2
+detected: "2026-12-13"
+environment: production
+reportedBy: treasurer
+summary: The list did not open.
+impact: Nobody saw the list.
+status: open

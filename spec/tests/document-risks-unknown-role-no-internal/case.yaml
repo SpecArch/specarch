@@ -1,0 +1,7 @@
+arguments: [document, risks, --audience, external, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:39:17: error: /risks/RISK-1/acceptedBy: stakeholder: auditr is not a stakeholder of the specification; did you mean auditor? [stakeholder@specarch.yaml#/risks/RISK-1/acceptedBy]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

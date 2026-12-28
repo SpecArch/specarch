@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder. The nine keys that hold a stakeholder, the acceptedBy of a risk, the ownedBy of a mapping, an incident, a session and a gate sign-off give its role with a typing error. One need gives the role in the wrong form, and one gives it with no list. A need and an incident give a role that is near no other"
+when: "document html is run with --audience external"
+then: "the page says an internal stakeholder at each of the nine keys and at the two needs with a wrong form. It leaves out the acceptedBy and each problem at such a role, and exits 1"
+verifies: [SA-67]

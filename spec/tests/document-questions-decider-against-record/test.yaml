@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification in which an internal stakeholder decides two decisions for everyone. A communication and a change request say that another role decided them"
+when: "document questions is run with --audience external"
+then: "the document leaves out record_cited and change_answered at the decisions, since each names the internal role. The lines of the run give them, and it exits 1"
+verifies: [SA-67]

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with two stakeholders, both for everyone. The nine keys that hold a stakeholder name the second one: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy"
+when: "document html is run with --audience external"
+then: "the page gives the role at each of the nine keys, since it is for everyone, and exits 0"
+verifies: [SA-67]

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with no internal element. The acceptedBy of a risk gives a role that is no stakeholder"
+when: "document risks is run with --audience external"
+then: "the document leaves out the role and the problem at it, since the role is possibly an internal one that the specification does not have yet. It exits 1"
+verifies: [SA-67]

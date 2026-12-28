@@ -1,0 +1,100 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 1.0.0, deliveryMode: scrum }
+sources:
+  talk: { kind: interview, title: Talk at the desk, date: "2026-12-01", participants: [clerk, auditor] }
+problem: { statement: Members cannot tell which loans they hold., stakeholders: [clerk, auditor] }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+  auditor: { audience: internal, description: Checks the desk for the board. }
+stakeholdersComplete: { by: auditor, date: "2026-12-27", source: talk }
+needs:
+  NEED-1:
+    statement: Staff want to see the loans.
+    stakeholders: [clerk, auditor]
+    status: accepted
+requirements:
+  CASE-1:
+    statement: The clerk shall see the loans of a member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans shows each loan of the member.]
+    verification: inspection
+    needs: [NEED-1]
+  CASE-2:
+    statement: The archive shall keep each loan.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The archive shows each loan.]
+    verification: inspection
+    needs: [NEED-1]
+    ownedBy: auditor
+risks:
+  RISK-1:
+    statement: The desk loses the list.
+    effect: Nobody sees the loans.
+    status: accepted
+    scenario: [Read the paper list.]
+    acceptedBy: auditor
+scenarios:
+  SC-1:
+    title: See the loans
+    topic: Loans
+    stakeholder: clerk
+    steps:
+      - description: Open the list.
+        requirements: [CASE-1]
+        result: The list is open.
+      - description: Close the list.
+        actor: auditor
+        requirements: [CASE-1]
+        result: The list is closed.
+  SC-2:
+    title: Count the loans
+    topic: Loans
+    stakeholder: auditor
+    steps:
+      - description: Count the loans on the list.
+        requirements: [CASE-1]
+        result: The number is known.
+environments:
+  production: { description: The hosts of the library., runBy: customer }
+release:
+  description: Install one version.
+  steps: [{ name: Install, action: Install the version., check: The list opens. }]
+rollback:
+  description: Return to the version before.
+  steps: [{ name: Return, action: Install the version before., check: The list opens. }]
+handover:
+  description: The library runs the system.
+  to: auditor
+  sourceDelivery: A signed archive.
+  responsibilities: { customer: [Run the hosts.], vendor: [Fix the faults.] }
+entities:
+  Loan:
+    description: One loan.
+    type: object
+    properties: { id: { type: string, format: uuid, description: The key. } }
+    required: [id]
+    primaryKey: [id]
+decisions:
+  ADR-001:
+    title: Keep the loans for a year
+    status: accepted
+    date: "2026-12-20"
+    decidedBy: auditor
+    context: The board asked.
+    decision: One year.
+    consequences: The list is short.
+    answers: [CR-1]
+    cites: [{ record: COM-1, says: One year. }]
+  ADR-002:
+    title: Print the list
+    status: accepted
+    date: "2026-12-21"
+    decidedBy: auditor
+    answers: [CR-2]
+    context: The clerk asked.
+    decision: The desk prints the list.
+    consequences: The desk needs paper.

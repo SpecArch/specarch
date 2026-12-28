@@ -1,0 +1,12 @@
+specarchRecord: "1.0.0"
+kind: communication
+id: COM-1
+direction: in
+from: clerk
+to: clerk
+at: "2026-12-17T09:00:00+07:00"
+channel: call
+type: answer
+words: { form: summary, text: One year. }
+recordedBy: clerk
+links: { changes: [CR-1] }

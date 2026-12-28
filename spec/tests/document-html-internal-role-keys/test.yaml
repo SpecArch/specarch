@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy"
+when: "document html is run with --audience external"
+then: "the page names no internal stakeholder. It says an internal stakeholder at each of the nine keys, keeps the role for everyone beside it, and exits 0"
+verifies: [SA-67]

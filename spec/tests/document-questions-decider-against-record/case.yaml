@@ -1,0 +1,9 @@
+arguments: [document, questions, --audience, external, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:90:15: error: /decisions/ADR-001/answers/0: change_answered: CR-1 was approved by clerk, not auditor, which ADR-001 names as decidedBy; the decision that settles a change request is decided by the role that approved it: write decidedBy clerk, or correct the change's decision [change_answered@specarch.yaml#/decisions/ADR-001/answers/0]
+  project/specarch.yaml:91:23: error: /decisions/ADR-001/cites/0/record: record_cited: COM-1 was said by clerk, not auditor, which ADR-001 names as decidedBy; a decision that answers a question is decided by the role that answered it: write decidedBy clerk, or cite the record of the answer auditor gave [record_cited@specarch.yaml#/decisions/ADR-001/cites/0/record]
+  project/specarch.yaml:97:15: error: /decisions/ADR-002/answers/0: change_answered: CR-2 was approved by clerk, not auditor, which ADR-002 names as decidedBy; the decision that settles a change request is decided by the role that approved it: write decidedBy clerk, or correct the change's decision [change_answered@specarch.yaml#/decisions/ADR-002/answers/0]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

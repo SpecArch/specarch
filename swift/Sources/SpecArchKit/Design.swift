@@ -270,6 +270,7 @@ extension Checker {
         checkPageEvents(d)
         checkFlows(d)
         checkScenarios(d)
+        checkPrinciples(d)
         checkRoleHomes(d)
         checkNavigation(d)
         checkPageStates(d)

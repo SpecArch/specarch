@@ -16,6 +16,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/SpecArch/specarch/internal/disk"
+	"github.com/SpecArch/specarch/internal/generate"
 	"github.com/SpecArch/specarch/internal/semver"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
@@ -537,8 +538,10 @@ func orWord(s, none string) string {
 }
 
 // builds says whether an element is something a package builds: every
-// element but a decision, which explains a requirement.
-func builds(element string) bool { return !strings.HasPrefix(element, "/decisions/") }
+// element but a decision or a principle, which explains a requirement.
+func builds(element string) bool {
+	return !strings.HasPrefix(element, "/decisions/") && !strings.HasPrefix(element, "/principles/")
+}
 
 // built is the elements of a group a package builds, said as words.
 func built(g *group) []string {
@@ -765,17 +768,20 @@ func (p *planner) brief(id string, stdout, stderr io.Writer) int {
 	line("## Design elements to build")
 	line("")
 	var elements []string
-	explained := false
+	explained, principled := false, false
 	for _, req := range wp.Requirements {
 		for _, e := range p.plan.Satisfied[req] {
 			if builds(e) {
 				elements = appendOnce(elements, e)
 			} else {
 				explained = true
+				principled = principled || strings.HasPrefix(e, "/principles/")
 			}
 		}
 	}
-	if len(elements) == 0 && explained {
+	if len(elements) == 0 && principled {
+		line("None: only principles or decisions satisfy its requirements, and those explain a requirement; nothing of them is built.")
+	} else if len(elements) == 0 && explained {
 		line("None: only decisions satisfy its requirements, and a decision explains a requirement; nothing of it is built.")
 	} else if len(elements) == 0 {
 		line("None: no element of the design satisfies its requirements yet.")
@@ -790,6 +796,14 @@ func (p *planner) brief(id string, stdout, stderr io.Writer) int {
 			}
 		}
 		line("- %s, meets %s", e, strings.Join(meets, ", "))
+	}
+	if rules := generate.PrincipleRules(p.root); len(rules) > 0 {
+		line("")
+		line("## Rules for the code")
+		line("")
+		for _, r := range rules {
+			line("%s", r)
+		}
 	}
 	line("")
 	line("## Tests that must pass")

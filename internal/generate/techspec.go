@@ -221,6 +221,7 @@ func introduction(d *doc, root *yaml.Node) {
 	// problem and goals, the boundary and the quality goals, before the
 	// stakeholders; a part not stated is left out (ADR-244).
 	intentParts(d, root, 3, false)
+	d.principles(root)
 	if sh := pairs(root, "stakeholders"); len(sh) > 0 {
 		d.heading(3, tr("Stakeholders"))
 		d.line(tr("| Stakeholder | Who they are | Concerns |"))

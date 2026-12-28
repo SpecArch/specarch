@@ -1,0 +1,11 @@
+translations:
+  "- **%s**, rule %d: %s In the code: %s Checked by: %s.": "- **%s**, aturan %d: %s Di kode: %s Dicek oleh: %s."
+  "- The rules that a change of the source keeps (Rules for the code).": "- Aturan yang tetap diikuti saat source diubah (Aturan untuk kode)."
+  "Rules for the code": "Aturan untuk kode"
+  "The design follows these rules, and so does each change of the source.": "Desain mengikuti aturan ini, dan setiap perubahan source juga mengikutinya."
+  "The principles that the design and the code follow. Each row is one rule: how this design follows it, what it means for the code, and what checks it.": "Prinsip yang diikuti desain dan kode. Setiap baris adalah satu aturan: cara desain ini mengikutinya, artinya untuk kode, dan apa yang mengeceknya."
+  "Working principles": "Prinsip kerja"
+  "nothing named here": "belum disebut di sini"
+  "the program ": "program "
+  "the test ": "test "
+  "| Principle | Rule | In this design | In the code | Checked by | Rests on |": "| Prinsip | Aturan | Di desain ini | Di kode | Dicek oleh | Bergantung pada |"

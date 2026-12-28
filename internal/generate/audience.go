@@ -132,10 +132,10 @@ func (w *Withheld) CoversRef(ref string) bool {
 	return w.ids[ref]
 }
 
-// coversRiskLink reports whether a name in a risk, or in the risks of a
-// decision, is of an element left out (ADR-263). at is the pointer of the
+// coversLink reports whether a name in a risk, in the risks of a decision
+// or in a principle is of an element left out (ADR-263, ADR-264). at is the pointer of the
 // key, or of the list, that holds the name.
-func (w *Withheld) coversRiskLink(at []string, name string) bool {
+func (w *Withheld) coversLink(at []string, name string) bool {
 	switch {
 	case name == "":
 	case len(at) == 3 && at[0] == "decisions" && at[2] == "risks":
@@ -144,6 +144,10 @@ func (w *Withheld) coversRiskLink(at []string, name string) bool {
 		return w.Covers(validate.RiskSource(w.whole, name))
 	case len(at) == 3 && at[0] == "risks" && at[2] == "acceptedBy":
 		return w.Covers(source.Pointer("stakeholders", name))
+	case len(at) >= 3 && at[0] == "principles" && at[len(at)-1] == "restsOn":
+		return w.Covers(source.Pointer("decisions", name))
+	case len(at) == 6 && at[0] == "principles" && at[4] == "check" && at[5] == "test":
+		return w.Covers(source.Pointer("tests", name))
 	case len(at) == 5 && at[0] == "risks" && (at[2] == "mitigations" || at[2] == "watch"):
 		for _, l := range validate.MitigationLinks() {
 			if l.Key == at[4] {
@@ -221,7 +225,7 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 				if contains(w.Pointers, ptr) {
 					continue
 				}
-				if w.coversRiskLink(at, source.Str(p.Value)) {
+				if w.coversLink(at, source.Str(p.Value)) {
 					w.names = append(w.names, ptr)
 					continue
 				}
@@ -247,7 +251,7 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 				if (last == "satisfies" || last == "verifies" || last == "needs") && ids[source.Str(item)] {
 					continue
 				}
-				if w.coversRiskLink(path, source.Str(item)) {
+				if w.coversLink(path, source.Str(item)) {
 					w.names = append(w.names, source.Pointer(append(append([]string{}, path...), fmt.Sprint(i))...))
 					continue
 				}

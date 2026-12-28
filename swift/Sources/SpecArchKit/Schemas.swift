@@ -161,6 +161,16 @@ let designSchemaJSON = #"""
         "$ref": "#/$defs/risk"
       }
     },
+    "principles": {
+      "description": "SpecArch keyword. The working principles that the design and the code follow, keyed by kebab-case name: the idea of each and its rules in order, with how this design follows each rule, what it means for the code and what checks it (ADR-264). The technical specification shows them near its start as one table; the brief of a work package and the handover document show what they mean for the code.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/principle"
+      }
+    },
     "enums": {
       "description": "Named value sets, keyed by PascalCase name.",
       "type": "object",
@@ -2235,6 +2245,148 @@ let designSchemaJSON = #"""
       "patternProperties": {
         "^x-": {}
       },
+      "additionalProperties": false
+    },
+    "principle": {
+      "description": "SpecArch keyword. One working principle: its idea and the rules that put it to work (ADR-264).",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "The name people use for the principle, such as One way to do one thing.",
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "description": "The idea, in one plain sentence.",
+          "type": "string",
+          "minLength": 1
+        },
+        "rules": {
+          "description": "The rules of the principle, in the order they are read and applied.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/principleRule"
+          },
+          "minItems": 1
+        },
+        "restsOn": {
+          "description": "SpecArch keyword. The decisions it rests on, by ID: each must be a decision of the specification, and a superseded one is a warning naming the successor.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ADR-[0-9]{3,}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "satisfies": {
+          "$ref": "#/$defs/satisfies"
+        },
+        "why": {
+          "$ref": "#/$defs/why"
+        },
+        "cites": {
+          "$ref": "#/$defs/citations"
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "decidedIn": {
+          "$ref": "#/$defs/decidedIn"
+        },
+        "audience": {
+          "$ref": "#/$defs/audience"
+        },
+        "verified": {
+          "$ref": "#/$defs/verified"
+        }
+      },
+      "required": [
+        "name",
+        "statement",
+        "rules"
+      ],
+      "propertyNames": {
+        "not": {
+          "$ref": "#/$defs/stackSpecificKey"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "principleRule": {
+      "description": "SpecArch keyword. One rule of a principle, with its use in this design, its meaning for the code and its check; each is required (ADR-264).",
+      "type": "object",
+      "properties": {
+        "statement": {
+          "description": "The rule, in one plain sentence.",
+          "type": "string",
+          "minLength": 1
+        },
+        "design": {
+          "description": "How this design follows the rule, in plain words.",
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "description": "What the rule means for the code, in plain words.",
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "$ref": "#/$defs/principleCheck"
+        },
+        "restsOn": {
+          "description": "SpecArch keyword. The decisions it rests on, by ID: each must be a decision of the specification, and a superseded one is a warning naming the successor.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ADR-[0-9]{3,}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "statement",
+        "design",
+        "code",
+        "check"
+      ],
+      "propertyNames": {
+        "not": {
+          "$ref": "#/$defs/stackSpecificKey"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "principleCheck": {
+      "description": "SpecArch keyword. What finds a break of the rule: exactly one of program, test and review (ADR-264).",
+      "type": "object",
+      "properties": {
+        "program": {
+          "description": "The program that checks the rule, by name, such as specarch validate.",
+          "type": "string",
+          "minLength": 1
+        },
+        "test": {
+          "description": "The design test that checks the rule, by name; one that is not under tests is an error (principle_check).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+        },
+        "review": {
+          "description": "The review that reads for the rule, such as the code review of each change.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1,
+      "maxProperties": 1,
       "additionalProperties": false
     },
     "enum": {

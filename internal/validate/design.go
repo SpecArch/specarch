@@ -207,6 +207,7 @@ func (c *checker) checkDesign(d *design) {
 	c.checkPageEvents(d)
 	c.checkFlows(d)
 	c.checkScenarios(d)
+	c.checkPrinciples(d)
 	c.checkRoleHomes(d)
 	c.checkNavigation(d)
 	c.checkPageStates(d)

@@ -1,0 +1,94 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-264:
+    title: A specification holds its working principles in one section, principles, and each rule of a principle says how the design follows it, what it means for the code and what checks it
+    status: accepted
+    date: "2026-12-28"
+    context: |
+      A project works by a few principles, such as "one way to do one
+      thing". The design follows them, and so must the code. SpecArch had no
+      place for them. An author wrote them in an extension, `x-principles`.
+      The validator does not check an extension, and no document shows it.
+      A principle that only states an idea does not help the person who
+      writes the code. That person needs the rule, its use in this design,
+      its meaning for the code and the check that finds a break.
+      The owner asked for this on 2026-12-28. The first words were "put the
+      principle use in design coding in overview". Then came "and its
+      implementation in this design and in the code later". The last words
+      were "put this all in the spec. if specarch not supporting, add the
+      feature to the specarch".
+    decision: |
+      1. The section `principles` holds the working principles, keyed by a
+         kebab-case name. It belongs to the design stage and is its first
+         section.
+      2. A principle has a `name`, a `statement` and `rules`, and all three
+         are required. The `statement` is one sentence with the idea. The
+         `rules` are a list, because their order matters.
+      3. A rule has a `statement`, `design`, `code` and `check`, and all
+         four are required. `design` says how this design follows the rule.
+         `code` says what the rule means for the code.
+      4. `check` has exactly one key. `program` names the program that
+         checks the rule. `test` names a test of the section `tests`.
+         `review` says which review reads for it.
+      5. A principle and a rule can name the decisions that they rest on,
+         under `restsOn`. A principle also has the common keys of a design
+         element, such as `satisfies`, `why` and `audience`.
+      6. A missing key is the schema's error at the rule. A `test` that is
+         not in the section `tests` is an error (`principle_check`). A
+         decision in `restsOn` that does not exist is an error (`decision`),
+         and a superseded one is a warning (`decision_superseded`).
+      7. The technical specification shows the principles in chapter 1, under
+         Working principles, as one table with a row for each rule. The html
+         page shows them in a group of their own. A person who writes code
+         reads the brief of a work package and the handover document. Both
+         show each rule, its meaning for the code and its check.
+      8. A specification without the section gives the same output as before.
+      9. An implementation file holds no principles.
+    why: |
+      The four parts of a rule are required because a rule without one of
+      them is a wish. Nobody can see that the design breaks it, or that the
+      code does. The error stands at the rule, so the author sees what is
+      missing, and the rest of the specification is still read.
+      `statement` is the word of the language for the sentence that an
+      element states, so a principle and a rule use it too.
+      One key in `check` gives one answer to the question who finds a break.
+      A test name must exist. A name that is not there says that a check
+      runs, and none does.
+      The rules change what the code looks like. So the outputs that a
+      person reads before the work show them, and not only the technical
+      specification.
+    alternatives:
+      - option: Hold the principles in the requirements stage, beside the constraints
+        why: |
+          A constraint comes from outside, and the project cannot change it.
+          The project chooses its principles, as it chooses its decisions.
+          The rules also name tests and decisions, which come with the
+          design.
+      - option: Make each principle a decision record
+        why: |
+          A decision says what was chosen at one time and is never edited. A
+          principle is read again and again and holds rules in order. It
+          rests on decisions, so it names them.
+      - option: Report a missing part of a rule as a warning
+        why: |
+          The owner asked that such a rule is reported. The three parts are
+          the reason that the section exists. A question that blocks the
+          rule holds the error back while the answer is open.
+      - option: Let check be one text
+        why: |
+          The validator could then not see that a named test does not exist.
+      - option: Show the rules in the manual too
+        why: |
+          The manual is for a person who uses the system, and the rules
+          tell that person nothing.
+    consequences: |
+      An author who has `x-principles` moves the block by hand, because an
+      extension has no fixed form.
+      The two builds read the section and give the same problem lines. The
+      documents come from the Go build only. A file on a meta-model before
+      1.0.0 has no `principles`.
+      `specarch plan --brief` and the handover document are longer in a
+      specification that has principles.
+    weighs: [QG-2, QG-3]
+    satisfies: [SA-159]
+    restsOn: [ADR-119, ADR-188]

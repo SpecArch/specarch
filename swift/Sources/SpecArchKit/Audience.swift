@@ -6,7 +6,7 @@ import Foundation
 /// The sections whose entries are each an element that may carry audience.
 private let keyedElements: Set<String> = [
     "goals", "outOfScope", "qualityGoals", "stakeholders", "needs", "requirements", "glossary", "assumptions", "constraints", "risks",
-    "enums", "entities", "views", "schemas", "permissions", "roles", "clients", "tokens", "separationOfDuties", "middlewares", "handshakes", "routes",
+    "principles", "enums", "entities", "views", "schemas", "permissions", "roles", "clients", "tokens", "separationOfDuties", "middlewares", "handshakes", "routes",
     "commands", "channels", "dependencies", "jobs", "processes", "gateways", "workflows", "errors", "pages", "flows", "scenarios",
     "algorithms", "tests", "decisions",
     "environments", "configuration", "migrations", "checks", "monitors",

@@ -214,6 +214,7 @@ public enum Rule: String, CaseIterable, Sendable {
     case riskReference = "risk_reference"
     case riskFrom = "risk_from"
     case riskHappened = "risk_happened"
+    case principleCheck = "principle_check"
 }
 
 /// Whether a diagnostic makes the file invalid.

@@ -4,7 +4,7 @@ import Foundation
 /// reported as design_key instead of an unknown key.
 let designKeys: Set<String> = [
     "specarch", "stages", "sources",
-    "stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "risks",
+    "stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "risks", "principles",
     "enums", "entities", "permissions", "roles", "paths", "commands",
     "channels", "dependencies", "session", "caller", "clients", "tokens", "securityEvents", "pages", "algorithms", "tests",
     "environments", "release", "rollback", "migrations", "handover", "checks", "signoff",

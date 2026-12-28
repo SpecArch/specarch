@@ -63,6 +63,7 @@ var siteGroups = []struct {
 	keys  []string
 }{
 	{"Requirements", []string{"stakeholders", "stakeholdersComplete", "needs", "requirements", "glossary", "assumptions", "constraints", "risks", "sources"}},
+	{"Working principles", []string{"principles"}},
 	{"Data", []string{"enums", "entities", "views", "schemas"}},
 	{"Roles and permissions", []string{"permissions", "roles", "separationOfDuties", "session", "middlewares"}},
 	{"Operations", []string{"paths", "commands", "channels", "dependencies", "jobs", "processes", "errors"}},

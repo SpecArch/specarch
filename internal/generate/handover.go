@@ -313,6 +313,10 @@ func Handover(root *yaml.Node, relRoot string, impls []Implementation, state *St
 	if signoff != nil {
 		d.line(tr("- The sign-off sheet (Sign-off sheet)."))
 	}
+	rules := PrincipleRules(root)
+	if len(rules) > 0 {
+		d.line(tr("- The rules that a change of the source keeps (Rules for the code)."))
+	}
 	d.blank()
 
 	resp := get(h, "responsibilities")
@@ -327,6 +331,15 @@ func Handover(root *yaml.Node, relRoot string, impls []Implementation, state *St
 				d.blank()
 			}
 		}
+	}
+
+	if len(rules) > 0 {
+		d.section(tr("Rules for the code"))
+		d.para(tr("The design follows these rules, and so does each change of the source."))
+		for _, r := range rules {
+			d.line("%s", r)
+		}
+		d.blank()
 	}
 
 	for _, in := range installs {

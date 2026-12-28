@@ -802,3 +802,20 @@ requirements:
     verification: test
     needs: [NEED-1, NEED-3]
     why: Needs, requirements and tests do not show one case as a sequence across requirements and operations. That sequence lived only in test steps. So a reader could not follow a case for each topic, and nothing checked it. A scenario holds it on the design side, where validate checks every name it gives (ADR-251).
+  SA-159:
+    statement: A specification shall hold its working principles in one section, principles. Each rule of a principle shall say how the design follows it and what it means for the code. It shall name the program, the test or the review that checks it. specarch validate shall report a rule that lacks one of them. The technical specification shall show the principles near its start as one table. The brief of a work package and the handover document shall show what the rules mean for the code.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - A specification with a complete principles section validates with no problem line about a principle.
+      - validate reports a rule without design, code or check as an error at that rule. It reports a check that names two checkers or none.
+      - validate reports a check whose test does not exist. It reports a restsOn entry whose decision does not exist, and warns at a superseded one.
+      - The technical specification shows one table under Working principles in chapter 1, with a row for each rule in its order.
+      - plan --brief and the handover document show each rule, what it means for the code and what checks it.
+      - A document for everyone leaves out an internal principle.
+      - A specification without principles gives the same documents as before.
+      - Both validator builds print the same lines.
+    verification: test
+    needs: [NEED-1, NEED-6]
+    why: A principle that only states an idea does not change the design or the code. The rule, its use in the design, its meaning for the code and its check do (ADR-264).

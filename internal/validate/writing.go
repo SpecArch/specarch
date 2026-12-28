@@ -98,6 +98,24 @@ var writingKeys = map[string]string{
 	"check":        "instruction",
 }
 
+// principleKeys are the keys read only in a rule of a principle, whose
+// design, code and named review are prose (ADR-264); elsewhere they are
+// names.
+var principleKeys = map[string]bool{"design": true, "code": true, "review": true}
+
+// proseKind is the kind of text the check reads under key in the mapping at
+// path, or empty when it does not read it.
+func proseKind(key string, path []string) string {
+	kind := writingKeys[key]
+	if kind == "instruction" && !isStep(path) {
+		return ""
+	}
+	if principleKeys[key] && len(path) >= 4 && path[0] == "principles" && path[2] == "rules" {
+		return "description"
+	}
+	return kind
+}
+
 // passiveWithAgent is a form of "be", at most one adverb ending in -ly, a
 // past participle (a word ending in -ed or a common irregular one) and
 // "by": the passive a rule finds without guessing, because it names the
@@ -224,8 +242,8 @@ func (c *checker) checkWritingStandard() {
 	}
 	walkProse(c.root, nil, func(n *yaml.Node, path []string) {
 		for _, p := range source.Pairs(n) {
-			kind, ok := writingKeys[p.Key.Value]
-			if !ok || kind == "instruction" && !isStep(path) {
+			kind := proseKind(p.Key.Value, path)
+			if kind == "" {
 				continue
 			}
 			v := source.Deref(p.Value)

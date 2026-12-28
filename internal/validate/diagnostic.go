@@ -225,6 +225,7 @@ const (
 	RuleRiskReference           Rule = "risk_reference"
 	RuleRiskFrom                Rule = "risk_from"
 	RuleRiskHappened            Rule = "risk_happened"
+	RulePrincipleCheck          Rule = "principle_check"
 )
 
 // Rules lists every rule, in the order of the design's Rule enum.
@@ -440,6 +441,7 @@ var Rules = []Rule{
 	RuleRiskReference,
 	RuleRiskFrom,
 	RuleRiskHappened,
+	RulePrincipleCheck,
 }
 
 // Severity says whether a diagnostic makes the file invalid.

@@ -113,6 +113,19 @@ func isStep(_ path: [String]) -> Bool {
     return n < 4 || path[n - 4] != "flows"
 }
 
+/// The keys read only in a rule of a principle, whose design, code and
+/// named review are prose (ADR-264); elsewhere they are names.
+private let principleKeys: Set<String> = ["design", "code", "review"]
+
+/// The kind of text the check reads under key in the mapping at path, or
+/// nil when it does not read it.
+func proseKind(_ key: String, _ path: [String]) -> String? {
+    let kind = writingKeys[key]
+    if kind == "instruction" && !isStep(path) { return nil }
+    if principleKeys.contains(key), path.count >= 4, path[0] == "principles", path[2] == "rules" { return "description" }
+    return kind
+}
+
 /// Calls fn on every mapping in the tree, with its path, as walk does, but
 /// does not go into a value that is data (dataValue).
 func walkProse(_ n: YNode?, _ path: [String], _ fn: (YNode, [String]) -> Void) {
@@ -178,8 +191,7 @@ extension Checker {
         guard !standards.isEmpty else { return }
         walkProse(root, []) { n, path in
             for p in n.pairs {
-                guard let kind = writingKeys[p.key.value] else { continue }
-                if kind == "instruction" && !isStep(path) { continue }
+                guard let kind = proseKind(p.key.value, path) else { continue }
                 let at = path + [p.key.value]
                 switch p.value.kind {
                 case .scalar:

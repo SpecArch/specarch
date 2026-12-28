@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1261 design tests, 666 golden and 595 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1274 design tests, 679 golden and 595 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1261 design tests, 666 golden and 595 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1257 |
+| system | 1270 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1207,6 +1207,14 @@ Scenario: red; level: system; covers usage error; verifies SA-149.
 - When: document html is run
 - Then: it prints the usage error saying html writes index.html only and takes no --format, writes nothing, and exits 2
 
+#### document-handover-internal-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
+- When: document handover is run with --audience external
+- Then: the document says that the handover goes to an internal stakeholder. It gives neither the internal role nor its description, and exits 0
+
 #### document-handover-links-without-infrastructure
 
 Scenario: red; level: system; verifies SA-73.
@@ -1271,6 +1279,14 @@ Scenario: golden; level: system; verifies SA-67.
 - When: document html is run with --audience external
 - Then: the page names no internal stakeholder: not at the requirement, not at each question and not in the list of the problems. It says an internal stakeholder there, and exits 0
 
+#### document-html-internal-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
+- When: document html is run with --audience external
+- Then: the page names no internal stakeholder. It says an internal stakeholder at each of the nine keys, keeps the role for everyone beside it, and exits 0
+
 #### document-html-marks-problems
 
 Scenario: red; level: system; verifies SA-60.
@@ -1278,6 +1294,14 @@ Scenario: red; level: system; verifies SA-60.
 - Given: the same specification with a permission no role grants, which is an error
 - When: document html is run
 - Then: it prints the error, writes site/index.html all the same with an Invalid notice, the error listed under Problems with a link to the permission, and the permission's row marked with a link back to the problem, and exits 1
+
+#### document-html-misspelled-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys that hold a stakeholder, the acceptedBy of a risk, the ownedBy of a mapping, an incident, a session and a gate sign-off give its role with a typing error. One need gives the role in the wrong form, and one gives it with no list. A need and an incident give a role that is near no other
+- When: document html is run with --audience external
+- Then: the page says an internal stakeholder at each of the nine keys and at the two needs with a wrong form. It leaves out the acceptedBy and each problem at such a role, and exits 1
 
 #### document-html-principles
 
@@ -1295,6 +1319,14 @@ Scenario: golden; level: system; verifies SA-159.
 - When: document html is run with --audience external
 - Then: the internal principle is left out, and the check of the rule that the internal test checks says an internal test
 
+#### document-html-role-keys-for-everyone
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with two stakeholders, both for everyone. The nine keys that hold a stakeholder name the second one: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
+- When: document html is run with --audience external
+- Then: the page gives the role at each of the nine keys, since it is for everyone, and exits 0
+
 #### document-intent
 
 Scenario: golden; level: system; verifies SA-137.
@@ -1302,6 +1334,14 @@ Scenario: golden; level: system; verifies SA-137.
 - Given: a specification stating its problem, a goal, an out-of-scope entry and two quality goals written out of rank order
 - When: document intent is run
 - Then: intent.md holds the problem with whom it hurts and today, the goals table with the needs serving each, the out-of-scope table and the quality goals in rank order, and it exits 0
+
+#### document-intent-internal-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
+- When: document intent is run with --audience external
+- Then: the document says an internal stakeholder in the stakeholders of the problem, beside the role for everyone. It does not give the internal role, and exits 0
 
 #### document-intent-missing
 
@@ -1575,6 +1615,14 @@ Scenario: golden; level: system; verifies SA-67.
 - When: document progress is run with --audience external
 - Then: the table of the open questions has one row for an internal stakeholder in the place of the role, the rows add up to the total, and it exits 0
 
+#### document-progress-internal-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
+- When: document progress is run with --audience external
+- Then: the document says that an internal stakeholder confirmed the stakeholder list. It does not give the internal role, and exits 0
+
 #### document-progress-stakeholders-confirmed
 
 Scenario: golden; level: system; verifies SA-132.
@@ -1615,6 +1663,14 @@ Scenario: golden; level: system; verifies SA-142.
 - When: document progress --audience external is run
 - Then: the Work packages section names no internal requirement in any package's row and no assignee, leaves the internal requirement out of the unplanned line, and exits 0
 
+#### document-questions-decider-against-record
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification in which an internal stakeholder decides two decisions for everyone. A communication and a change request say that another role decided them
+- When: document questions is run with --audience external
+- Then: the document leaves out record_cited and change_answered at the decisions, since each names the internal role. The lines of the run give them, and it exits 1
+
 #### document-questions-each-reader
 
 Scenario: golden; level: system; verifies SA-157.
@@ -1647,6 +1703,14 @@ Scenario: golden; level: system; verifies SA-157.
 - When: document questions is run with --audience external
 - Then: the list of who read each element keeps one row for each tick. At a tick of the internal stakeholder, the row says an internal reader and gives no name and no role. The counts and the state of each element are of all the ticks, and it exits 0
 
+#### document-questions-misspelled-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys that hold a stakeholder, the acceptedBy of a risk, the ownedBy of a mapping, an incident, a session and a gate sign-off give its role with a typing error. One need gives the role in the wrong form, and one gives it with no list. A need and an incident give a role that is near no other
+- When: document questions is run with --audience external
+- Then: the document leaves out each problem at such a role, in the specification, in the implementation file and in the records. It gives no role that was meant, and no list of the roles. The lines of the run name them, since they are for the people who correct the specification, and it exits 1
+
 #### document-questions-unknown-role
 
 Scenario: golden; level: system; verifies SA-67, SA-157.
@@ -1678,6 +1742,14 @@ Scenario: golden; level: system; verifies SA-157.
 - Given: a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks
 - When: document requirements is run with --audience external
 - Then: it marks verified_changed at the tick of the other reader only. It names no internal stakeholder and no person who read an element as one, and exits 0
+
+#### document-requirements-internal-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
+- When: document requirements is run with --audience external
+- Then: the document says an internal stakeholder in a need's stakeholders, at a requirement's ownedBy, at a scenario's stakeholder and at a step's actor, also in the sequence diagram. It does not give the internal role, and exits 0
 
 #### document-requirements-risks
 
@@ -1734,6 +1806,14 @@ Scenario: golden; level: system; verifies SA-158.
 - Given: a specification with no risk
 - When: document risks is run
 - Then: it writes risks.md, which says that no risk is written and names the key to write them under, and exits 0
+
+#### document-risks-unknown-role-no-internal
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with no internal element. The acceptedBy of a risk gives a role that is no stakeholder
+- When: document risks is run with --audience external
+- Then: the document leaves out the role and the problem at it, since the role is possibly an internal one that the specification does not have yet. It exits 1
 
 #### document-sequence-diagram
 
@@ -1878,6 +1958,14 @@ Scenario: golden; level: system; verifies SA-137.
 - Given: a specification stating its problem, a goal, an out-of-scope entry and two quality goals written out of rank order
 - When: document techspec is run
 - Then: chapter 1 opens with the problem, the goals, the out-of-scope entries and the quality goals in rank order before the stakeholders, and exits 0
+
+#### document-techspec-internal-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy. An implementation file says that the same stakeholder owns an entity
+- When: document techspec is run with --audience external
+- Then: the document says an internal stakeholder at each key that it shows and at the ownedBy of the mapping. It does not give the internal role, and exits 0
 
 #### document-techspec-marks-implementation-problem
 
@@ -2095,6 +2183,14 @@ Scenario: red; level: system; verifies SA-129.
 - When: document testruns is run
 - Then: docs/testruns.md carries the Stakeholders unconfirmed banner under its summary, the test runs read as they do with the list confirmed, and the run exits 0
 
+#### document-timeline-internal-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
+- When: document timeline is run with --audience external
+- Then: the document says that an internal stakeholder decided the decision. It does not give the internal role, and exits 0
+
 #### document-traceability-goals
 
 Scenario: golden; level: system; verifies SA-137.
@@ -2110,6 +2206,14 @@ Scenario: golden; level: acceptance; verifies SA-22.
 - Given: a specification with two requirements, one of which names two harms
 - When: document traceability is run
 - Then: it writes traceability.md with a Harm column that holds the two harms of the one requirement and is empty for the other, and exits 0
+
+#### document-traceability-internal-role-keys
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
+- When: document traceability is run with --audience external
+- Then: the document says an internal stakeholder at the requirement held elsewhere. It does not give the internal role, and exits 0
 
 #### document-traceability-scenarios
 

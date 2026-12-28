@@ -551,12 +551,17 @@ leaves out these parts:
 - the errors, warnings and references at an internal element;
 - the name and the role of each reader whose role is internal, and
   the problems at the tick of that reader (ADR-262);
-- the internal role that decides an open question, and the problems at
-  its decidedBy. The document says an internal stakeholder there.
+- the internal role at each key of the specification and of an
+  implementation file that holds a stakeholder, and the problems at
+  that key. The document says an internal stakeholder there. Examples
+  are decidedBy of a decision, stakeholders of a need and ownedBy of a
+  mapping. ADR-119 lists the keys;
+- each other problem whose text gives such a role, for example a
+  problem at a role in a record.
 
 It treats a role that is no stakeholder of the specification as
-internal, at a tick and in decidedBy of an open question. Such a role
-is possibly an internal one with a typing error.
+internal at each of these keys. Such a role is possibly an internal one
+with a typing error.
 
 At a risk, it leaves out each name of an internal element (ADR-263).
 It also leaves out the internal stakeholder who accepts the risk. The

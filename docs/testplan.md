@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1256 design tests, 664 golden and 592 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1261 design tests, 666 golden and 595 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1256 design tests, 664 golden and 592 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1252 |
+| system | 1257 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1231,6 +1231,22 @@ Scenario: golden; level: system; verifies SA-159.
 - When: document handover is run
 - Then: the document has the rules for the code: each rule, what it means for the code and what checks it
 
+#### document-handover-principles-for-everyone
+
+Scenario: golden; level: system; verifies SA-159.
+
+- Given: three principles, one internal and one whose rule names an internal test
+- When: document handover is run with --audience external
+- Then: the internal principle is left out, and the rule that the internal test checks says an internal test
+
+#### document-handover-principles-incomplete
+
+Scenario: red; level: system; verifies SA-159.
+
+- Given: a principle with no rules, and one with no name and a rule with no code part and no check
+- When: document handover is run
+- Then: it exits 1 and still writes the document; the rules for the code have a line for each principle, which says what is not written, and the problems are marked there
+
 #### document-html-draws-diagrams
 
 Scenario: golden; level: system; verifies SA-149.
@@ -1270,6 +1286,14 @@ Scenario: golden; level: system; verifies SA-159, SA-160.
 - Given: three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none
 - When: document html is run
 - Then: the page has a group for the principles, and the entity diagram and each entity show the table with its namespace
+
+#### document-html-principles-for-everyone
+
+Scenario: golden; level: system; verifies SA-159.
+
+- Given: three principles, one internal and one whose rule names an internal test
+- When: document html is run with --audience external
+- Then: the internal principle is left out, and the check of the rule that the internal test checks says an internal test
 
 #### document-intent
 
@@ -1909,7 +1933,15 @@ Scenario: golden; level: system; verifies SA-159, SA-160.
 
 - Given: three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none
 - When: document techspec is run with --audience external
-- Then: the internal principle is left out, and so is each name of the internal test and the internal decision; the other rows stay
+- Then: the internal principle is left out, and so is each name of the internal test and the internal decision; the rule that the internal test checks says an internal test, and the other rows stay
+
+#### document-techspec-principles-incomplete
+
+Scenario: red; level: system; verifies SA-159.
+
+- Given: principles with no rules, with an empty list of rules, with no name, written as plain text, with one rule that is not in a list, with a rule written as plain text and with a check that names two checkers
+- When: document techspec is run
+- Then: it exits 1 and still writes the document; the table has a row for each principle and each rule with every text that is written, says what is not written, and the document holds each problem
 
 #### document-techspec-principles-language-id
 
@@ -5830,6 +5862,14 @@ Scenario: golden; level: system; verifies SA-159.
 - Given: the specification and records of plan-brief with three principles
 - When: plan is run with --brief
 - Then: the brief has the rules for the code: each rule, what it means for the code and what checks it
+
+#### plan-brief-principles-incomplete
+
+Scenario: red; level: system; verifies SA-159.
+
+- Given: a principle with no rules, and one with no name and a rule with no code part and no check
+- When: plan is run with --brief
+- Then: it exits 1 and still prints the brief; the rules for the code have a line for each principle, which says what is not written
 
 #### plan-brief-requirement-set
 
@@ -10167,7 +10207,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-761 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+762 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10548,6 +10588,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-159 | acceptance 6 | golden | SA-159 names no harm |
 | requirement SA-159 | acceptance 7 | golden | SA-159 names no harm |
 | requirement SA-159 | acceptance 8 | golden | SA-159 names no harm |
+| requirement SA-159 | acceptance 9 | golden | SA-159 names no harm |
 | requirement SA-160 | acceptance 1 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 2 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 3 | golden | SA-160 names no harm |

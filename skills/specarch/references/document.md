@@ -36,7 +36,9 @@ parts, the stated ones only, before the stakeholders. The principles
 come there too, under Working principles, as one table with a row for
 each rule (ADR-264). A row says how the design follows the rule and
 what it means for the code. It also says what checks the rule and what
-it rests on. A decision that
+it rests on. A principle with no rules has one row, which says that no
+rule is written. In a document for everyone, a rule that an internal
+test checks says an internal test. A decision that
 weighs quality goals names them highest rank first. The traceability
 matrix gains a Goals column once the specification writes a goal: the
 goals that each requirement's needs serve. The progress report gains a
@@ -160,7 +162,8 @@ nothing of SpecArch (ADR-129). It holds these parts:
 - what they receive and how the source reaches them;
 - what stays whose responsibility;
 - the rules for the code: each rule of a principle, what it means for
-  the code and what checks it;
+  the code and what checks it. A principle with no rules has one
+  line, which says so;
 - how each implementation that installs such an environment builds a
   release: its toolchain, the build's steps and task, and its base
   images by digest. It also gives how to compare a build with the

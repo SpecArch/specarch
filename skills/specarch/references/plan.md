@@ -44,7 +44,8 @@ one of those needs, and the others by ID. It gives the quality goals
 in rank order. It gives what it changes in operation: the settings,
 migrations, jobs, processes and monitors it builds or reaches. When
 the specification has principles, it gives each rule, what it means
-for the code and what checks it (ADR-264).
+for the code and what checks it (ADR-264). A principle with no rules
+has one line, which says so.
 
 With `--export csv` or `--export json` it prints every package for a
 tracker. The fields are id, title, release, status, assignedTo,

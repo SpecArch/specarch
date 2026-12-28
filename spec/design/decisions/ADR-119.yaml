@@ -70,9 +70,12 @@ decisions:
       A role that is no stakeholder of the specification is treated as
       internal at each of these keys. The problems at that role are left out
       too. A problem elsewhere is left out when its text gives such a role.
-      Examples are a problem at a role in a record, and one that says that a
-      decision and a record name two roles. specarch validate still gives
-      each of these problems.
+      specarch validate still gives each of these problems. Examples are:
+
+      - a problem at a role in a record, also at a role in the wrong form;
+      - a problem at the session of an approval, which gives the approver and
+        the roles that the session names;
+      - a problem that says that a decision and a record name two roles.
 
       The summary says how many elements it left out in each section. It
       needs --out, writes no region of specarch.md, and is refused for the

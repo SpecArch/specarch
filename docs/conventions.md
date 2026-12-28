@@ -1368,7 +1368,8 @@ a decision or of an open question, the `stakeholders` of a need, the `ownedBy`
 of a requirement or of a mapping, and the `actor` of a scenario's step. A role
 that is no stakeholder of the specification is treated as internal at all these
 keys, since it can be an internal role with a typing error. A problem whose
-text gives such a role is left out too.
+text gives such a role is left out too. Examples are a problem at a role in a
+record and one at the session of an approval.
 The summary counts what it left out in each section. Without the flag, a
 document holds everything and marks each internal element.
 

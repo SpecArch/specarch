@@ -305,7 +305,7 @@ func (rc *recordChecks) role(r *record, keys ...string) {
 	}
 	if v := source.Str(n); n != nil && v != "" && rc.d.stakeholders[v] == nil {
 		r.c.add(n, source.Pointer(keys...), RuleRecordRef, "%s is not a stakeholder of the specification%s", v, suggest(v, rc.d.stakeholders))
-		r.c.gives(v)
+		r.c.givesAt(source.Pointer(keys...), v)
 	}
 }
 

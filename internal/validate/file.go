@@ -305,6 +305,16 @@ func (c *checker) gives(roles ...string) {
 	c.diags[len(c.diags)-1].Roles = roles
 }
 
+// givesAt keeps the role a key holds with every problem at that key: the
+// schema's too, whose text gives a role in the wrong form.
+func (c *checker) givesAt(path, role string) {
+	for i := range c.diags {
+		if c.diags[i].Path == path {
+			c.diags[i].Roles = []string{role}
+		}
+	}
+}
+
 func (c *checker) warn(n *yaml.Node, path string, rule Rule, format string, args ...any) {
 	c.add(n, path, rule, format, args...)
 	c.diags[len(c.diags)-1].Severity = Warning

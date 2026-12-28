@@ -2526,14 +2526,17 @@ of a mapping in an implementation file gave it too.
 With a typing error in the role at one of these keys, or at `acceptedBy` of a
 risk, the problem gave the internal role as "did you mean". A problem at a role
 in a record did the same. The problems `record_cited` and `change_answered` gave
-the two roles on which a decision and a record disagree.
+the two roles on which a decision and a record disagree. The problem at the
+session of an approval gave the approver and the roles that the session names.
+The schema's problem at a role in the wrong form in a record gave the word.
 
 Expected: a document for everyone names no internal stakeholder at a key of the
-specification (ADR-119).
+specification, and gives no problem whose text names one (ADR-119).
 
 To repeat: run the cases `document-html-internal-role-keys`,
-`document-html-misspelled-role-keys` and
-`document-questions-decider-against-record`.
+`document-html-misspelled-role-keys`,
+`document-questions-decider-against-record` and
+`document-html-record-role-problems`.
 
 Cause: the filter read the role only at a tick, at `decidedBy` of an open
 question and at `acceptedBy` of a risk. It knew a problem by its place only, and

@@ -23,7 +23,7 @@ func (rc *recordChecks) roles(r *record, key string) {
 	for i, item := range source.Items(source.Child(r.root, key)) {
 		if v := item.Value; v != "" && rc.d.stakeholders[v] == nil {
 			r.c.add(item, source.Pointer(key, fmt.Sprint(i)), RuleRecordRef, "%s is not a stakeholder of the specification%s", v, suggest(v, rc.d.stakeholders))
-			r.c.gives(v)
+			r.c.givesAt(source.Pointer(key, fmt.Sprint(i)), v)
 		}
 	}
 }
@@ -277,8 +277,8 @@ var sessionKinds = []struct{ kind, folder string }{
 // session in which role read the documents, or "" with no rule when there
 // is none: the ID is a session, a test session or a communication record,
 // under exactly one of those kinds, and it lists the role under present,
-// or as from or to (ADR-239).
-func (rc *recordChecks) approvalSession(id, role string) (Rule, string) {
+// or as from or to (ADR-239). gives are the roles the text gives.
+func (rc *recordChecks) approvalSession(id, role string) (rule Rule, msg string, gives []string) {
 	var found []*record
 	var kinds []string
 	for _, k := range sessionKinds {
@@ -289,30 +289,30 @@ func (rc *recordChecks) approvalSession(id, role string) (Rule, string) {
 	}
 	switch len(found) {
 	case 0:
-		return RuleRecordRef, fmt.Sprintf("%s is not a session, a test session or a communication: there is no records/sessions/%s.yaml, records/test-sessions/%s.yaml or records/communications/%s.yaml; name the record in which %s read the documents", id, id, id, id, role)
+		return RuleRecordRef, fmt.Sprintf("%s is not a session, a test session or a communication: there is no records/sessions/%s.yaml, records/test-sessions/%s.yaml or records/communications/%s.yaml; name the record in which %s read the documents", id, id, id, id, role), []string{role}
 	case 1:
 	default:
-		return RuleRecordRef, fmt.Sprintf("%s names more than one record: %s; give each record an ID of its own, and name the one in which %s read the documents", id, joinAnd(kinds), role)
+		return RuleRecordRef, fmt.Sprintf("%s names more than one record: %s; give each record an ID of its own, and name the one in which %s read the documents", id, joinAnd(kinds), role), []string{role}
 	}
 	r := found[0]
 	if r.kind == "communication" {
 		from, to := r.str("from"), r.str("to")
 		if from == role || to == role {
-			return "", ""
+			return "", "", nil
 		}
-		return RuleApprovalSession, fmt.Sprintf("%s is from %s to %s, not from or to %s, so it does not show that %s read the documents; name the session or the communication in which %s read them", id, from, to, role, role, role)
+		return RuleApprovalSession, fmt.Sprintf("%s is from %s to %s, not from or to %s, so it does not show that %s read the documents; name the session or the communication in which %s read them", id, from, to, role, role, role), []string{role, from, to}
 	}
 	present := itemValues(source.Child(r.root, "present"))
 	for _, v := range present {
 		if v == role {
-			return "", ""
+			return "", "", nil
 		}
 	}
 	what := "lists nobody under present"
 	if len(present) > 0 {
 		what = "lists " + joinAnd(present) + " under present"
 	}
-	return RuleApprovalSession, fmt.Sprintf("%s %s, not %s, so it does not show that %s read the documents there; name the session in which %s read them, or add %s under present when it took part", id, what, role, role, role, role)
+	return RuleApprovalSession, fmt.Sprintf("%s %s, not %s, so it does not show that %s read the documents there; name the session in which %s read them, or add %s under present when it took part", id, what, role, role, role, role), append([]string{role}, present...)
 }
 
 // checkApprovalSession checks the session an approval record names.
@@ -322,8 +322,9 @@ func (rc *recordChecks) checkApprovalSession(r *record) {
 	if n == nil || id == "" {
 		return
 	}
-	if rule, msg := rc.approvalSession(id, r.str("approvedBy")); rule != "" {
+	if rule, msg, gives := rc.approvalSession(id, r.str("approvedBy")); rule != "" {
 		r.c.add(n, "/session", rule, "%s", msg)
+		r.c.gives(gives...)
 	}
 }
 
@@ -342,7 +343,8 @@ func Heard(s *spec.Spec, role string) bool {
 func ApprovalSession(s *spec.Spec, id, role string) (Rule, string) {
 	_, set := readRecords(s)
 	rc := &recordChecks{d: newDesign(s.Root), set: set, dir: s.RecordsDir}
-	return rc.approvalSession(id, role)
+	rule, msg, _ := rc.approvalSession(id, role)
+	return rule, msg
 }
 
 // unheardFirstHint ends the unheard warning of a specification that keeps

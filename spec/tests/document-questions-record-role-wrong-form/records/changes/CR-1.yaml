@@ -1,0 +1,15 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-1
+title: Show the year
+raisedBy: Auditor
+raised: "2026-12-10"
+phase: development
+type: perfective
+urgency: normal
+reason: The clerk asked.
+cause: omitted
+impact: minor
+affects: { changes: ["#/entities/Loan"] }
+decision: { by: Auditor, date: "2026-12-11", outcome: approved, why: It is useful. }
+status: approved

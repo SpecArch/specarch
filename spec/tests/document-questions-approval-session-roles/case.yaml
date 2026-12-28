@@ -1,0 +1,14 @@
+arguments: [document, questions, --audience, external, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  records/approvals/0.1.0.yaml:6:10: error: /session: record_ref: SES-9 is not a session, a test session or a communication: there is no records/sessions/SES-9.yaml, records/test-sessions/SES-9.yaml or records/communications/SES-9.yaml; name the record in which auditor read the documents [record_ref@../records/approvals/0.1.0.yaml#/session]
+  records/approvals/0.2.0.yaml:6:10: error: /session: record_ref: DUP-1 names more than one record: records/sessions/DUP-1.yaml and records/communications/DUP-1.yaml; give each record an ID of its own, and name the one in which auditor read the documents [record_ref@../records/approvals/0.2.0.yaml#/session]
+  records/approvals/0.3.0.yaml:6:10: error: /session: approval_session: SES-1 lists manager under present, not auditor, so it does not show that auditor read the documents there; name the session in which auditor read them, or add auditor under present when it took part [approval_session@../records/approvals/0.3.0.yaml#/session]
+  records/approvals/0.4.0.yaml:6:10: error: /session: approval_session: COM-1 is from manager to clerk, not from or to auditor, so it does not show that auditor read the documents; name the session or the communication in which auditor read them [approval_session@../records/approvals/0.4.0.yaml#/session]
+  records/approvals/0.5.0.yaml:6:10: error: /session: approval_session: SES-2 lists manager and auditor under present, not clerk, so it does not show that clerk read the documents there; name the session in which clerk read them, or add clerk under present when it took part [approval_session@../records/approvals/0.5.0.yaml#/session]
+  records/approvals/0.6.0.yaml:6:10: error: /session: approval_session: COM-2 is from auditor to manager, not from or to clerk, so it does not show that clerk read the documents; name the session or the communication in which clerk read them [approval_session@../records/approvals/0.6.0.yaml#/session]
+  records/approvals/0.7.0.yaml:6:10: error: /session: approval_session: COM-3 is from manager to auditor, not from or to clerk, so it does not show that clerk read the documents; name the session or the communication in which clerk read them [approval_session@../records/approvals/0.7.0.yaml#/session]
+  records/approvals/0.8.0.yaml:6:10: error: /session: approval_session: SES-1 lists manager under present, not clerk, so it does not show that clerk read the documents there; name the session in which clerk read them, or add clerk under present when it took part [approval_session@../records/approvals/0.8.0.yaml#/session]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

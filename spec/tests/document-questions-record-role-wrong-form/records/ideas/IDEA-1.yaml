@@ -1,0 +1,10 @@
+specarchRecord: "1.0.0"
+kind: idea
+id: IDEA-1
+statement: Print the list.
+raised: "2026-12-16"
+raisedBy: Auditor
+inputMode: chat
+about: "#/entities/Loan"
+status: rejected
+decision: { by: Auditor, date: "2026-12-16", outcome: rejected, why: Paper is dear. }

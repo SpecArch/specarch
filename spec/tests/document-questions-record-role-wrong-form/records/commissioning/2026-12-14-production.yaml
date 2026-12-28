@@ -1,0 +1,8 @@
+specarchRecord: "1.0.0"
+kind: commissioning
+environment: production
+date: "2026-12-14"
+version: 1.0.0
+operator: Auditor
+results: { list-opens: { result: pass } }
+signoff: { by: Auditor, date: "2026-12-14" }

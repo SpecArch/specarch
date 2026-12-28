@@ -1,0 +1,29 @@
+arguments: [document, html, --audience, external, --out, site, project]
+exitStatus: 1
+standardOutput: |
+  records/approvals/0.1.0.yaml:4:13: error: /approvedBy: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/approvals/0.1.0.yaml#/approvedBy]
+  records/approvals/0.2.0.yaml:6:10: error: /session: approval_session: SES-2 lists clerk under present, not auditor, so it does not show that auditor read the documents there; name the session in which auditor read them, or add auditor under present when it took part [approval_session@../records/approvals/0.2.0.yaml#/session]
+  records/approvals/0.3.0.yaml:6:10: error: /session: approval_session: COM-2 is from auditor to manager, not from or to clerk, so it does not show that clerk read the documents; name the session or the communication in which clerk read them [approval_session@../records/approvals/0.3.0.yaml#/session]
+  records/approvals/0.4.0.yaml:6:10: error: /session: approval_session: SES-3 lists manager under present, not clerk, so it does not show that clerk read the documents there; name the session in which clerk read them, or add clerk under present when it took part [approval_session@../records/approvals/0.4.0.yaml#/session]
+  records/changes/CR-1.yaml:5:11: error: /raisedBy: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/changes/CR-1.yaml#/raisedBy]
+  records/commissioning/2026-12-14-production.yaml:6:11: error: /operator: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/commissioning/2026-12-14-production.yaml#/operator]
+  records/commissioning/2026-12-14-production.yaml:8:16: error: /signoff/by: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/commissioning/2026-12-14-production.yaml#/signoff/by]
+  records/communications/COM-1.yaml:5:7: error: /from: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/communications/COM-1.yaml#/from]
+  records/communications/COM-1.yaml:6:5: error: /to: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/communications/COM-1.yaml#/to]
+  records/communications/COM-1.yaml:11:13: error: /recordedBy: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/communications/COM-1.yaml#/recordedBy]
+  records/defects/DEF-1.yaml:5:13: error: /reportedBy: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/defects/DEF-1.yaml#/reportedBy]
+  records/deploys/DEP-1.yaml:7:5: error: /by: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/deploys/DEP-1.yaml#/by]
+  records/ideas/IDEA-1.yaml:6:11: error: /raisedBy: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/ideas/IDEA-1.yaml#/raisedBy]
+  records/ideas/IDEA-1.yaml:10:17: error: /decision/by: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/ideas/IDEA-1.yaml#/decision/by]
+  records/incidents/INC-1.yaml:6:13: error: /reportedBy: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/incidents/INC-1.yaml#/reportedBy]
+  records/incidents/INC-1.yaml:8:9: error: /impact: schema: this text is empty; write it, or leave the key out where that is allowed [schema@../records/incidents/INC-1.yaml#/impact]
+  records/sessions/SES-1.yaml:7:18: error: /invited/1: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/sessions/SES-1.yaml#/invited/1]
+  records/sessions/SES-1.yaml:8:18: error: /present/1: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/sessions/SES-1.yaml#/present/1]
+  records/sessions/SES-1.yaml:9:13: error: /recordedBy: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/sessions/SES-1.yaml#/recordedBy]
+  records/test-runs/RUN-1.yaml:6:5: error: /by: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/test-runs/RUN-1.yaml#/by]
+  records/test-sessions/TS-1.yaml:9:18: error: /invited/1: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/test-sessions/TS-1.yaml#/invited/1]
+  records/test-sessions/TS-1.yaml:10:18: error: /present/1: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/test-sessions/TS-1.yaml#/present/1]
+  records/test-sessions/TS-1.yaml:12:13: error: /recordedBy: schema: "Auditor" does not have the right form; it must be kebab-case, such as members-list [schema@../records/test-sessions/TS-1.yaml#/recordedBy]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

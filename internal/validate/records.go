@@ -303,10 +303,14 @@ func (rc *recordChecks) role(r *record, keys ...string) {
 	for _, k := range keys {
 		n = source.Child(n, k)
 	}
-	if v := source.Str(n); n != nil && v != "" && rc.d.stakeholders[v] == nil {
-		r.c.add(n, source.Pointer(keys...), RuleRecordRef, "%s is not a stakeholder of the specification%s", v, suggest(v, rc.d.stakeholders))
-		r.c.givesAt(source.Pointer(keys...), v)
+	v := source.Str(n)
+	if v == "" {
+		return
 	}
+	if rc.d.stakeholders[v] == nil {
+		r.c.add(n, source.Pointer(keys...), RuleRecordRef, "%s is not a stakeholder of the specification%s", v, suggest(v, rc.d.stakeholders))
+	}
+	r.c.givesAt(source.Pointer(keys...), v)
 }
 
 func (rc *recordChecks) environment(r *record, key string) {

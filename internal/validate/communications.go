@@ -21,10 +21,14 @@ import (
 // roles checks that every item of a list is a stakeholder.
 func (rc *recordChecks) roles(r *record, key string) {
 	for i, item := range source.Items(source.Child(r.root, key)) {
-		if v := item.Value; v != "" && rc.d.stakeholders[v] == nil {
-			r.c.add(item, source.Pointer(key, fmt.Sprint(i)), RuleRecordRef, "%s is not a stakeholder of the specification%s", v, suggest(v, rc.d.stakeholders))
-			r.c.givesAt(source.Pointer(key, fmt.Sprint(i)), v)
+		v := item.Value
+		if v == "" {
+			continue
 		}
+		if rc.d.stakeholders[v] == nil {
+			r.c.add(item, source.Pointer(key, fmt.Sprint(i)), RuleRecordRef, "%s is not a stakeholder of the specification%s", v, suggest(v, rc.d.stakeholders))
+		}
+		r.c.givesAt(source.Pointer(key, fmt.Sprint(i)), v)
 	}
 }
 

@@ -306,7 +306,8 @@ func (c *checker) gives(roles ...string) {
 }
 
 // givesAt keeps the role a key holds with every problem at that key: the
-// schema's too, whose text gives a role in the wrong form.
+// schema's too, whose text gives a role in the wrong form. The role can be a
+// stakeholder that the specification declares in that same form.
 func (c *checker) givesAt(path, role string) {
 	for i := range c.diags {
 		if c.diags[i].Path == path {

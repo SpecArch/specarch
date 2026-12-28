@@ -551,7 +551,7 @@ func (rc *recordChecks) checkGateSignoff(r *record) {
 	case rc.d.stakeholders[by.Value] == nil:
 		r.c.warn(by, "/signoff/by", RuleGateSignoff, "%s is not a stakeholder of the specification%s; the signer of a gate is a stakeholder role, never a person's name", by.Value, suggest(by.Value, rc.d.stakeholders))
 	}
-	if v := source.Str(by); v != "" && rc.d.stakeholders[v] == nil {
+	if v := source.Str(by); v != "" {
 		r.c.givesAt("/signoff/by", v)
 	}
 	if idx > 0 && date != "" {

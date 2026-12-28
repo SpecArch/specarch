@@ -628,6 +628,26 @@ the next `NNNN_expand.sql`. What can lose data is the next
 refused with what to do by hand. Examples are a new type, key, default or
 generated default, and a new required column without either.
 
+An entity with a `namespace` has its table in it, and each statement names the
+table in full, as `lending.loans` (ADR-265). The names of its constraints,
+indexes and policies stay without it. A view stands in the namespace of the
+entity that it reads from. The first migration that needs a namespace creates
+it before its first table:
+
+| Dialect | What the migration writes |
+|---|---|
+| PostgreSQL | `CREATE SCHEMA IF NOT EXISTS lending;`, and nothing for `public` |
+| SQL Server | `IF SCHEMA_ID('lending') IS NULL EXEC('CREATE SCHEMA lending');` |
+| MariaDB | `CREATE SCHEMA IF NOT EXISTS lending;`, which makes a database |
+| Oracle | a comment, with a warning: a schema is a user, and a person creates it first |
+
+No migration drops a namespace, since another specification can have tables in
+it. No migration writes a `GRANT`: a role that does not own the namespace gets
+the right to use it from the deployment. A table that exists keeps its
+namespace. A changed one is refused, and a person moves the table in a
+migration written by hand. A mapping whose target names another schema than the
+namespace is refused too.
+
 Each view becomes a SQL view, created after the tables and their foreign
 keys. It lists its entity's columns by name and joins each relation a path
 follows with a `LEFT JOIN`. So a record with no related record is still

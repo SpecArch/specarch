@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1232 design tests, 646 golden and 586 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1256 design tests, 664 golden and 592 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1232 design tests, 646 golden and 586 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1228 |
+| system | 1252 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -172,6 +172,14 @@ Scenario: red; level: system; covers usage error, exit 2; verifies SA-96.
 - Then: it prints how to use it and exits 2
 
 ### Command check
+
+#### check-catalogue-namespace
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: the branches and copies of check-succeeds, with Branch in the namespace shelving and Copy in public; a catalogue dump with the table of branches in the schema shelving and a foreign key to it
+- When: check is run on the dump
+- Then: it finds each table in its schema and the foreign key between the two, and exits 0
 
 #### check-dump-of-no-format
 
@@ -1215,6 +1223,14 @@ Scenario: red; level: system; covers exit 2; verifies SA-73.
 - When: document handover is run on it alone
 - Then: it prints a handover warning at the environments saying the specification has no handover document, writes nothing, and exits 2 since every specification given was passed over
 
+#### document-handover-principles
+
+Scenario: golden; level: system; verifies SA-159.
+
+- Given: the shop of document-writes-handover with three principles
+- When: document handover is run
+- Then: the document has the rules for the code: each rule, what it means for the code and what checks it
+
 #### document-html-draws-diagrams
 
 Scenario: golden; level: system; verifies SA-149.
@@ -1246,6 +1262,14 @@ Scenario: red; level: system; verifies SA-60.
 - Given: the same specification with a permission no role grants, which is an error
 - When: document html is run
 - Then: it prints the error, writes site/index.html all the same with an Invalid notice, the error listed under Problems with a link to the permission, and the permission's row marked with a link back to the problem, and exits 1
+
+#### document-html-principles
+
+Scenario: golden; level: system; verifies SA-159, SA-160.
+
+- Given: three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none
+- When: document html is run
+- Then: the page has a group for the principles, and the entity diagram and each entity show the table with its namespace
 
 #### document-intent
 
@@ -1862,6 +1886,38 @@ Scenario: golden; level: system; verifies SA-47.
 - Given: the tree extract workflows wrote for a BPMN file, whose workflow's trigger, subject, approval permission and step operation are held open by must questions, two of them naming an operation
 - When: document techspec is run
 - Then: the workflow's text and flowchart write each open key as what it is, the question that holds it and the name it gives, and it exits 0
+
+#### document-techspec-principle-rule-incomplete
+
+Scenario: red; level: system; verifies SA-159.
+
+- Given: a principle with a rule that has no check
+- When: document techspec is run
+- Then: it exits 1 and still writes the document, with the row of the rule in the table and the problem marked at the principle
+
+#### document-techspec-principles
+
+Scenario: golden; level: system; verifies SA-159, SA-160.
+
+- Given: three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none
+- When: document techspec is run
+- Then: chapter 1 shows the principles as one table with a row for each rule; the entity diagram and the two entities show the table with its namespace, and the third shows none
+
+#### document-techspec-principles-for-everyone
+
+Scenario: golden; level: system; verifies SA-159, SA-160.
+
+- Given: three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none
+- When: document techspec is run with --audience external
+- Then: the internal principle is left out, and so is each name of the internal test and the internal decision; the other rows stay
+
+#### document-techspec-principles-language-id
+
+Scenario: golden; level: system; verifies SA-159, SA-160.
+
+- Given: three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none
+- When: document techspec is run with --language id
+- Then: the headings of the table of principles and the line of the table of an entity are in Indonesian, and the words of the author stay
 
 #### document-techspec-processes
 
@@ -3767,6 +3823,14 @@ Scenario: golden; level: system; verifies SA-77, SA-44.
 - When: generate go-dxlib is run with --unapproved
 - Then: it writes the service and the client with the same operations, request types, stream helpers, handshake and limits as the vault written as a specification, which TestExtractedRoundTrip runs against a real dxlib API with the vault's round-trip test, and exits 0
 
+#### generate-go-dxlib-namespace
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: the entities of generate-sql-namespace, whose tables stand in the namespaces lending and membership, and operations on a loan listed through a view
+- When: generate go-dxlib is run with --unapproved
+- Then: each table and view the Go file declares is named with its namespace
+
 #### generate-go-dxlib-routes
 
 Scenario: golden; level: system; verifies SA-114.
@@ -4047,6 +4111,14 @@ Scenario: golden; level: system; verifies SA-87.
 - When: generate scripts is run with --unapproved
 - Then: it writes the ten scripts of generate-scripts for the mariadb client, each a strict session and one compound statement: every value a user variable given in --init-command, refused by name when unset, and refused before anything is read when its text is not of its column's form (a uuid for a loan's key, a whole number of zero or more for the fine's uint64 key, so a fractional key names no fine, a whole number for renewals), each pattern ending in \z so a trailing newline does not pass; it reports a loan already changed as already applied, comparing text byte for byte so a change of case alone is a change, a literal string as well, counts with COUNT(*) FOR UPDATE and refuses unless the count is recordsChanged, makes the change under the same condition, writes the audit instant as UTC text with nine fractional digits, checks ROW_COUNT() and commits only with @apply true; it gives the warnings of generate-scripts, writes nothing for the shelves, and exits 0
 
+#### generate-scripts-namespace
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: the entities of generate-sql-namespace, whose tables stand in the namespaces lending and membership, and operations on a loan
+- When: generate scripts is run with --unapproved
+- Then: the script names the table with its namespace
+
 #### generate-seed
 
 Scenario: golden; level: system; verifies SA-116.
@@ -4078,6 +4150,14 @@ Scenario: golden; level: system; verifies SA-116.
 - Given: the specification of generate-seed, whose implementation file names mariadb as the sql target's dialect and no dialect on the seed target, and specarch-gen-seed built from this repository on PATH
 - When: generate seed is run with --unapproved
 - Then: it writes seed.sql in the sql target's dialect, MariaDB, the same rows as for PostgreSQL with each date, instant, time, duration, boolean, binary value and list written as that dialect takes it, and exits 0
+
+#### generate-seed-namespace
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: the entities of generate-sql-namespace, whose tables stand in the namespaces lending and membership
+- When: generate seed is run with --unapproved
+- Then: each INSERT names the table with its namespace, and a foreign key from one namespace to another is followed
 
 #### generate-seed-oracle
 
@@ -4231,6 +4311,62 @@ Scenario: golden; level: system; verifies SA-70.
 - When: generate sql is run with --unapproved
 - Then: it writes 0002_expand.sql, which drops notes_by_shelf and creates ix_notes_shelf_written_at, leaves the index that did not change alone, writes the snapshot again, and exits 0
 
+#### generate-sql-namespace
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: two namespaces, lending and membership, each with a table notes; a foreign key from one to the other; an entity with no namespace; a view over a relation and a view with a count; a unique constraint with a condition; a row policy; the sql target set to postgresql
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql creates each namespace before the first table, unless it exists; it names each table and view with its namespace and each constraint and index without it; Setting stays as it was; the snapshot keeps each namespace
+
+#### generate-sql-namespace-changed
+
+Scenario: red; level: system; verifies SA-160.
+
+- Given: the specification of generate-sql-namespace with its first migration and snapshot in the output folder; Loan moved from the namespace lending to archive
+- When: generate sql is run with --unapproved
+- Then: it refuses the change at the namespace of Loan, says that it reads as a drop and a create, writes nothing and exits 1
+
+#### generate-sql-namespace-mapping-refused
+
+Scenario: red; level: system; verifies SA-160.
+
+- Given: the specification of generate-sql-namespace, with a mapping that names the table of LoanNote in the schema desk, while LoanNote stands in the namespace lending
+- When: generate sql is run with --unapproved
+- Then: it refuses the mapping at the namespace of LoanNote, says which of the two to correct, writes nothing and exits 1
+
+#### generate-sql-namespace-mariadb
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: two namespaces, lending and membership, each with a table notes; a foreign key from one to the other; an entity with no namespace; a view over a relation and a view with a count; the sql target set to mariadb
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql creates each namespace, which is a database there, unless it exists; it names each table and view with its namespace and each constraint and index without it; Setting stays as it was; the snapshot keeps each namespace
+
+#### generate-sql-namespace-oracle
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: two namespaces, lending and membership, each with a table notes; a foreign key from one to the other; an entity with no namespace; a view over a relation and a view with a count; the sql target set to oracle
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql creates no namespace, since a schema of Oracle is a user, and warns of each one; it names each table and view with its namespace and each constraint and index without it; Setting stays as it was; the snapshot keeps each namespace
+
+#### generate-sql-namespace-sqlserver
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: two namespaces, lending and membership, each with a table notes; a foreign key from one to the other; an entity with no namespace; a view over a relation and a view with a count; a unique constraint with a condition; the sql target set to sqlserver
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql creates each namespace that does not exist before the first table, each in a batch of its own; it names each table and view with its namespace and each constraint and index without it; Setting stays as it was; the snapshot keeps each namespace
+
+#### generate-sql-namespace-upgrade
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: the specification of generate-sql-namespace with its first migration and snapshot in the output folder; a new entity in a new namespace, billing; an entity, a unique constraint, a unique constraint with a condition, an index and a row policy taken out; destructive steps allowed
+- When: generate sql is run with --unapproved
+- Then: the next migrations create the namespace billing only, and name each table, dropped index and policy with its namespace; no namespace is dropped
+
 #### generate-sql-owned
 
 Scenario: golden; level: system; verifies SA-46.
@@ -4310,6 +4446,14 @@ Scenario: red; level: system; verifies SA-71.
 - Given: a specification with an insert of a shelf, whose sqlc output folder holds shelf.sql written by hand, with no generated header; specarch-gen-sqlc built from this repository on PATH
 - When: generate sqlc is run with --unapproved
 - Then: it leaves shelf.sql as it is, writes nothing, reports that the file was not written by specarch-gen-sqlc and can be compared with generate --check, and exits 1
+
+#### generate-sqlc-namespace
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: the entities of generate-sql-namespace, whose tables stand in the namespaces lending and membership, and operations on a loan
+- When: generate sqlc is run with --unapproved
+- Then: each query names the table with its namespace, and so does the file it stands in
 
 #### generate-sqlc-queries
 
@@ -5679,6 +5823,14 @@ Scenario: golden; level: system; verifies SA-144.
 - When: plan --brief is run for the package
 - Then: it prints that it can start, each requirement with its acceptance criteria, the elements to build without the decision, which builds nothing, and the tests, the goal, the out-of-scope entry near it and the other by ID, the quality goals in rank order, and the setting, migration and monitor it changes in operation, and exits 0
 
+#### plan-brief-principles
+
+Scenario: golden; level: system; verifies SA-159.
+
+- Given: the specification and records of plan-brief with three principles
+- When: plan is run with --brief
+- Then: the brief has the rules for the code: each rule, what it means for the code and what checks it
+
 #### plan-brief-requirement-set
 
 Scenario: golden; level: system; verifies SA-144.
@@ -6953,6 +7105,22 @@ Scenario: red; level: system; covers exit 1; verifies SA-2, SA-21.
 - When: validate is run
 - Then: it reports setting for the undeclared and the text setting, warns that the operation behind exportsOn has no red scenario for disabled by exportsOn, with a test to copy, and exits 1
 
+#### validate-entity-namespace
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: an entity in the namespace lending_desk and an entity with no namespace
+- When: validate is run
+- Then: it says nothing of the namespace, asks for none at the other entity and exits 0
+
+#### validate-entity-namespace-malformed
+
+Scenario: red; level: system; verifies SA-160.
+
+- Given: an entity whose namespace is Lending.desk
+- When: validate is run
+- Then: it reports at the entity that a namespace is one name in snake_case, and exits 1
+
 #### validate-enum-value
 
 Scenario: red; level: system; covers exit 1.
@@ -8080,6 +8248,30 @@ Scenario: golden; level: system; verifies SA-143.
 - Given: the specification and records of plan-proposes with the packages plan proposed for it
 - When: validate is run
 - Then: it warns no work_package rule at the proposed packages: no order, overlap, release or cycle, and exits 0, in the Go build and the Swift build alike
+
+#### validate-principle-references
+
+Scenario: red; level: system; verifies SA-159.
+
+- Given: a principle whose check names a test that does not exist, and whose restsOn names a decision that does not exist and a superseded one
+- When: validate is run
+- Then: it reports principle_check at the test and decision at the missing decision, warns decision_superseded at the superseded one, and exits 1
+
+#### validate-principle-rule-incomplete
+
+Scenario: red; level: system; verifies SA-159.
+
+- Given: a principle with four rules: one without design, one without code, one without check, and one whose check names a program and a review
+- When: validate is run
+- Then: it reports each rule as an error at that rule, and exits 1
+
+#### validate-principles
+
+Scenario: golden; level: system; verifies SA-159.
+
+- Given: two principles, one with two rules and the decisions it rests on, whose checks name a program, a test and a review
+- When: validate is run
+- Then: it says nothing of a principle and exits 0
 
 #### validate-processes-must-question
 
@@ -9975,7 +10167,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-745 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+761 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10348,6 +10540,22 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-150 | acceptance 4 | golden | SA-150 names no harm |
 | requirement SA-150 | acceptance 5 | golden | SA-150 names no harm |
 | requirement SA-150 | acceptance 6 | golden | SA-150 names no harm |
+| requirement SA-159 | acceptance 1 | golden | SA-159 names no harm |
+| requirement SA-159 | acceptance 2 | golden | SA-159 names no harm |
+| requirement SA-159 | acceptance 3 | golden | SA-159 names no harm |
+| requirement SA-159 | acceptance 4 | golden | SA-159 names no harm |
+| requirement SA-159 | acceptance 5 | golden | SA-159 names no harm |
+| requirement SA-159 | acceptance 6 | golden | SA-159 names no harm |
+| requirement SA-159 | acceptance 7 | golden | SA-159 names no harm |
+| requirement SA-159 | acceptance 8 | golden | SA-159 names no harm |
+| requirement SA-160 | acceptance 1 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 2 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 3 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 4 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 5 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 6 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 7 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 8 | golden | SA-160 names no harm |
 | requirement SA-146 | acceptance 1 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 2 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 3 | golden | SA-146 names no harm |

@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=../../../schema/specarch-design-1.0.schema.json
+specarch: "1.0.0"
+info:
+  title: Tool shed
+  version: 1.0.0
+  description: Neighbours share the tools of one shed.
+  deliveryMode: scrum
+problem:
+  statement: Nobody knows which neighbour has a tool, so the neighbours buy each tool again.
+stakeholders:
+  caretaker:
+    description: The neighbour who keeps the shed.
+stakeholdersComplete: { by: caretaker, date: "2026-12-28" }
+needs:
+  NEED-1:
+    statement: The caretaker must know who has each tool.
+    stakeholders: [caretaker]
+    status: accepted
+requirements:
+  SHED-1:
+    statement: The system shall show which neighbour has a tool.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - A tool that is lent names one neighbour.
+    verification: test
+    needs: [NEED-1]
+principles:
+  one-source:
+    name: One source for one fact
+    statement: Each fact stands in one place, and each other place reads it there.
+    rules:
+      - statement: The loan says who has a tool.
+        design: Only the entity Loan has the relation to Neighbour. The entity Tool has no field for it.
+        code: The code reads the open loan of a tool. It keeps no copy of the neighbour at the tool.
+        check: { test: tool-names-one-neighbour }
+        restsOn: [ADR-001]
+      - statement: The specification gives each name.
+        design: Each table and each column has its name from an entity and a field.
+        code: Nobody writes a migration by hand for a change that the generator can write.
+        check: { program: specarch generate sql --check }
+    satisfies: [SHED-1]
+    why: Two copies of one fact differ after the first change.
+  closed-states:
+    name: A state is one word of a list
+    statement: A record has a state that the design names, and no other.
+    rules:
+      - statement: The database refuses a state that is not in the list.
+        design: The field state of Loan takes its values from the enum LoanState.
+        code: The code uses the constants of the enum and writes no state as free text.
+        check: { test: loan-state-unknown }
+      - statement: A new state starts in the design.
+        design: The enum LoanState holds each state, and nothing else names one.
+        code: A change that adds a state changes the specification first.
+        check: { review: The review of each change reads the enum beside the code. }
+    satisfies: [SHED-1]
+enums:
+  LoanState:
+    type: string
+    enum: [lent, returned]
+    description: Where a loan is in its life.
+    satisfies: [SHED-1]
+entities:
+  Neighbour:
+    description: A person who may take a tool from the shed.
+    type: object
+    namespace: membership
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+      fullName: { type: string, minLength: 1, maxLength: 120, sensitivity: personal }
+    required: [id, fullName]
+    primaryKey: [id]
+    satisfies: [SHED-1]
+  Tool:
+    description: A tool of the shed.
+    type: object
+    namespace: lending
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+      name: { type: string, minLength: 1, maxLength: 80 }
+    required: [id, name]
+    primaryKey: [id]
+    satisfies: [SHED-1]
+  Loan:
+    description: A tool that a neighbour has, or had.
+    type: object
+    namespace: lending
+    properties:
+      id: { type: string, format: uuid, readOnly: true }
+      toolId: { type: string, format: uuid }
+      neighbourId: { type: string, format: uuid }
+      state: { $ref: "#/enums/LoanState" }
+    required: [id, toolId, neighbourId, state]
+    primaryKey: [id]
+    relations:
+      tool: { target: Tool, kind: many-to-one, via: toolId, onDelete: restrict }
+      neighbour: { target: Neighbour, kind: many-to-one, via: neighbourId, onDelete: restrict }
+    constraints:
+      loan_one_per_tool:
+        kind: unique
+        fields: [toolId]
+        where: state == "lent"
+        message: A neighbour has this tool already.
+    satisfies: [SHED-1]
+tests:
+  tool-names-one-neighbour:
+    level: acceptance
+    requirement: SHED-1
+    scenario: golden
+    given: a tool that one neighbour has
+    when: the caretaker looks the tool up
+    then: the answer names that neighbour and no other
+    verifies: [SHED-1]
+  loan-one-per-tool-lent:
+    level: system
+    entity: Loan
+    constraint: loan_one_per_tool
+    scenario: golden
+    given: a tool with no open loan
+    when: the caretaker lends it
+    then: the loan is kept
+    verifies: [SHED-1]
+  loan-one-per-tool-lent-already:
+    level: system
+    entity: Loan
+    constraint: loan_one_per_tool
+    scenario: red
+    given: a tool that a neighbour has
+    when: the caretaker lends it to a second neighbour
+    then: the database refuses the second loan
+    verifies: [SHED-1]
+  loan-state-unknown:
+    level: system
+    requirement: SHED-1
+    scenario: red
+    given: a loan
+    when: a program writes the state lost, which the enum does not have
+    then: the database refuses the record
+    verifies: [SHED-1]
+decisions:
+  ADR-001:
+    title: The loan is the only place that says who has a tool
+    status: accepted
+    date: "2026-12-28"
+    context: |
+      A first sketch had the neighbour at the tool and at the loan.
+    decision: |
+      The entity Loan holds the neighbour. The entity Tool does not.
+    why: |
+      The two places differ when a program changes only one of them.
+    alternatives:
+      - option: Keep the neighbour at the tool too
+        why: |
+          A list of tools is then faster to read, but the shed is small.
+    consequences: |
+      A program that shows a tool reads its open loan.
+    decidedBy: caretaker
+    satisfies: [SHED-1]

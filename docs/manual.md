@@ -979,7 +979,11 @@ before anything else (ADR-244). It holds these parts:
 
 A part that the specification does not state says so, and it names the
 key that states it. The techspec opens its chapter 1 with the same
-parts, the stated ones only, before the stakeholders. A decision that
+parts, the stated ones only, before the stakeholders. The principles
+come there too, under Working principles, as one table with a row for
+each rule (ADR-264). A row says how the design follows the rule and
+what it means for the code. It also says what checks the rule and what
+it rests on. A decision that
 weighs quality goals names them highest rank first. The traceability
 matrix gains a Goals column once the specification writes a goal: the
 goals that each requirement's needs serve. The progress report gains a
@@ -993,7 +997,8 @@ The techspec target writes `techspec.md`. It is an arc42 technical
 specification of the whole specification, with chapters only for what
 it holds. Diagrams are Mermaid:
 
-- an entity diagram;
+- an entity diagram, with the full name of the table at an entity in a
+  namespace (ADR-265);
 - a state diagram for each entity with a state field;
 - a sequence diagram for each operation and command;
 - a flowchart of the pages;
@@ -1101,6 +1106,8 @@ nothing of SpecArch (ADR-129). It holds these parts:
 
 - what they receive and how the source reaches them;
 - what stays whose responsibility;
+- the rules for the code: each rule of a principle, what it means for
+  the code and what checks it;
 - how each implementation that installs such an environment builds a
   release: its toolchain, the build's steps and task, and its base
   images by digest. It also gives how to compare a build with the
@@ -5610,7 +5617,9 @@ gives the tests that verify them and the goals the needs of its
 requirements serve. It gives the out-of-scope entries that rule out
 one of those needs, and the others by ID. It gives the quality goals
 in rank order. It gives what it changes in operation: the settings,
-migrations, jobs, processes and monitors it builds or reaches.
+migrations, jobs, processes and monitors it builds or reaches. When
+the specification has principles, it gives each rule, what it means
+for the code and what checks it (ADR-264).
 
 With `--export csv` or `--export json` it prints every package for a
 tracker. The fields are id, title, release, status, assignedTo,

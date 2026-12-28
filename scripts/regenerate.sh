@@ -66,6 +66,7 @@ generated() {
 	for target in sql seed sqlc openapi ui bpmn deploy; do
 		PATH="$bin:$PATH" "$bin/specarch" generate $target --unapproved examples/library-lending || return 1
 	done
+	PATH="$bin:$PATH" "$bin/specarch" generate sql --unapproved examples/tool-shed || return 1
 	PATH="$bin:$PATH" "$bin/specarch" generate ui --unapproved --estate examples/estate/specarch-estate.yaml examples/estate/reading-room || return 1
 	PATH="$bin:$PATH" "$bin/specarch" generate tests --unapproved --estate examples/estate/specarch-estate.yaml examples/estate/reading-room || return 1
 }
@@ -74,7 +75,7 @@ write_all() {
 	step "the fragment schemas and hint lines (go run ./tools/fragment-schemas)" go run ./tools/fragment-schemas
 	step "build specarch and the specarch-gen-* plug-ins into .bin" build_tools
 	step "the generated documents" documents
-	step "the library lending example's generated code and data, and the reading room's screens" generated
+	step "the library lending example's generated code and data, the tool shed's migration and the reading room's screens" generated
 	step "the agent skill in skills/specarch (specarch skill)" "$bin/specarch" skill --out skills
 }
 

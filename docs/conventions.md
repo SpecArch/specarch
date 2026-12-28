@@ -13,7 +13,7 @@ file `specarch.yaml`, and one folder per life-cycle stage it keeps.
       specarch.yaml                  the root: specarch, info, stages, sources
       specarch.md                    the hand-written explanation, with generated regions
       requirements/                  problem, goals, outOfScope, qualityGoals, stakeholders, stakeholdersComplete, needs, requirements, glossary, assumptions, constraints, risks
-      design/                        enums, entities, permissions, roles, paths, commands, channels, pages, algorithms, decisions
+      design/                        principles, enums, entities, permissions, roles, paths, commands, channels, pages, algorithms, decisions
       implementation/<stack>/        <name>.<stack>.specarch-implementation.yaml, and its .md when it needs one
       tests/<name>/                  test.yaml, and the scenario's own input and expected-output files
       deployment/                    environments, configuration, release, rollback, migrations, handover
@@ -725,6 +725,46 @@ to be written again.
 specification with an open risk of high impact. The default is false.
 `specarch upgrade` changes the extension `x-risks` to `risks`.
 
+## Principles
+
+A principle is an idea that the design and the code follow. The section
+`principles` of the design stage holds each one, keyed by a kebab-case name
+(ADR-264):
+
+    principles:
+      one-source:
+        name: One source for one fact
+        statement: Each fact stands in one place, and each other place reads it there.
+        rules:
+          - statement: A list is read from its table.
+            design: The list of loans reads the table of loans.
+            code: No package keeps a copy of the loans.
+            check: { test: list-the-loans }
+            restsOn: [ADR-004]
+        why: Two copies of one fact differ after the first change.
+
+- `name` is what people call the principle. `statement` is one sentence with
+  the idea. `rules` lists its rules in order. All three are required.
+- A rule has a `statement`, and says how this design follows it (`design`),
+  what it means for the code (`code`) and what checks it (`check`). All four
+  are required. A rule that lacks one of them is an error at the rule
+  (`schema`).
+- `check` has one key. `program` names the program that checks the rule.
+  `test` names a test of the section `tests`. `review` says which review
+  reads for it.
+- `restsOn`, at a principle and at a rule, lists the decisions that it rests
+  on.
+
+A `test` that does not exist is an error (`principle_check`). So is a decision
+in `restsOn` that does not exist (`decision`). A superseded decision there is
+a warning (`decision_superseded`).
+
+The technical specification shows the principles in chapter 1, under Working
+principles, as one table with a row for each rule. The html page has a group
+for them. `specarch plan --brief` and the handover document give each rule,
+what it means for the code and what checks it, because their readers write
+code. An implementation file holds no principles.
+
 ## Change records
 
 Describe a change for review as a list of departures and then one record for
@@ -994,7 +1034,7 @@ folder and only the first four are in the root file.
 
 1. `specarch`, `info`, `stages`, `sources`
 2. `problem`, `goals`, `outOfScope`, `qualityGoals`, `stakeholders`, `stakeholdersComplete`, `needs`, `requirements`, `glossary`, `assumptions`, `constraints`, `risks`
-3. `enums`
+3. `principles`, `enums`
 4. `entities`
 5. `permissions`, `roles`, `session`
 6. `paths`, `routes`
@@ -1008,7 +1048,7 @@ folder and only the first four are in the root file.
 14. `checks`, `signoff`
 15. `monitors`
 
-Inside an entity: `description`, `type`, `properties`, `required`,
+Inside an entity: `description`, `type`, `namespace`, `properties`, `required`,
 `primaryKey`, `relations`, `constraints`, `stateField`, `transitions`,
 `satisfies`, `why`, `cites`. Fields appear in form order: identity first,
 then the fields a person fills in, then the fields the system sets.
@@ -1033,9 +1073,10 @@ quotes.
 | entity, enum, message | PascalCase | `Loan`, `LoanStatus`, `LoanCreated` |
 | field, relation, algorithm, operationId, input, setting | camelCase | `dueOn`, `createLoan`, `dailyRate` |
 | enum value | snake_case | `set_null`, `overdue` |
+| namespace of an entity | snake_case | `lending` |
 | constraint of an entity | snake_case, prefixed with the entity | `loan_due_after_loaned` |
 | permission | dotted lower-case, `area.verb` | `loans.create` |
-| role, page, stakeholder, source, environment, migration, check, test | kebab-case | `librarian`, `members-list`, `iso-29148`, `production` |
+| role, page, stakeholder, source, environment, migration, check, test, principle | kebab-case | `librarian`, `members-list`, `iso-29148`, `production` |
 | channel | dotted lower-case | `loan.lifecycle` |
 | command | kebab-case words separated by spaces | `validate`, `document techspec` |
 | command argument, option | kebab-case | `paths`, `out` |
@@ -1065,8 +1106,10 @@ that would meet there (`wire_name`, ADR-099).
 
 In SQL, a table is the entity's name in snake case (`LoanStatus` is
 `loan_status`), unless the implementation file's mapping names it
-(`target: table loans`). A column is the field's name in snake case (`dueOn`
-is `due_on`). A primary key is `pk_<table>` and the check of a
+(`target: table loans`). A table of an entity with a `namespace` stands in
+it, and each statement writes the full name, `lending.loans`. The names of
+its constraints, indexes and policies are made of the table's own name. A
+column is the field's name in snake case (`dueOn` is `due_on`). A primary key is `pk_<table>` and the check of a
 type-rendering row `ck_<table>_<column>`. A foreign key is
 `fk_<table>_<column>`. A declared unique or check constraint keeps its own
 name. A plain index under a mapping's `indexes` is
@@ -1146,6 +1189,8 @@ redefined.
 | `satisfies`, `verifies` | SpecArch, after SysML and 29148 6.5 | the satisfy and verify relations from a design element or a test to a requirement |
 | `why`, `cites`, `source`, `clause`, `says` | SpecArch | the rationale and the citations every element may carry; 29148 (5.2.8) names rationale and source as attributes |
 | `verified`, `by`, `name`, `at`, `text` (of a tick) | SpecArch, with the digest over RFC 8785's canonical JSON | who read the element and found it right, when, and the digest of what the person read; a list with one tick per role (ADR-262) |
+| `principles`, `rules`, `design`, `code`, `check`, `program`, `test`, `review`, `restsOn` (of a principle and a rule) | SpecArch | the principles that the design and the code follow, each rule with its use in the design, its meaning for the code and what checks it (ADR-264); see Principles |
+| `namespace` (of an entity) | SpecArch, after the schema of ISO SQL | the namespace in which the table of the entity stands; `schema` is JSON Schema's word here, so the key has the other name (ADR-265); see The namespace of an entity |
 | `primaryKey`, `relations`, `constraints`, `stateField`, `transitions` | SpecArch | data-model concepts JSON Schema has no words for |
 | `where` (of a unique constraint) | SpecArch, after PostgreSQL's partial index and SQL Server's filtered index | the records a unique constraint holds among; ISO SQL leaves indexes out, so no standard names it |
 | `enabledBy` | SpecArch | the boolean setting that switches an operation, command or page on |
@@ -3204,6 +3249,27 @@ updated only when it reads one table without grouping, and engines differ
 beyond that. So a write goes to the entity, its one place. In SQL a view is
 named as a table is: the view's name in snake case, unless the
 implementation file's mapping names it (`target: view loan_rows`).
+
+### The namespace of an entity
+
+`namespace` at an entity says in which namespace of the database its table
+stands (ADR-265). SQL calls it a schema:
+
+    entities:
+      Loan:
+        type: object
+        namespace: lending
+
+Name one for each entity: that is the standard way. The full name,
+`lending.loans`, then says to which part of the system a table belongs, and
+two parts can each have a table `notes`. `specarch validate` does not report an
+entity without one, so a small system can leave it out.
+
+The generated SQL, the scripts, the seed data, the queries, the entity diagram
+and the documents write the full name. The mapping of an implementation file
+names the table alone, `target: table loans`. A view stands in the namespace of
+the entity that it reads from. `docs/generators.md`, SQL migrations, says how
+each engine gets its namespaces.
 
 ### Value objects
 

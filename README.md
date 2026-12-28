@@ -272,7 +272,7 @@ stage is a folder of its name beside the root, in life-cycle order:
 | Folder | Holds |
 |---|---|
 | `requirements/` | stakeholders, the confirmation that their list is complete, needs, requirements with acceptance criteria, glossary, assumptions, constraints, risks |
-| `design/` | enums, entities, permissions, roles, session, endpoints, fixed routes, commands, channels, dependencies, jobs, processes, workflows, problem types, pages, menus, algorithms, decisions |
+| `design/` | principles, enums, entities, permissions, roles, session, endpoints, fixed routes, commands, channels, dependencies, jobs, processes, workflows, problem types, pages, menus, algorithms, decisions |
 | `implementation/<stack>/` | one implementation file per stack: how that stack builds the design |
 | `tests/<name>/` | one folder per test: `test.yaml` with given, when and then, beside the scenario's own input and expected-output files |
 | `deployment/` | environments and who runs each, configuration, release and rollback steps, data migrations, and the handover to a customer who runs an environment |
@@ -424,6 +424,7 @@ no tool checks is a defect in the roadmap, not an accepted state.
 | `examples/notice-board/` | a small Go service on dxlib, read by `extract openapi` from the OpenAPI document it prints and by `extract go` from its source, and `extract.sh`, which reads both and merges them |
 | `examples/reading-list/` | an iPhone app on SwiftUI and SwiftData and the Vapor server it calls, with the code-facts dumps of their Swift source and `extract.sh`, which reads both and merges them |
 | `examples/release-watcher/` | a daemon and a nightly program under systemd: their unit files, the specification of the two processes with every test they imply, and its technical specification and operations guide |
+| `examples/tool-shed/` | two principles with their rules, and three entities in two namespaces: one small specification, its technical specification and its first migration |
 | `examples/room-booking/` | one Express service written in TypeScript and in plain JavaScript, with the code-facts dumps of both and `extract.sh`, which reads both and lists the questions only one of them asks |
 
 ## Installing and running

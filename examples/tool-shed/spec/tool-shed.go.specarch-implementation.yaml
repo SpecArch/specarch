@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../schema/specarch-implementation-1.0.schema.json
+specarchImplementation: "1.0.0"
+info: { title: Tool shed in Go, version: 1.0.0 }
+implements: { file: specarch.yaml, version: 1.0.0 }
+stack: { language: { name: Go, version: "1.26" } }
+mappings:
+  "#/entities/Neighbour": { target: table neighbours }
+  "#/entities/Tool": { target: table tools }
+  "#/entities/Loan": { target: table loans }
+targets:
+  techspec: { output: ../docs }
+  sql: { output: ../migrations, dialect: postgresql }

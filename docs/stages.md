@@ -50,8 +50,8 @@ prefix.
 
 ## Design
 
-Sections: `enums`, `entities`, `permissions`, `roles`, `session`, `paths`,
-`commands`, `channels`, `dependencies`, `pages`, `algorithms`, `decisions`.
+Sections: `principles`, `enums`, `entities`, `permissions`, `roles`,
+`session`, `paths`, `commands`, `channels`, `dependencies`, `pages`, `algorithms`, `decisions`.
 Standards: JSON Schema, OpenAPI, AsyncAPI, RFC 9110 for idempotency and the
 OWASP Session Management Cheat Sheet. Also the common decision record of
 Michael Nygard and the algorithm viewpoint of IEEE 1016, made testable with
@@ -62,6 +62,10 @@ satisfy relation of requirements engineering and SysML. So the two columns
 of the traceability matrix, satisfied by and verified by, say themselves.
 Once a design exists, the validator reports a requirement that nothing
 satisfies.
+
+Principles are the ideas that the design and the code follow. Each rule of one
+says how the design follows it, what it means for the code and what checks it
+(`docs/conventions.md`, Principles).
 
 ## Implementation
 

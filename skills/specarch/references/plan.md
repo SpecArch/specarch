@@ -42,7 +42,9 @@ gives the tests that verify them and the goals the needs of its
 requirements serve. It gives the out-of-scope entries that rule out
 one of those needs, and the others by ID. It gives the quality goals
 in rank order. It gives what it changes in operation: the settings,
-migrations, jobs, processes and monitors it builds or reaches.
+migrations, jobs, processes and monitors it builds or reaches. When
+the specification has principles, it gives each rule, what it means
+for the code and what checks it (ADR-264).
 
 With `--export csv` or `--export json` it prints every package for a
 tracker. The fields are id, title, release, status, assignedTo,

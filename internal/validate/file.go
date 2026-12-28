@@ -299,6 +299,12 @@ func (c *checker) detail(d string) {
 	c.diags[len(c.diags)-1].Detail = d
 }
 
+// gives keeps the stakeholder roles that the message of the problem added
+// last gives.
+func (c *checker) gives(roles ...string) {
+	c.diags[len(c.diags)-1].Roles = roles
+}
+
 func (c *checker) warn(n *yaml.Node, path string, rule Rule, format string, args ...any) {
 	c.add(n, path, rule, format, args...)
 	c.diags[len(c.diags)-1].Severity = Warning

@@ -72,7 +72,7 @@ func (l loaded) marks(folder string) []generate.Mark {
 	dir := filepath.Clean(l.spec.Dir) + string(filepath.Separator)
 	var out []generate.Mark
 	for _, d := range l.diags {
-		m := generate.Mark{Severity: string(d.Severity), File: relSlash(folder, d.File), Line: d.Line, Column: d.Column, Rule: string(d.Rule), Message: d.Message, ID: d.ID}
+		m := generate.Mark{Severity: string(d.Severity), File: relSlash(folder, d.File), Line: d.Line, Column: d.Column, Rule: string(d.Rule), Message: d.Message, ID: d.ID, Roles: d.Roles}
 		file := filepath.Clean(d.File)
 		switch {
 		case implementations[file]:
@@ -301,10 +301,7 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 		impls, st := l.documentInputs(target, folder, stderr)
 		root := l.spec.Root
 		if everyone {
-			root = forEveryone(root, st, l.given)
-			for i := range impls {
-				impls[i].Node = st.Withheld.ForEveryoneImplementation(impls[i].Node)
-			}
+			root = forEveryone(root, impls, st, l.given)
 		}
 		files, err := documentFiles(target, formats, root, relSlash(folder, l.spec.RootFile), folder, impls, st)
 		if err != nil {
@@ -587,17 +584,26 @@ func audienceArg(args []string) (everyone bool, rest []string, msg string) {
 }
 
 // forEveryone is the specification a document for everyone reads, with
-// the state cut to it: the marks, the references that wait, the keys a
-// question covers, the state machines' paths and the derived cases left
-// out, none of them about an element left out.
-func forEveryone(root *yaml.Node, st *generate.State, given validate.Given) *yaml.Node {
+// the implementation files and the state cut to it: the marks, the
+// references that wait, the keys a question covers, the state machines'
+// paths and the derived cases left out, none of them about an element left
+// out.
+func forEveryone(root *yaml.Node, impls []generate.Implementation, st *generate.State, given validate.Given) *yaml.Node {
 	root, w := generate.ForEveryone(root)
 	st.Withheld = w
+	// The implementation files come before the marks: a problem at a role
+	// left out in one is known only once the file is read.
+	for i := range impls {
+		impls[i].Node = w.ForEveryoneImplementation(impls[i].Path, impls[i].Node)
+	}
 	var marks []generate.Mark
+	covered := map[string]bool{} // by ID
 	for _, m := range st.Marks {
-		if !w.CoversProblem(m.Pointer) {
-			marks = append(marks, m)
+		if w.CoversMark(m) {
+			covered[m.ID] = true
+			continue
 		}
+		marks = append(marks, m)
 	}
 	st.Marks = marks
 	var refs []generate.Reference
@@ -615,7 +621,7 @@ func forEveryone(root *yaml.Node, st *generate.State, given validate.Given) *yam
 	if st.Site != nil {
 		var listed []generate.Listed
 		for _, p := range st.Site.Problems {
-			if w.CoversProblem(p.Pointer) {
+			if covered[p.ID] || w.CoversProblem(p.Pointer) {
 				continue
 			}
 			if w.Deciders[p.Pointer] {

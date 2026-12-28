@@ -64,7 +64,8 @@ decisions:
       10. A document for everyone (ADR-119) leaves out an internal risk. It
          leaves out each name of an internal element at a risk, and the name
          of an internal risk at a decision. An `acceptedBy` that names an
-         internal stakeholder is left out too. The chapter Risks and the
+         internal stakeholder, or no stakeholder of the specification, is
+         left out too. The chapter Risks and the
          `risks` document do not give the role and the name of a reader whose
          role is internal. A problem at a name left out is left out with it.
          The mark `!` stays as the whole risk gives it.

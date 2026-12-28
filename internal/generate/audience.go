@@ -27,11 +27,15 @@ type Withheld struct {
 	// Deciders are the open questions that stay and whose decidedBy names a
 	// role left out, by the question's pointer (ADR-119).
 	Deciders map[string]bool
-	// names are the pointers of the names left out at a risk or at a
-	// decision's risks (ADR-263), of each tick whose role is left out
-	// (ADR-262), and of each decidedBy of Deciders. A problem at one would
-	// name what is left out.
+	// names are the keys, as Mark.key gives them, of the names left out at
+	// a risk or at a decision's risks (ADR-263), of each tick whose role is
+	// left out (ADR-262), and of each role left out at a key that holds a
+	// stakeholder. A problem at one would name what is left out.
 	names []string
+	// roles are the pointers of the roles left out at a key that holds a
+	// stakeholder: true where the document says an internal stakeholder,
+	// false where it leaves the key out.
+	roles map[string]bool
 	// whole is the specification with what was left out. The digest a tick
 	// holds is of the whole element (ADR-262).
 	whole *yaml.Node
@@ -61,6 +65,14 @@ func (w *Withheld) CoversProblem(ptr string) bool {
 	})
 }
 
+// CoversMark reports whether a mark is left out: one at an element or a name
+// left out, or one whose message gives a role left out. The second is how a
+// problem of a record or of a citation is known, since the role it gives
+// stands elsewhere.
+func (w *Withheld) CoversMark(m Mark) bool {
+	return w.CoversProblem(m.key()) || slices.ContainsFunc(m.Roles, w.CoversRole)
+}
+
 // CoversRole reports whether a role is left out: an internal stakeholder,
 // or a role that is no stakeholder of the specification. The second can be
 // an internal one with a typing error, and nothing says that it is not
@@ -85,9 +97,79 @@ func (w *Withheld) CoversReader(t verified.Tick) bool {
 	return w.CoversRole(t.By)
 }
 
-// coverRoles finds the ticks and the open questions that name a role left
-// out. It reads each entry of verified as written: a role in the wrong form
-// makes the entry no tick, and the schema's error at it gives the word.
+// rolePaths are the keys of a specification that hold a stakeholder, or a
+// list of them, apart from a tick's by (ADR-119): * is any name, or any
+// place in a list. A document for everyone says an internal stakeholder at
+// each in the place of a role left out. Only acceptedBy of a risk is left
+// out as a whole (ADR-263).
+var rolePaths = [][]string{
+	{"sources", "*", "participants"},
+	{"problem", "stakeholders"},
+	{"stakeholdersComplete", "by"},
+	{"needs", "*", "stakeholders"},
+	{"requirements", "*", "ownedBy"},
+	{"risks", "*", "acceptedBy"},
+	{"scenarios", "*", "stakeholder"},
+	{"scenarios", "*", "steps", "*", "actor"},
+	{"handover", "to"},
+	{"decisions", "*", "decidedBy"},
+	{spec.QuestionsSection, "*", "decidedBy"},
+}
+
+// mappingRolePath is the one such key of an implementation file.
+var mappingRolePath = []string{"mappings", "*", "ownedBy"}
+
+// rolesAt calls found with the place of each role left out at the keys a
+// path names. A value in the wrong shape, such as one word where a list is
+// expected, is left out as a whole.
+func (w *Withheld) rolesAt(n *yaml.Node, path []string, found func(at []string)) {
+	var walk func(n *yaml.Node, path, at []string)
+	walk = func(n *yaml.Node, path, at []string) {
+		n = source.Deref(n)
+		if n == nil {
+			return
+		}
+		next := func(name string) []string { return append(append([]string{}, at...), name) }
+		if len(path) == 0 {
+			key := at[len(at)-1]
+			if n.Kind == yaml.SequenceNode && (key == "stakeholders" || key == "participants") {
+				for i, item := range n.Content {
+					if w.coversRoleAt(item) {
+						found(next(fmt.Sprint(i)))
+					}
+				}
+			} else if w.coversRoleAt(n) {
+				found(at)
+			}
+			return
+		}
+		switch n.Kind {
+		case yaml.MappingNode:
+			for _, p := range source.Pairs(n) {
+				if path[0] == "*" || path[0] == p.Key.Value {
+					walk(p.Value, path[1:], next(p.Key.Value))
+				}
+			}
+		case yaml.SequenceNode:
+			if path[0] == "*" {
+				for i, item := range n.Content {
+					walk(item, path[1:], next(fmt.Sprint(i)))
+				}
+			}
+		}
+	}
+	walk(n, path, nil)
+}
+
+// internalRole is the node that says an internal stakeholder in the place
+// of a role left out.
+func internalRole(n *yaml.Node) *yaml.Node {
+	return &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!str", Value: tr("an internal stakeholder"), Line: n.Line, Column: n.Column}
+}
+
+// coverRoles finds the ticks and the keys that name a role left out. It
+// reads each entry of verified as written: a role in the wrong form makes
+// the entry no tick, and the schema's error at it gives the word.
 func (w *Withheld) coverRoles() {
 	for _, e := range verified.Elements(w.whole) {
 		at := append(append([]string{}, e.Tokens...), verified.Key)
@@ -107,17 +189,21 @@ func (w *Withheld) coverRoles() {
 			}
 		}
 	}
-	for _, q := range pairs(w.whole, spec.QuestionsSection) {
-		if w.coversRoleAt(source.Child(q.Value, "decidedBy")) {
-			w.Deciders[source.Pointer(spec.QuestionsSection, q.Key.Value)] = true
-			w.names = append(w.names, source.Pointer(spec.QuestionsSection, q.Key.Value, "decidedBy"))
-		}
+	for _, path := range rolePaths {
+		w.rolesAt(w.whole, path, func(at []string) {
+			ptr := source.Pointer(at...)
+			w.names = append(w.names, ptr)
+			w.roles[ptr] = path[0] != "risks"
+			if path[0] == spec.QuestionsSection {
+				w.Deciders[source.Pointer(at[:2]...)] = true
+			}
+		})
 	}
 }
 
 // InternalStakeholder is what a document for everyone says in the place of
-// a role left out that decides an open question. The documents translate
-// it; the line of the question in the problems file is always English.
+// a role left out (ADR-119). The documents translate it; the line of a
+// question in the problems file is always English.
 const InternalStakeholder = "an internal stakeholder"
 
 // InternalTest is what a document for everyone says in the place of a test
@@ -147,8 +233,6 @@ func (w *Withheld) coversLink(at []string, name string) bool {
 		return w.Covers(source.Pointer("risks", name))
 	case len(at) == 3 && at[0] == "risks" && at[2] == "from":
 		return w.Covers(validate.RiskSource(w.whole, name))
-	case len(at) == 3 && at[0] == "risks" && at[2] == "acceptedBy":
-		return w.Covers(source.Pointer("stakeholders", name))
 	case len(at) >= 3 && at[0] == "principles" && at[len(at)-1] == "restsOn":
 		return w.Covers(source.Pointer("decisions", name))
 	case len(at) >= 5 && at[0] == "principles" && at[len(at)-2] == "check" && at[len(at)-1] == "test":
@@ -175,12 +259,13 @@ func (w *Withheld) Total() int {
 // every element whose audience is internal left out, with what is inside
 // it; the satisfies, verifies and needs entries that name a requirement or
 // need left out; and the open questions whose every pointer is at or under
-// an element left out. An open question that stays and is decided by a role
-// left out says an internal stakeholder, and a rule of a principle that a
-// test left out checks says an internal test. The other nodes that stay are
-// the specification's own, so their pointers do not change.
+// an element left out. A key that holds a stakeholder says an internal
+// stakeholder in the place of a role left out, once in a list. A rule of a
+// principle that a test left out checks says an internal test. The other
+// nodes that stay are the specification's own, so their pointers do not
+// change.
 func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
-	w := &Withheld{Counts: map[string]int{}, ids: map[string]bool{}, Deciders: map[string]bool{}, whole: root}
+	w := &Withheld{Counts: map[string]int{}, ids: map[string]bool{}, Deciders: map[string]bool{}, roles: map[string]bool{}, whole: root}
 	ids := w.ids
 	var find func(n *yaml.Node, path []string)
 	find = func(n *yaml.Node, path []string) {
@@ -212,7 +297,7 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 	}
 	find(root, nil)
 	w.coverRoles()
-	if w.Total() == 0 && len(w.Deciders) == 0 {
+	if w.Total() == 0 && len(w.names) == 0 {
 		return root, w
 	}
 	var keep func(n *yaml.Node, path []string) *yaml.Node
@@ -242,8 +327,10 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 					w.Questions = append(w.Questions, ptr)
 					continue
 				}
-				if p.Key.Value == "decidedBy" && w.Deciders[source.Pointer(path...)] {
-					out.Content = append(out.Content, p.Key, &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!str", Value: tr("an internal stakeholder"), Line: p.Value.Line, Column: p.Value.Column})
+				if says, left := w.roles[ptr]; left {
+					if says {
+						out.Content = append(out.Content, p.Key, internalRole(p.Value))
+					}
 					continue
 				}
 				out.Content = append(out.Content, p.Key, keep(p.Value, at))
@@ -256,7 +343,15 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 			}
 			out := *d
 			out.Content = nil
+			said := false
 			for i, item := range d.Content {
+				if w.roles[source.Pointer(append(append([]string{}, path...), fmt.Sprint(i))...)] {
+					if !said {
+						out.Content = append(out.Content, internalRole(item))
+					}
+					said = true
+					continue
+				}
 				if (last == "satisfies" || last == "verifies" || last == "needs") && ids[source.Str(item)] {
 					continue
 				}
@@ -274,10 +369,18 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 }
 
 // ForEveryoneImplementation is an implementation file as a document for
-// everyone reads it: the mappings of an element left out are left out,
-// and so are the satisfies entries that name a requirement left out.
-func (w *Withheld) ForEveryoneImplementation(root *yaml.Node) *yaml.Node {
-	if w.Total() == 0 {
+// everyone reads it: the mappings of an element left out are left out, and
+// so are the satisfies entries that name a requirement left out. A mapping
+// whose ownedBy is a role left out says an internal stakeholder there. path
+// is the file's, by which a problem at that role is known.
+func (w *Withheld) ForEveryoneImplementation(path string, root *yaml.Node) *yaml.Node {
+	owners := map[string]bool{}
+	w.rolesAt(root, mappingRolePath, func(at []string) {
+		ptr := source.Pointer(at...)
+		owners[ptr] = true
+		w.names = append(w.names, implementationKey(path, ptr))
+	})
+	if w.Total() == 0 && len(owners) == 0 {
 		return root
 	}
 	var keep func(n *yaml.Node, path []string) *yaml.Node
@@ -294,7 +397,12 @@ func (w *Withheld) ForEveryoneImplementation(root *yaml.Node) *yaml.Node {
 				if len(path) == 1 && path[0] == "mappings" && w.Covers(strings.TrimPrefix(p.Key.Value, "#")) {
 					continue
 				}
-				out.Content = append(out.Content, p.Key, keep(p.Value, append(append([]string{}, path...), p.Key.Value)))
+				at := append(append([]string{}, path...), p.Key.Value)
+				if owners[source.Pointer(at...)] {
+					out.Content = append(out.Content, p.Key, internalRole(p.Value))
+					continue
+				}
+				out.Content = append(out.Content, p.Key, keep(p.Value, at))
 			}
 			return &out
 		case yaml.SequenceNode:

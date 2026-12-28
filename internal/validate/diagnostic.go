@@ -471,6 +471,12 @@ type Diagnostic struct {
 	// which differs between parsers; it is printed on standard error, never
 	// in the problem line (ADR-177).
 	Detail string
+	// Roles are the stakeholder roles the message gives, where the path does
+	// not say so: a role in a record or in an implementation file, and the
+	// two roles on which a decision and a record disagree. They are never
+	// printed. A document for everyone leaves out a problem that gives a
+	// role it leaves out (ADR-119).
+	Roles []string
 }
 
 // String is the problem line: file:line:column: severity: /yaml/path:

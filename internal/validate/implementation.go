@@ -110,6 +110,7 @@ func (c *checker) checkImplementation(s *spec.Spec, load Loader) {
 		c.checkDesignRef(s.Root, p.Key, p.Key.Value, source.Pointer("mappings", p.Key.Value), rel)
 		if by := source.Child(p.Value, "ownedBy"); by != nil && by.Value != "" && d.stakeholders[by.Value] == nil {
 			c.add(by, source.Pointer("mappings", p.Key.Value, "ownedBy"), RuleStakeholder, "%s is not a stakeholder of the specification%s", by.Value, suggest(by.Value, d.stakeholders))
+			c.gives(by.Value)
 		}
 		c.checkIndexes(d, p.Key.Value, source.Child(p.Value, "indexes"))
 		c.checkHandler(d, s, p.Key.Value, p.Value)

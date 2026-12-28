@@ -28,6 +28,9 @@ type Mark struct {
 	// file; both are "" for a problem elsewhere.
 	Implementation, InFile string
 	Rule, Message, ID      string
+	// Roles are the stakeholder roles the message gives, where the pointer
+	// does not say so (validate.Diagnostic).
+	Roles []string
 }
 
 // key is what a document finds the mark's element by: its pointer

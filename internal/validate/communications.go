@@ -23,6 +23,7 @@ func (rc *recordChecks) roles(r *record, key string) {
 	for i, item := range source.Items(source.Child(r.root, key)) {
 		if v := item.Value; v != "" && rc.d.stakeholders[v] == nil {
 			r.c.add(item, source.Pointer(key, fmt.Sprint(i)), RuleRecordRef, "%s is not a stakeholder of the specification%s", v, suggest(v, rc.d.stakeholders))
+			r.c.gives(v)
 		}
 	}
 }
@@ -147,6 +148,7 @@ func (rc *recordChecks) checkCitedRecords(c *checker) {
 				}
 				if from, by := rec.str("from"), source.Str(source.Child(n, "decidedBy")); from != by {
 					c.add(recNode, ptr, RuleRecordCited, "%s was said by %s, not %s, which %s names as decidedBy; a decision that answers a question is decided by the role that answered it: write decidedBy %s, or cite the record of the answer %s gave", id, from, by, path[1], from, by)
+					c.gives(from, by)
 				}
 			}
 		}

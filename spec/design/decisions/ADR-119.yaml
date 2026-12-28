@@ -48,13 +48,31 @@ decisions:
       - the open questions whose every pointer is at or under an internal
         element;
       - the errors, warnings and waiting references at one;
-      - the role in decidedBy of an open question that stays, when the role
-        is an internal stakeholder. The document says an internal
-        stakeholder there.
+      - each role that is an internal stakeholder, at every key of an
+        element for everyone that holds a stakeholder.
+
+      The document says an internal stakeholder in the place of such a role.
+      In a list, it says so once. These are the keys:
+
+      - participants of a source;
+      - stakeholders of the problem and of a need;
+      - by of stakeholdersComplete;
+      - ownedBy of a requirement, and of a mapping in an implementation file;
+      - stakeholder of a scenario, and actor of its step;
+      - to of handover;
+      - decidedBy of a decision and of an open question.
+
+      Two keys differ. The document leaves out acceptedBy of a risk
+      (ADR-263), and says an internal reader at a tick (ADR-262). A key of a
+      record is not in the list. A document for everyone still gives the
+      role that a record names.
 
       A role that is no stakeholder of the specification is treated as
-      internal. This is so in decidedBy of an open question and in a tick.
-      The problems at that role are left out too.
+      internal at each of these keys. The problems at that role are left out
+      too. A problem elsewhere is left out when its text gives such a role.
+      Examples are a problem at a role in a record, and one that says that a
+      decision and a record name two roles. specarch validate still gives
+      each of these problems.
 
       The summary says how many elements it left out in each section. It
       needs --out, writes no region of specarch.md, and is refused for the
@@ -88,8 +106,11 @@ decisions:
 
       An open question that is about an element for everyone stays, since the
       reader must know that the element can change. The reader does not need
-      the internal role that decides it. A role that is no stakeholder is
-      possibly an internal one with a typing error. Nothing in the
+      the internal role that decides it. The same is true at each other key
+      that holds a stakeholder. The key itself stays, so the reader knows
+      that somebody decides, owns or receives the thing. A document that
+      drops the key would say that nobody does. A role that is no stakeholder
+      is possibly an internal one with a typing error. Nothing in the
       specification says that it is not, and the validator gives the role
       that it thinks was meant.
 

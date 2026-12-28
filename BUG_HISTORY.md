@@ -2509,3 +2509,38 @@ a row of "an internal reader". An open question that such a role decides says
 "an internal stakeholder". The problems at the role are left out. The Swift
 build has no `document` command, so nothing changes there. The case
 `validate-unknown-role` holds the lines of `validate` in both builds.
+
+## BUG-096 — A document for everyone names an internal role at nine more keys and in the text of a problem
+
+- Reported: 2026-12-27, found during the work on BUG-095, against 1.8.0
+- Closed: 2026-12-29, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-096`
+
+A document written with `--audience external` still named the role of an
+internal stakeholder at nine keys of an element for everyone: `participants` of
+a source, `stakeholders` of the problem and of a need, `by` of
+`stakeholdersComplete`, `ownedBy` of a requirement, `stakeholder` of a scenario,
+`actor` of its step, `to` of `handover` and `decidedBy` of a decision. `ownedBy`
+of a mapping in an implementation file gave it too.
+
+With a typing error in the role at one of these keys, or at `acceptedBy` of a
+risk, the problem gave the internal role as "did you mean". A problem at a role
+in a record did the same. The problems `record_cited` and `change_answered` gave
+the two roles on which a decision and a record disagree.
+
+Expected: a document for everyone names no internal stakeholder at a key of the
+specification (ADR-119).
+
+To repeat: run the cases `document-html-internal-role-keys`,
+`document-html-misspelled-role-keys` and
+`document-questions-decider-against-record`.
+
+Cause: the filter read the role only at a tick, at `decidedBy` of an open
+question and at `acceptedBy` of a risk. It knew a problem by its place only, and
+the text of a problem can give a role that stands at another place.
+
+Fix: one list in the filter holds every key of a specification that holds a
+stakeholder. The document says "an internal stakeholder" at each, once in a
+list. A problem keeps the roles that its text gives, so the filter leaves it out
+when one of them is left out. The lines of `specarch validate` do not change, so
+the Swift build does not change.

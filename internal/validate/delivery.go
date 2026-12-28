@@ -550,6 +550,7 @@ func (rc *recordChecks) checkGateSignoff(r *record) {
 		r.c.warn(at, "/signoff", RuleGateSignoff, "%s has no signoff with by and date, so nobody is named as the one who signed the gate; add by, the stakeholder role that signed it, and date", id)
 	case rc.d.stakeholders[by.Value] == nil:
 		r.c.warn(by, "/signoff/by", RuleGateSignoff, "%s is not a stakeholder of the specification%s; the signer of a gate is a stakeholder role, never a person's name", by.Value, suggest(by.Value, rc.d.stakeholders))
+		r.c.gives(by.Value)
 	}
 	if idx > 0 && date != "" {
 		prev := DeliveryGates[idx-1].Name

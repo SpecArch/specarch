@@ -305,6 +305,7 @@ func (rc *recordChecks) role(r *record, keys ...string) {
 	}
 	if v := source.Str(n); n != nil && v != "" && rc.d.stakeholders[v] == nil {
 		r.c.add(n, source.Pointer(keys...), RuleRecordRef, "%s is not a stakeholder of the specification%s", v, suggest(v, rc.d.stakeholders))
+		r.c.gives(v)
 	}
 }
 
@@ -536,6 +537,7 @@ func (rc *recordChecks) checkChangeAnswered(c *checker) {
 			}
 			if by, decidedBy := source.Str(source.Child(decision, "by")), source.Str(source.Child(dec, "decidedBy")); by != "" && decidedBy != "" && by != decidedBy {
 				c.add(a, ptr, RuleChangeAnswered, "%s was %s by %s, not %s, which %s names as decidedBy; the decision that settles a change request is decided by the role that approved it: write decidedBy %s, or correct the change's decision", a.Value, outcome, by, decidedBy, id, by)
+				c.gives(by, decidedBy)
 			}
 		}
 	}

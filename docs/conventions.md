@@ -1361,10 +1361,14 @@ At a risk, it leaves out each name of an internal element. This includes the
 stakeholder who accepts the risk. It names no reader whose role is internal
 and does not give the role. It also leaves out each problem at the tick of such
 a reader. The list of the elements by reading says "an internal reader" there.
-When an internal role decides an open question, the document says "an internal
-stakeholder" in its place. A role that is no stakeholder of the specification
-is treated as internal in these two places, since it can be an internal role
-with a typing error.
+At every other key of the specification and of an implementation file that
+holds a stakeholder, the document says "an internal stakeholder" in the place of
+an internal role. Examples are the `decidedBy` of
+a decision or of an open question, the `stakeholders` of a need, the `ownedBy`
+of a requirement or of a mapping, and the `actor` of a scenario's step. A role
+that is no stakeholder of the specification is treated as internal at all these
+keys, since it can be an internal role with a typing error. A problem whose
+text gives such a role is left out too.
 The summary counts what it left out in each section. Without the flag, a
 document holds everything and marks each internal element.
 

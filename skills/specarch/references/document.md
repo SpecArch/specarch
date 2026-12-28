@@ -556,8 +556,8 @@ leaves out these parts:
   that key. The document says an internal stakeholder there. Examples
   are decidedBy of a decision, stakeholders of a need and ownedBy of a
   mapping. ADR-119 lists the keys;
-- each other problem whose text gives such a role, for example a
-  problem at a role in a record.
+- each other problem whose text gives such a role. Examples are a
+  problem at a role in a record and one at the session of an approval.
 
 It treats a role that is no stakeholder of the specification as
 internal at each of these keys. Such a role is possibly an internal one

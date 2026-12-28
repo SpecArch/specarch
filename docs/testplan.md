@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1274 design tests, 679 golden and 595 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1277 design tests, 682 golden and 595 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1274 design tests, 679 golden and 595 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1270 |
+| system | 1273 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1319,6 +1319,14 @@ Scenario: golden; level: system; verifies SA-159.
 - When: document html is run with --audience external
 - Then: the internal principle is left out, and the check of the rule that the internal test checks says an internal test
 
+#### document-html-record-role-problems
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. Each key of a record that holds a role gives its role in the wrong form, Auditor. One approval is by the internal stakeholder, and its session does not list it. One is by the clerk, and its session is a communication from the internal stakeholder. One approval and its session have only roles for everyone. An incident has an impact with no text
+- When: document html is run with --audience external
+- Then: the site leaves out each problem that gives the internal role or the word Auditor, also the warnings at the gate sign-offs. It gives the approval_session whose roles are for everyone, and the problem at the impact of the incident. The lines of the run give each error, and it exits 1
+
 #### document-html-role-keys-for-everyone
 
 Scenario: golden; level: system; verifies SA-67.
@@ -1663,6 +1671,14 @@ Scenario: golden; level: system; verifies SA-142.
 - When: document progress --audience external is run
 - Then: the Work packages section names no internal requirement in any package's row and no assignee, leaves the internal requirement out of the unplanned line, and exits 0
 
+#### document-questions-approval-session-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. Four approvals are by it. Their sessions name no record, name two records, or name a session or a communication that does not list it. Three approvals are by the clerk, and their sessions list the internal stakeholder as present, as from or as to. One approval is by the clerk, and its session lists only the manager
+- When: document questions is run with --audience external
+- Then: the document leaves out approval_session and record_ref at the seven sessions that give the internal role, as the approver or as a role of the record. It gives the last one, since both of its roles are for everyone. The lines of the run give all eight, and it exits 1
+
 #### document-questions-decider-against-record
 
 Scenario: golden; level: system; verifies SA-67.
@@ -1710,6 +1726,14 @@ Scenario: golden; level: system; verifies SA-67.
 - Given: a specification with an internal stakeholder. The nine keys that hold a stakeholder, the acceptedBy of a risk, the ownedBy of a mapping, an incident, a session and a gate sign-off give its role with a typing error. One need gives the role in the wrong form, and one gives it with no list. A need and an incident give a role that is near no other
 - When: document questions is run with --audience external
 - Then: the document leaves out each problem at such a role, in the specification, in the implementation file and in the records. It gives no role that was meant, and no list of the roles. The lines of the run name them, since they are for the people who correct the specification, and it exits 1
+
+#### document-questions-record-role-wrong-form
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. Each key of a record that holds a role, apart from a gate sign-off, gives its role in the wrong form, Auditor. An incident also has an impact with no text
+- When: document questions is run with --audience external
+- Then: the document leaves out the problem at each of these keys, since its text gives the word. It gives the problem at the impact of the incident. The lines of the run give each error, and it exits 1
 
 #### document-questions-unknown-role
 

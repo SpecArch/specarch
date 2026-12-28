@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none"
 when: "document techspec is run with --audience external"
-then: "the internal principle is left out, and so is each name of the internal test and the internal decision; the other rows stay"
+then: "the internal principle is left out, and so is each name of the internal test and the internal decision; the rule that the internal test checks says an internal test, and the other rows stay"
 verifies: [SA-159, SA-160]

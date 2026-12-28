@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: red
+given: "a principle with no rules, and one with no name and a rule with no code part and no check"
+when: "document handover is run"
+then: "it exits 1 and still writes the document; the rules for the code have a line for each principle, which says what is not written, and the problems are marked there"
+verifies: [SA-159]

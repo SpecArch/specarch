@@ -1,0 +1,3 @@
+arguments: [document, html, --audience, external, --out, site, project]
+exitStatus: 0
+standardOutput: ""

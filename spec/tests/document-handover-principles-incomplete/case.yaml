@@ -1,0 +1,9 @@
+arguments: [document, handover, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:115:5: error: /principles/no-rules-yet: schema: rules is missing; add it here [schema@specarch.yaml#/principles/no-rules-yet]
+  project/specarch.yaml:118:5: error: /principles/parts-missing: schema: name is missing; add it here [schema.b4a02a3d@specarch.yaml#/principles/parts-missing]
+  project/specarch.yaml:118:5: error: /principles/parts-missing: schema: statement is missing; add it here [schema.0244552d@specarch.yaml#/principles/parts-missing]
+  project/specarch.yaml:119:9: error: /principles/parts-missing/rules/0: schema: check is missing; add it here [schema.c22d3708@specarch.yaml#/principles/parts-missing/rules/0]
+  project/specarch.yaml:119:9: error: /principles/parts-missing/rules/0: schema: code is missing; add it here [schema.137b81ef@specarch.yaml#/principles/parts-missing/rules/0]
+  project/specarch.yaml:119:9: error: /principles/parts-missing/rules/0: schema: design is missing; add it here [schema.048439d0@specarch.yaml#/principles/parts-missing/rules/0]

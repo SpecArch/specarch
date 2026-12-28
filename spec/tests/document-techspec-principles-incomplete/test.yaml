@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: red
+given: "principles with no rules, with an empty list of rules, with no name, written as plain text, with one rule that is not in a list, with a rule written as plain text and with a check that names two checkers"
+when: "document techspec is run"
+then: "it exits 1 and still writes the document; the table has a row for each principle and each rule with every text that is written, says what is not written, and the document holds each problem"
+verifies: [SA-159]

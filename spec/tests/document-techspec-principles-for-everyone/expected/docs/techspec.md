@@ -24,7 +24,7 @@ The principles that the design and the code follow. Each row is one rule: how th
 |---|---|---|---|---|---|
 | **One source for one fact**: Each fact stands in one place, and each other place reads it there. | 1. A list is read from its table. | The list of loans reads the table of loans. | No package keeps a copy of the loans. | the test list-the-loans | ADR-001 |
 | One source for one fact | 2. A name is written once. | Each field has one name in the specification. | The generators make each name from the specification. | the program specarch validate | ADR-001 |
-| **A late loan is seen**: Nobody searches for a late loan. | 1. A late loan is marked in each list. | The list of loans shows the risk band. | The query of the list reads the band and never works it out. | nothing named here |   |
+| **A late loan is seen**: Nobody searches for a late loan. | 1. A late loan is marked in each list. | The list of loans shows the risk band. | The query of the list reads the band and never works it out. | an internal test |   |
 
 **Insight on one-source:** Two copies of one fact differ after the first change.
 

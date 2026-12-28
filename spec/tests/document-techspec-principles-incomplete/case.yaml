@@ -1,0 +1,13 @@
+arguments: [document, techspec, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:20:5: error: /principles/no-rules-yet: schema: rules is missing; add it here [schema@specarch.yaml#/principles/no-rules-yet]
+  project/specarch.yaml:26:12: error: /principles/empty-list/rules: schema: this list is empty; give at least one item, or leave the key out where that is allowed [schema@specarch.yaml#/principles/empty-list/rules]
+  project/specarch.yaml:28:5: error: /principles/parts-missing: schema: name is missing; add it here [schema.b4a02a3d@specarch.yaml#/principles/parts-missing]
+  project/specarch.yaml:28:5: error: /principles/parts-missing: schema: statement is missing; add it here [schema.0244552d@specarch.yaml#/principles/parts-missing]
+  project/specarch.yaml:29:9: error: /principles/parts-missing/rules/0: schema: check is missing; add it here [schema.c22d3708@specarch.yaml#/principles/parts-missing/rules/0]
+  project/specarch.yaml:29:9: error: /principles/parts-missing/rules/0: schema: code is missing; add it here [schema.137b81ef@specarch.yaml#/principles/parts-missing/rules/0]
+  project/specarch.yaml:29:9: error: /principles/parts-missing/rules/0: schema: design is missing; add it here [schema.048439d0@specarch.yaml#/principles/parts-missing/rules/0]
+  project/specarch.yaml:30:15: error: /principles/plain-text: schema: this is a string, but an object is expected here [schema@specarch.yaml#/principles/plain-text]
+  project/specarch.yaml:35:7: error: /principles/one-rule-no-list/rules: schema: this is an object, but an array is expected here [schema@specarch.yaml#/principles/one-rule-no-list/rules]
+  project/specarch.yaml:43:9: error: /principles/rule-as-text/rules/0: schema: this is a string, but an object is expected here [schema@specarch.yaml#/principles/rule-as-text/rules/0]

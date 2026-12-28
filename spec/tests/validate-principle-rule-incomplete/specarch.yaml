@@ -1,0 +1,53 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 1.0.0, description: "Lending books to members.", deliveryMode: scrum }
+problem: { statement: Members cannot tell which loans they hold. }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+stakeholdersComplete: { by: clerk, date: "2026-12-28" }
+needs:
+  NEED-1: { statement: Staff want to see the loans., stakeholders: [clerk], status: accepted }
+requirements:
+  CASE-1:
+    statement: The clerk shall see the loans of a member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans shows each loan of the member.]
+    verification: test
+    needs: [NEED-1]
+principles:
+  one-source:
+    name: One source for one fact
+    statement: Each fact stands in one place, and each other place reads it there.
+    rules:
+      - statement: A list is read from its table.
+        code: No package keeps a copy of the loans.
+        check: { program: specarch validate }
+      - statement: A name is written once.
+        design: Each field has one name in the specification.
+        check: { program: specarch validate }
+      - statement: A copy says where it comes from.
+        design: The report names the table of loans.
+        code: The report prints the name of its source.
+      - statement: A total is computed and not stored.
+        design: The number of loans is no field.
+        code: The code counts the rows.
+        check: { program: specarch validate, review: The code review of each change. }
+tests:
+  list-the-loans:
+    level: system
+    requirement: CASE-1
+    scenario: golden
+    given: "a member with two loans"
+    when: "the clerk lists the loans"
+    then: "the list shows both loans"
+    verifies: [CASE-1]
+decisions:
+  ADR-001:
+    title: The list of loans has one source
+    status: accepted
+    date: "2026-12-28"
+    context: Two lists showed two results.
+    decision: The table of loans is the one source.
+    consequences: A report reads the table.
+    satisfies: [CASE-1]

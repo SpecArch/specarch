@@ -1,0 +1,8 @@
+arguments: [validate, .]
+exitStatus: 1
+standardOutput: |
+  specarch.yaml:5:10: warning: /stakeholders/clerk: unheard: clerk was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement CASE-1 relies on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@specarch.yaml#/stakeholders/clerk]
+  specarch.yaml:23:9: error: /principles/one-source/rules/0: schema: design is missing; add it here [schema@specarch.yaml#/principles/one-source/rules/0]
+  specarch.yaml:26:9: error: /principles/one-source/rules/1: schema: code is missing; add it here [schema@specarch.yaml#/principles/one-source/rules/1]
+  specarch.yaml:29:9: error: /principles/one-source/rules/2: schema: check is missing; add it here [schema@specarch.yaml#/principles/one-source/rules/2]
+  specarch.yaml:35:16: error: /principles/one-source/rules/3/check: schema: this object has 2 entries and allows at most 1 [schema@specarch.yaml#/principles/one-source/rules/3/check]

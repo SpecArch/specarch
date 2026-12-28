@@ -1,0 +1,60 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 1.0.0, description: "Lending books to members.", deliveryMode: scrum }
+problem: { statement: Members cannot tell which loans they hold. }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+stakeholdersComplete: { by: clerk, date: "2026-12-28" }
+needs:
+  NEED-1: { statement: Staff want to see the loans., stakeholders: [clerk], status: accepted }
+requirements:
+  CASE-1:
+    statement: The clerk shall see the loans of a member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans shows each loan of the member.]
+    verification: test
+    needs: [NEED-1]
+principles:
+  one-source:
+    name: One source for one fact
+    statement: Each fact stands in one place, and each other place reads it there.
+    rules:
+      - statement: A list is read from its table.
+        design: The list of loans reads the table of loans.
+        code: No package keeps a copy of the loans.
+        check: { test: list-the-loans }
+        restsOn: [ADR-001]
+      - statement: A name is written once.
+        design: Each field has one name in the specification.
+        code: The generators make each name from the specification.
+        check: { program: specarch validate }
+    restsOn: [ADR-001]
+    why: Two copies of one fact differ after the first change.
+  closed-first:
+    name: Closed first
+    statement: What nobody allows is refused.
+    rules:
+      - statement: Each new operation needs a permission.
+        design: No operation is open to a person who has no account.
+        code: A handler with no permission check does not start.
+        check: { review: The code review of each change. }
+    satisfies: [CASE-1]
+tests:
+  list-the-loans:
+    level: system
+    requirement: CASE-1
+    scenario: golden
+    given: "a member with two loans"
+    when: "the clerk lists the loans"
+    then: "the list shows both loans"
+    verifies: [CASE-1]
+decisions:
+  ADR-001:
+    title: The list of loans has one source
+    status: accepted
+    date: "2026-12-28"
+    context: Two lists showed two results.
+    decision: The table of loans is the one source.
+    consequences: A report reads the table.
+    satisfies: [CASE-1]

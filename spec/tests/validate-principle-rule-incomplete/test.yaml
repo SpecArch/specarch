@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+given: "a principle with four rules: one without design, one without code, one without check, and one whose check names a program and a review"
+when: "validate is run"
+then: "it reports each rule as an error at that rule, and exits 1"
+verifies: [SA-159]

@@ -1,0 +1,7 @@
+arguments: [validate, .]
+exitStatus: 1
+standardOutput: |
+  specarch.yaml:5:10: warning: /stakeholders/clerk: unheard: clerk was never heard: no communication record names it, no session lists it present, no interview lists it and no decision is by it, while requirement CASE-1 relies on it; hear it before acceptance, and record what it said with specarch log; no communication, session or test session record is kept yet, so start by logging the first conversation [unheard@specarch.yaml#/stakeholders/clerk]
+  specarch.yaml:26:24: error: /principles/one-source/rules/0/check/test: principle_check: list-the-loan is not a test of the specification, so nothing checks the rule; did you mean list-the-loans? [principle_check@specarch.yaml#/principles/one-source/rules/0/check/test]
+  specarch.yaml:27:19: error: /principles/one-source/rules/0/restsOn/0: decision: ADR-009 is not a decision of the specification; did you mean ADR-001? [decision@specarch.yaml#/principles/one-source/rules/0/restsOn/0]
+  specarch.yaml:28:24: warning: /principles/one-source/restsOn/1: decision_superseded: ADR-002 is superseded by ADR-001, so this principle rests on what no longer holds; read the principle again, then name ADR-001 in restsOn [decision_superseded@specarch.yaml#/principles/one-source/restsOn/1]

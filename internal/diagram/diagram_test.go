@@ -145,6 +145,19 @@ func TestParseEntityAndSequenceAndState(t *testing.T) {
 	if len(e.Nodes) != 2 || len(e.Nodes[1].Attrs) != 3 || e.Edges[0].Card != [2]string{"||", "o{"} || e.Nodes[1].Attrs[0].Keys != "PK" {
 		t.Errorf("entity diagram read wrong: %+v %+v", e.Nodes[1], e.Edges[0])
 	}
+	// A box with a text of its own is the node its relations name.
+	e, err = Parse(`erDiagram
+  Member ||--o{ Loan : borrows
+  Loan["Loan (lending.loans)"] {
+    uuid id PK
+  }
+`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(e.Nodes) != 2 || e.Nodes[1].ID != "Loan" || e.Nodes[1].Label != "Loan (lending.loans)" || len(e.Nodes[1].Attrs) != 1 || e.Edges[0].To != "Loan" {
+		t.Errorf("entity diagram with a text for a box read wrong: %+v %+v", e.Nodes, e.Edges[0])
+	}
 	s, err := Parse(`sequenceDiagram
   participant C as Client
   participant S as Library

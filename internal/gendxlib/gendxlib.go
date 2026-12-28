@@ -19,6 +19,7 @@ import (
 	"unicode"
 
 	"github.com/SpecArch/specarch/internal/genopenapi"
+	"github.com/SpecArch/specarch/internal/gensql"
 	"github.com/SpecArch/specarch/internal/implies"
 	"github.com/SpecArch/specarch/internal/mark"
 	"github.com/SpecArch/specarch/internal/ownership"
@@ -291,12 +292,13 @@ func (g *gen) tables() {
 		}
 		view := ""
 		if v := g.listView[n]; v != "" && v != "-" {
-			view = g.viewName(v)
+			// A view stands in the namespace of the entity it reads from.
+			view = gensql.Qualify(text(e["namespace"]), g.viewName(v))
 		}
 		g.line("\t// specarch: #/entities/%s", mark.Escape(n))
 		g.w.WriteString(g.marks("/entities/"+mark.Escape(n), "\t"))
 		g.line("\t%s: tables.%s(%q, %q, %q, %q, \"\", %q, \"\", \"\", nil, [][]string{%s}, []string{%s}, []string{%s}, []string{%s}),",
-			n, ctor, g.db, g.tableName(n), snakeName(n), view, uid, strings.Join(uniques, ", "), quoteAll(g.search[n]), quoteAll(g.sort[n]), quoteAll(g.filter[n]))
+			n, ctor, g.db, gensql.Qualify(text(e["namespace"]), g.tableName(n)), snakeName(n), view, uid, strings.Join(uniques, ", "), quoteAll(g.search[n]), quoteAll(g.sort[n]), quoteAll(g.filter[n]))
 	}
 	g.line("}")
 	g.line("")

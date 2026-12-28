@@ -207,7 +207,7 @@ func (g *gen) snapshotRows() map[string]any {
 // the snapshot's to the specification's: a policy added, changed or
 // removed, row security switched on with the first and off with the last.
 // A policy holds no data, so every step is in the expand file.
-func (g *gen) diffPolicies(s *steps, tableName string, prev, cur map[string]any) {
+func (g *gen) diffPolicies(s *steps, t tableRef, prev, cur map[string]any) {
 	if g.dialect != "postgresql" {
 		return
 	}
@@ -224,26 +224,26 @@ func (g *gen) diffPolicies(s *steps, tableName string, prev, cur map[string]any)
 	}
 	sort.Strings(sorted)
 	if len(prev) == 0 && len(cur) > 0 {
-		for _, stmt := range enableRowSecurity(tableName) {
+		for _, stmt := range enableRowSecurity(t.full()) {
 			s.add(stmt)
 		}
 	}
 	for _, role := range sorted {
 		p, c := obj0(prev[role]), obj0(cur[role])
-		name := "rls_" + tableName + "_" + strings.ReplaceAll(role, "-", "_")
+		name := "rls_" + t.name + "_" + strings.ReplaceAll(role, "-", "_")
 		same := p != nil && c != nil && text(p["role"]) == text(c["role"]) && text(p["using"]) == text(c["using"])
 		if same {
 			continue
 		}
 		if p != nil {
-			s.add("DROP POLICY " + name + " ON " + tableName)
+			s.add("DROP POLICY " + name + " ON " + t.full())
 		}
 		if c != nil {
-			s.add(policy{Role: role, Name: name, DBRole: text(c["role"]), Using: text(c["using"])}.create(tableName))
+			s.add(policy{Role: role, Name: name, DBRole: text(c["role"]), Using: text(c["using"])}.create(t.full()))
 		}
 	}
 	if len(prev) > 0 && len(cur) == 0 {
-		for _, stmt := range disableRowSecurity(tableName) {
+		for _, stmt := range disableRowSecurity(t.full()) {
 			s.add(stmt)
 		}
 	}

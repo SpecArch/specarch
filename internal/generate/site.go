@@ -528,11 +528,16 @@ func (s *site) title(key, name string, n *yaml.Node) string {
 	return name
 }
 
-// extras are what an element gets beside its definition: the workflow's
+// extras are what an element gets beside its definition: the table of an
+// entity in a namespace, the workflow's
 // diagram, the page's screen, what satisfies and verifies a requirement,
 // and the combinations of roles a separation of duties forbids.
 func (s *site) extras(key, name string, n *yaml.Node) {
 	switch key {
+	case "entities":
+		if t := s.d.tables[name]; t != "" {
+			s.line(tr(`<p class="trace"><strong>Table:</strong> <code>%s</code>.</p>`), esc(t))
+		}
 	case "workflows":
 		if svg, ok := s.parts.Workflows[name]; ok {
 			s.line(tr(`<figure class="diagram"><img alt="The workflow %s as BPMN 2.0" src="data:image/svg+xml;base64,%s"><figcaption>As specarch generate bpmn draws it.</figcaption></figure>`), esc(name), base64.StdEncoding.EncodeToString([]byte(svg)))
@@ -1135,7 +1140,7 @@ func (s *site) problems() {
 // 7), as SVG, with a link over each box to its entity. A diagram that
 // cannot be drawn is printed as its source, with the reason.
 func (s *site) entityDiagram() {
-	src := entityMermaid(s.root)
+	src := entityMermaid(s.root, s.d.tables)
 	measure, err := pdf.DiagramMeasure()
 	var g *diagram.Drawing
 	if err == nil {

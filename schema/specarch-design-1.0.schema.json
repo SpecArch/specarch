@@ -3001,6 +3001,14 @@
             "$ref": "#/$defs/constraint"
           }
         },
+        "namespace": {
+          "description": "SpecArch keyword. The namespace in which the entity's table stands, in snake_case, such as lending: the schema of the database on an engine that has one. The generated SQL, the entity diagram and the documents name the table with it, as lending.loans. An entity without one names its table alone.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
+          "examples": [
+            "lending"
+          ]
+        },
         "stateField": {
           "description": "SpecArch keyword. The field whose enum values form this entity's state machine; transitions lists the allowed moves. Generators draw the state diagram from it.",
           "$ref": "#/$defs/memberName"

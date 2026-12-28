@@ -18,9 +18,10 @@ import (
 // rows are the related table's own, read through the relation's key; a
 // view that adds only rows writes no SQL view at all.
 
-// viewName is a view's name in SQL: the mapping's when it names one
-// (view loan_rows), otherwise the view's name in snake case.
-func viewName(view string, mappings map[string]any) string {
+// viewOf is a view's name in SQL: the mapping's when it names one
+// (view loan_rows), otherwise the view's name in snake case. A view stands in
+// the namespace of the entity it reads from.
+func viewOf(view, namespace string, mappings map[string]any) tableRef {
 	target := text(mappings["#/views/"+view])
 	if m, ok := obj(mappings["#/views/"+view]); ok {
 		target = text(m["target"])
@@ -30,10 +31,10 @@ func viewName(view string, mappings map[string]any) string {
 			rest = rest[:i]
 		}
 		if rest != "" {
-			return rest
+			return inNamespace(namespace, rest)
 		}
 	}
-	return snake(view)
+	return inNamespace(namespace, snake(view))
 }
 
 // onlyRows says a view adds nothing but rows, so it has no column of its
@@ -84,6 +85,10 @@ func (g *gen) createView(name string) string {
 		g.problem(at+"/from", "%s is not an entity of the specification", from)
 		return ""
 	}
+	if ref := g.viewRef(name, v); ref.namespace != "" && strings.Contains(ref.name, ".") {
+		g.problem(at, "%s reads from %s in the namespace %s, and its mapping names the view %s; take the schema out of the mapping", name, from, ref.namespace, ref.name)
+		return ""
+	}
 	var cols []string
 	taken := map[string]bool{}
 	for _, l := range g.table(from, obj0(entities[from])).columns {
@@ -122,7 +127,7 @@ func (g *gen) createView(name string) string {
 				next := strings.TrimPrefix(prefix+"."+hop, ".")
 				if aliases[next] == "" {
 					aliases[next] = fmt.Sprintf("t%d", len(aliases))
-					joins = append(joins, fmt.Sprintf("LEFT JOIN %s %s ON %s.%s = %s.%s", g.tableName(target), aliases[next], aliases[next], key, aliases[prefix], snake(text(rel["via"]))))
+					joins = append(joins, fmt.Sprintf("LEFT JOIN %s %s ON %s.%s = %s.%s", g.tableOf(target).full(), aliases[next], aliases[next], key, aliases[prefix], snake(text(rel["via"]))))
 				}
 				cur, prefix = target, next
 			}
@@ -145,7 +150,7 @@ func (g *gen) createView(name string) string {
 		cols = append(cols, count+" AS "+snake(p))
 	}
 	var b strings.Builder
-	fmt.Fprintf(&b, "CREATE VIEW %s AS\nSELECT\n", viewName(name, obj0(g.impl.Content["mappings"])))
+	fmt.Fprintf(&b, "CREATE VIEW %s AS\nSELECT\n", g.viewRef(name, v).full())
 	for i, c := range cols {
 		b.WriteString("    " + c)
 		if i < len(cols)-1 {
@@ -154,7 +159,7 @@ func (g *gen) createView(name string) string {
 		b.WriteString("\n")
 	}
 	// Oracle refuses AS before a table's alias; every engine takes it left out.
-	fmt.Fprintf(&b, "FROM %s t0", g.tableName(from))
+	fmt.Fprintf(&b, "FROM %s t0", g.tableOf(from).full())
 	for _, j := range joins {
 		b.WriteString("\n    " + j)
 	}
@@ -193,7 +198,7 @@ func (g *gen) count(from, relation, at string) (string, bool) {
 		if entities[target] == nil {
 			break
 		}
-		return fmt.Sprintf("(SELECT %s FROM %s c WHERE c.%s = t0.%s%s)", fn, g.tableName(target), snake(via), key, notDeleted(target, "c")), true
+		return fmt.Sprintf("(SELECT %s FROM %s c WHERE c.%s = t0.%s%s)", fn, g.tableOf(target).full(), snake(via), key, notDeleted(target, "c")), true
 	case "many-to-many":
 		if entities[via] == nil || entities[target] == nil {
 			break
@@ -227,9 +232,9 @@ func (g *gen) count(from, relation, at string) (string, bool) {
 				g.problem(at+"/count", "%s's primary key is not one field; a count joins it on a key of one column", target)
 				return "", false
 			}
-			join = fmt.Sprintf(" INNER JOIN %s r ON r.%s = c.%s", g.tableName(target), tk, snake(toTarget[0]))
+			join = fmt.Sprintf(" INNER JOIN %s r ON r.%s = c.%s", g.tableOf(target).full(), tk, snake(toTarget[0]))
 		}
-		return fmt.Sprintf("(SELECT %s FROM %s c%s WHERE c.%s = t0.%s%s%s)", fn, g.tableName(via), join, snake(toFrom[0]), key, notDeleted(via, "c"), notDeleted(target, "r")), true
+		return fmt.Sprintf("(SELECT %s FROM %s c%s WHERE c.%s = t0.%s%s%s)", fn, g.tableOf(via).full(), join, snake(toFrom[0]), key, notDeleted(via, "c"), notDeleted(target, "r")), true
 	}
 	g.problem(at+"/count", "%s is not a relation of %s that leads to many records", relation, from)
 	return "", false
@@ -308,7 +313,7 @@ func (g *gen) staleViews(prev, cur map[string]any) (drop []string, create []stri
 			continue
 		}
 		if stale(name, obj0(pv[name]), pe) && !onlyRows(obj0(pv[name])) {
-			drop = append(drop, "DROP VIEW "+viewName(name, pm))
+			drop = append(drop, "DROP VIEW "+viewOf(name, namespaceOf(pe, text(obj0(pv[name])["from"])), pm).full())
 		}
 	}
 	for _, name := range sortedKeys(cv) {

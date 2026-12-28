@@ -174,6 +174,9 @@ func (g *gen) generate(r *Request) Response {
 	}
 	var b strings.Builder
 	b.WriteString(g.header(r))
+	for _, stmt := range g.createNamespaces(g.namespaces(), nil) {
+		b.WriteString("\n" + stmt + "\n")
+	}
 	var fks, elsewhere []string
 	for _, t := range tables {
 		b.WriteString("\n")
@@ -273,6 +276,10 @@ func (g *gen) next(r *Request, previous string, last int, snapshot string) Respo
 		var b strings.Builder
 		b.WriteString(g.header(r))
 		for _, stmt := range stmts {
+			if strings.HasPrefix(stmt, "-- ") && !strings.Contains(stmt, "\n") {
+				b.WriteString("\n" + stmt + "\n") // a comment on its own is no statement
+				continue
+			}
 			b.WriteString("\n" + stmt + ";\n")
 		}
 		files = append(files, File{Path: fmt.Sprintf("%04d_%s.sql", last, kind), Content: b.String()})
@@ -415,7 +422,7 @@ var fieldKeys = map[string]any{"$ref": true, "type": true, "format": true, "enum
 	"precision": true, "scale": true, "default": true, "generatedDefault": true, "atRest": true, "lookup": true, "items": true, "storage": true}
 
 var entityKeys = map[string]any{
-	"required": true, "primaryKey": true, "audited": true, "deletion": true,
+	"namespace": true, "required": true, "primaryKey": true, "audited": true, "deletion": true,
 	"properties":  fieldKeys,
 	"relations":   map[string]any{"target": true, "kind": true, "via": true, "onDelete": true},
 	"constraints": map[string]any{"kind": true, "fields": true, "expression": true, "where": true},
@@ -481,7 +488,7 @@ func tableMappings(impl Implementation) map[string]any {
 
 // table is one table to create.
 type table struct {
-	name        string
+	tableRef
 	marks       string         // the marks above the statement
 	columnMarks map[int]string // the marks above a column, by its index in columns
 	columns     []string
@@ -497,7 +504,7 @@ type table struct {
 func (t table) create(dialect string) string {
 	var b strings.Builder
 	b.WriteString(t.marks)
-	fmt.Fprintf(&b, "CREATE TABLE %s (\n", t.name)
+	fmt.Fprintf(&b, "CREATE TABLE %s (\n", t.full())
 	lines := append(append([]string{}, t.columns...), t.constraints...)
 	for i, l := range lines {
 		b.WriteString(t.columnMarks[i])
@@ -543,8 +550,9 @@ func (g *gen) tables() []table {
 }
 
 func (g *gen) table(entity string, e map[string]any) table {
-	t := table{name: g.tableName(entity), columnMarks: map[int]string{}}
+	t := table{tableRef: g.tableOf(entity), columnMarks: map[int]string{}}
 	at := "/entities/" + entity
+	g.checkNamespace(entity, t.tableRef)
 	t.marks = "-- specarch: #/entities/" + mark.Escape(entity) + "\n" + g.marks("/entities/"+mark.Escape(entity), "")
 	marked := map[string]bool{}
 	props := obj0(e["properties"])
@@ -623,11 +631,11 @@ func (g *gen) table(entity string, e map[string]any) table {
 	}
 	g.addConstraints(&t, at, props, cols, pk, obj0(e["constraints"]))
 	for _, ix := range g.plainIndexes(entity, t.name, props) {
-		t.indexes = append(t.indexes, ix.create(t.name))
+		t.indexes = append(t.indexes, g.createIndex(ix, t.tableRef))
 		t.keys.Indexes = append(t.keys.Indexes, Index{Name: ix.Name, Columns: ix.Columns})
 	}
 	ps, comments := g.policies(entity, t.name, props)
-	t.policies = append(policyStatements(t.name, ps), comments...)
+	t.policies = append(policyStatements(t.full(), ps), comments...)
 	rels := obj0(e["relations"])
 	for _, rn := range sortedKeys(rels) {
 		rel := obj0(rels[rn])
@@ -642,10 +650,10 @@ func (g *gen) table(entity string, e map[string]any) table {
 			dep, ptr, _ := strings.Cut(text(rel["target"]), "#")
 			d := obj0(obj0(g.spec["dependencies"])[dep])
 			t.elsewhere = append(t.elsewhere, fmt.Sprintf("-- %s.%s keeps the key of %s in %s %s, through the dependency %s, with no foreign key: that table is in another database.",
-				t.name, snake(text(rel["via"])), strings.TrimPrefix(ptr, "/entities/"), text(d["specification"]), text(d["version"]), dep))
+				t.full(), snake(text(rel["via"])), strings.TrimPrefix(ptr, "/entities/"), text(d["specification"]), text(d["version"]), dep))
 			continue
 		}
-		t.foreignKeys = append(t.foreignKeys, g.foreignKey(t.name, rel))
+		t.foreignKeys = append(t.foreignKeys, g.foreignKey(t.tableRef, rel))
 		t.keys.ForeignKeys = append(t.keys.ForeignKeys, g.foreignKeyOf(rn, rel))
 	}
 	return t
@@ -657,8 +665,8 @@ type plainIndex struct {
 	Columns []string `yaml:"columns"`
 }
 
-func (ix plainIndex) create(table string) string {
-	return fmt.Sprintf("CREATE INDEX %s ON %s (%s)", ix.Name, table, strings.Join(ix.Columns, ", "))
+func (g *gen) createIndex(ix plainIndex, t tableRef) string {
+	return fmt.Sprintf("CREATE INDEX %s ON %s (%s)", g.indexToCreate(t, ix.Name), t.full(), strings.Join(ix.Columns, ", "))
 }
 
 // plainIndexes are the indexes the entity's mapping lists, each named
@@ -753,7 +761,7 @@ func (g *gen) addConstraints(t *table, at string, props map[string]any, cols map
 				for _, col := range k {
 					where = append(where, col+" IS NOT NULL")
 				}
-				t.indexes = append(t.indexes, fmt.Sprintf("CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s", name, t.name, strings.Join(k, ", "), strings.Join(where, " AND ")))
+				t.indexes = append(t.indexes, fmt.Sprintf("CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s", name, t.full(), strings.Join(k, ", "), strings.Join(where, " AND ")))
 				continue
 			}
 			t.constraints = append(t.constraints, fmt.Sprintf("CONSTRAINT %s UNIQUE (%s)", name, strings.Join(k, ", ")))
@@ -805,7 +813,7 @@ func (g *gen) partialUnique(t *table, at, name, where string, props map[string]a
 			conds = append(conds, col+" IS NOT NULL")
 		}
 	}
-	t.indexes = append(t.indexes, fmt.Sprintf("CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s", name, t.name, strings.Join(k, ", "), strings.Join(conds, " AND ")))
+	t.indexes = append(t.indexes, fmt.Sprintf("CREATE UNIQUE INDEX %s ON %s (%s) WHERE %s", name, t.full(), strings.Join(k, ", "), strings.Join(conds, " AND ")))
 }
 
 // filterPredicate says why a condition is not one SQL Server takes in a
@@ -857,7 +865,7 @@ func filterPredicate(n *expr.Node, props map[string]any) string {
 // constraintsOnly renders the declared constraints of an entity given as
 // plain values, without its columns, for the differ.
 func (g *gen) constraintsOnly(entity string, e map[string]any) table {
-	t := table{name: g.tableName(entity)}
+	t := table{tableRef: g.tableOf(entity)}
 	props := obj0(e["properties"])
 	required := map[string]bool{}
 	for _, r := range list(e["required"]) {
@@ -880,7 +888,7 @@ func (g *gen) constraintsOnly(entity string, e map[string]any) table {
 // foreignKeyOf is the foreign key of a relation, as Keys holds it.
 func (g *gen) foreignKeyOf(relation string, rel map[string]any) ForeignKey {
 	via, target := text(rel["via"]), text(rel["target"])
-	fk := ForeignKey{Relation: relation, Columns: []string{snake(via)}, Table: g.tableName(target), OnDelete: "restrict"}
+	fk := ForeignKey{Relation: relation, Columns: []string{snake(via)}, Table: g.tableOf(target).full(), OnDelete: "restrict"}
 	for _, f := range texts(list(obj0(obj0(g.spec["entities"])[target])["primaryKey"])) {
 		fk.References = append(fk.References, snake(f))
 	}
@@ -894,13 +902,13 @@ func (g *gen) foreignKeyOf(relation string, rel map[string]any) ForeignKey {
 }
 
 // foreignKey is the statement that adds the foreign key of a relation.
-func (g *gen) foreignKey(tableName string, rel map[string]any) string {
+func (g *gen) foreignKey(t tableRef, rel map[string]any) string {
 	via, target := text(rel["via"]), text(rel["target"])
 	var tk []string
 	for _, f := range texts(list(obj0(obj0(g.spec["entities"])[target])["primaryKey"])) {
 		tk = append(tk, snake(f))
 	}
-	fk := fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT fk_%s_%s FOREIGN KEY (%s) REFERENCES %s (%s)", tableName, tableName, snake(via), snake(via), g.tableName(target), strings.Join(tk, ", "))
+	fk := fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT fk_%s_%s FOREIGN KEY (%s) REFERENCES %s (%s)", t.full(), t.name, snake(via), snake(via), g.tableOf(target).full(), strings.Join(tk, ", "))
 	if on := g.onDelete(text(rel["onDelete"])); on != "" {
 		fk += " " + on
 	}
@@ -1076,20 +1084,9 @@ func (g *gen) literal(v any) string {
 
 func quote(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
 
-// tableName is the entity's table: the mapping's when it names one
-// (table loans), otherwise the entity's name in snake case.
-func (g *gen) tableName(entity string) string {
-	target := text(obj0(obj0(g.impl.Content["mappings"])["#/entities/"+entity])["target"])
-	if rest, ok := strings.CutPrefix(target, "table "); ok {
-		if i := strings.IndexAny(rest, " ,"); i >= 0 {
-			rest = rest[:i]
-		}
-		if rest != "" {
-			return rest
-		}
-	}
-	return snake(entity)
-}
+// tableName is the entity's table without its namespace, which the names
+// of its constraints and indexes are made of.
+func (g *gen) tableName(entity string) string { return g.tableOf(entity).name }
 
 // snake writes a camelCase or PascalCase name in snake case: dueOn is
 // due_on, LoanStatus is loan_status.

@@ -452,11 +452,20 @@ func (d *Diagram) entityLine(_ int, t string) error {
 	}
 	if strings.HasSuffix(t, "{") {
 		id := strings.TrimSpace(strings.TrimSuffix(t, "{"))
+		// A name after the id, as Loan["Loan (lending.loans)"], is what the
+		// box shows; a relation still names the id.
+		alias := ""
+		if i := strings.Index(id, "["); i > 0 && strings.HasSuffix(id, "]") {
+			id, alias = id[:i], label(id[i+1:len(id)-1])
+		}
 		if id == "" || strings.ContainsAny(id, " :") {
 			return fmt.Errorf("an entity block starts with one name and {")
 		}
 		n := d.node(id)
 		n.Shape, n.given = Table, true
+		if alias != "" {
+			n.Label = alias
+		}
 		d.entityOpen = n
 		return nil
 	}

@@ -438,6 +438,8 @@ func CheckCatalogue(dumpPath string, tables []gensql.Table) ([]Difference, error
 	var out []Difference
 	specTables := map[string]bool{}
 	for _, st := range tables {
+		// The schema public is left out of a name on both sides.
+		st.Name = strings.TrimPrefix(st.Name, "public.")
 		specTables[st.Name] = true
 		at := "/entities/" + escapeToken(st.Entity)
 		dt, ok := db[st.Name]
@@ -551,7 +553,7 @@ func compareTable(st gensql.Table, t dumpTable, ti int, at, name, dumpPath strin
 		if k.ReferencesSchema != nil && *k.ReferencesSchema != "public" {
 			refTable = *k.ReferencesSchema + "." + refTable
 		}
-		want := fmt.Sprintf("%s (%s) on delete %s", fk.Table, strings.Join(fk.References, ", "), fk.OnDelete)
+		want := fmt.Sprintf("%s (%s) on delete %s", strings.TrimPrefix(fk.Table, "public."), strings.Join(fk.References, ", "), fk.OnDelete)
 		got := fmt.Sprintf("%s (%s) on delete %s", refTable, strings.Join(k.ReferencesColumns, ", "), onDelete(k.OnDelete))
 		if want != got {
 			out = append(out, Difference{Rule: "foreign_key_differs", Subject: subject, Pointer: pointer,

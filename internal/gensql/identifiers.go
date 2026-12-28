@@ -49,6 +49,7 @@ func (g *gen) checkNames(entity string, t table) {
 			g.problem(path, "the %s %s is %d %s long, and %s takes at most %d; shorten the names it is made of", what, name, n, unit, g.dialect, limit.max)
 		}
 	}
+	check(at+"/namespace", "namespace", t.namespace)
 	check(at, "table", t.name)
 	for _, l := range t.columns {
 		col := strings.Fields(l)[0]
@@ -57,7 +58,11 @@ func (g *gen) checkNames(entity string, t table) {
 	for _, l := range append(append(append(append([]string{}, t.constraints...), t.indexes...), t.policies...), t.foreignKeys...) {
 		for _, word := range []string{"CONSTRAINT ", "INDEX ", "POLICY "} {
 			if _, rest, found := strings.Cut(l, word); found {
-				check(at, "constraint", strings.Fields(rest)[0])
+				name := strings.Fields(rest)[0]
+				if t.namespace != "" {
+					name = strings.TrimPrefix(name, t.namespace+".")
+				}
+				check(at, "constraint", name)
 				break
 			}
 		}

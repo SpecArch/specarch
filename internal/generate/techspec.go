@@ -80,6 +80,7 @@ type doc struct {
 	withheld                *Withheld             // for a document for everyone, what it left out
 	unconfirmedStakeholders bool                  // no stakeholdersComplete and no must question on the list, so every document carries the banner
 	slugs                   map[string]int        // the headings written so far by anchor, to make the next one unique
+	tables                  map[string]string     // the table of each entity in a namespace
 	anchors                 map[string]string     // section/name -> the anchor of the heading that describes the element
 }
 
@@ -95,7 +96,7 @@ func (d *doc) section(title string) {
 // root file and each implementation file, with their versions, and the
 // meta-model.
 func newDoc(target string, root *yaml.Node, relRoot string, impls []Implementation, state *State) *doc {
-	d := &doc{sources: get(root, "sources"), decisions: get(root, "decisions"), questions: questionsOf(root), pointerOf: pointers(root), unconfirmedStakeholders: validate.StakeholdersUnconfirmed(root)}
+	d := &doc{sources: get(root, "sources"), decisions: get(root, "decisions"), questions: questionsOf(root), pointerOf: pointers(root), tables: tableNames(root, impls), unconfirmedStakeholders: validate.StakeholdersUnconfirmed(root)}
 	if state != nil {
 		d.marks, d.placing, d.withheld = state.Marks, state.placing, state.Withheld
 		d.budget = state.budget
@@ -387,7 +388,7 @@ func buildingBlocks(d *doc, root *yaml.Node, impls []Implementation) {
 		return
 	}
 	d.heading(2, tr("5. Building blocks"))
-	d.diagram(get(root, "entities"), "the entity diagram", false, entityDiagram(root))
+	d.diagram(get(root, "entities"), "the entity diagram", false, entityDiagram(root, d.tables))
 	for _, e := range entities {
 		d.headed("entities", e.Key.Value, d.heading(3, e.Key.Value))
 		d.para(str(e.Value, "description"))
@@ -407,6 +408,9 @@ func buildingBlocks(d *doc, root *yaml.Node, impls []Implementation) {
 		}
 		d.blank()
 		d.para(tr("Primary key: ") + strings.Join(strs(e.Value, "primaryKey"), ", ") + ".")
+		if t := d.tables[e.Key.Value]; t != "" {
+			d.para(fmt.Sprintf(tr("Table: `%s`, in the namespace `%s`."), t, str(e.Value, "namespace")))
+		}
 		if v := get(e.Value, "validity"); v != nil {
 			if from := str(v, "from"); from != "" {
 				d.para(fmt.Sprintf(tr("Validity: a record is current from its %s until its %s; outside that it is refused where it is used."), from, str(v, "until")))

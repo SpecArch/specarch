@@ -51,7 +51,7 @@ const (
 // Table is one entity's table.
 type Table struct {
 	Entity  string
-	Name    string
+	Name    string // with the namespace of the entity, as a statement names it
 	Columns []Column
 	Keys    Keys
 }
@@ -137,7 +137,7 @@ func ModelOf(r *Request) (*Model, []Diagnostic) {
 			continue
 		}
 		t := g.table(name, obj0(entities[name]))
-		out = append(out, Table{Entity: name, Name: t.name, Columns: t.schema, Keys: t.keys})
+		out = append(out, Table{Entity: name, Name: t.full(), Columns: t.schema, Keys: t.keys})
 	}
 	if len(g.diags) > 0 {
 		return nil, g.diags

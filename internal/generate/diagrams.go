@@ -21,8 +21,8 @@ func fence(body string) string {
 
 // entityDiagram is the erDiagram of every entity, its fields and
 // relations, as a Mermaid block of Markdown.
-func entityDiagram(root *yaml.Node) string {
-	body := entityMermaid(root)
+func entityDiagram(root *yaml.Node, tables map[string]string) string {
+	body := entityMermaid(root, tables)
 	if body == "" {
 		return ""
 	}
@@ -30,8 +30,9 @@ func entityDiagram(root *yaml.Node) string {
 }
 
 // entityMermaid is the Mermaid text of the entity diagram, which the html
-// site draws as SVG.
-func entityMermaid(root *yaml.Node) string {
+// site draws as SVG. tables names the table of each entity in a
+// namespace, whose box shows it beside the entity's name.
+func entityMermaid(root *yaml.Node, tables map[string]string) string {
 	entities := pairs(root, "entities")
 	if len(entities) == 0 {
 		return ""
@@ -79,7 +80,11 @@ func entityMermaid(root *yaml.Node) string {
 				fk[str(r.Value, "via")] = true
 			}
 		}
-		fmt.Fprintf(&b, "  %s {\n", e.Key.Value)
+		if t := tables[e.Key.Value]; t != "" {
+			fmt.Fprintf(&b, "  %[1]s[\"%[1]s (%[2]s)\"] {\n", e.Key.Value, t)
+		} else {
+			fmt.Fprintf(&b, "  %s {\n", e.Key.Value)
+		}
 		for _, f := range pairs(e.Value, "properties") {
 			keys := ""
 			switch {
@@ -466,7 +471,7 @@ func region(root *yaml.Node, impls []Implementation, what string) (string, error
 	var err error
 	switch kind {
 	case "erDiagram":
-		out = entityDiagram(root)
+		out = entityDiagram(root, tableNames(root, impls))
 		if out == "" {
 			err = fmt.Errorf("the design file has no entities to draw")
 		}

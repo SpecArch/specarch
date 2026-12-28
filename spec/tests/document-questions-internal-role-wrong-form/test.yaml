@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification that declares its internal stakeholder with a name in the wrong form, Auditor. Each key of a record that holds a role gives that name, also the gate sign-offs. Two records give auditor, which is no stakeholder. One approval and its session have only roles for everyone. An incident has an impact with no text"
+when: "document questions is run with --audience external"
+then: "the document leaves out each problem at a role key of a record that gives Auditor or auditor, also the one that says did you mean Auditor, and the problem at the declared name. It gives the approval_session whose roles are for everyone, and the problem at the impact of the incident. The lines of the run give each error, and it exits 1"
+verifies: [SA-67]

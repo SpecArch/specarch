@@ -1,0 +1,5 @@
+specarchRecord: "1.0.0"
+kind: gate-signoff
+id: GS-1
+gate: specification-and-scope
+signoff: { by: Auditor, date: "2026-12-22" }

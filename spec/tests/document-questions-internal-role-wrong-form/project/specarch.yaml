@@ -1,0 +1,20 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 2.0.0, deliveryMode: waterfall }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+  manager: { description: Runs the desk. }
+  Auditor: { audience: internal, description: Checks the desk for the board. }
+sources:
+  talk: { kind: interview, title: Talk at the desk, date: "2026-12-01", participants: [clerk] }
+stakeholdersComplete: { by: clerk, date: "2026-12-27", source: talk }
+environments:
+  production: { description: The hosts of the library., runBy: vendor }
+checks:
+  list-opens: { kind: smoke, description: The list opens., environment: production, steps: [{ name: Open, action: Open the list., check: The list opens. }] }
+entities:
+  Loan:
+    description: One loan.
+    type: object
+    properties: { id: { type: string, format: uuid, description: The key. } }
+    required: [id]
+    primaryKey: [id]

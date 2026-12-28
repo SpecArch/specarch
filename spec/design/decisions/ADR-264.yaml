@@ -41,7 +41,11 @@ decisions:
          Working principles, as one table with a row for each rule. The html
          page shows them in a group of their own. A person who writes code
          reads the brief of a work package and the handover document. Both
-         show each rule, its meaning for the code and its check.
+         show each rule, its meaning for the code and its check. A
+         principle with no rules has one row, or one line, with its name and
+         its statement, which says that no rule is written. A part of a rule
+         that is not written says so. In a document for everyone, a rule
+         that an internal test checks says `an internal test`.
       8. A specification without the section gives the same output as before.
       9. An implementation file holds no principles.
     why: |

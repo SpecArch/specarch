@@ -120,6 +120,11 @@ func (w *Withheld) coverRoles() {
 // it; the line of the question in the problems file is always English.
 const InternalStakeholder = "an internal stakeholder"
 
+// InternalTest is what a document for everyone says in the place of a test
+// left out that checks a rule of a principle (ADR-264). Without it the rule
+// reads as one that nothing checks. The documents translate it.
+const InternalTest = "an internal test"
+
 // CoversRef reports whether a reference, a requirement or need ID or a
 // pointer, names something left out.
 func (w *Withheld) CoversRef(ref string) bool {
@@ -146,7 +151,7 @@ func (w *Withheld) coversLink(at []string, name string) bool {
 		return w.Covers(source.Pointer("stakeholders", name))
 	case len(at) >= 3 && at[0] == "principles" && at[len(at)-1] == "restsOn":
 		return w.Covers(source.Pointer("decisions", name))
-	case len(at) == 6 && at[0] == "principles" && at[4] == "check" && at[5] == "test":
+	case len(at) >= 5 && at[0] == "principles" && at[len(at)-2] == "check" && at[len(at)-1] == "test":
 		return w.Covers(source.Pointer("tests", name))
 	case len(at) == 5 && at[0] == "risks" && (at[2] == "mitigations" || at[2] == "watch"):
 		for _, l := range validate.MitigationLinks() {
@@ -171,8 +176,9 @@ func (w *Withheld) Total() int {
 // it; the satisfies, verifies and needs entries that name a requirement or
 // need left out; and the open questions whose every pointer is at or under
 // an element left out. An open question that stays and is decided by a role
-// left out says an internal stakeholder. The other nodes that stay are the
-// specification's own, so their pointers do not change.
+// left out says an internal stakeholder, and a rule of a principle that a
+// test left out checks says an internal test. The other nodes that stay are
+// the specification's own, so their pointers do not change.
 func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 	w := &Withheld{Counts: map[string]int{}, ids: map[string]bool{}, Deciders: map[string]bool{}, whole: root}
 	ids := w.ids
@@ -227,6 +233,9 @@ func ForEveryone(root *yaml.Node) (*yaml.Node, *Withheld) {
 				}
 				if w.coversLink(at, source.Str(p.Value)) {
 					w.names = append(w.names, ptr)
+					if at[0] == "principles" && p.Key.Value == "test" {
+						out.Content = append(out.Content, p.Key, &yaml.Node{Kind: yaml.ScalarNode, Tag: "!!str", Value: tr("an internal test"), Line: p.Value.Line, Column: p.Value.Column})
+					}
 					continue
 				}
 				if len(at) == 2 && at[0] == spec.QuestionsSection && w.blocksOnlyWithheld(p.Value) {

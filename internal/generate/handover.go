@@ -340,6 +340,9 @@ func Handover(root *yaml.Node, relRoot string, impls []Implementation, state *St
 			d.line("%s", r)
 		}
 		d.blank()
+		for _, p := range pairs(root, "principles") {
+			d.marksAt(p.Key.Value, p.Value)
+		}
 	}
 
 	for _, in := range installs {

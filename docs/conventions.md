@@ -765,6 +765,12 @@ for them. `specarch plan --brief` and the handover document give each rule,
 what it means for the code and what checks it, because their readers write
 code. An implementation file holds no principles.
 
+An incomplete principle stays in each of these. A principle with no rules has
+one row or one line, with its name and its statement, and it says that no rule
+is written. A part of a rule that is not written says `nothing named here`. In
+a document for everyone, a rule that an internal test checks says `an internal
+test`.
+
 ## Change records
 
 Describe a change for review as a list of departures and then one record for

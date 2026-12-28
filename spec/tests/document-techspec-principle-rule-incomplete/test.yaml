@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: red
+given: "a principle with a rule that has no check"
+when: "document techspec is run"
+then: "it exits 1 and still writes the document, with the row of the rule in the table and the problem marked at the principle"
+verifies: [SA-159]

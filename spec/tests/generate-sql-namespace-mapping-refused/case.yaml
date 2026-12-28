@@ -1,0 +1,5 @@
+arguments: [generate, sql, --unapproved, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:48:16: error: /entities/LoanNote/namespace: generator: LoanNote stands in the namespace lending, and its mapping names the table desk.notes; take the schema out of the mapping, or correct the namespace [generator@specarch.yaml#/entities/LoanNote/namespace]
+plugins: [sql]

@@ -1,0 +1,77 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0 }
+stages: [implementation]
+enums:
+  LoanStatus:
+    type: string
+    enum: [open, returned]
+entities:
+  Member:
+    type: object
+    namespace: membership
+    properties:
+      id: { type: string, format: uuid }
+      fullName: { type: string, maxLength: 120 }
+    required: [id, fullName]
+    primaryKey: [id]
+    relations:
+      loans: { target: Loan, kind: one-to-many, via: memberId }
+    constraints:
+      member_full_name_unique: { kind: unique, fields: [fullName], message: The name is taken. }
+  MemberNote:
+    type: object
+    namespace: membership
+    properties:
+      id: { type: string, format: uuid }
+      memberId: { type: string, format: uuid }
+      body: { type: string, maxLength: 400 }
+    required: [id, memberId, body]
+    primaryKey: [id]
+    relations:
+      member: { target: Member, kind: many-to-one, via: memberId, onDelete: cascade }
+  Loan:
+    type: object
+    namespace: lending
+    properties:
+      id: { type: string, format: uuid }
+      memberId: { type: string, format: uuid }
+      bookTitle: { type: string, maxLength: 200 }
+      status: { $ref: "#/enums/LoanStatus" }
+    required: [id, memberId, bookTitle, status]
+    primaryKey: [id]
+    relations:
+      member: { target: Member, kind: many-to-one, via: memberId, onDelete: restrict }
+  LoanNote:
+    type: object
+    namespace: lending
+    properties:
+      id: { type: string, format: uuid }
+      loanId: { type: string, format: uuid }
+      body: { type: string, maxLength: 400 }
+    required: [id, loanId, body]
+    primaryKey: [id]
+    relations:
+      loan: { target: Loan, kind: many-to-one, via: loanId, onDelete: cascade }
+  Setting:
+    type: object
+    properties:
+      code: { type: string, maxLength: 40 }
+      changedById: { type: string, format: uuid }
+    required: [code, changedById]
+    primaryKey: [code]
+    relations:
+      changedBy: { target: Member, kind: many-to-one, via: changedById, onDelete: restrict }
+tests:
+  member-full-name-unique-succeeds: { level: system, entity: Member, constraint: member_full_name_unique, scenario: golden, given: no such record, when: one is saved, then: it is kept }
+  member-full-name-unique-fails: { level: system, entity: Member, constraint: member_full_name_unique, scenario: red, given: such a record, when: a second one is saved, then: it is refused }
+views:
+  LoanRow:
+    description: A loan with the name of its member.
+    from: Loan
+    properties:
+      memberName: { path: member.fullName }
+  MemberRow:
+    description: A member with the number of their loans.
+    from: Member
+    properties:
+      loanCount: { count: loans }

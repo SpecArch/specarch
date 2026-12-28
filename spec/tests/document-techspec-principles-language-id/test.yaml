@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "three principles, one internal and one whose rule names an internal test and an internal decision; two entities in a namespace, one mapped to its table, and one entity with none"
+when: "document techspec is run with --language id"
+then: "the headings of the table of principles and the line of the table of an entity are in Indonesian, and the words of the author stay"
+verifies: [SA-159, SA-160]

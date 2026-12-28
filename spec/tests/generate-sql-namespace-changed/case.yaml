@@ -1,0 +1,5 @@
+arguments: [generate, sql, --unapproved, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:34:16: error: /entities/Loan/namespace: generator: the namespace of Loan changed from lending to archive, which reads as a drop and a create; move the table by hand in a migration of its own [generator@specarch.yaml#/entities/Loan/namespace]
+plugins: [sql]

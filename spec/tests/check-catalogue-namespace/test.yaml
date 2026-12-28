@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: check
+level: system
+scenario: golden
+given: "the branches and copies of check-succeeds, with Branch in the namespace shelving and Copy in public; a catalogue dump with the table of branches in the schema shelving and a foreign key to it"
+when: "check is run on the dump"
+then: "it finds each table in its schema and the foreign key between the two, and exits 0"
+verifies: [SA-160]

@@ -1,0 +1,42 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 1.0.0, description: "Lending books to members.", deliveryMode: scrum }
+problem: { statement: Members cannot tell which loans they hold. }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+stakeholdersComplete: { by: clerk, date: "2026-12-28" }
+needs:
+  NEED-1: { statement: Staff want to see the loans., stakeholders: [clerk], status: accepted }
+requirements:
+  CASE-1:
+    statement: The clerk shall see the loans of a member.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance: [The list of loans shows each loan of the member.]
+    verification: test
+    needs: [NEED-1]
+entities:
+  Loan:
+    type: object
+    namespace: lending_desk
+    properties:
+      id: { type: string, format: uuid }
+    required: [id]
+    primaryKey: [id]
+    satisfies: [CASE-1]
+  Setting:
+    type: object
+    properties:
+      code: { type: string, maxLength: 40 }
+    required: [code]
+    primaryKey: [code]
+    satisfies: [CASE-1]
+tests:
+  list-the-loans:
+    level: acceptance
+    requirement: CASE-1
+    scenario: golden
+    given: "a member with two loans"
+    when: "the clerk lists the loans"
+    then: "the list shows both loans"
+    verifies: [CASE-1]

@@ -1,0 +1,6 @@
+arguments: [generate, sql, --unapproved, project]
+exitStatus: 0
+standardOutput: |
+  project/specarch.yaml:34:16: warning: /entities/Loan/namespace: generator: the namespace lending is not created: a schema of Oracle is a user, which a person with the right to do so creates before the migration runs [generator@specarch.yaml#/entities/Loan/namespace]
+  project/specarch.yaml:11:16: warning: /entities/Member/namespace: generator: the namespace membership is not created: a schema of Oracle is a user, which a person with the right to do so creates before the migration runs [generator@specarch.yaml#/entities/Member/namespace]
+plugins: [sql]

@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-265:
+    title: An entity names the namespace in which its table stands, and each statement and document writes the table with it
+    status: accepted
+    date: "2026-12-28"
+    context: |
+      A database holds tables in namespaces, which SQL calls schemas. A
+      large system gives each part of it a namespace, such as `lending` and
+      `membership`. The entity had no key for it. An author could write
+      `table lending.loans` as the target of a mapping. That text belongs to
+      one stack. The entity diagram and the chapters about the entities did
+      not show it.
+      The owner asked for it on 2026-12-28: "always use namespace as
+      standard".
+    decision: |
+      1. An entity can have `namespace`: one name in snake_case, such as
+         `lending`. It is a key of the design. The whole system uses the
+         name, and a person who reads the entity needs it.
+      2. A statement names the table with it, as `lending.loans`. The names
+         of the constraints, the indexes and the policies are made of the
+         table's own name, because a dot cannot stand in them.
+      3. The mapping names the table without the namespace, as
+         `table loans`. A mapping that names the same namespace is read as
+         if it did not. A mapping that names another one is an error of the
+         generator.
+      4. A view stands in the namespace of the entity it reads from.
+      5. The first migration that needs a namespace creates it before its
+         first table. PostgreSQL and MariaDB get
+         `CREATE SCHEMA IF NOT EXISTS`. A namespace is a database in
+         MariaDB. SQL Server gets a test with `SCHEMA_ID` before
+         `CREATE SCHEMA`. PostgreSQL has `public` from the start, so no
+         statement creates it. A schema of Oracle is a user. The generator
+         creates no user. It writes a comment and warns.
+      6. No migration drops a namespace, because it can hold the tables of
+         another specification.
+      7. The snapshot keeps the namespace. A changed namespace of a table
+         that exists is an error, as a changed table name is. A person
+         moves the table in a migration written by hand.
+      8. The scripts, the seed data, the sqlc queries and the dxlib tables
+         name the table with its namespace. `specarch check` compares it
+         with the schema in the dump of the catalogue.
+      9. The entity diagram writes the full name beside the name of the
+         entity. The technical specification and the html page write it at
+         the entity. The name comes from the implementation file that
+         generates the SQL or maps the entity to a table. With no such file
+         it is the entity's name in snake case. When two files name
+         different tables, the documents show both.
+      10. An entity with no namespace gives the same output as before, and
+         `specarch validate` asks for none. `docs/conventions.md` says that
+         a namespace for each entity is the standard way.
+    why: |
+      The namespace says to which part of the system an entity belongs. That
+      is a fact of the design, so each stack must use the same one.
+      A name of a constraint with a dot in it is not valid SQL. So the
+      generator keeps the two parts apart.
+      A view with its entity needs no key of its own, and one rule finds
+      it.
+    alternatives:
+      - option: Keep the namespace in the mapping only, as `table lending.loans`
+        why: |
+          Each implementation file then repeats it, and two files can
+          differ. The entity diagram is drawn from the design, so it could
+          not show it.
+      - option: Require a namespace at each entity, or warn when one is missing
+        why: |
+          The owner asked that a specification of today gives the same
+          output. An error or a warning at each entity would change all of
+          them. The conventions say what the standard way is.
+      - option: Give a view a namespace of its own
+        why: |
+          A second key for one fact can differ from the first. A view that
+          must stand elsewhere has not been seen yet. The key can come
+          later and changes no specification.
+      - option: Move the table with a generated statement when the namespace changes
+        why: |
+          A service that runs while the table moves does not find it. The
+          expand step must not break the version that runs. So a person
+          plans the move.
+      - option: Create the Oracle user in the migration
+        why: |
+          A user needs a password or a decision to have none, and a quota.
+          The design holds neither, and a secret never stands in a
+          generated file.
+    consequences: |
+      The generator writes no `GRANT`. A database role that does not own the
+      namespace needs the right to use it, and the deployment gives that
+      right.
+      An index or a constraint can have the same name in two namespaces.
+      `specarch extract database` still writes the schema of a table in the
+      mapping, and an author moves it to `namespace`.
+      A file on a meta-model before 1.0.0 has no `namespace`.
+    weighs: [QG-1, QG-3]
+    satisfies: [SA-160]
+    restsOn: [ADR-121]

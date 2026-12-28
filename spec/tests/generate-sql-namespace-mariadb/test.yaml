@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "two namespaces, lending and membership, each with a table notes; a foreign key from one to the other; an entity with no namespace; a view over a relation and a view with a count; the sql target set to mariadb"
+when: "generate sql is run with --unapproved"
+then: "0001_expand.sql creates each namespace, which is a database there, unless it exists; it names each table and view with its namespace and each constraint and index without it; Setting stays as it was; the snapshot keeps each namespace"
+verifies: [SA-160]

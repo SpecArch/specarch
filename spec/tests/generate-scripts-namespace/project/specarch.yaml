@@ -1,0 +1,134 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0 }
+stages: [implementation]
+enums:
+  LoanStatus:
+    type: string
+    enum: [open, returned]
+entities:
+  Member:
+    type: object
+    namespace: membership
+    properties:
+      id: { type: string, format: uuid }
+      fullName: { type: string, maxLength: 120 }
+    required: [id, fullName]
+    primaryKey: [id]
+    relations:
+      loans: { target: Loan, kind: one-to-many, via: memberId }
+  Loan:
+    type: object
+    namespace: lending
+    properties:
+      id: { type: string, format: uuid }
+      memberId: { type: string, format: uuid }
+      bookTitle: { type: string, maxLength: 200 }
+      status: { $ref: "#/enums/LoanStatus" }
+    required: [id, memberId, bookTitle, status]
+    primaryKey: [id]
+    relations:
+      member: { target: Member, kind: many-to-one, via: memberId, onDelete: restrict }
+  LoanNote:
+    type: object
+    namespace: lending
+    properties:
+      id: { type: string, format: uuid }
+      loanId: { type: string, format: uuid }
+      body: { type: string, maxLength: 400 }
+    required: [id, loanId, body]
+    primaryKey: [id]
+    relations:
+      loan: { target: Loan, kind: many-to-one, via: loanId, onDelete: cascade }
+  Setting:
+    type: object
+    properties:
+      code: { type: string, maxLength: 40 }
+      changedById: { type: string, format: uuid }
+    required: [code, changedById]
+    primaryKey: [code]
+    relations:
+      changedBy: { target: Member, kind: many-to-one, via: changedById, onDelete: restrict }
+views:
+  LoanRow:
+    description: A loan with the name of its member.
+    from: Loan
+    properties:
+      memberName: { path: member.fullName }
+  MemberRow:
+    description: A member with the number of their loans.
+    from: Member
+    properties:
+      loanCount: { count: loans }
+permissions:
+  public: { description: Open to everyone. }
+paths:
+  /loans:
+    get:
+      operationId: listLoans
+      summary: The loans
+      permission: public
+      listOf:
+        entity: Loan
+        searchable: [bookTitle]
+        filterable: [status]
+        sortable: [bookTitle]
+        pageSize: { default: 20, maximum: 100 }
+      responses:
+        "200":
+          description: A page of loans.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/entities/Loan" } }
+    post:
+      operationId: openLoan
+      summary: Open a loan
+      permission: public
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/entities/Loan" }
+      responses:
+        "201":
+          description: The loan.
+          content:
+            application/json:
+              schema: { $ref: "#/entities/Loan" }
+  /loans/{loanId}:
+    parameters:
+      - { name: loanId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      operationId: getLoan
+      summary: One loan
+      permission: public
+      responses:
+        "200":
+          description: The loan.
+          content:
+            application/json:
+              schema: { $ref: "#/entities/Loan" }
+    delete:
+      operationId: removeLoan
+      summary: Remove a loan
+      permission: public
+      guard: { entity: Loan, precondition: 'status == "returned"', recordsChanged: 1 }
+      responses:
+        "204": { description: The loan is removed. }
+tests:
+  list-loans-succeeds: { level: system, operation: listLoans, scenario: golden, given: "any caller", when: "listLoans is called", then: "it answers 200: A page of loans." }
+  open-loan-id-not-a-valid-uuid: { level: system, operation: openLoan, scenario: red, covers: [id not a valid uuid], given: "a request like that", when: "openLoan is called with id that is not a valid uuid", then: "it is refused" }
+  open-loan-member-id-not-a-valid-uuid: { level: system, operation: openLoan, scenario: red, covers: [memberId not a valid uuid], given: "a request like that", when: "openLoan is called with memberId that is not a valid uuid", then: "it is refused" }
+  open-loan-missing-book-title: { level: system, operation: openLoan, scenario: red, covers: [missing bookTitle], given: "a request like that", when: "openLoan is called without bookTitle", then: "it is refused" }
+  open-loan-missing-id: { level: system, operation: openLoan, scenario: red, covers: [missing id], given: "a request like that", when: "openLoan is called without id", then: "it is refused" }
+  open-loan-missing-member-id: { level: system, operation: openLoan, scenario: red, covers: [missing memberId], given: "a request like that", when: "openLoan is called without memberId", then: "it is refused" }
+  open-loan-missing-status: { level: system, operation: openLoan, scenario: red, covers: [missing status], given: "a request like that", when: "openLoan is called without status", then: "it is refused" }
+  open-loan-not-found-member-id: { level: system, operation: openLoan, scenario: red, covers: [not found memberId], given: "no Member has that memberId", when: "openLoan is called with that memberId", then: "it is refused as not found" }
+  open-loan-status-not-one-of-its-values: { level: system, operation: openLoan, scenario: red, covers: [status not one of its values], given: "a request like that", when: "openLoan is called with status set to a value it does not allow", then: "it is refused" }
+  open-loan-succeeds: { level: system, operation: openLoan, scenario: golden, given: "any caller", when: "openLoan is called with values inside every limit", then: "it answers 201: The loan." }
+  get-loan-loan-id-not-a-valid-uuid: { level: system, operation: getLoan, scenario: red, covers: [loanId not a valid uuid], given: "a request like that", when: "getLoan is called with loanId that is not a valid uuid", then: "it is refused" }
+  get-loan-not-found-loan-id: { level: system, operation: getLoan, scenario: red, covers: [not found loanId], given: "no record has that loanId", when: "getLoan is called with that loanId", then: "it is refused as not found" }
+  get-loan-succeeds: { level: system, operation: getLoan, scenario: golden, given: "any caller", when: "getLoan is called with values inside every limit", then: "it answers 200: The loan." }
+  remove-loan-concurrent-write: { level: system, operation: removeLoan, scenario: red, covers: [concurrent write], given: "another caller changed the Loan after this caller read it", when: "removeLoan is called", then: "it is refused and the other caller's change stands" }
+  remove-loan-loan-id-not-a-valid-uuid: { level: system, operation: removeLoan, scenario: red, covers: [loanId not a valid uuid], given: "a request like that", when: "removeLoan is called with loanId that is not a valid uuid", then: "it is refused" }
+  remove-loan-not-found-loan-id: { level: system, operation: removeLoan, scenario: red, covers: [not found loanId], given: "no record has that loanId", when: "removeLoan is called with that loanId", then: "it is refused as not found" }
+  remove-loan-succeeds: { level: system, operation: removeLoan, scenario: golden, given: "any caller", when: "removeLoan is called with values inside every limit", then: "it answers 204: The loan is removed." }

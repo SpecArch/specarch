@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: golden
+given: "an entity in the namespace lending_desk and an entity with no namespace"
+when: "validate is run"
+then: "it says nothing of the namespace, asks for none at the other entity and exits 0"
+verifies: [SA-160]

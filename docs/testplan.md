@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1299 design tests, 701 golden and 598 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1300 design tests, 702 golden and 598 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1299 design tests, 701 golden and 598 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1295 |
+| system | 1296 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4526,6 +4526,14 @@ Scenario: red; level: system; verifies SA-161, SA-38.
 - Given: the project of generate-sql-enum-check-mariadb-upgrade with no destructive in the sql target's settings, and its first migration and snapshot of type-rendering 1.4.1 in the output folder
 - When: generate sql is run with --unapproved
 - Then: it writes no file, says at each column that the change would refuse another case and a trailing space and needs destructive true for the run, and exits 1
+
+#### generate-sql-enum-narrower
+
+Scenario: golden; level: system; verifies SA-38.
+
+- Given: a table with two enum columns, its first migration and snapshot in the output folder; each enum has lost its longest value, and one column is now nullable; the sql target set to mariadb with destructive true; specarch-gen-sql built from this repository on PATH
+- When: generate sql is run with --unapproved
+- Then: 0002_expand.sql makes no column narrower: it writes the nullable column with the width that it had, and drops the check of both columns; 0003_contract.sql gives each column the width of its longest value now, and adds its check; it exits 0
 
 #### generate-sql-estate-reference
 

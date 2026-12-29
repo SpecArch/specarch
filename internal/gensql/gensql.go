@@ -1065,10 +1065,8 @@ func (g *gen) render(field map[string]any, column string) (typ, check string, ok
 		return "", "", false
 	}
 	typ = row.Render
-	longest := 0
 	var quoted []string
 	for _, v := range values {
-		longest = max(longest, len([]rune(v)))
 		quoted = append(quoted, g.quote(v))
 	}
 	scale := text(field["scale"])
@@ -1077,7 +1075,7 @@ func (g *gen) render(field map[string]any, column string) (typ, check string, ok
 	}
 	repl := map[string]string{
 		"{maxLength}": text(field["maxLength"]), "{precision}": text(field["precision"]), "{scale}": scale,
-		"{longestValue}": strconv.Itoa(longest), "{column}": column, "{values}": strings.Join(quoted, ", "),
+		"{longestValue}": strconv.Itoa(longestValue(values)), "{column}": column, "{values}": strings.Join(quoted, ", "),
 	}
 	if strings.Contains(typ, "{items}") {
 		items, _ := obj(field["items"])
@@ -1095,6 +1093,15 @@ func (g *gen) render(field map[string]any, column string) (typ, check string, ok
 		check = strings.ReplaceAll(check, k, v)
 	}
 	return typ, check, true
+}
+
+// longestValue is the number of characters of the longest of the values.
+func longestValue(values []string) int {
+	longest := 0
+	for _, v := range values {
+		longest = max(longest, len([]rune(v)))
+	}
+	return longest
 }
 
 // enumValues are the values of an enum field, by $ref or inline.

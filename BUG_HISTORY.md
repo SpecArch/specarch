@@ -2686,3 +2686,31 @@ with such text again in a contract migration. A default gets a warning.
 ADR-267 gives the reasons. The cases `generate-sql-text-sqlserver` and
 `generate-sql-text-sqlserver-upgrade` and the tests `TestQuote`,
 `TestDifferUnicodeText`, `TestDifferUnicodeEscape` and `TestLiterals` pin it.
+
+## BUG-103 — generate sql: an enum that loses its longest value gets a narrower column in the expand file
+
+- Reported: 2026-12-29, found while fixing BUG-097
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-103`
+
+The column of an enum is as wide as the longest value of the enum. When that
+value went, the generator wrote the narrower column in the expand file. The
+step fails while a row holds the old value, and the version that runs can
+still write it. No message said that the step can lose data. Without
+`destructive: true` the run stopped only because the check got fewer values.
+With an override whose enum row has no check, nothing stopped it.
+
+A field that also became nullable had the same fault a second time. MariaDB
+and SQL Server write the type of the column again in that statement, and it
+had the new width. A text field with a smaller `maxLength` had this fault too.
+
+Expected: a narrower column is a contract step that needs `destructive: true`
+(ADR-030).
+
+To repeat: `go test ./cmd/specarch -run TestConformance/generate-sql-enum-narrower`
+on the commit before the fix.
+
+Fix: the generator compares the longest values where the row writes the width
+of an enum. The statement that makes a column nullable keeps the width that
+the column has until the contract file. The case `generate-sql-enum-narrower`
+and the test `TestDifferEnumNarrower` pin it.

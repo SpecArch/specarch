@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -268,6 +269,16 @@ func TestDiffer(t *testing.T) {
 	})
 	if len(resp.Diagnostics) != 1 || !strings.Contains(resp.Diagnostics[0].Message, "narrow title of books") {
 		t.Errorf("a narrower column should need destructive: true, got %v", resp.Diagnostics)
+	}
+
+	// MariaDB writes the type again to make a column nullable: the expand
+	// file keeps the width that the column has.
+	resp = changed(t, "mariadb", true, func(e map[string]any) {
+		bookProps(e)["title"].(map[string]any)["maxLength"] = json.Number("100")
+		book(e)["required"] = slices.DeleteFunc(book(e)["required"].([]any), func(f any) bool { return f == "title" })
+	})
+	if e, c := file(resp, "0002_expand.sql"), file(resp, "0003_contract.sql"); !strings.Contains(e, "MODIFY title VARCHAR(500) NULL;") || strings.Contains(e, "VARCHAR(100)") || !strings.Contains(c, "MODIFY title VARCHAR(100) NULL;") {
+		t.Errorf("a column made nullable gets narrower in the contract file only:\nexpand %s\ncontract %s\n%v", e, c, resp.Diagnostics)
 	}
 
 	resp = changed(t, "postgresql", false, func(e map[string]any) {

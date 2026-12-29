@@ -310,14 +310,16 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		return // a missing row is reported by the table
 	}
 	oldRow, newRow := g.rowOf(prevShape), g.rowOf(specField)
+	expandTyp := newTyp // the type of the column after the expand file
 	if oldTyp != newTyp {
 		switch {
 		case oldRow != newRow:
 			g.cannot(at+"/properties/"+f, "%s moves from %s to %s on %s, a change of column type the engine does not make in place; write it by hand", f, oldTyp, newTyp, g.dialect)
 			return
-		case wider(prev, specField):
+		case g.wider(newRow, prevShape, specField):
 			s.add(g.alterType(ft, col, newTyp, curNullable))
 		default:
+			expandTyp = oldTyp
 			s.remove(g.alterType(ft, col, newTyp, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
 		}
 	}
@@ -430,7 +432,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	case prevNullable && !curNullable:
 		s.remove(g.setNullable(ft, col, newTyp, false), "make "+col+" of "+ft+" NOT NULL")
 	case !prevNullable && curNullable:
-		s.add(g.setNullable(ft, col, newTyp, true))
+		s.add(g.setNullable(ft, col, expandTyp, true))
 	}
 }
 
@@ -441,8 +443,12 @@ func (g *gen) rowOf(field map[string]any) string {
 }
 
 // wider reports whether a field holds at least what it held: a longer
-// maxLength, or more precision at the same scale.
-func wider(prev, cur map[string]any) bool {
+// maxLength, or more precision at the same scale. The column of an enum is
+// as wide as its longest value where the row says so, whatever its maxLength.
+func (g *gen) wider(row string, prev, cur map[string]any) bool {
+	if strings.Contains(row, "{longestValue}") {
+		return longestValue(g.enumValues(cur)) >= longestValue(g.enumValues(prev))
+	}
 	n := func(m map[string]any, k string) int {
 		var v int
 		fmt.Sscan(text(m[k]), &v)

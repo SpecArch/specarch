@@ -1,0 +1,12 @@
+specarchRecord: "1.0.0"
+kind: test-session
+id: TS-1
+title: First test
+level: uat
+environment: production
+version: 1.0.0
+start: "2026-12-19T09:00:00+07:00"
+invited: [clerk, test-guest, test-attendee]
+present: [test-attendee]
+result: passed
+recordedBy: test-recorder

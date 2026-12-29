@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with two internal stakeholders. One raised an open change request about a requirement for everyone, and one decided it. A clerk raised a second one"
+when: "document requirements is run with --audience external"
+then: "at the requirement, the document says that an internal stakeholder raised the first change request and that the clerk raised the second. It gives neither internal role, and exits 0"
+verifies: [SA-67]

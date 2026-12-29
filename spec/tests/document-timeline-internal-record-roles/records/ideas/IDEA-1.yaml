@@ -1,0 +1,10 @@
+specarchRecord: "1.0.0"
+kind: idea
+id: IDEA-1
+statement: Print the list.
+raised: "2026-12-16"
+raisedBy: idea-raiser
+inputMode: chat
+about: "#/requirements/REQ-1"
+status: rejected
+decision: { by: idea-decider, date: "2026-12-16", outcome: rejected, why: Paper is dear. }

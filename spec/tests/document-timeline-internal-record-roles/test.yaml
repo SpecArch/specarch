@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder for each key of a record that holds a role: raisedBy, decision, reportedBy, approvedBy, operator, signoff, from, to, recordedBy, invited, present and by. A clerk also raised a change request, sent a communication and came to a session"
+when: "document timeline is run with --audience external"
+then: "the timeline says an internal stakeholder at each of these keys of a change request, a defect, an approval, a commissioning run, an idea, a communication, a session, a test session, a deploy and a test run. It says the clerk where the record does, gives none of the internal roles, and exits 0"
+verifies: [SA-67]

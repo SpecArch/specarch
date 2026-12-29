@@ -1,0 +1,15 @@
+specarchRecord: "1.0.0"
+kind: change
+id: CR-2
+title: Show the branch
+raisedBy: clerk
+raised: "2026-12-10"
+phase: development
+type: perfective
+urgency: normal
+reason: The desk asked.
+cause: omitted
+impact: minor
+affects: { changes: [REQ-1] }
+decision: { by: clerk, date: "2026-12-11", outcome: approved, why: It is useful. }
+status: approved

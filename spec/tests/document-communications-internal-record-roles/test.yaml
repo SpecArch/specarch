@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with nine internal stakeholders. They are the from, to and recordedBy of a communication, and the invited, present and recordedBy of a session and of a test session. At each session two of them were invited and one came. A clerk sent one communication and came to the session"
+when: "document communications is run with --audience external"
+then: "the history says an internal stakeholder at the from, the to and the recordedBy of each communication and session. It says so once among the invited, once among the present and once among the absent. It says the clerk where the record does, has no chapter for an internal role, gives none of the nine roles, and exits 0"
+verifies: [SA-67]

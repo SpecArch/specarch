@@ -1,0 +1,42 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 2.0.0, deliveryMode: scrum }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+  change-raiser: { audience: internal, description: Asks for changes. }
+  change-decider: { audience: internal, description: Decides the changes. }
+  defect-reporter: { audience: internal, description: Reports the defects. }
+  approver: { audience: internal, description: Approves the documents. }
+  run-operator: { audience: internal, description: Runs the checks. }
+  run-signer: { audience: internal, description: Signs the run. }
+  idea-raiser: { audience: internal, description: Brings the ideas. }
+  idea-decider: { audience: internal, description: Decides the ideas. }
+  message-sender: { audience: internal, description: Writes to the project. }
+  message-receiver: { audience: internal, description: Gets the messages. }
+  message-recorder: { audience: internal, description: Writes the messages down. }
+  guest: { audience: internal, description: Is invited to the meetings. }
+  attendee: { audience: internal, description: Comes to the meetings. }
+  session-recorder: { audience: internal, description: Writes the meetings down. }
+  test-guest: { audience: internal, description: Is invited to the tests. }
+  test-attendee: { audience: internal, description: Comes to the tests. }
+  test-recorder: { audience: internal, description: Writes the tests down. }
+  deployer: { audience: internal, description: Installs the versions. }
+  tester: { audience: internal, description: Runs the tests. }
+sources:
+  talk: { kind: interview, title: Talk at the desk, date: "2026-12-01", participants: [clerk] }
+stakeholdersComplete: { by: clerk, date: "2026-12-27", source: talk }
+needs:
+  NEED-1: { statement: The desk must see each loan., stakeholders: [clerk] }
+requirements:
+  REQ-1:
+    statement: The clerk shall see each loan.
+    kind: functional
+    priority: must
+    status: accepted
+    origin: stated
+    cites: [{ source: talk, clause: "1", says: The desk looks for each loan. }]
+    acceptance: [The list shows each loan.]
+    needs: [NEED-1]
+environments:
+  production: { description: The hosts of the library., runBy: vendor }
+checks:
+  list-opens: { kind: smoke, description: The list opens., environment: production, steps: [{ name: Open, action: Open the list., check: The list opens. }] }

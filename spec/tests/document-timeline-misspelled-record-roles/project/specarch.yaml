@@ -1,0 +1,19 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 2.0.0, deliveryMode: scrum }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+sources:
+  talk: { kind: interview, title: Talk at the desk, date: "2026-12-01", participants: [clerk] }
+stakeholdersComplete: { by: clerk, date: "2026-12-27", source: talk }
+needs:
+  NEED-1: { statement: The desk must see each loan., stakeholders: [clerk] }
+requirements:
+  REQ-1:
+    statement: The clerk shall see each loan.
+    kind: functional
+    priority: must
+    status: accepted
+    origin: stated
+    cites: [{ source: talk, clause: "1", says: The desk looks for each loan. }]
+    acceptance: [The list shows each loan.]
+    needs: [NEED-1]

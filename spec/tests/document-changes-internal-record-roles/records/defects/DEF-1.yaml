@@ -1,0 +1,10 @@
+specarchRecord: "1.0.0"
+kind: defect
+id: DEF-1
+title: The list is empty
+reportedBy: defect-reporter
+reported: "2026-12-12"
+phase: development
+severity: minor
+violates: [REQ-1]
+status: reported

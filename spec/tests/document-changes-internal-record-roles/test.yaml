@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with four internal stakeholders. They raised a change request, decided it, reported a defect and approved the version. The files changed after the approval. A clerk raised and decided a second change request"
+when: "document changes is run with --audience external"
+then: "the register says an internal stakeholder at the raisedBy and the decision of the change request, at the reportedBy of the defect and in the sentence about the approval. It says the clerk at the second change request, gives none of the four roles, and exits 0"
+verifies: [SA-67]

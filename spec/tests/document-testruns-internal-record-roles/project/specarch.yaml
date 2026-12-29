@@ -1,0 +1,24 @@
+specarch: "1.0.0"
+info: { title: Lending, version: 2.0.0, deliveryMode: scrum }
+stakeholders:
+  clerk: { description: Staff at the desk. }
+  tester: { audience: internal, description: Runs the tests. }
+sources:
+  talk: { kind: interview, title: Talk at the desk, date: "2026-12-01", participants: [clerk] }
+stakeholdersComplete: { by: clerk, date: "2026-12-27", source: talk }
+needs:
+  NEED-1: { statement: The desk must see each loan., stakeholders: [clerk] }
+requirements:
+  REQ-1:
+    statement: The clerk shall see each loan.
+    kind: functional
+    priority: must
+    status: accepted
+    origin: stated
+    cites: [{ source: talk, clause: "1", says: The desk looks for each loan. }]
+    acceptance: [The list shows each loan.]
+    needs: [NEED-1]
+environments:
+  production: { description: The hosts of the library., runBy: vendor }
+checks:
+  list-opens: { kind: smoke, description: The list opens., environment: production, steps: [{ name: Open, action: Open the list., check: The list opens. }] }

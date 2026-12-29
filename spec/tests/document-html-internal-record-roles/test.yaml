@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder who approved the version, and files that changed after the approval."
+when: "document html is run with --audience external"
+then: "the page says that the approval by an internal stakeholder no longer matches the files. It does not give the role, and exits 0"
+verifies: [SA-67]

@@ -1,0 +1,8 @@
+specarchRecord: "1.0.0"
+kind: deploy
+id: DEP-1
+version: 1.0.0
+environment: production
+at: "2026-12-20T09:00:00+07:00"
+by: deployer
+result: succeeded

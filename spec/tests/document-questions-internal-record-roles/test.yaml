@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder who approved the version, and files that did not change after the approval"
+when: "document questions is run with --audience external"
+then: "the state of each output that waits for the approval says that an internal stakeholder approved it on its date. The document does not give the role, and exits 0"
+verifies: [SA-67]

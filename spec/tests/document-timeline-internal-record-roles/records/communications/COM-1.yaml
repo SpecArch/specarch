@@ -1,0 +1,12 @@
+specarchRecord: "1.0.0"
+kind: communication
+id: COM-1
+direction: in
+from: message-sender
+to: message-receiver
+at: "2026-12-14T10:00:00+07:00"
+channel: email
+type: information
+words: { form: summary, text: The documents are read. }
+recordedBy: message-recorder
+links: { elements: [REQ-1] }

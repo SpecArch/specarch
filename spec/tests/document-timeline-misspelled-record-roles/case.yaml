@@ -1,0 +1,12 @@
+arguments: [document, timeline, --audience, external, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  records/changes/CR-1.yaml:5:11: error: /raisedBy: record_ref: change-raiser is not a stakeholder of the specification; use one of clerk [record_ref@../records/changes/CR-1.yaml#/raisedBy]
+  records/changes/CR-1.yaml:14:17: error: /decision/by: record_ref: change-decider is not a stakeholder of the specification; use one of clerk [record_ref@../records/changes/CR-1.yaml#/decision/by]
+  records/sessions/SES-1.yaml:7:18: error: /invited/1: record_ref: guest is not a stakeholder of the specification; use one of clerk [record_ref@../records/sessions/SES-1.yaml#/invited/1]
+  records/sessions/SES-1.yaml:7:25: error: /invited/2: record_ref: attendee is not a stakeholder of the specification; use one of clerk [record_ref@../records/sessions/SES-1.yaml#/invited/2]
+  records/sessions/SES-1.yaml:8:18: error: /present/1: record_ref: attendee is not a stakeholder of the specification; use one of clerk [record_ref@../records/sessions/SES-1.yaml#/present/1]
+  records/sessions/SES-1.yaml:9:13: error: /recordedBy: record_ref: session-recorder is not a stakeholder of the specification; use one of clerk [record_ref@../records/sessions/SES-1.yaml#/recordedBy]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

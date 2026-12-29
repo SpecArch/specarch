@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with no internal element. A change request and a session give roles that are no stakeholder. A clerk raised and decided a second change request and came to the session"
+when: "document timeline is run with --audience external"
+then: "the timeline says an internal stakeholder at each role that is no stakeholder, and says the clerk where the record does. The lines of the run give each error, and it exits 1"
+verifies: [SA-67]

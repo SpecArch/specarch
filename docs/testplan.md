@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1309 design tests, 709 golden and 600 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1310 design tests, 710 golden and 600 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1309 design tests, 709 golden and 600 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1305 |
+| system | 1306 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -172,6 +172,14 @@ Scenario: red; level: system; covers usage error, exit 2; verifies SA-96.
 - Then: it prints how to use it and exits 2
 
 ### Command check
+
+#### check-catalogue-mapped-schema
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: the branches and copies of check-succeeds, with no namespace, whose mappings name the tables shelving.branches and public.copies and list a plain index of each with no name; a catalogue dump with each table in its schema and the two indexes under their derived names
+- When: check is run on the dump
+- Then: it derives the name of each index from the table's own name, without the schema, finds both indexes, and exits 0
 
 #### check-catalogue-namespace
 

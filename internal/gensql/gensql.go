@@ -722,10 +722,12 @@ func (g *gen) createIndex(ix plainIndex, t tableRef) string {
 }
 
 // plainIndexes are the indexes the entity's mapping lists, each named
-// ix_<table>_<columns> unless the mapping names it (ADR-121).
+// ix_<table>_<columns> unless the mapping names it (ADR-121). <table> is the
+// table's own name, also where the mapping names its schema (ADR-265).
 func (g *gen) plainIndexes(entity, tableName string, props map[string]any) []plainIndex {
 	var out []plainIndex
 	at := "/entities/" + entity
+	ownName := tableName[strings.LastIndex(tableName, ".")+1:]
 	for i, ix := range list(obj0(obj0(g.impl.Content["mappings"])["#/entities/"+entity])["indexes"]) {
 		var cols []string
 		ok := true
@@ -746,7 +748,7 @@ func (g *gen) plainIndexes(entity, tableName string, props map[string]any) []pla
 		}
 		name := text(obj0(ix)["name"])
 		if name == "" {
-			name = "ix_" + tableName + "_" + strings.Join(cols, "_")
+			name = "ix_" + ownName + "_" + strings.Join(cols, "_")
 		}
 		out = append(out, plainIndex{name, cols})
 	}

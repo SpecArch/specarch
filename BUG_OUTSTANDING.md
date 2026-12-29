@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-108. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-110. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -71,3 +71,22 @@ other table. A reason that the reader gives is the real one.
 To repeat: dump a database with
 `CREATE INDEX ix_orders_placed_on ON "Sales".orders (placed_on);` and run
 `specarch extract database --implementation-out` on the dump.
+
+## BUG-109 — check: the derived name of a check constraint holds the schema that the mapping names
+
+- Reported: 2026-12-30, found while fixing BUG-108
+
+A type row or a soft delete gives a column a check with a derived name,
+`ck_<table>_<column>`. When the entity has no `namespace` and its mapping
+names the schema, as `table public.copies`, the name holds the schema too. So
+`specarch check` looks for `ck_public.copies_label` and reports
+`check_not_in_database`. It also reports the real check as
+`check_not_specified`. The names are made in `internal/gensql/gensql.go`
+(`fieldColumn` and the soft delete in `table`) and in
+`internal/gensql/valueobjects.go`.
+
+Expected: the name is made of the table's own name, `ck_copies_label`, as
+point 2 of ADR-265 says.
+
+To repeat: in `spec/tests/check-catalogue-mapped-schema`, give the field
+`label` an `enum` and run the case. The error names `ck_public.copies_label`.

@@ -2769,3 +2769,25 @@ mapping. The owner accepted this on 2026-12-30. The cases
 `extract-database-namespace` and `extract-database-schema-not-snake-case` and
 the tests `TestExtractedDatabaseGeneratesSQL` and
 `TestExtractedDatabaseSchemaNotSnakeCase` pin it.
+
+## BUG-108 — check: the derived name of a plain index holds the schema that the mapping names
+
+- Reported: 2026-12-30, found while fixing BUG-098
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-108`
+
+An index under a mapping can have no name. Its name is then
+`ix_<table>_<columns>`. When the entity had no `namespace` and its mapping
+named the schema, as `table public.copies`, the schema went into the name too.
+So `specarch check` looked for `ix_public.copies_branch_code` and reported
+`index_not_in_database`. It also reported the real index as
+`index_not_listed`.
+
+Expected: `check` finds `ix_copies_branch_code`.
+
+To repeat: `go test ./cmd/specarch -run TestConformance/check-catalogue` on
+the commit before the fix.
+
+Fix: the name is made of the table's own name, as point 2 of ADR-265 says. The
+case `check-catalogue-mapped-schema` pins it, for `public` and for another
+schema.

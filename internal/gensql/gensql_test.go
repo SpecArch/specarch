@@ -672,6 +672,32 @@ func TestDifferUnicodeText(t *testing.T) {
 	}
 }
 
+// TestDifferUnicodeEscape finds a letter that a constraint writes as an escape:
+// the SQL holds the letter, although the expression has ASCII letters only.
+func TestDifferUnicodeEscape(t *testing.T) {
+	const (
+		check  = "ALTER TABLE books ADD CONSTRAINT book_title_real CHECK ((title <> N'Ω'));"
+		filter = "CREATE UNIQUE INDEX book_title_once ON books (isbn) WHERE (title = N'Ω');"
+	)
+	run := func(settings map[string]any, existing ...File) Response {
+		r := request(t, "sqlserver", existing...)
+		c := r.Specification["entities"].(map[string]any)["Book"].(map[string]any)["constraints"].(map[string]any)
+		c["book_title_real"] = map[string]any{"kind": "check", "expression": `title != "\u03a9"`, "message": "m"}
+		c["book_title_once"] = map[string]any{"kind": "unique", "fields": []any{"isbn"}, "where": `title == "\u03a9"`, "message": "m"}
+		r.Implementations[0].Settings = settings
+		return Generate(r)
+	}
+	whole := file(run(nil), SnapshotName)
+	if !strings.Contains(whole, "unicodeText: true") {
+		t.Errorf("the snapshot does not record the text:\n%s", whole)
+	}
+	lost := File{Path: SnapshotName, Content: strings.Replace(whole, "unicodeText: true\n", "", 1)}
+	resp := run(map[string]any{"destructive": true}, lost, File{Path: "0001_expand.sql", Content: "..."})
+	if c := file(resp, "0002_contract.sql"); !strings.Contains(c, check) || !strings.Contains(c, filter) {
+		t.Errorf("both constraints are written again in the contract file: %s\n%v", c, resp.Diagnostics)
+	}
+}
+
 // TestUnwritableCheck refuses a check whose function SQL is not given.
 func TestUnwritableCheck(t *testing.T) {
 	r := request(t, "postgresql")

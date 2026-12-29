@@ -103,7 +103,8 @@ decisions:
       reader keeps that schema in the mapping. One must question for each
       such schema asks for the namespace, and it blocks `namespace` at each
       entity of the schema. `specarch generate sql` refuses the mapping
-      until a person answers.
+      until a person writes the namespace at the entity and removes the
+      schema from the mapping.
       A file on a meta-model before 1.0.0 has no `namespace`.
     weighs: [QG-1, QG-3]
     satisfies: [SA-160]

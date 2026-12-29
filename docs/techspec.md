@@ -24829,7 +24829,8 @@ cannot be a namespace, and another name would be a guess. So the
 reader keeps that schema in the mapping. One must question for each
 such schema asks for the namespace, and it blocks `namespace` at each
 entity of the schema. `specarch generate sql` refuses the mapping
-until a person answers.
+until a person writes the namespace at the entity and removes the
+schema from the mapping.
 A file on a meta-model before 1.0.0 has no `namespace`.
 
 **Insight:** The namespace says to which part of the system an entity belongs. That is a fact of the design, so each stack must use the same one. A name of a constraint with a dot in it is not valid SQL. So the generator keeps the two parts apart. A view with its entity needs no key of its own, and one rule finds it.

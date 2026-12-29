@@ -2685,4 +2685,4 @@ project on an older snapshot gets its checks, constraints and filtered indexes
 with such text again in a contract migration. A default gets a warning.
 ADR-267 gives the reasons. The cases `generate-sql-text-sqlserver` and
 `generate-sql-text-sqlserver-upgrade` and the tests `TestQuote`,
-`TestDifferUnicodeText` and `TestLiterals` pin it.
+`TestDifferUnicodeText`, `TestDifferUnicodeEscape` and `TestLiterals` pin it.

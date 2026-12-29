@@ -401,7 +401,7 @@ func (g *gen) snapshot() string {
 	if recordsEnumCheck(g.dialect) && g.hasEnumColumn() {
 		s["enumCheck"] = g.enumCheckPattern() // the check that the tables have
 	}
-	if g.dialect == "sqlserver" && holdsUnicode(entities) {
+	if g.dialect == "sqlserver" && entitiesHoldUnicode(entities) {
 		s["unicodeText"] = true // only when there is such text, so a schema without any keeps its snapshot
 	}
 	if views := obj0(g.spec["views"]); len(views) > 0 {
@@ -1151,8 +1151,24 @@ func isASCII(s string) bool {
 	return true
 }
 
-// holdsUnicode reports whether a value of the snapshot holds text with a
-// letter outside ASCII.
+// entitiesHoldUnicode reports whether the SQL of the snapshot's entities holds
+// text with a letter outside ASCII.
+func entitiesHoldUnicode(entities map[string]any) bool {
+	for _, e := range entities {
+		for part, v := range obj0(e) {
+			if part != "constraints" && holdsUnicode(v) {
+				return true
+			}
+		}
+		for _, c := range obj0(obj0(e)["constraints"]) {
+			if constraintHoldsUnicode(obj0(c)) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 func holdsUnicode(v any) bool {
 	switch x := v.(type) {
 	case string:
@@ -1167,6 +1183,21 @@ func holdsUnicode(v any) bool {
 		}
 	}
 	return false
+}
+
+// constraintHoldsUnicode reads the parsed text of a constraint's expression
+// and condition, since they can write a letter as an escape, \u03a9.
+func constraintHoldsUnicode(con map[string]any) bool {
+	for _, k := range []string{"expression", "where"} {
+		if n, errs := expr.Parse(text(con[k])); len(errs) == 0 && nodeHoldsUnicode(n) {
+			return true
+		}
+	}
+	return false
+}
+
+func nodeHoldsUnicode(n *expr.Node) bool {
+	return n != nil && (n.Op == expr.OpText && !isASCII(n.Text) || slices.ContainsFunc(n.Args, nodeHoldsUnicode))
 }
 
 // tableName is the entity's table without its namespace, which the names

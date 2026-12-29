@@ -232,7 +232,7 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 	// row that the table took, so it is a contract step.
 	for _, c := range sortedKeys(cc) {
 		con := obj0(cc[c])
-		if pc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) || !g.lostLetters(text(con["expression"]), text(con["where"])) {
+		if pc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) || !g.unprefixed() || !constraintHoldsUnicode(con) {
 			continue
 		}
 		s.contract = append(s.contract, g.dropConstraint(t, c, text(con["kind"]), g.filteredUnique(con, pp, preq)))
@@ -507,11 +507,14 @@ func newValues(old, cur []string) []string {
 }
 
 // lostLetters reports whether SQL Server may have changed a letter of texts
-// that the last migration wrote: an older generator wrote them without the N
-// prefix.
+// that the last migration wrote.
 func (g *gen) lostLetters(texts ...string) bool {
-	return g.dialect == "sqlserver" && !g.previousUnicodeText && slices.ContainsFunc(texts, func(s string) bool { return !isASCII(s) })
+	return g.unprefixed() && slices.ContainsFunc(texts, func(s string) bool { return !isASCII(s) })
 }
+
+// unprefixed reports whether the last migration is of an older generator,
+// which wrote every text for SQL Server without the N prefix.
+func (g *gen) unprefixed() bool { return g.dialect == "sqlserver" && !g.previousUnicodeText }
 
 // enumShrank reports whether an enum lost a value.
 func enumShrank(prev, cur map[string]any, g *gen) bool {

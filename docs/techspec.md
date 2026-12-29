@@ -24903,7 +24903,8 @@ a changed default to a person, for the same reason.
 
 Context: SQL Server reads the literal 'Ω' through the code page of the
 database. A code page that does not have the letter gives another
-letter. Microsoft says so: "Without the N prefix, the string is
+letter. The source is the page nchar and nvarchar of
+Microsoft. It says: "Without the N prefix, the string is
 converted to the default code page of the database that might not
 recognize certain characters." The columns are NVARCHAR and hold each
 letter. But the text around them held the changed letter. That text is
@@ -24912,11 +24913,12 @@ seed data. So the database refused the right value and
 accepted the wrong one.
 
 Decision: 1. On SQL Server, the generated SQL writes text with a letter outside
-   ASCII as N'Ω'. Text with ASCII letters only stays 'open'. The
-   other engines read a literal in the character set of the
-   connection, so their text does not change.
+   ASCII as N'Ω'. Text with ASCII letters only stays 'open'. This
+   decision is for SQL Server only. The text for the other engines
+   does not change.
 2. The snapshot records `unicodeText: true` when an entity holds such
-   text. A schema without such text keeps its snapshot.
+   text. An expression can write a letter as an escape, such as
+   \u03a9. The SQL holds the letter, so the escape counts too. A schema without such text keeps its snapshot.
 3. A snapshot without the key is of a generator that wrote no prefix.
    The next migration then writes each enum check, check constraint
    and filtered index with such text again. This is a step of the

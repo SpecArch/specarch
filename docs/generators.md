@@ -656,10 +656,10 @@ with a letter outside ASCII is written as `N'Ω'`, in a migration and in
 `seed.sql` (ADR-267). Text with ASCII letters only stays `'open'`. A filtered
 index refuses an `N` text beside a `VARCHAR` column, and every code page has
 the ASCII letters. `snapshot.yaml` records `unicodeText: true` when an entity
-holds such text. With a snapshot that does not record it, the next migration
-writes each enum check, check constraint and filtered index with such text
-again. This is a step of the contract file, with a warning at the entry. The
-step fails while a row holds a value that the new text refuses. A default gets
+holds such text, also where an expression writes the letter as an escape. With
+a snapshot that does not record it, the next migration writes each enum check,
+check constraint and filtered index with such text again. This is a step of
+the contract file, with a warning at the entry. The step fails while a row holds a value that the new text refuses. A default gets
 a warning only: the server gave it a name of its own, so a person sets it
 again in a migration written by hand.
 

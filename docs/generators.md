@@ -628,8 +628,8 @@ the next `NNNN_expand.sql`. What can lose data is the next
 refused with what to do by hand. Examples are a new type, key, default or
 generated default, and a new required column without either.
 
-The check of an enum column accepts only the values as the design writes
-them, so another case and a trailing space are refused on each dialect.
+The check of an enum of plain strings accepts only the values as the design
+writes them, so another case and a trailing space are refused on each dialect.
 PostgreSQL and Oracle compare so with a plain `IN`. MariaDB and SQL Server
 compare under a binary collation, because their usual collations ignore
 case. SQL Server pads trailing spaces in `IN` under every collation, so its
@@ -676,6 +676,7 @@ value:
   one of 100 days or more, or with a fraction of a second
 - a time or an instant with more digits of a second than the column holds
 - a field that is encrypted at rest, since the column holds the ciphertext
+- a number in single precision, which only an override gives, such as `REAL`
 - a column type of an override that this version writes no literal for
 
 `snapshot.yaml` records these checks under `valueChecks`. A field without a

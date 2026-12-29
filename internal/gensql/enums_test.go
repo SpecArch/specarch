@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+
+	"github.com/SpecArch/specarch/internal/typerows"
 )
 
 // shelfField gives the books of the example a field of its own.
@@ -146,6 +148,24 @@ func TestDifferTypedEnumOracleBoolean(t *testing.T) {
 	resp = afterField(t, "oracle", enum, plain, nil)
 	if got := statements(file(resp, "0002_expand.sql")); got != shelfDrop+"\n"+shelfAdd+"shelf_level IN (0, 1));" {
 		t.Errorf("the enum is gone: %q %v", got, resp.Diagnostics)
+	}
+}
+
+// TestSinglePrecision holds the types that an override can give a number and
+// that do not hold 0.1 as the check writes it.
+func TestSinglePrecision(t *testing.T) {
+	for _, c := range []struct {
+		dialect, typ string
+		cannot       bool
+	}{
+		{"postgresql", "REAL", true}, {"postgresql", "DOUBLE PRECISION", false}, {"postgresql", "FLOAT(53)", false},
+		{"sqlserver", "REAL", true}, {"sqlserver", "FLOAT(24)", true}, {"sqlserver", "FLOAT", false}, {"sqlserver", "FLOAT(53)", false},
+		{"mariadb", "FLOAT", true}, {"mariadb", "FLOAT(7,4)", true}, {"mariadb", "FLOAT(53)", false}, {"mariadb", "DOUBLE", false}, {"oracle", "BINARY_DOUBLE", false},
+	} {
+		w := enumWriter{dialect: c.dialect, typ: c.typ, column: columnKind(c.typ), shape: typerows.Shape{Type: "number"}}
+		if l, wrong, cannot := w.literal("0.1"); (cannot != "") != c.cannot || (l == "") != c.cannot || wrong != "" {
+			t.Errorf("%s %s: %q, %q, %q", c.dialect, c.typ, l, wrong, cannot)
+		}
 	}
 }
 

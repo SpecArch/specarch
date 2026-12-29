@@ -110,6 +110,26 @@ func columnKind(typ string) string {
 	return ""
 }
 
+// floatBits is the precision in an override such as FLOAT(53).
+var floatBits = regexp.MustCompile(`^FLOAT ?\(([0-9]+)\)`)
+
+// singlePrecision reports whether a type keeps a number in 32 bits. The idiom
+// has no such type; an override can. FLOAT(25) and more is a double.
+func singlePrecision(dialect, typ string) bool {
+	typ = strings.ToUpper(typ)
+	if dialect == "oracle" {
+		return false
+	}
+	if m := floatBits.FindStringSubmatch(typ); m != nil {
+		bits, err := strconv.Atoi(m[1])
+		return err == nil && bits <= 24
+	}
+	if dialect == "mariadb" {
+		return strings.HasPrefix(typ, "FLOAT")
+	}
+	return typ == "REAL"
+}
+
 // enumWriter writes the values of one enum as literals of its column.
 type enumWriter struct {
 	dialect, column, typ string
@@ -151,6 +171,9 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		f, err := strconv.ParseFloat(v, 64)
 		if err != nil || !enumNumber.MatchString(v) {
 			return "", "is not a number", ""
+		}
+		if singlePrecision(w.dialect, w.typ) {
+			return "", "", "a " + w.typ + " column on " + w.dialect + " holds a number in single precision, so 0.1 in it is not equal to 0.1 in the check"
 		}
 		switch w.dialect {
 		case "sqlserver":

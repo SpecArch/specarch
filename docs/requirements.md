@@ -133,7 +133,7 @@ What the stakeholders said they need, before it was shaped into requirements, an
 | SA-150 | functional | should | accepted | A specification shall describe scenarios. Each tells one case as an ordered sequence of steps across the operations, requirements, entity changes and tests that its design defines. Each is for one stakeholder and under one topic. Alternative and failure branches are steps under a condition. specarch validate shall check every name that a scenario gives. It shall warn of a requirement of priority must that no scenario names. The requirements, technical specification and traceability documents shall show the scenarios by topic, with a sequence diagram. They shall trace requirements to scenarios and back. |
 | SA-159 | functional | must | accepted | A specification shall hold its working principles in one section, principles. Each rule of a principle shall say how the design follows it and what it means for the code. It shall name the program, the test or the review that checks it. specarch validate shall report a rule that lacks one of them. The technical specification shall show the principles near its start as one table. The brief of a work package and the handover document shall show what the rules mean for the code. |
 | SA-160 | functional | must | accepted | An entity shall be able to name the namespace in which its table stands. The generated SQL, the entity diagram and the documents shall write the table with its namespace. The first migration that needs a namespace shall create it where the engine lets a migration do so. |
-| SA-161 | functional | must | accepted | The generated database shall accept in an enum column only the values as the design writes them. It shall refuse another case and a trailing space on each SQL dialect. The generated SQL shall keep each letter of a text value. |
+| SA-161 | functional | must | accepted | The generated database shall accept in an enum column only the values of the enum. In an enum of plain strings it shall refuse another case and a trailing space on each SQL dialect. The generated SQL shall keep each letter of a text value. |
 | SA-146 | functional | must | accepted | specarch validate shall warn, in both builds, about seven design weaknesses that a specification shows before code exists. It shall warn at the element to change and in the problems file. The seven are object_unscoped, internal_key_exposed, refusal_reveals_record, query_from_caller, duties_unseparated, secret_unprotected and audit_not_append_only. A specification shall be able to say what these rules read. It can name the security controls that a requirement asks for (separationOfDuties, auditTrail). It can say that an entity's records are appendOnly, and that a field is hashed at rest. It can say how long a secret setting's value is used (rotation). |
 | SA-147 | functional | must | accepted | The problems file's SARIF log shall list each design security rule under tool.driver.rules, tagged with properties.tags [security]. The rule id shall stay the same from release to release. So a tool that reads the log beside its findings in the code groups and cites them. |
 | SA-7 | functional | must | accepted | specarch document and specarch generate shall write only into the folder the target owns, and with --check shall fail when the committed output differs. |
@@ -1398,13 +1398,13 @@ Acceptance criteria:
 
 ### SA-161
 
-The generated database shall accept in an enum column only the values as the design writes them. It shall refuse another case and a trailing space on each SQL dialect. The generated SQL shall keep each letter of a text value.
+The generated database shall accept in an enum column only the values of the enum. In an enum of plain strings it shall refuse another case and a trailing space on each SQL dialect. The generated SQL shall keep each letter of a text value.
 
 Kind: functional; priority: must; status: accepted; verified by test; refines NEED-1, NEED-6.
 
 Acceptance criteria:
 
-- The database refuses a value in another case on PostgreSQL, SQL Server, Oracle and MariaDB. It also refuses a value that ends in a space, where the column can hold the space.
+- In an enum of plain strings, the database refuses a value in another case on PostgreSQL, SQL Server, Oracle and MariaDB. It also refuses a value that ends in a space, where the column can hold the space.
 - A MariaDB or SQL Server project with an older snapshot gets the new check in a contract migration. A warning stands at the field.
 - That migration is refused until destructive is true in the sql target's settings.
 - A list of enum values has no check of its words, and the documentation says so.

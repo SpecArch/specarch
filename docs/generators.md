@@ -637,10 +637,18 @@ check also refuses a value that ends in a space. The column is as wide as
 the longest value of the enum. A space after that value does not fit.
 PostgreSQL, MariaDB and SQL Server cut the space and store the value of the
 enum. Oracle refuses the row. A list of enum values has no check of its words on any dialect,
-so the code that writes the list checks each of them. A snapshot of
-type-rendering before 1.4.2 on MariaDB or SQL Server gets the new check in a
+so the code that writes the list checks each of them.
+
+On MariaDB and SQL Server, `snapshot.yaml` records the check of an enum
+column under `enumCheck`. A snapshot without it has the plain `IN`. A check
+that differs from the recorded one, and is not the plain `IN`, is written in a
 contract migration, with a warning at the field. That step fails while a row
-holds a value in another case or with a trailing space.
+holds a value that the new check refuses. When the same run adds a value, the
+expand file writes the old check again over the old and the new values, so the
+column accepts the new value before the contract file runs. An override that
+keeps the plain `IN` gets no step, and a later run without the override writes
+it. A snapshot without the record, in a project whose override gives the
+types, gets no step, and a warning says so.
 
 An entity with a `namespace` has its table in it, and each statement names the
 table in full, as `lending.loans` (ADR-265). The names of its constraints,

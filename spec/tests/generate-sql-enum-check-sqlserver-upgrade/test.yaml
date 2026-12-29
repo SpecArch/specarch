@@ -4,5 +4,5 @@ level: system
 scenario: golden
 given: "a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the enum has a value more than the snapshot holds; the sql target set to sqlserver with destructive true; specarch-gen-sql built from this repository on PATH"
 when: "generate sql is run with --unapproved"
-then: "the check whose values changed is dropped in 0002_expand.sql and added with a binary collation and no trailing space in 0003_contract.sql; the other check is dropped and added in 0003_contract.sql; each field has a warning; the snapshot is of type-rendering 1.4.2; it exits 0"
+then: "the check whose values changed is dropped in 0002_expand.sql and written again there as the plain IN over the old and the new values; 0003_contract.sql drops it and adds it with a binary collation and no trailing space; the other check is dropped and added in 0003_contract.sql; each field has a warning; the snapshot is of type-rendering 1.4.2; it exits 0"
 verifies: [SA-161]

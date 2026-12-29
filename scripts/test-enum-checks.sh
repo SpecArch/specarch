@@ -181,6 +181,15 @@ for engine in "${engines[@]}"; do
 	database "$engine" older || { fail "$engine: no database"; continue; }
 	for file in "$work/$engine-upgrade"/migrations/0*.sql; do
 		apply "$engine" "$file" || break
+		# Between an expand and a contract file the column still has a
+		# check, which takes a value that the run added.
+		case $file in
+		*/0001_expand.sql) ;;
+		*_expand.sql)
+			try "$engine" refuse "'lost'" "'web'"
+			try "$engine" accept "'closed'" "'web'"
+			;;
+		esac
 	done
 	words "$engine"
 done

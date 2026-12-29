@@ -112,21 +112,22 @@ func Decode(data []byte) (*Request, error) {
 var Dialects = map[string]bool{"postgresql": true, "sqlserver": true, "oracle": true, "mariadb": true}
 
 type gen struct {
-	warnings []Diagnostic // what a dialect cannot write, reported and written around
-	spec     map[string]any
-	impl     Implementation
-	owned    ownership.Owned // elements another stakeholder owns, which get no statement
-	dialect  string
-	idioms   map[string]Idiom
-	diags    []Diagnostic
-	root     string
-	rows     []typerows.Row
-	defaults map[string]string
-	version  string         // of type-rendering
-	previous string         // the type-rendering version of the last migration's snapshot, while diffing
-	original map[string]any // the entities as the design writes them, before their value objects are written out
-	problems []mark.Problem
-	placed   map[string][]mark.Problem // the problems marked at each table, column and view, by pointer
+	warnings          []Diagnostic // what a dialect cannot write, reported and written around
+	spec              map[string]any
+	impl              Implementation
+	owned             ownership.Owned // elements another stakeholder owns, which get no statement
+	dialect           string
+	idioms            map[string]Idiom
+	diags             []Diagnostic
+	root              string
+	rows              []typerows.Row
+	defaults          map[string]string
+	version           string         // of type-rendering
+	previous          string         // the type-rendering version of the last migration's snapshot, while diffing
+	previousEnumCheck string         // the enum check that snapshot records, empty when it records none
+	original          map[string]any // the entities as the design writes them, before their value objects are written out
+	problems          []mark.Problem
+	placed            map[string][]mark.Problem // the problems marked at each table, column and view, by pointer
 }
 
 // Generate writes the migrations of a request.
@@ -350,6 +351,34 @@ func names(r map[string]any) map[string]string {
 	return out
 }
 
+// overridden reports whether an override of the project gives a part of an
+// idiom for a stack, in place of the shipped one.
+func (g *gen) overridden(idiom, part, stack string) bool {
+	i, ok := g.idioms[idiom]
+	if !ok || i.Override == nil {
+		return false
+	}
+	ov := obj0(i.Override["overrides"])
+	replaces := ov["whole"] == true
+	for _, p := range list(ov["parts"]) {
+		replaces = replaces || text(p) == part
+	}
+	_, ok = obj(obj0(obj0(obj0(i.Override["parts"])[part])["stack"])[stack])
+	return replaces && ok
+}
+
+// hasEnumColumn reports whether a field of an entity is an enum.
+func (g *gen) hasEnumColumn() bool {
+	for _, e := range obj0(g.spec["entities"]) {
+		for _, f := range obj0(obj0(e)["properties"]) {
+			if len(g.enumValues(obj0(f))) > 0 {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // snapshot is the part of the specification the schema is made from, with
 // the dialect and the type-rendering version, as YAML with sorted keys.
 func (g *gen) snapshot() string {
@@ -362,6 +391,9 @@ func (g *gen) snapshot() string {
 		enums[name] = keep(obj0(e), map[string]any{"type": true, "enum": true})
 	}
 	s := map[string]any{"dialect": g.dialect, "typeRendering": g.version, "entities": entities, "enums": enums, "mappings": tableMappings(g.impl)}
+	if recordsEnumCheck(g.dialect) && g.hasEnumColumn() {
+		s["enumCheck"] = g.enumCheckPattern() // the check that the tables have
+	}
 	if views := obj0(g.spec["views"]); len(views) > 0 {
 		kept := map[string]any{}
 		for name, v := range views {

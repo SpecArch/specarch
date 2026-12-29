@@ -4397,7 +4397,7 @@ Scenario: golden; level: system; verifies SA-161.
 
 - Given: a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the sql target set to mariadb with destructive true; specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
-- Then: it writes 0002_contract.sql, which drops each check and adds it again with the value converted to utf8mb4 under utf8mb4_nopad_bin, warns at each field that a row with another case or a trailing space makes the step fail, writes the snapshot again at type-rendering 1.4.2, and exits 0
+- Then: it writes 0002_contract.sql, which drops each check and adds it again with the value converted to utf8mb4 under utf8mb4_nopad_bin, warns at each field that a row with another case or a trailing space makes the step fail, writes the snapshot again at type-rendering 1.4.2 with the check that it records, and exits 0
 
 #### generate-sql-enum-check-sqlserver-upgrade
 
@@ -4405,7 +4405,7 @@ Scenario: golden; level: system; verifies SA-161.
 
 - Given: a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the enum has a value more than the snapshot holds; the sql target set to sqlserver with destructive true; specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
-- Then: the check whose values changed is dropped in 0002_expand.sql and added with a binary collation and no trailing space in 0003_contract.sql; the other check is dropped and added in 0003_contract.sql; each field has a warning; the snapshot is of type-rendering 1.4.2; it exits 0
+- Then: the check whose values changed is dropped in 0002_expand.sql and written again there as the plain IN over the old and the new values; 0003_contract.sql drops it and adds it with a binary collation and no trailing space; the other check is dropped and added in 0003_contract.sql; each field has a warning; the snapshot is of type-rendering 1.4.2; it exits 0
 
 #### generate-sql-enum-check-upgrade-refused
 

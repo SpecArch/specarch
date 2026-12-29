@@ -103,7 +103,7 @@ contract:
     check: document
     why: The native enum types of PostgreSQL and MariaDB make renaming or removing a value a change of the column's type; text with a check constraint changes with one constraint.
   enum-exact-value:
-    statement: The check of an enum column accepts only the values as the design writes them. It refuses another case and a trailing space on every SQL stack. A list of enum values is the exception. No SQL stack has a check of the words in a list, so the code that writes the list checks each of them.
+    statement: The check of an enum column accepts only the values as the design writes them. It refuses another case and a trailing space on every SQL stack. A space after the longest value of the enum does not fit the column, so PostgreSQL, MariaDB and SQL Server cut it and store the value, and Oracle refuses the row. A list of enum values has no check of its words on any SQL stack, so the code that writes the list checks each of them.
     check: document
     why: A comparison under the collation of the column follows the database, not the design. MariaDB's usual collations ignore case and pad trailing spaces. SQL Server pads trailing spaces under every collation, and its usual collations ignore case. A check of each word of a list needs a subquery over the list, which a check constraint of SQL Server cannot hold.
   oracle-varchar2:

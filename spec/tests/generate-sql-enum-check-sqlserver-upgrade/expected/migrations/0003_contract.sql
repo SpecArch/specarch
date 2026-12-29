@@ -5,4 +5,6 @@ ALTER TABLE loan DROP CONSTRAINT ck_loan_channel;
 
 ALTER TABLE loan ADD CONSTRAINT ck_loan_channel CHECK (channel COLLATE Latin1_General_100_BIN2 IN ('desk', 'web') AND channel NOT LIKE '% ');
 
+ALTER TABLE loan DROP CONSTRAINT ck_loan_status;
+
 ALTER TABLE loan ADD CONSTRAINT ck_loan_status CHECK (status COLLATE Latin1_General_100_BIN2 IN ('open', 'returned', 'closed') AND status NOT LIKE '% ');

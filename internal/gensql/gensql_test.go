@@ -321,6 +321,150 @@ func TestDifferEnum(t *testing.T) {
 	}
 }
 
+// enumRequest is a run on mariadb after the migration that wrote a snapshot.
+// A check other than "" is the enum row's, in an override of the project.
+func enumRequest(t *testing.T, snap File, check string) *Request {
+	t.Helper()
+	r := request(t, "mariadb", snap, File{Path: "0001_expand.sql", Content: "..."})
+	r.Implementations[0].Settings = map[string]any{"destructive": true}
+	if check != "" {
+		overrideEnumCheck(t, r, check)
+	}
+	return r
+}
+
+func overrideEnumCheck(t *testing.T, r *Request, check string) {
+	t.Helper()
+	for i, idiom := range r.Implementations[0].Idioms {
+		if idiom.Name != "type-rendering" {
+			continue
+		}
+		data, err := json.Marshal(obj0(obj0(obj0(idiom.Content["parts"])["types"])["stack"])["mariadb"])
+		if err != nil {
+			t.Fatal(err)
+		}
+		var rows map[string]any
+		if err := json.Unmarshal(data, &rows); err != nil {
+			t.Fatal(err)
+		}
+		for _, row := range list(rows["rows"]) {
+			if obj0(row)["enum"] == true {
+				obj0(row)["check"] = check
+			}
+		}
+		r.Implementations[0].Idioms[i].Override = map[string]any{
+			"overrides": map[string]any{"parts": []any{"types"}},
+			"parts":     map[string]any{"types": map[string]any{"stack": map[string]any{"mariadb": rows}}},
+		}
+		return
+	}
+	t.Fatal("the example uses no type-rendering")
+}
+
+// olderSnapshot is a mariadb snapshot as type-rendering 1.4.1 wrote it, with
+// no record of the check of an enum.
+func olderSnapshot(t *testing.T) File {
+	t.Helper()
+	snap := firstSnapshot(t, "mariadb")
+	var lines []string
+	for _, l := range strings.Split(snap.Content, "\n") {
+		switch {
+		case strings.HasPrefix(l, "enumCheck:"):
+			continue
+		case strings.HasPrefix(l, "typeRendering:"):
+			l = "typeRendering: 1.4.1"
+		}
+		lines = append(lines, l)
+	}
+	snap.Content = strings.Join(lines, "\n")
+	return snap
+}
+
+func loanStatuses(r *Request, values ...any) {
+	r.Specification["enums"].(map[string]any)["LoanStatus"].(map[string]any)["enum"] = values
+}
+
+const (
+	plainLoanCheck  = "ADD CONSTRAINT ck_loans_status CHECK (status IN ("
+	exactLoanCheck  = "ADD CONSTRAINT ck_loans_status CHECK (CONVERT(status USING utf8mb4) COLLATE utf8mb4_nopad_bin IN ("
+	dropLoanCheck   = "ALTER TABLE loans DROP CONSTRAINT ck_loans_status;"
+	binaryEnumCheck = "BINARY {column} IN ({values})"
+)
+
+// TestDifferEnumCheck takes a table of an older generator to the exact check,
+// with the values it has and with a value more or less.
+func TestDifferEnumCheck(t *testing.T) {
+	old := olderSnapshot(t)
+
+	resp := Generate(enumRequest(t, old, ""))
+	if e, c := file(resp, "0002_expand.sql"), file(resp, "0002_contract.sql"); strings.Contains(e, "ck_loans_status") || !strings.Contains(c, dropLoanCheck) || !strings.Contains(c, exactLoanCheck) {
+		t.Errorf("the old check holds until the contract file:\nexpand %s\ncontract %s\n%v", e, c, resp.Diagnostics)
+	}
+
+	r := enumRequest(t, old, "")
+	loanStatuses(r, "open", "overdue", "returned", "lost", "damaged")
+	resp = Generate(r)
+	if e := file(resp, "0002_expand.sql"); !strings.Contains(e, dropLoanCheck) || !strings.Contains(e, plainLoanCheck+"'open', 'overdue', 'returned', 'lost', 'damaged'));") {
+		t.Errorf("a new value needs a check in the expand file: %s %v", e, resp.Diagnostics)
+	}
+	if c := file(resp, "0003_contract.sql"); !strings.Contains(c, dropLoanCheck) || !strings.Contains(c, exactLoanCheck) {
+		t.Errorf("the contract file has no exact check: %q", c)
+	}
+
+	r = enumRequest(t, old, "")
+	loanStatuses(r, "open", "overdue", "returned")
+	resp = Generate(r)
+	if e, c := file(resp, "0002_expand.sql"), file(resp, "0002_contract.sql"); strings.Contains(e, "ck_loans_status") || !strings.Contains(c, dropLoanCheck) || !strings.Contains(c, exactLoanCheck+"'open', 'overdue', 'returned'));") {
+		t.Errorf("a removed value waits for the contract file:\nexpand %s\ncontract %s\n%v", e, c, resp.Diagnostics)
+	}
+}
+
+// TestDifferEnumCheckOverride keeps track of the check that a table has
+// through an override of the enum row.
+func TestDifferEnumCheckOverride(t *testing.T) {
+	old := olderSnapshot(t)
+
+	// An override that keeps the plain IN gets no step, and the snapshot
+	// records it. Without the override, the next run writes the step.
+	resp := Generate(enumRequest(t, old, plainEnumCheck))
+	if file(resp, "0002_expand.sql")+file(resp, "0002_contract.sql") != "" {
+		t.Errorf("a plain override gets no migration: %v", resp.Files)
+	}
+	kept := File{Path: SnapshotName, Content: file(resp, SnapshotName)}
+	if !strings.Contains(kept.Content, "enumCheck: "+plainEnumCheck) && !strings.Contains(kept.Content, "enumCheck: '"+plainEnumCheck+"'") {
+		t.Fatalf("the snapshot does not record the plain check:\n%s", kept.Content)
+	}
+	resp = Generate(enumRequest(t, kept, ""))
+	if c := file(resp, "0002_contract.sql"); !strings.Contains(c, dropLoanCheck) || !strings.Contains(c, exactLoanCheck) {
+		t.Errorf("the override taken away writes no exact check: %s %v", c, resp.Diagnostics)
+	}
+
+	// A snapshot with the exact check gets nothing more.
+	resp = Generate(enumRequest(t, firstSnapshot(t, "mariadb"), ""))
+	if file(resp, "0002_expand.sql")+file(resp, "0002_contract.sql") != "" {
+		t.Errorf("a second run writes no migration: %v %v", resp.Files, resp.Diagnostics)
+	}
+
+	// An override that may have compared exactly already needs no
+	// destructive step, and the person hears of it.
+	r := enumRequest(t, old, binaryEnumCheck)
+	r.Implementations[0].Settings = nil
+	resp = Generate(r)
+	if file(resp, "0002_expand.sql")+file(resp, "0002_contract.sql") != "" {
+		t.Errorf("an exact override gets no migration: %v %v", resp.Files, resp.Diagnostics)
+	}
+	warned := false
+	for _, d := range resp.Diagnostics {
+		if d.Severity == "error" {
+			t.Errorf("an exact override needs no destructive: true: %s", d.Message)
+		}
+		warned = warned || strings.Contains(d.Message, "does not record the check of status")
+	}
+	if !warned {
+		t.Errorf("no warning of the unrecorded check: %v", resp.Diagnostics)
+	}
+}
+
 // TestUnwritableCheck refuses a check whose function SQL is not given.
 func TestUnwritableCheck(t *testing.T) {
 	r := request(t, "postgresql")

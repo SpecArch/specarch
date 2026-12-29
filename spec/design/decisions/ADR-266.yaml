@@ -14,6 +14,7 @@ decisions:
       case. PostgreSQL refuses both. Oracle compares by code point unless
       its settings say otherwise. The design allows only the values that it
       writes.
+    # specarch-problem: warning: writing_standard: the text breaks the writing standard ste: sentence 13 has 26 words, more than 25 for a description; sentence 18 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-266.yaml#/decisions/ADR-266/decision]
     decision: |
       1. On MariaDB the check is `CONVERT(status USING utf8mb4) COLLATE
          utf8mb4_nopad_bin IN (...)`. That collation compares code points and
@@ -26,12 +27,18 @@ decisions:
       4. The column keeps the collation of the database. Only the check names
          one, so a sort and a comparison in a query stay as they were.
       5. The type-rendering idiom holds the checks, from version 1.4.2.
-      6. A snapshot of an older version on MariaDB or SQL Server gets the
-         new check in a contract migration. The target's settings must allow
-         it (ADR-029). The step fails while a row holds such a value, and a
-         warning at the field says so. The old check stays until that step.
-         When the values changed in the same run, the expand migration drops
-         the old check.
+      6. On MariaDB and SQL Server the snapshot records the check of the
+         enum row under `enumCheck`. A snapshot without the key has the plain
+         `IN`. When the recorded check differs from the check now, and the
+         check now is not the plain `IN`, the new check goes into a contract
+         migration. The target's settings must allow it (ADR-029). The step
+         fails while a row holds a value that it refuses, and a warning at the
+         field says so. The old check stays until that step. Where the same
+         run adds a value to the enum, the expand migration writes the old
+         check again over the old and the new values.
+         A snapshot without the key, in a project whose override gives the
+         types, gets no step and a warning, because the table may have that
+         check already.
       7. A list of enum values has no check of its words. A check of each
          word needs a subquery over the list, and a check constraint of
          SQL Server cannot hold one. The idiom and `docs/generators.md` say
@@ -39,7 +46,8 @@ decisions:
       8. The word that is longer than its column is not the check's matter.
          A space after the longest value does not fit. PostgreSQL, MariaDB
          and SQL Server cut it and store the value of the enum. Oracle
-         refuses the row.
+         refuses the row. The owner accepts this: no wrong value is stored,
+         and a wider column would change the type of each enum column.
     why: |
       The rule is the constraint's, so only the check names a collation. A
       step that refuses values that the database took before is a contract

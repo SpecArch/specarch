@@ -6,7 +6,7 @@ Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 8 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
+**Problems:** 9 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -24835,12 +24835,18 @@ Decision: 1. On MariaDB the check is `CONVERT(status USING utf8mb4) COLLATE
 4. The column keeps the collation of the database. Only the check names
    one, so a sort and a comparison in a query stay as they were.
 5. The type-rendering idiom holds the checks, from version 1.4.2.
-6. A snapshot of an older version on MariaDB or SQL Server gets the
-   new check in a contract migration. The target's settings must allow
-   it (ADR-029). The step fails while a row holds such a value, and a
-   warning at the field says so. The old check stays until that step.
-   When the values changed in the same run, the expand migration drops
-   the old check.
+6. On MariaDB and SQL Server the snapshot records the check of the
+   enum row under `enumCheck`. A snapshot without the key has the plain
+   `IN`. When the recorded check differs from the check now, and the
+   check now is not the plain `IN`, the new check goes into a contract
+   migration. The target's settings must allow it (ADR-029). The step
+   fails while a row holds a value that it refuses, and a warning at the
+   field says so. The old check stays until that step. Where the same
+   run adds a value to the enum, the expand migration writes the old
+   check again over the old and the new values.
+   A snapshot without the key, in a project whose override gives the
+   types, gets no step and a warning, because the table may have that
+   check already.
 7. A list of enum values has no check of its words. A check of each
    word needs a subquery over the list, and a check constraint of
    SQL Server cannot hold one. The idiom and `docs/generators.md` say
@@ -24848,12 +24854,15 @@ Decision: 1. On MariaDB the check is `CONVERT(status USING utf8mb4) COLLATE
 8. The word that is longer than its column is not the check's matter.
    A space after the longest value does not fit. PostgreSQL, MariaDB
    and SQL Server cut it and store the value of the enum. Oracle
-   refuses the row.
+   refuses the row. The owner accepts this: no wrong value is stored,
+   and a wider column would change the type of each enum column.
 
 Consequences: The first migration of each specification with an enum on MariaDB or
 SQL Server has a longer check. A project on an older snapshot sets
 `destructive: true` for one run, and corrects its rows before the
 contract migration.
+
+**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 13 has 26 words, more than 25 for a description; sentence 18 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-266.yaml#/decisions/ADR-266/decision]
 
 **Insight:** The rule is the constraint's, so only the check names a collation. A step that refuses values that the database took before is a contract step, as a removed enum value is.
 
@@ -25402,8 +25411,8 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | generate-sql-0-3-rows | command generate | system | golden | a specification on 0.3 with a caller of two properties, two roles whose rows rules limit Loan, one by the member's identifier and one by the organisation and a boolean field, and a third role holding loans.read with no rule; an implementation file in Go with a PostgreSQL sql target that maps one caller property to its own expression and one role to its own database role; specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes 0001_expand.sql with the loans table, row security enabled and not forced, so that the owner reaches every row, and one policy per role: the rules with the mapped property read as mapped and the other from the setting named after it, an empty setting read as NULL, and the role with no rule under a policy holding for every row, so that it reaches the table whole; the mapped role under its database role and the other under its own name with underscores; writes the snapshot with the policies, and exits 0 |
 | generate-sql-0-3-rows-changed | command generate | system | golden | the specification of generate-sql-0-3-rows with its first migration and snapshot in the output folder, the member's rule now also keeping archived loans out and the desk staff's rule gone; specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes 0002_expand.sql, which drops and creates the member's policy with the new condition and replaces the desk staff's policy with one holding for every row, since a role with no rule reaches the table whole, leaves row security on since a rule remains, writes the snapshot again, and exits 0 |
 | generate-sql-0-3-rows-mariadb | command generate | system | golden | the specification of generate-sql-0-3-rows with its sql target on MariaDB; specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes 0001_expand.sql with the loans table and no policy, a comment at the table for each rule saying MariaDB has no row security policy this version writes, warns once per rule at the rule, keeps the snapshot without policies, and exits 0 |
-| generate-sql-enum-check-mariadb-upgrade | command generate | system | golden | a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the sql target set to mariadb with destructive true; specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes 0002_contract.sql, which drops each check and adds it again with the value converted to utf8mb4 under utf8mb4_nopad_bin, warns at each field that a row with another case or a trailing space makes the step fail, writes the snapshot again at type-rendering 1.4.2, and exits 0 |
-| generate-sql-enum-check-sqlserver-upgrade | command generate | system | golden | a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the enum has a value more than the snapshot holds; the sql target set to sqlserver with destructive true; specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | the check whose values changed is dropped in 0002_expand.sql and added with a binary collation and no trailing space in 0003_contract.sql; the other check is dropped and added in 0003_contract.sql; each field has a warning; the snapshot is of type-rendering 1.4.2; it exits 0 |
+| generate-sql-enum-check-mariadb-upgrade | command generate | system | golden | a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the sql target set to mariadb with destructive true; specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes 0002_contract.sql, which drops each check and adds it again with the value converted to utf8mb4 under utf8mb4_nopad_bin, warns at each field that a row with another case or a trailing space makes the step fail, writes the snapshot again at type-rendering 1.4.2 with the check that it records, and exits 0 |
+| generate-sql-enum-check-sqlserver-upgrade | command generate | system | golden | a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the enum has a value more than the snapshot holds; the sql target set to sqlserver with destructive true; specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | the check whose values changed is dropped in 0002_expand.sql and written again there as the plain IN over the old and the new values; 0003_contract.sql drops it and adds it with a binary collation and no trailing space; the other check is dropped and added in 0003_contract.sql; each field has a warning; the snapshot is of type-rendering 1.4.2; it exits 0 |
 | generate-sql-enum-check-upgrade-refused | command generate | system | red | the project of generate-sql-enum-check-mariadb-upgrade with no destructive in the sql target's settings, and its first migration and snapshot of type-rendering 1.4.1 in the output folder | generate sql is run with --unapproved | it writes no file, says at each column that the change would refuse another case and a trailing space and needs destructive true for the run, and exits 1 |
 | generate-sql-estate-reference | command generate | system | golden | an estate of two modules, the loans module whose entity has a field typed by the customer registry's schema and one typed by its enum through a dependency, and keeps a customer's key through a many-to-one relation to the registry's entity, an implementation file in Go whose sql target is PostgreSQL, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved and --estate naming the estate file, on the loans module | it writes the loans table with the schema's parts as columns typed and checked from the registry's schema and enum, the enum's column checked against its values, the key's column with no foreign key and the comment naming the registry, and snapshot.yaml beside it, and exits 0 |
 | generate-sql-estate-reference-chain | command generate | system | golden | an estate of three modules, the loans module whose entity has a field typed by the customer registry's schema Address, whose street is typed through the registry's own dependency streets by the places module's schema Street, loans declaring no dependency on places, an implementation file in Go whose sql target is PostgreSQL, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved and --estate naming the estate file, on the loans module | it writes the loans table with Street's parts as columns under the address's, typed from the places module's schema, the check that a street name is given with any part of the address, and snapshot.yaml beside it, and exits 0 |

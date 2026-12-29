@@ -3,12 +3,14 @@ package gensql
 import (
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
 
 	"github.com/SpecArch/specarch/internal/mark"
 	"github.com/SpecArch/specarch/internal/ownership"
+	"github.com/SpecArch/specarch/internal/typerows"
 )
 
 // The differ: what changed between the snapshot of the last migration and
@@ -51,6 +53,7 @@ func (g *gen) diff(prevText string) *steps {
 		return nil
 	}
 	g.previous = text(prev["typeRendering"])
+	g.previousEnumCheck = text(prev["enumCheck"])
 	s := &steps{}
 	pe, ce := obj0(prev["entities"]), obj0(cur["entities"])
 	pm, cm := obj0(prev["mappings"]), obj0(cur["mappings"])
@@ -297,34 +300,69 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			s.remove(g.alterType(ft, col, newTyp, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
 		}
 	}
-	// The snapshot keeps the values of an enum and not its check, so both
-	// checks above are rendered by today's rows. Before 1.4.2 the check of an
-	// enum on MariaDB and SQL Server was the plain IN, which also accepts
-	// another case and a trailing space (BUG-097). A project that stays at an
-	// older version, or keeps the plain IN in an override, gets no step.
-	stale := (g.dialect == "mariadb" || g.dialect == "sqlserver") && len(g.enumValues(specField)) > 0 &&
-		versionBefore(g.previous, "1.4.2") && !versionBefore(g.version, "1.4.2") &&
-		oldCheck != "" && newCheck != "" && !strings.HasPrefix(newCheck, col+" IN (")
-	if oldCheck != newCheck || stale {
+	// The check of an enum on MariaDB and SQL Server compares the words as
+	// the design writes them from 1.4.2. The snapshot records that check, so
+	// the old one is rendered as the table has it, and a project whose
+	// override keeps the plain IN gets the new check when it takes the
+	// override away.
+	stale, recorded := false, ""
+	if newCheck != "" && len(g.enumValues(specField)) > 0 && recordsEnumCheck(g.dialect) {
+		recorded = g.previousEnumCheck
+		switch {
+		case recorded == "" && g.overridden("type-rendering", "types", g.dialect):
+			// Which check the table has is not known: an override that was
+			// there before the record may compare exactly already.
+			g.warn(at+"/properties/"+f, "the last migration's snapshot does not record the check of %s on %s, and an override of this project gives the types, so the table is taken to have the check of today's rows; if it has another check, write it again in a migration of your own", col, g.dialect)
+		case recorded == "":
+			recorded = plainEnumCheck // the shipped check before 1.4.2 (BUG-097)
+		}
+		if recorded != "" {
+			oldCheck = enumCheck(recorded, col, g.enumValues(prevShape))
+			now := g.enumCheckPattern()
+			stale = recorded != now && now != plainEnumCheck
+		}
+	}
+	if oldCheck != newCheck {
 		ck := "ck_" + tn + "_" + col
+		add := func(check string) string {
+			return fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT %s CHECK (%s)", ft, ck, check)
+		}
+		drop := ""
 		if oldCheck != "" {
-			drop := g.dropConstraint(t, ck, "check", false)
-			if stale && oldCheck == newCheck {
-				s.contract = append(s.contract, drop) // the old check holds until the new one is added
-			} else {
+			drop = g.dropConstraint(t, ck, "check", false)
+		}
+		switch {
+		case stale:
+			// The check refuses values that the database took before, so it
+			// is a contract step. The old check holds until then. Where a
+			// value is new, the expand file lets it in with a check of the
+			// old form over the old and the new values.
+			if values, added := unionValues(g.enumValues(prevShape), g.enumValues(specField)); added {
+				s.add(drop)
+				s.add(add(enumCheck(recorded, col, values)))
+			}
+			s.contract = append(s.contract, drop)
+			what := "compare the values of " + col + " of " + ft + " as the design writes them"
+			differs := "differs from the check now"
+			if recorded == plainEnumCheck {
+				what = "refuse another case and a trailing space in " + col + " of " + ft
+				differs = "also accepts a value in another case or with a trailing space"
+			}
+			if enumShrank(prevShape, specField, g) {
+				what += ", and allow fewer values in it"
+			}
+			s.remove(add(newCheck), what)
+			g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose check of %s on %s %s; this migration writes the check again in the contract file, and that step fails while a row holds a value that the new check refuses, so correct those rows first", orUnknown(g.previous), col, g.dialect, differs)
+		default:
+			if drop != "" {
 				s.add(drop)
 			}
-		}
-		if newCheck != "" {
-			stmt := fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT %s CHECK (%s)", ft, ck, newCheck)
 			switch {
-			case stale:
-				s.remove(stmt, "refuse another case and a trailing space in "+col+" of "+ft)
-				g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose check of %s on %s also accepts a value in another case or with a trailing space; this migration writes the check again in the contract file, and that step fails while a row holds such a value, so correct those rows first", orUnknown(g.previous), col, g.dialect)
+			case newCheck == "":
 			case enumShrank(prevShape, specField, g):
-				s.remove(stmt, "allow fewer values in "+col+" of "+ft)
+				s.remove(add(newCheck), "allow fewer values in "+col+" of "+ft)
 			default:
-				s.add(stmt)
+				s.add(add(newCheck))
 			}
 		}
 	}
@@ -354,6 +392,41 @@ func wider(prev, cur map[string]any) bool {
 		return false
 	}
 	return n(cur, "maxLength") >= n(prev, "maxLength") && n(cur, "precision") >= n(prev, "precision")
+}
+
+// plainEnumCheck is the check of an enum that compares under the collation
+// of the column.
+const plainEnumCheck = "{column} IN ({values})"
+
+// recordsEnumCheck reports whether a snapshot records the check of an enum:
+// on the dialects whose plain check follows the collation of the database.
+func recordsEnumCheck(dialect string) bool { return dialect == "mariadb" || dialect == "sqlserver" }
+
+// enumCheckPattern is the check of the row that renders an enum now.
+func (g *gen) enumCheckPattern() string {
+	row, _ := typerows.Match(typerows.ShapeOf(map[string]any{"type": "string", "enum": []any{"a"}}), g.rows)
+	return row.Check
+}
+
+// enumCheck writes a check pattern for a column and its values.
+func enumCheck(pattern, col string, values []string) string {
+	var quoted []string
+	for _, v := range values {
+		quoted = append(quoted, quote(v))
+	}
+	return strings.NewReplacer("{column}", col, "{values}", strings.Join(quoted, ", ")).Replace(pattern)
+}
+
+// unionValues is the old values with the new ones after them, and whether
+// there is a new one.
+func unionValues(old, cur []string) ([]string, bool) {
+	out := append([]string{}, old...)
+	for _, v := range cur {
+		if !slices.Contains(out, v) {
+			out = append(out, v)
+		}
+	}
+	return out, len(out) > len(old)
 }
 
 // enumShrank reports whether an enum lost a value.

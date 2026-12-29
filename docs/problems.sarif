@@ -19,12 +19,46 @@
             },
             {
               "id": "unheard"
+            },
+            {
+              "id": "writing_standard"
             }
           ]
         }
       },
       "columnKind": "unicodeCodePoints",
       "results": [
+        {
+          "ruleId": "writing_standard",
+          "kind": "fail",
+          "level": "warning",
+          "message": {
+            "text": "the text breaks the writing standard ste: sentence 13 has 26 words, more than 25 for a description; sentence 18 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "../spec/design/decisions/ADR-266.yaml",
+                  "uriBaseId": "PROBLEMSDIR"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 15
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "/decisions/ADR-266/decision",
+                  "kind": "element"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "specarchId/v1": "writing_standard@design/decisions/ADR-266.yaml#/decisions/ADR-266/decision"
+          }
+        },
         {
           "ruleId": "diagram_budget",
           "kind": "fail",

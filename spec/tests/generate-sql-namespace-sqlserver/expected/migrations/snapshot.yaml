@@ -125,6 +125,7 @@ entities:
     required:
       - code
       - changedById
+enumCheck: '{column} COLLATE Latin1_General_100_BIN2 IN ({values}) AND {column} NOT LIKE ''% '''
 enums:
   LoanStatus:
     enum:

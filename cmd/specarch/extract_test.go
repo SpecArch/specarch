@@ -16,24 +16,7 @@ import (
 // finds every table of the dump (ADR-265). A run without the mappings writes
 // the same namespaces.
 func TestExtractedDatabaseGeneratesSQL(t *testing.T) {
-	built := newPlugins(t).build(t, "sql")
-	work := t.TempDir()
-	copyTree(t, "../../spec/tests/extract-database-namespace/service", filepath.Join(work, "service"))
-	makeRepository(t, work, &caseRepository{Folder: "service", Commits: [][]string{{"migrations"}, {"catalogue.json"}}})
-	git, err := exec.LookPath("git")
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Chdir(work)
-	t.Setenv("PATH", built+string(os.PathListSeparator)+filepath.Dir(git))
-	runs := func(args ...string) string {
-		t.Helper()
-		var stdout, stderr bytes.Buffer
-		if status := run(args, &stdout, &stderr); status != 0 {
-			t.Fatalf("specarch %s: status %d, want 0\n%s%s", strings.Join(args, " "), status, stdout.String(), stderr.String())
-		}
-		return stdout.String()
-	}
+	runs := extractedCase(t, "extract-database-namespace")
 	runs("extract", "database", "--implementation-out", "database.mappings.yaml", "--out", "spec", "service/catalogue.json")
 	// The namespace is a fact of the design, so a run that writes no mapping
 	// writes it too, and the same entities.
@@ -62,35 +45,7 @@ func TestExtractedDatabaseGeneratesSQL(t *testing.T) {
 			t.Errorf("without --implementation-out, %s lacks namespace: %s\n%s", file, namespace, without)
 		}
 	}
-	mappings, err := os.ReadFile("database.mappings.yaml")
-	if err != nil {
-		t.Fatal(err)
-	}
-	const head = `specarchImplementation: "1.0.0"
-info: { title: Database in Go, version: 0.1.0 }
-implements: { file: ../../specarch.yaml, version: 0.1.0 }
-stack: { language: { name: Go, version: "1.26" } }
-targets:
-  sql: { output: ../../../migrations, dialect: postgresql }
-`
-	if err := os.MkdirAll("spec/implementation/go", 0o755); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile("spec/implementation/go/database.go.specarch-implementation.yaml", append([]byte(head), mappings...), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	// A folder of a stage is listed in the root file, as for any author.
-	root, err := os.ReadFile("spec/specarch.yaml")
-	if err != nil {
-		t.Fatal(err)
-	}
-	listed := strings.Replace(string(root), "\nstages: [design]\n", "\nstages: [design, implementation]\n", 1)
-	if listed == string(root) {
-		t.Fatalf("the extracted root file no longer has stages: [design]\n%s", root)
-	}
-	if err := os.WriteFile("spec/specarch.yaml", []byte(listed), 0o644); err != nil {
-		t.Fatal(err)
-	}
+	implement(t)
 	runs("generate", "sql", "--unapproved", "spec")
 	written, err := os.ReadFile("migrations/0001_expand.sql")
 	if err != nil {
@@ -110,5 +65,118 @@ targets:
 	}
 	if out := runs("check", "spec", "service/catalogue.json"); !strings.Contains(out, "0 differences") {
 		t.Errorf("specarch check finds a difference between the dump and its own extraction\n%s", out)
+	}
+}
+
+// TestExtractedDatabaseSchemaNotSnakeCase holds the other half of the rule: a
+// schema whose name is not in snake_case is not converted, so generate sql
+// stops for each of its tables until a person writes the namespace and takes
+// the schema out of the mapping. The namespace alone does not lift it.
+func TestExtractedDatabaseSchemaNotSnakeCase(t *testing.T) {
+	runs := extractedCase(t, "extract-database-schema-not-snake-case")
+	runs("extract", "database", "--implementation-out", "database.mappings.yaml", "--out", "spec", "service/catalogue.json")
+	implement(t)
+	refused := func(when string, tables ...string) {
+		t.Helper()
+		var stdout, stderr bytes.Buffer
+		if status := run([]string{"generate", "sql", "--unapproved", "spec"}, &stdout, &stderr); status != 1 {
+			t.Fatalf("%s: generate sql gives status %d, want 1\n%s%s", when, status, stdout.String(), stderr.String())
+		}
+		for _, table := range tables {
+			if out := stdout.String() + stderr.String(); !strings.Contains(out, "its mapping names the table "+table) {
+				t.Errorf("%s: generate sql does not name the table %s\n%s", when, table, out)
+			}
+		}
+		if _, err := os.Stat("migrations"); !os.IsNotExist(err) {
+			t.Errorf("%s: generate sql wrote migrations, or their folder cannot be read: %v", when, err)
+		}
+	}
+	tables := []string{"Sales.orders", "old__crm.contacts", "old__crm.visits"}
+	refused("as extracted", tables...)
+	for name, namespace := range map[string]string{"sales-orders": "sales", "old-crm-contacts": "old_crm", "old-crm-visits": "old_crm"} {
+		replaceIn(t, filepath.Join("spec", "design", "entities", name+".yaml"), "\n    type: object\n", "\n    type: object\n    namespace: "+namespace+"\n")
+	}
+	refused("with the namespace alone", tables...)
+	for _, table := range tables {
+		_, name, _ := strings.Cut(table, ".")
+		replaceIn(t, implementationFile, "target: table "+table+"\n", "target: table "+name+"\n")
+	}
+	runs("generate", "sql", "--unapproved", "spec")
+	written, err := os.ReadFile("migrations/0001_expand.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"CREATE TABLE sales.orders (", "CREATE TABLE old_crm.contacts (", "CREATE TABLE old_crm.visits ("} {
+		if !strings.Contains(string(written), want) {
+			t.Errorf("the migration lacks %q\n%s", want, written)
+		}
+	}
+}
+
+// extractedCase copies the repository of a conformance case into a temporary
+// folder, makes it the working folder, and returns a function that runs
+// specarch there with the SQL generator and fails the test unless it exits 0.
+func extractedCase(t *testing.T, name string) func(args ...string) string {
+	t.Helper()
+	built := newPlugins(t).build(t, "sql")
+	work := t.TempDir()
+	copyTree(t, "../../spec/tests/"+name+"/service", filepath.Join(work, "service"))
+	makeRepository(t, work, &caseRepository{Folder: "service", Commits: [][]string{{"migrations"}, {"catalogue.json"}}})
+	git, err := exec.LookPath("git")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(work)
+	t.Setenv("PATH", built+string(os.PathListSeparator)+filepath.Dir(git))
+	return func(args ...string) string {
+		t.Helper()
+		var stdout, stderr bytes.Buffer
+		if status := run(args, &stdout, &stderr); status != 0 {
+			t.Fatalf("specarch %s: status %d, want 0\n%s%s", strings.Join(args, " "), status, stdout.String(), stderr.String())
+		}
+		return stdout.String()
+	}
+}
+
+// implementationFile is the implementation file implement writes.
+const implementationFile = "spec/implementation/go/database.go.specarch-implementation.yaml"
+
+// implement puts the mappings that extract database wrote into an
+// implementation file as they are, and lists its stage in the root file, as
+// any author does.
+func implement(t *testing.T) {
+	t.Helper()
+	mappings, err := os.ReadFile("database.mappings.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const head = `specarchImplementation: "1.0.0"
+info: { title: Database in Go, version: 0.1.0 }
+implements: { file: ../../specarch.yaml, version: 0.1.0 }
+stack: { language: { name: Go, version: "1.26" } }
+targets:
+  sql: { output: ../../../migrations, dialect: postgresql }
+`
+	if err := os.MkdirAll(filepath.Dir(implementationFile), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(implementationFile, append([]byte(head), mappings...), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	replaceIn(t, "spec/specarch.yaml", "design]\n", "design, implementation]\n")
+}
+
+// replaceIn replaces the one place in a file that holds the old text.
+func replaceIn(t *testing.T, file, old, new string) {
+	t.Helper()
+	content, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n := strings.Count(string(content), old); n != 1 {
+		t.Fatalf("%s holds %q %d times, want 1\n%s", file, old, n, content)
+	}
+	if err := os.WriteFile(file, []byte(strings.Replace(string(content), old, new, 1)), 0o644); err != nil {
+		t.Fatal(err)
 	}
 }

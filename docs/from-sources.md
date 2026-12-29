@@ -381,8 +381,10 @@ source key that the file's specification uses. The target names the table
 alone, as `table loans`. The entity names the table's schema as its
 `namespace` (ADR-265). A schema whose name is not in snake_case, such as
 `Sales`, cannot be a namespace. It stays in the target, and a must question
-asks for the namespace. When you answer it, write `namespace` at each entity
-and remove the schema from the target. A partition is read as its
+asks for the namespace. `specarch generate sql` accepts the fragment for
+`public` and for each schema in snake_case. For another schema name it stops
+with exit status 1 until you answer the question. To answer it, write
+`namespace` at each entity and remove the schema from the target. A partition is read as its
 table and gets no mapping. The mapping has no key for partitioning, so the
 partitions stay a could question at the entity (ADR-128).
 

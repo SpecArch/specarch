@@ -2762,7 +2762,10 @@ Fix: the reader writes the schema as the `namespace` of the entity, and the
 mapping names the table alone. A plain index with the derived name gets no
 `name`. A schema whose name is not in snake_case cannot be a namespace. It
 stays in the mapping, and one must question for each such schema asks for the
-name. `generate sql` refuses the mapping until a person writes the namespace
-at the entity and removes the schema from the mapping. The cases
+name. So `generate sql` accepts the output for `public` and for each schema in
+snake_case. For another schema name it stops with exit status 1, until a
+person writes the namespace at the entity and removes the schema from the
+mapping. The owner accepted this on 2026-12-30. The cases
 `extract-database-namespace` and `extract-database-schema-not-snake-case` and
-the test `TestExtractedDatabaseGeneratesSQL` pin it.
+the tests `TestExtractedDatabaseGeneratesSQL` and
+`TestExtractedDatabaseSchemaNotSnakeCase` pin it.

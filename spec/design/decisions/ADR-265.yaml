@@ -91,6 +91,13 @@ decisions:
           A user needs a password or a decision to have none, and a quota.
           The design holds neither, and a secret never stands in a
           generated file.
+      - option: Convert a schema name to snake_case in extract database, as `sales` for `Sales`, and warn
+        why: |
+          `specarch generate sql` then creates the schema `sales`, which is
+          not the real one. `specarch check` reports each table two times:
+          the real table is not specified, and the converted one is not in
+          the database. Two schemas, such as `Sales` and `sales`, can also
+          become one name.
     consequences: |
       The generator writes no `GRANT`. A database role that does not own the
       namespace needs the right to use it, and the deployment gives that
@@ -102,9 +109,13 @@ decisions:
       cannot be a namespace, and another name would be a guess. So the
       reader keeps that schema in the mapping. One must question for each
       such schema asks for the namespace, and it blocks `namespace` at each
-      entity of the schema. `specarch generate sql` refuses the mapping
-      until a person writes the namespace at the entity and removes the
-      schema from the mapping.
+      entity of the schema. So `specarch generate sql` accepts the output of
+      the reader for `public` and for each schema in snake_case. For another
+      schema name it stops with exit status 1. A person must first write the
+      namespace at the entity and remove the schema from the mapping. The
+      owner accepted this on 2026-12-30: "Do not convert the name".
+      `specarch check` then finds the tables only after a person also
+      renames the schema in the database.
       A file on a meta-model before 1.0.0 has no `namespace`.
     weighs: [QG-1, QG-3]
     satisfies: [SA-160]

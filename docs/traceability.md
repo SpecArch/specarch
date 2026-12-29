@@ -6,9 +6,7 @@ Version 1.9.0 of the specification: 10 needs, 158 requirements, and 1 gap. Each 
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 2 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 13 has 26 words, more than 25 for a description; sentence 18 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-266.yaml#/decisions/ADR-266/decision]
+**Problems:** 1 warning concerns this document; it is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
 
 **Problem:** warning: requirement_unverified: no test, commissioning check or monitor verifies requirement SA-98; add verifies: [SA-98] to the test that shows it is met [requirement_unverified@requirements/requirements/design-keywords.yaml#/requirements/SA-98]
 

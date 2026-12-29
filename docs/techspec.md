@@ -6,7 +6,7 @@ Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
-**Problems:** 9 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
+**Problems:** 8 warnings concern this document; each is marked by a Problem paragraph at its element, or below when the document shows no element for it. The problems file lists every problem. specarch validate prints them all except the diagram_budget warnings, which only specarch document finds.
 
 **Problem:** warning: stakeholders_unconfirmed: the stakeholder list is not confirmed complete, so a role with an interest in the system may still be missing from it; once it is complete, add stakeholdersComplete with by, the role that confirms it, and date, and name under source the declared source that records the confirmation, when there is one; the key ends this warning, the banner on every generated document and the warning of specarch approve [stakeholders_unconfirmed@requirements/stakeholders/stakeholders.yaml#/stakeholders]
 
@@ -24837,16 +24837,18 @@ Decision: 1. On MariaDB the check is `CONVERT(status USING utf8mb4) COLLATE
 5. The type-rendering idiom holds the checks, from version 1.4.2.
 6. On MariaDB and SQL Server the snapshot records the check of the
    enum row under `enumCheck`. A snapshot without the key has the plain
-   `IN`. When the recorded check differs from the check now, and the
-   check now is not the plain `IN`, the new check goes into a contract
-   migration. The target's settings must allow it (ADR-029). The step
-   fails while a row holds a value that it refuses, and a warning at the
-   field says so. The old check stays until that step. Where the same
-   run adds a value to the enum, the expand migration writes the old
-   check again over the old and the new values.
-   A snapshot without the key, in a project whose override gives the
-   types, gets no step and a warning, because the table may have that
-   check already.
+   `IN`. The record applies only to a field that the string enum row
+   renders. An integer enum, or a string enum with a format that has
+   its own row, has no such check. A new check can differ from the
+   recorded one. If the new check is not the plain `IN`, it goes into a
+   contract migration. The target's settings must allow it (ADR-029).
+   The step fails while a row holds a value that it refuses, and a
+   warning at the field says so. The old check stays until that step.
+   Where the same run adds a value to the enum, the expand migration
+   writes the old check again over the old and the new values.
+   Some projects override the types and have a snapshot without the
+   key. Such a project gets no step, because the table may have that
+   check already. It gets a warning.
 7. A list of enum values has no check of its words. A check of each
    word needs a subquery over the list, and a check constraint of
    SQL Server cannot hold one. The idiom and `docs/generators.md` say
@@ -24861,8 +24863,6 @@ Consequences: The first migration of each specification with an enum on MariaDB 
 SQL Server has a longer check. A project on an older snapshot sets
 `destructive: true` for one run, and corrects its rows before the
 contract migration.
-
-**Problem:** warning: writing_standard: the text breaks the writing standard ste: sentence 13 has 26 words, more than 25 for a description; sentence 18 has 27 words, more than 25 for a description; write short active sentences, one idea each, or set info.writingStandard to none [writing_standard@design/decisions/ADR-266.yaml#/decisions/ADR-266/decision]
 
 **Insight:** The rule is the constraint's, so only the check names a collation. A step that refuses values that the database took before is a contract step, as a removed enum value is.
 

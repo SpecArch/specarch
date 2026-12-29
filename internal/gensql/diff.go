@@ -306,9 +306,10 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	// override keeps the plain IN gets the new check when it takes the
 	// override away.
 	// A recorded check may be empty: an override whose enum row has none.
-	// A field that was no enum has no check to compare with.
+	// The record is of the string enum row, so it says nothing of the check
+	// of another field.
 	stale, recorded := false, ""
-	if len(g.enumValues(specField)) > 0 && len(g.enumValues(prevShape)) > 0 && recordsEnumCheck(g.dialect) {
+	if g.stringEnum(prevShape) && recordsEnumCheck(g.dialect) {
 		recorded = g.previousEnumCheck
 		known := g.previousHasEnumCheck
 		switch {
@@ -316,7 +317,9 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		case g.overridden("type-rendering", "types", g.dialect):
 			// Which check the table has is not known: an override that was
 			// there before the record may compare exactly already.
-			g.warn(at+"/properties/"+f, "the last migration's snapshot does not record the check of %s on %s, and an override of this project gives the types, so the table is taken to have the check of today's rows; if it has another check, write it again in a migration of your own", col, g.dialect)
+			if g.stringEnum(specField) {
+				g.warn(at+"/properties/"+f, "the last migration's snapshot does not record the check of %s on %s, and an override of this project gives the types, so the table is taken to have the check of today's rows; if it has another check, write it again in a migration of your own", col, g.dialect)
+			}
 		default:
 			recorded, known = plainEnumCheck, true // the shipped check before 1.4.2 (BUG-097)
 		}
@@ -410,6 +413,19 @@ const plainEnumCheck = "{column} IN ({values})"
 // recordsEnumCheck reports whether a snapshot records the check of an enum:
 // on the dialects whose plain check follows the collation of the database.
 func recordsEnumCheck(dialect string) bool { return dialect == "mariadb" || dialect == "sqlserver" }
+
+// stringEnum reports whether the string enum row renders a field: a string
+// with enum values and no format that has a row of its own. An integer enum,
+// or an enum of dates, has another row, with no check of its values.
+func (g *gen) stringEnum(field map[string]any) bool {
+	s := typerows.ShapeOf(field)
+	for _, r := range g.rows {
+		if s.Format != "" && r.Format == s.Format {
+			return false
+		}
+	}
+	return s.Type == "string" && s.Enum
+}
 
 // enumCheckPattern is the check of the row that renders an enum now.
 func (g *gen) enumCheckPattern() string {

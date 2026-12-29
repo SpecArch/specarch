@@ -365,7 +365,11 @@ func overrideEnumCheck(t *testing.T, r *Request, check string) {
 // no record of the check of an enum.
 func olderSnapshot(t *testing.T) File {
 	t.Helper()
-	snap := firstSnapshot(t, "mariadb")
+	return older(firstSnapshot(t, "mariadb"))
+}
+
+// older takes the record of the check out of a snapshot and dates it 1.4.1.
+func older(snap File) File {
 	var lines []string
 	for _, l := range strings.Split(snap.Content, "\n") {
 		switch {
@@ -497,6 +501,71 @@ func TestDifferEnumCheckWithNone(t *testing.T) {
 	e, c := file(resp, "0002_expand.sql"), file(resp, "0002_contract.sql")
 	if strings.Contains(e+c, "DROP CONSTRAINT ck_loans_status") || strings.Contains(e, "ck_loans_status") || !strings.Contains(c, exactLoanCheck) {
 		t.Errorf("a recorded empty check gets only the new one, in the contract file:\nexpand %s\ncontract %s\n%v", e, c, resp.Diagnostics)
+	}
+
+	// An enum that becomes a string of the same width, on a table made with
+	// no check.
+	r = enumRequest(t, plain, "")
+	title(r, true)
+	bare := strings.Replace(file(Generate(r), SnapshotName), "enumCheck: ", "enumCheck: \"\" #", 1)
+	r = enumRequest(t, File{Path: SnapshotName, Content: bare}, "")
+	title(r, false)
+	resp = Generate(r)
+	all = file(resp, "0002_expand.sql") + file(resp, "0002_contract.sql")
+	if strings.Contains(all, "ck_books_shelf_state") {
+		t.Errorf("an enum without a check becomes a string with no drop: %q %v", all, resp.Diagnostics)
+	}
+}
+
+// TestDifferEnumCheckOtherRows takes the recorded check for a field of the
+// string enum row only. An integer enum and a string enum with a format of its
+// own have no check, so no file drops one.
+func TestDifferEnumCheckOtherRows(t *testing.T) {
+	fields := map[string]map[string]any{
+		"integer":  {"type": "integer", "format": "int32", "enum": []any{json.Number("1"), json.Number("2")}},
+		"date":     {"type": "string", "format": "date", "enum": []any{"2026-01-01", "2026-12-31"}},
+		"dateNull": {"type": []any{"string", "null"}, "format": "date", "enum": []any{"2026-01-01"}},
+	}
+	for _, dialect := range []string{"mariadb", "sqlserver"} {
+		for name, field := range fields {
+			with := func(snaps []File, note bool) *Request {
+				r := request(t, dialect, append(snaps, File{Path: "0001_expand.sql", Content: "..."})...)
+				r.Implementations[0].Settings = map[string]any{"destructive": true}
+				props := bookProps(r.Specification["entities"].(map[string]any))
+				props["shelfLevel"] = field
+				if note {
+					props["shelfNote"] = map[string]any{"type": "string", "maxLength": json.Number("20")}
+				}
+				return r
+			}
+			first := request(t, dialect)
+			bookProps(first.Specification["entities"].(map[string]any))["shelfLevel"] = field
+			recorded := File{Path: SnapshotName, Content: file(Generate(first), SnapshotName)}
+			for kind, snap := range map[string]File{"recorded": recorded, "unrecorded": older(recorded)} {
+				resp := Generate(with([]File{snap}, true))
+				e, c := file(resp, "0002_expand.sql"), file(resp, "0002_contract.sql")
+				if !strings.Contains(e, "shelf_note") || strings.Contains(e+c, "ck_books_shelf_level") {
+					t.Errorf("%s %s %s: no check of shelf_level to drop:\nexpand %s\ncontract %s\n%v", dialect, name, kind, e, c, resp.Diagnostics)
+				}
+				if c = file(resp, "0003_contract.sql"); kind == "unrecorded" && !strings.Contains(c, "DROP CONSTRAINT ck_loans_status") {
+					t.Errorf("%s %s: the string enum keeps its contract step: %q", dialect, name, c)
+				}
+			}
+		}
+	}
+}
+
+// TestDifferEnumCheckNullable gives a nullable string enum the exact check.
+func TestDifferEnumCheckNullable(t *testing.T) {
+	state := map[string]any{"type": []any{"string", "null"}, "maxLength": json.Number("8"), "enum": []any{"open", "returned"}}
+	first := request(t, "mariadb")
+	bookProps(first.Specification["entities"].(map[string]any))["shelfState"] = state
+	old := older(File{Path: SnapshotName, Content: file(Generate(first), SnapshotName)})
+	r := enumRequest(t, old, "")
+	bookProps(r.Specification["entities"].(map[string]any))["shelfState"] = state
+	resp := Generate(r)
+	if c := file(resp, "0002_contract.sql"); !strings.Contains(c, "DROP CONSTRAINT ck_books_shelf_state;") || !strings.Contains(c, "ADD CONSTRAINT ck_books_shelf_state CHECK (CONVERT(") {
+		t.Errorf("no exact check of the nullable enum: %q %v", c, resp.Diagnostics)
 	}
 }
 

@@ -2,6 +2,7 @@ package gensql
 
 import (
 	"encoding/json"
+	"fmt"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -321,6 +322,102 @@ func TestDifferEnum(t *testing.T) {
 	}
 }
 
+// TestDifferEnumNarrower keeps the column as wide as it was in the expand file
+// when an enum loses its longest value, and narrows it in the contract file.
+// The two enums are one under enums, by $ref, and one of the field itself.
+func TestDifferEnumNarrower(t *testing.T) {
+	type field struct {
+		values   []any
+		required bool
+		most     string // its maxLength, which the row of an enum does not write
+	}
+	apply := func(r *Request, status []any, state field) {
+		r.Specification["enums"].(map[string]any)["LoanStatus"].(map[string]any)["enum"] = status
+		b := book(r.Specification["entities"].(map[string]any))
+		b["properties"].(map[string]any)["shelfState"] = map[string]any{"type": "string", "maxLength": json.Number(state.most), "enum": state.values}
+		if state.required {
+			b["required"] = append(b["required"].([]any), "shelfState")
+		}
+	}
+	longStatus, shortStatus := []any{"open", "overdue", "returned", "lost"}, []any{"open", "overdue", "lost"}
+	long, short := []any{"free", "reserved"}, []any{"free"}
+	// next is the run after a first migration with the longer enums.
+	next := func(dialect string, destructive bool, edit func(*Request), status []any, was, is field) Response {
+		first := request(t, dialect)
+		edit(first)
+		apply(first, longStatus, was)
+		snap := File{Path: SnapshotName, Content: file(Generate(first), SnapshotName)}
+		r := request(t, dialect, snap, File{Path: "0001_expand.sql", Content: "..."})
+		if destructive {
+			r.Implementations[0].Settings = map[string]any{"destructive": true}
+		}
+		edit(r)
+		apply(r, status, is)
+		return Generate(r)
+	}
+	asShipped := func(*Request) {}
+	written := func(resp Response) (expand, contract string) {
+		for _, f := range resp.Files {
+			switch {
+			case strings.HasSuffix(f.Path, "_expand.sql"):
+				expand += f.Content
+			case strings.HasSuffix(f.Path, "_contract.sql"):
+				contract += f.Content
+			}
+		}
+		return expand, contract
+	}
+
+	for _, c := range []struct{ dialect, status, state, wider string }{
+		{"postgresql", "ALTER COLUMN status TYPE VARCHAR(7);", "ALTER COLUMN shelf_state TYPE VARCHAR(4);", "ALTER COLUMN shelf_state TYPE VARCHAR(11);"},
+		{"sqlserver", "ALTER COLUMN status NVARCHAR(7) NOT NULL;", "ALTER COLUMN shelf_state NVARCHAR(4) NULL;", "ALTER COLUMN shelf_state NVARCHAR(11) NULL;"},
+		{"oracle", "MODIFY (status VARCHAR2(7 CHAR));", "MODIFY (shelf_state VARCHAR2(4 CHAR));", "MODIFY (shelf_state VARCHAR2(11 CHAR));"},
+		{"mariadb", "MODIFY status VARCHAR(7) NOT NULL;", "MODIFY shelf_state VARCHAR(4) NULL;", "MODIFY shelf_state VARCHAR(11) NULL;"},
+	} {
+		narrows := func(what string, resp Response) {
+			t.Helper()
+			e, k := written(resp)
+			for _, want := range []string{c.status, c.state} {
+				if strings.Contains(e, want) || !strings.Contains(k, want) {
+					t.Errorf("%s, %s: %q belongs in the contract file only:\nexpand %s\ncontract %s\n%v", c.dialect, what, want, e, k, resp.Diagnostics)
+				}
+			}
+		}
+		narrows("a lost value", next(c.dialect, true, asShipped, shortStatus, field{long, false, "20"}, field{short, false, "20"}))
+
+		// Without the setting nothing is written, and the person hears of
+		// the narrower columns.
+		resp := next(c.dialect, false, asShipped, shortStatus, field{long, false, "20"}, field{short, false, "20"})
+		said := fmt.Sprint(errorsOf(resp))
+		if e, k := written(resp); e+k != "" || !strings.Contains(said, "narrow status of loans to ") || !strings.Contains(said, "narrow shelf_state of books to ") {
+			t.Errorf("%s: a narrower enum column needs destructive: true: %s\n%s%s", c.dialect, said, e, k)
+		}
+
+		// An override whose enum row has no check: the width is all that
+		// changes, so nothing else marks the step.
+		noCheck := func(r *Request) { overrideEnumCheckOf(t, r, c.dialect, "") }
+		narrows("no check", next(c.dialect, true, noCheck, shortStatus, field{long, false, "20"}, field{short, false, "20"}))
+
+		// A field that becomes nullable in the same run keeps its width in
+		// the expand file, where the engine writes the type again.
+		resp = next(c.dialect, true, asShipped, shortStatus, field{long, true, "20"}, field{short, false, "20"})
+		narrows("made nullable", resp)
+		e, _ := written(resp)
+		keeps := map[string]string{"sqlserver": "ALTER COLUMN shelf_state NVARCHAR(8) NULL;", "mariadb": "MODIFY shelf_state VARCHAR(8) NULL;",
+			"postgresql": "ALTER COLUMN shelf_state DROP NOT NULL;", "oracle": "MODIFY (shelf_state NULL);"}[c.dialect]
+		if !strings.Contains(e, keeps) {
+			t.Errorf("%s: the expand file has no %q:\n%s", c.dialect, keeps, e)
+		}
+
+		// A longest value that goes for a longer one makes the column wider,
+		// also when the maxLength goes down.
+		resp = next(c.dialect, true, asShipped, longStatus, field{long, false, "20"}, field{[]any{"free", "written off"}, false, "12"})
+		if e, k := written(resp); !strings.Contains(e, c.wider) || strings.Contains(k, c.wider) {
+			t.Errorf("%s: a wider enum column belongs in the expand file:\nexpand %s\ncontract %s\n%v", c.dialect, e, k, resp.Diagnostics)
+		}
+	}
+}
+
 // enumRequest is a run on mariadb after the migration that wrote a snapshot.
 // A check other than "" is the enum row's, in an override of the project.
 func enumRequest(t *testing.T, snap File, check string) *Request {
@@ -335,11 +432,16 @@ func enumRequest(t *testing.T, snap File, check string) *Request {
 
 func overrideEnumCheck(t *testing.T, r *Request, check string) {
 	t.Helper()
+	overrideEnumCheckOf(t, r, "mariadb", check)
+}
+
+func overrideEnumCheckOf(t *testing.T, r *Request, dialect, check string) {
+	t.Helper()
 	for i, idiom := range r.Implementations[0].Idioms {
 		if idiom.Name != "type-rendering" {
 			continue
 		}
-		data, err := json.Marshal(obj0(obj0(obj0(idiom.Content["parts"])["types"])["stack"])["mariadb"])
+		data, err := json.Marshal(obj0(obj0(obj0(idiom.Content["parts"])["types"])["stack"])[dialect])
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -354,7 +456,7 @@ func overrideEnumCheck(t *testing.T, r *Request, check string) {
 		}
 		r.Implementations[0].Idioms[i].Override = map[string]any{
 			"overrides": map[string]any{"parts": []any{"types"}},
-			"parts":     map[string]any{"types": map[string]any{"stack": map[string]any{"mariadb": rows}}},
+			"parts":     map[string]any{"types": map[string]any{"stack": map[string]any{dialect: rows}}},
 		}
 		return
 	}

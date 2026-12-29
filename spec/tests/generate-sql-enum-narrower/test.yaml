@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "a table with two enum columns, its first migration and snapshot in the output folder; each enum has lost its longest value, and one column is now nullable; the sql target set to mariadb with destructive true; specarch-gen-sql built from this repository on PATH"
+when: "generate sql is run with --unapproved"
+then: "0002_expand.sql makes no column narrower: it writes the nullable column with the width that it had, and drops the check of both columns; 0003_contract.sql gives each column the width of its longest value now, and adds its check; it exits 0"
+verifies: [SA-38]

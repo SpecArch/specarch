@@ -170,10 +170,11 @@ loan() {
 	[ "$got" = accept ] || grep -qiE 'constraint|unique index' <<<"$out" || fail "sqlserver refused $what for another reason: $out"
 }
 
-# holds WHAT CONDITION fails when SQL Server does not find the condition true.
+# holds WHAT CONDITION fails when SQL Server does not find the condition true,
+# also when it is unknown because there is no such row.
 holds() {
 	local out
-	if out=$(printf "IF NOT (%s) THROW 50000, 'it is not so', 1;\nGO\n" "$2" | sql sqlserver 2>&1); then
+	if out=$(printf "IF %s PRINT 'so' ELSE THROW 50000, 'it is not so', 1;\nGO\n" "$2" | sql sqlserver 2>&1); then
 		echo "sqlserver: $1: yes"
 	else
 		fail "sqlserver: $1: $out"
@@ -186,7 +187,8 @@ holds() {
 letters() {
 	local zolty="NCHAR(380) + NCHAR(243) + NCHAR(322) + N'ty'" glowna="N'g' + NCHAR(322) + NCHAR(243) + N'wna'"
 	loan accept "status zwrócona" status "N'zwr' + NCHAR(243) + N'cona'"
-	loan accept "status Ω" "status, place" "NCHAR(937), 'letter'"
+	loan accept "status Ω" status "NCHAR(937)"
+	loan accept "a loan with the default shelf" "status, place" "'open', 'letter'"
 	loan refuse "status O" status "N'O'"
 	loan refuse "status ?" status "N'?'"
 	holds "the default is półka" "(SELECT UNICODE(SUBSTRING(shelf, 3, 1)) FROM loan WHERE place = 'letter') = 322"

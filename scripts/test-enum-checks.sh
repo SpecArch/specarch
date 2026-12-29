@@ -68,8 +68,9 @@ database() {
 	mariadb) db=mysql; echo "CREATE DATABASE $2;" | sql "$1" >/dev/null || return 1 ;;
 	sqlserver) db=master; printf 'CREATE DATABASE %s;\nGO\n' "$2" | sql "$1" >/dev/null || return 1 ;;
 	oracle)
-		printf 'CREATE USER %s IDENTIFIED BY test QUOTA UNLIMITED ON USERS;\nGRANT CREATE SESSION, CREATE TABLE TO %s;\n' "$2" "$2" |
-			"${podman[@]}" exec -i "$(name oracle)" sqlplus -s -L system/test@//localhost/FREEPDB1 >/dev/null || return 1
+		local out
+		out=$(printf 'WHENEVER SQLERROR EXIT FAILURE\nCREATE USER %s IDENTIFIED BY test;\nGRANT CREATE SESSION, CREATE TABLE, UNLIMITED TABLESPACE TO %s;\n' "$2" "$2" |
+			"${podman[@]}" exec -i "$(name oracle)" sqlplus -s -L system/test@//localhost/FREEPDB1 2>&1) || { echo "$out"; return 1; }
 		;;
 	esac
 	db=$2
@@ -96,11 +97,13 @@ start() {
 		postgresql) "${podman[@]}" exec "$c" psql -h 127.0.0.1 -U postgres -c 'SELECT 1' >/dev/null 2>&1 && return 0 ;;
 		mariadb) "${podman[@]}" exec "$c" mariadb -h127.0.0.1 -uroot -ptest -e 'SELECT 1' >/dev/null 2>&1 && return 0 ;;
 		sqlserver) "${podman[@]}" exec "$c" /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa -P 'Specarch-test-1' -Q 'SELECT 1' >/dev/null 2>&1 && return 0 ;;
-		oracle) echo 'SELECT 1 FROM dual;' | "${podman[@]}" exec -i "$c" sqlplus -s -L system/test@//localhost/FREEPDB1 2>/dev/null | grep -q '^ *1' && return 0 ;;
+		oracle) echo 'SELECT 1 FROM dual;' | "${podman[@]}" exec -i "$c" sqlplus -s -L system/test@//localhost/FREEPDB1 2>/dev/null | grep -q '^[[:space:]]*1' && return 0 ;;
 		esac
+		[ $((i % 15)) -ne 14 ] || echo "waiting for $1 to answer, try $((i + 1)) of 300"
 		sleep 2
 	done
 	echo "$1 did not answer in 600 seconds"
+	if [ "$1" = oracle ]; then echo 'SELECT 1 FROM dual;' | "${podman[@]}" exec -i "$c" sqlplus -s -L system/test@//localhost/FREEPDB1 2>&1 | head -20; fi
 	"${podman[@]}" logs "$c" 2>&1 | tail -20
 	return 1
 }
@@ -116,8 +119,11 @@ try() {
 	if [ "$got" = accept ]; then
 		echo "$engine: status $status, channel $channel: accepted"
 	else
-		echo "$engine: status $status, channel $channel: refused: $(grep -iE 'error|violat|Msg ' <<<"$out" | head -1)"
-		grep -qiE 'check|constraint|ORA-02290' <<<"$out" || fail "$engine refused $status, $channel for another reason: $out"
+		echo "$engine: status $status, channel $channel: refused: $(grep -iE 'ORA-|violat|Msg |^error:' <<<"$out" | head -1)"
+		# Oracle reads '' as NULL, so NOT NULL refuses it (ORA-01400), not the check.
+		grep -qiE 'check|constraint|ORA-02290' <<<"$out" ||
+			{ [ "$engine" = oracle ] && [ "$status" = "''" ] && grep -q 'ORA-01400' <<<"$out"; } ||
+			fail "$engine refused $status, $channel for another reason: $out"
 	fi
 	[ "$got" = "$want" ] || fail "$engine: status $status, channel $channel: the design says $want"
 }
@@ -147,6 +153,9 @@ apply() {
 }
 
 for engine in "${engines[@]}"; do
+	# One database server at a time: the earlier one frees its memory.
+	for c in ${containers[@]+"${containers[@]}"}; do "${podman[@]}" rm -f "$c" >/dev/null 2>&1; done
+	containers=()
 	if ! start "$engine"; then
 		fail "$engine did not start"
 		continue

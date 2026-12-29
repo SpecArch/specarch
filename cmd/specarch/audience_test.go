@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"io"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -59,4 +60,43 @@ func docxParts(t *testing.T, path string) string {
 		}
 	}
 	return text.String()
+}
+
+// TestQuestionWithNoKindGivesItsPriority writes each document that shows an
+// open question, for the team and for everyone, from a specification whose
+// questions leave out kind. The parentheses give only the keys the question
+// has, with no comma before a key that is missing.
+func TestQuestionWithNoKindGivesItsPriority(t *testing.T) {
+	project := "../../spec/tests/document-questions-question-no-kind/project"
+	for _, target := range []string{"html", "questions", "techspec", "requirements"} {
+		for _, audience := range [][]string{nil, {"--audience", "external"}} {
+			t.Run(strings.Join(append([]string{target}, audience...), " "), func(t *testing.T) {
+				out := t.TempDir()
+				var stdout, stderr bytes.Buffer
+				args := append([]string{"document", target}, audience...)
+				if status := run(append(args, "--out", out, project), &stdout, &stderr); status != 1 {
+					t.Fatalf("exit %d, want 1 for the missing kinds: %s%s", status, stdout.String(), stderr.String())
+				}
+				name := target + ".md"
+				if target == "html" {
+					name = "index.html"
+				}
+				data, err := os.ReadFile(filepath.Join(out, name))
+				if err != nil {
+					t.Fatal(err)
+				}
+				text := string(data)
+				for _, want := range []string{"Q-1 (must)", "Q-2 (should, suspected)", "Q-3 (could, decision)"} {
+					if !strings.Contains(text, want) {
+						t.Errorf("%s does not say %q", name, want)
+					}
+				}
+				for _, bad := range []string{"(must, )", "(should, , ", "(, ", "Q-4 ("} {
+					if strings.Contains(text, bad) {
+						t.Errorf("%s says %q", name, bad)
+					}
+				}
+			})
+		}
+	}
 }

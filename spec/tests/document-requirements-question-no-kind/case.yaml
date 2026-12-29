@@ -1,0 +1,7 @@
+arguments: [document, requirements, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:23:5: error: /questions/Q-1: schema: kind is missing; add it here [schema@specarch.yaml#/questions/Q-1]
+  project/specarch.yaml:28:5: error: /questions/Q-2: schema: kind is missing; add it here [schema@specarch.yaml#/questions/Q-2]
+  project/specarch.yaml:40:5: error: /questions/Q-4: schema: kind is missing; add it here [schema.5de74534@specarch.yaml#/questions/Q-4]
+  project/specarch.yaml:40:5: error: /questions/Q-4: schema: priority is missing; add it here [schema.7be6f136@specarch.yaml#/questions/Q-4]

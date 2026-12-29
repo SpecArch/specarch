@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: red
+covers: [exit 1]
+given: "a specification with four open questions about one requirement. The first has a priority and no kind. The second has a priority and a certainty and no kind. The third has a priority and a kind. The fourth has no priority and no kind"
+when: "document techspec is run"
+then: "each question under the requirement gives in parentheses only the keys that the question has: (must), (should, suspected) and (could, decision). The fourth question has no parentheses. Each missing key is an error, and it exits 1"
+verifies: [SA-19]

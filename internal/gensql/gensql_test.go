@@ -630,9 +630,10 @@ func TestDifferEnumCheckWithNone(t *testing.T) {
 	}
 }
 
-// TestDifferEnumCheckOtherRows takes the recorded check for a field of the
-// string enum row only. An integer enum and a string enum with a format of its
-// own have no check, so no file drops one.
+// TestDifferEnumCheckOtherRows takes the recorded check of the string enum
+// row for a field of that row only. An integer enum and a string enum with a
+// format of its own have a check that valueChecks records, so a snapshot
+// without enumCheck changes nothing of them.
 func TestDifferEnumCheckOtherRows(t *testing.T) {
 	fields := map[string]map[string]any{
 		"integer":  {"type": "integer", "format": "int32", "enum": []any{json.Number("1"), json.Number("2")}},

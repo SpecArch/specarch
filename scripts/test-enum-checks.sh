@@ -12,9 +12,14 @@
 # For sqlserver the projects of generate-sql-text-sqlserver and of its upgrade
 # case are run the same way. They hold letters that the code page of the
 # database does not have, in an enum, a default, a check and a filtered index.
+# The project of generate-sql-typed-enum-<engine> is run on each engine: an
+# enum of integers, dates and each other type that has a row of its own. Its
+# seed rows are applied, and its table is made by three upgrades too: from no
+# enum, to another value and a wider decimal, and back to the narrow decimal.
 #
 # PODMAN names the container command (default podman). SPECARCH_BIN names a
-# folder that holds specarch and specarch-gen-sql; without it they are built.
+# folder that holds specarch, specarch-gen-sql and specarch-gen-seed; without
+# it they are built.
 # SQL Server and Oracle run only when ACCEPT_SQLSERVER_LICENCE=yes or
 # ACCEPT_ORACLE_LICENCE=yes says that the person accepted the licence of the
 # image.
@@ -33,11 +38,12 @@ cleanup() {
 }
 trap cleanup EXIT
 
-bin=${SPECARCH_BIN:-}
+bin=${SPECARCH_BIN:-} build=
 if [ -z "$bin" ]; then
 	bin=$work/bin
 	mkdir -p "$bin"
-	go build -o "$bin/" ./cmd/specarch ./cmd/specarch-gen-sql || exit 1
+	go build -o "$bin/" ./cmd/specarch ./cmd/specarch-gen-sql ./cmd/specarch-gen-seed & # while the first server starts
+	build=$!
 fi
 
 bad=0
@@ -50,7 +56,8 @@ project() {
 	sed "s/dialect: mariadb/dialect: $1/" spec/tests/generate-sql-enum-check-mariadb-upgrade/project/implementation/go/case.go.specarch-implementation.yaml \
 		>"$2/project/implementation/go/case.go.specarch-implementation.yaml"
 }
-generate() { (cd "$1" && PATH="$bin:$PATH" "$bin/specarch" generate sql --unapproved project); }
+# generate DIR [TARGET] runs the generator of the target, sql when none is given.
+generate() { (cd "$1" && PATH="$bin:$PATH" "$bin/specarch" generate "${2:-sql}" --unapproved project); }
 
 name() { echo "specarch-enum-$1-$$"; }
 
@@ -240,6 +247,186 @@ sqlserver_letters() {
 	fi
 }
 
+# offer ENGINE accept|refuse COLUMN VALUE inserts one offer with the value, or
+# one with no value but its key when the column is "", and compares.
+offer() {
+	local engine=$1 want=$2 column=$3 value=$4 out got
+	count=$((count + 1))
+	out=$(printf "INSERT INTO offer (id%s) VALUES ('44444444-4444-4444-4444-%012d'%s);\n%s" \
+		"${column:+, $column}" "$count" "${value:+, $value}" "$([ "$engine" = sqlserver ] && echo GO)" | sql "$engine" 2>&1) && got=accept || got=refuse
+	echo "$engine: ${column:-the defaults} $value: $got: $(grep -iE 'ORA-|violat|constraint|Msg |^error [^a]|^error:' <<<"$out" | head -1)"
+	[ "$got" = "$want" ] || fail "$engine: $column $value: the design says $want: $out"
+	[ "$got" = accept ] || grep -qi "ck_offer_$column" <<<"$out" || fail "$engine refused $column $value for another reason: $out"
+}
+
+# offers ENGINE WEEKS NOT_WEEKS tries each column of the typed enums: a value
+# of the enum, another value, and NULL. A value is written as a client may
+# write it, not as the generator does: an instant with another offset, 36
+# hours, a UUID in upper case where the column is no text.
+offers() {
+	local e=$1 column yes=true no=false
+	case $e in sqlserver | oracle) yes=1 no=0 ;; esac
+	offer "$e" accept "" ""
+	for column in weeks points serial ratio price confirmed opens_on opens_at starts_at lasts branch seal; do
+		offer "$e" accept "$column" NULL
+	done
+	offer "$e" accept weeks "$2"
+	offer "$e" refuse weeks "$3"
+	# 9007199254740993 and 9007199254740992 are one number to a double.
+	offer "$e" accept points 9007199254740993
+	offer "$e" refuse points 9007199254740992
+	offer "$e" accept points -5
+	offer "$e" accept serial 18446744073709551615
+	offer "$e" refuse serial 18446744073709551614
+	offer "$e" accept ratio 0.1
+	offer "$e" refuse ratio 0.2
+	offer "$e" accept price 1.50
+	offer "$e" accept price 20
+	offer "$e" refuse price 1.51
+	offer "$e" accept confirmed $yes
+	offer "$e" refuse confirmed $no
+	case $e in
+	sqlserver)
+		offer "$e" accept opens_on "'20261231'"
+		offer "$e" refuse opens_on "'20261230'"
+		offer "$e" accept opens_at "'13:30'"
+		offer "$e" refuse opens_at "'13:30:01'"
+		offer "$e" accept starts_at "'2026-01-01T09:00:00+07:00'"
+		offer "$e" refuse starts_at "'2026-01-01T09:00:00+00:00'"
+		;;
+	mariadb)
+		offer "$e" accept opens_on "'2026-12-31'"
+		offer "$e" refuse opens_on "'2026-12-30'"
+		offer "$e" accept opens_at "'13:30'"
+		offer "$e" refuse opens_at "'13:30:01'"
+		offer "$e" accept starts_at "'2026-01-01T02:00:00.000000000Z'"
+		offer "$e" refuse starts_at "'2026-01-01T09:00:00.000000000Z'"
+		;;
+	oracle)
+		offer "$e" accept opens_on "TO_DATE('31/12/2026', 'DD/MM/YYYY')"
+		offer "$e" refuse opens_on "DATE '2026-12-30'"
+		offer "$e" accept opens_at "INTERVAL '13:30' HOUR TO MINUTE"
+		offer "$e" refuse opens_at "INTERVAL '13:30:01' HOUR TO SECOND"
+		offer "$e" accept starts_at "TIMESTAMP '2026-01-01 09:00:00 +07:00'"
+		offer "$e" refuse starts_at "TIMESTAMP '2026-01-01 09:00:00 +00:00'"
+		;;
+	postgresql)
+		offer "$e" accept opens_on "'2026-12-31'"
+		offer "$e" refuse opens_on "'2026-12-30'"
+		offer "$e" accept opens_at "'13:30'"
+		offer "$e" refuse opens_at "'13:30:01'"
+		offer "$e" accept starts_at "'2026-01-01 09:00:00+07'"
+		offer "$e" refuse starts_at "'2026-01-01 09:00:00+00'"
+		;;
+	esac
+	case $e in
+	postgresql)
+		offer "$e" accept lasts "INTERVAL '36 hours'"
+		offer "$e" accept lasts "INTERVAL '1 week'"
+		offer "$e" refuse lasts "INTERVAL '35 hours'"
+		;;
+	oracle)
+		offer "$e" accept lasts "INTERVAL '36' HOUR"
+		offer "$e" refuse lasts "INTERVAL '35' HOUR"
+		;;
+	*) # The column holds the text of the duration, so another writing of it is another value.
+		offer "$e" accept lasts "'PT36H'"
+		offer "$e" refuse lasts "'P1DT12H'"
+		offer "$e" refuse lasts "'pt36h'"
+		;;
+	esac
+	offer "$e" accept branch "'0b0e7f0a-1c1d-4e2f-8a3b-4c5d6e7f8a9b'"
+	offer "$e" refuse branch "'0b0e7f0a-1c1d-4e2f-8a3b-4c5d6e7f8a9c'"
+	case $e in
+	postgresql | sqlserver) offer "$e" accept branch "'0B0E7F0A-1C1D-4E2F-8A3B-4C5D6E7F8A9B'" ;;
+	*) offer "$e" refuse branch "'0B0E7F0A-1C1D-4E2F-8A3B-4C5D6E7F8A9B'" ;;
+	esac
+	case $e in
+	postgresql) offer "$e" accept seal "'\\x0102'"; offer "$e" refuse seal "'\\x010200'" ;;
+	mariadb) offer "$e" accept seal "X'0102'"; offer "$e" refuse seal "X'010200'" ;;
+	sqlserver) offer "$e" accept seal 0x0102; offer "$e" refuse seal 0x010200 ;;
+	oracle) offer "$e" accept seal "HEXTORAW('010200')" ;; # a BLOB has no check, and the generator warns
+	esac
+}
+
+# next ENGINE DIR SED writes the next migrations after an edit of the
+# specification, and answers their files in expand and contract.
+next() {
+	local d=$2 before
+	before=$(find "$d/migrations" -name '0*.sql' | wc -l)
+	sed -E "$3" "$d/project/specarch.yaml" >"$d/edited" && mv "$d/edited" "$d/project/specarch.yaml"
+	generate "$d" || return 1
+	expand=$(printf '%s/migrations/%04d_expand.sql' "$d" $((before + 1)))
+	contract=$(printf '%s/migrations/%04d_contract.sql' "$d" $((before + 2)))
+	[ -f "$contract" ] || { contract=$expand; expand=; contract=${contract/_expand/_contract}; }
+	[ -f "$contract" ] || { ls "$d/migrations"; return 1; }
+}
+
+typed_enums() {
+	local e=$1 d=$work/typed-$1 case=spec/tests/generate-sql-typed-enum-$1 expand contract out
+	echo "== $e: the enums of the other types"
+	mkdir -p "$d"
+	cp -R "$case/project" "$d/"
+	chmod -R u+w "$d"
+	echo '  seed: { output: ../../../seed }' >>"$d/project/implementation/go/case.go.specarch-implementation.yaml"
+	generate "$d" || { fail "$e: generate the typed enums"; return; }
+	generate "$d" seed || { fail "$e: generate the seed of the typed enums"; return; }
+	database "$e" typed || { fail "$e: no database"; return; }
+	apply "$e" "$d/migrations/0001_expand.sql" || return
+	apply "$e" "$d/seed/seed.sql" || return
+	offers "$e" 4 3
+
+	echo "== $e: a table without the enums gets them, then another value"
+	rm -rf "${d:?}/migrations"
+	# Oracle refuses the table of a date-time that is no enum and has a default
+	# (ORA-01843: the default is a text), so no older table there has one.
+	sed -E "$([ "$e" = oracle ] && echo 's/, default: "[^"]*"//')" "$d/project/specarch.yaml" >"$d/with-enums"
+	sed -E 's/, enum: \[[^]]*\]//' "$d/with-enums" >"$d/project/specarch.yaml"
+	generate "$d" || { fail "$e: generate without the enums"; return; }
+	database "$e" typed_older || { fail "$e: no database"; return; }
+	apply "$e" "$d/migrations/0001_expand.sql" || return
+	offer "$e" accept weeks 3
+	# On MariaDB the default of the older table has no nine digits of a second,
+	# so its row is one more that the check refuses; here only weeks stops it.
+	printf 'UPDATE offer SET starts_at = NULL;\n%s\n' "$([ "$e" = sqlserver ] && echo GO)" | sql "$e" >/dev/null || fail "$e: empty the instant"
+	sed "s/dialect: $e/dialect: $e, settings: { destructive: true }/" "$d/project/implementation/go/case.go.specarch-implementation.yaml" >"$d/edited" &&
+		mv "$d/edited" "$d/project/implementation/go/case.go.specarch-implementation.yaml"
+	cp "$d/with-enums" "$d/project/specarch.yaml"
+	next "$e" "$d" '' || { fail "$e: generate with the enums"; return; }
+	[ -z "$expand" ] || apply "$e" "$expand" || return
+	if out=$({ cat "$contract"; [ "$e" != sqlserver ] || printf '\nGO\n'; } | sql "$e" 2>&1); then
+		fail "$e: the check was added over a row that it refuses"
+	elif ! grep -iE 'ORA-|^error|^the alter|violated' <<<"$out" | grep -qi ck_offer_weeks; then
+		fail "$e: the contract file stops for another reason than weeks: $out"
+	else
+		echo "$e: the contract file stops while a row holds another value: $(grep -iE 'ORA-|^error [^a]|^error:|^the alter|violated' <<<"$out" | head -1)"
+	fi
+	# The statements before the failed one are applied on an engine that
+	# commits each, so the run goes on in a new database.
+	database "$e" typed_upgraded || { fail "$e: no database"; return; }
+	apply "$e" "$d/migrations/0001_expand.sql" || return
+	[ -z "$expand" ] || apply "$e" "$expand" || return
+	apply "$e" "$contract" || return
+	offers "$e" 4 3
+
+	next "$e" "$d" 's/enum: \[1, 2, 4\]/enum: [1, 2, 8]/; s/precision: 5/precision: 9/' || { fail "$e: generate another value"; return; }
+	apply "$e" "$expand" || return
+	offer "$e" accept weeks 4
+	offer "$e" accept weeks 8
+	offer "$e" refuse weeks 3
+	offer "$e" refuse price 1.51
+	printf 'DELETE FROM offer WHERE weeks = 4;\n%s\n' "$([ "$e" = sqlserver ] && echo GO)" | sql "$e" || fail "$e: delete the rows of the value that goes away"
+	apply "$e" "$contract" || return
+	offers "$e" 8 4
+
+	# Oracle narrows a number only in an empty column.
+	[ "$e" != oracle ] || echo 'DELETE FROM offer;' | sql "$e" || fail "$e: empty the table"
+	next "$e" "$d" 's/precision: 9/precision: 5/' || { fail "$e: generate the narrow decimal"; return; }
+	[ -z "$expand" ] || apply "$e" "$expand" || return
+	apply "$e" "$contract" || return
+	offers "$e" 8 4
+}
+
 for engine in "${engines[@]}"; do
 	# One database server at a time: the earlier one frees its memory.
 	for c in ${containers[@]+"${containers[@]}"}; do "${podman[@]}" rm -f "$c" >/dev/null 2>&1; done
@@ -248,12 +435,15 @@ for engine in "${engines[@]}"; do
 		fail "$engine did not start"
 		continue
 	fi
+	[ -z "$build" ] || wait "$build" || { echo "FAILED: go build"; exit 1; }
+	build=
 	echo "== $engine: the first migration"
 	project "$engine" "$work/$engine"
 	generate "$work/$engine" || { fail "$engine: generate"; continue; }
 	database "$engine" fresh || { fail "$engine: no database"; continue; }
 	apply "$engine" "$work/$engine/migrations/0001_expand.sql" || continue
 	words "$engine"
+	typed_enums "$engine"
 
 	case $engine in mariadb | sqlserver) ;; *) continue ;; esac
 	echo "== $engine: the next migration on a table of an older generator"

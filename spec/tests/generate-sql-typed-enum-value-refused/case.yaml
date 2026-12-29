@@ -1,0 +1,9 @@
+arguments: [generate, sql, --unapproved, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:14:16: warning: /entities/Offer/properties/opensAt: generator: the migration has no check of the values of opensAt: the column of a time on mariadb holds whole seconds, and the enum has a fraction of a second; the code that writes opensAt checks each value [generator@specarch.yaml#/entities/Offer/properties/opensAt]
+  project/specarch.yaml:15:15: error: /entities/Offer/properties/branch: generator: the enum value north is not a UUID, so no column of branch can hold it; correct the value, or the type or the format of the field [generator@specarch.yaml#/entities/Offer/properties/branch]
+  project/specarch.yaml:13:16: error: /entities/Offer/properties/opensOn: generator: the enum value 2026-02-30 is not a date, such as 2026-01-31, so no column of opensOn can hold it; correct the value, or the type or the format of the field [generator@specarch.yaml#/entities/Offer/properties/opensOn]
+  project/specarch.yaml:12:14: error: /entities/Offer/properties/price: generator: the enum value 1.505 is not a decimal of 5 digits with 2 after the point, so no column of price can hold it; correct the value, or the type or the format of the field [generator@specarch.yaml#/entities/Offer/properties/price]
+  project/specarch.yaml:11:14: error: /entities/Offer/properties/weeks: generator: the enum value 2147483648 is not an int32, so no column of weeks can hold it; correct the value, or the type or the format of the field [generator@specarch.yaml#/entities/Offer/properties/weeks]
+plugins: [sql]

@@ -1,0 +1,5 @@
+arguments: [generate, sql, --unapproved, project]
+exitStatus: 0
+standardOutput: |
+  project/specarch.yaml:22:13: warning: /entities/Offer/properties/seal: generator: the migration has no check of the values of seal: oracle does not compare a BLOB column in a check constraint; the code that writes seal checks each value [generator@specarch.yaml#/entities/Offer/properties/seal]
+plugins: [sql]

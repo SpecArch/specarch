@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time with a default, a duration, a uuid and a byte field; the sql target set to postgresql; specarch-gen-sql built from this repository on PATH"
+when: "generate sql is run with --unapproved"
+then: "0001_expand.sql gives each of those columns a check that holds its values as literals of the column's type, and the default as the same literal; the snapshot records each check under valueChecks; it exits 0"
+verifies: [SA-161]

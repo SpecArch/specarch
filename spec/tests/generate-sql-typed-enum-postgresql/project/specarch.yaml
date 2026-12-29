@@ -1,0 +1,24 @@
+specarch: "0.1"
+info: { title: Case, version: 1.0.0 }
+stages: [implementation]
+stakeholders:
+  owner: { description: The product owner. }
+entities:
+  Offer:
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+      weeks: { type: integer, format: int32, enum: [1, 2, 4] }
+      points: { type: string, format: int64, enum: ["-5", "9007199254740993"] }
+      serial: { type: string, format: uint64, enum: ["7", "18446744073709551615"] }
+      ratio: { type: number, format: double, enum: [0.1, 2.5] }
+      price: { type: string, format: decimal, precision: 5, scale: 2, enum: ["1.5", "20.00"] }
+      confirmed: { type: boolean, enum: [true] }
+      opensOn: { type: string, format: date, enum: ["2026-01-01", "2026-12-31"] }
+      opensAt: { type: string, format: time, enum: ["09:00:00", "13:30:00"] }
+      startsAt: { type: string, format: date-time, enum: ["2026-01-01T09:00:00+07:00", "2026-07-01T00:00:00Z"], default: "2026-07-01T00:00:00Z" }
+      lasts: { type: string, format: duration, enum: [P7D, PT36H] }
+      branch: { type: string, format: uuid, enum: ["0b0e7f0a-1c1d-4e2f-8a3b-4c5d6e7f8a9b"] }
+      seal: { type: string, format: byte, enum: ["AQI=", "/w=="] }
+    required: [id]
+    primaryKey: [id]

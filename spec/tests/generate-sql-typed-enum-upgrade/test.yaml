@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "the specification of generate-sql-typed-enum-postgresql with destructive true in the sql target's settings; in the output folder, a first migration and a snapshot of a generator that wrote no check of these values"
+when: "generate sql is run with --unapproved"
+then: "0002_expand.sql sets the default as the literal that the check takes; 0003_contract.sql adds the check of each column; each field has a warning that the step fails while a row holds a value that the check refuses; the snapshot records each check under valueChecks; it exits 0"
+verifies: [SA-161]

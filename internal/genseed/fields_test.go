@@ -131,6 +131,30 @@ func TestConst(t *testing.T) {
 	}
 }
 
+// An enum whose column is not text gives the literal that the check of the
+// column compares with. Oracle reads a date in a text by the settings of the
+// session, and MariaDB keeps an instant as UTC text with nine digits.
+func TestTypedEnum(t *testing.T) {
+	body := one(`opensOn: { type: string, format: date, enum: ["2026-12-31"] }
+		startsAt: { type: string, format: date-time, enum: ["2026-01-01T09:00:00+07:00"] }
+		seal: { type: string, format: byte, enum: ["/w=="] }
+		weeks: { type: integer, format: int32, enum: [4] }`, "opensOn", "seal", "startsAt", "weeks")
+	want := map[string]string{
+		"postgresql": "DATE '2026-12-31', '\\xff', TIMESTAMP WITH TIME ZONE '2026-01-01 02:00:00+00', 4",
+		"mariadb":    "DATE '2026-12-31', X'FF', '2026-01-01T02:00:00.000000000Z', 4",
+		"sqlserver":  "'2026-12-31', 0xFF, '2026-01-01T02:00:00Z', 4",
+		"oracle":     "DATE '2026-12-31', HEXTORAW('FF'), TIMESTAMP '2026-01-01 02:00:00 +00:00', 4",
+	}
+	for dialect, values := range want {
+		file := seedOf(t, request(t, inline(t, body), dialect, map[string]any{"seed": 3, "rows": map[string]any{"Tag": 2}}))
+		for _, row := range rowsOf(t, file, "tag", 2) {
+			if !strings.HasSuffix(row, ", "+values) {
+				t.Errorf("%s: row %s, want %s", dialect, row, values)
+			}
+		}
+	}
+}
+
 // An integer lies inside its exclusive bounds and on its multipleOf; a
 // maximum alone counts from zero.
 func TestIntegerBounds(t *testing.T) {

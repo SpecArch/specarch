@@ -166,6 +166,11 @@ func TestSinglePrecision(t *testing.T) {
 		if l, wrong, cannot := w.literal("0.1"); (cannot != "") != c.cannot || (l == "") != c.cannot || wrong != "" {
 			t.Errorf("%s %s: %q, %q, %q", c.dialect, c.typ, l, wrong, cannot)
 		}
+		precision := 5
+		w.shape, w.scale = typerows.Shape{Type: "string", Format: "decimal", Precision: &precision}, 2
+		if l, wrong, cannot := w.literal("0.1"); (cannot != "") != c.cannot || (l == "") != c.cannot || wrong != "" {
+			t.Errorf("a decimal in %s %s: %q, %q, %q", c.dialect, c.typ, l, wrong, cannot)
+		}
 	}
 }
 

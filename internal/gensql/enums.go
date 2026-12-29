@@ -161,6 +161,10 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		}
 		return "", "", fmt.Sprintf("%s has no comparison of a %s column with a value in a check constraint that this version writes", w.dialect, w.typ)
 	}
+	single := ""
+	if singlePrecision(w.dialect, w.typ) {
+		single = "a " + w.typ + " column on " + w.dialect + " holds a number in single precision, so 0.1 in it is not equal to 0.1 in the check"
+	}
 	switch kind := w.shape.Format; {
 	case w.shape.Type == "boolean":
 		if v != "true" && v != "false" {
@@ -172,8 +176,8 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		if err != nil || !enumNumber.MatchString(v) {
 			return "", "is not a number", ""
 		}
-		if singlePrecision(w.dialect, w.typ) {
-			return "", "", "a " + w.typ + " column on " + w.dialect + " holds a number in single precision, so 0.1 in it is not equal to 0.1 in the check"
+		if single != "" {
+			return "", "", single
 		}
 		switch w.dialect {
 		case "sqlserver":
@@ -198,6 +202,9 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		units := new(big.Rat).Mul(r, new(big.Rat).SetInt(new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(w.scale)), nil)))
 		if !units.IsInt() || units.Num().CmpAbs(most) >= 0 {
 			return "", fmt.Sprintf("is not a decimal of %d digits with %d after the point", *w.shape.Precision, w.scale), ""
+		}
+		if single != "" {
+			return "", "", single
 		}
 		s := r.FloatString(w.scale)
 		if strings.Contains(s, ".") {

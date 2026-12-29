@@ -2661,3 +2661,28 @@ Fix: both builds check `decidedBy` of each decision, whatever its status. The
 same case pins it. The cases `document-html-misspelled-role-keys` and
 `document-questions-misspelled-role-keys` pin that the document for everyone
 does not give the new problem.
+
+## BUG-102 — generate sql and seed: a SQL Server text loses a letter outside the code page of the database
+
+- Reported: 2026-12-29, found while fixing BUG-097
+- Closed: 2026-12-29, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-102`
+
+The generated SQL wrote each text for SQL Server without the `N` prefix. SQL
+Server reads such a text through the code page of the database. A letter that
+the code page does not have becomes another letter. So the check of an enum
+with the value `Ω` refused `Ω` and accepted the other letter. A default, a
+check constraint, the condition of a filtered index and the rows of
+`seed.sql` had the same fault.
+
+Expected: the database holds and compares each letter as the design writes it.
+
+To repeat, on an amd64 host whose user accepted the licence of SQL Server:
+`ACCEPT_SQLSERVER_LICENCE=yes bash scripts/test-enum-checks.sh sqlserver`.
+
+Fix: text with a letter outside ASCII has the `N` prefix on SQL Server. A
+project on an older snapshot gets its checks, constraints and filtered indexes
+with such text again in a contract migration. A default gets a warning.
+ADR-267 gives the reasons. The cases `generate-sql-text-sqlserver` and
+`generate-sql-text-sqlserver-upgrade` and the tests `TestQuote`,
+`TestDifferUnicodeText` and `TestLiterals` pin it.

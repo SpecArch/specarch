@@ -166,7 +166,7 @@ func (g *gen) createView(name string) string {
 	if g.dialect == "sqlserver" {
 		// SQL Server takes CREATE VIEW only as the first statement of a
 		// batch, and a migration runs as one batch.
-		return "EXEC('" + strings.ReplaceAll(b.String(), "'", "''") + "')"
+		return "EXEC(" + g.quote(b.String()) + ")"
 	}
 	return b.String()
 }

@@ -650,6 +650,19 @@ keeps the plain `IN` gets no step, and a later run without the override writes
 it. A snapshot without the record, in a project whose override gives the
 types, gets no step, and a warning says so.
 
+SQL Server reads a text without the `N` prefix through the code page of the
+database, which changes a letter that the code page does not have. So text
+with a letter outside ASCII is written as `N'Ω'`, in a migration and in
+`seed.sql` (ADR-267). Text with ASCII letters only stays `'open'`. A filtered
+index refuses an `N` text beside a `VARCHAR` column, and every code page has
+the ASCII letters. `snapshot.yaml` records `unicodeText: true` when an entity
+holds such text. With a snapshot that does not record it, the next migration
+writes each enum check, check constraint and filtered index with such text
+again. This is a step of the contract file, with a warning at the entry. The
+step fails while a row holds a value that the new text refuses. A default gets
+a warning only: the server gave it a name of its own, so a person sets it
+again in a migration written by hand.
+
 An entity with a `namespace` has its table in it, and each statement names the
 table in full, as `lending.loans` (ADR-265). The names of its constraints,
 indexes and policies stay without it. A view stands in the namespace of the

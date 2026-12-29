@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-267:
+    title: On SQL Server, text with a letter outside ASCII has the N prefix, and other text stays plain
+    status: accepted
+    date: "2026-12-29"
+    context: |
+      SQL Server reads the literal 'Ω' through the code page of the
+      database. A code page that does not have the letter gives another
+      letter. Microsoft says so: "Without the N prefix, the string is
+      converted to the default code page of the database that might not
+      recognize certain characters." The columns are NVARCHAR and hold each
+      letter. But the text around them held the changed letter. That text is
+      in enum checks, defaults, check constraints, filtered indexes and the
+      seed data. So the database refused the right value and
+      accepted the wrong one.
+    decision: |
+      1. On SQL Server, the generated SQL writes text with a letter outside
+         ASCII as N'Ω'. Text with ASCII letters only stays 'open'. The
+         other engines read a literal in the character set of the
+         connection, so their text does not change.
+      2. The snapshot records `unicodeText: true` when an entity holds such
+         text. A schema without such text keeps its snapshot.
+      3. A snapshot without the key is of a generator that wrote no prefix.
+         The next migration then writes each enum check, check constraint
+         and filtered index with such text again. This is a step of the
+         contract file, because the new text can refuse a row that the
+         table took. The target's settings must allow it (ADR-030). A
+         warning at the entry says so.
+      4. The same run can add a value to such an enum. Then the expand
+         migration writes a check that accepts three groups. These are the
+         old texts, the old values with the prefix and the new values.
+      5. A default gets a warning and no step. SQL Server gave the default
+         a name of its own, so the generator cannot name it in a DROP. A
+         person sets the default again in a migration of their own.
+    why: |
+      Every code page of SQL Server has the ASCII letters, so ASCII text
+      cannot lose a letter. An N literal has a higher type than a VARCHAR
+      column, and SQL Server then converts the column. A filtered index
+      refuses that conversion (Msg 10611), and a duration is a VARCHAR
+      column.
+    alternatives:
+      - option: Write the N prefix on every text
+        why: |
+          A filtered index with a condition on a VARCHAR column then fails.
+          Each SQL Server migration also changes, for no gain.
+      - option: Choose the prefix from the type of the column
+        why: |
+          A literal in an expression does not always stand beside one
+          column. The letters of the text decide it with no other fact.
+      - option: Give the database a UTF-8 collation
+        why: The database is the project's, and the migration does not create it.
+      - option: Find the name of the default and drop it in the migration
+        why: |
+          The step needs dynamic SQL over the system tables. ADR-030 leaves
+          a changed default to a person, for the same reason.
+    consequences: |
+      A SQL Server project with such text and an older snapshot sets
+      `destructive: true` for one run. It corrects its rows before the
+      contract migration. A project with ASCII text only sees no change.
+    weighs: [QG-1, QG-3]
+    satisfies: [SA-161]
+    restsOn: [ADR-266, ADR-030]

@@ -56,9 +56,9 @@ func (g *gen) callerColumns() map[string]callerColumn {
 		if target := text(obj0(mappings["#/caller/properties/"+name])["target"]); target != "" {
 			col.sql = target
 		} else if typ, _, ok := g.render(field, snake(name)); ok {
-			col.sql = fmt.Sprintf("CAST(NULLIF(current_setting(%s, true), '') AS %s)", quote(callerSetting+snake(name)), typ)
+			col.sql = fmt.Sprintf("CAST(NULLIF(current_setting(%s, true), '') AS %s)", g.quote(callerSetting+snake(name)), typ)
 		} else {
-			col.sql = fmt.Sprintf("NULLIF(current_setting(%s, true), '')", quote(callerSetting+snake(name)))
+			col.sql = fmt.Sprintf("NULLIF(current_setting(%s, true), '')", g.quote(callerSetting+snake(name)))
 		}
 		out[expr.CallerName+"."+name] = col
 	}

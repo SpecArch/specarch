@@ -156,7 +156,7 @@ func (g *gen) createNamespaces(now, before map[string]any) []string {
 		case "sqlserver":
 			// CREATE SCHEMA is the first statement of a batch, and a
 			// migration runs as one batch.
-			out = append(out, fmt.Sprintf("IF SCHEMA_ID(%s) IS NULL EXEC(%s);", quote(n), quote("CREATE SCHEMA "+n)))
+			out = append(out, fmt.Sprintf("IF SCHEMA_ID(%s) IS NULL EXEC(%s);", g.quote(n), g.quote("CREATE SCHEMA "+n)))
 		case "oracle":
 			entity := text(now[n])
 			g.warn("/entities/"+entity+"/namespace", "the namespace %s is not created: a schema of Oracle is a user, which a person with the right to do so creates before the migration runs", n)

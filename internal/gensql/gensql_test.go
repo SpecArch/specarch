@@ -569,6 +569,22 @@ func TestDifferEnumCheckNullable(t *testing.T) {
 	}
 }
 
+// TestQuote writes the N prefix only for SQL Server, and only for text with a
+// letter that a code page may not have.
+func TestQuote(t *testing.T) {
+	for _, c := range []struct{ dialect, text, want string }{
+		{"sqlserver", "open", "'open'"},
+		{"sqlserver", "it's Ω", "N'it''s Ω'"},
+		{"postgresql", "Ω", "'Ω'"},
+		{"oracle", "Ω", "'Ω'"},
+		{"mariadb", "Ω", "'Ω'"},
+	} {
+		if got := Quote(c.dialect, c.text); got != c.want {
+			t.Errorf("%s: %s, want %s", c.dialect, got, c.want)
+		}
+	}
+}
+
 // shelfState gives the books of the example an enum of the values.
 func shelfState(r *Request, values ...any) {
 	bookProps(r.Specification["entities"].(map[string]any))["shelfState"] = map[string]any{"type": []any{"string", "null"}, "enum": values}

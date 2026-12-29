@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/SpecArch/specarch/internal/expr"
+	"github.com/SpecArch/specarch/internal/gensql"
 )
 
 // kind is what a generated value is, which decides its literal on each
@@ -64,11 +65,9 @@ func intValue(n int64) value      { return value{kind: kInt, num: n} }
 func boolValue(b bool) value      { return value{kind: kBool, b: b} }
 func dateValue(t time.Time) value { return value{kind: kDate, t: t} }
 
-// quote is a SQL string literal.
-func quote(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
-
 // literal writes the value in the dialect, for an INSERT.
 func (v value) literal(dialect string, literals map[string]string) string {
+	quote := func(s string) string { return gensql.Quote(dialect, s) }
 	switch v.kind {
 	case kNull:
 		return "NULL"

@@ -54,6 +54,7 @@ func (g *gen) diff(prevText string) *steps {
 	}
 	g.previous = text(prev["typeRendering"])
 	g.previousEnumCheck, g.previousHasEnumCheck = text(prev["enumCheck"]), prev["enumCheck"] != nil
+	g.previousUnicodeText = prev["unicodeText"] == true
 	s := &steps{}
 	pe, ce := obj0(prev["entities"]), obj0(cur["entities"])
 	pm, cm := obj0(prev["mappings"]), obj0(cur["mappings"])
@@ -204,6 +205,16 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 
 	pc, cc := obj0(prev["constraints"]), obj0(cur["constraints"])
 	specEntity := obj0(obj0(g.spec["entities"])[name])
+	addConstraint := func(c string) []string {
+		one := map[string]any{"properties": specEntity["properties"], "required": specEntity["required"], "primaryKey": specEntity["primaryKey"],
+			"constraints": map[string]any{c: obj0(specEntity["constraints"])[c]}}
+		ct := g.constraintsOnly(name, one)
+		var out []string
+		for _, con := range ct.constraints {
+			out = append(out, "ALTER TABLE "+ft+" ADD "+con)
+		}
+		return append(out, ct.indexes...)
+	}
 	for _, c := range sortedKeys(pc) {
 		if cc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) {
 			s.add(g.dropConstraint(t, c, text(obj0(pc[c])["kind"]), g.filteredUnique(obj0(pc[c]), pp, preq)))
@@ -211,16 +222,23 @@ func (g *gen) diffEntity(s *steps, name string, prev, cur, prevEnums, curEnums m
 	}
 	for _, c := range sortedKeys(cc) {
 		if pc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) {
-			one := map[string]any{"properties": specEntity["properties"], "required": specEntity["required"], "primaryKey": specEntity["primaryKey"],
-				"constraints": map[string]any{c: obj0(specEntity["constraints"])[c]}}
-			ct := g.constraintsOnly(name, one)
-			for _, con := range ct.constraints {
-				s.add("ALTER TABLE " + ft + " ADD " + con)
-			}
-			for _, ix := range ct.indexes {
-				s.add(ix)
+			for _, stmt := range addConstraint(c) {
+				s.add(stmt)
 			}
 		}
+	}
+	// The text of a constraint that an older generator wrote for SQL Server
+	// may have lost letters. The constraint with every letter can refuse a
+	// row that the table took, so it is a contract step.
+	for _, c := range sortedKeys(cc) {
+		con := obj0(cc[c])
+		if pc[c] == nil || !reflect.DeepEqual(pc[c], cc[c]) || !g.lostLetters(text(con["expression"]), text(con["where"])) {
+			continue
+		}
+		s.contract = append(s.contract, g.dropConstraint(t, c, text(con["kind"]), g.filteredUnique(con, pp, preq)))
+		s.contract = append(s.contract, addConstraint(c)...)
+		s.destructive = append(s.destructive, "write "+c+" of "+ft+" with every letter of its text")
+		g.warn(at+"/constraints/"+c, "the last migration's snapshot is of a specarch-gen-sql that wrote text for sqlserver without the N prefix, so the server may have changed a letter in %s; this migration writes the constraint again in the contract file, and that step fails while the table holds rows that the constraint refuses, so correct those rows first", c)
 	}
 
 	var fks []string
@@ -270,6 +288,9 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		s.add("ALTER TABLE " + ft + " ALTER COLUMN " + col + " SET DEFAULT " + now)
 		g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose currentTime on mariadb is CURRENT_TIMESTAMP, so a row whose %s it filled holds '2006-01-02 15:04:05' in the session's time zone rather than the instant's UTC text; this migration sets the default to %s, and the rows written before it are converted in a migration a person writes", orUnknown(g.previous), col, now)
 	}
+	if d, ok := cur["default"].(string); ok && g.lostLetters(d) {
+		g.warn(at+"/properties/"+f, "the last migration's snapshot is of a specarch-gen-sql that wrote text for sqlserver without the N prefix, so the server may have changed a letter in the default of %s; the server gave that default a name of its own, so no migration changes it here; set it to %s in a migration of your own, and correct the rows that took it", col, g.quote(d))
+	}
 	if text(cur["atRest"]) == "encrypted" {
 		return // the ciphertext type does not follow the field's width
 	}
@@ -308,7 +329,8 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	// A recorded check may be empty: an override whose enum row has none.
 	// The record is of the string enum row, so it says nothing of the check
 	// of another field.
-	stale, recorded := false, ""
+	compares, lost, recorded := false, false, ""
+	oldValues := g.enumValues(prevShape)
 	if g.stringEnum(prevShape) && recordsEnumCheck(g.dialect) {
 		recorded = g.previousEnumCheck
 		known := g.previousHasEnumCheck
@@ -323,11 +345,20 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 		default:
 			recorded, known = plainEnumCheck, true // the shipped check before 1.4.2 (BUG-097)
 		}
-		if known {
-			oldCheck = enumCheck(recorded, col, g.enumValues(prevShape))
-			now := g.enumCheckPattern()
-			stale = newCheck != "" && recorded != now && now != plainEnumCheck
+		now := g.enumCheckPattern()
+		if !known {
+			recorded = now
 		}
+		// An older generator wrote the values for SQL Server without the N
+		// prefix, so its check may hold another letter.
+		lost = newCheck != "" && strings.Contains(recorded, "{values}") && g.lostLetters(oldValues...)
+		switch {
+		case lost:
+			oldCheck = enumCheck(recorded, col, quoted(oldValues, plainQuote))
+		case known:
+			oldCheck = enumCheck(recorded, col, quoted(oldValues, g.quote))
+		}
+		compares = known && newCheck != "" && recorded != now && now != plainEnumCheck
 	}
 	if oldCheck != newCheck {
 		ck := "ck_" + tn + "_" + col
@@ -339,14 +370,25 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			drop = g.dropConstraint(t, ck, "check", false)
 		}
 		switch {
-		case stale:
+		case compares || lost:
 			// The check refuses values that the database took before, so it
 			// is a contract step. The old check holds until then. Where a
 			// value is new, the expand file lets it in with a check of the
 			// old form over the old and the new values.
-			if values, added := unionValues(g.enumValues(prevShape), g.enumValues(specField)); added && drop != "" {
+			if added := newValues(oldValues, g.enumValues(specField)); len(added) > 0 && drop != "" {
+				values := quoted(oldValues, g.quote)
+				if lost {
+					// The rows hold the old values as the server read them
+					// without the prefix, and the service writes each letter.
+					values = quoted(oldValues, plainQuote)
+					for _, v := range oldValues {
+						if !isASCII(v) {
+							values = append(values, g.quote(v))
+						}
+					}
+				}
 				s.add(drop)
-				s.add(add(enumCheck(recorded, col, values)))
+				s.add(add(enumCheck(recorded, col, append(values, quoted(added, g.quote)...))))
 			}
 			if drop != "" {
 				s.contract = append(s.contract, drop)
@@ -356,15 +398,21 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			if recorded == "" {
 				differs = "is none"
 			}
-			if recorded == plainEnumCheck {
+			if compares && recorded == plainEnumCheck {
 				what = "refuse another case and a trailing space in " + col + " of " + ft
 				differs = "also accepts a value in another case or with a trailing space"
+			}
+			if lost {
+				what += ", with every letter of each value"
+				g.warn(at+"/properties/"+f, "the last migration's snapshot is of a specarch-gen-sql that wrote text for sqlserver without the N prefix, so the server may have changed a letter in the check of %s; this migration writes the check again in the contract file, and that step fails while a row holds a value that the new check refuses, so correct those rows first", col)
 			}
 			if enumShrank(prevShape, specField, g) {
 				what += ", and allow fewer values in it"
 			}
 			s.remove(add(newCheck), what)
-			g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose check of %s on %s %s; this migration writes the check again in the contract file, and that step fails while a row holds a value that the new check refuses, so correct those rows first", orUnknown(g.previous), col, g.dialect, differs)
+			if compares {
+				g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose check of %s on %s %s; this migration writes the check again in the contract file, and that step fails while a row holds a value that the new check refuses, so correct those rows first", orUnknown(g.previous), col, g.dialect, differs)
+			}
 		default:
 			if drop != "" {
 				s.add(drop)
@@ -433,25 +481,36 @@ func (g *gen) enumCheckPattern() string {
 	return row.Check
 }
 
-// enumCheck writes a check pattern for a column and its values.
-func enumCheck(pattern, col string, values []string) string {
-	var quoted []string
-	for _, v := range values {
-		quoted = append(quoted, quote(v))
-	}
-	return strings.NewReplacer("{column}", col, "{values}", strings.Join(quoted, ", ")).Replace(pattern)
+// enumCheck writes a check pattern for a column and the literals of its
+// values.
+func enumCheck(pattern, col string, literals []string) string {
+	return strings.NewReplacer("{column}", col, "{values}", strings.Join(literals, ", ")).Replace(pattern)
 }
 
-// unionValues is the old values with the new ones after them, and whether
-// there is a new one.
-func unionValues(old, cur []string) ([]string, bool) {
-	out := append([]string{}, old...)
+func quoted(values []string, quote func(string) string) []string {
+	var out []string
+	for _, v := range values {
+		out = append(out, quote(v))
+	}
+	return out
+}
+
+// newValues are the values that the old ones do not have.
+func newValues(old, cur []string) []string {
+	var out []string
 	for _, v := range cur {
-		if !slices.Contains(out, v) {
+		if !slices.Contains(old, v) {
 			out = append(out, v)
 		}
 	}
-	return out, len(out) > len(old)
+	return out
+}
+
+// lostLetters reports whether SQL Server may have changed a letter of texts
+// that the last migration wrote: an older generator wrote them without the N
+// prefix.
+func (g *gen) lostLetters(texts ...string) bool {
+	return g.dialect == "sqlserver" && !g.previousUnicodeText && slices.ContainsFunc(texts, func(s string) bool { return !isASCII(s) })
 }
 
 // enumShrank reports whether an enum lost a value.

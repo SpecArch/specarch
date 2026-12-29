@@ -12,11 +12,13 @@ import (
 	"fmt"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
 	"time"
 	"unicode"
+	"unicode/utf8"
 
 	"go.yaml.in/yaml/v3"
 
@@ -127,9 +129,12 @@ type gen struct {
 	previousEnumCheck string // the enum check that snapshot records
 	// previousHasEnumCheck tells an empty recorded check from no record.
 	previousHasEnumCheck bool
-	original             map[string]any // the entities as the design writes them, before their value objects are written out
-	problems             []mark.Problem
-	placed               map[string][]mark.Problem // the problems marked at each table, column and view, by pointer
+	// previousUnicodeText says that the last migration wrote text with a
+	// letter outside ASCII as SQL Server reads each letter of it.
+	previousUnicodeText bool
+	original            map[string]any // the entities as the design writes them, before their value objects are written out
+	problems            []mark.Problem
+	placed              map[string][]mark.Problem // the problems marked at each table, column and view, by pointer
 }
 
 // Generate writes the migrations of a request.
@@ -395,6 +400,9 @@ func (g *gen) snapshot() string {
 	s := map[string]any{"dialect": g.dialect, "typeRendering": g.version, "entities": entities, "enums": enums, "mappings": tableMappings(g.impl)}
 	if recordsEnumCheck(g.dialect) && g.hasEnumColumn() {
 		s["enumCheck"] = g.enumCheckPattern() // the check that the tables have
+	}
+	if g.dialect == "sqlserver" && holdsUnicode(entities) {
+		s["unicodeText"] = true // only when there is such text, so a schema without any keeps its snapshot
 	}
 	if views := obj0(g.spec["views"]); len(views) > 0 {
 		kept := map[string]any{}
@@ -1061,7 +1069,7 @@ func (g *gen) render(field map[string]any, column string) (typ, check string, ok
 	var quoted []string
 	for _, v := range values {
 		longest = max(longest, len([]rune(v)))
-		quoted = append(quoted, quote(v))
+		quoted = append(quoted, g.quote(v))
 	}
 	scale := text(field["scale"])
 	if scale == "" {
@@ -1114,10 +1122,52 @@ func (g *gen) literal(v any) string {
 	case json.Number:
 		return x.String()
 	}
-	return quote(text(v))
+	return g.quote(text(v))
 }
 
-func quote(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
+// Quote is a SQL text literal in a dialect. SQL Server reads a literal
+// without the N prefix through the code page of the database, which changes
+// each letter that the code page does not have, so text with a letter
+// outside ASCII gets the prefix. Every code page has ASCII, and an N literal
+// makes SQL Server convert a VARCHAR column it is compared with, which the
+// condition of a filtered index refuses. So ASCII text stays plain (ADR-267).
+func Quote(dialect, s string) string {
+	if dialect == "sqlserver" && !isASCII(s) {
+		return "N" + plainQuote(s)
+	}
+	return plainQuote(s)
+}
+
+func plainQuote(s string) string { return "'" + strings.ReplaceAll(s, "'", "''") + "'" }
+
+func (g *gen) quote(s string) string { return Quote(g.dialect, s) }
+
+func isASCII(s string) bool {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= utf8.RuneSelf {
+			return false
+		}
+	}
+	return true
+}
+
+// holdsUnicode reports whether a value of the snapshot holds text with a
+// letter outside ASCII.
+func holdsUnicode(v any) bool {
+	switch x := v.(type) {
+	case string:
+		return !isASCII(x)
+	case []any:
+		return slices.ContainsFunc(x, holdsUnicode)
+	case map[string]any:
+		for _, e := range x {
+			if holdsUnicode(e) {
+				return true
+			}
+		}
+	}
+	return false
+}
 
 // tableName is the entity's table without its namespace, which the names
 // of its constraints and indexes are made of.
@@ -1204,7 +1254,7 @@ func (t *translator) tr(n *expr.Node, cond bool) string {
 	case expr.OpDouble:
 		return strconv.FormatFloat(n.Double, 'f', -1, 64)
 	case expr.OpText:
-		return quote(n.Text)
+		return t.g.quote(n.Text)
 	case expr.OpBool:
 		switch {
 		case numericBool && cond && n.Bool:

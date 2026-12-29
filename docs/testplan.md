@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1297 design tests, 699 golden and 598 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1299 design tests, 701 golden and 598 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1297 design tests, 699 golden and 598 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1293 |
+| system | 1295 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4718,6 +4718,22 @@ Scenario: golden; level: system; verifies SA-91.
 - Given: the specification of model-tenant-rules with an implementation file in Go with a PostgreSQL sql target; specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
 - Then: it writes the loans table with row security and the member's own policy beside the staff policy from the derived rule, the organisation table with each role's own policy, and the shared country table with no row security, and exits 0
+
+#### generate-sql-text-sqlserver
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: an enum column, a default, a check constraint and a unique constraint with a condition, each with a letter outside ASCII in its text; another enum column, default and check constraint with ASCII text only; the sql target set to sqlserver
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql writes each text that has a letter outside ASCII with the N prefix and each other text without it; the snapshot records unicodeText; it exits 0
+
+#### generate-sql-text-sqlserver-upgrade
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: the specification of generate-sql-text-sqlserver with one more value in the enum; its first migration and snapshot in the output folder, whose texts have no N prefix and whose snapshot does not record unicodeText; the sql target set to sqlserver with destructive true
+- When: generate sql is run with --unapproved
+- Then: 0002_expand.sql writes the enum check over the old texts, the old values with the N prefix and the new value; 0003_contract.sql drops the enum check, the check constraint and the unique index whose text has a letter outside ASCII and writes each again with the N prefix; each of them has a warning, and the default has one that says to set it by hand; the constraints with ASCII text only get no step; it exits 0
 
 #### generate-sql-value-object
 
@@ -10495,7 +10511,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-766 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+768 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10889,6 +10905,8 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-161 | acceptance 2 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 3 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 4 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 5 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 6 | golden | SA-161 names no harm |
 | requirement SA-146 | acceptance 1 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 2 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 3 | golden | SA-146 names no harm |

@@ -838,7 +838,7 @@ requirements:
     needs: [NEED-1, NEED-6]
     why: A large database holds its tables in namespaces. A mapping is the choice of one stack, so the design could not say where a table stands (ADR-265).
   SA-161:
-    statement: The generated database shall accept in an enum column only the values as the design writes them. It shall refuse another case and a trailing space on each SQL dialect.
+    statement: The generated database shall accept in an enum column only the values as the design writes them. It shall refuse another case and a trailing space on each SQL dialect. The generated SQL shall keep each letter of a text value.
     kind: functional
     priority: must
     status: accepted
@@ -847,6 +847,8 @@ requirements:
       - A MariaDB or SQL Server project with an older snapshot gets the new check in a contract migration. A warning stands at the field.
       - That migration is refused until destructive is true in the sql target's settings.
       - A list of enum values has no check of its words, and the documentation says so.
+      - On SQL Server, each text of the generated SQL keeps each of its letters, also a letter outside the code page of the database. This applies to an enum check, a default, a check constraint, the condition of a unique constraint and the seed data.
+      - A SQL Server project with such text and an older snapshot gets the check, the constraint and the index again in a contract migration. A warning stands at each entry, and at a default that a person sets again.
     verification: test
     needs: [NEED-1, NEED-6]
-    why: A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266).
+    why: A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267).

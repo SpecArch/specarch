@@ -829,10 +829,10 @@ requirements:
       - Each statement of a migration names a table and a view with the namespace, on PostgreSQL, SQL Server, Oracle and MariaDB. No name of a constraint or an index holds a dot.
       - Two entities in two namespaces can have the same table name, and a foreign key can go from one namespace to the other.
       - A migration creates a new namespace before its first table. On Oracle it writes a comment and the generator warns.
-      - The generator refuses a changed namespace of a table that exists, and a mapping that names another namespace.
+      - The generator refuses a changed namespace of a table that exists, and a mapping that names another namespace. generate sql also refuses a mapping that names a schema for an entity with no namespace.
       - The scripts, the seed data, the sqlc queries and the dxlib tables name the table with its namespace. specarch check finds the table in its schema.
       - The entity diagram, the technical specification and the html page show the full name.
-      - An entity without a namespace gives the same output as before.
+      - An entity without a namespace, whose mapping names no schema, gives the same output as before.
       - Both validator builds print the same lines.
     verification: test
     needs: [NEED-1, NEED-6]

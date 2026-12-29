@@ -2,6 +2,7 @@ package gensql
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/SpecArch/specarch/internal/ownership"
@@ -92,6 +93,9 @@ func (g *gen) checkNamespace(entity string, t tableRef) {
 	}
 }
 
+// namespaceForm is the form the meta-model gives namespace: snake_case.
+var namespaceForm = regexp.MustCompile(`^[a-z][a-z0-9]*(_[a-z0-9]+)*$`)
+
 // checkMappedSchema reports a mapping that names the schema of a table whose
 // entity has no namespace: the names of the constraints and indexes are made
 // of the table's name, and no engine reads one that holds a dot. Only the
@@ -105,9 +109,10 @@ func (g *gen) checkMappedSchema(entity string, t tableRef) {
 	if dot < 0 {
 		return
 	}
-	fix := fmt.Sprintf("write namespace: %s at %s, and table %s in the mapping", t.name[:dot], entity, t.name[dot+1:])
-	if strings.Contains(t.name[:dot], ".") {
-		fix = fmt.Sprintf("write the schema as namespace at %s, and only the table in the mapping", entity)
+	// The schema is suggested as it stands only where namespace accepts it.
+	fix := fmt.Sprintf("write the schema in snake_case as namespace at %s, and only the table in the mapping", entity)
+	if namespaceForm.MatchString(t.name[:dot]) {
+		fix = fmt.Sprintf("write namespace: %s at %s, and table %s in the mapping", t.name[:dot], entity, t.name[dot+1:])
 	}
 	g.problem("/entities/"+entity, "%s has no namespace, and its mapping names the table %s, so a name of a constraint or an index would hold a dot; %s", entity, t.name, fix)
 }

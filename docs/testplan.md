@@ -4595,9 +4595,9 @@ Scenario: red; level: system; covers exit 1; verifies SA-59.
 
 Scenario: red; level: system; verifies SA-160.
 
-- Given: two entities without a namespace, and a mapping for each that names its table with a schema, one with one dot and one with two
+- Given: three entities without a namespace, and a mapping for each that names its table with a schema, one with one dot, one with two, and one whose schema is not in snake_case
 - When: generate sql is run with --unapproved
-- Then: it refuses both mappings at their entities, says what to write instead, writes nothing and exits 1
+- Then: it refuses each mapping at their entities, says what to write instead, writes nothing and exits 1
 
 #### generate-sql-tenant
 

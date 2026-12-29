@@ -12,6 +12,11 @@
 # For sqlserver the projects of generate-sql-text-sqlserver and of its upgrade
 # case are run the same way. They hold letters that the code page of the
 # database does not have, in an enum, a default, a check and a filtered index.
+# The projects of generate-sql-enum-width-sqlserver have an enum whose longest
+# value is two emoji, each of them two byte-pairs in the width of the column.
+# For mariadb the projects of generate-sql-text-mariadb are run, which hold a
+# backslash in an enum, a default, a check and the seed rows. They run in the
+# server's mode, and in NO_BACKSLASH_ESCAPES too.
 # The project of generate-sql-typed-enum-<engine> is run on each engine: an
 # enum of integers, dates and each other type that has a row of its own. Its
 # seed rows are applied, and its table is made by three upgrades too: from no
@@ -166,26 +171,28 @@ apply() {
 	fi
 }
 
-# loan accept|refuse WHAT COLUMNS VALUES inserts one loan on SQL Server. The
-# values give each letter by its number, so no code page takes part.
+# loan accept|refuse WHAT COLUMNS VALUES inserts one loan on the engine of the
+# run. The values give each special letter by its number, so no code page and no
+# escape takes part.
 loan() {
 	local want=$1 what=$2 out got
 	count=$((count + 1))
-	out=$(printf "INSERT INTO loan (id, %s) VALUES ('33333333-3333-3333-3333-%012d', %s);\nGO\n" "$3" "$count" "$4" | sql sqlserver 2>&1) && got=accept || got=refuse
-	echo "sqlserver: $what: $got: $(grep -iE 'constraint|unique|Msg ' <<<"$out" | tr '\n' ' ')"
-	[ "$got" = "$want" ] || fail "sqlserver: $what: the design says $want: $out"
-	[ "$got" = accept ] || grep -qiE 'constraint|unique index' <<<"$out" || fail "sqlserver refused $what for another reason: $out"
+	out=$(printf "INSERT INTO loan (id, %s) VALUES ('33333333-3333-3333-3333-%012d', %s);\n%s\n" "$3" "$count" "$4" "$([ "$engine" = sqlserver ] && echo GO)" | sql "$engine" 2>&1) && got=accept || got=refuse
+	echo "$engine: $what: $got: $(grep -iE 'constraint|unique|Msg |^error' <<<"$out" | tr '\n' ' ')"
+	[ "$got" = "$want" ] || fail "$engine: $what: the design says $want: $out"
+	[ "$got" = accept ] || grep -qiE 'constraint|unique index' <<<"$out" || fail "$engine refused $what for another reason: $out"
 }
 
-# holds WHAT CONDITION fails when SQL Server does not find the condition true,
-# also when it is unknown because there is no such row.
+# holds WHAT CONDITION fails when the engine of the run does not find the
+# condition true, also when it is unknown because there is no such row.
 holds() {
 	local out
-	if out=$(printf "IF %s PRINT 'so' ELSE THROW 50000, 'it is not so', 1;\nGO\n" "$2" | sql sqlserver 2>&1); then
-		echo "sqlserver: $1: yes"
+	if [ "$engine" = mariadb ]; then
+		out=$(printf "SELECT IF(%s, 'it is so', 'it is not so') AS answer;\n" "$2" | sql mariadb 2>&1)
+		[ "$out" = $'answer\nit is so' ]
 	else
-		fail "sqlserver: $1: $out"
-	fi
+		out=$(printf "IF %s PRINT 'so' ELSE THROW 50000, 'it is not so', 1;\nGO\n" "$2" | sql "$engine" 2>&1)
+	fi && echo "$engine: $1: yes" || fail "$engine: $1: $out"
 }
 
 # letters tries the words of generate-sql-text-sqlserver: zwrócona and Ω of
@@ -245,6 +252,153 @@ sqlserver_letters() {
 	else
 		echo "sqlserver: a filtered index refuses to compare a VARCHAR column with an N literal"
 	fi
+}
+
+# wide says that the column and the view over it have four byte-pairs, which
+# are eight bytes, and tries the words of generate-sql-enum-width-sqlserver.
+wide() {
+	local green="NCHAR(55357) + NCHAR(56535)" red="NCHAR(55357) + NCHAR(56533)" name
+	for name in loan loan_row; do
+		holds "$name.mark is four byte-pairs wide" "(SELECT max_length FROM sys.columns WHERE object_id = OBJECT_ID('$name') AND name = 'mark') = 8"
+	done
+	loan accept "mark of two emoji" mark "$green + $red"
+	holds "the row holds both emoji" "(SELECT COUNT(*) FROM loan_row WHERE CAST(mark AS VARBINARY(20)) = CAST($green + $red AS VARBINARY(20))) = 1"
+	loan accept "mark ok" mark "'ok'"
+	loan accept "sign of one emoji" "mark, sign" "'ok', $green"
+	loan refuse "mark of one emoji" mark "$green"
+	loan refuse "sign of another emoji" "mark, sign" "'ok', $red"
+}
+
+# sqlserver_widths applies the migrations of both width cases and tries the
+# words on the tables.
+sqlserver_widths() {
+	local case=spec/tests/generate-sql-enum-width-sqlserver file
+	echo "== sqlserver: an enum whose longest value is two emoji"
+	mkdir -p "$work/widths" "$work/widths-upgrade"
+	cp -R "$case/project" "$work/widths/"
+	cp -R "$case-upgrade/project" "$case-upgrade/migrations" "$work/widths-upgrade/"
+	chmod -R u+w "$work/widths" "$work/widths-upgrade"
+	generate "$work/widths" || { fail "sqlserver: generate the widths"; return; }
+	generate "$work/widths-upgrade" || { fail "sqlserver: generate the next migration of the widths"; return; }
+	database sqlserver widths || { fail "sqlserver: no database"; return; }
+	apply sqlserver "$work/widths/migrations/0001_expand.sql" && wide
+
+	echo "== sqlserver: the next migration on a column that is too narrow for two emoji"
+	database sqlserver widths_older || { fail "sqlserver: no database"; return; }
+	for file in "$work/widths-upgrade"/migrations/0*.sql; do
+		apply sqlserver "$file" || return
+		case $file in */0001_*) ;; *) continue ;; esac
+		holds "the older column is two byte-pairs wide" "(SELECT max_length FROM sys.columns WHERE object_id = OBJECT_ID('loan') AND name = 'mark') = 4"
+		loan accept "mark ok in the older table" mark "'ok'"
+	done
+	wide
+}
+
+# A backslash of MariaDB by its number, so that no escape takes part.
+bs='CHAR(92 USING utf8mb4)'
+# same VALUE VALUE compares two texts letter by letter, whatever the collation.
+same() { echo "HEX($1) = HEX($2)"; }
+
+# backslashes tries the words of generate-sql-text-mariadb: front\desk and
+# back\new of the enum, both defaults, and the check that refuses old\new.
+# With the backslash as an escape, they are frontdesk and a line feed.
+backslashes() {
+	local front="CONCAT('front', $bs, 'desk')" new="CONCAT('back', $bs, 'new')"
+	loan accept 'status front\desk' "labels, status" "'[]', $front"
+	loan accept 'status back\new' "labels, status" "'[]', $new"
+	loan refuse "status frontdesk" "labels, status" "'[]', 'frontdesk'"
+	loan refuse "status back, a line feed, ew" "labels, status" "'[]', CONCAT('back', CHAR(10 USING utf8mb4), 'ew')"
+	loan accept "a loan with both defaults" "labels, place" "'[]', 'letter'"
+	holds 'the default status is front\desk' "(SELECT $(same status "$front") FROM loan WHERE place = 'letter')"
+	holds 'the default shelf is top\bay' "(SELECT $(same shelf "CONCAT('top', $bs, 'bay')") FROM loan WHERE place = 'letter')"
+	loan refuse 'shelf old\new' "labels, shelf" "'[]', CONCAT('old', $bs, 'new')"
+	loan accept "shelf old, a line feed, ew" "labels, shelf" "'[]', CONCAT('old', CHAR(10 USING utf8mb4), 'ew')"
+}
+
+# seeded applies the seed file of DIR and reads the examples back.
+seeded() {
+	local quote='CHAR(34 USING utf8mb4)'
+	label() { echo "JSON_UNQUOTE(JSON_EXTRACT(labels, '\$[$1]'))"; }
+	apply mariadb "$1/seed/seed.sql" || return
+	holds 'a seed row has the note C:\temp' "(SELECT COUNT(*) FROM loan WHERE $(same note "CONCAT('C:', $bs, 'temp')")) = 1"
+	holds 'a seed row has a note with a quote and two backslashes' "(SELECT COUNT(*) FROM loan WHERE $(same note "CONCAT('it', CHAR(39 USING utf8mb4), 's ', $bs, $quote, 'here', $bs, $quote)")) = 1"
+	holds "each list of labels is JSON" "(SELECT MIN(JSON_VALID(labels)) FROM loan) = 1"
+	holds 'a seed row has the labels say "hi" and a\b' "(SELECT COUNT(*) FROM loan WHERE $(same "$(label 0)" "CONCAT('say ', $quote, 'hi', $quote)") AND $(same "$(label 1)" "CONCAT('a', $bs, 'b')")) = 1"
+	holds "a seed row has the label a<b" "(SELECT COUNT(*) FROM loan WHERE $(same "$(label 0)" "'a<b'")) = 1"
+}
+
+# restored FILE applies a file and says that its session has its mode back.
+restored() {
+	local out
+	out=$({ cat "$1"; printf "\nSELECT IF(@@SESSION.sql_mode = @@GLOBAL.sql_mode AND @@SESSION.sql_mode LIKE '%%NO_BACKSLASH_ESCAPES%%', 'it is so', @@SESSION.sql_mode) AS answer;\n"; } | sql mariadb 2>&1)
+	if [ "$out" = $'answer\nit is so' ]; then
+		echo "mariadb: applied $(basename "$1"), and the session has its mode back"
+	else
+		fail "mariadb: $(basename "$1") in NO_BACKSLASH_ESCAPES: $out"
+	fi
+}
+
+# mariadb_backslashes applies the migrations of both text cases and the seed
+# rows, and tries the words on the tables.
+mariadb_backslashes() {
+	local case=spec/tests/generate-sql-text-mariadb d file mode
+	echo "== mariadb: a backslash in a text"
+	for d in backslash backslash-last; do
+		mkdir -p "$work/$d"
+		cp -R "$case/project" "$work/$d/"
+		chmod -R u+w "$work/$d"
+		echo '  seed: { output: ../../../seed }' >>"$work/$d/project/implementation/go/case.go.specarch-implementation.yaml"
+	done
+	sed "s/'back\\\\new'/'back\\\\'/; s/'top\\\\bay'/'top\\\\'/" "$case/project/specarch.yaml" >"$work/backslash-last/project/specarch.yaml"
+	grep -qF "'back\\'" "$work/backslash-last/project/specarch.yaml" || { fail "mariadb: the project has no text that ends in a backslash"; return; }
+	mkdir -p "$work/backslash-upgrade"
+	cp -R "$case-upgrade/project" "$case-upgrade/migrations" "$work/backslash-upgrade/"
+	chmod -R u+w "$work/backslash-upgrade"
+	for d in backslash backslash-last backslash-upgrade; do
+		generate "$work/$d" || { fail "mariadb: generate $d"; return; }
+	done
+	for d in backslash backslash-last; do
+		generate "$work/$d" seed || { fail "mariadb: generate the seed of $d"; return; }
+	done
+	database mariadb backslash || { fail "mariadb: no database"; return; }
+	apply mariadb "$work/backslash/migrations/0001_expand.sql" && backslashes && seeded "$work/backslash"
+
+	echo "== mariadb: a text that ends in a backslash"
+	database mariadb backslash_last || { fail "mariadb: no database"; return; }
+	if apply mariadb "$work/backslash-last/migrations/0001_expand.sql"; then
+		loan accept 'status back\' "labels, status, place" "'[]', CONCAT('back', $bs), 'letter'"
+		loan refuse "status back" "labels, status" "'[]', 'back'"
+		holds 'the default shelf is top\' "(SELECT $(same shelf "CONCAT('top', $bs)") FROM loan WHERE place = 'letter')"
+		apply mariadb "$work/backslash-last/seed/seed.sql"
+	fi
+
+	echo "== mariadb: a server in NO_BACKSLASH_ESCAPES"
+	mode=$(echo 'SELECT @@GLOBAL.sql_mode;' | sql mariadb | tail -1)
+	echo "SET GLOBAL sql_mode = CONCAT(@@GLOBAL.sql_mode, ',NO_BACKSLASH_ESCAPES');" | sql mariadb || fail "mariadb: set the mode"
+	database mariadb backslash_plain || { fail "mariadb: no database"; return; }
+	restored "$work/backslash/migrations/0001_expand.sql"
+	backslashes
+	seeded "$work/backslash"
+	echo "SET GLOBAL sql_mode = '$mode';" | sql mariadb || fail "mariadb: set the mode back"
+
+	echo "== mariadb: the next migration on a table without its backslashes"
+	database mariadb backslash_older || { fail "mariadb: no database"; return; }
+	for file in "$work/backslash-upgrade"/migrations/0*.sql; do
+		apply mariadb "$file" || return
+		case $file in
+		*/0001_*) loan accept "a loan of the older table" "labels, place" "'[]', 'older'" ;;
+		*_expand.sql)
+			loan accept "status frontdesk after the expand file" "labels, status" "'[]', 'frontdesk'"
+			loan accept 'status front\desk after the expand file' "labels, status" "'[]', CONCAT('front', $bs, 'desk')"
+			loan accept 'status new\top after the expand file' "labels, status" "'[]', CONCAT('new', $bs, 'top')"
+			# A person corrects the rows before the contract file, as the
+			# warning of the generator says.
+			echo "UPDATE loan SET status = CONCAT('front', $bs, 'desk') WHERE status = 'frontdesk';" | sql mariadb || fail "mariadb: correct the rows"
+			;;
+		esac
+	done
+	backslashes
+	loan accept 'status new\top' "labels, status" "'[]', CONCAT('new', $bs, 'top')"
 }
 
 # offer ENGINE accept|refuse COLUMN VALUE inserts one offer with the value, or
@@ -466,7 +620,13 @@ for engine in "${engines[@]}"; do
 		esac
 	done
 	words "$engine"
-	[ "$engine" != sqlserver ] || sqlserver_letters
+	case $engine in
+	mariadb) mariadb_backslashes ;;
+	sqlserver)
+		sqlserver_letters
+		sqlserver_widths
+		;;
+	esac
 done
 [ $bad -eq 0 ] && echo "every engine refused and accepted as the design says"
 exit $bad

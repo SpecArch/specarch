@@ -693,7 +693,8 @@ func TestDifferEnumCheckNullable(t *testing.T) {
 }
 
 // TestQuote writes the N prefix only for SQL Server, and only for text with a
-// letter that a code page may not have.
+// letter that a code page may not have. It writes a backslash twice only for
+// MariaDB, which reads it as an escape.
 func TestQuote(t *testing.T) {
 	for _, c := range []struct{ dialect, text, want string }{
 		{"sqlserver", "open", "'open'"},
@@ -701,6 +702,10 @@ func TestQuote(t *testing.T) {
 		{"postgresql", "Ω", "'Ω'"},
 		{"oracle", "Ω", "'Ω'"},
 		{"mariadb", "Ω", "'Ω'"},
+		{"mariadb", `it's a\b\`, `'it''s a\\b\\'`},
+		{"postgresql", `a\b`, `'a\b'`},
+		{"oracle", `a\b`, `'a\b'`},
+		{"sqlserver", `a\b`, `'a\b'`},
 	} {
 		if got := Quote(c.dialect, c.text); got != c.want {
 			t.Errorf("%s: %s, want %s", c.dialect, got, c.want)
@@ -818,6 +823,175 @@ func TestDifferUnicodeEscape(t *testing.T) {
 	resp := run(map[string]any{"destructive": true}, lost, File{Path: "0001_expand.sql", Content: "..."})
 	if c := file(resp, "0002_contract.sql"); !strings.Contains(c, check) || !strings.Contains(c, filter) {
 		t.Errorf("both constraints are written again in the contract file: %s\n%v", c, resp.Diagnostics)
+	}
+}
+
+// textRun is a run for the dialect on the example, whose books have an enum of
+// the values, after the snapshot when there is one.
+func textRun(t *testing.T, dialect, snapshot string, edit func(*Request), values ...any) Response {
+	t.Helper()
+	var existing []File
+	if snapshot != "" {
+		existing = []File{{Path: SnapshotName, Content: snapshot}, {Path: "0001_expand.sql", Content: "..."}}
+	}
+	r := request(t, dialect, existing...)
+	r.Implementations[0].Settings = map[string]any{"destructive": true}
+	shelfState(r, values...)
+	if edit != nil {
+		edit(r)
+	}
+	return Generate(r)
+}
+
+// bookWarnings are the messages of a run at the books.
+func bookWarnings(resp Response) (texts string) {
+	for _, d := range resp.Diagnostics {
+		if strings.HasPrefix(d.Path, "/entities/Book") {
+			texts += d.Severity + ": " + d.Message + "\n"
+		}
+	}
+	return texts
+}
+
+// TestDifferBackslash takes a MariaDB table whose text was written with each
+// backslash once to the text with every letter, once, and leaves a table
+// without such text alone.
+func TestDifferBackslash(t *testing.T) {
+	const (
+		drop  = "ALTER TABLE books DROP CONSTRAINT ck_books_shelf_state;"
+		add   = "ALTER TABLE books ADD CONSTRAINT ck_books_shelf_state CHECK (CONVERT(shelf_state USING utf8mb4) COLLATE utf8mb4_nopad_bin IN ("
+		sets  = "ALTER TABLE books ALTER COLUMN shelf_state SET DEFAULT "
+		mode  = "SET SESSION sql_mode = REPLACE(@@SESSION.sql_mode, 'NO_BACKSLASH_ESCAPES', '');"
+		again = "SET SESSION sql_mode = @sql_mode_before;"
+	)
+
+	// A first backslash in a table that had none is a new value like any
+	// other, and only a file with a backslash sets the mode of the session.
+	resp := textRun(t, "mariadb", "", nil, "open", "lost")
+	plain := file(resp, SnapshotName)
+	if e := file(resp, "0001_expand.sql"); strings.Contains(plain, "backslashText") || e == "" || strings.Contains(e, "sql_mode") {
+		t.Errorf("a schema without a backslash keeps its files:\n%s", e)
+	}
+	resp = textRun(t, "mariadb", plain, nil, "open", "lost", `a\b`)
+	e := file(resp, "0002_expand.sql")
+	if !strings.Contains(e, add+`'open', 'lost', 'a\\b')`) || file(resp, "0003_contract.sql") != "" || bookWarnings(resp) != "" {
+		t.Errorf("a new value with a backslash is an expand step: %s %v", e, resp.Diagnostics)
+	}
+	if before, after := strings.Index(e, mode), strings.Index(e, again); before < 0 || before > strings.Index(e, drop) || after < strings.Index(e, add) {
+		t.Errorf("the statements stand between the two that set the mode:\n%s", e)
+	}
+
+	// A table that has every letter gets no step.
+	whole := file(textRun(t, "mariadb", "", nil, "open", `a\b`), SnapshotName)
+	if !strings.Contains(whole, "backslashText: true\n") {
+		t.Fatalf("the snapshot does not record the text:\n%s", whole)
+	}
+	if resp = textRun(t, "mariadb", whole, nil, "open", `a\b`); len(resp.Files) != 1 || bookWarnings(resp) != "" {
+		t.Errorf("a second run writes no migration: %v %v", resp.Files, resp.Diagnostics)
+	}
+
+	// An older generator's table needs the contract step.
+	lost := strings.Replace(whole, "backslashText: true\n", "", 1)
+	resp = textRun(t, "mariadb", lost, func(r *Request) { r.Implementations[0].Settings = nil }, "open", `a\b`)
+	if errs := errorsOf(resp); len(errs) != 1 || !strings.Contains(errs[0].Message, "with every letter of each value") {
+		t.Errorf("the step needs destructive: true: %v", resp.Diagnostics)
+	}
+	resp = textRun(t, "mariadb", lost, nil, "open", `a\b`)
+	if e, c := file(resp, "0002_expand.sql"), file(resp, "0002_contract.sql"); e != "" || !strings.Contains(c, drop) || !strings.Contains(c, add+`'open', 'a\\b')`) {
+		t.Errorf("the check is written again in the contract file:\nexpand %s\ncontract %s\n%v", e, c, resp.Diagnostics)
+	}
+	if w := bookWarnings(resp); strings.Count(w, "warning: ") != 1 || !strings.Contains(w, "with a backslash written once") {
+		t.Errorf("one warning says why: %s", w)
+	}
+
+	// With a new value, the check between the two files takes the old rows,
+	// each letter of the old values, and the new value. The older text of a
+	// value whose backslash takes its closing quote is no text at all.
+	lost = strings.Replace(file(textRun(t, "mariadb", "", nil, "open", `a\b`, `end\`, `it\'s`, `two\\`), SnapshotName), "backslashText: true\n", "", 1)
+	resp = textRun(t, "mariadb", lost, nil, "open", `a\b`, `end\`, `it\'s`, `two\\`, "new")
+	if e := file(resp, "0002_expand.sql"); !strings.Contains(e, add+`'open', 'a\b', 'two\\', 'a\\b', 'end\\', 'it\\''s', 'two\\\\', 'new')`) {
+		t.Errorf("the check of the expand file: %s\n%v", e, resp.Diagnostics)
+	}
+
+	// The default with every letter waits for the check that takes it.
+	withDefault := func(value string) func(*Request) {
+		return func(r *Request) {
+			bookProps(r.Specification["entities"].(map[string]any))["shelfState"].(map[string]any)["default"] = value
+		}
+	}
+	lost = strings.Replace(file(textRun(t, "mariadb", "", withDefault(`a\b`), "open", `a\b`), SnapshotName), "backslashText: true\n", "", 1)
+	resp = textRun(t, "mariadb", lost, withDefault(`a\b`), "open", `a\b`)
+	if c := file(resp, "0002_contract.sql"); !strings.Contains(c, sets+`'a\\b';`) || strings.Index(c, sets) < strings.Index(c, add) || file(resp, "0002_expand.sql") != "" {
+		t.Errorf("the default is set after the check: %s\n%v", c, resp.Diagnostics)
+	}
+}
+
+// TestDifferBackslashConstraint writes a check constraint with a backslash
+// again for an older table. A letter outside ASCII is no fault on MariaDB.
+func TestDifferBackslashConstraint(t *testing.T) {
+	with := func(expression string) func(*Request) {
+		return func(r *Request) {
+			c := r.Specification["entities"].(map[string]any)["Book"].(map[string]any)["constraints"].(map[string]any)
+			c["book_title_real"] = map[string]any{"kind": "check", "expression": expression, "message": "m"}
+		}
+	}
+	whole := file(textRun(t, "mariadb", "", with(`title != "a\\b"`), "open"), SnapshotName)
+	if !strings.Contains(whole, "backslashText: true\n") {
+		t.Errorf("the snapshot does not record the text:\n%s", whole)
+	}
+	resp := textRun(t, "mariadb", strings.Replace(whole, "backslashText: true\n", "", 1), with(`title != "a\\b"`), "open")
+	if c := file(resp, "0002_contract.sql"); !strings.Contains(c, `ADD CONSTRAINT book_title_real CHECK ((title <> 'a\\b'));`) {
+		t.Errorf("the constraint is written again in the contract file: %s\n%v", c, resp.Diagnostics)
+	}
+	// \u03a9 is the letter Ω: the SQL holds no backslash.
+	if s := file(textRun(t, "mariadb", "", with(`title != "\u03a9"`), "open"), SnapshotName); s == "" || strings.Contains(s, "backslashText") {
+		t.Errorf("an escape of a letter is no backslash:\n%s", s)
+	}
+}
+
+// TestConditionBackslash writes the backslash of a condition twice for
+// MariaDB, once for each reader of the condition, such as a script.
+func TestConditionBackslash(t *testing.T) {
+	for dialect, want := range map[string]string{"mariadb": `'a\\b'`, "postgresql": `'a\b'`} {
+		if got, err := Condition(request(t, dialect), "Book", `title != "a\\b"`); err != "" || !strings.Contains(got, want) {
+			t.Errorf("%s: %s, want %s in it (%s)", dialect, got, want, err)
+		}
+	}
+}
+
+// TestDifferEmojiWidth counts an emoji as two in the width of a SQL Server
+// column, and widens the column of an older generator once.
+func TestDifferEmojiWidth(t *testing.T) {
+	const alter = "ALTER TABLE books ALTER COLUMN shelf_state NVARCHAR("
+	for dialect, want := range map[string]string{"sqlserver": "shelf_state NVARCHAR(4)", "postgresql": "shelf_state VARCHAR(2)", "mariadb": "shelf_state VARCHAR(2)"} {
+		if e := file(textRun(t, dialect, "", nil, "ok", "📗📕"), "0001_expand.sql"); !strings.Contains(e, want) {
+			t.Errorf("%s: no %s in\n%s", dialect, want, e)
+		}
+	}
+	if s := file(textRun(t, "sqlserver", "", nil, "late", "📗"), SnapshotName); s == "" || strings.Contains(s, "bytePairWidth") {
+		t.Errorf("an emoji that does not set the width records nothing:\n%s", s)
+	}
+	whole := file(textRun(t, "sqlserver", "", withViews, "ok", "📗📕"), SnapshotName)
+	if !strings.Contains(whole, "bytePairWidth: true\n") {
+		t.Fatalf("the snapshot does not record the width:\n%s", whole)
+	}
+	if resp := textRun(t, "sqlserver", whole, withViews, "ok", "📗📕"); len(resp.Files) != 1 || bookWarnings(resp) != "" {
+		t.Errorf("a second run writes no migration: %v %v", resp.Files, resp.Diagnostics)
+	}
+	lost := strings.Replace(whole, "bytePairWidth: true\n", "", 1)
+	resp := textRun(t, "sqlserver", lost, func(r *Request) { withViews(r); r.Implementations[0].Settings = nil }, "ok", "📗📕")
+	if e := file(resp, "0002_expand.sql"); !strings.Contains(e, alter+"4) NULL;") || strings.Contains(e, "ck_books_shelf_state") || file(resp, "0003_contract.sql") != "" {
+		t.Errorf("the wider column is an expand step: %s\n%v", e, resp.Diagnostics)
+	}
+	if w := bookWarnings(resp); strings.Count(w, "warning: ") != 1 || !strings.Contains(w, "outside the basic plane") {
+		t.Errorf("one warning says why: %s", w)
+	}
+
+	// The older column of two emoji is as wide as one of two letters, so an
+	// enum that keeps only those is no narrower.
+	resp = textRun(t, "sqlserver", lost, nil, "ok")
+	if c := file(resp, "0002_contract.sql"); strings.Contains(c, alter) || strings.Contains(file(resp, "0002_expand.sql"), alter) {
+		t.Errorf("the width does not change: %s\n%v", c, resp.Diagnostics)
 	}
 }
 

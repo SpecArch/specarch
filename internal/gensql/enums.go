@@ -130,6 +130,49 @@ func singlePrecision(dialect, typ string) bool {
 	return typ == "REAL"
 }
 
+var (
+	// typeSecondDigits is the precision in a type such as TIME(3).
+	typeSecondDigits = regexp.MustCompile(`(?:TIME|TIMESTAMP|DATETIMEOFFSET|INTERVAL|SECOND)\s*\(([0-9]+)\)`)
+	secondFraction   = regexp.MustCompile(`[.,]([0-9]+)`)
+)
+
+// fraction is the fraction of a second in a value as the design writes it,
+// without the zeros at its end. It is read from the text, since a time.Time
+// drops each digit after the ninth.
+func fraction(v string) string {
+	if m := secondFraction.FindStringSubmatch(v); m != nil {
+		return strings.TrimRight(m[1], "0")
+	}
+	return ""
+}
+
+// secondDigits is how many digits of a second the column holds: what its type
+// says, or what the dialect gives a type that does not say it.
+func (w enumWriter) secondDigits() int {
+	if w.column == "text" {
+		return 9 // an instant as UTC text on MariaDB (type-rendering)
+	}
+	if m := typeSecondDigits.FindStringSubmatch(strings.ToUpper(w.typ)); m != nil {
+		if n, err := strconv.Atoi(m[1]); err == nil {
+			return n
+		}
+	}
+	return map[string]int{"postgresql": 6, "oracle": 6, "sqlserver": 7, "mariadb": 0}[w.dialect]
+}
+
+// tooFine says why the column cannot hold the fraction of a second of a value,
+// or "". The engine rounds the value, and two values can become one.
+func (w enumWriter) tooFine(what, v string) string {
+	digits := w.secondDigits()
+	switch {
+	case len(fraction(v)) <= digits:
+		return ""
+	case digits == 0:
+		return "the column of a " + what + " on " + w.dialect + " holds whole seconds, and the enum has a fraction of a second"
+	}
+	return fmt.Sprintf("the column of a %s on %s holds %d digits of a second, and the enum has more", what, w.dialect, digits)
+}
+
 // enumWriter writes the values of one enum as literals of its column.
 type enumWriter struct {
 	dialect, column, typ string
@@ -140,7 +183,7 @@ type enumWriter struct {
 
 var (
 	enumNumber   = regexp.MustCompile(`^-?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]{1,3})?$`)
-	enumTime     = regexp.MustCompile(`^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]+)?$`)
+	enumTime     = regexp.MustCompile(`^([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\.[0-9]+)?$`)
 	enumDuration = regexp.MustCompile(`^P(?:([0-9]+)W|(?:([0-9]+)Y)?(?:([0-9]+)M)?(?:([0-9]+)D)?(?:T(?:([0-9]+)H)?(?:([0-9]+)M)?(?:([0-9]+)(\.[0-9]+)?S)?)?)$`)
 	enumUUID     = regexp.MustCompile(`^[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$`)
 )
@@ -220,20 +263,26 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 		}
 		return in("DATE "+quote(v), "date")
 	case kind == "time":
-		m := enumTime.FindStringSubmatch(v)
-		if m == nil {
+		if !enumTime.MatchString(v) {
 			return "", "is not a time of day, such as 15:04:05", ""
 		}
-		if strings.Trim(m[2], ".0") != "" && w.column != "text" && (w.dialect == "oracle" || w.dialect == "mariadb") {
-			return "", "", "the column of a time on " + w.dialect + " holds whole seconds, and the enum has a fraction of a second"
+		if w.column == "time" || w.column == "interval" {
+			if cannot := w.tooFine("time", v); cannot != "" {
+				return "", "", cannot
+			}
+		}
+		at, second := v[:8], "SECOND"
+		if f := fraction(v); f != "" {
+			at += "." + f
+			second = "SECOND(9)" // Oracle rounds a literal to six digits without it
 		}
 		switch w.dialect {
 		case "sqlserver":
-			return in(quote(v), "time")
+			return in(quote(at), "time")
 		case "oracle":
-			return in("INTERVAL "+quote("0 "+v[:8])+" DAY TO SECOND", "interval")
+			return in("INTERVAL "+quote("0 "+at)+" DAY TO "+second, "interval")
 		}
-		return in("TIME "+quote(v), "time")
+		return in("TIME "+quote(at), "time")
 	case kind == "date-time":
 		return w.instant(v)
 	case kind == "duration":
@@ -245,6 +294,11 @@ func (w enumWriter) literal(v string) (sql, wrong, cannot string) {
 			return "", "", "the enum has a duration in months or years, which have no fixed length: postgresql takes a month as 30 days when it compares, and the column of oracle holds days and seconds only"
 		}
 		if w.dialect != "oracle" || w.column != "interval" {
+			if w.column == "interval" {
+				if cannot := w.tooFine("duration", v); cannot != "" {
+					return "", "", cannot
+				}
+			}
 			return in("INTERVAL "+quote(v), "interval")
 		}
 		return w.daysAndSeconds(m)
@@ -290,17 +344,18 @@ func (w enumWriter) instant(v string) (sql, wrong, cannot string) {
 		return "", "is not a date-time with its offset, such as 2026-01-31T09:00:00Z", ""
 	}
 	at = at.UTC()
-	digits := map[string]int{"postgresql": 6, "oracle": 6, "sqlserver": 7, "mariadb": 9}[w.dialect]
-	if !at.Equal(at.Truncate(time.Duration(new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(9-digits)), nil).Int64()))) {
-		return "", "", fmt.Sprintf("the column of a date-time on %s holds %d digits of a second, and the enum has more", w.dialect, digits)
+	if w.column == "instant" || w.column == "text" {
+		if cannot := w.tooFine("date-time", v); cannot != "" {
+			return "", "", cannot
+		}
 	}
 	switch {
 	case w.dialect == "postgresql" && w.column == "instant":
-		return "TIMESTAMP WITH TIME ZONE " + Quote(w.dialect, at.Format("2006-01-02 15:04:05.999999+00")), "", ""
+		return "TIMESTAMP WITH TIME ZONE " + Quote(w.dialect, at.Format("2006-01-02 15:04:05.999999999+00")), "", ""
 	case w.dialect == "oracle" && w.column == "instant":
-		return "TIMESTAMP " + Quote(w.dialect, at.Format("2006-01-02 15:04:05.999999 +00:00")), "", ""
+		return "TIMESTAMP " + Quote(w.dialect, at.Format("2006-01-02 15:04:05.999999999 +00:00")), "", ""
 	case w.dialect == "sqlserver" && w.column == "instant":
-		return Quote(w.dialect, at.Format("2006-01-02T15:04:05.9999999Z")), "", ""
+		return Quote(w.dialect, at.Format("2006-01-02T15:04:05.999999999Z")), "", ""
 	case w.dialect == "mariadb" && w.column == "text":
 		// The column is UTC text with nine fractional digits (type-rendering).
 		return Quote(w.dialect, at.Format("2006-01-02T15:04:05.000000000Z")), "", ""

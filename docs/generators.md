@@ -674,7 +674,11 @@ value:
 - a `binary` field, since the design does not say how its value is written
 - a duration in months or years where the column is an interval, and on Oracle
   one of 100 days or more, or with a fraction of a second
-- a time or an instant with more digits of a second than the column holds
+- a time, an instant or a PostgreSQL interval with more digits of a second than
+  the column holds, since the engine rounds the value. The type of the column
+  says the number, as `TIME(3)` does. A type without it holds six digits on
+  PostgreSQL and Oracle, seven on SQL Server, and none in a `TIME` on MariaDB.
+  An instant on MariaDB is text with nine digits
 - a field that is encrypted at rest, since the column holds the ciphertext
 - a number in single precision, which only an override gives, such as `REAL`
 - a column type of an override that this version writes no literal for

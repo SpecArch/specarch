@@ -2,7 +2,7 @@
 command: document
 level: system
 scenario: golden
-given: "a specification with an internal stakeholder who approved the version, and files that changed after the approval."
+given: "a specification with an internal stakeholder who approved the version, and files that did not change after the approval"
 when: "document html is run with --audience external"
-then: "the page says that the approval by an internal stakeholder no longer matches the files. It does not give the role, and exits 0"
+then: "the page says that an internal stakeholder approved the version on its date. It does not give the role, and exits 0"
 verifies: [SA-67]

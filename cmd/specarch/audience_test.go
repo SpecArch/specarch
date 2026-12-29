@@ -16,7 +16,7 @@ import (
 func TestBooksGiveNoInternalApprover(t *testing.T) {
 	out := t.TempDir()
 	var stdout, stderr bytes.Buffer
-	project := "../../spec/tests/document-questions-internal-record-roles/project"
+	project := "../../spec/tests/document-html-internal-record-roles/project"
 	if status := run([]string{"document", "books", "--format", "docx", "--audience", "external", "--out", out, project}, &stdout, &stderr); status != 0 {
 		t.Fatalf("document books --audience external: exit %d: %s%s", status, stdout.String(), stderr.String())
 	}

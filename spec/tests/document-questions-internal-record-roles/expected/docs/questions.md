@@ -41,5 +41,5 @@ What can be made from the specification now. A document is a draft while a must 
 | operations document | ready | |
 | brd document | ready | |
 | books document | ready | |
-| code generation | ready | |
+| code generation | waits | not approved: the approval of 2026-12-15 by an internal stakeholder no longer matches the files |
 

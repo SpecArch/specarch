@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder who decides two open questions about a requirement for everyone. One question has no kind. The other question blocks two stages. A stakeholder for everyone decides a third question, which has no kind"
+when: "document html is run with --audience external"
+then: "the page gives the words of the error at each of the three questions, at the question and in the list of the problems. It says an internal stakeholder in the place of the role that decides the first two questions, and exits 1 for the errors"
+verifies: [SA-67]

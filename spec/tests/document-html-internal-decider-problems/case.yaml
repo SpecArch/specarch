@@ -1,0 +1,9 @@
+arguments: [document, html, --audience, external, --out, site, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:24:5: error: /questions/Q-1: schema: kind is missing; add it here [schema@specarch.yaml#/questions/Q-1]
+  project/specarch.yaml:28:3: error: /questions/Q-2: question_stage: question Q-2 blocks the requirements and design stages; a question is about one stage, so split it [question_stage@specarch.yaml#/questions/Q-2]
+  project/specarch.yaml:35:5: error: /questions/Q-3: schema: kind is missing; add it here [schema@specarch.yaml#/questions/Q-3]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

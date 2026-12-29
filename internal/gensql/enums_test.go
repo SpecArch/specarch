@@ -218,11 +218,24 @@ func TestTypedEnumLiterals(t *testing.T) {
 		{"oracle", text("duration", "PT0.5S"), "shelf_level INTERVAL DAY TO SECOND", "fraction of a second"},
 		{"postgresql", text("duration", "P1M"), "shelf_level INTERVAL", "no fixed length"},
 		{"mariadb", text("duration", "P1M"), "IN ('P1M'))", ""},
-		{"mariadb", text("time", "09:00:00.0"), "CHECK (shelf_level IN (TIME '09:00:00.0'))", ""},
+		{"mariadb", text("time", "09:00:00.0"), "CHECK (shelf_level IN (TIME '09:00:00'))", ""},
 		{"mariadb", text("time", "09:00:00.5"), "shelf_level TIME", "whole seconds"},
+		{"oracle", text("time", "09:00:00.5"), "shelf_level INTERVAL DAY(0) TO SECOND(0)", "whole seconds"},
 		{"postgresql", text("time", "09:00:00.5"), "CHECK (shelf_level IN (TIME '09:00:00.5'))", ""},
+		{"postgresql", text("time", "09:00:00.123456"), "CHECK (shelf_level IN (TIME '09:00:00.123456'))", ""},
+		{"postgresql", text("time", "09:00:00.1234567"), "shelf_level TIME", "holds 6 digits"},
+		{"postgresql", text("time", "09:00:00.12345600"), "CHECK (shelf_level IN (TIME '09:00:00.123456'))", ""},
+		{"sqlserver", text("time", "09:00:00.1234567"), "CHECK (shelf_level IN ('09:00:00.1234567'))", ""},
+		{"sqlserver", text("time", "09:00:00.12345678"), "shelf_level TIME", "holds 7 digits"},
+		{"postgresql", text("duration", "PT0.123456S"), "CHECK (shelf_level IN (INTERVAL 'PT0.123456S'))", ""},
+		{"postgresql", text("duration", "PT0.1234567S"), "shelf_level INTERVAL", "holds 6 digits"},
+		{"sqlserver", text("duration", "PT0.1234567S"), "IN ('PT0.1234567S')", ""},
 		{"postgresql", text("date-time", "2026-01-01T00:00:00.0000001Z"), "shelf_level TIMESTAMP WITH TIME ZONE", "holds 6 digits"},
 		{"sqlserver", text("date-time", "2026-01-01T00:00:00.0000001Z"), "IN ('2026-01-01T00:00:00.0000001Z'))", ""},
+		{"sqlserver", text("date-time", "2026-01-01T00:00:00.12345670001Z"), "shelf_level DATETIMEOFFSET", "holds 7 digits"},
+		{"oracle", text("date-time", "2026-01-01T00:00:00.1234567Z"), "shelf_level TIMESTAMP WITH TIME ZONE", "holds 6 digits"},
+		{"mariadb", text("date-time", "2026-01-01T00:00:00.123456789Z"), "IN ('2026-01-01T00:00:00.123456789Z'))", ""},
+		{"mariadb", text("date-time", "2026-01-01T00:00:00.1234567891Z"), "shelf_level VARCHAR", "holds 9 digits"},
 		{"oracle", text("byte", "AQI="), "shelf_level BLOB", "does not compare a BLOB column"},
 		{"postgresql", text("binary", "AQI="), "shelf_level BYTEA", "format binary"},
 		{"postgresql", text("duration", "P"), "", "not an ISO 8601 duration"},
@@ -250,6 +263,50 @@ func TestTypedEnumLiterals(t *testing.T) {
 		}
 		if c.says != "" && strings.Contains(sql, "ck_books_shelf_level") {
 			t.Errorf("%s %v: a check that the diagnostic denies: %s", c.dialect, c.field, sql)
+		}
+	}
+}
+
+// TestTypedEnumOverride gives the format another column type in an override of
+// the project: a type that this version writes no literal for gets a warning
+// and no check, and a precision in the type says how many digits of a second
+// the column holds.
+func TestTypedEnumOverride(t *testing.T) {
+	for _, c := range []struct {
+		dialect, format, typ, value string
+		check, says                 string
+	}{
+		{"postgresql", "date", "TIMESTAMP", "2026-01-31", "", "postgresql has no comparison of a TIMESTAMP column with a value in a check constraint that this version writes"},
+		{"postgresql", "date-time", "TIMESTAMP", "2026-01-31T09:00:00Z", "", "the form of an instant in a TIMESTAMP column on postgresql is not one that this version writes"},
+		{"mariadb", "date-time", "DATETIME(6)", "2026-01-31T09:00:00Z", "", "the form of an instant in a DATETIME(6) column on mariadb is not one that this version writes"},
+		{"postgresql", "time", "TIME(3)", "09:00:00.123", "shelf_level IN (TIME '09:00:00.123')", ""},
+		{"postgresql", "time", "TIME(3)", "09:00:00.1234", "", "holds 3 digits"},
+		{"mariadb", "time", "TIME(6)", "09:00:00.5", "shelf_level IN (TIME '09:00:00.5')", ""},
+		{"oracle", "time", "INTERVAL DAY(0) TO SECOND(3)", "09:00:00.5", "shelf_level IN (INTERVAL '0 09:00:00.5' DAY TO SECOND(9))", ""},
+		{"oracle", "time", "INTERVAL DAY(0) TO SECOND", "09:00:00.1234567", "", "holds 6 digits"},
+		{"postgresql", "duration", "INTERVAL(0)", "PT0.5S", "", "whole seconds"},
+		{"postgresql", "date-time", "TIMESTAMP(0) WITH TIME ZONE", "2026-01-31T09:00:00.5Z", "", "whole seconds"},
+		{"oracle", "date-time", "TIMESTAMP(9) WITH TIME ZONE", "2026-01-31T09:00:00.123456789Z", "shelf_level IN (TIMESTAMP '2026-01-31 09:00:00.123456789 +00:00')", ""},
+		{"mariadb", "time", "VARCHAR(20)", "09:00:00.5", "IN ('09:00:00.5')", ""},
+	} {
+		r := shelfField(request(t, c.dialect), map[string]any{"type": "string", "format": c.format, "enum": []any{c.value}})
+		overrideRows(t, r, c.dialect, func(row map[string]any) {
+			if row["format"] == c.format {
+				row["render"] = c.typ
+			}
+		})
+		resp := Generate(r)
+		sql, says := statements(file(resp, "0001_expand.sql")), ""
+		for _, d := range resp.Diagnostics {
+			if strings.HasSuffix(d.Path, "/shelfLevel") {
+				says += d.Message + "\n"
+			}
+		}
+		if !strings.Contains(sql, "shelf_level "+c.typ) || !strings.Contains(sql, c.check) || strings.Contains(sql, "ck_books_shelf_level") != (c.check != "") {
+			t.Errorf("%s %s %s: %q, want the check %q", c.dialect, c.typ, c.value, sql, c.check)
+		}
+		if (c.says == "") != (says == "") || !strings.Contains(says, c.says) {
+			t.Errorf("%s %s %s: says %q, want %q", c.dialect, c.typ, c.value, says, c.says)
 		}
 	}
 }

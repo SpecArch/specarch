@@ -448,6 +448,17 @@ func overrideEnumCheck(t *testing.T, r *Request, check string) {
 
 func overrideEnumCheckOf(t *testing.T, r *Request, dialect, check string) {
 	t.Helper()
+	overrideRows(t, r, dialect, func(row map[string]any) {
+		if row["enum"] == true {
+			row["check"] = check
+		}
+	})
+}
+
+// overrideRows gives the project its own type rows: those of the idiom for
+// the dialect, each as edit leaves it.
+func overrideRows(t *testing.T, r *Request, dialect string, edit func(row map[string]any)) {
+	t.Helper()
 	for i, idiom := range r.Implementations[0].Idioms {
 		if idiom.Name != "type-rendering" {
 			continue
@@ -461,9 +472,7 @@ func overrideEnumCheckOf(t *testing.T, r *Request, dialect, check string) {
 			t.Fatal(err)
 		}
 		for _, row := range list(rows["rows"]) {
-			if obj0(row)["enum"] == true {
-				obj0(row)["check"] = check
-			}
+			edit(obj0(row))
 		}
 		r.Implementations[0].Idioms[i].Override = map[string]any{
 			"overrides": map[string]any{"parts": []any{"types"}},

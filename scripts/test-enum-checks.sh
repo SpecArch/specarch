@@ -9,6 +9,9 @@
 # generate-sql-enum-check-mariadb-upgrade. For mariadb and sqlserver the
 # recorded first migration of the engine's upgrade case (an older generator's)
 # is applied too, then the migrations that the generator writes after it.
+# For sqlserver the projects of generate-sql-text-sqlserver and of its upgrade
+# case are run the same way. They hold letters that the code page of the
+# database does not have, in an enum, a default, a check and a filtered index.
 #
 # PODMAN names the container command (default podman). SPECARCH_BIN names a
 # folder that holds specarch and specarch-gen-sql; without it they are built.
@@ -156,6 +159,85 @@ apply() {
 	fi
 }
 
+# loan accept|refuse WHAT COLUMNS VALUES inserts one loan on SQL Server. The
+# values give each letter by its number, so no code page takes part.
+loan() {
+	local want=$1 what=$2 out got
+	count=$((count + 1))
+	out=$(printf "INSERT INTO loan (id, %s) VALUES ('33333333-3333-3333-3333-%012d', %s);\nGO\n" "$3" "$count" "$4" | sql sqlserver 2>&1) && got=accept || got=refuse
+	echo "sqlserver: $what: $got: $(grep -iE 'constraint|unique|Msg ' <<<"$out" | tr '\n' ' ')"
+	[ "$got" = "$want" ] || fail "sqlserver: $what: the design says $want: $out"
+	[ "$got" = accept ] || grep -qiE 'constraint|unique index' <<<"$out" || fail "sqlserver refused $what for another reason: $out"
+}
+
+# holds WHAT CONDITION fails when SQL Server does not find the condition true.
+holds() {
+	local out
+	if out=$(printf "IF NOT (%s) THROW 50000, 'it is not so', 1;\nGO\n" "$2" | sql sqlserver 2>&1); then
+		echo "sqlserver: $1: yes"
+	else
+		fail "sqlserver: $1: $out"
+	fi
+}
+
+# letters tries the words of generate-sql-text-sqlserver: zwrócona and Ω of
+# the enum, the default półka, the check that refuses żółty, and the unique
+# index where the shelf is główna. Without its letters, Ω is read as O or ?.
+letters() {
+	local zolty="NCHAR(380) + NCHAR(243) + NCHAR(322) + N'ty'" glowna="N'g' + NCHAR(322) + NCHAR(243) + N'wna'"
+	loan accept "status zwrócona" status "N'zwr' + NCHAR(243) + N'cona'"
+	loan accept "status Ω" "status, place" "NCHAR(937), 'letter'"
+	loan refuse "status O" status "N'O'"
+	loan refuse "status ?" status "N'?'"
+	holds "the default is półka" "(SELECT UNICODE(SUBSTRING(shelf, 3, 1)) FROM loan WHERE place = 'letter') = 322"
+	loan refuse "shelf żółty" "status, shelf" "'open', $zolty"
+	loan accept "the first shelf główna of a place" "status, place, shelf" "'open', 'hall', $glowna"
+	loan refuse "the second shelf główna of a place" "status, place, shelf" "'open', 'hall', $glowna"
+}
+
+# sqlserver_letters applies the migrations of both text cases and tries the
+# words on the tables.
+sqlserver_letters() {
+	local file case=spec/tests/generate-sql-text-sqlserver
+	echo "== sqlserver: letters outside the code page of the database"
+	mkdir -p "$work/letters" "$work/letters-upgrade"
+	cp -R "$case/project" "$work/letters/"
+	cp -R "$case-upgrade/project" "$case-upgrade/migrations" "$work/letters-upgrade/"
+	chmod -R u+w "$work/letters" "$work/letters-upgrade"
+	generate "$work/letters" || { fail "sqlserver: generate the letters"; return; }
+	generate "$work/letters-upgrade" || { fail "sqlserver: generate the next migration of the letters"; return; }
+
+	database sqlserver letters || { fail "sqlserver: no database"; return; }
+	holds "the client reads the file as UTF-8" "UNICODE(N'Ω') = 937"
+	holds "the database has a code page without Ω" "UNICODE('Ω') <> 937"
+	apply sqlserver "$work/letters/migrations/0001_expand.sql" || return
+	letters
+
+	echo "== sqlserver: the next migration on a table without its letters"
+	database sqlserver letters_older || { fail "sqlserver: no database"; return; }
+	for file in "$work/letters-upgrade"/migrations/0*.sql; do
+		apply sqlserver "$file" || return
+		case $file in *_expand.sql) ;; *) continue ;; esac
+		case $file in */0001_*) continue ;; esac
+		loan accept "status Ж after the expand file" status "NCHAR(1046)"
+		loan accept "status Ω after the expand file" status "NCHAR(937)"
+	done
+	# The server named the default, so a person sets it again; the warning of
+	# the generator says so.
+	printf '%s\n' "DECLARE @name sysname = (SELECT d.name FROM sys.default_constraints d JOIN sys.columns c ON c.object_id = d.parent_object_id AND c.column_id = d.parent_column_id WHERE d.parent_object_id = OBJECT_ID('loan') AND c.name = 'shelf');" \
+		"EXEC('ALTER TABLE loan DROP CONSTRAINT ' + @name);" "ALTER TABLE loan ADD DEFAULT N'półka' FOR shelf;" GO | sql sqlserver || fail "sqlserver: the default by hand"
+	letters
+	loan accept "status Ж" status "NCHAR(1046)"
+
+	# Why ASCII text has no N prefix (ADR-267): the condition of a filtered
+	# index refuses a VARCHAR column that is compared with an N literal.
+	if printf "CREATE TABLE plain_text (period VARCHAR(32));\nCREATE UNIQUE INDEX one_week ON plain_text (period) WHERE period = N'P7D';\nGO\n" | sql sqlserver; then
+		fail "sqlserver: a filtered index compares a VARCHAR column with an N literal"
+	else
+		echo "sqlserver: a filtered index refuses to compare a VARCHAR column with an N literal"
+	fi
+}
+
 for engine in "${engines[@]}"; do
 	# One database server at a time: the earlier one frees its memory.
 	for c in ${containers[@]+"${containers[@]}"}; do "${podman[@]}" rm -f "$c" >/dev/null 2>&1; done
@@ -192,6 +274,7 @@ for engine in "${engines[@]}"; do
 		esac
 	done
 	words "$engine"
+	[ "$engine" != sqlserver ] || sqlserver_letters
 done
 [ $bad -eq 0 ] && echo "every engine refused and accepted as the design says"
 exit $bad

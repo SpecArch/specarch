@@ -569,6 +569,93 @@ func TestDifferEnumCheckNullable(t *testing.T) {
 	}
 }
 
+// shelfState gives the books of the example an enum of the values.
+func shelfState(r *Request, values ...any) {
+	bookProps(r.Specification["entities"].(map[string]any))["shelfState"] = map[string]any{"type": []any{"string", "null"}, "enum": values}
+}
+
+// TestDifferUnicodeText takes a SQL Server table whose text was written
+// without the N prefix to the text with every letter, once, and leaves a table
+// without such text alone.
+func TestDifferUnicodeText(t *testing.T) {
+	first := func(values ...any) File {
+		r := request(t, "sqlserver")
+		shelfState(r, values...)
+		return File{Path: SnapshotName, Content: file(Generate(r), SnapshotName)}
+	}
+	next := func(snap File, destructive bool, values ...any) Response {
+		r := request(t, "sqlserver", snap, File{Path: "0001_expand.sql", Content: "..."})
+		if destructive {
+			r.Implementations[0].Settings = map[string]any{"destructive": true}
+		}
+		shelfState(r, values...)
+		return Generate(r)
+	}
+	const (
+		drop   = "ALTER TABLE books DROP CONSTRAINT ck_books_shelf_state;"
+		add    = "ALTER TABLE books ADD CONSTRAINT ck_books_shelf_state CHECK ("
+		binary = "shelf_state COLLATE Latin1_General_100_BIN2 IN ("
+	)
+	said := func(resp Response) (texts string) {
+		for _, d := range resp.Diagnostics {
+			if strings.HasPrefix(d.Path, "/entities/Book") {
+				texts += d.Severity + ": " + d.Message + "\n"
+			}
+		}
+		return texts
+	}
+
+	// A first letter outside ASCII in a table that had none is a new value
+	// like any other: no contract step and no warning.
+	ascii := first("open", "lost")
+	if strings.Contains(ascii.Content, "unicodeText") {
+		t.Errorf("a schema with only ASCII text records nothing:\n%s", ascii.Content)
+	}
+	resp := next(ascii, false, "open", "lost", "Ω")
+	if e := file(resp, "0002_expand.sql"); !strings.Contains(e, add+binary+"'open', 'lost', N'Ω')") || file(resp, "0003_contract.sql") != "" || said(resp) != "" {
+		t.Errorf("a new value with such a letter is an expand step: %s %v", e, resp.Diagnostics)
+	}
+
+	// A table that has every letter gets no step.
+	whole := first("open", "Ω")
+	if !strings.Contains(whole.Content, "unicodeText: true") {
+		t.Fatalf("the snapshot does not record the text:\n%s", whole.Content)
+	}
+	if resp = next(whole, false, "open", "Ω"); len(resp.Files) != 1 || said(resp) != "" {
+		t.Errorf("a second run writes no migration: %v %v", resp.Files, resp.Diagnostics)
+	}
+
+	// An older generator's table needs the contract step.
+	lost := File{Path: SnapshotName, Content: strings.Replace(whole.Content, "unicodeText: true\n", "", 1)}
+	if resp = next(lost, false, "open", "Ω"); !strings.Contains(errorsOf(resp)[0].Message, "with every letter of each value") {
+		t.Errorf("the step needs destructive: true: %v", resp.Diagnostics)
+	}
+	resp = next(lost, true, "open", "Ω")
+	if e, c := file(resp, "0002_expand.sql"), file(resp, "0002_contract.sql"); e != "" || !strings.Contains(c, drop) || !strings.Contains(c, add+binary+"'open', N'Ω')") {
+		t.Errorf("the check is written again in the contract file:\nexpand %s\ncontract %s\n%v", e, c, resp.Diagnostics)
+	}
+	if w := said(resp); strings.Count(w, "warning: ") != 1 || !strings.Contains(w, "without the N prefix") {
+		t.Errorf("one warning says why: %s", w)
+	}
+
+	// With a new value, the check between the two files takes the old rows,
+	// each letter of the old values, and the new value.
+	resp = next(lost, true, "open", "Ω", "Ж")
+	if e, c := file(resp, "0002_expand.sql"), file(resp, "0003_contract.sql"); !strings.Contains(e, drop) || !strings.Contains(e, add+binary+"'open', 'Ω', N'Ω', N'Ж')") || !strings.Contains(c, add+binary+"'open', N'Ω', N'Ж')") {
+		t.Errorf("a new value needs a check in the expand file:\nexpand %s\ncontract %s\n%v", e, c, resp.Diagnostics)
+	}
+
+	// A table of before type-rendering 1.4.2 has both faults, and hears of
+	// both.
+	resp = next(older(lost), true, "open", "Ω")
+	if c := file(resp, "0002_contract.sql"); strings.Count(c, drop) != 1 || !strings.Contains(c, add+binary+"'open', N'Ω')") {
+		t.Errorf("both faults take one step: %s %v", c, resp.Diagnostics)
+	}
+	if w := said(resp); !strings.Contains(w, "without the N prefix") || !strings.Contains(w, "in another case or with a trailing space") {
+		t.Errorf("each fault has its warning: %s", w)
+	}
+}
+
 // TestUnwritableCheck refuses a check whose function SQL is not given.
 func TestUnwritableCheck(t *testing.T) {
 	r := request(t, "postgresql")

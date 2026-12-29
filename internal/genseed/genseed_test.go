@@ -155,6 +155,11 @@ func TestLiterals(t *testing.T) {
 		{value{kind: kList, items: []value{textValue("a")}}, "postgresql", "ARRAY['a']"},
 		{value{kind: kList, items: []value{textValue("a")}}, "mariadb", `'["a"]'`},
 		{value{kind: kList, items: []value{textValue("a")}, json: true}, "postgresql", `'["a"]'`},
+		{textValue("shelf"), "sqlserver", "'shelf'"},
+		{textValue("półka"), "sqlserver", "N'półka'"},
+		{textValue("półka"), "mariadb", "'półka'"},
+		{value{kind: kList, items: []value{textValue("półka")}}, "sqlserver", `N'["półka"]'`},
+		{value{kind: kJSON, members: map[string]value{"shelf": textValue("półka")}}, "sqlserver", `N'{"shelf":"półka"}'`},
 		{value{kind: kBool, b: true}, "sqlserver", "1"},
 		{value{kind: kDecimal, text: "12.50"}, "oracle", "12.50"},
 	}

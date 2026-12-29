@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "an enum column, a default, a check constraint and a unique constraint with a condition, each with a letter outside ASCII in its text; another enum column, default and check constraint with ASCII text only; the sql target set to sqlserver"
+when: "generate sql is run with --unapproved"
+then: "0001_expand.sql writes each text that has a letter outside ASCII with the N prefix and each other text without it; the snapshot records unicodeText; it exits 0"
+verifies: [SA-161]

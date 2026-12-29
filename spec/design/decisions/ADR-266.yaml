@@ -37,8 +37,9 @@ decisions:
          SQL Server cannot hold one. The idiom and `docs/generators.md` say
          so, and the code that writes the list checks each word.
       8. The word that is longer than its column is not the check's matter.
-         A space after the longest value is cut as the row is written, and
-         the value of the enum is stored.
+         A space after the longest value does not fit. PostgreSQL, MariaDB
+         and SQL Server cut it and store the value of the enum. Oracle
+         refuses the row.
     why: |
       The rule is the constraint's, so only the check names a collation. A
       step that refuses values that the database took before is a contract

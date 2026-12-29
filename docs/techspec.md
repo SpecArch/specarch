@@ -24846,8 +24846,9 @@ Decision: 1. On MariaDB the check is `CONVERT(status USING utf8mb4) COLLATE
    SQL Server cannot hold one. The idiom and `docs/generators.md` say
    so, and the code that writes the list checks each word.
 8. The word that is longer than its column is not the check's matter.
-   A space after the longest value is cut as the row is written, and
-   the value of the enum is stored.
+   A space after the longest value does not fit. PostgreSQL, MariaDB
+   and SQL Server cut it and store the value of the enum. Oracle
+   refuses the row.
 
 Consequences: The first migration of each specification with an enum on MariaDB or
 SQL Server has a longer check. A project on an older snapshot sets

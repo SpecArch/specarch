@@ -123,12 +123,16 @@ try() {
 		# Oracle reads '' as NULL, so NOT NULL refuses it (ORA-01400), not the check.
 		grep -qiE 'check|constraint|ORA-02290' <<<"$out" ||
 			{ [ "$engine" = oracle ] && [ "$status" = "''" ] && grep -q 'ORA-01400' <<<"$out"; } ||
+			{ [ "$engine" = oracle ] && [ "$status" = "'returned '" ] && grep -q 'ORA-12899' <<<"$out"; } ||
 			fail "$engine refused $status, $channel for another reason: $out"
 	fi
 	[ "$got" = "$want" ] || fail "$engine: status $status, channel $channel: the design says $want"
 }
 
 words() {
+	# The longest value plus a space is wider than the column. PostgreSQL,
+	# MariaDB and SQL Server cut the space and store the value; Oracle refuses.
+	try "$1" "$([ "$1" = oracle ] && echo refuse || echo accept)" "'returned '" "'web'"
 	try "$1" accept "'open'" "'web'"
 	try "$1" accept "'returned'" "'desk'"
 	try "$1" accept "'open'" NULL

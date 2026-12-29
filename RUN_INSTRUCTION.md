@@ -71,7 +71,7 @@ They never run the project.
 | `dart` | a dump from `specarch facts dart <folder> <dump>` | the Dart SDK; the first run fetches the analyzer package |
 | `pages` | the root folder of a Next.js or Nuxt router (`app`, `pages` or `server`) | `--facts <dump>`, a JavaScript dump of a folder that holds the router's folder, to read the files' code; without it, the files' places and schema files only |
 | `workflows` | one BPMN 2.0 XML file | for definitions in a format of the project's own, a workflow table from `tools/workflows/dump-workflows.sh` and `--table` |
-| `database` | a PostgreSQL catalogue dump | `tools/catalogue/dump-catalogue.sh`, which applies the migrations to a disposable PostgreSQL under Podman. `--implementation-out <file>` writes each table's mapping and plain indexes |
+| `database` | a PostgreSQL catalogue dump | `tools/catalogue/dump-catalogue.sh`, which applies the migrations to a disposable PostgreSQL under Podman. Each table's schema becomes the entity's `namespace`. `--implementation-out <file>` writes each table's mapping and plain indexes |
 | `router` | a route table | `tools/routes/dump-routes.sh` around a route printer the project writes, a small program that builds the router as the server does and prints its routes as JSON |
 | `permissions` | a permission table | `tools/permissions/dump-permissions.sh` around the project's permission printer; `--routes <route table>` also writes each route with its permission |
 | `gateway` | a gateway table | `tools/gateways/dump-gateway.sh` around the project's printer |

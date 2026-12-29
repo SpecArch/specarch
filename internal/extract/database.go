@@ -270,6 +270,7 @@ func (d *dbReader) read() {
 			d.gap(qualified, "#/entities/"+name, "table %s: it is a partition of %s, which the dump does not list; read as a table of its own", qualified, *t.PartitionOf)
 		}
 	}
+	d.schemasNotHeld(tables)
 	columns, constraints, checks, uniques, foreign, indexes := 0, 0, 0, 0, 0, 0
 	for _, t := range tables {
 		columns += len(t.Columns)
@@ -316,6 +317,44 @@ func (d *dbReader) read() {
 		plural(indexes, "index"), plural(len(d.c.Views), "view"), plural(len(d.c.Enums), "enum type"))
 	d.res.say("wrote %s and %s: %s, one per thing the catalogue does not say, and one per thing the meta-model cannot hold", plural(len(d.entities), "entity"), plural(len(d.questions.Content)/2+couldCount(oneQuestions(d.questions), d.notHeld), "question"), perTable)
 	askNotHeld(d.res, oneQuestions(d.questions), &d.nextID, d.key, d.notHeld)
+}
+
+// holdsNamespace says whether an entity can name the schema as its namespace
+// (ADR-265): one in snake_case. The schema public needs no name.
+func holdsNamespace(schema string) bool {
+	return schema != "public" && constraintName.MatchString(schema)
+}
+
+// schemasNotHeld asks one question for each schema whose name no namespace
+// can hold, at every entity whose table stands in it. The mapping keeps the
+// schema's name, which generate sql refuses until a person names a
+// namespace: another name would be a guess.
+func (d *dbReader) schemasNotHeld(tables []dumpTable) {
+	var schemas []string
+	blocks := map[string][]string{}
+	first := map[string]string{}
+	for _, t := range tables {
+		qualified := t.Schema + "." + t.Name
+		name, ok := d.entities[qualified]
+		if !ok || t.Schema == "public" || holdsNamespace(t.Schema) {
+			continue
+		}
+		if blocks[t.Schema] == nil {
+			schemas = append(schemas, t.Schema)
+			first[t.Schema] = qualified
+		}
+		blocks[t.Schema] = append(blocks[t.Schema], "#/entities/"+name+"/namespace")
+	}
+	for _, s := range schemas {
+		d.gap(first[s], blocks[s][0], "schema %s: a namespace is a name in snake_case, and this one is not; left out of %s", s, plural(len(blocks[s]), "entity"))
+		d.notHeld[len(d.notHeld)-1].asked = blocks[s][0]
+		d.question(
+			fmt.Sprintf("In which namespace, a name in snake_case, do the tables of the schema %s stand?", s),
+			"decision",
+			blocks[s],
+			fmt.Sprintf("An entity names the schema of its table as its namespace, in snake_case, and %s is not in snake_case. specarch generate sql refuses a mapping that names a schema until the entity has a namespace.", s),
+		)
+	}
 }
 
 func (d *dbReader) question(text, kind string, blocks []string, why string) {
@@ -377,6 +416,9 @@ func (d *dbReader) table(t dumpTable, name string) {
 	if t.Comment != nil && *t.Comment != "" {
 		entity = mapping("description", *t.Comment, "type", "object")
 	}
+	if holdsNamespace(t.Schema) {
+		set(entity, "namespace", t.Schema)
+	}
 	set(entity, "properties", props)
 	if len(required) > 0 {
 		set(entity, "required", required)
@@ -420,6 +462,12 @@ func (d *dbReader) table(t dumpTable, name string) {
 			d.gap(qualified, at, "exclusion constraint %s of %s, %s: the meta-model has no exclusion constraint", k.Name, qualified, k.Definition)
 		}
 	}
+	// The mapping names the table alone, since the entity names its schema
+	// (ADR-265); the schema stays in it only where the entity cannot.
+	named := t.Name
+	if t.Schema != "public" && !holdsNamespace(t.Schema) {
+		named = qualified
+	}
 	var indexes []*yaml.Node
 	var indexSays []string
 	for _, ix := range t.Indexes {
@@ -439,7 +487,7 @@ func (d *dbReader) table(t dumpTable, name string) {
 			d.gap(qualified, at, "index %s of %s, %s: an index is physical design, which an implementation file holds under the entity's mapping; run specarch extract database with --implementation-out to write it there", ix.Name, qualified, ix.Definition)
 		default:
 			n := flow(mapping("fields", names))
-			if t.Schema != "public" || ix.Name != "ix_"+t.Name+"_"+strings.Join(cols, "_") {
+			if named != t.Name || ix.Name != "ix_"+t.Name+"_"+strings.Join(cols, "_") {
 				set(n, "name", ix.Name)
 			}
 			indexes = append(indexes, n)
@@ -447,11 +495,7 @@ func (d *dbReader) table(t dumpTable, name string) {
 		}
 	}
 	if d.mappings != nil {
-		target := "table " + t.Name
-		if t.Schema != "public" {
-			target = "table " + qualified
-		}
-		m := mapping("target", target)
+		m := mapping("target", "table "+named)
 		says := fmt.Sprintf("Table %s.", qualified)
 		if len(indexes) > 0 {
 			set(m, "indexes", indexes)

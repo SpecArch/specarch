@@ -377,7 +377,12 @@ element to the type, table or handler that builds it. Every mapping carries
 of the tables it read into an implementation fragment. Each has the table's
 target and its plain indexes under `indexes`, citing the catalogue
 (ADR-121). Copy them into the implementation file as they are, with the
-source key that the file's specification uses. A partition is read as its
+source key that the file's specification uses. The target names the table
+alone, as `table loans`. The entity names the table's schema as its
+`namespace` (ADR-265). A schema whose name is not in snake_case, such as
+`Sales`, cannot be a namespace. It stays in the target, and a must question
+asks for the namespace. When you answer it, write `namespace` at each entity
+and remove the schema from the target. A partition is read as its
 table and gets no mapping. The mapping has no key for partitioning, so the
 partitions stay a could question at the entity (ADR-128).
 

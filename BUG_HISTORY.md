@@ -2741,3 +2741,27 @@ field says why. A project on an older snapshot gets the check in a contract
 migration. ADR-268 gives the reasons. The seven cases
 `generate-sql-typed-enum-*`, the tests in `internal/gensql/enums_test.go` and
 `TestTypedEnum` of the seed generator pin it.
+
+## BUG-105 — extract database: the mapping names the schema of a table, and generate sql refuses it
+
+- Reported: 2026-12-30, found while fixing BUG-098
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-105`
+
+`specarch extract database --implementation-out` wrote the target of a table
+outside `public` as `table lending.loans`, and no `namespace` at the entity.
+`specarch generate sql` refuses such a mapping (ADR-265). So no migration
+could be generated from the output for a database with more than one schema.
+
+Expected: `generate sql` accepts the output of the reader.
+
+To repeat: `go test ./cmd/specarch -run TestExtractedDatabaseGeneratesSQL` on
+the commit before the fix.
+
+Fix: the reader writes the schema as the `namespace` of the entity, and the
+mapping names the table alone. A plain index with the derived name gets no
+`name`. A schema whose name is not in snake_case cannot be a namespace. It
+stays in the mapping, and one must question for each such schema asks for the
+name; `generate sql` refuses the mapping until a person answers. The cases
+`extract-database-namespace` and `extract-database-schema-not-snake-case` and
+the test `TestExtractedDatabaseGeneratesSQL` pin it.

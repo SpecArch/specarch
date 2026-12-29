@@ -152,7 +152,8 @@ Steps, in order:
    table exists. Then `specarch gaps` lists it as not read rather than
    losing it. `extract database` reads a catalogue dump into entities:
    columns, types, nullability, defaults, primary and foreign keys, unique
-   keys and checks. A check the expression subset can say becomes its
+   keys and checks. The schema of a table becomes the entity's `namespace`
+   (ADR-265). A check the expression subset can say becomes its
    expression. A list of allowed values becomes the field's enum. An index,
    a view and a type with no row in the type-rendering idiom each print a
    line. So does a check the subset cannot say. A partition is read as its

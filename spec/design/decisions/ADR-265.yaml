@@ -96,8 +96,14 @@ decisions:
       namespace needs the right to use it, and the deployment gives that
       right.
       An index or a constraint can have the same name in two namespaces.
-      `specarch extract database` still writes the schema of a table in the
-      mapping, and an author moves it to `namespace`.
+      `specarch extract database` writes the schema of a table as the
+      `namespace` of its entity, and the mapping names the table alone. It
+      writes none for `public`. A schema whose name is not in snake_case
+      cannot be a namespace, and another name would be a guess. So the
+      reader keeps that schema in the mapping. One must question for each
+      such schema asks for the namespace, and it blocks `namespace` at each
+      entity of the schema. `specarch generate sql` refuses the mapping
+      until a person answers.
       A file on a meta-model before 1.0.0 has no `namespace`.
     weighs: [QG-1, QG-3]
     satisfies: [SA-160]

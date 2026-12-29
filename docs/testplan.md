@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1307 design tests, 707 golden and 600 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1309 design tests, 709 golden and 600 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1307 design tests, 707 golden and 600 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1303 |
+| system | 1305 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -2665,6 +2665,14 @@ Scenario: golden; level: system; verifies SA-44, SA-50.
 - When: extract database is run on the dump
 - Then: it writes each JSON column as a field of type object, the nullable one allowing null, asks a should question at each field which schema it holds, and exits 0
 
+#### extract-database-namespace
+
+Scenario: golden; level: system; verifies SA-160, SA-70.
+
+- Given: the catalogue dump of a database with tables in the schemas public, lending and membership, two of them named notes, and foreign keys inside a schema and between two
+- When: extract database is run on it with --implementation-out naming a new file
+- Then: it writes the schema as the namespace of each entity outside public, no namespace at the entity of public, and each mapping with the table alone; a plain index that has the derived name gets no name, and it asks no question and exits 0
+
 #### extract-database-partitioned-table
 
 Scenario: golden; level: system; verifies SA-44.
@@ -2672,6 +2680,14 @@ Scenario: golden; level: system; verifies SA-44.
 - Given: a repository holding a catalogue dump of an events table partitioned by range with a check and a plain index on it, a partition partitioned again by list whose own partition gives one column a default, and a default partition with a check and an index of its own, every partition carrying the table's key, check and index as inherited
 - When: extract database is run on the dump
 - Then: it writes one entity, Events, with the check and a citation naming the partitions with their bounds, counts the four tables as three of them partitions, asks the must question for the check's message, one could question for the index saying it goes to an implementation file, one listing the partitions as physical design the meta-model cannot hold, and one each for the partition's default, check and index citing the partition's entry, writes no entity and no question for what a partition takes from its table, and exits 0
+
+#### extract-database-schema-not-snake-case
+
+Scenario: golden; level: system; verifies SA-160.
+
+- Given: the catalogue dump of a database with a table in the schema Sales and one in old__crm, two names that are not in snake_case
+- When: extract database is run on it with --implementation-out naming a new file
+- Then: it writes no namespace at the two entities, keeps the schema in their mappings and the name of the index, asks one must question for each schema that blocks the namespace of its entities, prints a line for each, and exits 0
 
 #### extract-database-stale-dump
 
@@ -10575,7 +10591,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-772 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+773 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10965,6 +10981,7 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-160 | acceptance 6 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 7 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 8 | golden | SA-160 names no harm |
+| requirement SA-160 | acceptance 9 | golden | SA-160 names no harm |
 | requirement SA-161 | acceptance 1 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 2 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 3 | golden | SA-161 names no harm |

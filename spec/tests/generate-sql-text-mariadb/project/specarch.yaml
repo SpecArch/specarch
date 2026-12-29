@@ -1,0 +1,21 @@
+specarch: "0.1"
+info: { title: Case, version: 1.0.0 }
+stages: [implementation]
+stakeholders:
+  owner: { description: The product owner. }
+entities:
+  Loan:
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+      status: { type: string, enum: [open, 'front\desk', 'back\new'], default: 'front\desk' }
+      channel: { type: [string, "null"], enum: [desk, web] }
+      shelf: { type: string, maxLength: 20, default: 'top\bay' }
+      place: { type: string, maxLength: 20, default: desk }
+      note: { type: string, maxLength: 40, default: none, examples: ['C:\temp', 'it''s \"here\"'] }
+      labels: { type: array, items: { type: string }, examples: [['say "hi"', 'a\b'], ['a<b']] }
+    required: [id, status, shelf, place, note, labels]
+    primaryKey: [id]
+    constraints:
+      loan_shelf_not_lost: { kind: check, expression: 'shelf != "old\\new"', message: The shelf is not in use. }
+      loan_place_not_lost: { kind: check, expression: 'place != "lost"', message: The place is not in use. }

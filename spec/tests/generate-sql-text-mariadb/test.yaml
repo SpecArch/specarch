@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "an enum column with a default, a text default and a check constraint, each with a backslash in its text; another enum column, default and check constraint without one; the sql target set to mariadb"
+when: "generate sql is run with --unapproved"
+then: "0001_expand.sql writes each backslash of a text twice, between a statement that takes NO_BACKSLASH_ESCAPES out of the session's mode and one that gives the mode back; each other text stays; the snapshot records backslashText; it exits 0"
+verifies: [SA-161]

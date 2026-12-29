@@ -1,0 +1,30 @@
+specarch: "0.1"
+info: { title: Case, version: 1.0.0 }
+stages: [implementation]
+stakeholders:
+  owner: { description: The product owner. }
+entities:
+  Reader:
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+      name: { type: string, maxLength: 20 }
+    required: [id, name]
+    primaryKey: [id]
+  Loan:
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+      readerId: { type: [string, "null"], format: uuid }
+      mark: { type: string, enum: [ok, "📗📕"] }
+      sign: { type: [string, "null"], enum: [late, "📗"] }
+    required: [id, mark]
+    primaryKey: [id]
+    relations:
+      reader: { target: Reader, kind: many-to-one, via: readerId, onDelete: restrict }
+views:
+  LoanRow:
+    description: A loan with the name of its reader.
+    from: Loan
+    properties:
+      readerName: { path: reader.name }

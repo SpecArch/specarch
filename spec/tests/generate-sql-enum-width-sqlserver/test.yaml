@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "an enum whose longest value is two emoji, another enum with an emoji whose longest value has letters of the basic plane only, and a view of the table; the sql target set to sqlserver"
+when: "generate sql is run with --unapproved"
+then: "0001_expand.sql gives the first column four byte-pairs, two for each emoji, and the other one the number of letters of its longest value; the snapshot records bytePairWidth; it exits 0"
+verifies: [SA-161]

@@ -14,3 +14,9 @@ entities:
       id: { type: string, format: uuid }
     required: [id]
     primaryKey: [id]
+  Payment:
+    type: object
+    properties:
+      id: { type: string, format: uuid }
+    required: [id]
+    primaryKey: [id]

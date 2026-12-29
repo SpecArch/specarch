@@ -5,5 +5,6 @@ stack: { language: { name: Go, version: "1.26" } }
 mappings:
   "#/entities/Member": { target: table crm.desk.members }
   "#/entities/Note": { target: table desk.notes }
+  "#/entities/Payment": { target: table Sales.payments }
 targets:
   sql: { output: ../../../migrations, dialect: postgresql }

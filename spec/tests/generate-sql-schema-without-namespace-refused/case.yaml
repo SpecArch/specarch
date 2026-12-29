@@ -1,6 +1,7 @@
 arguments: [generate, sql, --unapproved, project]
 exitStatus: 1
 standardOutput: |
-  project/specarch.yaml:5:3: error: /entities/Member: generator: Member has no namespace, and its mapping names the table crm.desk.members, so a name of a constraint or an index would hold a dot; write the schema as namespace at Member, and only the table in the mapping [generator@specarch.yaml#/entities/Member]
+  project/specarch.yaml:5:3: error: /entities/Member: generator: Member has no namespace, and its mapping names the table crm.desk.members, so a name of a constraint or an index would hold a dot; write the schema in snake_case as namespace at Member, and only the table in the mapping [generator@specarch.yaml#/entities/Member]
   project/specarch.yaml:11:3: error: /entities/Note: generator: Note has no namespace, and its mapping names the table desk.notes, so a name of a constraint or an index would hold a dot; write namespace: desk at Note, and table notes in the mapping [generator@specarch.yaml#/entities/Note]
+  project/specarch.yaml:17:3: error: /entities/Payment: generator: Payment has no namespace, and its mapping names the table Sales.payments, so a name of a constraint or an index would hold a dot; write the schema in snake_case as namespace at Payment, and only the table in the mapping [generator@specarch.yaml#/entities/Payment]
 plugins: [sql]

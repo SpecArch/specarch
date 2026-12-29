@@ -275,11 +275,10 @@ func (c *collector) question(q source.Pair, missing map[string][]string) Problem
 		p.Notes = append(p.Notes, Note{File: c.rel(c.fileOf(start)), Line: start.Line, Column: start.Column, Message: text, disk: c.fileOf(start)})
 	}
 	var b strings.Builder
-	if p.Certainty != "" {
-		fmt.Fprintf(&b, "(%s, %s, %s) %s", p.Priority, p.Kind, p.Certainty, oneParagraph(str("question")))
-	} else {
-		fmt.Fprintf(&b, "(%s, %s) %s", p.Priority, p.Kind, oneParagraph(str("question")))
+	if given := InParentheses(p.Priority, p.Kind, p.Certainty); given != "" {
+		b.WriteString(given + " ")
 	}
+	b.WriteString(oneParagraph(str("question")))
 	if len(whole) > 0 {
 		fmt.Fprintf(&b, " It blocks %s.", strings.Join(whole, ", "))
 	}
@@ -287,6 +286,22 @@ func (c *collector) question(q source.Pair, missing map[string][]string) Problem
 	p.Message = p.decidedBy(p.DecidedBy)
 	p.Notes = append(p.Notes, c.citeNotes(source.Child(n, "cites"))...)
 	return p
+}
+
+// InParentheses gives the values that are not empty, as (must, decision).
+// A question can leave out its kind or its priority, so a missing one leaves
+// no comma behind, and with none given there are no parentheses.
+func InParentheses(values ...string) string {
+	var given []string
+	for _, v := range values {
+		if v != "" {
+			given = append(given, v)
+		}
+	}
+	if len(given) == 0 {
+		return ""
+	}
+	return "(" + strings.Join(given, ", ") + ")"
 }
 
 // decidedBy is a question's message with the role that decides it.

@@ -2791,3 +2791,28 @@ the commit before the fix.
 Fix: the name is made of the table's own name, as point 2 of ADR-265 says. The
 case `check-catalogue-mapped-schema` pins it, for `public` and for another
 schema.
+
+## BUG-110 — document: an open question with no kind gives the text (must, )
+
+- Reported: 2026-12-29, found while fixing BUG-100
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-110`
+
+A document gives the priority and the kind of an open question in parentheses.
+For a question with no `kind`, the html, questions, techspec and requirements
+documents gave `(must, )`, with nothing after the comma. They did so with and
+without `--audience external`. The missing key has its own error.
+
+Expected: `(must)`.
+
+To repeat: `go test ./cmd/specarch -run TestQuestionWithNoKind` on the commit
+before the fix.
+
+Fix: the parentheses hold only the keys that the question has, of priority,
+kind and certainty. With none of them there are no parentheses. The message of
+the question in the problems file is made the same way, because the html page
+shows it. The cases `document-questions-question-no-kind`,
+`document-techspec-question-no-kind`,
+`document-requirements-question-no-kind` and
+`document-html-internal-decider-problems` and the test
+`TestQuestionWithNoKindGivesItsPriority` pin it.

@@ -7,6 +7,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
+	"github.com/SpecArch/specarch/internal/problems"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 )
@@ -213,11 +214,13 @@ func (d *doc) known(n *yaml.Node, key, what string, tokens ...string) string {
 	return what + tr(" (not given)")
 }
 
+// label is the question's ID with its priority, kind and certainty, those
+// it has.
 func (q question) label() string {
-	if c := str(q.node, "certainty"); c != "" {
-		return fmt.Sprintf("%s (%s, %s, %s)", q.id, q.priority, str(q.node, "kind"), c)
+	if given := problems.InParentheses(q.priority, str(q.node, "kind"), str(q.node, "certainty")); given != "" {
+		return q.id + " " + given
 	}
-	return fmt.Sprintf("%s (%s, %s)", q.id, q.priority, str(q.node, "kind"))
+	return q.id
 }
 
 // holding lists the IDs of the questions that hold up work reading the

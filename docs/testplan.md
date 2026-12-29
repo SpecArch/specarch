@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1310 design tests, 710 golden and 600 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1313 design tests, 710 golden and 603 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1310 design tests, 710 golden and 600 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1306 |
+| system | 1309 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1799,6 +1799,14 @@ Scenario: golden; level: system; verifies SA-67.
 - When: document questions is run with --audience external
 - Then: the document leaves out each problem at such a role, in the specification, in the implementation file and in the records. It gives no role that was meant, and no list of the roles. The lines of the run name them, since they are for the people who correct the specification, and it exits 1
 
+#### document-questions-question-no-kind
+
+Scenario: red; level: system; covers exit 1; verifies SA-19.
+
+- Given: a specification with four open questions about one requirement. The first has a priority and no kind. The second has a priority and a certainty and no kind. The third has a priority and a kind. The fourth has no priority and no kind
+- When: document questions is run
+- Then: the heading of each question gives in parentheses only the keys that the question has: (must), (should, suspected) and (could, decision). The fourth question has no parentheses. Each missing key is an error, and it exits 1
+
 #### document-questions-record-role-wrong-form
 
 Scenario: golden; level: system; verifies SA-67.
@@ -1862,6 +1870,14 @@ Scenario: golden; level: system; verifies SA-67.
 - Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
 - When: document requirements is run with --audience external
 - Then: the document says an internal stakeholder in a need's stakeholders, at a requirement's ownedBy, at a scenario's stakeholder and at a step's actor, also in the sequence diagram. It does not give the internal role, and exits 0
+
+#### document-requirements-question-no-kind
+
+Scenario: red; level: system; covers exit 1; verifies SA-19.
+
+- Given: a specification with four open questions about one requirement. The first has a priority and no kind. The second has a priority and a certainty and no kind. The third has a priority and a kind. The fourth has no priority and no kind
+- When: document requirements is run
+- Then: each question under the requirement gives in parentheses only the keys that the question has: (must), (should, suspected) and (could, decision). The fourth question has no parentheses. Each missing key is an error, and it exits 1
 
 #### document-requirements-risks
 
@@ -2174,6 +2190,14 @@ Scenario: golden; level: system; verifies SA-109.
 - Given: a specification with a process that runs always with settings, signals, exit statuses, a restart limit, health and a monitor, a scheduled process started at its job's time and never restarted, and one with its own every
 - When: document techspec is run
 - Then: the runtime view writes a paragraph per process: how it runs, as no role, its jobs, settings, signals, exit statuses, when it is started again and never, its health and monitors, and exits 0
+
+#### document-techspec-question-no-kind
+
+Scenario: red; level: system; covers exit 1; verifies SA-19.
+
+- Given: a specification with four open questions about one requirement. The first has a priority and no kind. The second has a priority and a certainty and no kind. The third has a priority and a kind. The fourth has no priority and no kind
+- When: document techspec is run
+- Then: each question under the requirement gives in parentheses only the keys that the question has: (must), (should, suspected) and (could, decision). The fourth question has no parentheses. Each missing key is an error, and it exits 1
 
 #### document-techspec-requests
 

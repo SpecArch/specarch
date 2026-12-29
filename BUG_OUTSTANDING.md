@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-110. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-112. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -90,3 +90,19 @@ point 2 of ADR-265 says.
 
 To repeat: in `spec/tests/check-catalogue-mapped-schema`, give the field
 `label` an `enum` and run the case. The error names `ck_public.copies_label`.
+
+## BUG-111 — gaps --next: a question with no kind gives the text (must, )
+
+- Reported: 2026-12-30, found while fixing BUG-110
+
+`specarch gaps --next` writes the priority and the kind of the question in
+parentheses. For a question with no `kind`, it writes `(must, )`, with nothing
+after the comma. For a question with a `certainty` too, it writes
+`(must, , suspected)`. `NextText` in `internal/generate/next.go` makes this
+text itself. The documents do not have this fault.
+
+Expected: only the keys that the question has, `(must)`.
+
+To repeat: `specarch gaps --next
+spec/tests/document-questions-question-no-kind/project`. The first line of the
+question ends with `Q-1 (must, )`.

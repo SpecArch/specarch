@@ -2618,3 +2618,24 @@ approval says the same. ADR-119 lists the keys. The cases
 `document-*-internal-record-roles`, `document-timeline-misspelled-record-roles`
 and `document-techspec-approval-session-roles`, and the test
 `TestBooksGiveNoInternalApprover`, pin it.
+
+## BUG-100 — document html --audience external gives a problem with no words at a question that an internal role decides
+
+- Reported: 2026-12-29, found while fixing BUG-096
+- Closed: 2026-12-29, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-100`
+
+The html page for everyone showed an error or a warning with an empty text when
+it was exactly at an open question whose `decidedBy` is an internal
+stakeholder. Examples are a question with no `kind` and a question that blocks
+two stages. The text was empty at the question and in the list of the problems.
+The fix of BUG-095 brought the fault in, and no release has it.
+
+Expected: the problem has the words that `specarch validate` gives. They name
+no internal role (ADR-119).
+
+To repeat: the conformance case `document-html-internal-decider-problems`.
+
+Fix: the page replaces the text only of the open question itself, which is the
+one text there that gives the role. An error or a warning keeps its own text.
+The same case pins it.

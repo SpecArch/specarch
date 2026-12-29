@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1295 design tests, 698 golden and 597 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1296 design tests, 699 golden and 597 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1295 design tests, 698 golden and 597 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1291 |
+| system | 1292 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1310,6 +1310,14 @@ Scenario: golden; level: system; verifies SA-67.
 - Given: a specification with an internal stakeholder. The internal stakeholder decides one open question and must provide the material of another. Both questions are about a requirement for everyone. A stakeholder for everyone decides a third question
 - When: document html is run with --audience external
 - Then: the page names no internal stakeholder: not at the requirement, not at each question and not in the list of the problems. It says an internal stakeholder there, and exits 0
+
+#### document-html-internal-decider-problems
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder who decides two open questions about a requirement for everyone. One question has no kind. The other question blocks two stages. A stakeholder for everyone decides a third question, which has no kind
+- When: document html is run with --audience external
+- Then: the page gives the words of the error at each of the three questions, at the question and in the list of the problems. It says an internal stakeholder in the place of the role that decides the first two questions, and exits 1 for the errors
 
 #### document-html-internal-record-roles
 

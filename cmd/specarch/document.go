@@ -14,6 +14,7 @@ import (
 	"github.com/SpecArch/specarch/internal/approval"
 	"github.com/SpecArch/specarch/internal/disk"
 	"github.com/SpecArch/specarch/internal/generate"
+	"github.com/SpecArch/specarch/internal/problems"
 	"github.com/SpecArch/specarch/internal/source"
 	"github.com/SpecArch/specarch/internal/spec"
 	"github.com/SpecArch/specarch/internal/validate"
@@ -633,7 +634,9 @@ func (l loaded) forEveryone(root *yaml.Node, impls []generate.Implementation, st
 			if covered[p.ID] || w.CoversProblem(p.Pointer) {
 				continue
 			}
-			if w.Deciders[p.Pointer] {
+			// Only the open question gives the role that decides it. An
+			// error or a warning at the question keeps its own words.
+			if p.Severity == string(problems.Question) && w.Deciders[p.Pointer] {
 				p.Message, p.Line = p.UnnamedMessage, p.UnnamedLine
 			}
 			listed = append(listed, p)

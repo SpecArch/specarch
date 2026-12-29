@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: validate
+level: system
+scenario: red
+covers: [exit 1]
+given: "four decisions. The decidedBy of one is a misspelt stakeholder, of one a stakeholder, of a superseded one a role that is no stakeholder, and of one an empty name"
+when: "validate is run"
+then: "it reports stakeholder at the misspelt name, with the nearest stakeholder's name, and at the role of the superseded decision. It reports schema at the empty name, nothing at the stakeholder, and exits 1"
+verifies: [SA-2]

@@ -1,0 +1,39 @@
+specarch: "1.0.0"
+info: { title: Case, version: 1.0.0, deliveryMode: scrum }
+stakeholders:
+  clerk: { description: Staff at the till. }
+stakeholdersComplete: { by: clerk, date: "2026-10-07" }
+decisions:
+  ADR-001:
+    title: One
+    status: accepted
+    date: "2026-10-07"
+    context: C.
+    decision: D.
+    consequences: E.
+    decidedBy: clerks
+  ADR-002:
+    title: Two
+    status: accepted
+    date: "2026-10-07"
+    context: C.
+    decision: D.
+    consequences: E.
+    decidedBy: clerk
+  ADR-003:
+    title: Three
+    status: superseded
+    supersededBy: ADR-002
+    date: "2026-10-07"
+    context: C.
+    decision: D.
+    consequences: E.
+    decidedBy: head-office
+  ADR-004:
+    title: Four
+    status: accepted
+    date: "2026-10-07"
+    context: C.
+    decision: D.
+    consequences: E.
+    decidedBy: ""

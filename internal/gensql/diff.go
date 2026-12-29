@@ -55,6 +55,7 @@ func (g *gen) diff(prevText string) *steps {
 	g.previous = text(prev["typeRendering"])
 	g.previousEnumCheck, g.previousHasEnumCheck = text(prev["enumCheck"]), prev["enumCheck"] != nil
 	g.previousUnicodeText = prev["unicodeText"] == true
+	g.previousValueChecks = obj0(prev["valueChecks"])
 	s := &steps{}
 	pe, ce := obj0(prev["entities"]), obj0(cur["entities"])
 	pm, cm := obj0(prev["mappings"]), obj0(cur["mappings"])
@@ -309,6 +310,10 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	if !ok1 || !ok2 {
 		return // a missing row is reported by the table
 	}
+	recordedValues := text(g.previousValueChecks[valueCheckKey(strings.TrimPrefix(at, "/entities/"), f)])
+	_, wasTyped := g.typedEnumOf(prevShape, oldTyp, col)
+	_, isTyped := g.typedEnumOf(specField, newTyp, col)
+	expandFrom, contractFrom := len(s.expand), len(s.contract)
 	oldRow, newRow := g.rowOf(prevShape), g.rowOf(specField)
 	expandTyp := newTyp // the type of the column after the expand file
 	if oldTyp != newTyp {
@@ -322,6 +327,19 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			expandTyp = oldTyp
 			s.remove(g.alterType(ft, col, newTyp, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
 		}
+	}
+	nullability := func() {
+		switch {
+		case prevNullable && !curNullable:
+			s.remove(g.setNullable(ft, col, newTyp, false), "make "+col+" of "+ft+" NOT NULL")
+		case !prevNullable && curNullable:
+			s.add(g.setNullable(ft, col, expandTyp, true))
+		}
+	}
+	if wasTyped || isTyped || recordedValues != "" {
+		nullability()
+		g.diffTypedEnum(s, t, at, f, prevShape, specField, recordedValues, newCheck, expandFrom, contractFrom)
+		return
 	}
 	// The check of an enum on MariaDB and SQL Server compares the words as
 	// the design writes them from 1.4.2. The snapshot records that check, so
@@ -428,12 +446,7 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			}
 		}
 	}
-	switch {
-	case prevNullable && !curNullable:
-		s.remove(g.setNullable(ft, col, newTyp, false), "make "+col+" of "+ft+" NOT NULL")
-	case !prevNullable && curNullable:
-		s.add(g.setNullable(ft, col, expandTyp, true))
-	}
+	nullability()
 }
 
 // rowOf is the render pattern of the row that renders a field.
@@ -470,7 +483,7 @@ func recordsEnumCheck(dialect string) bool { return dialect == "mariadb" || dial
 
 // stringEnum reports whether the string enum row renders a field: a string
 // with enum values and no format that has a row of its own. An integer enum,
-// or an enum of dates, has another row, with no check of its values.
+// or an enum of dates, has another row, and its check is typedEnumOf's.
 func (g *gen) stringEnum(field map[string]any) bool {
 	s := typerows.ShapeOf(field)
 	for _, r := range g.rows {

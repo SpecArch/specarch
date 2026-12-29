@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-268:
+    title: An enum whose type has its own type row gets a check of its values, with each value as a literal of the type of the column
+    status: accepted
+    date: "2026-12-30"
+    context: |
+      Only the string enum row of the type-rendering idiom has a check of the
+      values. An integer, a number, a boolean, and a string with a format such
+      as `date` or `uuid` each have a row of their own. That row is for each
+      field of the type, so it has no such check. An enum of such a type then
+      has a column that takes a value outside its list.
+    decision: |
+      1. The generator writes the check for each such enum, on each dialect:
+         `ck_offer_weeks CHECK (weeks IN (1, 2, 4))`. If the row has a check
+         of its own, the constraint holds both.
+      2. Each value is a literal of the type of the column, such as
+         `DATE '2026-12-31'`. An instant is written in UTC. So an equal value
+         in another writing, such as another offset, passes the check.
+      3. A column of text compares the text. On MariaDB and SQL Server the
+         check is the one of a string enum (ADR-266). This applies to a
+         duration on MariaDB and SQL Server, to an instant on MariaDB, and to
+         a UUID on MariaDB and Oracle. The UUID is in lower case and the
+         instant has nine digits of a second.
+      4. The default of such a field, and each value in `seed.sql`, is the
+         same literal as in the check.
+      5. SQL Server pads the shorter of two binary values with zeros. So its
+         check also compares the length.
+      6. Some checks cannot hold the values. Then the migration has no check,
+         and a warning at the field says why. Examples are a BLOB on Oracle, a
+         duration in months or years, and an encrypted field. Another is a
+         fraction of a second that the column does not hold.
+      7. A value that is not of the type of the field, such as `2026-02-30`
+         for a date, is an error at the field. No column can hold it.
+      8. The snapshot records each such check under `valueChecks`. A field
+         that has no record gets its check in a contract migration, with a
+         warning if the field had the enum before. A removed value is a
+         contract step, and an added value is an expand step. Two writings of
+         one value, `1.5` and `1.50`, are the same value.
+    why: |
+      A literal of the wrong type compares wrongly. MariaDB compares a number
+      with a text as a double, so `9007199254740992` equals
+      `9007199254740993`. Oracle reads a date in a text by the settings of the
+      session. A step that refuses values that the table took before is a
+      contract step, as a removed enum value is (ADR-030).
+    alternatives:
+      - option: Add an enum row for each type to the type-rendering idiom
+        why: |
+          A row gives a pattern for the values as the design writes them. It
+          cannot write an instant in UTC, base64 as binary digits, or a week
+          as seven days. Each stack also needs a second row for each type.
+      - option: Write each value as text and let the database convert it
+        why: The result then depends on the dialect and on the session.
+      - option: Give each such enum a warning and no check
+        why: Each engine can compare these values, except in the cases of point 6.
+      - option: Write the check of an older table in the expand file
+        why: |
+          An expand step must not break the version that runs, and that
+          version can write a value outside the list.
+    consequences: |
+      The next migration of a project that has such an enum adds the check. The
+      project sets `destructive: true` for one run, and corrects its rows
+      before the contract migration. On MariaDB, a row can hold an instant
+      without nine digits of a second, because the older default wrote it so.
+      The check refuses that row also.
+    weighs: [QG-1, QG-3]
+    satisfies: [SA-161]
+    restsOn: [ADR-266, ADR-030]

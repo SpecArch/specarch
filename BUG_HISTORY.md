@@ -2714,3 +2714,30 @@ Fix: the generator compares the longest values where the row writes the width
 of an enum. The statement that makes a column nullable keeps the width that
 the column has until the contract file. The case `generate-sql-enum-narrower`
 and the test `TestDifferEnumNarrower` pin it.
+
+## BUG-104 — generate sql: an enum of integers, dates or another type with its own row has no check of its values
+
+- Reported: 2026-12-29, found while fixing BUG-097
+- Closed: 2026-12-30, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-104`
+
+The generator took the check of an enum from the type row of the field, and
+only the row of a string enum has one. So an integer enum, and a string enum
+with a format that has its own row (`date`, `uuid`, `decimal` and the like),
+had a column that takes a value outside the list. No message said so. This was
+the same on each dialect. On Oracle, `seed.sql` also gave a base64 value of
+such an enum to the BLOB column as text, and the engine refused the row
+(ORA-01465).
+
+Expected: the database refuses a value outside the list, or a warning says
+that it cannot.
+
+To repeat: `bash scripts/test-enum-checks.sh postgresql` on the commit before
+the fix.
+
+Fix: the generator writes the check itself, with each value as a literal of
+the column's type. Where a dialect cannot hold the check, a warning at the
+field says why. A project on an older snapshot gets the check in a contract
+migration. ADR-268 gives the reasons. The seven cases
+`generate-sql-typed-enum-*`, the tests in `internal/gensql/enums_test.go` and
+`TestTypedEnum` of the seed generator pin it.

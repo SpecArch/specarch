@@ -30,7 +30,7 @@ decisions:
          enum row under `enumCheck`. A snapshot without the key has the plain
          `IN`. The record applies only to a field that the string enum row
          renders. An integer enum, or a string enum with a format that has
-         its own row, has no such check. A new check can differ from the
+         its own row, has the check of ADR-268. A new check can differ from the
          recorded one. If the new check is not the plain `IN`, it goes into a
          contract migration. The target's settings must allow it (ADR-029).
          The step fails while a row holds a value that it refuses, and a

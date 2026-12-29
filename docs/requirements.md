@@ -1408,10 +1408,14 @@ Acceptance criteria:
 - A MariaDB or SQL Server project with an older snapshot gets the new check in a contract migration. A warning stands at the field.
 - That migration is refused until destructive is true in the sql target's settings.
 - A list of enum values has no check of its words, and the documentation says so.
+- An enum of integers, numbers or booleans has a check of its values on each SQL dialect. An enum of strings with a format such as date or uuid has one too. A value that a client writes in another form, such as an instant with another offset, passes.
+- Where a dialect cannot check such an enum, the migration has no check, and a warning at the field says why.
+- A project whose snapshot does not record such a check gets it in a contract migration. A warning stands at the field.
+- An enum value that is not of the type of its field is an error at the field.
 - On SQL Server, each text of the generated SQL keeps each of its letters, also a letter outside the code page of the database. This applies to an enum check, a default, a check constraint, the condition of a unique constraint and the seed data.
 - A SQL Server project with such text and an older snapshot gets the check, the constraint and the index again in a contract migration. A warning stands at each entry, and at a default that a person sets again.
 
-**Insight:** A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267).
+**Insight:** A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267, ADR-268).
 
 ### SA-146
 

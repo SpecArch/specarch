@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1300 design tests, 702 golden and 598 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1307 design tests, 707 golden and 600 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1300 design tests, 702 golden and 598 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1296 |
+| system | 1303 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4742,6 +4742,62 @@ Scenario: golden; level: system; verifies SA-161.
 - Given: the specification of generate-sql-text-sqlserver with one more value in the enum; its first migration and snapshot in the output folder, whose texts have no N prefix and whose snapshot does not record unicodeText; the sql target set to sqlserver with destructive true
 - When: generate sql is run with --unapproved
 - Then: 0002_expand.sql writes the enum check over the old texts, the old values with the N prefix and the new value; 0003_contract.sql drops the enum check, the check constraint and the unique index whose text has a letter outside ASCII and writes each again with the N prefix; each of them has a warning, and the default has one that says to set it by hand; the constraints with ASCII text only get no step; it exits 0
+
+#### generate-sql-typed-enum-mariadb
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time with a default, a duration, a uuid and a byte field; the sql target set to mariadb; specarch-gen-sql built from this repository on PATH
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql gives each of those columns a check that holds its values as literals of the column's type, and the default as the same literal; the snapshot records each check under valueChecks; it exits 0
+
+#### generate-sql-typed-enum-oracle
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time with a default, a duration, a uuid and a byte field; the sql target set to oracle; specarch-gen-sql built from this repository on PATH
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql gives each of those columns but the BLOB a check that holds its values as literals of the column's type, and the default as the same literal; the byte field has a warning that Oracle cannot check a BLOB; the snapshot records each check under valueChecks; it exits 0
+
+#### generate-sql-typed-enum-postgresql
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time with a default, a duration, a uuid and a byte field; the sql target set to postgresql; specarch-gen-sql built from this repository on PATH
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql gives each of those columns a check that holds its values as literals of the column's type, and the default as the same literal; the snapshot records each check under valueChecks; it exits 0
+
+#### generate-sql-typed-enum-sqlserver
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: a table with each enum whose type has a row of its own in type-rendering: an integer, a number, a boolean, an int64, a uint64, a decimal, a date, a time, a date-time with a default, a duration, a uuid and a byte field; the sql target set to sqlserver; specarch-gen-sql built from this repository on PATH
+- When: generate sql is run with --unapproved
+- Then: 0001_expand.sql gives each of those columns a check that holds its values as literals of the column's type, and the default as the same literal; the snapshot records each check under valueChecks; it exits 0
+
+#### generate-sql-typed-enum-upgrade
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: the specification of generate-sql-typed-enum-postgresql with destructive true in the sql target's settings; in the output folder, a first migration and a snapshot of a generator that wrote no check of these values
+- When: generate sql is run with --unapproved
+- Then: 0002_expand.sql sets the default as the literal that the check takes; 0003_contract.sql adds the check of each column; each field has a warning that the step fails while a row holds a value that the check refuses; the snapshot records each check under valueChecks; it exits 0
+
+#### generate-sql-typed-enum-upgrade-refused
+
+Scenario: red; level: system; verifies SA-161, SA-38.
+
+- Given: the project of generate-sql-typed-enum-upgrade with no destructive in the sql target's settings
+- When: generate sql is run with --unapproved
+- Then: it writes no file, says for each column that the change would allow only the values of the enum and needs destructive true for the run, and exits 1
+
+#### generate-sql-typed-enum-value-refused
+
+Scenario: red; level: system; verifies SA-161.
+
+- Given: an int32, a decimal, a date and a uuid enum, each with a value that is not of the field's type, and a time enum with a fraction of a second; the sql target set to mariadb
+- When: generate sql is run with --unapproved
+- Then: it writes no file, says at each of the four fields which value is wrong and why, warns that the TIME column of mariadb gets no check, and exits 1
 
 #### generate-sql-value-object
 
@@ -10519,7 +10575,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-768 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+772 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10915,6 +10971,10 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-161 | acceptance 4 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 5 | golden | SA-161 names no harm |
 | requirement SA-161 | acceptance 6 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 7 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 8 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 9 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 10 | golden | SA-161 names no harm |
 | requirement SA-146 | acceptance 1 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 2 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 3 | golden | SA-146 names no harm |

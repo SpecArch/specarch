@@ -429,7 +429,7 @@ Each requirement as the business asks it: its statement, how important it is, wh
 
 **Insight on SA-160:** A large database holds its tables in namespaces. A mapping is the choice of one stack, so the design could not say where a table stands (ADR-265).
 
-**Insight on SA-161:** A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267).
+**Insight on SA-161:** A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266, ADR-267, ADR-268).
 
 **Insight on SA-146:** A weakness written into the design is built into every stack that the design is generated for. It costs least to change while it is still a line of the specification. A warning at that line names what to change. So the security decision is visible to the person who writes it and to the reviewer (ADR-247).
 

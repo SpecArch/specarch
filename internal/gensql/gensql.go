@@ -132,6 +132,9 @@ type gen struct {
 	// previousUnicodeText says that the last migration wrote text with a
 	// letter outside ASCII as SQL Server reads each letter of it.
 	previousUnicodeText bool
+	// previousValueChecks are the checks that snapshot records of the enums
+	// whose row has no check of the values, by the pointer of the field.
+	previousValueChecks map[string]any
 	original            map[string]any // the entities as the design writes them, before their value objects are written out
 	problems            []mark.Problem
 	placed              map[string][]mark.Problem // the problems marked at each table, column and view, by pointer
@@ -404,6 +407,9 @@ func (g *gen) snapshot() string {
 	if g.dialect == "sqlserver" && entitiesHoldUnicode(entities) {
 		s["unicodeText"] = true // only when there is such text, so a schema without any keeps its snapshot
 	}
+	if checks := g.valueChecks(); len(checks) > 0 {
+		s["valueChecks"] = checks // only when there is such an enum, so a schema without any keeps its snapshot
+	}
 	if views := obj0(g.spec["views"]); len(views) > 0 {
 		kept := map[string]any{}
 		for name, v := range views {
@@ -511,6 +517,9 @@ func plainValues(v any) any {
 	case json.Number:
 		if i, err := x.Int64(); err == nil {
 			return i
+		}
+		if u, err := strconv.ParseUint(x.String(), 10, 64); err == nil {
+			return u // a float64 would lose the last digits
 		}
 		f, _ := x.Float64()
 		return f
@@ -632,7 +641,7 @@ func (g *gen) table(entity string, e map[string]any) table {
 		t.columns = append(t.columns, fc.lines...)
 		from := g.fieldOf(entity, f)
 		readOnly := obj0(obj0(obj0(g.originalEntities()[entity])["properties"])[from])["readOnly"] == true
-		t.schema = append(t.schema, Column{Name: fc.name, Type: fc.typ, Nullable: fc.nullable, Field: from, Key: inPK[f], ReadOnly: readOnly, Generated: text(field["generatedDefault"]) != "", GeneratedDefault: text(field["generatedDefault"]), Format: text(field["format"]), Definition: field, Values: g.enumValues(field)})
+		t.schema = append(t.schema, Column{Name: fc.name, Type: fc.typ, Nullable: fc.nullable, Field: from, Key: inPK[f], ReadOnly: readOnly, Generated: text(field["generatedDefault"]) != "", GeneratedDefault: text(field["generatedDefault"]), Format: text(field["format"]), Definition: field, Values: g.enumValues(field), Literals: fc.literals})
 		if fc.hash != "" {
 			t.schema = append(t.schema, Column{Name: fc.hash, Type: names(g.rendering("encrypted-column", "column", g.dialect))["hash"], Nullable: fc.nullable, Field: from, ReadOnly: readOnly, Role: RoleHash, Definition: field})
 		}
@@ -974,6 +983,7 @@ type fieldCol struct {
 	check string
 	// checkName and checkExpression are check's name and condition.
 	checkName, checkExpression string
+	literals                   map[string]string // of the values of an enum, as Column.Literals
 }
 
 // fieldColumn renders one field of a table.
@@ -1014,7 +1024,14 @@ func (g *gen) fieldColumn(tableName, at, f string, field map[string]any, require
 			g.problem(at+"/properties/"+f, "type-rendering %s has no %s row for %s (%s); add one in an override of its types part", g.version, g.dialect, f, typerows.ShapeOf(field).Describe())
 			return fc, false
 		}
+		if e, typed := g.typedEnumOf(field, fc.typ, fc.name); typed {
+			fc.literals = e.literals
+			if l := e.literals[text(field["default"])]; l != "" && field["default"] != nil {
+				def = l // the default is one of the values, so the check must take it
+			}
+		}
 	}
+	g.typedEnumProblems(at, f, field, fc.typ)
 	fc.lines = append(fc.lines, columnLine(fc.name, fc.typ, def, fc.nullable))
 	if fc.hash != "" {
 		fc.lines = append(fc.lines, columnLine(fc.hash, names(g.rendering("encrypted-column", "column", g.dialect))["hash"], "", fc.nullable))
@@ -1056,8 +1073,24 @@ func columnLine(name, typ, def string, nullable bool) string {
 	return l
 }
 
-// render is a field's column type and the check its row asks for.
+// render is a field's column type and its check: the one its row asks for,
+// and the one of the values of an enum whose row has none (ADR-268).
 func (g *gen) render(field map[string]any, column string) (typ, check string, ok bool) {
+	typ, check, ok = g.renderRow(field, column)
+	if !ok {
+		return "", "", false
+	}
+	if e, _ := g.typedEnumOf(field, typ, column); e.check != "" {
+		if check != "" {
+			return typ, "(" + check + ") AND " + e.check, true
+		}
+		return typ, e.check, true
+	}
+	return typ, check, true
+}
+
+// renderRow is a field's column type and the check its row asks for.
+func (g *gen) renderRow(field map[string]any, column string) (typ, check string, ok bool) {
 	shape := typerows.ShapeOf(field)
 	values := g.enumValues(field)
 	row, ok := typerows.Match(shape, g.rows)
@@ -1079,7 +1112,7 @@ func (g *gen) render(field map[string]any, column string) (typ, check string, ok
 	}
 	if strings.Contains(typ, "{items}") {
 		items, _ := obj(field["items"])
-		it, _, ok := g.render(items, column)
+		it, _, ok := g.renderRow(items, column)
 		if !ok {
 			return "", "", false
 		}

@@ -101,6 +101,9 @@ func (g *gen) row(e string, t gensql.Table, parents []parent, i int64) (*row, bo
 				return nil, false
 			}
 		}
+		if l := c.Literals[v.text]; v.kind == kText && l != "" {
+			v.sql = l
+		}
 		r.values[c.Name] = v
 		// A list is given to the checks as its length and an object as
 		// an object, as the evaluator reads a fixture's record, so a check

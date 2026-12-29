@@ -51,6 +51,9 @@ type value struct {
 	// enum marks text that is an enum value, which an expression compares
 	// as one.
 	enum bool
+	// sql is the literal of an enum value that is not text in its column,
+	// such as a date (gensql.Column.Literals), or "".
+	sql string
 	// uint marks an integer the design carries as unsigned.
 	uint bool
 	// json marks a list kept in a JSON column, written as JSON text on
@@ -67,6 +70,9 @@ func dateValue(t time.Time) value { return value{kind: kDate, t: t} }
 
 // literal writes the value in the dialect, for an INSERT.
 func (v value) literal(dialect string, literals map[string]string) string {
+	if v.sql != "" {
+		return v.sql
+	}
 	quote := func(s string) string { return gensql.Quote(dialect, s) }
 	switch v.kind {
 	case kNull:

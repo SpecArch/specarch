@@ -38,6 +38,10 @@ type Column struct {
 	// against the specification the table was rendered from; empty for
 	// any other column.
 	Values []string
+	// Literals are the values of an enum column that is not text of its own
+	// row, such as a date, each as a literal of the column's type, by the
+	// value as the design writes it. It is nil for any other column.
+	Literals map[string]string
 }
 
 // The roles of a column an idiom adds, or of an encrypted field's hash.

@@ -650,6 +650,41 @@ keeps the plain `IN` gets no step, and a later run without the override writes
 it. A snapshot without the record, in a project whose override gives the
 types, gets no step, and a warning says so.
 
+An enum of integers, numbers or booleans, or of strings with a format such as
+`date` or `uuid`, has a check of its values too (ADR-268). Each value is a
+literal of the column's type, `opens_on IN (DATE '2026-12-31')`, so an equal
+value in another writing passes: an instant with another offset, or `1.50`
+for `1.5`. A column that holds text compares the text:
+
+| Type | Text on | The value the column takes |
+|---|---|---|
+| duration | MariaDB, SQL Server | as the design writes it, so `P1DT12H` is not `PT36H` |
+| date-time | MariaDB | in UTC with nine digits of a second, `2026-01-01T02:00:00.000000000Z` |
+| uuid | MariaDB, Oracle | in lower case |
+
+The default of the field and its values in `seed.sql` are the same literals.
+An enum value that is not of the field's type, such as `2026-02-30` for a
+date, is an error at the field.
+
+The migration has no check, and a warning at the field says why, where the
+database cannot hold one. The code that writes the field then checks each
+value:
+
+- a `byte` field on Oracle, since a check there cannot compare a BLOB
+- a `binary` field, since the design does not say how its value is written
+- a duration in months or years where the column is an interval, and on Oracle
+  one of 100 days or more, or with a fraction of a second
+- a time or an instant with more digits of a second than the column holds
+- a field that is encrypted at rest, since the column holds the ciphertext
+- a column type of an override that this version writes no literal for
+
+`snapshot.yaml` records these checks under `valueChecks`. A field without a
+record gets its check in a contract migration, with a warning when it had the
+enum before. That step fails while a row holds a value outside the list. On
+MariaDB, a row that took the default of an older migration can hold an
+instant without the nine digits, and the check refuses it too. A value that is
+added is an expand step, and one that is removed is a contract step.
+
 SQL Server reads a text without the `N` prefix through the code page of the
 database, which changes a letter that the code page does not have. So text
 with a letter outside ASCII is written as `N'Ω'`, in a migration and in

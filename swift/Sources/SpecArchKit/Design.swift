@@ -887,8 +887,13 @@ extension Checker {
         }
     }
 
+    /// Checks the names a decision gives: who decided is a stakeholder,
+    /// whatever the decision's status, and the decisions it links to exist.
     func checkDecisions(_ d: Design) {
         for (id, dec) in d.decisions {
+            if let by = dec.child("decidedBy"), !by.value.isEmpty, d.stakeholders[by.value] == nil {
+                add(by, pointer("decisions", id, "decidedBy"), .stakeholder, "\(by.value) is not a stakeholder of the specification\(suggest(by.value, d.stakeholders))")
+            }
             if let s = dec.child("supersededBy"), d.decisions[s.value] == nil {
                 add(s, pointer("decisions", id, "supersededBy"), .decision, "\(s.value) is not a decision of the specification\(suggest(s.value, d.decisions))")
             }

@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1296 design tests, 699 golden and 597 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1297 design tests, 699 golden and 598 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1296 design tests, 699 golden and 597 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1292 |
+| system | 1293 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -7088,6 +7088,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-97.
 - Given: three decisions whose restsOn links come back to each of them, one resting on itself
 - When: validate is run
 - Then: it reports decision_cycle at every restsOn entry on a cycle, each naming the chain from its decision, and exits 1
+
+#### validate-decision-decided-by-unknown
+
+Scenario: red; level: system; covers exit 1; verifies SA-2.
+
+- Given: four decisions. The decidedBy of one is a misspelt stakeholder, of one a stakeholder, of a superseded one a role that is no stakeholder, and of one an empty name
+- When: validate is run
+- Then: it reports stakeholder at the misspelt name, with the nearest stakeholder's name, and at the role of the superseded decision. It reports schema at the empty name, nothing at the stakeholder, and exits 1
 
 #### validate-decision-rests-on-blocked
 

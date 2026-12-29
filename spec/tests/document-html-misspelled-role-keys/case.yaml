@@ -15,6 +15,7 @@ standardOutput: |
   project/specarch.yaml:62:16: error: /scenarios/SC-1/steps/1/actor: stakeholder: auditr is not a stakeholder of the specification; did you mean auditor? [stakeholder@specarch.yaml#/scenarios/SC-1/steps/1/actor]
   project/specarch.yaml:68:18: error: /scenarios/SC-2/stakeholder: stakeholder: auditr is not a stakeholder of the specification; did you mean auditor? [stakeholder@specarch.yaml#/scenarios/SC-2/stakeholder]
   project/specarch.yaml:83:7: error: /handover/to: stakeholder: auditr is not a stakeholder of the specification; did you mean auditor? [stakeholder@specarch.yaml#/handover/to]
+  project/specarch.yaml:98:16: error: /decisions/ADR-001/decidedBy: stakeholder: auditr is not a stakeholder of the specification; did you mean auditor? [stakeholder@specarch.yaml#/decisions/ADR-001/decidedBy]
   records/incidents/INC-1.yaml:6:13: error: /reportedBy: record_ref: auditr is not a stakeholder of the specification; did you mean auditor? [record_ref@../records/incidents/INC-1.yaml#/reportedBy]
   records/incidents/INC-2.yaml:6:13: error: /reportedBy: record_ref: treasurer is not a stakeholder of the specification; use one of auditor, clerk [record_ref@../records/incidents/INC-2.yaml#/reportedBy]
   records/sessions/SES-1.yaml:7:18: error: /invited/1: record_ref: auditr is not a stakeholder of the specification; did you mean auditor? [record_ref@../records/sessions/SES-1.yaml#/invited/1]

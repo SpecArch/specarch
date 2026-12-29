@@ -2639,3 +2639,25 @@ To repeat: the conformance case `document-html-internal-decider-problems`.
 Fix: the page replaces the text only of the open question itself, which is the
 one text there that gives the role. An error or a warning keeps its own text.
 The same case pins it.
+
+## BUG-101 — validate gives no problem for a decision whose decidedBy is no stakeholder
+
+- Reported: 2026-12-29, found while fixing BUG-096
+- Closed: 2026-12-29, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-101`
+
+`specarch validate` gave no problem for a decision whose `decidedBy` names a
+role that is no stakeholder of the specification. Every other key that holds a
+stakeholder gives one. A document for everyone says an internal stakeholder
+in the place of such a role (ADR-119). So its author saw changed text and no
+problem that says why.
+
+Expected: the error `stakeholder` at `decidedBy`, with the nearest
+stakeholder, in both builds.
+
+To repeat: the conformance case `validate-decision-decided-by-unknown`.
+
+Fix: both builds check `decidedBy` of each decision, whatever its status. The
+same case pins it. The cases `document-html-misspelled-role-keys` and
+`document-questions-misspelled-role-keys` pin that the document for everyone
+does not give the new problem.

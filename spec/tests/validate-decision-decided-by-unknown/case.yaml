@@ -2,5 +2,5 @@ arguments: [validate, .]
 exitStatus: 1
 standardOutput: |
   specarch.yaml:14:16: error: /decisions/ADR-001/decidedBy: stakeholder: clerks is not a stakeholder of the specification; did you mean clerk? [stakeholder@specarch.yaml#/decisions/ADR-001/decidedBy]
-  specarch.yaml:31:16: error: /decisions/ADR-003/decidedBy: stakeholder: head-office is not a stakeholder of the specification [stakeholder@specarch.yaml#/decisions/ADR-003/decidedBy]
+  specarch.yaml:31:16: error: /decisions/ADR-003/decidedBy: stakeholder: head-office is not a stakeholder of the specification; use one of clerk [stakeholder@specarch.yaml#/decisions/ADR-003/decidedBy]
   specarch.yaml:39:16: error: /decisions/ADR-004/decidedBy: schema: "" does not have the right form; it must be kebab-case, such as members-list [schema@specarch.yaml#/decisions/ADR-004/decidedBy]

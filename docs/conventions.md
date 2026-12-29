@@ -589,7 +589,8 @@ the procedure that uses them. Decisions keep their context, decision and
 consequences. The context is what was true and at stake. `why` is the
 reasoning that led from it to the decision. A decision that answers open
 questions names them under `answers` and the deciding stakeholder under
-`decidedBy`. Declare an answer given in words as a source of kind
+`decidedBy`. That role must be a stakeholder of the specification
+(`stakeholder`). Declare an answer given in words as a source of kind
 `interview` with its date. It may carry `at`, the instant it was held with
 its offset, and `participants`, the roles present. Or the answer is a
 communication record, written by `specarch log`, that the decision cites

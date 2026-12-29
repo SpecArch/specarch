@@ -748,8 +748,14 @@ func (c *checker) checkEnabledBy(d *design) {
 	}
 }
 
+// checkDecisions checks the names a decision gives: who decided is a
+// stakeholder, whatever the decision's status, and the decisions it links to
+// exist.
 func (c *checker) checkDecisions(d *design) {
 	for id, dec := range d.decisions {
+		if by := source.Child(dec, "decidedBy"); by != nil && by.Value != "" && d.stakeholders[by.Value] == nil {
+			c.add(by, source.Pointer("decisions", id, "decidedBy"), RuleStakeholder, "%s is not a stakeholder of the specification%s", by.Value, suggest(by.Value, d.stakeholders))
+		}
 		if s := source.Child(dec, "supersededBy"); s != nil && d.decisions[s.Value] == nil {
 			c.add(s, source.Pointer("decisions", id, "supersededBy"), RuleDecision, "%s is not a decision of the specification%s", s.Value, suggest(s.Value, d.decisions))
 		}

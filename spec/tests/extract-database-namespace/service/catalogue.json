@@ -1,0 +1,373 @@
+{
+    "path": "migrations",
+    "enums": [
+    ],
+    "views": [
+    ],
+    "commit": "786aa5813af81df98e8395117e4246a08d1022a2",
+    "tables": [
+        {
+            "name": "loans",
+            "schema": "lending",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "label",
+                    "type": "character varying(40)",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "due_on",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "ix_loans_due_on",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX ix_loans_due_on ON lending.loans USING btree (due_on)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "loans_by_label",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX loans_by_label ON lending.loans USING btree (label)",
+                    "backsConstraint": false
+                },
+                {
+                    "name": "loans_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX loans_pkey ON lending.loans USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "foreign",
+                    "name": "loans_member_id_fkey",
+                    "columns": [
+                        "member_id"
+                    ],
+                    "onDelete": "restrict",
+                    "inherited": false,
+                    "definition": "FOREIGN KEY (member_id) REFERENCES membership.members(id) ON DELETE RESTRICT",
+                    "referencesTable": "members",
+                    "referencesSchema": "membership",
+                    "referencesColumns": [
+                        "id"
+                    ]
+                },
+                {
+                    "kind": "primary",
+                    "name": "loans_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        },
+        {
+            "name": "notes",
+            "schema": "lending",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "loan_id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "body",
+                    "type": "text",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "notes_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX notes_pkey ON lending.notes USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "foreign",
+                    "name": "notes_loan_id_fkey",
+                    "columns": [
+                        "loan_id"
+                    ],
+                    "onDelete": "cascade",
+                    "inherited": false,
+                    "definition": "FOREIGN KEY (loan_id) REFERENCES lending.loans(id) ON DELETE CASCADE",
+                    "referencesTable": "loans",
+                    "referencesSchema": "lending",
+                    "referencesColumns": [
+                        "id"
+                    ]
+                },
+                {
+                    "kind": "primary",
+                    "name": "notes_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        },
+        {
+            "name": "members",
+            "schema": "membership",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "full_name",
+                    "type": "character varying(200)",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "members_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX members_pkey ON membership.members USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "primary",
+                    "name": "members_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        },
+        {
+            "name": "notes",
+            "schema": "membership",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "body",
+                    "type": "text",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "notes_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX notes_pkey ON membership.notes USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "foreign",
+                    "name": "notes_member_id_fkey",
+                    "columns": [
+                        "member_id"
+                    ],
+                    "onDelete": "restrict",
+                    "inherited": false,
+                    "definition": "FOREIGN KEY (member_id) REFERENCES membership.members(id) ON DELETE RESTRICT",
+                    "referencesTable": "members",
+                    "referencesSchema": "membership",
+                    "referencesColumns": [
+                        "id"
+                    ]
+                },
+                {
+                    "kind": "primary",
+                    "name": "notes_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        },
+        {
+            "name": "settings",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "name",
+                    "type": "character varying(60)",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "settings_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX settings_pkey ON public.settings USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "primary",
+                    "name": "settings_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        }
+    ],
+    "catalogue": "postgresql"
+}

@@ -1,0 +1,11 @@
+entities:
+  Settings:
+    type: object
+    properties:
+      id: {type: string, format: uuid, generatedDefault: identifier}
+      name: {type: string, maxLength: 60}
+    required: [id, name]
+    primaryKey: [id]
+    origin: stated
+    cites:
+      - {source: code, clause: migrations public.settings, says: 'Table public.settings: id uuid not null default gen_random_uuid(), name character varying(60) not null. settings_pkey PRIMARY KEY (id).'}

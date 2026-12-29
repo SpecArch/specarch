@@ -1,0 +1,33 @@
+# The mappings specarch extract database read from the catalogue dump
+# catalogue.json, made at commit 786aa5813af81df98e8395117e4246a08d1022a2: the
+# table of each entity and its plain indexes. They go under mappings in an
+# implementation file of the specification; each cites the source code.
+mappings:
+  '#/entities/LendingLoans':
+    target: table loans
+    indexes:
+      - {fields: [dueOn]}
+      - {fields: [label], name: loans_by_label}
+    origin: stated
+    cites:
+      - {source: code, clause: migrations lending.loans, says: 'Table lending.loans: CREATE INDEX ix_loans_due_on ON lending.loans USING btree (due_on); CREATE INDEX loans_by_label ON lending.loans USING btree (label).'}
+  '#/entities/LendingNotes':
+    target: table notes
+    origin: stated
+    cites:
+      - {source: code, clause: migrations lending.notes, says: Table lending.notes.}
+  '#/entities/MembershipMembers':
+    target: table members
+    origin: stated
+    cites:
+      - {source: code, clause: migrations membership.members, says: Table membership.members.}
+  '#/entities/MembershipNotes':
+    target: table notes
+    origin: stated
+    cites:
+      - {source: code, clause: migrations membership.notes, says: Table membership.notes.}
+  '#/entities/Settings':
+    target: table settings
+    origin: stated
+    cites:
+      - {source: code, clause: migrations public.settings, says: Table public.settings.}

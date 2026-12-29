@@ -1,0 +1,125 @@
+{
+    "path": "migrations",
+    "enums": [
+    ],
+    "views": [
+    ],
+    "commit": "a7044f5ecf3c6cc41229be2a1daebe3289991ad5",
+    "tables": [
+        {
+            "name": "orders",
+            "schema": "Sales",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "placed_on",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "orders_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX orders_pkey ON \"Sales\".orders USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "primary",
+                    "name": "orders_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        },
+        {
+            "name": "contacts",
+            "schema": "old__crm",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "called_on",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "contacts_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX contacts_pkey ON old__crm.contacts USING btree (id)",
+                    "backsConstraint": true
+                },
+                {
+                    "name": "ix_contacts_called_on",
+                    "unique": false,
+                    "primary": false,
+                    "inherited": false,
+                    "definition": "CREATE INDEX ix_contacts_called_on ON old__crm.contacts USING btree (called_on)",
+                    "backsConstraint": false
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "primary",
+                    "name": "contacts_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        }
+    ],
+    "catalogue": "postgresql"
+}

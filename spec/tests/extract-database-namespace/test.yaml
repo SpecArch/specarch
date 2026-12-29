@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: extract
+level: system
+scenario: golden
+given: "the catalogue dump of a database with tables in the schemas public, lending and membership, two of them named notes, and foreign keys inside a schema and between two"
+when: "extract database is run on it with --implementation-out naming a new file"
+then: "it writes the schema as the namespace of each entity outside public, no namespace at the entity of public, and each mapping with the table alone; a plain index that has the derived name gets no name, and it asks no question and exits 0"
+verifies: [SA-160, SA-70]

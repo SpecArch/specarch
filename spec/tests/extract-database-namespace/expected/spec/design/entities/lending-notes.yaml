@@ -1,0 +1,15 @@
+entities:
+  LendingNotes:
+    type: object
+    namespace: lending
+    properties:
+      id: {type: string, format: uuid, generatedDefault: identifier}
+      loanId: {type: string, format: uuid}
+      body: {type: string}
+    required: [id, loanId, body]
+    primaryKey: [id]
+    relations:
+      loans: {target: LendingLoans, kind: many-to-one, via: loanId, onDelete: cascade}
+    origin: stated
+    cites:
+      - {source: code, clause: migrations lending.notes, says: 'Table lending.notes: id uuid not null default gen_random_uuid(), loan_id uuid not null, body text not null. notes_loan_id_fkey FOREIGN KEY (loan_id) REFERENCES lending.loans(id) ON DELETE CASCADE; notes_pkey PRIMARY KEY (id).'}

@@ -1,0 +1,16 @@
+entities:
+  LendingLoans:
+    type: object
+    namespace: lending
+    properties:
+      id: {type: string, format: uuid, generatedDefault: identifier}
+      memberId: {type: string, format: uuid}
+      label: {type: string, maxLength: 40}
+      dueOn: {type: string, format: date}
+    required: [id, memberId, label, dueOn]
+    primaryKey: [id]
+    relations:
+      members: {target: MembershipMembers, kind: many-to-one, via: memberId, onDelete: restrict}
+    origin: stated
+    cites:
+      - {source: code, clause: migrations lending.loans, says: 'Table lending.loans: id uuid not null default gen_random_uuid(), member_id uuid not null, label character varying(40) not null, due_on date not null. loans_member_id_fkey FOREIGN KEY (member_id) REFERENCES membership.members(id) ON DELETE RESTRICT; loans_pkey PRIMARY KEY (id).'}

@@ -1,0 +1,15 @@
+entities:
+  MembershipNotes:
+    type: object
+    namespace: membership
+    properties:
+      id: {type: string, format: uuid, generatedDefault: identifier}
+      memberId: {type: string, format: uuid}
+      body: {type: string}
+    required: [id, memberId, body]
+    primaryKey: [id]
+    relations:
+      members: {target: MembershipMembers, kind: many-to-one, via: memberId, onDelete: restrict}
+    origin: stated
+    cites:
+      - {source: code, clause: migrations membership.notes, says: 'Table membership.notes: id uuid not null default gen_random_uuid(), member_id uuid not null, body text not null. notes_member_id_fkey FOREIGN KEY (member_id) REFERENCES membership.members(id) ON DELETE RESTRICT; notes_pkey PRIMARY KEY (id).'}

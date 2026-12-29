@@ -1,0 +1,13 @@
+arguments: [extract, database, --implementation-out, database.mappings.yaml, --out, spec, service/catalogue.json]
+repository:
+  folder: service
+  commits:
+    - [migrations]
+    - [catalogue.json]
+exitStatus: 0
+standardOutput: |
+  commit 786aa5813af81df98e8395117e4246a08d1022a2: the last change to migrations, as the dump catalogue.json names it
+  counted 5 tables, 14 columns, 8 constraints (3 foreign keys, 0 unique keys, 0 checks), 2 indexes besides those of keys, 0 views and 0 enum types: every entry of the dump's lists, which hold every schema but pg_catalog, information_schema and pg_toast
+  wrote 5 entities and 0 questions: one per table whose name an entity can hold, one per thing the catalogue does not say, and one per thing the meta-model cannot hold
+  wrote 5 mappings into the implementation fragment, with 2 indexes
+  derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers

@@ -1,0 +1,11 @@
+entities:
+  OldCrmContacts:
+    type: object
+    properties:
+      id: {type: string, format: uuid, generatedDefault: identifier}
+      calledOn: {type: string, format: date}
+    required: [id, calledOn]
+    primaryKey: [id]
+    origin: stated
+    cites:
+      - {source: code, clause: migrations old__crm.contacts, says: 'Table old__crm.contacts: id uuid not null default gen_random_uuid(), called_on date not null. contacts_pkey PRIMARY KEY (id).'}

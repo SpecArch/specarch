@@ -77,4 +77,4 @@ mappings:
   '#/entities/Loan': table loans
   '#/entities/Neighbour': table neighbours
   '#/entities/Tool': table tools
-typeRendering: 1.4.1
+typeRendering: 1.4.2

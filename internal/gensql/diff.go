@@ -297,16 +297,33 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			s.remove(g.alterType(ft, col, newTyp, curNullable), "narrow "+col+" of "+ft+" to "+newTyp)
 		}
 	}
-	if oldCheck != newCheck {
+	// The snapshot keeps the values of an enum and not its check, so both
+	// checks above are rendered by today's rows. Before 1.4.2 the check of an
+	// enum on MariaDB and SQL Server was the plain IN, which also accepts
+	// another case and a trailing space (BUG-097). A project that stays at an
+	// older version, or keeps the plain IN in an override, gets no step.
+	stale := (g.dialect == "mariadb" || g.dialect == "sqlserver") && len(g.enumValues(specField)) > 0 &&
+		versionBefore(g.previous, "1.4.2") && !versionBefore(g.version, "1.4.2") &&
+		oldCheck != "" && newCheck != "" && !strings.HasPrefix(newCheck, col+" IN (")
+	if oldCheck != newCheck || stale {
 		ck := "ck_" + tn + "_" + col
 		if oldCheck != "" {
-			s.add(g.dropConstraint(t, ck, "check", false))
+			drop := g.dropConstraint(t, ck, "check", false)
+			if stale && oldCheck == newCheck {
+				s.contract = append(s.contract, drop) // the old check holds until the new one is added
+			} else {
+				s.add(drop)
+			}
 		}
 		if newCheck != "" {
 			stmt := fmt.Sprintf("ALTER TABLE %s ADD CONSTRAINT %s CHECK (%s)", ft, ck, newCheck)
-			if enumShrank(prevShape, specField, g) {
+			switch {
+			case stale:
+				s.remove(stmt, "refuse another case and a trailing space in "+col+" of "+ft)
+				g.warn(at+"/properties/"+f, "the last migration's snapshot is of type-rendering %s, whose check of %s on %s also accepts a value in another case or with a trailing space; this migration writes the check again in the contract file, and that step fails while a row holds such a value, so correct those rows first", orUnknown(g.previous), col, g.dialect)
+			case enumShrank(prevShape, specField, g):
 				s.remove(stmt, "allow fewer values in "+col+" of "+ft)
-			} else {
+			default:
 				s.add(stmt)
 			}
 		}

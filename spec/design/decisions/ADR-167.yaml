@@ -139,8 +139,9 @@ decisions:
       The value is converted to utf8mb4, which holds every character set
       that a column may have. So the collation fits whatever the column's
       character set is. A key and a from state are still matched under the
-      column's own collation, as the table's unique and check constraints
-      match them.
+      column's own collation, as the table's unique constraints match them.
+      The check of an enum column holds only the values as the design writes
+      them (ADR-266).
 
       The locking count holds. This was tried on MariaDB 11.4: a second
       session's UPDATE of a row counted with COUNT(*) ... FOR UPDATE waited

@@ -1,0 +1,8 @@
+arguments: [generate, sql, --unapproved, project]
+exitStatus: 1
+standardOutput: |
+  project/specarch.yaml:16:16: warning: /entities/Loan/properties/channel: generator: the last migration's snapshot is of type-rendering 1.4.1, whose check of channel on mariadb also accepts a value in another case or with a trailing space; this migration writes the check again in the contract file, and that step fails while a row holds such a value, so correct those rows first [generator@specarch.yaml#/entities/Loan/properties/channel]
+  project/specarch.yaml:15:15: warning: /entities/Loan/properties/status: generator: the last migration's snapshot is of type-rendering 1.4.1, whose check of status on mariadb also accepts a value in another case or with a trailing space; this migration writes the check again in the contract file, and that step fails while a row holds such a value, so correct those rows first [generator@specarch.yaml#/entities/Loan/properties/status]
+  project/specarch.yaml:1:1: error: /: generator: the change would refuse another case and a trailing space in channel of loan, which can lose data; set destructive: true in the sql target's settings for the run that writes it in a contract migration of its own, then take the setting out [generator.25232c53@specarch.yaml#/]
+  project/specarch.yaml:1:1: error: /: generator: the change would refuse another case and a trailing space in status of loan, which can lose data; set destructive: true in the sql target's settings for the run that writes it in a contract migration of its own, then take the setting out [generator.e112f654@specarch.yaml#/]
+plugins: [sql]

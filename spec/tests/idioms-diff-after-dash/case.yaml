@@ -1,7 +1,7 @@
 arguments: [idioms, diff, --, type-rendering, -project]
 exitStatus: 0
 standardOutput: |
-  -project/implementation/go/idioms/type-rendering.specarch-idiom.yaml overrides type-rendering 1.4.1; SpecArch ships 1.4.1.
+  -project/implementation/go/idioms/type-rendering.specarch-idiom.yaml overrides type-rendering 1.4.2; SpecArch ships 1.4.2.
 
   part types, stack oracle, shipped:
     settings:

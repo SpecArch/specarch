@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1278 design tests, 683 golden and 595 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1281 design tests, 685 golden and 596 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1278 design tests, 683 golden and 595 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1274 |
+| system | 1277 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4391,6 +4391,30 @@ Scenario: golden; level: system; verifies SA-82.
 - When: generate sql is run with --unapproved
 - Then: it writes 0001_expand.sql with the loans table and no policy, a comment at the table for each rule saying MariaDB has no row security policy this version writes, warns once per rule at the rule, keeps the snapshot without policies, and exits 0
 
+#### generate-sql-enum-check-mariadb-upgrade
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the sql target set to mariadb with destructive true; specarch-gen-sql built from this repository on PATH
+- When: generate sql is run with --unapproved
+- Then: it writes 0002_contract.sql, which drops each check and adds it again with the value converted to utf8mb4 under utf8mb4_nopad_bin, warns at each field that a row with another case or a trailing space makes the step fail, writes the snapshot again at type-rendering 1.4.2, and exits 0
+
+#### generate-sql-enum-check-sqlserver-upgrade
+
+Scenario: golden; level: system; verifies SA-161.
+
+- Given: a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the enum has a value more than the snapshot holds; the sql target set to sqlserver with destructive true; specarch-gen-sql built from this repository on PATH
+- When: generate sql is run with --unapproved
+- Then: the check whose values changed is dropped in 0002_expand.sql and added with a binary collation and no trailing space in 0003_contract.sql; the other check is dropped and added in 0003_contract.sql; each field has a warning; the snapshot is of type-rendering 1.4.2; it exits 0
+
+#### generate-sql-enum-check-upgrade-refused
+
+Scenario: red; level: system; verifies SA-161, SA-38.
+
+- Given: the project of generate-sql-enum-check-mariadb-upgrade with no destructive in the sql target's settings, and its first migration and snapshot of type-rendering 1.4.1 in the output folder
+- When: generate sql is run with --unapproved
+- Then: it writes no file, says at each column that the change would refuse another case and a trailing space and needs destructive true for the run, and exits 1
+
 #### generate-sql-estate-reference
 
 Scenario: golden; level: system; verifies SA-65.
@@ -4445,7 +4469,7 @@ Scenario: golden; level: system; verifies SA-38, SA-70.
 
 - Given: the specification of generate-sql-generated-default-mariadb with its first migration and snapshot in the output folder, both of type-rendering 1.4.0, whose written_at default is CURRENT_TIMESTAMP; specarch-gen-sql built from this repository on PATH
 - When: generate sql is run with --unapproved
-- Then: it writes 0002_expand.sql, which sets the default of written_at to (DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z')) with the warning marked above it, warns at the field that the rows written before keep the engine's own form and are converted by hand, writes the snapshot again at type-rendering 1.4.1, and exits 0
+- Then: it writes 0002_expand.sql, which sets the default of written_at to (DATE_FORMAT(UTC_TIMESTAMP(6), '%Y-%m-%dT%H:%i:%s.%f000Z')) with the warning marked above it, warns at the field that the rows written before keep the engine's own form and are converted by hand, writes the snapshot again at type-rendering 1.4.2, and exits 0
 
 #### generate-sql-generated-default-refused
 
@@ -10343,7 +10367,7 @@ Scenario: red; level: system; covers usage error.
 
 ## 3. Derived cases left out
 
-762 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
+766 cases the design implies have no test and are not written by default: none is about a subject that satisfies a requirement with a harm, none is a case nobody exercises by hand (a failing dependency, two writers on one record), and none is a mistake users make often. Writing a test that covers one removes it from this list.
 
 | Subject | Case | Scenario | Why it is left out |
 |---|---|---|---|
@@ -10733,6 +10757,10 @@ Scenario: red; level: system; covers usage error.
 | requirement SA-160 | acceptance 6 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 7 | golden | SA-160 names no harm |
 | requirement SA-160 | acceptance 8 | golden | SA-160 names no harm |
+| requirement SA-161 | acceptance 1 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 2 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 3 | golden | SA-161 names no harm |
+| requirement SA-161 | acceptance 4 | golden | SA-161 names no harm |
 | requirement SA-146 | acceptance 1 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 2 | golden | SA-146 names no harm |
 | requirement SA-146 | acceptance 3 | golden | SA-146 names no harm |

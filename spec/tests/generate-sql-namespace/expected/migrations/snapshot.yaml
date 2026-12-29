@@ -146,7 +146,7 @@ rows:
     member:
       role: member
       using: (member_id = CAST(NULLIF(current_setting('specarch.caller.member_id', true), '') AS UUID))
-typeRendering: 1.4.1
+typeRendering: 1.4.2
 views:
   LoanRow:
     from: Loan

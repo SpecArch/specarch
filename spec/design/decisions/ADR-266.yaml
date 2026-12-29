@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-design-1.0.schema.json
+decisions:
+  ADR-266:
+    title: The check of an enum column accepts only the values as the design writes them, so MariaDB and SQL Server compare under a binary collation
+    status: accepted
+    date: "2026-12-29"
+    context: |
+      An enum column has the check `status IN ('open', 'returned')`. The
+      check compares under the collation of the column, and the migration
+      names none. So the column takes the collation of the database. The
+      usual collation of MariaDB ignores case and pads trailing spaces, so
+      the check accepts `OPEN` and `open `. SQL Server pads trailing spaces
+      in `=` and `IN` under every collation, and its usual collations ignore
+      case. PostgreSQL refuses both. Oracle compares by code point unless
+      its settings say otherwise. The design allows only the values that it
+      writes.
+    decision: |
+      1. On MariaDB the check is `CONVERT(status USING utf8mb4) COLLATE
+         utf8mb4_nopad_bin IN (...)`. That collation compares code points and
+         counts trailing spaces. The conversion lets a column of any
+         character set take it.
+      2. On SQL Server the check is `status COLLATE Latin1_General_100_BIN2
+         IN (...) AND status NOT LIKE '% '`. The binary collation compares
+         the case. `LIKE` is the one comparison that keeps a trailing space.
+      3. PostgreSQL and Oracle keep the plain `IN`.
+      4. The column keeps the collation of the database. Only the check names
+         one, so a sort and a comparison in a query stay as they were.
+      5. The type-rendering idiom holds the checks, from version 1.4.2.
+      6. A snapshot of an older version on MariaDB or SQL Server gets the
+         new check in a contract migration. The target's settings must allow
+         it (ADR-029). The step fails while a row holds such a value, and a
+         warning at the field says so. The old check stays until that step.
+         When the values changed in the same run, the expand migration drops
+         the old check.
+      7. A list of enum values has no check of its words. A check of each
+         word needs a subquery over the list, and a check constraint of
+         SQL Server cannot hold one. The idiom and `docs/generators.md` say
+         so, and the code that writes the list checks each word.
+      8. The word that is longer than its column is not the check's matter.
+         A space after the longest value is cut as the row is written, and
+         the value of the enum is stored.
+    why: |
+      The rule is the constraint's, so only the check names a collation. A
+      step that refuses values that the database took before is a contract
+      step, as a removed enum value is.
+    alternatives:
+      - option: Give the enum column the binary collation instead of the check
+        why: |
+          It changes the type of each enum column. It also changes the order
+          of a sort and each comparison in a query. A join of a project
+          between two such columns can then fail.
+      - option: On SQL Server, compare the value with its trimmed form
+        why: The = comparison pads again, so the two forms are equal.
+      - option: Put the new check in an expand migration
+        why: |
+          An expand step must not break the version that runs, and a version
+          that writes `OPEN` breaks.
+    consequences: |
+      The first migration of each specification with an enum on MariaDB or
+      SQL Server has a longer check. A project on an older snapshot sets
+      `destructive: true` for one run, and corrects its rows before the
+      contract migration.
+    weighs: [QG-1, QG-3]
+    satisfies: [SA-161]
+    restsOn: [ADR-029]

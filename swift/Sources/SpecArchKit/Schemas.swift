@@ -26083,7 +26083,7 @@ parts:
 # yaml-language-server: $schema=https://raw.githubusercontent.com/SpecArch/specarch/main/schema/specarch-idiom-1.0.schema.json
 specarchIdiom: "1.0.0"
 name: type-rendering
-version: 1.4.1
+version: 1.4.2
 concern: type-rendering
 stacks: [go, postgresql, sqlserver, oracle, mariadb, any]
 reads: [entities]
@@ -26156,6 +26156,11 @@ sources:
     title: MariaDB Server Documentation, DATE_FORMAT
     author: MariaDB
     url: https://mariadb.com/kb/en/date_format/
+  sqlserver-trailing-spaces:
+    kind: standard
+    title: How SQL Server compares strings with trailing spaces
+    author: Microsoft
+    url: https://support.microsoft.com/en-us/topic/inf-how-sql-server-compares-strings-with-trailing-spaces-b62b1a2d-27d3-4260-216d-a605719003b0
   ieee-754:
     kind: standard
     title: IEEE Standard for Floating-Point Arithmetic, IEEE 754
@@ -26179,6 +26184,10 @@ contract:
     statement: An enum renders as text as wide as its longest value, with a check constraint on its values, never as a native enum type.
     check: document
     why: The native enum types of PostgreSQL and MariaDB make renaming or removing a value a change of the column's type; text with a check constraint changes with one constraint.
+  enum-exact-value:
+    statement: The check of an enum column accepts only the values as the design writes them. It refuses another case and a trailing space on every SQL stack. A list of enum values is the exception. No SQL stack has a check of the words in a list, so the code that writes the list checks each of them.
+    check: document
+    why: A comparison under the collation of the column follows the database, not the design. MariaDB's usual collations ignore case and pad trailing spaces. SQL Server pads trailing spaces under every collation, and its usual collations ignore case. A check of each word of a list needs a subquery over the list, which a check constraint of SQL Server cannot hold.
   oracle-varchar2:
     statement: On Oracle, text renders as VARCHAR2 with character length semantics, never as VARCHAR.
     check: document
@@ -26248,7 +26257,17 @@ parts:
           - { type: object, render: JSONB }
       sqlserver:
         rows:
-          - { type: string, enum: true, render: "NVARCHAR({longestValue})", check: "{column} IN ({values})" }
+          - type: string
+            enum: true
+            render: "NVARCHAR({longestValue})"
+            check: "{column} COLLATE Latin1_General_100_BIN2 IN ({values}) AND {column} NOT LIKE '% '"
+            why: |
+              A binary collation compares the case, whatever the collation of
+              the database is. SQL Server pads trailing spaces in = and IN
+              under every collation, so a binary one included accepts 'open '
+              for 'open'; LIKE keeps the trailing space of its pattern.
+            cites:
+              - { source: sqlserver-trailing-spaces, says: "The SQL Server Database Engine follows the ANSI/ISO SQL-92 specification (Section 8.2, Comparison Predicate, General rules #3) on how to compare strings with spaces. The ANSI standard requires padding for the character strings used in comparisons so that their lengths match before comparing them." }
           - type: string
             format: decimal
             precisionAtMost: 38
@@ -26329,7 +26348,16 @@ parts:
           - { type: object, render: CLOB, check: "{column} IS JSON" }
       mariadb:
         rows:
-          - { type: string, enum: true, render: "VARCHAR({longestValue})", check: "{column} IN ({values})" }
+          - type: string
+            enum: true
+            render: "VARCHAR({longestValue})"
+            check: "CONVERT({column} USING utf8mb4) COLLATE utf8mb4_nopad_bin IN ({values})"
+            why: |
+              A column that names no collation takes the server's, which
+              ignores case and accents and pads trailing spaces.
+              utf8mb4_nopad_bin compares code points and counts trailing
+              spaces. The value is converted to utf8mb4 first, which holds
+              every character set that a column may have.
           - type: string
             format: decimal
             precisionAtMost: 65

@@ -142,7 +142,7 @@ How this implementation does each recurring concern: the idioms SpecArch ships a
 | identifiers | 1.1.0 | shipped |   |
 | migrations | 1.0.0 | shipped |   |
 | pii-in-logs | 1.0.0 | shipped |   |
-| type-rendering | 1.4.1 | shipped |   |
+| type-rendering | 1.4.2 | shipped |   |
 
 ## 8. Cross-cutting concepts
 

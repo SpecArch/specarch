@@ -261,7 +261,7 @@ rows:
     scheduler:
       role: scheduler
       using: "true"
-typeRendering: 1.4.1
+typeRendering: 1.4.2
 views:
   MemberWithLoans:
     from: Member

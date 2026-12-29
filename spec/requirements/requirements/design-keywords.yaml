@@ -837,3 +837,16 @@ requirements:
     verification: test
     needs: [NEED-1, NEED-6]
     why: A large database holds its tables in namespaces. A mapping is the choice of one stack, so the design could not say where a table stands (ADR-265).
+  SA-161:
+    statement: The generated database shall accept in an enum column only the values as the design writes them. It shall refuse another case and a trailing space on each SQL dialect.
+    kind: functional
+    priority: must
+    status: accepted
+    acceptance:
+      - The database refuses a value in another case on PostgreSQL, SQL Server, Oracle and MariaDB. It also refuses a value that ends in a space, where the column can hold the space.
+      - A MariaDB or SQL Server project with an older snapshot gets the new check in a contract migration. A warning stands at the field.
+      - That migration is refused until destructive is true in the sql target's settings.
+      - A list of enum values has no check of its words, and the documentation says so.
+    verification: test
+    needs: [NEED-1, NEED-6]
+    why: A database that accepts a value that the design does not allow gives that value to each reader of the table (ADR-266).

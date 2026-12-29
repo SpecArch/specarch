@@ -2549,3 +2549,27 @@ stakeholder. The document says "an internal stakeholder" at each, once in a
 list. A problem keeps the roles that its text gives, so the filter leaves it out
 when one of them is left out. The lines of `specarch validate` do not change, so
 the Swift build does not change.
+
+## BUG-097 — generate sql: the check of an enum column accepts another case or a trailing space on MariaDB and SQL Server
+
+- Reported: 2026-12-28, found while answering whether each generator refuses a word outside an enum
+- Closed: 2026-12-29, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-097`
+
+The check of an enum column was `status IN ('open', 'returned')`. It compares
+under the collation of the column, and the migration sets none. On MariaDB
+the default collation ignores case and pads trailing spaces, so the check
+accepted `OPEN` and `open `. SQL Server ignores trailing spaces in `=` and
+`IN` under every collation, and its usual default collation ignores case.
+
+Expected: the database accepts only the values of the enum, on each engine.
+
+To repeat: `PODMAN=podman sh scripts/test-enum-checks.sh mariadb`.
+
+Fix: the type-rendering idiom, version 1.4.2, gives MariaDB and SQL Server a
+check under a binary collation, and SQL Server one that refuses a trailing
+space too. A MariaDB or SQL Server project on an older snapshot gets the new
+check in a contract migration. ADR-266 gives the reasons. The cases
+`generate-sql-enum-check-mariadb-upgrade`,
+`generate-sql-enum-check-sqlserver-upgrade` and
+`generate-sql-enum-check-upgrade-refused` pin it.

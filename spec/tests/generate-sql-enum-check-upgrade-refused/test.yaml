@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: red
+given: "the project of generate-sql-enum-check-mariadb-upgrade with no destructive in the sql target's settings, and its first migration and snapshot of type-rendering 1.4.1 in the output folder"
+when: "generate sql is run with --unapproved"
+then: "it writes no file, says at each column that the change would refuse another case and a trailing space and needs destructive true for the run, and exits 1"
+verifies: [SA-161, SA-38]

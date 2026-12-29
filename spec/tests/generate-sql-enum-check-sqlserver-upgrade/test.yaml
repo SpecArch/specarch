@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: generate
+level: system
+scenario: golden
+given: "a table with an enum column and a nullable enum column, its first migration and snapshot in the output folder, both of type-rendering 1.4.1, whose checks are the plain IN; the enum has a value more than the snapshot holds; the sql target set to sqlserver with destructive true; specarch-gen-sql built from this repository on PATH"
+when: "generate sql is run with --unapproved"
+then: "the check whose values changed is dropped in 0002_expand.sql and added with a binary collation and no trailing space in 0003_contract.sql; the other check is dropped and added in 0003_contract.sql; each field has a warning; the snapshot is of type-rendering 1.4.2; it exits 0"
+verifies: [SA-161]

@@ -628,6 +628,20 @@ the next `NNNN_expand.sql`. What can lose data is the next
 refused with what to do by hand. Examples are a new type, key, default or
 generated default, and a new required column without either.
 
+The check of an enum column accepts only the values as the design writes
+them, so another case and a trailing space are refused on each dialect.
+PostgreSQL and Oracle compare so with a plain `IN`. MariaDB and SQL Server
+compare under a binary collation, because their usual collations ignore
+case. SQL Server pads trailing spaces in `IN` under every collation, so its
+check also refuses a value that ends in a space. A database pads or cuts a
+value only when the column is narrower than it: a space after the longest
+value of the enum is cut as the row is written, and the value is stored
+without it. A list of enum values has no check of its words on any dialect,
+so the code that writes the list checks each of them. A snapshot of
+type-rendering before 1.4.2 on MariaDB or SQL Server gets the new check in a
+contract migration, with a warning at the field. That step fails while a row
+holds a value in another case or with a trailing space.
+
 An entity with a `namespace` has its table in it, and each statement names the
 table in full, as `lending.loans` (ADR-265). The names of its constraints,
 indexes and policies stay without it. A view stands in the namespace of the

@@ -135,7 +135,7 @@ mappings:
   '#/entities/LoanNote': table notes
   '#/entities/Member': table members
   '#/entities/MemberNote': table notes
-typeRendering: 1.4.1
+typeRendering: 1.4.2
 views:
   LoanRow:
     from: Loan

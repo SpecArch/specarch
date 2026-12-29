@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: traceability matrix
 
-Version 1.9.0 of the specification: 10 needs, 157 requirements, and 1 gap. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.
+Version 1.9.0 of the specification: 10 needs, 158 requirements, and 1 gap. Each requirement is traced back to the needs it refines and forward to what satisfies it in the design and what verifies it in the tests and commissioning checks.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -14,12 +14,12 @@ Version 1.9.0 of the specification: 10 needs, 157 requirements, and 1 gap. Each 
 
 | Need | Status | Refined by |
 |---|---|---|
-| NEED-1 | accepted | SA-154, SA-155, SA-156, SA-33, SA-34, SA-35, SA-47, SA-48, SA-50, SA-75, SA-77, SA-82, SA-83, SA-84, SA-91, SA-102, SA-103, SA-130, SA-104, SA-105, SA-106, SA-109, SA-114, SA-150, SA-159, SA-160, SA-146, SA-147, SA-135, SA-136, SA-72, SA-129, SA-133, SA-1, SA-2, SA-3, SA-4, SA-5, SA-6, SA-51, SA-95, SA-100, SA-126, SA-152, SA-153 |
+| NEED-1 | accepted | SA-154, SA-155, SA-156, SA-33, SA-34, SA-35, SA-47, SA-48, SA-50, SA-75, SA-77, SA-82, SA-83, SA-84, SA-91, SA-102, SA-103, SA-130, SA-104, SA-105, SA-106, SA-109, SA-114, SA-150, SA-159, SA-160, SA-161, SA-146, SA-147, SA-135, SA-136, SA-72, SA-129, SA-133, SA-1, SA-2, SA-3, SA-4, SA-5, SA-6, SA-51, SA-95, SA-100, SA-126, SA-152, SA-153 |
 | NEED-2 | accepted | SA-33, SA-34, SA-36, SA-37, SA-38, SA-39, SA-40, SA-41, SA-42, SA-43, SA-80, SA-81, SA-52, SA-53, SA-54, SA-55, SA-56, SA-49, SA-62, SA-63, SA-65, SA-66, SA-70, SA-77, SA-78, SA-82, SA-83, SA-84, SA-88, SA-89, SA-91, SA-92, SA-93, SA-94, SA-98, SA-99, SA-115, SA-46, SA-61, SA-71, SA-87, SA-116, SA-32, SA-127, SA-9, SA-10 |
 | NEED-3 | accepted | SA-22, SA-36, SA-67, SA-75, SA-77, SA-82, SA-83, SA-84, SA-88, SA-91, SA-134, SA-150, SA-7, SA-8, SA-26, SA-16, SA-58, SA-59, SA-60, SA-90, SA-121, SA-148, SA-149, SA-137, SA-19, SA-74 |
 | NEED-4 | accepted | SA-11, SA-2 |
 | NEED-5 | accepted | SA-35, SA-47, SA-68, SA-103, SA-130, SA-26, SA-16, SA-90, SA-12, SA-23, SA-24, SA-25, SA-73, SA-101, SA-117, SA-132, SA-125, SA-118, SA-140, SA-141, SA-142, SA-143, SA-144, SA-145 |
-| NEED-6 | accepted | SA-159, SA-160, SA-146, SA-147, SA-15, SA-135, SA-137, SA-13, SA-117, SA-127, SA-97, SA-126 |
+| NEED-6 | accepted | SA-159, SA-160, SA-161, SA-146, SA-147, SA-15, SA-135, SA-137, SA-13, SA-117, SA-127, SA-97, SA-126 |
 | NEED-7 | accepted | SA-14, SA-96, SA-119, SA-112, SA-108, SA-74, SA-95 |
 | NEED-8 | accepted | SA-131, SA-69, SA-70, SA-46, SA-59, SA-71, SA-136, SA-138, SA-139, SA-17, SA-18, SA-19, SA-107, SA-20, SA-30, SA-44, SA-45, SA-64, SA-110, SA-113, SA-72, SA-76, SA-79, SA-85, SA-86, SA-118, SA-129, SA-133, SA-151, SA-157, SA-158, SA-51 |
 | NEED-9 | accepted | SA-31, SA-120, SA-29, SA-28, SA-111, SA-27, SA-21, SA-22, SA-128, SA-131, SA-75 |
@@ -66,7 +66,7 @@ Version 1.9.0 of the specification: 10 needs, 157 requirements, and 1 gap. Each 
 | SA-35 | GOAL-2, GOAL-1 | NEED-1, NEED-5 | decisions ADR-026 | tests validate-jobs-menus; tests validate-jobs-menus-valid |
 | SA-36 | GOAL-3 | NEED-2, NEED-3 | decisions ADR-027; decisions ADR-062 | tests generate-openapi; tests generate-openapi-ref-siblings; tests generate-openapi-view-ref-path; tests generate-openapi-wire-names |
 | SA-37 | GOAL-3 | NEED-2 | decisions ADR-029; decisions ADR-061 | tests generate-sql |
-| SA-38 | GOAL-3 | NEED-2 | decisions ADR-030 | tests generate-sql-expand; tests generate-sql-generated-default-mariadb-upgrade |
+| SA-38 | GOAL-3 | NEED-2 | decisions ADR-030 | tests generate-sql-enum-check-upgrade-refused; tests generate-sql-expand; tests generate-sql-generated-default-mariadb-upgrade |
 | SA-39 | GOAL-3 | NEED-2 | decisions ADR-031 | tests generate-openapi-dxlib; tests generate-openapi-dxlib-ref-siblings; tests generate-openapi-dxlib-ref-siblings-refused |
 | SA-40 | GOAL-3 | NEED-2 | decisions ADR-032; decisions ADR-078 | tests generate-go-dxlib; tests generate-go-dxlib-envelope-stream; tests generate-go-dxlib-session; tests generate-go-dxlib-value-objects; tests generate-openapi-dxlib-envelope-stream |
 | SA-41 | GOAL-3 | NEED-2 | enums Rule; decisions ADR-033; decisions ADR-070 | tests validate-question-covers-namespace; tests validate-views; tests validate-views-valid |
@@ -186,6 +186,7 @@ Version 1.9.0 of the specification: 10 needs, 157 requirements, and 1 gap. Each 
 | SA-158 | GOAL-4 | NEED-8 | enums DocumentTarget; enums Rule; commands approve; commands document; commands gaps; decisions ADR-263 | tests approve-goes-on-with-open-high-risk; tests approve-refuses-open-high-risk; tests document-requirements-risks; tests document-risks; tests document-risks-for-everyone; tests document-risks-none; tests document-techspec-risks; tests gaps-risks; tests upgrade-risks; tests upgrade-risks-dry-run; tests upgrade-risks-left; tests upgrade-risks-moved; tests upgrade-risks-second-run; tests validate-risk-accepted-by; tests validate-risk-from; tests validate-risk-happened; tests validate-risk-reference; tests validate-risk-scenario; tests validate-risk-unmitigated; tests validate-risks |
 | SA-159 | GOAL-2, GOAL-1 | NEED-1, NEED-6 | enums Rule; decisions ADR-264 | tests document-handover-principles; tests document-handover-principles-for-everyone; tests document-handover-principles-incomplete; tests document-html-principles; tests document-html-principles-for-everyone; tests document-techspec-principle-rule-incomplete; tests document-techspec-principles; tests document-techspec-principles-for-everyone; tests document-techspec-principles-incomplete; tests document-techspec-principles-language-id; tests plan-brief-principles; tests plan-brief-principles-incomplete; tests validate-principle-references; tests validate-principle-rule-incomplete; tests validate-principles |
 | SA-160 | GOAL-2, GOAL-1 | NEED-1, NEED-6 | decisions ADR-265 | tests check-catalogue-namespace; tests document-html-principles; tests document-techspec-principles; tests document-techspec-principles-for-everyone; tests document-techspec-principles-language-id; tests generate-go-dxlib-namespace; tests generate-scripts-namespace; tests generate-seed-namespace; tests generate-sql-namespace; tests generate-sql-namespace-changed; tests generate-sql-namespace-mapping-refused; tests generate-sql-namespace-mariadb; tests generate-sql-namespace-oracle; tests generate-sql-namespace-sqlserver; tests generate-sql-namespace-upgrade; tests generate-sqlc-namespace; tests validate-entity-namespace; tests validate-entity-namespace-malformed |
+| SA-161 | GOAL-2, GOAL-1 | NEED-1, NEED-6 | decisions ADR-266 | tests generate-sql-enum-check-mariadb-upgrade; tests generate-sql-enum-check-sqlserver-upgrade; tests generate-sql-enum-check-upgrade-refused |
 
 ## 3. Gaps
 

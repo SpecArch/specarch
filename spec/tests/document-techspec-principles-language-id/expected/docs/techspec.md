@@ -115,7 +115,7 @@ Cara implementasi ini menangani tiap concern yang berulang: idiom bawaan SpecArc
 |---|---|---|---|
 | identifiers | 1.1.0 | shipped |   |
 | migrations | 1.0.0 | shipped |   |
-| type-rendering | 1.4.1 | shipped |   |
+| type-rendering | 1.4.2 | shipped |   |
 
 ## 9. Keputusan arsitektur
 

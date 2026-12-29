@@ -281,6 +281,8 @@ func TestTypedEnumOverride(t *testing.T) {
 		{"mariadb", "date-time", "DATETIME(6)", "2026-01-31T09:00:00Z", "", "the form of an instant in a DATETIME(6) column on mariadb is not one that this version writes"},
 		{"postgresql", "time", "TIME(3)", "09:00:00.123", "shelf_level IN (TIME '09:00:00.123')", ""},
 		{"postgresql", "time", "TIME(3)", "09:00:00.1234", "", "holds 3 digits"},
+		{"postgresql", "time", "TIME(9)", "09:00:00.1234567", "", "holds 6 digits"},
+		{"postgresql", "duration", "INTERVAL(9)", "PT0.1234567S", "", "holds 6 digits"},
 		{"mariadb", "time", "TIME(6)", "09:00:00.5", "shelf_level IN (TIME '09:00:00.5')", ""},
 		{"oracle", "time", "INTERVAL DAY(0) TO SECOND(3)", "09:00:00.5", "shelf_level IN (INTERVAL '0 09:00:00.5' DAY TO SECOND(9))", ""},
 		{"oracle", "time", "INTERVAL DAY(0) TO SECOND", "09:00:00.1234567", "", "holds 6 digits"},

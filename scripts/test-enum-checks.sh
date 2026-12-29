@@ -119,7 +119,7 @@ try() {
 	if [ "$got" = accept ]; then
 		echo "$engine: status $status, channel $channel: accepted"
 	else
-		echo "$engine: status $status, channel $channel: refused: $(grep -iE 'ORA-|violat|Msg |^error:' <<<"$out" | head -1)"
+		echo "$engine: status $status, channel $channel: refused: $(grep -iE 'ORA-|violat|constraint|Msg |^error:' <<<"$out" | head -1)"
 		# Oracle reads '' as NULL, so NOT NULL refuses it (ORA-01400), not the check.
 		grep -qiE 'check|constraint|ORA-02290' <<<"$out" ||
 			{ [ "$engine" = oracle ] && [ "$status" = "''" ] && grep -q 'ORA-01400' <<<"$out"; } ||

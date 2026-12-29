@@ -53,7 +53,7 @@ func (g *gen) diff(prevText string) *steps {
 		return nil
 	}
 	g.previous = text(prev["typeRendering"])
-	g.previousEnumCheck = text(prev["enumCheck"])
+	g.previousEnumCheck, g.previousHasEnumCheck = text(prev["enumCheck"]), prev["enumCheck"] != nil
 	s := &steps{}
 	pe, ce := obj0(prev["entities"]), obj0(cur["entities"])
 	pm, cm := obj0(prev["mappings"]), obj0(cur["mappings"])
@@ -305,21 +305,25 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 	// the old one is rendered as the table has it, and a project whose
 	// override keeps the plain IN gets the new check when it takes the
 	// override away.
+	// A recorded check may be empty: an override whose enum row has none.
+	// A field that was no enum has no check to compare with.
 	stale, recorded := false, ""
-	if newCheck != "" && len(g.enumValues(specField)) > 0 && recordsEnumCheck(g.dialect) {
+	if len(g.enumValues(specField)) > 0 && len(g.enumValues(prevShape)) > 0 && recordsEnumCheck(g.dialect) {
 		recorded = g.previousEnumCheck
+		known := g.previousHasEnumCheck
 		switch {
-		case recorded == "" && g.overridden("type-rendering", "types", g.dialect):
+		case known:
+		case g.overridden("type-rendering", "types", g.dialect):
 			// Which check the table has is not known: an override that was
 			// there before the record may compare exactly already.
 			g.warn(at+"/properties/"+f, "the last migration's snapshot does not record the check of %s on %s, and an override of this project gives the types, so the table is taken to have the check of today's rows; if it has another check, write it again in a migration of your own", col, g.dialect)
-		case recorded == "":
-			recorded = plainEnumCheck // the shipped check before 1.4.2 (BUG-097)
+		default:
+			recorded, known = plainEnumCheck, true // the shipped check before 1.4.2 (BUG-097)
 		}
-		if recorded != "" {
+		if known {
 			oldCheck = enumCheck(recorded, col, g.enumValues(prevShape))
 			now := g.enumCheckPattern()
-			stale = recorded != now && now != plainEnumCheck
+			stale = newCheck != "" && recorded != now && now != plainEnumCheck
 		}
 	}
 	if oldCheck != newCheck {
@@ -337,13 +341,18 @@ func (g *gen) diffField(s *steps, t tableRef, at, f string, prev, specField map[
 			// is a contract step. The old check holds until then. Where a
 			// value is new, the expand file lets it in with a check of the
 			// old form over the old and the new values.
-			if values, added := unionValues(g.enumValues(prevShape), g.enumValues(specField)); added {
+			if values, added := unionValues(g.enumValues(prevShape), g.enumValues(specField)); added && drop != "" {
 				s.add(drop)
 				s.add(add(enumCheck(recorded, col, values)))
 			}
-			s.contract = append(s.contract, drop)
+			if drop != "" {
+				s.contract = append(s.contract, drop)
+			}
 			what := "compare the values of " + col + " of " + ft + " as the design writes them"
 			differs := "differs from the check now"
+			if recorded == "" {
+				differs = "is none"
+			}
 			if recorded == plainEnumCheck {
 				what = "refuse another case and a trailing space in " + col + " of " + ft
 				differs = "also accepts a value in another case or with a trailing space"

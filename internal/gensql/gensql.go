@@ -122,12 +122,14 @@ type gen struct {
 	root              string
 	rows              []typerows.Row
 	defaults          map[string]string
-	version           string         // of type-rendering
-	previous          string         // the type-rendering version of the last migration's snapshot, while diffing
-	previousEnumCheck string         // the enum check that snapshot records, empty when it records none
-	original          map[string]any // the entities as the design writes them, before their value objects are written out
-	problems          []mark.Problem
-	placed            map[string][]mark.Problem // the problems marked at each table, column and view, by pointer
+	version           string // of type-rendering
+	previous          string // the type-rendering version of the last migration's snapshot, while diffing
+	previousEnumCheck string // the enum check that snapshot records
+	// previousHasEnumCheck tells an empty recorded check from no record.
+	previousHasEnumCheck bool
+	original             map[string]any // the entities as the design writes them, before their value objects are written out
+	problems             []mark.Problem
+	placed               map[string][]mark.Problem // the problems marked at each table, column and view, by pointer
 }
 
 // Generate writes the migrations of a request.

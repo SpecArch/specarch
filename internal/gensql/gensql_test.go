@@ -465,6 +465,41 @@ func TestDifferEnumCheckOverride(t *testing.T) {
 	}
 }
 
+// TestDifferEnumCheckWithNone writes no DROP where the table has no check of
+// the column: a string that becomes an enum, and an override whose enum row
+// has no check.
+func TestDifferEnumCheckWithNone(t *testing.T) {
+	resp := Generate(enumRequest(t, olderSnapshot(t), ""))
+	exact := File{Path: SnapshotName, Content: file(resp, SnapshotName)}
+	title := func(r *Request, enum bool) {
+		p := map[string]any{"type": "string", "maxLength": json.Number("8")}
+		if enum {
+			p["enum"] = []any{"open", "returned"}
+		}
+		bookProps(r.Specification["entities"].(map[string]any))["shelfState"] = p
+	}
+	r := enumRequest(t, exact, "")
+	title(r, false)
+	plain := File{Path: SnapshotName, Content: file(Generate(r), SnapshotName)}
+	r = enumRequest(t, plain, "")
+	title(r, true)
+	resp = Generate(r)
+	all := file(resp, "0002_expand.sql") + file(resp, "0002_contract.sql")
+	if strings.Contains(all, "DROP CONSTRAINT ck_books_shelf_state") || !strings.Contains(all, "ADD CONSTRAINT ck_books_shelf_state CHECK (") {
+		t.Errorf("a string that becomes an enum gets a check and no drop: %q %v", all, resp.Diagnostics)
+	}
+
+	// The override's enum row has no check, on a table made with it.
+	none := File{Path: SnapshotName, Content: strings.Replace(olderSnapshot(t).Content, "enums:", "enumCheck: \"\"\nenums:", 1)}
+	r = enumRequest(t, none, "")
+	loanStatuses(r, "open", "overdue", "returned", "lost", "damaged")
+	resp = Generate(r)
+	e, c := file(resp, "0002_expand.sql"), file(resp, "0002_contract.sql")
+	if strings.Contains(e+c, "DROP CONSTRAINT ck_loans_status") || strings.Contains(e, "ck_loans_status") || !strings.Contains(c, exactLoanCheck) {
+		t.Errorf("a recorded empty check gets only the new one, in the contract file:\nexpand %s\ncontract %s\n%v", e, c, resp.Diagnostics)
+	}
+}
+
 // TestUnwritableCheck refuses a check whose function SQL is not given.
 func TestUnwritableCheck(t *testing.T) {
 	r := request(t, "postgresql")

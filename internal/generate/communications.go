@@ -78,8 +78,11 @@ func formWord(w *yaml.Node) string {
 }
 
 // attendance is who was invited, present and absent at a session, by
-// role; absent is invited minus present.
-func attendance(r *yaml.Node) (invited, present, absent []string) {
+// role; absent is invited minus present. It reads the session as written:
+// in a document for everyone two roles left out read the same, and one of
+// them can be present while the other is absent.
+func attendance(r *yaml.Node, w *Withheld) (invited, present, absent []string) {
+	r = w.recordAsWritten(r)
 	invited, present = strs(r, "invited"), strs(r, "present")
 	there := map[string]bool{}
 	for _, p := range present {
@@ -90,7 +93,7 @@ func attendance(r *yaml.Node) (invited, present, absent []string) {
 			absent = append(absent, i)
 		}
 	}
-	return invited, present, absent
+	return w.sayRoles(invited), w.sayRoles(present), w.sayRoles(absent)
 }
 
 // linkRefs is what a record's links name that is an element of the
@@ -231,7 +234,7 @@ func Communications(root *yaml.Node, relRoot string, state *State) string {
 			d.para(touchesFor(r, state))
 		default:
 			d.heading(3, sessionLabel(r))
-			d.para(sessionFacts(r))
+			d.para(sessionFacts(r, state))
 			if s := str(r, "summary"); s != "" {
 				d.para(oneLine(s))
 			}
@@ -259,7 +262,7 @@ func Communications(root *yaml.Node, relRoot string, state *State) string {
 				heard = true
 				lines = append(lines, fmt.Sprintf("- %s, %s: %s", str(r, "at"), communicationLabel(r), quoteWords(get(r, "words"))))
 			default:
-				invited, present, _ := attendance(r)
+				invited, present, _ := attendance(r, state.Withheld)
 				if !contains(invited, role) && !contains(present, role) {
 					continue
 				}
@@ -351,7 +354,7 @@ func communicationFacts(r *yaml.Node) string {
 
 // sessionFacts is a session's or test session's time, attendance, result
 // and recorder in one paragraph.
-func sessionFacts(r *yaml.Node) string {
+func sessionFacts(r *yaml.Node, state *State) string {
 	s := tr("From ") + str(r, "start")
 	if end := str(r, "end"); end != "" {
 		s += tr(" to ") + end
@@ -359,7 +362,7 @@ func sessionFacts(r *yaml.Node) string {
 	if build := str(r, "build"); build != "" {
 		s += tr(", build ") + build
 	}
-	invited, present, absent := attendance(r)
+	invited, present, absent := attendance(r, state.Withheld)
 	s += fmt.Sprintf(tr(". Invited: %s. Present: %s. Absent: %s."), listOrNone(invited), listOrNone(present), listOrNone(absent))
 	if res := str(r, "result"); res != "" {
 		s += tr(" Result: ") + res + "."
@@ -569,7 +572,7 @@ func timelineEvents(root *yaml.Node, state *State, loc *time.Location) []event {
 			add(event{when: placeInTime(str(r, "at"), loc), shown: str(r, "at"), kind: "communication", id: id, label: communicationLabel(r), what: quoteWords(get(r, "words")),
 				roles: []string{str(r, "from"), str(r, "to")}, refs: linkRefs(r), records: linkRecords(r), node: r})
 		case "session", "test-session":
-			invited, present, absent := attendance(r)
+			invited, present, absent := attendance(r, state.Withheld)
 			what := oneLine(str(r, "summary"))
 			if res := str(r, "result"); res != "" {
 				what = strings.TrimSpace(tr("Result: ") + res + ". " + what)

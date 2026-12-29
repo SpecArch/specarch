@@ -889,7 +889,7 @@ Acceptance criteria:
 - audience internal is accepted on every element named by a key; left out, an element is for everyone.
 - An element for everyone can name an internal element through a $ref, a relation's target, a page's entity or a requirement's needs. It is refused as audience at that name, the same in both builds. An element inside an internal one is internal with it.
 - document --audience external writes every document except problems without the internal elements. It also leaves out the errors at them, the open questions that block only them, and the links that name them. Its summary says how many elements it left out in each section.
-- A document for everyone gives no internal role at a key that holds a stakeholder, in the specification and in an implementation file. It treats a role that is no stakeholder as internal. It says an internal stakeholder there, or leaves out the acceptedBy of a risk. It leaves out each problem that gives such a role.
+- A document for everyone gives no internal role at a key that holds a stakeholder. The key can be in the specification, in an implementation file or in a record. The sentence about the approval gives none. It treats a role that is no stakeholder as internal. It says an internal stakeholder there, or leaves out the acceptedBy of a risk. It leaves out each problem that gives such a role.
 - Every document written without --audience marks each internal element it shows.
 
 **Insight:** A note from inside the team must never reach the customer's documents. A rule that people read does not keep it out. One key on the element and one check of what names it do.

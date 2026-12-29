@@ -2593,3 +2593,28 @@ To repeat: the conformance case
 
 Fix: `specarch generate sql` refuses the mapping at the entity, and says what
 to write instead (ADR-265).
+
+## BUG-099 — document --audience external gives the internal roles that the records and the approval name
+
+- Reported: 2026-12-29, found while fixing BUG-096
+- Closed: 2026-12-29, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-099`
+
+A document for everyone gave the internal role at each key of a record that
+holds a stakeholder. Examples are `raisedBy` of a change request, `reportedBy`
+of a defect, `present` of a session and `by` of a deploy. The sentence about
+the approval gave the role of the approver. The roles were in the brd,
+changes, communications, comparison, html, questions, releases, requirements,
+techspec, testruns and timeline documents and in the books.
+
+Expected: the document says an internal stakeholder at each of these keys, as
+it does at the keys of the specification (ADR-119).
+
+To repeat: the conformance case `document-timeline-internal-record-roles`.
+
+Fix: `specarch document --audience external` reads each record with an
+internal stakeholder in the place of each such role. The sentence about the
+approval says the same. ADR-119 lists the keys. The cases
+`document-*-internal-record-roles`, `document-timeline-misspelled-record-roles`
+and `document-techspec-approval-session-roles`, and the test
+`TestBooksGiveNoInternalApprover`, pin it.

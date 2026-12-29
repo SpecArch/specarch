@@ -202,6 +202,12 @@ func Commit(specDir string) (commit, note string) {
 // State says, in one sentence, where a version's approval stands against
 // the files as they are now: approved, not approved, or void.
 func State(specDir, version string) (approved bool, text string) {
+	return StateSaying(specDir, version, func(role string) string { return role })
+}
+
+// StateSaying is State with the approver as say gives it: a document for
+// everyone does not give the role of an internal stakeholder (ADR-119).
+func StateSaying(specDir, version string, say func(role string) string) (approved bool, text string) {
 	rec, err := Read(specDir, version)
 	switch {
 	case err != nil:
@@ -214,7 +220,7 @@ func State(specDir, version string) (approved bool, text string) {
 		return false, fmt.Sprintf("not approved: the files cannot be read (%v)", err)
 	}
 	if digest != rec.Digest {
-		return false, fmt.Sprintf("not approved: the approval of %s by %s no longer matches the files", rec.Date, rec.ApprovedBy)
+		return false, fmt.Sprintf("not approved: the approval of %s by %s no longer matches the files", rec.Date, say(rec.ApprovedBy))
 	}
-	return true, fmt.Sprintf("approved on %s by %s", rec.Date, rec.ApprovedBy)
+	return true, fmt.Sprintf("approved on %s by %s", rec.Date, say(rec.ApprovedBy))
 }

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../../schema/specarch-fragment-test-1.0.schema.json
+command: document
+level: system
+scenario: golden
+given: "a specification with an internal stakeholder. One approval is by the internal stakeholder, and its session does not list it under present. One is by the clerk, and its session lists the internal stakeholder under present. One approval and its session have only roles for everyone"
+when: "document techspec is run with --audience external"
+then: "the document leaves out the approval_session problem of the first two approvals, since each gives the internal role. It gives the problem of the third. The lines of the run give each error, and it exits 1"
+verifies: [SA-67]

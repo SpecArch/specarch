@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1282 design tests, 685 golden and 597 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1295 design tests, 698 golden and 597 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1282 design tests, 685 golden and 597 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1278 |
+| system | 1291 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -1039,6 +1039,22 @@ Scenario: golden; level: system; verifies SA-148.
 - When: document brd is run
 - Then: brd.md holds the purpose, the intent parts, the stakeholders, the business needs with their goals, each requirement at business level with the goals its needs serve, the requirement that refines no need named, the constraints, the assumptions and the glossary, and it exits 0
 
+#### document-brd-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with two internal stakeholders. One raised an open change request about a requirement for everyone, and one decided it. A clerk raised a second one
+- When: document brd is run with --audience external
+- Then: at the requirement, the business requirements document says that an internal stakeholder raised the first change request and that the clerk raised the second. It gives neither internal role, and exits 0
+
+#### document-changes-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with four internal stakeholders. They raised a change request, decided it, reported a defect and approved the version. The files changed after the approval. A clerk raised and decided a second change request
+- When: document changes is run with --audience external
+- Then: the register says an internal stakeholder at the raisedBy and the decision of the change request, at the reportedBy of the defect and in the sentence about the approval. It says the clerk at the second change request, gives none of the four roles, and exits 0
+
 #### document-changes-transition
 
 Scenario: golden; level: system; verifies SA-130.
@@ -1102,6 +1118,22 @@ Scenario: golden; level: system; verifies SA-117.
 - Given: a specification whose entity Loan is internal and whose records hold a communication with a person label and one that touches #/entities/Loan
 - When: document communications is run with --audience external
 - Then: it writes communications.md for everyone, without the person label and without the link to the internal entity, saying so in its summary, and exits 0
+
+#### document-communications-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with nine internal stakeholders. They are the from, to and recordedBy of a communication, and the invited, present and recordedBy of a session and of a test session. At each session two of them were invited and one came. A clerk sent one communication and came to the session
+- When: document communications is run with --audience external
+- Then: the history says an internal stakeholder at the from, the to and the recordedBy of each communication and session. It says so once among the invited, once among the present and once among the absent. It says the clerk where the record does, has no chapter for an internal role, gives none of the nine roles, and exits 0
+
+#### document-comparison-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with two internal stakeholders. One raised an open change request about a requirement for everyone, and one decided it. A clerk raised a second one
+- When: document comparison is run with --audience external
+- Then: at the requirement, the comparison says that an internal stakeholder raised the first change request and that the clerk raised the second. It gives neither internal role, and exits 0
 
 #### document-comparison-origin-single-sections
 
@@ -1278,6 +1310,14 @@ Scenario: golden; level: system; verifies SA-67.
 - Given: a specification with an internal stakeholder. The internal stakeholder decides one open question and must provide the material of another. Both questions are about a requirement for everyone. A stakeholder for everyone decides a third question
 - When: document html is run with --audience external
 - Then: the page names no internal stakeholder: not at the requirement, not at each question and not in the list of the problems. It says an internal stakeholder there, and exits 0
+
+#### document-html-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder who approved the version, and files that did not change after the approval
+- When: document html is run with --audience external
+- Then: the page says that an internal stakeholder approved the version on its date. It does not give the role, and exits 0
 
 #### document-html-internal-role-keys
 
@@ -1719,6 +1759,14 @@ Scenario: golden; level: system; verifies SA-157.
 - When: document questions is run with --audience external
 - Then: the list of who read each element keeps one row for each tick. At a tick of the internal stakeholder, the row says an internal reader and gives no name and no role. The counts and the state of each element are of all the ticks, and it exits 0
 
+#### document-questions-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder who approved the version, and files that changed after the approval
+- When: document questions is run with --audience external
+- Then: the row of each output that waits for the approval says that the approval by an internal stakeholder no longer matches the files. The document does not give the role, and exits 0
+
 #### document-questions-internal-role-wrong-form
 
 Scenario: golden; level: system; verifies SA-67.
@@ -1759,6 +1807,14 @@ Scenario: golden; level: system; verifies SA-67, SA-157.
 - When: document questions is run with --audience external
 - Then: the question says an internal stakeholder, and the tick of the need says an internal reader with no name and no role. The question is verified, since its digest is of the question as written, and it exits 1
 
+#### document-releases-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with three internal stakeholders. A release includes a change request that one of them raised, a defect that one of them reported and a change request that a clerk raised
+- When: document releases is run with --audience external
+- Then: the release notes say an internal stakeholder at the raisedBy of the change request and at the reportedBy of the defect. They say the clerk at the other change request, give none of the internal roles, and exit 0
+
 #### document-requirements-internal-decider
 
 Scenario: golden; level: system; verifies SA-67.
@@ -1774,6 +1830,14 @@ Scenario: golden; level: system; verifies SA-157.
 - Given: a specification with an internal stakeholder. The internal stakeholder is the only reader of a need and of a constraint, and one of two readers of three requirements. The constraint changed after its tick. One requirement changed after the tick of the internal stakeholder only, and one after both ticks
 - When: document requirements is run with --audience external
 - Then: it marks verified_changed at the tick of the other reader only. It names no internal stakeholder and no person who read an element as one, and exits 0
+
+#### document-requirements-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with two internal stakeholders. One raised an open change request about a requirement for everyone, and one decided it. A clerk raised a second one
+- When: document requirements is run with --audience external
+- Then: at the requirement, the document says that an internal stakeholder raised the first change request and that the clerk raised the second. It gives neither internal role, and exits 0
 
 #### document-requirements-internal-role-keys
 
@@ -1903,6 +1967,14 @@ Scenario: golden; level: system; verifies SA-84.
 - When: document techspec is run with --out
 - Then: it writes the technical specification with the tokens table, the access token's audience and the transaction token's header and trust domain, the delete's via in the accepted-by column, the chain drawn as a flowchart, and the security events table with the store and the alarm, and exits 0
 
+#### document-techspec-approval-session-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder. One approval is by the internal stakeholder, and its session does not list it under present. One is by the clerk, and its session lists the internal stakeholder under present. One approval and its session have only roles for everyone
+- When: document techspec is run with --audience external
+- Then: the document leaves out the approval_session problem of the first two approvals, since each gives the internal role. It gives the problem of the third. The lines of the run give each error, and it exits 1
+
 #### document-techspec-caller-estate
 
 Scenario: golden; level: system; verifies SA-88.
@@ -1990,6 +2062,14 @@ Scenario: golden; level: system; verifies SA-137.
 - Given: a specification stating its problem, a goal, an out-of-scope entry and two quality goals written out of rank order
 - When: document techspec is run
 - Then: chapter 1 opens with the problem, the goals, the out-of-scope entries and the quality goals in rank order before the stakeholders, and exits 0
+
+#### document-techspec-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with two internal stakeholders. One raised an open change request about a requirement for everyone, and one decided it. A clerk raised a second one
+- When: document techspec is run with --audience external
+- Then: at the requirement, the document says that an internal stakeholder raised the first change request and that the clerk raised the second. It gives neither internal role, and exits 0
 
 #### document-techspec-internal-role-keys
 
@@ -2207,6 +2287,14 @@ Scenario: golden; level: system; verifies SA-16.
 - When: document testplan is run
 - Then: testplan.md has a State machines section with the Loan state diagram and a row per path naming the test that walks it, and exits 0
 
+#### document-testruns-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder who ran the tests of a test run
+- When: document testruns is run with --audience external
+- Then: the heading of the run says an internal stakeholder. The document does not give the role, and exits 0
+
 #### document-testruns-stakeholders-banner
 
 Scenario: red; level: system; verifies SA-129.
@@ -2215,6 +2303,14 @@ Scenario: red; level: system; verifies SA-129.
 - When: document testruns is run
 - Then: docs/testruns.md carries the Stakeholders unconfirmed banner under its summary, the test runs read as they do with the list confirmed, and the run exits 0
 
+#### document-timeline-internal-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with an internal stakeholder for each key of a record that holds a role: raisedBy, decision, reportedBy, approvedBy, operator, signoff, from, to, recordedBy, invited, present and by. A clerk also raised a change request, sent a communication and came to a session
+- When: document timeline is run with --audience external
+- Then: the timeline says an internal stakeholder at each of these keys of a change request, a defect, an approval, a commissioning run, an idea, a communication, a session, a test session, a deploy and a test run. It says the clerk where the record does, gives none of the internal roles, and exits 0
+
 #### document-timeline-internal-role-keys
 
 Scenario: golden; level: system; verifies SA-67.
@@ -2222,6 +2318,14 @@ Scenario: golden; level: system; verifies SA-67.
 - Given: a specification with an internal stakeholder. The nine keys of elements for everyone that hold a stakeholder name it: a source's participants, the problem's stakeholders, stakeholdersComplete, a need's stakeholders, a requirement's ownedBy, a scenario's stakeholder, a step's actor, the handover's to and a decision's decidedBy
 - When: document timeline is run with --audience external
 - Then: the document says that an internal stakeholder decided the decision. It does not give the internal role, and exits 0
+
+#### document-timeline-misspelled-record-roles
+
+Scenario: golden; level: system; verifies SA-67.
+
+- Given: a specification with no internal element. A change request and a session give roles that are no stakeholder. A clerk raised and decided a second change request and came to the session
+- When: document timeline is run with --audience external
+- Then: the timeline says an internal stakeholder at each role that is no stakeholder, and says the clerk where the record does. The lines of the run give each error, and it exits 1
 
 #### document-traceability-goals
 

@@ -49,7 +49,7 @@ decisions:
         element;
       - the errors, warnings and waiting references at one;
       - each role that is an internal stakeholder, at every key of an
-        element for everyone that holds a stakeholder.
+        element for everyone or of a record that holds a stakeholder.
 
       The document says an internal stakeholder in the place of such a role.
       In a list, it says so once. These are the keys:
@@ -62,10 +62,24 @@ decisions:
       - to of handover;
       - decidedBy of a decision and of an open question.
 
+      These are the keys of a record:
+
+      - raisedBy and decision.by of a change request and of an idea;
+      - reportedBy of a defect and of an incident;
+      - operator and signoff.by of a commissioning run;
+      - approvedBy of an approval, also in the sentence that says where the
+        approval stands;
+      - from, to and recordedBy of a communication;
+      - invited, present and recordedBy of a session and of a test session;
+      - by of a deploy and of a test run;
+      - signoff.by of a gate sign-off.
+
+      The document finds who was absent from the roles as the record gives
+      them. So it can say an internal stakeholder under present and under
+      absent, for two different roles.
+
       Two keys differ. The document leaves out acceptedBy of a risk
-      (ADR-263), and says an internal reader at a tick (ADR-262). A key of a
-      record is not in the list. A document for everyone still gives the
-      role that a record names.
+      (ADR-263), and says an internal reader at a tick (ADR-262).
 
       A role that is no stakeholder of the specification is treated as
       internal at each of these keys. The problems at that role are left out
@@ -113,7 +127,9 @@ decisions:
       the internal role that decides it. The same is true at each other key
       that holds a stakeholder. The key itself stays, so the reader knows
       that somebody decides, owns or receives the thing. A document that
-      drops the key would say that nobody does. A role that is no stakeholder
+      drops the key would say that nobody does. The same is true for a record,
+      which is a fact about one event. The reader sees that the event
+      happened and that somebody did it. A role that is no stakeholder
       is possibly an internal one with a typing error. Nothing in the
       specification says that it is not, and the validator gives the role
       that it thinks was meant.

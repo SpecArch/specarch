@@ -301,7 +301,7 @@ func runDocument(args []string, stdout, stderr io.Writer) int {
 		impls, st := l.documentInputs(target, folder, stderr)
 		root := l.spec.Root
 		if everyone {
-			root = forEveryone(root, impls, st, l.given)
+			root = l.forEveryone(root, impls, st)
 		}
 		files, err := documentFiles(target, formats, root, relSlash(folder, l.spec.RootFile), folder, impls, st)
 		if err != nil {
@@ -584,11 +584,11 @@ func audienceArg(args []string) (everyone bool, rest []string, msg string) {
 }
 
 // forEveryone is the specification a document for everyone reads, with
-// the implementation files and the state cut to it: the marks, the
-// references that wait, the keys a question covers, the state machines'
-// paths and the derived cases left out, none of them about an element left
-// out.
-func forEveryone(root *yaml.Node, impls []generate.Implementation, st *generate.State, given validate.Given) *yaml.Node {
+// the implementation files, the records and the state cut to it: the
+// approval, the marks, the references that wait, the keys a question
+// covers, the state machines' paths and the derived cases left out, none of
+// them about an element left out.
+func (l loaded) forEveryone(root *yaml.Node, impls []generate.Implementation, st *generate.State) *yaml.Node {
 	root, w := generate.ForEveryone(root)
 	st.Withheld = w
 	// The implementation files come before the marks: a problem at a role
@@ -596,6 +596,15 @@ func forEveryone(root *yaml.Node, impls []generate.Implementation, st *generate.
 	for i := range impls {
 		impls[i].Node = w.ForEveryoneImplementation(impls[i].Path, impls[i].Node)
 	}
+	for i, r := range st.Records {
+		st.Records[i] = w.ForEveryoneRecord(r)
+	}
+	_, st.Approval = approval.StateSaying(l.spec.Dir, source.Str(source.Child(source.Child(root, "info"), "version")), func(role string) string {
+		if w.CoversRole(role) {
+			return generate.InternalStakeholder
+		}
+		return role
+	})
 	var marks []generate.Mark
 	covered := map[string]bool{} // by ID
 	for _, m := range st.Marks {
@@ -633,7 +642,7 @@ func forEveryone(root *yaml.Node, impls []generate.Implementation, st *generate.
 	}
 	st.StatePaths = validate.StatePaths(root)
 	st.LeftOut = nil
-	for _, c := range validate.LeftOutCases(root, given) {
+	for _, c := range validate.LeftOutCases(root, l.given) {
 		st.LeftOut = append(st.LeftOut, generate.LeftOut{Subject: c.Subject, Case: c.Case, Scenario: c.Scenario, Reason: c.Reason})
 	}
 	return root

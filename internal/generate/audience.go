@@ -39,6 +39,9 @@ type Withheld struct {
 	// whole is the specification with what was left out. The digest a tick
 	// holds is of the whole element (ADR-262).
 	whole *yaml.Node
+	// records are the records as written, by the record a document for
+	// everyone reads in the place of each.
+	records map[*yaml.Node]*yaml.Node
 }
 
 // Covers reports whether a pointer is at or under an element left out.
@@ -119,6 +122,27 @@ var rolePaths = [][]string{
 // mappingRolePath is the one such key of an implementation file.
 var mappingRolePath = []string{"mappings", "*", "ownedBy"}
 
+// recordRolePaths are the keys of a record that hold a stakeholder, or a
+// list of them, by the record's kind (ADR-119). They are the keys that the
+// record schema gives the form of a role.
+var recordRolePaths = map[string][][]string{
+	"change":        {{"raisedBy"}, {"decision", "by"}},
+	"defect":        {{"reportedBy"}},
+	"incident":      {{"reportedBy"}},
+	"commissioning": {{"operator"}, {"signoff", "by"}},
+	"approval":      {{"approvedBy"}},
+	"idea":          {{"raisedBy"}, {"decision", "by"}},
+	"communication": {{"from"}, {"to"}, {"recordedBy"}},
+	"session":       {{"invited"}, {"present"}, {"recordedBy"}},
+	"test-session":  {{"invited"}, {"present"}, {"recordedBy"}},
+	"deploy":        {{"by"}},
+	"test-run":      {{"by"}},
+	"gate-signoff":  {{"signoff", "by"}},
+}
+
+// roleLists are the keys that hold a list of stakeholders.
+var roleLists = map[string]bool{"stakeholders": true, "participants": true, "invited": true, "present": true}
+
 // rolesAt calls found with the place of each role left out at the keys a
 // path names. A value in the wrong shape, such as one word where a list is
 // expected, is left out as a whole.
@@ -131,8 +155,7 @@ func (w *Withheld) rolesAt(n *yaml.Node, path []string, found func(at []string))
 		}
 		next := func(name string) []string { return append(append([]string{}, at...), name) }
 		if len(path) == 0 {
-			key := at[len(at)-1]
-			if n.Kind == yaml.SequenceNode && (key == "stakeholders" || key == "participants") {
+			if n.Kind == yaml.SequenceNode && roleLists[at[len(at)-1]] {
 				for i, item := range n.Content {
 					if w.coversRoleAt(item) {
 						found(next(fmt.Sprint(i)))
@@ -203,7 +226,8 @@ func (w *Withheld) coverRoles() {
 
 // InternalStakeholder is what a document for everyone says in the place of
 // a role left out (ADR-119). The documents translate it; the line of a
-// question in the problems file is always English.
+// question in the problems file and the sentence about the approval are
+// always English.
 const InternalStakeholder = "an internal stakeholder"
 
 // InternalTest is what a document for everyone says in the place of a test
@@ -419,6 +443,84 @@ func (w *Withheld) ForEveryoneImplementation(path string, root *yaml.Node) *yaml
 		return n
 	}
 	return keep(root, nil)
+}
+
+// ForEveryoneRecord is a record as a document for everyone reads it: each
+// key that holds a stakeholder says an internal stakeholder in the place of
+// a role left out, once in a list.
+func (w *Withheld) ForEveryoneRecord(r *yaml.Node) *yaml.Node {
+	roles := map[string]bool{}
+	for _, path := range recordRolePaths[str(r, "kind")] {
+		w.rolesAt(r, path, func(at []string) { roles[source.Pointer(at...)] = true })
+	}
+	if len(roles) == 0 {
+		return r
+	}
+	var keep func(n *yaml.Node, path []string) *yaml.Node
+	keep = func(n *yaml.Node, path []string) *yaml.Node {
+		if roles[source.Pointer(path...)] {
+			return internalRole(n)
+		}
+		d := source.Deref(n)
+		if d == nil || d.Kind != yaml.MappingNode && d.Kind != yaml.SequenceNode {
+			return n
+		}
+		out := *d
+		out.Content = nil
+		if d.Kind == yaml.MappingNode {
+			for _, p := range source.Pairs(d) {
+				out.Content = append(out.Content, p.Key, keep(p.Value, append(append([]string{}, path...), p.Key.Value)))
+			}
+			return &out
+		}
+		said := false
+		for i, item := range d.Content {
+			at := append(append([]string{}, path...), fmt.Sprint(i))
+			if roles[source.Pointer(at...)] {
+				if said {
+					continue
+				}
+				said = true
+			}
+			out.Content = append(out.Content, keep(item, at))
+		}
+		return &out
+	}
+	out := keep(r, nil)
+	if w.records == nil {
+		w.records = map[*yaml.Node]*yaml.Node{}
+	}
+	w.records[out] = r
+	return out
+}
+
+// recordAsWritten is the record that ForEveryoneRecord made r from, or r.
+func (w *Withheld) recordAsWritten(r *yaml.Node) *yaml.Node {
+	if w != nil && w.records[r] != nil {
+		return w.records[r]
+	}
+	return r
+}
+
+// sayRoles is a list of roles as a document gives it: in a document for
+// everyone, an internal stakeholder in the place of the first role left
+// out, and the others left out not at all.
+func (w *Withheld) sayRoles(roles []string) []string {
+	if w == nil {
+		return roles
+	}
+	var out []string
+	said := false
+	for _, r := range roles {
+		if w.CoversRole(r) {
+			if said {
+				continue
+			}
+			said, r = true, tr("an internal stakeholder")
+		}
+		out = append(out, r)
+	}
+	return out
 }
 
 // blocksOnlyWithheld reports whether every pointer a question blocks is at

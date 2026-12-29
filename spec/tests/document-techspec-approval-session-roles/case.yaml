@@ -1,0 +1,9 @@
+arguments: [document, techspec, --audience, external, --out, docs, project]
+exitStatus: 1
+standardOutput: |
+  records/approvals/0.3.0.yaml:6:10: error: /session: approval_session: SES-1 lists manager under present, not auditor, so it does not show that auditor read the documents there; name the session in which auditor read them, or add auditor under present when it took part [approval_session@../records/approvals/0.3.0.yaml#/session]
+  records/approvals/0.5.0.yaml:6:10: error: /session: approval_session: SES-2 lists manager and auditor under present, not clerk, so it does not show that clerk read the documents there; name the session in which clerk read them, or add clerk under present when it took part [approval_session@../records/approvals/0.5.0.yaml#/session]
+  records/approvals/0.8.0.yaml:6:10: error: /session: approval_session: SES-1 lists manager under present, not clerk, so it does not show that clerk read the documents there; name the session in which clerk read them, or add clerk under present when it took part [approval_session@../records/approvals/0.8.0.yaml#/session]
+standardError: |
+  specarch document: 1 file written, 0 files already current
+  specarch document: the input has errors; they are marked in the documents and listed in the problems file

@@ -1498,11 +1498,13 @@ leaves out these parts:
 - the errors, warnings and references at an internal element;
 - the name and the role of each reader whose role is internal, and
   the problems at the tick of that reader (ADR-262);
-- the internal role at each key of the specification and of an
-  implementation file that holds a stakeholder, and the problems at
-  that key. The document says an internal stakeholder there. Examples
-  are decidedBy of a decision, stakeholders of a need and ownedBy of a
-  mapping. ADR-119 lists the keys;
+- the internal role at each key that holds a stakeholder, and the
+  problems at that key. The key can be in the specification, in an
+  implementation file or in a record. The document says an internal
+  stakeholder there. Examples are decidedBy of a decision,
+  stakeholders of a need, ownedBy of a mapping and raisedBy of a
+  change request. The sentence about the approval says it too. ADR-119
+  lists the keys;
 - each other problem whose text gives such a role. Examples are a
   problem at a role in a record and one at the session of an approval.
 

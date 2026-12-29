@@ -4,7 +4,7 @@
     ],
     "views": [
     ],
-    "commit": "a7044f5ecf3c6cc41229be2a1daebe3289991ad5",
+    "commit": "f6821d57a17d6e0237b8b015de7ded179cdddcaa",
     "tables": [
         {
             "name": "orders",
@@ -105,6 +105,59 @@
                 {
                     "kind": "primary",
                     "name": "contacts_pkey",
+                    "columns": [
+                        "id"
+                    ],
+                    "onDelete": null,
+                    "inherited": false,
+                    "definition": "PRIMARY KEY (id)",
+                    "referencesTable": null,
+                    "referencesSchema": null,
+                    "referencesColumns": null
+                }
+            ],
+            "partitionBy": null,
+            "partitionOf": null,
+            "partitionBound": null
+        },
+        {
+            "name": "visits",
+            "schema": "old__crm",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "comment": null,
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                },
+                {
+                    "name": "visited_on",
+                    "type": "date",
+                    "comment": null,
+                    "default": null,
+                    "notNull": true,
+                    "identity": null,
+                    "generated": null
+                }
+            ],
+            "comment": null,
+            "indexes": [
+                {
+                    "name": "visits_pkey",
+                    "unique": true,
+                    "primary": true,
+                    "inherited": false,
+                    "definition": "CREATE UNIQUE INDEX visits_pkey ON old__crm.visits USING btree (id)",
+                    "backsConstraint": true
+                }
+            ],
+            "constraints": [
+                {
+                    "kind": "primary",
+                    "name": "visits_pkey",
                     "columns": [
                         "id"
                     ],

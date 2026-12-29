@@ -2,7 +2,7 @@
 
 Open bugs, one entry per bug, each as `BUG-NNN — <title>` with what was
 seen, what was expected and how to repeat it. The next free number is
-BUG-106. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
+BUG-108. When the fix is on `main`, with `Fixes BUG-NNN` in its commit
 message, the entry moves to `BUG_HISTORY.md` with the fixing commit.
 
 ## BUG-072 — Open Dependabot alert for minimatch in the library lending example's web lock
@@ -33,3 +33,41 @@ glob option. `react/no-danger` with `customComponentNames` failed with
 (`eslint-plugin-react/lib/rules/no-danger.js:83`). On 2026-11-04, the owner
 chose to leave minimatch as it is until those three plug-ins take minimatch 11.
 Then move the lock to it and close this entry.
+
+## BUG-106 — extract go: an entity of a table outside public has no namespace
+
+- Reported: 2026-12-30, found while fixing BUG-105
+
+`specarch extract go` reads the schema of a table that `NewModelDBTable`
+declares, and puts it only into the name of the entity. It writes no
+`namespace`. `specarch extract database` writes the schema as the `namespace`
+of the entity (ADR-265). So the two readers give different entities for one
+table. SA-44 says that the table "becomes the entity that extract database
+writes for it", and that is not true for a table outside `public`. The comment
+of `modelTable` in `internal/extract/golang_tables.go` says the same as SA-44.
+
+Expected: `extract go` writes the `namespace` that `extract database` writes,
+none for `public`, and the same result for a schema whose name is not in
+snake_case.
+
+To repeat: in `spec/tests/extract-go-dxlib-tables-seeds`, the table
+`desk.loans` becomes the entity `DeskLoans`, and its expected file has no
+`namespace: desk`.
+
+## BUG-107 — extract database: an index on a table in a quoted schema gets a wrong reason
+
+- Reported: 2026-12-30, found while fixing BUG-105
+
+`specarch extract database` does not write a plain index into the mapping when
+the name of the table's schema needs quotes in SQL, such as `"Sales"`. The
+line and the could question say that the index "has an expression, a condition,
+an order, included columns or a method other than btree". It has none of them.
+The pattern `indexDefinition` in `internal/extract/database.go` does not read
+a quoted name.
+
+Expected: the plain index stands under `indexes` of the mapping, as for any
+other table. A reason that the reader gives is the real one.
+
+To repeat: dump a database with
+`CREATE INDEX ix_orders_placed_on ON "Sales".orders (placed_on);` and run
+`specarch extract database --implementation-out` on the dump.

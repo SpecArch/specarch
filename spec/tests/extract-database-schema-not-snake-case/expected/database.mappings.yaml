@@ -1,5 +1,5 @@
 # The mappings specarch extract database read from the catalogue dump
-# catalogue.json, made at commit a7044f5ecf3c6cc41229be2a1daebe3289991ad5: the
+# catalogue.json, made at commit f6821d57a17d6e0237b8b015de7ded179cdddcaa: the
 # table of each entity and its plain indexes. They go under mappings in an
 # implementation file of the specification; each cites the source code.
 mappings:
@@ -15,3 +15,8 @@ mappings:
     origin: stated
     cites:
       - {source: code, clause: migrations old__crm.contacts, says: 'Table old__crm.contacts: CREATE INDEX ix_contacts_called_on ON old__crm.contacts USING btree (called_on).'}
+  '#/entities/OldCrmVisits':
+    target: table old__crm.visits
+    origin: stated
+    cites:
+      - {source: code, clause: migrations old__crm.visits, says: Table old__crm.visits.}

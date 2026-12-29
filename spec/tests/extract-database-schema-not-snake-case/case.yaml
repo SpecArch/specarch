@@ -6,10 +6,10 @@ repository:
     - [catalogue.json]
 exitStatus: 0
 standardOutput: |
-  commit a7044f5ecf3c6cc41229be2a1daebe3289991ad5: the last change to migrations, as the dump catalogue.json names it
-  counted 2 tables, 4 columns, 2 constraints (0 foreign keys, 0 unique keys, 0 checks), 1 index besides those of keys, 0 views and 0 enum types: every entry of the dump's lists, which hold every schema but pg_catalog, information_schema and pg_toast
-  wrote 2 entities and 2 questions: one per table whose name an entity can hold, one per thing the catalogue does not say, and one per thing the meta-model cannot hold
+  commit f6821d57a17d6e0237b8b015de7ded179cdddcaa: the last change to migrations, as the dump catalogue.json names it
+  counted 3 tables, 6 columns, 3 constraints (0 foreign keys, 0 unique keys, 0 checks), 1 index besides those of keys, 0 views and 0 enum types: every entry of the dump's lists, which hold every schema but pg_catalog, information_schema and pg_toast
+  wrote 3 entities and 2 questions: one per table whose name an entity can hold, one per thing the catalogue does not say, and one per thing the meta-model cannot hold
   not held: schema Sales: a namespace is a name in snake_case, and this one is not; left out of 1 entity; must question Q-1
-  not held: schema old__crm: a namespace is a name in snake_case, and this one is not; left out of 1 entity; must question Q-2
-  wrote 2 mappings into the implementation fragment, with 1 index
+  not held: schema old__crm: a namespace is a name in snake_case, and this one is not; left out of 2 entities; must question Q-2
+  wrote 3 mappings into the implementation fragment, with 1 index
   derived 0 draft tests under tests, as specarch derive writes them: the success of each subject the design gives one, and each chosen case no test covers

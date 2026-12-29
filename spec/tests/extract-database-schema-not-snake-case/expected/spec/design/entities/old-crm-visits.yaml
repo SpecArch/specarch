@@ -1,0 +1,11 @@
+entities:
+  OldCrmVisits:
+    type: object
+    properties:
+      id: {type: string, format: uuid, generatedDefault: identifier}
+      visitedOn: {type: string, format: date}
+    required: [id, visitedOn]
+    primaryKey: [id]
+    origin: stated
+    cites:
+      - {source: code, clause: migrations old__crm.visits, says: 'Table old__crm.visits: id uuid not null default gen_random_uuid(), visited_on date not null. visits_pkey PRIMARY KEY (id).'}

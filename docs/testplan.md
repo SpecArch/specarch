@@ -2685,9 +2685,9 @@ Scenario: golden; level: system; verifies SA-44.
 
 Scenario: golden; level: system; verifies SA-160.
 
-- Given: the catalogue dump of a database with a table in the schema Sales and one in old__crm, two names that are not in snake_case
+- Given: the catalogue dump of a database with a table in the schema Sales and two in old__crm, two names that are not in snake_case
 - When: extract database is run on it with --implementation-out naming a new file
-- Then: it writes no namespace at the two entities, keeps the schema in their mappings and the name of the index, asks one must question for each schema that blocks the namespace of its entities, prints a line for each, and exits 0
+- Then: it writes no namespace at the three entities, keeps the schema in their mappings and the name of the index, asks one must question for each schema, not for each table, which blocks the namespace of all its entities, prints a line for each, and exits 0
 
 #### extract-database-stale-dump
 

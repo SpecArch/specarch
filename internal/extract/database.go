@@ -327,8 +327,9 @@ func holdsNamespace(schema string) bool {
 
 // schemasNotHeld asks one question for each schema whose name no namespace
 // can hold, at every entity whose table stands in it. The mapping keeps the
-// schema's name, which generate sql refuses until a person names a
-// namespace: another name would be a guess.
+// schema's name, since another name would be a guess. generate sql refuses
+// it until a person writes a namespace at the entity and takes the schema
+// out of the mapping.
 func (d *dbReader) schemasNotHeld(tables []dumpTable) {
 	var schemas []string
 	blocks := map[string][]string{}

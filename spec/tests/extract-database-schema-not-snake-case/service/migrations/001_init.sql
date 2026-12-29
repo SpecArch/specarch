@@ -12,3 +12,8 @@ CREATE TABLE old__crm.contacts (
 );
 
 CREATE INDEX ix_contacts_called_on ON old__crm.contacts (called_on);
+
+CREATE TABLE old__crm.visits (
+    id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    visited_on DATE NOT NULL
+);

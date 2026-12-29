@@ -13,7 +13,8 @@ import (
 // three schemas, puts the mappings extract database writes into an
 // implementation file as they are, and generates the SQL from them: nothing
 // is refused, each table stands in its own schema again, and specarch check
-// finds every table of the dump (ADR-265).
+// finds every table of the dump (ADR-265). A run without the mappings writes
+// the same namespaces.
 func TestExtractedDatabaseGeneratesSQL(t *testing.T) {
 	built := newPlugins(t).build(t, "sql")
 	work := t.TempDir()
@@ -34,6 +35,33 @@ func TestExtractedDatabaseGeneratesSQL(t *testing.T) {
 		return stdout.String()
 	}
 	runs("extract", "database", "--implementation-out", "database.mappings.yaml", "--out", "spec", "service/catalogue.json")
+	// The namespace is a fact of the design, so a run that writes no mapping
+	// writes it too, and the same entities.
+	runs("extract", "database", "--out", "without-mappings", "service/catalogue.json")
+	for name, namespace := range map[string]string{
+		"lending-loans": "lending", "lending-notes": "lending",
+		"membership-members": "membership", "membership-notes": "membership", "settings": "",
+	} {
+		file := filepath.Join("design", "entities", name+".yaml")
+		with, err := os.ReadFile(filepath.Join("spec", file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		without, err := os.ReadFile(filepath.Join("without-mappings", file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !bytes.Equal(with, without) {
+			t.Errorf("%s differs without --implementation-out\n%s\nwith it:\n%s", file, without, with)
+		}
+		if namespace == "" {
+			if bytes.Contains(without, []byte("namespace:")) {
+				t.Errorf("%s names a namespace for a table in public\n%s", file, without)
+			}
+		} else if !bytes.Contains(without, []byte("\n    namespace: "+namespace+"\n")) {
+			t.Errorf("without --implementation-out, %s lacks namespace: %s\n%s", file, namespace, without)
+		}
+	}
 	mappings, err := os.ReadFile("database.mappings.yaml")
 	if err != nil {
 		t.Fatal(err)

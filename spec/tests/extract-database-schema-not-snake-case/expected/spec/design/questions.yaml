@@ -12,6 +12,6 @@ questions:
     question: In which namespace, a name in snake_case, do the tables of the schema old__crm stand?
     kind: decision
     priority: must
-    blocks: ['#/entities/OldCrmContacts/namespace']
+    blocks: ['#/entities/OldCrmContacts/namespace', '#/entities/OldCrmVisits/namespace']
     decidedBy: system-owner
     why: An entity names the schema of its table as its namespace, in snake_case, and old__crm is not in snake_case. specarch generate sql refuses the mapping until the entity has a namespace and the mapping names the table alone.

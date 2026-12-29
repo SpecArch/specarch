@@ -668,7 +668,12 @@ it. No migration writes a `GRANT`: a role that does not own the namespace gets
 the right to use it from the deployment. A table that exists keeps its
 namespace. A changed one is refused, and a person moves the table in a
 migration written by hand. A mapping whose target names another schema than the
-namespace is refused too.
+namespace is refused too. So is one that names a schema, as `table
+lending.loans`, for an entity with no namespace. The names of its constraints
+and indexes would hold a dot, and no engine reads such a name. Write `namespace:
+lending` at the entity and `table loans` in the mapping. A migration folder
+whose first file holds such a name never ran on an engine, so start a new
+folder.
 
 Each view becomes a SQL view, created after the tables and their foreign
 keys. It lists its entity's columns by name and joins each relation a path

@@ -11,7 +11,7 @@ import (
 // its table stands. A statement names the table with its namespace, such as
 // lending.loans. The names of its constraints, indexes and policies are made
 // of the table's own name, since a dot cannot stand in them. An entity with
-// no namespace is written as its mapping names it, dots and all.
+// no namespace whose mapping names a schema is refused by generate sql.
 
 // tableRef is a table or a view: its own name, and the namespace it stands
 // in or "".
@@ -90,6 +90,26 @@ func (g *gen) checkNamespace(entity string, t tableRef) {
 	if t.namespace != "" && strings.Contains(t.name, ".") {
 		g.problem("/entities/"+entity+"/namespace", "%s stands in the namespace %s, and its mapping names the table %s; take the schema out of the mapping, or correct the namespace", entity, t.namespace, t.name)
 	}
+}
+
+// checkMappedSchema reports a mapping that names the schema of a table whose
+// entity has no namespace: the names of the constraints and indexes are made
+// of the table's name, and no engine reads one that holds a dot. Only the
+// migrations are refused: the other readers of a mapping keep working with
+// it.
+func (g *gen) checkMappedSchema(entity string, t tableRef) {
+	if t.namespace != "" {
+		return
+	}
+	dot := strings.LastIndex(t.name, ".")
+	if dot < 0 {
+		return
+	}
+	fix := fmt.Sprintf("write namespace: %s at %s, and table %s in the mapping", t.name[:dot], entity, t.name[dot+1:])
+	if strings.Contains(t.name[:dot], ".") {
+		fix = fmt.Sprintf("write the schema as namespace at %s, and only the table in the mapping", entity)
+	}
+	g.problem("/entities/"+entity, "%s has no namespace, and its mapping names the table %s, so a name of a constraint or an index would hold a dot; %s", entity, t.name, fix)
 }
 
 // namespaces are the namespaces of the entities this specification writes a

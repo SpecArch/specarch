@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: technical specification
 
-Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7 algorithms, 1281 tests, 249 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
+Version 1.9.0 of the specification: 158 requirements, 5 entities, 33 commands, 7 algorithms, 1282 tests, 249 decisions, 2 environments and 3 commissioning checks. The chapters follow arc42, and a chapter with nothing in the specification is left out.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -24734,7 +24734,9 @@ Rests on: [ADR-121](#adr-121-a-field-may-say-generateddefault-an-entitys-mapping
 
 Quality goals weighed, highest rank first: QG-1 (rank 1, functional-suitability), QG-3 (rank 3, maintainability).
 
-Alternatives not taken: Keep the namespace in the mapping only, as `table lending.loans`: Each implementation file then repeats it, and two files can
+Alternatives not taken: Read the schema of a mapping as the namespace of the entity: The namespace then has two places, and the entity diagram and the
+documents do not show one that stands in the mapping. The error
+names the one line to add, so a person adds it once. Keep the namespace in the mapping only, as `table lending.loans`: Each implementation file then repeats it, and two files can
 differ. The entity diagram is drawn from the design, so it could
 not show it. Require a namespace at each entity, or warn when one is missing: The owner asked that a specification of today gives the same
 output. An error or a warning at each entity would change all of
@@ -24764,7 +24766,10 @@ Decision: 1. An entity can have `namespace`: one name in snake_case, such as
 3. The mapping names the table without the namespace, as
    `table loans`. A mapping that names the same namespace is read as
    if it did not. A mapping that names another one is an error of the
-   generator.
+   generator. So is a mapping that names a schema for an entity with
+   no namespace, when `specarch generate sql` writes migrations. The
+   scripts, the seed data and the queries write the full name of the
+   mapping.
 4. A view stands in the namespace of the entity it reads from.
 5. The first migration that needs a namespace creates it before its
    first table. PostgreSQL and MariaDB get
@@ -24787,8 +24792,9 @@ Decision: 1. An entity can have `namespace`: one name in snake_case, such as
    generates the SQL or maps the entity to a table. With no such file
    it is the entity's name in snake case. When two files name
    different tables, the documents show both.
-10. An entity with no namespace gives the same output as before, and
-   `specarch validate` asks for none. `docs/conventions.md` says that
+10. An entity with no namespace, whose mapping names no schema, gives
+   the same output as before, and `specarch validate` asks for
+   none. `docs/conventions.md` says that
    a namespace for each entity is the standard way.
 
 Consequences: The generator writes no `GRANT`. A database role that does not own the
@@ -25436,6 +25442,7 @@ The design tests: what must hold on every implementation. Golden scenarios succe
 | generate-sql-owned-handed-over | command generate | system | golden | an output folder whose migrations created the authors and books tables, a specification that now marks Author as owned by the catalogue team and adds a field to Author and one to Book, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes 0002_expand.sql with the new column of books and the view made again, no statement about authors and no drop, and a snapshot that lists Author under owned, and exits 0 |
 | generate-sql-reference | command generate | system | golden | a specification whose entity keeps the key of another specification's entity, through a many-to-one relation whose target is a reference through a dependency, an implementation file in Go whose sql target is PostgreSQL, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes the table with the column that keeps the key and no foreign key, a comment naming the other specification, its version and the dependency, and snapshot.yaml beside it, and exits 0 |
 | generate-sql-refuses-draft-migration | command generate | system | red | an approved specification whose migrations folder holds a migration a draft wrote, and specarch-gen-sql on PATH | generate sql is run | it reports that the migration was written by a draft and the approved schema starts in a new folder, writes nothing and exits 1 |
+| generate-sql-schema-without-namespace-refused | command generate | system | red | two entities without a namespace, and a mapping for each that names its table with a schema, one with one dot and one with two | generate sql is run with --unapproved | it refuses both mappings at their entities, says what to write instead, writes nothing and exits 1 |
 | generate-sql-tenant | command generate | system | golden | the specification of model-tenant-rules with an implementation file in Go with a PostgreSQL sql target; specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes the loans table with row security and the member's own policy beside the staff policy from the derived rule, the organisation table with each role's own policy, and the shared country table with no row security, and exits 0 |
 | generate-sql-value-object | command generate | system | golden | a specification with an entity and a schema that a response refers to, an implementation file in Go whose sql target is PostgreSQL, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes 0001_expand.sql with the entity's table and nothing for the schema, and snapshot.yaml beside it, and exits 0 |
 | generate-sql-value-object-fields | command generate | system | golden | an entity whose fields hold schemas: a required and an optional address in columns, with an optional location inside each, preferences stored as json and a list of phones, an implementation file in Go whose sql target is PostgreSQL, and specarch-gen-sql built from this repository on PATH | generate sql is run with --unapproved | it writes each address as columns named after the field and the part, NOT NULL only where every level is required, a check that an optional value is wholly absent or has its required parts, and preferences and phones as one JSONB column each, and exits 0 |
@@ -26875,7 +26882,7 @@ What satisfies and what verifies each requirement. An empty cell is a gap.
 | SA-157 | commands verify; decisions ADR-262 | tests diff-ignores-ticks; tests document-questions-each-reader; tests document-questions-each-role; tests document-questions-internal-reader; tests document-questions-unknown-role; tests document-questions-unknown-role-no-internal; tests document-requirements-internal-reader; tests document-requirements-unknown-role; tests document-verified-for-everyone; tests gaps-unreadable-entry; tests gaps-verified; tests generate-after-tick; tests generate-after-tick-and-change; tests upgrade-verified; tests upgrade-verified-left; tests validate-unknown-role; tests validate-verified; tests validate-verified-internal-reader; tests validate-verified-not-a-tick; tests validate-verified-scope-lock; tests verify-dry-run; tests verify-earlier-meta-model; tests verify-leaves-elements; tests verify-succeeds; tests verify-undo; tests verify-unreadable-entry; tests verify-unreadable-file; tests verify-usage-error |
 | SA-158 | enums DocumentTarget; enums Rule; commands approve; commands document; commands gaps; decisions ADR-263 | tests approve-goes-on-with-open-high-risk; tests approve-refuses-open-high-risk; tests document-requirements-risks; tests document-risks; tests document-risks-for-everyone; tests document-risks-none; tests document-techspec-risks; tests gaps-risks; tests upgrade-risks; tests upgrade-risks-dry-run; tests upgrade-risks-left; tests upgrade-risks-moved; tests upgrade-risks-second-run; tests validate-risk-accepted-by; tests validate-risk-from; tests validate-risk-happened; tests validate-risk-reference; tests validate-risk-scenario; tests validate-risk-unmitigated; tests validate-risks |
 | SA-159 | enums Rule; decisions ADR-264 | tests document-handover-principles; tests document-handover-principles-for-everyone; tests document-handover-principles-incomplete; tests document-html-principles; tests document-html-principles-for-everyone; tests document-techspec-principle-rule-incomplete; tests document-techspec-principles; tests document-techspec-principles-for-everyone; tests document-techspec-principles-incomplete; tests document-techspec-principles-language-id; tests plan-brief-principles; tests plan-brief-principles-incomplete; tests validate-principle-references; tests validate-principle-rule-incomplete; tests validate-principles |
-| SA-160 | decisions ADR-265 | tests check-catalogue-namespace; tests document-html-principles; tests document-techspec-principles; tests document-techspec-principles-for-everyone; tests document-techspec-principles-language-id; tests generate-go-dxlib-namespace; tests generate-scripts-namespace; tests generate-seed-namespace; tests generate-sql-namespace; tests generate-sql-namespace-changed; tests generate-sql-namespace-mapping-refused; tests generate-sql-namespace-mariadb; tests generate-sql-namespace-oracle; tests generate-sql-namespace-sqlserver; tests generate-sql-namespace-upgrade; tests generate-sqlc-namespace; tests validate-entity-namespace; tests validate-entity-namespace-malformed |
+| SA-160 | decisions ADR-265 | tests check-catalogue-namespace; tests document-html-principles; tests document-techspec-principles; tests document-techspec-principles-for-everyone; tests document-techspec-principles-language-id; tests generate-go-dxlib-namespace; tests generate-scripts-namespace; tests generate-seed-namespace; tests generate-sql-namespace; tests generate-sql-namespace-changed; tests generate-sql-namespace-mapping-refused; tests generate-sql-namespace-mariadb; tests generate-sql-namespace-oracle; tests generate-sql-namespace-sqlserver; tests generate-sql-namespace-upgrade; tests generate-sql-schema-without-namespace-refused; tests generate-sqlc-namespace; tests validate-entity-namespace; tests validate-entity-namespace-malformed |
 | SA-161 | decisions ADR-266 | tests generate-sql-enum-check-mariadb-upgrade; tests generate-sql-enum-check-sqlserver-upgrade; tests generate-sql-enum-check-upgrade-refused |
 
 ## Sources

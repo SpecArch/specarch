@@ -577,6 +577,7 @@ func (g *gen) tables() []table {
 			continue
 		}
 		t := g.table(name, obj0(entities[name]))
+		g.checkMappedSchema(name, t.tableRef)
 		g.checkNames(name, t)
 		out = append(out, t)
 	}

@@ -1114,7 +1114,8 @@ In SQL, a table is the entity's name in snake case (`LoanStatus` is
 `loan_status`), unless the implementation file's mapping names it
 (`target: table loans`). A table of an entity with a `namespace` stands in
 it, and each statement writes the full name, `lending.loans`. The names of
-its constraints, indexes and policies are made of the table's own name. A
+its constraints, indexes and policies are made of the table's own name. So
+the mapping of an entity with no `namespace` names no schema. A
 column is the field's name in snake case (`dueOn` is `due_on`). A primary key is `pk_<table>` and the check of a
 type-rendering row `ck_<table>_<column>`. A foreign key is
 `fk_<table>_<column>`. A declared unique or check constraint keeps its own
@@ -3278,7 +3279,8 @@ entity without one, so a small system can leave it out.
 
 The generated SQL, the scripts, the seed data, the queries, the entity diagram
 and the documents write the full name. The mapping of an implementation file
-names the table alone, `target: table loans`. A view stands in the namespace of
+names the table alone, `target: table loans`. `specarch generate sql` refuses a
+mapping that names a schema for an entity with no `namespace`. A view stands in the namespace of
 the entity that it reads from. `docs/generators.md`, SQL migrations, says how
 each engine gets its namespaces.
 

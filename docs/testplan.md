@@ -2,7 +2,7 @@
 
 # SpecArch toolchain: test plan
 
-Version 1.9.0 of the specification: 1281 design tests, 685 golden and 596 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
+Version 1.9.0 of the specification: 1282 design tests, 685 golden and 597 red, about 35 subjects. Golden tests show a path that succeeds, red tests a path that is refused. The test cases follow the test case specification of ISO/IEC/IEEE 29119-3.
 
 **Stakeholders unconfirmed:** nobody has confirmed that the stakeholder list is complete, so a role with an interest in the system may be missing from what this document shows; a stakeholder confirms it with stakeholdersComplete (by and date, and source when a declared source records it) in the specification.
 
@@ -15,7 +15,7 @@ Version 1.9.0 of the specification: 1281 design tests, 685 golden and 596 red, a
 | Level | Design tests |
 |---|---|
 | acceptance | 4 |
-| system | 1277 |
+| system | 1278 |
 
 System and acceptance tests are design tests, written in the specification and run by every implementation. Unit and integration tests belong to one implementation and are listed with it below.
 
@@ -4590,6 +4590,14 @@ Scenario: red; level: system; covers exit 1; verifies SA-59.
 - Given: an approved specification whose migrations folder holds a migration a draft wrote, and specarch-gen-sql on PATH
 - When: generate sql is run
 - Then: it reports that the migration was written by a draft and the approved schema starts in a new folder, writes nothing and exits 1
+
+#### generate-sql-schema-without-namespace-refused
+
+Scenario: red; level: system; verifies SA-160.
+
+- Given: two entities without a namespace, and a mapping for each that names its table with a schema, one with one dot and one with two
+- When: generate sql is run with --unapproved
+- Then: it refuses both mappings at their entities, says what to write instead, writes nothing and exits 1
 
 #### generate-sql-tenant
 

@@ -23,7 +23,10 @@ decisions:
       3. The mapping names the table without the namespace, as
          `table loans`. A mapping that names the same namespace is read as
          if it did not. A mapping that names another one is an error of the
-         generator.
+         generator. So is a mapping that names a schema for an entity with
+         no namespace, when `specarch generate sql` writes migrations. The
+         scripts, the seed data and the queries write the full name of the
+         mapping.
       4. A view stands in the namespace of the entity it reads from.
       5. The first migration that needs a namespace creates it before its
          first table. PostgreSQL and MariaDB get
@@ -46,8 +49,9 @@ decisions:
          generates the SQL or maps the entity to a table. With no such file
          it is the entity's name in snake case. When two files name
          different tables, the documents show both.
-      10. An entity with no namespace gives the same output as before, and
-         `specarch validate` asks for none. `docs/conventions.md` says that
+      10. An entity with no namespace, whose mapping names no schema, gives
+         the same output as before, and `specarch validate` asks for
+         none. `docs/conventions.md` says that
          a namespace for each entity is the standard way.
     why: |
       The namespace says to which part of the system an entity belongs. That
@@ -57,6 +61,11 @@ decisions:
       A view with its entity needs no key of its own, and one rule finds
       it.
     alternatives:
+      - option: Read the schema of a mapping as the namespace of the entity
+        why: |
+          The namespace then has two places, and the entity diagram and the
+          documents do not show one that stands in the mapping. The error
+          names the one line to add, so a person adds it once.
       - option: Keep the namespace in the mapping only, as `table lending.loans`
         why: |
           Each implementation file then repeats it, and two files can

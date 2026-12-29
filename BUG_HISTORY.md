@@ -2573,3 +2573,23 @@ check in a contract migration. ADR-266 gives the reasons. The cases
 `generate-sql-enum-check-mariadb-upgrade`,
 `generate-sql-enum-check-sqlserver-upgrade` and
 `generate-sql-enum-check-upgrade-refused` pin it.
+
+## BUG-098 — generate sql: a mapping that names a schema, for an entity with no namespace, gives SQL that no engine reads
+
+- Reported: 2026-12-28, found while fixing another bug
+- Closed: 2026-12-29, completed
+- Fixed by: the commit on `main` whose message says `Fixes BUG-098`
+
+A mapping `target: table lending.loans`, with no `namespace` at the entity,
+gave constraint and index names with a dot, such as `pk_lending.loans`. The
+command exited 0. `specarch extract database` writes such a mapping for a
+table outside `public`.
+
+Expected: the command refuses the mapping, or reads the schema as the
+namespace.
+
+To repeat: the conformance case
+`generate-sql-schema-without-namespace-refused`.
+
+Fix: `specarch generate sql` refuses the mapping at the entity, and says what
+to write instead (ADR-265).

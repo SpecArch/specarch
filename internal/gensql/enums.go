@@ -154,6 +154,9 @@ func (w enumWriter) secondDigits() int {
 	}
 	if m := typeSecondDigits.FindStringSubmatch(strings.ToUpper(w.typ)); m != nil {
 		if n, err := strconv.Atoi(m[1]); err == nil {
+			if w.dialect == "postgresql" {
+				return min(n, 6) // PostgreSQL makes TIME(9) a TIME(6)
+			}
 			return n
 		}
 	}
